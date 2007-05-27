@@ -2,7 +2,7 @@
  * No tabs - use 3 spaces
  * Always try to keep methods within their protocol - game commands should use the same set of variables, etc.
  * Data stored goes in Django applications
- * Commands go in one of the commands_*.py files
- * General shared functions go in functions_*.py files.
+ * Commands go in one of the commands_.py files
+ * General shared functions go in functions_.py files.
  * Globals should go in the defines_global.py.
  * We use underscores for function names rather than camelCase. The only time camel case is acceptable is in class names, because this is how Django prefers it.
