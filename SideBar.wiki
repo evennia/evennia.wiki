@@ -1,9 +1,9 @@
-===Navigation===
- * [Index]
- * [GettingStarted Getting Started]
- * [UpdatingYourGame Updating Your Game]
- * [GettingHelp Getting Help]
- * [HowToHelp How to Help]
+ * *Navigation*
+  * [Index]
+  * [GettingStarted Getting Started]
+  * [UpdatingYourGame Updating Your Game]
+  * [GettingHelp Getting Help]
+  * [HowToHelp How to Help]
 
 ===Sections===
  * [DeveloperCentral Developer Central]
