@@ -5,5 +5,5 @@
  * [GettingHelp Getting Help]
  * [HowToHelp How to Help]
 
-==== Sections ====
+*Sections*
  * [DeveloperCentral Developer Central]
