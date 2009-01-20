@@ -1,4 +1,8 @@
-#The index for the documentation wiki.
-
 = About Evennia =
 Evennia is a Python-based MUD server built on top of Twisted and Django. This combination of technologies allows our users to quickly and easily build and flesh out text-based games in a very accessible language.
+
+= Status and Goals =
+The codebase is currently in heavy development, but is in suitable shape for the building and development of games.
+
+= Documentation Index =
+ * [GettingStarted Getting Started]
