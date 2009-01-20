@@ -5,6 +5,10 @@ You'll need the following packages and minimum versions in order to run Evennia:
  * sqlite3 and pysqlite (if you're running the default SQLite setup - comes with most Python distros)
  * [http://python.org/ Python] >=2.4 (2.5 recommended)
  * [http://www.pythonware.com/products/pil/ PIL] >=1.1.6 (Python Imaging Library)
+As far as operating systems, the following are known to work and supported, although any that Python may be installed on should work:
+ * Windows (2000, XP, Vista)
+ * Linux/Unix
+ * Mac OSX
 
 == Step 1: Getting Subversion ==
 
