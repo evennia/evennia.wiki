@@ -1,0 +1,12 @@
+Evennia development is still in early stages, but everyone is welcome to help with a number of different tasks. This page serves as a central nexus for useful information regarding codebase development. If you have any questions, please feel free to ask them on the [http://groups-beta.google.com/group/evennia/topics?hl=en mailing list].
+
+ * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
+ * [http://code.google.com/p/evennia/ Evennia Google Group]
+ * [http://www.djangoproject.com/ Django]
+ * [http://twistedmatrix.com/ Twisted]
+ * [http://svnbook.red-bean.com/ Subversion Manual]
+ * [http://groups.google.com/ Python Website]
+   * [http://www.python.org/doc/ Documentation]
+   * [http://docs.python.org/tut/tut.html Tutorial]
+   * [http://docs.python.org/lib/lib.html Library Reference]
+   * [http://docs.python.org/ref/ref.html Language Reference]
