@@ -1,3 +1,4 @@
  * [Index]
  * [GettingStarted Getting Started]
+ * [GettingHelp Getting Help]
  * [HowToHelp How to Help]
