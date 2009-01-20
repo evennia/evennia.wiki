@@ -1,0 +1,67 @@
+= Pre-Requesites =
+You'll need the following packages and minimum versions in order to run Evennia:
+ * Django 1.0 (Subversion trunk recommended)
+ * Twisted 8.0
+ * sqlite3 and pysqlite (if you're running the default SQLite setup - comes with most Python distros)
+ * python 2.4 (2.5 recommended)
+ * PIL 1.1.6 (Python Imaging Library)
+
+== Step 1: Getting Subversion ==
+
+The only supported way to obtain Evennia is via our Subversion repository. Consequently, you'll need to obtain an appropriate Subversion client for your operating system. Fortunately, this is relatively simple, free, and well worth the effort (it'll allow you to stay up-to-date with the latest developments by periodically executing an update command).
+ * Linux users should, in all likelihood, have a package available for Subversion via their distribution's repositories (via apt, yum, etc.).
+ * Windows users are probably best with TortoiseSVN, which cleanly integrates with Windows Explorer's right-click context menu.
+ * MacOS X users can give Metissian a shot, although I've never personally tried it
+
+== Step 2: Obtaining the Server ==
+Next you'll actually grab a copy of the source. The repository information is as follows:
+
+URL: http://evennia.googlecode.com/svn/trunk/ 
+
+For you command-line Subversion client users, something like this will do the trick:
+
+`svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
+
+Tortoise and other clients will need to enter the URL mentioned above and check out a copy.
+
+== Step 3: Setting up the Server ==
+
+From the Evennia root directory (called `evennia`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
+
+`python manage.py`
+
+This file will contain very little initially. If you look at `evennia/src/config_defaults.py`, those are all of the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default sqlite3 database engine. You never want to modify `config_defaults.py` directly!
+
+If you would like to use something other than the default SQLite setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `config_defaults.py` and paste them to `settings.py`, making your modifications there.
+
+Finally, enter the following command in a terminal or shell to create the database file (in the case of SQLite) and populate the database with the standard tables and values:
+
+`python manage.py syncdb`
+
+You should be asked for a superuser username, email, and password, followed by a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, double-check `settings.py` file.
+
+== Step 4: Starting the Server ==
+To start the server, make sure you're in the `evennia/game` directory and execute `startup.sh` via something like this in Linux/BSD/Mac:
+
+`./startup.sh`
+
+On windows, you'll want to go to Start -> Programs -> Twisted -> Twisted Command Prompt, change directory (cd) into the `evennia/game` directory, then type the following:
+
+`startup.bat`
+
+You can then login with the email address and password you specified when syncing the DB. The default port is 4000 unless you changed it in `settings.py`.
+
+== Optional: Web Interface (Via Django's built-in dev server) ==
+To fire up the web interface using Django's built in development server, make sure you're in the `evennia/game` directory and type the following:
+
+`python manage.py runserver`
+
+If all goes well, you may point your browser at: http://localhost:8000/ and find a page waiting there for you. The admin interface is located at http://localhost:8000/admin/ by default.
+
+== Optional: Web Interface (Via Apache) ==
+
+To get the web interface working, you'll need to use the virtual host template, `docs/evennia.vhost.apache`. The currently supported way of doing this is to point a domain or a sub-domain at your server and configure apache to accept connections for it. If you don't own a domain, we recommend getting one fron DynDns.org. If you've got that figured out, modify `evennia.vhost.apache`, rename it to something sensible, and drop it in your `/etc/apache2/sites-enabled` directory. Next, install libapache2-mod-python then restart your apache2 server. You'll then need to cd into your media directory and enter something like this:
+
+`ln -s  /usr/lib/python2.5/site-packages/django/contrib/admin/media/ amedia`
+
+Make sure you update this to reflect the location of your Django install. This should leave you with a symlink called `amedia` under your media directory. You are now ready to point your browser at http://yourdomain.com/admin/. Note that there isn't anything at yourdomain.com, as that's up to you to implement. We'll have a stub page there in the default distribution soon.
