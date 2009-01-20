@@ -1,17 +1,17 @@
 = Pre-Requesites =
 You'll need the following packages and minimum versions in order to run Evennia:
- * Django 1.0 (Subversion trunk recommended)
- * Twisted 8.0
+ * [http://djangoproject.com Django] >=1.0 (Subversion trunk recommended)
+ * [http://twistedmatrix.com/ Twisted] >=8.0
  * sqlite3 and pysqlite (if you're running the default SQLite setup - comes with most Python distros)
- * python 2.4 (2.5 recommended)
- * PIL 1.1.6 (Python Imaging Library)
+ * [http://python.org/ Python] >=2.4 (2.5 recommended)
+ * [http://www.pythonware.com/products/pil/ PIL] >=1.1.6 (Python Imaging Library)
 
 == Step 1: Getting Subversion ==
 
-The only supported way to obtain Evennia is via our Subversion repository. Consequently, you'll need to obtain an appropriate Subversion client for your operating system. Fortunately, this is relatively simple, free, and well worth the effort (it'll allow you to stay up-to-date with the latest developments by periodically executing an update command).
+The only supported way to obtain Evennia is via our [http://code.google.com/p/evennia/source Subversion repository]. Consequently, you'll need to obtain an appropriate Subversion client for your operating system. Fortunately, this is relatively simple, free, and well worth the effort (it'll allow you to stay up-to-date with the latest developments by periodically executing an update command).
  * Linux users should, in all likelihood, have a package available for Subversion via their distribution's repositories (via apt, yum, etc.).
- * Windows users are probably best with TortoiseSVN, which cleanly integrates with Windows Explorer's right-click context menu.
- * MacOS X users can give Metissian a shot, although I've never personally tried it
+ * Windows users are probably best with [http://tortoisesvn.tigris.org/ TortoiseSVN], which cleanly integrates with Windows Explorer's right-click context menu.
+ * MacOS X users can give [http://metissian.com/projects/macosx/subversion/ Metissian] a shot, although I've never personally tried it
 
 == Step 2: Obtaining the Server ==
 Next you'll actually grab a copy of the source. The repository information is as follows:
