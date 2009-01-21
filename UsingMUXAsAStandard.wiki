@@ -3,10 +3,10 @@ Evennia closely resembles [http://www.tinymux.org/ MUX2], and its cousins [http:
 
 However, we have taken a completely different stance on how wizards extend and improve their games. We do not have (or want) SoftCode. Evennia largely exists out of dissatisfaction of SoftCode, which makes an otherwise awesome codebase unsuitable for extremely complex systems and games. All extension is done through Python modules, like the rest of Evennia. See the later [#Areas_Where_MUX_Differs Areas Where MUX Differs] section for more details.
 
-= WWMD - What Would MUX Do? =
+== WWMD - What Would MUX Do? ==
 When possible, we look at MUX2's implementation before contriving one of our own. There are some cases where this is impossible without sacrificing the usability and utility of the codebase. If you must deviate from MUX2's implementation of something, please make it known on the mailing list.
 
-= Areas Where MUX Differs =
+== Areas Where MUX Differs ==
 Since we have taken a completely different approach to scripting (ours is external to the game), we can't go with MUX's interpretation of certain in-game things like softcode, which changes a lot of other things. You will find that our equivalent to softcode is Python modules beneath `evennia/game/gamesrc`, which objects are `@parent`'d to (like MUX).
 
 Summarily, there are some things that Evennia does differently than MUX. This is OK, but whenever possible, we want to preserve backwards compatibility when it does not mean sacrificing utility or usability.
