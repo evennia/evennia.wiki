@@ -1,6 +1,6 @@
 #labels Featured
-<wiki:toc max_depth="2" />
 = Getting Started =
+<wiki:toc max_depth="2" />
 == Pre-Requesites ==
 You'll need the following packages and minimum versions in order to run Evennia:
  * [http://djangoproject.com Django] >=1.0 (Subversion trunk recommended)
