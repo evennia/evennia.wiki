@@ -1,2 +1,3 @@
 = Topics =
  * [ChoosingAnSQLServer Choosing an SQL Server]
+ * [UpdatingYourGame Updating Your Game]
