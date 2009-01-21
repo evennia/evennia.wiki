@@ -4,6 +4,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [http://code.google.com/p/evennia/ Evennia Google Group]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
+ * [SVNCommitAccessPolicy SVN Commit Access Policy]
 
 = Framework Documentation =
  * [http://www.djangoproject.com/ Django]
