@@ -11,7 +11,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
 As far as operating systems, the following are known to work and supported, although any that Python may be installed on should work:
  * Windows (2000, XP, Vista)
  * Linux/Unix
- * Mac OSX
+ * Mac OSX (>=10.5 recommended)
 
 == Step 1: Getting Subversion ==
 
