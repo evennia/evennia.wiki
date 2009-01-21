@@ -1,5 +1,9 @@
-Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subversion. If you haven't already, see the Getting Started guide and get your installation up. You'll then want to join the [http://commits.evennia.com/ Evennia Commit Log] group. This will notify you via email whenever updates are made to the source in the Subversion repository, letting you know you need to update. When you're wanting to apply updates, simply issue a command such as:
+= Updating your Game =
+Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subversion. If you haven't already, see the [GettingStarted Getting Started guide] and get your installation up. You'll then want to join the [http://commits.evennia.com/ Evennia Commit Log] group. This will notify you via email whenever updates are made to the source in the Subversion repository, letting you know you need to update. When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
 
 `svn update`
 
-Assuming you've got the command line client. If you're using a graphical client, this may vary. 
+Assuming you've got the command line client. If you're using a graphical client, you will probably want to navigate to the `evennia` directory and either right click and find your client's update function, or use one of the menus (if applicable).
+
+== A Note on Schema Migration ==
+Presently, any changes to Evennia's database schema must be applied by you manually. For example, if we add a field to the `HelpFile` model's table, you must add that yourself. We'll keep everyone informed of what they need to add, and will have a longer term solution in place for automated migration once we move closer to stability.
