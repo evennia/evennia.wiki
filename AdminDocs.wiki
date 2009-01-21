@@ -2,7 +2,7 @@
 
 The following pages are aimed at game administrators. These are defined as the higher-ups that possess shell access and/or are responsible for the game.
 
-= Installation and Early Life =
+== Installation and Early Life ==
  * [ChoosingAnSQLServer Choosing an SQL Server]
  * [GettingStarted Getting Started - Installing Evennia]
  * [UpdatingYourGame Keeping your game up to date]
