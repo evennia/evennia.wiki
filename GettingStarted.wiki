@@ -16,27 +16,27 @@ As far as operating systems, the following are known to work and supported, alth
 
 The only supported way to obtain Evennia is via our [http://code.google.com/p/evennia/source Subversion repository]. Consequently, you'll need to obtain an appropriate Subversion client for your operating system. Fortunately, this is relatively simple, free, and well worth the effort (it'll allow you to stay up-to-date with the latest developments by periodically executing an update command).
  * Linux users should, in all likelihood, have a package available for Subversion via their distribution's repositories (via apt, yum, etc.).
+ * MacOS X users have Subversion included as of 10.5, and there are a number of installable packages for earlier releases.
  * Windows users are probably best with [http://tortoisesvn.tigris.org/ TortoiseSVN], which cleanly integrates with Windows Explorer's right-click context menu.
- * MacOS X users can give [http://metissian.com/projects/macosx/subversion/ Metissian] a shot, although I've never personally tried it
 
 == Step 2: Obtaining the Server ==
 Next you'll actually grab a copy of the source. The repository information is as follows:
 
 URL: http://evennia.googlecode.com/svn/trunk/ 
 
-For you command-line Subversion client users, something like this will do the trick:
+For command-line Subversion client users (Linux/Unix and Mac), something like this will do the trick:
 
 `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
 
-Tortoise and other clients will need to enter the URL mentioned above and check out a copy.
+Tortoise and other clients will need to enter the URL (just the URL, not `svn checkout` or the `evennia` at the end) mentioned above and check out a copy.
 
 == Step 3: Setting up the Server ==
 
-From the Evennia root directory (called `evennia`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
+From within the Evennia `game` directory (`evennia/game/`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
 
 `python manage.py`
 
-This file will contain very little initially. If you look at `evennia/src/config_defaults.py`, those are all of the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default sqlite3 database engine. You never want to modify `config_defaults.py` directly!
+This file will contain very little initially. If you look at `evennia/src/config_defaults.py`, those are all of the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default SQLite3 database engine. You never want to modify `config_defaults.py` directly!
 
 If you would like to use something other than the default SQLite setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `config_defaults.py` and paste them to `settings.py`, making your modifications there.
 
