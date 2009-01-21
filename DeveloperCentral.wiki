@@ -1,3 +1,4 @@
+= Developer Central =
 Evennia development is still in early stages, but everyone is welcome to help with a number of different tasks. This page serves as a central nexus for useful information regarding codebase development. If you have any questions, please feel free to ask them on the [http://groups-beta.google.com/group/evennia/topics?hl=en mailing list].
 
 = Evennia General Info = 
@@ -5,6 +6,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [http://code.google.com/p/evennia/ Evennia Google Group]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
+ * [UsingMUXAsAStandard Using MUX as a Standard]
 
 = Framework Documentation =
  * [http://www.djangoproject.com/ Django]
