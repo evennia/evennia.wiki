@@ -6,4 +6,5 @@
  * [HowToHelp How to Help]
 
 *Sections*
+ * [AdminDocs Administrative Docs]
  * [DeveloperCentral Developer Central]
