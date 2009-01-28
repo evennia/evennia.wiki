@@ -4,7 +4,7 @@ The following sections will provide a brief overhead view of how everything
 fits together.
 <wiki:toc max_depth="3" />
 
-== CommandTable class ==
+== Command Table class ==
 The CommandTable class in `src/cmdtable.py` serves as the backbone to the
 command system. It is relatively simple, in that it is a class that wraps
 a dictionary with some convenience methods. Of particular importance is
