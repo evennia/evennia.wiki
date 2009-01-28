@@ -2,6 +2,7 @@
 Evennia's command system is easily extended and modified to fit your needs.
 The following sections will provide a brief overhead view of how everything
 fits together.
+<wiki:toc max_depth="3" />
 
 == CommandTable class ==
 The CommandTable class in `src/cmdtable.py` serves as the backbone to the
@@ -82,3 +83,12 @@ in the code.
 It is not necessary to restart your game after modifying a command module that
 is already in `CUSTOM_COMMAND_MODULES`. You may simply use the `@reload` command
 to rebuild the modules and apply any new changes.
+
+== Overriding Standard Commands ==
+If you would like to override a built-in command (IE: one that is in a command
+module under `src/commands/`, you may `add_command()` over it in one of your
+custom command modules under `game/gamesrc/commands/` using the same name.
+This will replace the entry for the command with yours.
+
+Similarly, if you'd like to disable a command, `add_command() with a None value
+for the command function.
