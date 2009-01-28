@@ -7,6 +7,9 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [UsingMUXAsAStandard Using MUX as a Standard]
+ 
+== Component Documentation ==
+ * [CommandSystem Command System]
 
 = Framework Documentation =
  * [http://www.djangoproject.com/ Django]

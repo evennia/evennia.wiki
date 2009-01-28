@@ -1,0 +1,65 @@
+= Command System =
+Evennia's command system is easily extended and modified to fit your needs.
+The following sections will provide a brief overhead view of how everything
+fits together.
+
+== CommandTable class ==
+The CommandTable class in `src/cmdtable.py` serves as the backbone to the
+command system. It is relatively simple, in that it is a class that wraps
+a dictionary with some convenience methods. Of particular importance is
+the add_command() function.
+
+Looking further down in `cmdtable.py`, you may notice that there are two
+global command tables: one for global logged in commands, and the other for
+connect screen commands. Depending on whether a user session is logged in or
+not when it sends a command, the Command Handler will run get_command_tuple()
+on the appropriate command table.
+
+== Command Handler ==
+The command handler is located in `src/cmdhandler.py` and handles parsing user
+input. The Command class is a container for each incoming command, assisting
+in parsing and storing input. 
+
+Looking at the handle() function in the main namespace of the module, this is
+where the command handling begins. A Command object is passed to it, and it
+attempts to find a command match.
+
+== Command Modules ==
+If you look in `src/config_defaults.py` at the `COMMAND_MODULES` tuple, this
+is the list of command modules that are imported when the server is started
+up. Take a look at any of the command modules under `src/commands/` and note
+that there are a few important things to keep in mind:
+ * In the imports section, the needed command tables are imported.
+ * After each command definition, the function is added to the appropriate
+   command table via add_command().
+ * One function may be added multiple times under different command names.
+ * Look at `src/cmdtable.py` for the `add_command()` syntax.
+ 
+== Adding Custom Commands ==
+When possible, one should never modify Evennia's codebase command modules in
+general game development. A module should be placed under `game/gamesrc/commands/`.
+In this directory is an `example.py` file that should serve as an example.
+
+=== Step 1: Create command module ===
+Create your command module file under `game/gamesrc/commands`. It is suggested
+that you use the `example.py` example command module as a template. You may
+find this in the command modules directory.
+
+=== Step 2: Add the module to settings.py ===
+Add the command module's python import name to `settings.py` in the
+`CUSTOM_COMMAND_MODULES` tuple. This is in the same vein as `src/config_defaults.py`
+`COMMAND_MODULES` tuple. So if my module is `game/gamesrc/commands/combat.py`,
+my new `COMMAND_MODULES` tuple would be something like `('game.gamesrc.commands.combat',)`.
+Note that in the case of there only being one module in `COMMAND_MODULES`, a
+comma must appear after the one and only member or it will be a string and
+not a tuple. For example, this is a tuple:
+ {{{('game.gamesrc.commands.combat',)}}}
+While this is not (it's a string):
+ {{{('game.gamesrc.commands.combat')}}}
+Another important thing to keep in mind is that `CUSTOM_COMMAND_MODULES` needs
+to be in your `game/settings.py`, do not modify `src/config_defaults.py`.
+
+NOTE: Commands are issued from the perspective of Object classes, not sessions. 
+This means that for each command issued, the originator is an Object, not a 
+Session. The reason for this is that it allows objects to be @force'd to do
+something, even without having a session associated to it.
