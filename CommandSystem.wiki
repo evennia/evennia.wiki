@@ -59,7 +59,21 @@ While this is not (it's a string):
 Another important thing to keep in mind is that `CUSTOM_COMMAND_MODULES` needs
 to be in your `game/settings.py`, do not modify `src/config_defaults.py`.
 
-NOTE: Commands are issued from the perspective of Object classes, not sessions. 
+=== Step 3: Restart ===
+If your game is currently running, shut it down via @shutdown or `evennia.py`.
+Start it back up and your new command module should be good to go.
+
+= Assorted Notes =
+== Command Sources ==
+Commands are issued from the perspective of Object classes, not sessions. 
 This means that for each command issued, the originator is an Object, not a 
 Session. The reason for this is that it allows objects to be @force'd to do
 something, even without having a session associated to it.
+
+The object that executed the command is commonly referred to as `source_object`
+in the code.
+
+== Re-Loading after Changes ==
+It is not necessary to restart your game after modifying a command module that
+is already in `CUSTOM_COMMAND_MODULES`. You may simply use the `@reload` command
+to rebuild the modules and apply any new changes.
