@@ -30,8 +30,7 @@ is the list of command modules that are imported when the server is started
 up. Take a look at any of the command modules under `src/commands/` and note
 that there are a few important things to keep in mind:
  * In the imports section, the needed command tables are imported.
- * After each command definition, the function is added to the appropriate
-   command table via add_command().
+ * After each command definition, the function is added to the appropriate command table via add_command().
  * One function may be added multiple times under different command names.
  * Look at `src/cmdtable.py` for the `add_command()` syntax.
  
@@ -53,11 +52,17 @@ my new `COMMAND_MODULES` tuple would be something like `('game.gamesrc.commands.
 Note that in the case of there only being one module in `COMMAND_MODULES`, a
 comma must appear after the one and only member or it will be a string and
 not a tuple. For example, this is a tuple:
+
  {{{('game.gamesrc.commands.combat',)}}}
+
 While this is not (it's a string):
+
  {{{('game.gamesrc.commands.combat')}}}
+
 Another important thing to keep in mind is that `CUSTOM_COMMAND_MODULES` needs
-to be in your `game/settings.py`, do not modify `src/config_defaults.py`.
+to be in your `game/settings.py`, do not modify `src/config_defaults.py`. If
+you'd like to add a login screen command, you'll want to add your module to
+`CUSTOM_UNLOGGED_COMMAND_MODULES` in `settings.py`.
 
 === Step 3: Restart ===
 If your game is currently running, shut it down via @shutdown or `evennia.py`.
