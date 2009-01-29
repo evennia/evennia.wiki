@@ -1,2 +1,7 @@
 = Evennia Documentation =
 The Evennia documentation may be access by selecting any of the categories on the left sidebar. If you are unable to find what you are looking for or have questions, please direct them to our [http://groups.google.com/group/evennia Evennia Community].
+
+== Sections ==
+ * If you are looking for instructions on setting up the codebase, see the [GettingStarted Getting Started Guide].
+ * If you are a current/prospective admin, or would like more details about the codebase, see the [AdminDocs Administrative Documentation] section.
+ * If you are a current/prospective developer, see [DeveloperCentral Developer Central].
