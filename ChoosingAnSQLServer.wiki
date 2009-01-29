@@ -6,6 +6,8 @@ This is the default database used, and for the vast majority of the sites out th
 
 I have not seen how Evennia performs with SQLite under a heavier load, but it should be fine given the simplicity of our applications.
 
+*Limitation:* An important thing to note is that on the Windows platform, you may not run the development server and the game server at the same time due to file locking on the SQLite file. It is very likely that this would be the case if you used Apache2 or a similar webserver. Therefore, SQLite is probably not ideal for a production environment on Windows.
+
 == Postgres ==
 This is Django's recommended DB engine, and the one that we recommend for all sites aspiring to grow to a larger size. While not as fast as SQLite for simple purposes, it will scale infinitely better than SQLite, especially if your game has an extensive web presence.
 
