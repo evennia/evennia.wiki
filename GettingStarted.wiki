@@ -45,18 +45,26 @@ Finally, enter the following command in a terminal or shell to create the databa
 
 `python manage.py syncdb`
 
-You should be asked for a superuser username, email, and password, followed by a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, double-check `settings.py` file.
+You should be asked for a superuser username, email, and password (make *sure* you create a superuser here when asked), followed by a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, double-check `settings.py` file.
 
-== Step 4: Starting the Server ==
-To start the server, make sure you're in the `evennia/game` directory and execute `startup.sh` via something like this in Linux/BSD/Mac:
+== Step 4: Starting and Stopping the Server ==
+To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` via something like this:
 
-`./startup.sh`
+`python evennia.py start`
 
-On windows, you'll want to go to Start -> Programs -> Twisted -> Twisted Command Prompt, change directory (cd) into the `evennia/game` directory, then type the following:
+This should start the game up on port 4000 (by default). When you're ready to stop the server, run:
 
-`startup.bat`
+`python evennia.py stop`
 
-You can then login with the email address and password you specified when syncing the DB. The default port is 4000 unless you changed it in `settings.py`.
+This only currently works on Linux/Unix/Mac. You're better off connecting to the game and using @shutdown, or killing the process manually. Alternatively, run the server in interactive mode (not suggested for production environments).
+
+*Windows Note:* On Windows, you'll want to go to Start -> Programs -> Twisted -> Twisted Command Prompt and run the above commands from there instead of opening up a normal Windows shell. The Twisted Command Prompt sets some important environmental variables.
+
+You should now be able to login with the email address and password you specified when syncing the DB. The default port is 4000 unless you changed it in `settings.py`.
+
+*Tip:* If you'd like to start the server in interactive mode (IE: in the foreground where you can CTRL+C to kill the process), you may run:
+
+`python evennia.py start -i`
 
 == Optional: Web Interface (Via Django's built-in dev server) ==
 To fire up the web interface using Django's built in development server, make sure you're in the `evennia/game` directory and type the following:
