@@ -6,3 +6,4 @@ The following pages are aimed at game administrators. These are defined as the h
  * [ChoosingAnSQLServer Choosing an SQL Server]
  * [GettingStarted Getting Started - Installing Evennia]
  * [UpdatingYourGame Keeping your game up to date]
+ * [ApacheConfig Apache Configuration]
