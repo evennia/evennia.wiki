@@ -73,10 +73,13 @@ To fire up the web interface using Django's built in development server, make su
 
 If all goes well, you may point your browser at: http://localhost:8000/ and find a page waiting there for you. The admin interface is located at http://localhost:8000/admin/ by default.
 
+*Warning:* It is a *very* bad idea to use the development server in a production environment. It is insecure, slow, and will buckle under load. This really is only for testing and development.
+
+*Tip:* In the event that you want anyone aside from localhost being able to reach your dev server instance, you'll need to provide an IP address and port to the runserver command like so:
+
+`python manage.py runserver 192.168.1.5:8000`
+
+If you don't do this, the dev server will only be accessible to localhost.
+
 == Optional: Web Interface (Via Apache) ==
-
-To get the web interface working, you'll need to use the virtual host template, `docs/evennia.vhost.apache`. The currently supported way of doing this is to point a domain or a sub-domain at your server and configure apache to accept connections for it. If you don't own a domain, we recommend getting one fron DynDns.org. If you've got that figured out, modify `evennia.vhost.apache`, rename it to something sensible, and drop it in your `/etc/apache2/sites-enabled` directory. Next, install libapache2-mod-python then restart your apache2 server. You'll then need to cd into your media directory and enter something like this:
-
-`ln -s  /usr/lib/python2.5/site-packages/django/contrib/admin/media/ amedia`
-
-Make sure you update this to reflect the location of your Django install. This should leave you with a symlink called `amedia` under your media directory. You are now ready to point your browser at http://yourdomain.com/admin/. Note that there isn't anything at yourdomain.com, as that's up to you to implement. We'll have a stub page there in the default distribution soon.
+Once your game has entered production, you will want to serve your web presence via a full-fledged web server such as Apache. See our [ApacheConfig Apache Configuration] page for details on how to do this.
