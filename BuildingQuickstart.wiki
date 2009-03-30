@@ -1,0 +1,40 @@
+#summary A quick-start guide to in-game building.
+
+= Building Quick-start =
+
+Create a room called 'house':
+
+`> @dig house`
+
+From within Limbo (or wherever), create an exit to the 'house' room:
+
+`> @open heavydoor = <house dbref #>`
+
+Follow the heavydoor exit to your 'house' or @teleport to it:
+
+`> heavydoor`
+or
+`> @teleport <house dbref #>`
+
+Open an exit back to Limbo:
+
+`> @open door = <limbo dbref #>`
+
+Substitute the <dbref #> strings for the database reference number of
+each object (pound sign included). For example, #1, #2, #3. These
+numbers are visible via the 'examine' command, `@find`, and I think in
+the room name for privileged users.
+
+To find something, `@find <name>` will return a list of dbrefs that have
+a similar name.
+
+To teleport something somewhere, `@teleport <object dbref> =
+<destination dbref>`
+
+To destroy something, `@destroy <object>`
+
+To point an exit at another room or object, `@link <exit dbref> =
+<target dbref>`
+
+These are all MUX/MUSH-style commands and will be familiar if you've
+used those codebases or something similar.
