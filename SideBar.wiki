@@ -6,4 +6,5 @@
 
 *Sections*
  * [AdminDocs Administrative Docs]
+ * [BuilderDocs Builder Docs]
  * [DeveloperCentral Developer Central]
