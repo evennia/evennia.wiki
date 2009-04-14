@@ -98,8 +98,8 @@ If you give the argument auto_help=True to the add_command function (see the exa
 
 Just write the doc string of your command function the way you want the help file to look (it also supports ansi formatting). Updating your help files is just a @reload away. 
 
-The auto-help system also supports limited markup. If you have a complex command with a lot of different aspects you might want to split its help into several different subtopics. You can do this by adding lines of the form <<TOPIC:Mytopic>> to your doc string. This would create a subtopic named MyTopic with all the text following the markup in it. You can add as many such sub topics as you want. 
+The auto-help system supports limited markup. If you have a complex command with a lot of different aspects you might want to split its help into several different subtopics. You can do this by adding lines of the form <<TOPIC:Mytopic>> to your doc string. This would create a subtopic named Mytopic with all the text following the markup in it. You can add as many such sub topics as you want. 
 
 Normally a help entry is visible to everyone. But if you give the argument staff_only=True to the add_command function, the help file will only be visible to staff. You can override this behaviour on a per-subtopic level by using <<TOPIC:STAFF:MyTopic>> and <<TOPIC:ALL:Mytopic>> respectively. 
 
-(see also 'help help' in the default mud distribution)
+Help files can also be edited directly from inside the mud. Read the help files for /help/ and /help_staff/ in the default mud distribution f. Another way to edit helpfiles if from the web admin interface.
