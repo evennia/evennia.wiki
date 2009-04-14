@@ -104,17 +104,16 @@ Normally a help entry is visible to everyone. Giving add_command the argument *s
 
 
 {{{
-"""
-   Emote
-     this is the emote function ...
+"""   
+    This is the help for an emote function ...
    
    <<TOPIC:Emote_hidden>>
    
-   Hidden emotes are ... 
+   Hidden emotes are useful because ... 
 
    <<TOPIC:STAFF:Emote_staff>>
 
-   Staff can change the emotes ...
+   Staff can edit the available emotes using ...
 """
 }}}
 
