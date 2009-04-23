@@ -13,7 +13,9 @@ From within Limbo (or wherever), create an exit to the 'house' room:
 Follow the heavydoor exit to your 'house' or @teleport to it:
 
 `> heavydoor`
-or
+
+or:
+
 `> @teleport <house dbref #>`
 
 Open an exit back to Limbo:
