@@ -10,6 +10,8 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  
 == Evennia Component Documentation ==
  * [CommandSystem Command System]
+ * [ScriptParent Script Parent System]
+ * [EventSystem Event System]
 
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]
