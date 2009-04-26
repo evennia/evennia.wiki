@@ -5,7 +5,7 @@ Events are time dependent triggers that has your objects do things at regular in
 
 ==Creating an Event==
 
-Events are subclasses of {{{src.events.IntervalEvent}}}. This class holds a few parameters, one of which specify how often the event should be triggered, in seconds. The event class has a stub function event_function() that you need to define yourself with whatever you want the event to do -- this is the function called at regular intervals. 
+Events are subclasses of {{{src.events.IntervalEvent}}}. This class holds a few parameters, such as {{{self.interval}}} which specify how often the event should be triggered, in seconds. The event class has a stub function {{{event_function()}}} that you need to define yourself with whatever you want the event to do -- the event system calls this function at the interval specified. 
 
 Once you have created your new event class, start it up by adding it to the global event list with {{{src.schedule.add_event(event)}}}. 
 
@@ -16,3 +16,7 @@ There is an example event in {{{game/gamesrc/events/example.py}}}. Make sure you
 What should be in the event's {{{event_function()}}} method? If you look at the example, you find that all event_function actually does is perform an object search for all objects having the particular [ScriptParent script parent] we want to affect. It then proceeds to call a special method in all such objects. The script parent itself handles all the "game stuff", the event simply cranks the wheels at regular intervals. 
 
 You could envision expanding this by making generic event types separated by execution interval only -- for example you could have an event call a range of different script parents whose only common characteristic is that they should all be updated at a particular interval.  
+
+== Assorted Notes ==
+
+Since the event system is (currently) not covered by the @reload functionality but must be imported from a command or script-parent module, doing @reload will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. 
