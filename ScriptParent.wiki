@@ -1,17 +1,17 @@
 = Script parents =
-"Script parents" are modules from which different objects can inherit properties from. An example would be a class of "dark" rooms, or npc objects. Inheriting from a script parent will cause the parent'ed object to take over all the properties of the parent. 
+"Script parents" are modules from which different objects inherit properties. All objects and players created in-game inherits from a script parent. Examples would be you setting some of your rooms to inherit from a special "dark" room parent, or some objects inheriting from an "npc" object type. Inheriting from a script parent will cause the parent'ed object to take over all the properties of the parent. 
 
 <wiki:toc max_depth="3" />
 
 == Default parents ==
 
-The default parents for players and objects are found in game/gamesrc/parents/base. If you want to change the default (say you want all your players to start with attributes for a combat system, or all your things to have some other description), you should not edit the files in /base. Instead create a new file in the /parents directory and inherit from the old base classes. Next change the SCRIPT_DEFAULT_OBJECT and/or SCRIPT_DEFAULT_PLAYER in game/settings.py to point to your new scripts. 
+The default parents for players and objects are found in {{{game/gamesrc/parents/base}}}. If you want to change the default (say you want all your players to start with attributes for a combat system, or all your things to have some special description), you should not edit the files in {{{base}}}. Instead create a new file in the {{{parents}}} directory and inherit from the old base classes. Next change the SCRIPT_DEFAULT_OBJECT and/or SCRIPT_DEFAULT_PLAYER in {{{game/settings.py}}} to point to your new scripts. 
 
-/parents/examples contain two example script parents for a custom default player and object respectively. Read those for more help with implementation details. 
+{{{/parents/examples}}} contain two example script parents for a custom default player and object respectively. Read those for more help with implementation details. 
 
 == Adding a script parent == 
 
-New script parents are by default placed under game/gamesrc/parents. You can change this location in settings.py using the SCRIPT_IMPORT_PATH variable. 
+New script parents are by default placed under {{{game/gamesrc/parents}}}. You can change this location in settings.py using the SCRIPT_IMPORT_PATH variable. 
 
 As an example of using a script parent, check out the "red button" parent in parents/examples. It is a custom object with some extra commands and attributes on it.  To try out the red button parent, enter your Evennia mud and give the command
 
@@ -21,12 +21,9 @@ Next drop the button in your room with you (it responds to everyone in its locat
 
 == Things to remember ==
 
-There are a few functions that are very useful in the object class, like at_object_creation and at_player_creation; these are where main code for modifying/extended the object types should go. 
+There are a few functions that are very useful in the object class, like at_object_creation and at_player_creation; these are where main code for modifying/extending the object types should go. 
 
-When you apply attributes you don't want to do it on the script parent itself, but on each individual object affected inheriting from the script parent (its "children"). You can get that object easily with e.g. 
-
-{{{scripted_obj = self.scripted_obj}}}
-
+When you apply attributes you don't want to do it on the script parent itself, but on each individual object affected inheriting from the script parent (its "children"). You can get that object easily with e.g. {{{scripted_obj = self.scripted_obj}}}.
 Set attributes with
 {{{scripted_obj.set_attribute(attr, value)}}} and get them back with 
 {{{scripted_obj.get_attribute_value(attr)}}}. 
