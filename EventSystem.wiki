@@ -1,5 +1,5 @@
 = Event System =
-Events are time dependent triggers that has your objects do things are particular interval. Possible uses for events would be day/night information, weather and real-time actions. 
+Events are time dependent triggers that has your objects do things at regular intervals. Possible uses for events would be day/night information, weather and real-time actions. 
 
 <wiki:toc max_depth="3" />
 
