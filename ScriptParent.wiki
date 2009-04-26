@@ -15,18 +15,35 @@ New script parents are by default placed under {{{game/gamesrc/parents}}}. You c
 
 As an example of using a script parent, check out the "red button" parent in parents/examples. It is a custom object with some extra commands and attributes on it.  To try out the red button parent, enter your Evennia mud and give the command
 
-{{{@create button=examples.red_button}}}
+{{{
+@create button=examples.red_button
+drop button 
+}}}
 
-Next drop the button in your room with you (it responds to everyone in its location, so if you are carrying it (which means you are the "location") you won't see any output from it). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals.
+(You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals.
 
-== Things to remember ==
+==Script Parents vs Script links ==
 
-There are a few functions that are very useful in the object class, like at_object_creation and at_player_creation; these are where main code for modifying/extending the object types should go. 
+This can be a source of confusion when reading the source. A _script parent_ is the actual module containing a re-definition of an object/player. It's usually located under  gamesrc/parents. A _script link_ is a transparent interface that allows external functions to access an object's script parent without knowing what that parent is. To show the difference, there are many basic methods defined on an object directly. Also attributes are stored on the object itself, for example: 
 
-When you apply attributes you don't want to do it on the script parent itself, but on each individual object affected inheriting from the script parent (its "children"). You can get that object easily with e.g. {{{scripted_obj = self.scripted_obj}}}.
+{{{value = obj.get_attribute_value(attr)}}}
+
+But if you want to access the class methods of the script parent this object is a child of, you step through the scriptlink to get it, like so: 
+
+{{{obj.scriptlink.custom_function()}}}
+
+From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using {{{self.scripted_object}}}.
+
+== Assorted Notes ==
+
+There is no need to restart the server after updating a script parent, use the command {{{@reload/scripts}}} or {{{@reload/all}}}. 
+
+There are a few functions that are very useful for customizing objects and players, like {{{at_object_creation()}}} and {{{at_player_creation()}}}; these are where main code for modifying/extending the object types should go. Player classes have a few more methods which are called at various stages of the login process. 
+
+When you apply attributes you don't want to do it on the script parent itself, but on each individual object affected inheriting from the script parent (its "children"). As mentioned, you can get that object easily with e.g. {{{scripted_obj = self.scripted_obj}}}.
 Set attributes with
 {{{scripted_obj.set_attribute(attr, value)}}} and get them back with 
 {{{scripted_obj.get_attribute_value(attr)}}}. 
-Don't be tempted to do things like scripted_obj.attribute = value ... it will not work well. 
+Don't be tempted to do things like {{{scripted_obj.attribute = value}}} ... it will not work well. 
 
-Check out the examples, they are there to be used. 
+Check out the examples, they contain templates for all useful functions. They are there to be used. 
