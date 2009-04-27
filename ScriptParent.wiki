@@ -7,7 +7,11 @@
 
 The default parents for players and objects are found in {{{game/gamesrc/parents/base}}}. If you want to change the default (say you want all your players to start with attributes for a combat system, or all your things to have some special description), you should not edit the files in {{{base}}}. Instead create a new file in the {{{parents}}} directory and inherit from the old base classes. Next change the SCRIPT_DEFAULT_OBJECT and/or SCRIPT_DEFAULT_PLAYER in {{{game/settings.py}}} to point to your new scripts. 
 
-{{{/parents/examples}}} contain two example script parents for a custom default player and object respectively. Read those for more help with implementation details. 
+{{{/parents/examples}}} contain two example script parents for a custom default player and object respectively. Read those for more help with implementation details.
+
+Adding the following line to the bottom of {{{game/settings.py}}} will cause player objects to be parented to the example custom player object.
+
+{{{SCRIPT_DEFAULT_PLAYER = 'examples.custom_basicplayer'}}}
 
 == Adding a script parent == 
 
