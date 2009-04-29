@@ -5,6 +5,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [http://code.google.com/p/evennia/ Evennia Google Group]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
+ * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [UsingMUXAsAStandard Using MUX as a Standard]
  
