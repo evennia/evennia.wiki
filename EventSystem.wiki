@@ -9,7 +9,7 @@ Events are subclasses of {{{src.events.IntervalEvent}}}. This class holds a few 
 
 Once you have created your new event class, start it up by adding it to the global event list with {{{src.schedule.add_event(event)}}}. 
 
-There is an example event in {{{game/gamesrc/events/example.py}}}. Make sure your event is imported from some part of the system which is affected by @reload -- the example is imported from {{{parents/examples/red_button.py}}}. 
+There is an example event in {{{game/gamesrc/events/example.py}}}. Note that the event is only added if the module is somehow called. Easiest is to make sure your event is imported from some part of the system which is affected by @reload -- the example event is imported from {{{parents/examples/red_button.py}}}. 
 
 ==How to tie the event to your object ==
 
