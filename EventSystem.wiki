@@ -17,6 +17,27 @@ What should be in the event's {{{event_function()}}} method? If you look at the 
 
 You could envision expanding this by making generic event types separated by execution interval only -- for example you could have an event call a range of different script parents whose only common characteristic is that they should all be updated at a particular interval.  
 
+==Handling event errors==
+
+Try to make the event classes themselves as simple and robust as possible and leave the complex game code for the script parents only. The event system is run by twisted and if the {{{event_function()}}} called at a particular time fails with a traceback this can cause trouble with the entire server. So once you have made sure {{{event_function()}}} itself is bug-free (it normally need to be only a few lines long), you should also handle any exceptions emerging from the called script parent. Here is an example to do this: 
+
+{{{
+import sys
+#from src.logger import log_errmsg
+
+#[...in event_function()...]
+
+try:
+   obj.scriptlink.myMethod()
+except AttributeError:
+   pass
+except:          
+   obj.get_owner().emit_to(sys.exc_info()[1])            
+   #log_errmsg(sys.exc_info()[1])
+}}}
+
+Here we have previously somehow located an object {{{obj}}} that we want to update by calling its member method {{{myMethod()}}}. The exception handler must handle all errors coming from this call. First we simply drop calls to objects that don't have {{{myMethod}}} -- we assume they don't want to be updated. All other errors are returned to the owner of that object in-game so the bugs can be ironed out. Alternatively you can log the error to the console instead. See {{{gamesrc/events/example.py}}} for seeing this used in a working event. 
+
 == Assorted Notes ==
 
 Since the event system is (currently) not covered by the @reload functionality but must be imported from a command or script-parent module, doing @reload will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. 
