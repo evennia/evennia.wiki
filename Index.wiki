@@ -1,7 +1,8 @@
 = Evennia Documentation =
-The Evennia documentation may be access by selecting any of the categories on the left sidebar. If you are unable to find what you are looking for or have questions, please direct them to our [http://groups.google.com/group/evennia Evennia Community].
+The Evennia documentation may be accessed by selecting any of the categories below or in the left sidebar. If you are unable to find what you are looking for or have other questions, please direct them to our [http://groups.google.com/group/evennia Evennia Community]. Or why not join in to help expanding the documentation yourself! 
 
 == Sections ==
- * If you are looking for instructions on setting up the codebase, see the [GettingStarted Getting Started Guide].
- * If you are a current/prospective admin, or would like more details about the codebase, see the [AdminDocs Administrative Documentation] section.
- * If you are a current/prospective developer, see [DeveloperCentral Developer Central].
+ * The [GettingStarted Getting Started] is a good place to start. This guide helps you with installing and setting up the codebase. 
+ * The [AdminDocs Administrative Documentation] is for current/prospective admins who want to know more about running and maintaining an Evennia game once it is in place.
+ * The [BuilderDoc Builder Docs] section contains (currently basic) instructions for starting to build a game world using Evennia. 
+ * The [DeveloperCentral Developer Central] covers implementation details and instructions of interest for current and prospective Evennia developers as well as game-world coders.
