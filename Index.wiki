@@ -4,5 +4,5 @@ The Evennia documentation may be accessed by selecting any of the categories bel
 == Sections ==
  * The [GettingStarted Getting Started] is a good place to start. This guide helps you with installing and setting up the codebase. 
  * The [AdminDocs Administrative Documentation] is for current/prospective admins who want to know more about running and maintaining an Evennia game once it is in place.
- * The [BuilderDoc Builder Docs] section contains (currently basic) instructions for starting to build a game world using Evennia. 
+ * The [BuilderDocs Builder Docs] section contains (currently basic) instructions for starting to build a game world using Evennia. 
  * The [DeveloperCentral Developer Central] covers implementation details and instructions of interest for current and prospective Evennia developers as well as game-world coders.
