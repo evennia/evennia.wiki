@@ -20,6 +20,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
 
 == Tools ==
  * [http://svnbook.red-bean.com/ Subversion Manual]
+ * [http://www.stack.nl/~dimitri/doxygen/ Doxygen] (build auto-docs)
 
 == Python Info ==
  * [http://groups.google.com/ Python Website]
