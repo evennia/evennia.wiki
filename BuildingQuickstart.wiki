@@ -1,42 +1,77 @@
-#summary A quick-start guide to in-game building.
+_A quick-start guide to in-game building in Evennia._
 
 = Building Quick-start =
 
-Create a room called 'house':
+<wiki:toc max_depth="3" />
 
-`> @dig house`
+Building your world in Evennia follows a style similar to that of MUX, so they should be familiar if you used any such code base before.  
+Use `help <command>` for learning more about each command and their detailed options. 
 
-From within Limbo (or wherever), create an exit to the 'house' room:
+== Creating objects == 
 
-`> @open heavydoor = <house dbref #>`
+Basic objects can be anything -- swords, flowers and non-player characters. They are created using the `@create` command: 
 
-Follow the heavydoor exit to your 'house' or @teleport to it:
+`> @create box`
 
-`> heavydoor`
+This created a new 'box' (an object of type THING) in your inventory. Use the command `inventory` (or `i`) to see it. 
+
+`> drop box`
+
+Hey presto - there it is on the ground, in all its normality. 
+
+`> examine box`
+
+This will show some details about the box (you can normally just write `ex` as a short for `examine`). You should see that the box has a 'dbref' (database reference number), something like #3 or higher. Let's add some flavor. 
+
+`@describe #3 = This is a very nice and normal box`
+
+Try to `look` at the box to see the description. 
+
+There is only so much fun you can do with the box at this point, but by using Evennia's [ScriptParent Script Parent] system you could expand it and other items to be as complex and interactive as you want. 
+
+== Creating a room called 'house' ==
+
+The main command for shaping the game world is `@dig`. If you for example are standing in Limbo, you can in one go dig a route 'north' to your new house location like this: 
+
+`> @dig house = north,south`
+
+This will create a new room named 'house'. It will also directly create an exit from your current location named 'north' and a corresponding exit named 'south' in the house room leading back to Limbo. Exits can have any name and need not be named after compass directions - we could have used door, entrance, northern-path or whatever. 
+
+You do not _have_ to supply exits when `dig`ging rooms; you can add exits from anywhere at any time using the `open` command: 
+
+`> @open north = <house dbref #>`
+
+Follow the north exit to your 'house' or @teleport to it:
+
+`> north`
 
 or:
 
 `> @teleport <house dbref #>`
 
-Open an exit back to Limbo:
+To manually open an exit back to Limbo (if you didn't use the expanded `@dig` command):
 
 `> @open door = <limbo dbref #>`
 
 Substitute the <dbref #> strings for the database reference number of
-each object (pound sign included). For example, #1, #2, #3. These
-numbers are visible via the 'examine' command, `@find`, and I think in
+each object (pound sign included, for example #1, #2, #3). These
+numbers are visible via the 'examine' command, `@find`, and in
 the room name for privileged users.
 
-To find something, `@find <name>` will return a list of dbrefs that have
-a similar name.
+== Finding and manipulating existing objects ==
 
-To teleport something somewhere, `@teleport <object dbref> =
-<destination dbref>`
+To re-point an exit at another room or object, you can use 
 
-To destroy something, `@destroy <object>`
+`> @link <exit dbref> = <new_target dbref>`
 
-To point an exit at another room or object, `@link <exit dbref> =
-<target dbref>`
+To find something, use 
 
-These are all MUX/MUSH-style commands and will be familiar if you've
-used those codebases or something similar.
+`> @find <name>` .
+
+This will return a list of dbrefs that have a similar name. 
+
+To teleport something somewhere, one uses 
+
+`> @teleport <object dbref> = <destination dbref>`
+
+To destroy something, use `@destroy <object>`. You can destroy many objects in one go by giving a comma-separated list of objects to the command. Note that `@destroy`ing an object does not immediately erase it - rather it is marked for deletion next time Evennia cleans up the database. Until that happens (which can vary) you can still recover the object using the `@recover` command.  
