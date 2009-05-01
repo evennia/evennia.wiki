@@ -10,7 +10,6 @@ All objects in Evennia inherit from one of two base parent types depending on if
 If you want to change the default (say you want all your players to start with attributes for a combat system, or all your things to have some special description), you should not edit the files in {{{base}}}. Instead create a new file in the {{{parents}}} directory and inherit from the stock classes in {{{base}}}. Next set/change the {{{SCRIPT_DEFAULT_OBJECT}}} and/or {{{SCRIPT_DEFAULT_PLAYER}}} in {{{game/settings.py}}} to point to your new scripts. 
 
 {{{/parents/examples}}} contain two example script parents for a custom default player and object respectively. To try e.g. the {{{custom_basicplayer.py}}} script parent, you would edit {{{game/settings.py}}} with the line 
-
 {{{SCRIPT_DEFAULT_PLAYER = 'examples.custom_basicplayer'}}}
 
 Read the examples for more help with implementation details.
@@ -39,9 +38,9 @@ To show the difference, consider that there are many built-in methods defined di
 
 That is the familiar bog-standard Python way to access an object's methods. But if you want to access the class methods of the _script parent this object is a child of_, you need to step through the _scriptlink_ to get it, like so: 
 
-{{{object.scriptlink.the_script_parent_custom_function()}}}
+{{{value = object.scriptlink.the_script_parent_custom_function()}}}
 
-From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using {{{self.scripted_object}}}.
+(From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using {{{self.scripted_object)}}}.
 
 == Assorted Notes ==
 
@@ -55,7 +54,7 @@ When you apply attributes you don't want to do it on the script parent itself, b
 
 and get them back with 
 
-value = {{{scripted_obj.get_attribute_value(attr)}}}. 
+{{{value = scripted_obj.get_attribute_value(attr)}}}. 
 
 Don't be tempted to do things like {{{scripted_obj.attribute = value}}} ... it will not work well. Use the access functions.  
 
