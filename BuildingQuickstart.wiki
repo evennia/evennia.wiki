@@ -4,7 +4,8 @@ _A quick-start guide to in-game building in Evennia._
 
 <wiki:toc max_depth="3" />
 
-Building your world in Evennia follows a style similar to that of MUX, so they should be familiar if you used any such code base before.  
+
+Building your world in Evennia follows a style similar to that of MUX, so the commands should be familiar if you used any such code bases before.  
 Use `help <command>` for learning more about each command and their detailed options. 
 
 == Creating objects == 
