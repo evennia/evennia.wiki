@@ -1,7 +1,7 @@
 #summary Introduction to and configuration for IMC2.
 
 = IMC2 =
-Intermud Communications (IMC) is a protocol that allows individual games to connect to a remote server for the purpose of IRC-like communication with other games. By connecting your MUD to IMC, you and your admins/players will be able to communicate with the other members of the community on the network.
+Intermud Communications (IMC) is a protocol that allows individual games to connect to a remote server for the purpose of IRC-like communication with other games. By connecting your MUD to IMC, you and your admins/players will be able to communicate with the other members of the community on the network. Note that you can use IMC2 also if your Evennia install is only running locally on your computer! All you need is an internet connection.
 
 <wiki:toc max_depth="3" />
 
@@ -31,7 +31,7 @@ Once you are configured, stop and start your game and you will see IMC2 connecti
 Our implementation of IMC2 is unique in that it is seamlessly bound with the rest of the comm system. In-game channels are simply mapped to remote IMC channels. This means that you get all of the features of the local comm system for remote IMC channels as well (channel history, permissions-based channel entry, etc.)
 
 === Setting up Channel Bindings ===
-First of all, use the *imcchanlist* to look at all of the remote channels, which server they're on, who owns them, what permissions you need in order to join them, and whether the channel is open or private. Of particular importance, pay attention to which server the channel is on (Server01 or Server02 on MudBytes), and what the IMC channel name is.
+First of all, use the *imcchanlist* to look at all of the remote channels, which server they're on, who owns them, what permissions you need in order to join them, and whether the channel is open or private. Of particular importance, pay attention to which server the channel is on (Server01 or Server02 on !MudBytes), and what the IMC channel name is.
 
 After figuring out which channels you want to connect to, create an equivalent local channel. They need not be named the same as the remote channel. In our example, we'll set up the *ievennia* channel.
 {{{
@@ -45,7 +45,7 @@ You join ievennia, with an alias of ie.
 }}}
 At this point, the only thing missing is the mapping between IMC and your game. Presently, the only way to create channel mappings is through the web-based admin interface. If you do not have your game web-enabled through a standard web server, you may simply use evennia/game/manage.py's `runserver` command to fire one up briefly to set the mappings on. If you're on a different machine than your game, make sure you specify the IP address of your server as an argument to `runserver` or you will be unable to connect to it.
 
-Once in the admin interface, look under the IMC2 section at the IMC2 Channel Mappings. From there, you'll want to hit 'add'. Select your 'ievennia' channel as the local channel, enter Server01 as the server, and ievennia as the IMC2 channel name (both IMC server name and channel name are case-sensitive).
+Once in the admin interface, look under the IMC2 section at the IMC2 Channel Mappings. From there, you'll want to hit 'add'. Select your 'ievennia' channel as the local channel, enter 'Server01' as the server, and 'ievennia' as the IMC2 channel name (both IMC server name and channel name are case-sensitive).
 
 You should now be mapped and ready to go. You may already be seeing chatter over your newly mapped channel. If not, go on ahead and say hello:
 {{{
