@@ -1,0 +1,31 @@
+#summary Introduction to and configuration for IMC2.
+
+= IMC2 =
+Intermud Communications (IMC) is a protocol that allows individual games to connect to a remote server for the purpose of IRC-like communication with other games. By connecting your MUD to IMC, you and your admins/players will be able to communicate with the other members of the community on the network.
+
+== Configuring IMC ==
+To configure IMC, you'll want to open up `evennia/src/config_defaults.py` and `evennia/game/settings.py`. Since `settings.py` is used to override directives in `config_defaults.py`, you'll want to paste the `IMC2_` variables from `config_defaults.py` into your `settings.py` file to modify them there.
+
+We suggest the [http://www.mudbytes.net/intermud MudBytes IMC2 network]. Joining this network is as simple as modifying a few variables and re-starting your game. Here is an example configuration for MudBytes IMC (you will need to change `IMC2_MUDNAME`, `IMC2_CLIENT_PW`, and `IMC2_SERVER_PW`:
+{{{
+# Make sure this is True in your settings.py.
+IMC2_ENABLED = True
+# The hostname/ip address of your IMC2 server of choice.
+IMC2_SERVER_ADDRESS = 'server02.mudbytes.net'
+# The port to connect to on your IMC2 server.
+IMC2_SERVER_PORT = 9000
+# This is your game's IMC2 name.
+IMC2_MUDNAME = 'YourMUDName'
+# Your IMC2 client-side password. Used to authenticate with your network.
+IMC2_CLIENT_PW = 'a82jdkla'
+# Your IMC2 server-side password. Used to verify your network's identity.
+IMC2_SERVER_PW = 'd9390zla'
+}}}
+Of particular importance, make *sure* you enter a valid `IMC2_MUDNAME`. This must be a short alphanumeric string with no spaces, and will be what other games refer to you as.
+
+Once you are configured, stop and start your game and you will see IMC2 connection info over the `MUDInfo` channel in-game.
+
+== Channel Bindings ==
+Our implementation of IMC2 is unique in that it is seamlessly bound with the rest of the comm system. In-game channels are simply mapped to remote IMC channels. This means that you get all of the features of the local comm system for remote IMC channels as well (channel history, permissions-based channel entry, etc.)
+
+=== Setting up Channel Bindings ===
