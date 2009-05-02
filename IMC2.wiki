@@ -3,6 +3,8 @@
 = IMC2 =
 Intermud Communications (IMC) is a protocol that allows individual games to connect to a remote server for the purpose of IRC-like communication with other games. By connecting your MUD to IMC, you and your admins/players will be able to communicate with the other members of the community on the network.
 
+<wiki:toc max_depth="3" />
+
 == Configuring IMC ==
 To configure IMC, you'll want to open up `evennia/src/config_defaults.py` and `evennia/game/settings.py`. Since `settings.py` is used to override directives in `config_defaults.py`, you'll want to paste the `IMC2_` variables from `config_defaults.py` into your `settings.py` file to modify them there.
 
