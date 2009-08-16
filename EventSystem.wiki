@@ -13,30 +13,32 @@ There is an example event in {{{game/gamesrc/events/example.py}}}. Note that the
 
 ==How to tie the event to your object ==
 
-What should be in the event's {{{event_function()}}} method? If you look at the example, you find that all event_function actually does is perform an object search for all objects having the particular [ScriptParent script parent] we want to affect. It then proceeds to call a special method in all such objects. The script parent itself handles all the "game stuff", the event simply cranks the wheels at regular intervals. 
+What should be in the event's {{{event_function()}}} method? If you look at the example, you find that all event_function actually does is perform an object search for all objects having the particular [ScriptParent script parent] we want to affect. It then proceeds to call a custom method in all such objects. The script parent itself handles all the "game stuff", the event simply cranks the wheels at regular intervals. 
 
 You could envision expanding this by making generic event types separated by execution interval only -- for example you could have an event call a range of different script parents whose only common characteristic is that they should all be updated at a particular interval.  
 
 ==Handling event errors==
 
-Try to make the event classes themselves as simple and robust as possible and leave the complex game code for the script parents only. The event system is run by twisted and if the {{{event_function()}}} called at a particular time fails with a traceback this can cause trouble with the entire server. So once you have made sure {{{event_function()}}} itself is bug-free (it normally need to be only a few lines long), you should also handle any exceptions emerging from the called script parent. Here is an example to do this: 
+Try to make the event classes themselves as simple and robust as possible and leave the complex game code for the script parents only. The event system is run by twisted and if the {{{event_function()}}} called at a particular time fails with a traceback this can cause trouble (this is still work in progress). So once you have made sure {{{event_function()}}} itself is bug-free (it normally need to be only a few lines long), you should also handle any exceptions emerging from the called script parent. Here is an example to do this: 
 
 {{{
 import sys
-#from src.logger import log_errmsg
+from src.logger import log_errmsg
 
-#[...in event_function()...]
+#[...]
 
-try:
-   obj.scriptlink.myMethod()
-except AttributeError:
-   pass
-except:          
-   obj.get_owner().emit_to(sys.exc_info()[1])            
-   #log_errmsg(sys.exc_info()[1])
+def event_function(self):    
+
+   #[... before here we somehow obtain the obj.]
+
+   try:
+      obj.scriptlink.myMethod()
+   except:          
+      obj.get_owner().emit_to(sys.exc_info()[1])            
+      log_errmsg(sys.exc_info()[1])
 }}}
 
-Here we have previously somehow located an object {{{obj}}} that we want to update by calling its member method {{{myMethod()}}}. The exception handler must handle all errors coming from this call. First we simply drop calls to objects that don't have {{{myMethod}}} -- we assume they don't want to be updated. All other errors are returned to the owner of that object in-game so the bugs can be ironed out. Alternatively you can log the error to the console instead. See {{{gamesrc/events/example.py}}} for seeing this used in a working event. 
+In the event_function we have previously somehow located an object {{{obj}}} that we want to update by calling its member method {{{myMethod()}}}. The exception handler must handle all errors coming from this call. Since any calling errors here should be considered a bug, we log the error. Here we also send a message to to owner of the object in-game, should probably be turned off in a production environment. See {{{gamesrc/events/example.py}}} for an example of this system used in a working event. 
 
 == Assorted Notes ==
 
