@@ -26,19 +26,19 @@ As an example of using a script parent, check out the {{{red button.py}}} parent
 drop button 
 }}}
 
-(You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals.
+(You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals until the bulb burns out.
 
 ==Script Parents vs Script links ==
 
-This can be a source of confusion when reading the source. A _script parent_ is the actual module containing a re-definition of an object/player. It's usually located under  gamesrc/parents. A _script link_ is a transparent interface that allows external functions to access an object's script parent (possibly) without knowing what that parent is. 
+This can be a source of confusion when reading the source. A _script parent_ is the actual module containing a re-definition of an object/player. It's usually located under  `gamesrc/parents`. A _script link_ is a transparent interface that allows external functions to access an object's script parent, maybe without even knowing what that parent is. 
 
 To show the difference, consider that there are many built-in methods defined directly on an object. For example Attributes are accessed through {{{get_attribute_value}}} which is defined on the object itself: 
 
 {{{value = object.get_attribute_value(attr)}}}
 
-That is the familiar bog-standard Python way to access an object's methods. But if you want to access the class methods of the _script parent this object is a child of_, you need to step through the _scriptlink_ to get it, like so: 
+That is the familiar bog-standard Python way to access an object's methods. But if you want to access the class methods of the _script parent_ this object is a _child_ of, you need to step through the _scriptlink_ to get it, like so: 
 
-{{{value = object.scriptlink.the_script_parent_custom_function()}}}
+{{{value = object.scriptlink.the_script_parent's_custom_function()}}}
 
 (From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using {{{self.scripted_object)}}}.
 
@@ -56,6 +56,6 @@ and get them back with
 
 {{{value = scripted_obj.get_attribute_value(attr)}}}. 
 
-Don't be tempted to do things like {{{scripted_obj.attribute = value}}} ... it will not work well. Use the access functions.  
+Don't be tempted to do things like {{{scripted_obj.attribute = value}}} ... it will not work well (it will not save in the database, for one thing). Use the access functions.  
 
 Check out the examples, they contain templates for all useful functions. They are there to be used. 
