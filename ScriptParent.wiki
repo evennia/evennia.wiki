@@ -19,14 +19,14 @@ Read the examples for more help with implementation details.
 New script parents are by default placed under {{{game/gamesrc/parents}}}. You can change
 this location in settings.py using the {{{SCRIPT_IMPORT_PATH}}} variable. 
 
-As an example of using a script parent, check out the {{{red button.py}}} parent in parents/examples. It is a custom object with some extra commands and attributes on it.  To try out the red button parent, enter your Evennia mud and give the command
+As an example of using a script parent, check out the {{{red button.py}}} parent in parents/examples. It is a custom object with some extra commands and attributes on it.  To try out the `red button` parent, enter your Evennia mud and give the command
 
 {{{
-@create button=examples.red_button
+@create button:examples.red_button
 drop button 
 }}}
 
-(You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals until the bulb burns out.
+Note (You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals until the bulb burns out.
 
 ==Script Parents vs Script links ==
 
