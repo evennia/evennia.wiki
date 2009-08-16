@@ -7,22 +7,35 @@ One could also imagine using them to let a player for example enter a special "c
 
 ==Setting up a state==
 
-Each player can be in only one state at a time. The normal mode is to have no state at all. You manipulate a player's state using the `playerobj.set_state(state_name)`, `get_state()` and `clear_state()` functions. 
+Each player can be in only one state at a time. The normal mode is to have no state at all. You manipulate a player's state using the `playerobj.set_state(state_name)`, `get_state()` and `clear_state()` functions.
 
 Giving a player a state using `set_state()` does not do anything in itself. You must also create new command definitions somewhere under `src/gamesrc/` (most often under `commands`), and tie them to the state. 
 
-The state commands are added in a very similar way to normal commands as described on the  [http://code.google.com/p/evennia/wiki/CommandSystem Command System] page. The main difference is that instad of importing `src.cmdtable.GLOBAL_CMD_TABLE` and add commands to it, you import `src.statetable.GLOBAL_STATE_TABLE` . 
-You then add commands to this table using an `add_command(...)` function that is very similar to the cmdtable one, except you must also set the state to which the command is to belong to. From now on, when `set_state(statename)` shifts the player into a certain state, only those commands you have added to the state will be available to them.    
+The state commands are added in a very similar way to normal commands as described on the  [http://code.google.com/p/evennia/wiki/CommandSystem Command System] page. The main difference is that instad of importing `src.cmdtable.GLOBAL_CMD_TABLE` and add commands to it, you import `src.statetable.GLOBAL_STATE_TABLE`. 
+
+You must first set up the state using the GLOBAL_STATE_TABLE.add_state() function. This allows you to customize the state in several ways, see its documentation in `src/statetable.py`.
+Once the state has been added to GLOBAL_STATE_TABLE you can add commands to this state using an `add_command(...)` function that is very similar to the one described in [CommandSystem above], except you must also set the state to which the command is to belong to. 
+From now on, when `set_state(statename)` shifts the player into a certain state, only those commands you have added to the state will be available to them.    
 
 `src/commands/examples/state_example.py` shows all the basics of how to use the State system by setting up a simple menu. 
 
-==Default state commands ===
+==Default state commands ==
 
-A new state is created when `GLOBAL_STATE_TABLE.add_command('state_name', ...)` is called with a state_name that did not exist before. 
+A new state is created when `GLOBAL_STATE_TABLE.add_state('state_name', ...)` is called. 
 
-By default two functions are available in all states - `@exit` and `help`. `@exit` allows the player to leave the state at any time and go back to normal operation. `help` calls a local help system that only contains the help files for the commands in this state -- they are not a part of the normal help index. The help system for States use the same auto_help functionality that all commands use (it takes the __doc__ strings of each command definition). You can also use markup (see the [http://code.google.com/p/evennia/wiki/CommandSystem Command System] page for more info). 
+By setting the correct flag in add_state(), you can add a special helper command called `@exit` to  your state. This quits the state right away and is good for testing and making sure players don't get stuck. The system also always tries to include a `help` command of some variant. 
 
-If you don't want these helper commands to be added to your state, set `auto_help=False` and/or `exit_command=False` in your `add_command()` call. 
+==On the State help system ===
+
+There are basically two variants of a state, as far as help files are concerned - those states that include global commands in it, and those that don't.
+
+If you include _any_ global commands in your state (by setting the flag `global_cmds` to anything but None in the args to `add_state()`), the state will automatically use the normal help system of Evennia. The normal `help` command is imported automatically. This is usually what you want; a player might get frustrated if they cannot look up the help at any time.
+
+Whenever you add new commands to your state you have the option of turning on `auto_help`. This is very useful and in fact the only supported way to add documentation to state-only commands. Another very useful feature of the State system is to override global commands. But whereas the commands themselves will not be overwritten, even if they have the same name, the help file for them _will_ ... This is something to remember when mixing state commands with global commands; If you want to keep your normal docs intact, either try to make the state-command's names unique, or avoid setting the `auto_help` flag on those commands whose names clash with a global command.
+
+
+When _no_ global commands are imported, the State system tries to isolate itself as much as possible from the rest of the game commands. It even sets up its own help mechanism that is not a part of the normal help index. This means you don't have to worry about name clashes or overwriting help files, you have your own little game in the game. 
+This "local" help system can only be updated by using the auto_help functionality (it also supports markup (see the [http://code.google.com/p/evennia/wiki/CommandSystem Command System] page for more info). If you don't want to use auto_help it is probably a good idea to make your own `help` command and have it display a page with the relevant info. 
 
 == Example: Creating a simple text editor using the State system ==
 
@@ -42,6 +55,7 @@ What shall the editor do? We want to call it with, say `@edit obj=attribute`. An
    * A save function. This saves _buffer_ to the _target_ attribute.
    * A help command that prints help for all editor commands on one page. This gives a better overview than letting the auto-help system create a separate help entry for each command.   
    * An exit function that deletes all temporary attributes and clears the state.   
-  # Add all these commands to the 'editor' state by `GLOBAL_STATE_TABLE.add_command('editor',...)`. Pick short command names, there is no risk of confusion with other commands while we are in the state. Make sure to set `auto_help` and `exit_command` to `False` since we are defining those commands ourselves. 
+  # Create a new 'editor' state by calling GLOBAL_STATE_TABLE.add_state('editor').
+  # Add all the state-only commands to the 'editor' state by `GLOBAL_STATE_TABLE.add_command('editor',...)`. Pick short command names, there is no risk of confusion with other commands while we are in the state. Make sure to set `auto_help` and `exit_command` to `False` since we are defining those commands ourselves. 
   
 Use @reload/commands (and fix the bugs ;-) ) and you have a basic text editor! Of course you should add more useful things to it, like formatting and replacing text etc.
