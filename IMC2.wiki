@@ -70,5 +70,10 @@ Once in the admin interface, look under the IMC2 section at the IMC2 Channel Map
 
 
 == FAQ ==
-=== My IMC2 service has encountered an error or has been disconnected. How do I reconnect it? ===
+*My IMC2 service has encountered an error or has been disconnected. How do I reconnect it?*
+
 You may simply run @service/start IMC2 as a user with process management permissions.
+
+*I also have IRC configured and want IRC users to be able to talk to my IMC-connected ones.*
+
+This is easy - just map your IMC channel to the same evennia channel IRC maps to. The process is described in more detail [IRC here].
