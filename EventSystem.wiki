@@ -24,21 +24,32 @@ Try to make the event classes themselves as simple and robust as possible and le
 {{{
 import sys
 from src.logger import log_errmsg
+from src.events import IntervalEvent}
 
 #[...]
+class MyEvent(IntervalEvent):
 
-def event_function(self):    
+    #[self.interval is set to some time in seconds] 
 
-   #[... before here we somehow obtain the obj.]
+    #[...]
+
+    def event_function(self):    
+        # called every self.interval seconds.
+
+        #[... we somehow obtain the obj to update.]
 
    try:
-      obj.scriptlink.myMethod()
+       obj.scriptlink.myMethod()
    except:          
-      obj.get_owner().emit_to(sys.exc_info()[1])            
-      log_errmsg(sys.exc_info()[1])
+       obj.get_owner().emit_to(sys.exc_info()[1])            
+       log_errmsg(sys.exc_info()[1])
 }}}
 
-In the event_function we have previously somehow located an object {{{obj}}} that we want to update by calling its member method {{{myMethod()}}}. The exception handler must handle all errors coming from this call. Since any calling errors here should be considered a bug, we log the error. Here we also send a message to to owner of the object in-game, should probably be turned off in a production environment. See {{{gamesrc/events/example.py}}} for an example of this system used in a working event. 
+In the event_function we have previously somehow located an object {{{obj}}} that we want to update. In the example, this is done by searching for all objects with a particular script parent. The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
+
+The exception handler _must_ handle all tracebacks coming from this call or the event system will be confused. Here we consider all tracebacks as bugs and log the extracted tracback information to the Evennia logger. For easy debugging we also send a message to to owner of the object in-game. It should probably be turned off in a production environment. 
+
+See {{{gamesrc/events/example.py}}} for an example of this system used in a working event. 
 
 == Assorted Notes ==
 
