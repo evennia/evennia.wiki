@@ -48,7 +48,7 @@ What shall the editor do? We want to call it with, say `@edit obj=attribute`. An
   # Decide on a names of temporary _buffer_ and _target_ attributes. These we will create and store on the calling player while they are in the editor. These attributes will hold the text while we work with it, as well as the target object/attribute we are editing.
   # Next you must write an 'entry' function (this would be the @edit command mentioned above). Apart from permission checks etc, the main purpose of this function is to shift the player into the 'editor' state by a call to `set_state('editor')`on the player object. If the attribute already exists, it can also be a good idea to copy its old value into _buffer_ to have something to start with.  
   # add the entry function to `GLOBAL_CMD_TABLE` as seen in the examples. 
-  # Now create a set of editor-only command definitions. Operations on _buffer_ are generally done by first loading it with `playerobj.get_attribute_value(`_buffer_`)`, changing the text somehow, and then saving it back to the player object with `set_attribute(`_buffer_`)`. Some examples of editor-only commands: 
+  # Now code a few editor-only command definitions in `editor.py`. Operations on _buffer_ are done by first loading it with `playerobj.get_attribute_value(`_buffer_`)`, changing the text somehow, and then saving it back to the player object with `set_attribute(`_buffer_`)`. Some examples of editor-only commands: 
    * A list function that just loads and displays the contents of _buffer_.
    * An insert function that loads _buffer_ to add text to it.
    * A clear _buffer_ function.
@@ -56,6 +56,6 @@ What shall the editor do? We want to call it with, say `@edit obj=attribute`. An
    * A help command that prints help for all editor commands on one page. This gives a better overview than letting the auto-help system create a separate help entry for each command.   
    * An exit function that deletes all temporary attributes and clears the state.   
   # Create a new 'editor' state by calling GLOBAL_STATE_TABLE.add_state('editor').
-  # Add all the state-only commands to the 'editor' state by `GLOBAL_STATE_TABLE.add_command('editor',...)`. Pick short command names, there is no risk of confusion with other commands while we are in the state. Make sure to set `auto_help` and `exit_command` to `False` since we are defining those commands ourselves. 
+  # Add all the state-only commands to the 'editor' state by `GLOBAL_STATE_TABLE.add_command('editor',funcname,...)`. Pick short command names for the editor, there is no risk of confusion with other commands while we are in the editor state. Make sure to set `auto_help` and `exit_command` to `False` since we are defining those commands ourselves. 
   
 Use @reload/commands (and fix the bugs ;-) ) and you have a basic text editor! Of course you should add more useful things to it, like formatting and replacing text etc.
