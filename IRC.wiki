@@ -1,4 +1,4 @@
-#summary One-sentence summary of this page.
+#summary Configuring IRC connectivity
 
 = IRC =
 
@@ -60,3 +60,20 @@ Write `Hello!` in your IRC client window and it will appear in your normal chann
 {{{ 
 [ircevennia]Anna@#evennia: Hello!
 }}}
+
+== Using with IMC ==
+
+If you have also configured IMC (as seen [IMC2 here]) you can allow IMC and IRC users to chat to each other by mapping both protocols to the same Evennia channel. Let's create a new channel *chatall* from scratch for this and join it. 
+{{{
+@ccreate chatall
+addcom ch=chatall
+}}}
+Now map the IMC channel to your new channel. We assume the IMC channel we want is called *ievennia*.
+{{{
+@imc2chan ievennia chatall
+}}}
+Next map the IRC channel to the same local channel.
+{{{
+@irc2chan chatall
+}}}
+All users should now be able to chat with each other on the *chatall* channel. You can of course also map the IRC/IMC channel to an existing channel. 
