@@ -76,4 +76,4 @@ You may simply run @service/start IMC2 as a user with process management permiss
 
 *I also have IRC configured and want IRC users to be able to talk to my IMC-connected ones.*
 
-This is easy - just map your IMC channel to the same evennia channel(s) IRC maps to. The process is described in more detail [IRC here].
+This is easy - just bind your IMC channel to the same evennia channel(s) IRC binds to. The process is described in more detail [IRC here].
