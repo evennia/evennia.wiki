@@ -45,7 +45,7 @@ class MyEvent(IntervalEvent):
        log_errmsg(sys.exc_info()[1])
 }}}
 
-In the event_function we have previously somehow located an object {{{obj}}} that we want to update. In the example, this is done by searching for all objects with a particular script parent. The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
+In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
 
 The exception handler _must_ handle all tracebacks coming from this call or the event system will be confused. Here we consider all tracebacks as bugs and log the extracted tracback information to the Evennia logger. For easy debugging we also send a message to to owner of the object in-game. It should probably be turned off in a production environment. 
 
