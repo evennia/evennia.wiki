@@ -45,9 +45,9 @@ You join ievennia, with an alias of ie.
 }}}
 At this point, the only thing missing is the mapping between IMC and your game. 
 {{{
-@imc2chan ievennia ievennia
+@imc2chan Server01:ievennia ievennia
 }}}
-Here we tied the IMC channel named ievennia (first argument) to the local channel with the same name (second argument). 
+Here we tied the IMC channel named ievennia on Server01 (first argument) to the local channel with the same name (second argument). 
 
 You should now be mapped and ready to go. You may already be seeing chatter over your newly mapped channel. If not, go on ahead and say hello:
 {{{
