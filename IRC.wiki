@@ -43,9 +43,9 @@ You join ievennia, with an alias of ic.
 }}}
 At this point, the only thing missing is the mapping between the IRC channel and ircevennia. 
 {{{
-@irc2chan ircevennia
+@irc2chan #myIRCchannel ircevennia
 }}}
-Here we bound the IRC channel (the one we defined in the settings.py file) to the channel ircevennia.  
+Here we bound the IRC channel #myIRCchannel (put the name you defined in the settings.py file here) to the channel ircevennia.  
 
 You should now be mapped and ready to go. Try it out:
 {{{
@@ -68,12 +68,12 @@ If you have also configured IMC (as seen [IMC2 here]) you can allow IMC and IRC 
 @ccreate chatall
 addcom ch=chatall
 }}}
-Now bind the IMC channel to your new channel. We assume the IMC channel we want is called *ievennia*.
+Now bind the IMC channel to your new channel. We assume the IMC channel we want is called *ievennia* and is on Server01 on the mudbytes network (use *imcchanlist* to find IMC channels).
 {{{
-@imc2chan ievennia chatall
+@imc2chan Server01:ievennia chatall
 }}}
 Next bind the IRC channel to the same local channel.
 {{{
-@irc2chan chatall
+@irc2chan #myIRCchannel chatall
 }}}
 All users should now be able to chat with each other on the *chatall* channel. You can of course also bind the IRC/IMC channels to an existing channel. 
