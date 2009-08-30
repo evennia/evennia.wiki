@@ -15,6 +15,9 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [StateSystem State System]
  * [EventSystem Event System]
 
+== Evennia Tips & Tricks ==
+ * [UsefulFunctions Useful functions for development]
+
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]
  * [http://twistedmatrix.com/ Twisted]
