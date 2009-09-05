@@ -1,5 +1,8 @@
 = Builder Documentation =
 This section contains information that is generally only useful to world builders. Evennia's in-game building an administration commands model that of most Tiny-derived codebases (MUX, TinyMUX, PennMUSH, RhostMUSH, etc).
 
-== Doc Index ==
+== Building basics ==
  * [BuildingQuickstart Building Quick-start]
+
+== World creation ==
+ * [BatchProcessing Batch-processing build commands]
