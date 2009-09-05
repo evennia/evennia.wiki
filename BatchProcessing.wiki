@@ -2,7 +2,7 @@
 
 = Introduction =
 
-Building a game world is a lot of work, especially when starting out. All rooms should be created, descriptions have to be written, objects/quests etc must be planned out to make sense. You can do all this online of course, through your chosen MUD client or other online connection. But often some things, like long texts, are easier to write in a real text editor with all the facilities they offer. 
+Building a game world is a lot of work, especially when starting out. All rooms should be created, descriptions have to be written, objects must be created and placed in their proper places. You can do all this online of course, through your chosen MUD client or other online connection. But often some things, like long texts, are easier to write in a real text editor with all the facilities they offer. 
 
 Evennia's _batch processor_ allows you, as a game admin, to build your game offline in a special text file and then read it all into Evennia in one go.
 
