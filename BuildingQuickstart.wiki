@@ -24,7 +24,7 @@ Hey presto - there it is on the ground, in all its normality.
 
 This will show some details about the box (you can normally just write `ex` as a short for `examine`). Let's add some flavor. 
 
-`@describe box = This is a very nice and normal box`
+`> @describe box = This is a very nice and normal box`
 
 You should see that the box has a 'dbref' (database reference number), something like #3 or higher. You can also use this to refer to the box of you want. 
 
