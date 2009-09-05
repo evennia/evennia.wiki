@@ -4,7 +4,7 @@
 
 Building a game world is a lot of work, especially when starting out. All rooms should be created, descriptions have to be written, objects/quests etc must be planned out to make sense. You can do all this online of course, through your chosen MUD client or other online connection. But often some things, like long texts, are easier to write in a real text editor with all the facilities they offer. 
 
-Evennia's _batch processor_ allows you, as a game admin, to build your game offline in a special text file and then read it all into Evennia in one go. 
+Evennia's _batch processor_ allows you, as a game admin, to build your game offline in a special text file and then read it all into Evennia in one go.
 
 <wiki:toc max_depth="3" />
 
@@ -12,15 +12,17 @@ Evennia's _batch processor_ allows you, as a game admin, to build your game offl
 
 The batch processor is invoked by 
 {{{
-@batchprocess my_filename.ev
+@batchprocess my_batchile.ev
 }}}
-Where `my_filename.ev` (or `.txt` or whatever plain-text format you want) is the _batch file_ you have previously created. This command will run the batch file from beginning to end in one go. If you use the flag `/interactive` you will enter the processor's interactive mode (see below). 
+Where `my_batchfile.ev` is the _batch file_ you have previously created. This command will run the batch file from beginning to end. Note that _it will not stop if the commands fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use `interactive` mode (see below) to run the file in a more controlled, gradual manner. 
 
 =The batch file= 
 
-The batch file is a simple text file containing Evennia commands, just like you would write them in-game (except you have more freedom with line breaks). All lines beginning with a #-symbol are considered comments. The # has another important function though; it marks the end of the previous command definition. 
+The batch file is a simple plain-text file containing Evennia commands, just like you would write them in-game (except you have more freedom with line breaks). All lines _beginning_ with a #-symbol are considered comments. Comments have another important function -- they mark the _end_ of the previous command definition. So never put two commands directly after one another in the file - separate them with a comment so the second is not considered an argument of the first (using plenty of comments is a good practice anyway).
 
-Below is a shortened version of the example file found in `game/gamesrc/commands/examples/batch_command_example.ev`. Read the inline comments for help on writing the batch file, it's really simple.  
+Extra spaces in a command definition are ignored, so feel free to make your command readable. If you want a line break in texts, leave an empty line. Two empty lines thus means a new paragraph (for commands accepting formatting, that is). 
+
+Below is a version of the example file found in `game/gamesrc/commands/examples/batch_command_example.ev`. Read the inline comments for help on writing the batch file, it's really simple.  
 
 {{{
 #
@@ -31,8 +33,8 @@ Below is a shortened version of the example file found in `game/gamesrc/commands
 
 @create button
 
-# This comment ends input for @create
-# Next command: 
+# (This comment ends input for @create)
+# Next command. Let's create something. 
 
 @set button=desc: 
   This is a large red button. Now and then 
@@ -51,30 +53,41 @@ Below is a shortened version of the example file found in `game/gamesrc/commands
   ... It really begs to be pressed! You 
 know you want to! 
   
-# This ends the @set command. Note that line breaks and extra spaces 
-# in the argument are not considered. A completely empty line 
-# translates to a \n newline in the command; two empty lines will thus
-# create a new paragraph. (note that few commands support it though, you
-# mainly want to use it for descriptions)
-
+# (This ends the @set command). Note that line breaks and extra spaces 
+# in the argument are not considered.
 # Now let's place the button where it belongs (let's say limbo #2 is 
 # the evil lair in our example)
 
 @teleport #2
 
-#... and drop it (remember, this comment ends input to @teleport, so don't
-#forget it!) The very last command in the file needs not be ended with #.
+# (This comments ends the @teleport command.) 
+# Now we drop it so others can see it. 
+# The very last command in the file needs not be ended with #.
 
 drop button
 }}}
 
 To test this, run `@batchprocess` with the full path to this file as argument. A 
-button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use this command. 
+button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use `@batchprocess`. 
 
 =Interactive mode=
 
 Interactive mode allows you to edit and debug as well as run only parts of your batch code. This is useful if you have a large batch file and update only a small part of it -- running the entire file again would be wasteful. Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
 
-Important caveat of Interactive mode: Technically, Interactive mode is an Evennia [StateSystem state]. 
+If you run interactive mode with the example file you will get this outcome:
+{{{
+== 01/04: @create ===== (hh for help) ============================
+}}}
+This indicates that you are on the ´@create´ command, the first out of only four commands in this batch file. It is worth to note that the command has _not_ been actually processed at this point!
 
-(To be continued)
+To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to process the current command -- make sure it worked as planned. 
+
+If there are errors, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun indidual troublesome commands -- in a large batch file this can be very useful. Do note that in many cases, commands depend on the previous ones (e.g. if the `@create` had failed all the other commands would have too).
+
+Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward. The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
+
+== Caveats of Interactive mode ==
+
+Interactive mode is very useful, but there is however one important caveat to remember: Technically, interactive mode is an Evennia [StateSystem state]. And since a player object (like the one you use to call @batchcommand) can only exist in one state at a time, this means that running _commands that change the player's state_ will kick you out of Interactive mode, aborting the batch processing. It won't hurt the system, but you should be aware of it so as to not get confused. 
+
+Easiest is to run state-changing commands from their own file and without the `/interactive` switch. At this time, none of the default commands in Evennia (apart from `@batchprocess`) changes the player state. 
