@@ -22,9 +22,11 @@ Hey presto - there it is on the ground, in all its normality.
 
 `> examine box`
 
-This will show some details about the box (you can normally just write `ex` as a short for `examine`). You should see that the box has a 'dbref' (database reference number), something like #3 or higher. Let's add some flavor. 
+This will show some details about the box (you can normally just write `ex` as a short for `examine`). Let's add some flavor. 
 
-`@describe #3 = This is a very nice and normal box`
+`@describe box = This is a very nice and normal box`
+
+You should see that the box has a 'dbref' (database reference number), something like #3 or higher. You can also use this to refer to the box of you want. 
 
 Try to `look` at the box to see the description. 
 
