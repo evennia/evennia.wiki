@@ -78,7 +78,7 @@ If you run interactive mode with the example file you will get this outcome:
 {{{
 == 01/04: @create ===== (hh for help) ============================
 }}}
-This indicates that you are on the ´@create´ command, the first out of only four commands in this batch file. It is worth to note that the command has _not_ been actually processed at this point!
+This indicates that you are on the `@create` command, the first out of only four commands in this batch file. It is worth to note that the command has _not_ been actually processed at this point!
 
 To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to process the current command -- make sure it worked as planned. 
 
@@ -88,6 +88,6 @@ Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will ju
 
 == Caveats of Interactive mode ==
 
-Interactive mode is very useful, but there is however one important caveat to remember: Technically, interactive mode is an Evennia [StateSystem state]. And since a player object (like the one you use to call @batchcommand) can only exist in one state at a time, this means that running _commands that change the player's state_ will kick you out of Interactive mode, aborting the batch processing. It won't hurt the system, but you should be aware of it so as to not get confused. 
+Interactive mode is very useful, but there is however one important caveat to remember: Technically, interactive mode is an Evennia [StateSystem state]. And since a player object (like the one you use to call `@batchcommand`) can only exist in one state at a time, this means that running _commands that change the player's state_ will kick you out of Interactive mode, aborting the batch processing. It won't hurt the system, but you should be aware of it so as to not get confused. 
 
 Easiest is to run state-changing commands from their own file and without the `/interactive` switch. At this time, none of the default commands in Evennia (apart from `@batchprocess`) changes the player state. 
