@@ -7,7 +7,7 @@ One could also imagine using them to let a player for example enter a special "c
 
 ==Creating a state==
 
-There is no direct way to change a state from inside the MUD. This is a system that is accessed on the coding level, usually from [CommandSystem command definitions], [EventSystem events] or [ScriptParents script parents]. 
+There is no direct way to change a state from inside the MUD. This is a system that is accessed on the coding level, usually from [CommandSystem command definitions], [EventSystem events] or [ScriptParent script parents]. 
 
 Each player can be in only one state at a time. The normal mode is to have no state at all. You manipulate a player's state using the `playerobj.set_state(state_name)`, `get_state()` and `clear_state()` functions.
 
