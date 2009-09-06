@@ -54,7 +54,7 @@ With "global commands" are meant all the normal commands in Evennia, every-day o
 The `global_cmds` and `global_filter` arguments together fine-control the inclusion of global commands.
  * `global_cmds=None` is default. No global commands are included in state. 
  * `global_cmds=all` includes all global commands in the state, no exceptions. You can use `GLOBAL_STATE_TABLE.del_command(statename, cmdname)` to remove individual commands later if you want.  
- * `global_cmds=include` is a filter setting for the `global_filter` argument. The `global filter` is a list of global command names (e.g. `@set`, `look` etc). Only names names in this list will be included. 
+ * `global_cmds=include` is a filter setting for the `global_filter` argument. The `global_filter` is a list of global command names (e.g. `@set`, `look` etc). _Only_ names in this list will be included. 
  * `global_cmds=exclude` is as above, but now all global commands will be included _except_ those listed in `global_filter`. 
 
 ===Other flags===
