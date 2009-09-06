@@ -74,7 +74,7 @@ button will be created, described and dropped in Limbo. All commands will be exe
 
 ==Interactive mode==
 
-Interactive mode allows you to edit and debug as well as run only parts of your batch code. This is useful if you have a large batch file and is only updating a small part of it -- running the entire file again would be wasted. Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
+Interactive mode allows you to edit and debug as well as run only parts of your batch code. This is useful if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time. Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
 
 If you run interactive mode with the example file you will see this:
 {{{
@@ -82,9 +82,9 @@ If you run interactive mode with the example file you will see this:
 }}}
 This shows that you are on the `@create` command, the first out of only four commands in this batch file. It is worth to note that the command has _not_ been actually processed at this point!
 
-To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to process the current command -- make sure it worked as planned. Use `nn` (next) to go o the next command.
+To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to process the current command -- make sure it worked as planned. Use `nn` (next) to go to the next command.
 
-If there are errors, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun indidual troublesome commands -- in a large batch file this can be very useful. Do note that in many cases, commands depend on the previous ones (e.g. if the `@create` had failed all the other commands would have too).
+If there are errors, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun indidual troublesome commands -- as mentioned, in a large batch file this can be very useful. Do note that in many cases, commands depend on the previous ones (e.g. if `@create` had failed the following commands would have had nothing to operate on).
 
 Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward. The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
 
@@ -92,4 +92,4 @@ Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will ju
 
 Interactive mode is very useful, but there is however one important caveat to remember: Technically, interactive mode is implemented as an Evennia [StateSystem State]. And since a player object (like the one you use to call `@batchcommand`) can only exist in one state at a time, this means that running _commands that change the player's state_ will kick you out of Interactive mode, aborting the batch processing. It won't damage the system, but you should be aware of it so as to not get confused. 
 
-Easiest is to run state-changing commands from their own file and without the `/interactive` switch. It should most often not be an issue; at this time, none of the default commands in Evennia (apart from `@batchprocess` itself) changes the player state. 
+Easiest is to run state-changing commands from their own file and without the `/interactive` switch. At this time, none of the default commands in Evennia (apart from `@batchprocess` itself) changes the player state. 
