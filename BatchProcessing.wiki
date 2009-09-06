@@ -1,6 +1,8 @@
 #summary Using the Evennia command batch processor
 
-= Introduction =
+=The Command batch processor =
+
+== Introduction ==
 
 Building a game world is a lot of work, especially when starting out. Rooms should be created, descriptions have to be written, objects must be detailed and placed in their proper places. You can do all this online of course, through your chosen MUD client or other online connection. But often some things, like long texts, are easier to write in a real text editor with all the facilities they offer. 
 
@@ -8,7 +10,7 @@ Evennia's _batch processor_ allows you, as a game admin, to build your game offl
 
 <wiki:toc max_depth="3" />
 
-= Basic Usage = 
+== Basic Usage ==
 
 The batch processor is invoked by 
 {{{
@@ -16,7 +18,7 @@ The batch processor is invoked by
 }}}
 Where `my_batchfile.ev` is the full path to a _batch file_ with Evennia commands that you have previously created. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
 
-=The batch file= 
+==The batch file== 
 
 The batch file is a simple plain-text file containing Evennia commands, just like you would write them in-game (except you have more freedom with line breaks). All lines _beginning_ with a #-symbol are considered comments. But comments have another important function too -- they mark the _end_ of the previous command definition. So never put two commands directly after one another in the file - separate them with a comment, or the second of the two will be considered an argument of the first (using plenty of comments is a good practice anyway).
 
@@ -70,7 +72,7 @@ drop button
 To test this, run `@batchprocess` with the full path to this file as argument. A 
 button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use `@batchprocess`. 
 
-=Interactive mode=
+==Interactive mode==
 
 Interactive mode allows you to edit and debug as well as run only parts of your batch code. This is useful if you have a large batch file and is only updating a small part of it -- running the entire file again would be wasted. Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
 
@@ -86,7 +88,7 @@ If there are errors, fix them in the batch file, then use `rr` to reload the fil
 
 Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward. The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
 
-== Caveats of Interactive mode ==
+=== Caveats of Interactive mode ===
 
 Interactive mode is very useful, but there is however one important caveat to remember: Technically, interactive mode is implemented as an Evennia [StateSystem State]. And since a player object (like the one you use to call `@batchcommand`) can only exist in one state at a time, this means that running _commands that change the player's state_ will kick you out of Interactive mode, aborting the batch processing. It won't damage the system, but you should be aware of it so as to not get confused. 
 
