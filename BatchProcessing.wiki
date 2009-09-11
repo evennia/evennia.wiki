@@ -20,7 +20,9 @@ Where `my_batchfile.ev` is the full path to a _batch file_ with Evennia commands
 
 ==The batch file== 
 
-The batch file is a simple plain-text file containing Evennia commands, just like you would write them in-game (except you have more freedom with line breaks). All lines _beginning_ with a #-symbol are considered comments. But comments have another important function too -- they mark the _end_ of the previous command definition. So never put two commands directly after one another in the file - separate them with a comment, or the second of the two will be considered an argument of the first (using plenty of comments is a good practice anyway).
+The batch file is a simple plain-text file containing Evennia commands, just like you would write them in-game (except you have more freedom with line breaks). 
+
+All lines having the # (hash)-symbol _as the first one on the line_ are considered comments. Comments also have an actual function though -- they mark the _end of the previous command definition_. So never put two commands directly after one another in the file - separate them with a comment, or the second of the two will be considered an argument of the first (using plenty of comments is good practice anyway).
 
 Extra spaces in a command definition are ignored. If you want a line break in texts, leave an empty line. Two empty lines thus means a new paragraph (for commands accepting formatting, that is). 
 
@@ -56,7 +58,7 @@ Below is a version of the example file found in `game/gamesrc/commands/examples/
 know you want to! 
   
 # (This ends the @set command). Note that line breaks and extra spaces 
-# in the argument are not considered.
+# in the argument are not considered (use empty lines for line breaks).
 # Now let's place the button where it belongs (let's say limbo #2 is 
 # the evil lair in our example)
 
@@ -74,7 +76,7 @@ button will be created, described and dropped in Limbo. All commands will be exe
 
 ==Interactive mode==
 
-Interactive mode allows you to edit and debug as well as run only parts of your batch code. This is useful if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time. Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
+Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of @create, cause you to end up with multiple versions of objects, for example). Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
 
 If you run interactive mode with the example file you will see this:
 {{{
