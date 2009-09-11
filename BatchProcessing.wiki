@@ -12,7 +12,7 @@ Evennia's _batch processor_ allows you, as a game admin, to build your game offl
 
 == Basic Usage ==
 
-The batch processor is a superuser-only command, invoked by 
+The batch processor is a superuser-only function, invoked by 
 {{{
 @batchprocess my_batchfile.ev
 }}}
