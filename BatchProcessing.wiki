@@ -14,7 +14,7 @@ Evennia's _batch processor_ allows you, as a game admin, to build your game offl
 
 The batch processor is invoked by 
 {{{
-@batchprocess my_batchile.ev
+@batchprocess my_batchfile.ev
 }}}
 Where `my_batchfile.ev` is the full path to a _batch file_ with Evennia commands that you have previously created. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
 
