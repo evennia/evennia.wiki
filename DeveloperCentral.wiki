@@ -14,7 +14,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [ScriptParent Script Parent System]
  * [StateSystem State System]
  * [EventSystem Event System]
- * [Permissions Permission and Groups]
+ * [PermissionSystem Permission and Groups System]
 
 == Evennia Tips & Tricks ==
  * [UsefulFunctions Useful functions for development]
