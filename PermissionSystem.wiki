@@ -1,0 +1,105 @@
+#summary The Permission and Group system
+
+<wiki:toc max_depth="3" />
+
+= Introduction =
+For most games it is a good idea to instill some sort of player hierarchy, limiting certain specialized functionality to particular player. A common example is to have a group of Builders capable of using world-building commands as well as various staff levels for managing different aspects of the mud. Evennia, through the power of Django, allows extremely fine control of a player's access rights if so desired. You can manipulate the permissions directly from the game, but also graphically through the admin interface. 
+
+=Permissions=
+
+The smallest unit of Evennias access system is called Permissions. Permissions are defined for each of the main Evennia subsystems, such as the help system, comm-system and so on. They are simble binary flags - either you have the needed permission or you don't. 
+
+You can get a list of the most used permissions with the command ´@setperm´, using the /list flag. Here's an example (it's easiest if you try most examples below as user #1): 
+{{{
+> @setperm/list 
+
+---Permission name                      ---Description
+channels.channel_admin              	May administer comm channels.
+channels.emit_commchannel           	May @cemit over channels.
+channels.page                       	May page other users.
+...                                             ...
+}}}
+The left side of this list is the string name of the permission itself, the right is a more verbose description of what you can do if you have it. Give a user name to check which permissions they have (if you try this as a superuser you won't see much though, since you have all the permissions automatically).
+
+==Give a user a particular permission==
+
+You can assign any of these permissions to a user with the `@setperm` command. 
+{{{
+> @setperm/add Tommy = channels.channel_admin 
+
+Tommy(#3P) gained the permission 'May administer comm channels.'.
+}}}
+You can also remove permissions this way. The user will be notified that you changed their access. 
+
+==Demanding a particular permission==
+
+Just giving a permission to a user does not help unless there are somethings requiring it too. Permissions are set on commands when they are defined. Take a look for example at the @dig command in `src/commands/objmanip.py`, this is added to the global command list using a `priv_tuple` argument: 
+{{{
+...
+GLOBAL_CMD_TABLE.add_command("@dig", cmd_dig,
+                             priv_tuple=("objects.dig",))
+}}}
+You can add as many permission strings as you want to this tuple, just remember that if a user has _any one_ of them they are considered to have access. Also note that this _must_ be a tuple, so if there is only one argument, add an extra comma at the end (otherwise it becomes just a string).
+
+== Defining new Permissions ==
+
+When developing your own game you might end up adding your own subsystems, like a combat system, an economic system or similar. These probably has admin commands which needs limited access.
+ 
+Evennia commands are defined in the settings file. You find the default in `src/config_defaults.py`. Remember that, as always, you should never edit this file directly - instead copy & paste the parts you want to change into your own settings file in ´game/settings.py´. Here's an excerpt from the Permission section: 
+{{{
+PERM_HELPSYS = ( 
+    ("staff_help", "May see staff help topics."),
+    ("add_help", "May add or append to help entries"),
+    ("del_help", "May delete help entries"),)
+}}}
+Each of these `PERM_x` tuples are called from the corresponding part of Evennia's engine when it is initialized. As you can see the subsystem (or "app" in django's lingo) is added with a dot when using the permission in the game - so the first row above will appear in the game as the string `helpsys.staff_help`.
+
+There are two ways you can add your own permissions:
+ # Copy over one of the PERM_x tuple lists to your `settings.py` and just append your own tuple to it, it should be on the form `("code_name","longer description")`. A good app to put your own custom permissions would be the `genperms` group, which is just a placeholder for all permissions that don't fit in elsewhere. 
+ # Set up your own `PERM_x` tuple list. This would mainly be relevant if you created you own django app. You would then call this variable from a Meta class in your app's `model.py` file. Take a look at the existing apps for examples, e.g. `src/helpsys/models.py`. 
+
+When adding new permissions you will most likely have to re-sync your database with `python game/manage.py syncdb`. For big changes (at least while you are doing initial development) it might even be a good idea to start over with a clean database file. 
+
+= Groups =
+
+While Permissions allow extremely detailed access control down to whichever level you want, such fine-control is not always desired. Say you want to promote a user to builder. It is quite clear what a builder needs - namely access to all build commands as well as the ability to examine and otherwise get info on objects. Manually adding the permissions for all these commands every time a builder is to be appointed would be annoying. Groups solve this by clumping sets of Permissions together. Adding a user to a group gives them access to all the group's Permissions in one go (you can always add/remove individual Permissions later). 
+
+== Adding a user to a group ==
+
+The equivalence to `@setperm` for groups is, not surprising, `@setgroup`. 
+{{{
+@setgroup Tommy = Builders 
+
+Tommy(#3P) added to group 'Builders'.
+}}}
+Use `@setgroup/list` to see all groups or the group of a particular player, including all permissions they contain.
+
+== Defining Groups ==
+
+Default groups are defined in Evennia's setting file `src/config_defaults.py`. They are defined in the variable `PERM_GROUPS`, which is a dictionary with keys being the names of the groups and the values tuples of permissions.
+{{{
+PERM_GROUPS = { ...
+               "Players":('channels.emit_commchannel','channels.page')
+                ...
+              }  
+PERM_DEFAULT_PLAYER_GROUP = "Players"
+}}}
+Evennia defines 5 permission groups by default: 
+ * Immortals
+ * Wizards 
+ * Builders
+ * Player Helpers 
+ * Players
+(There is also the _Superuser_ (e.g. user #1), which bypasses the permission and group systems completely, always having access to everything.) 
+
+Expanding on this scheme is just a matter of adding a new dictionary key and tie a tuple with permissions to it. You might however in some cases have to re-sync the database or even start over with a fresh one.  
+
+A group can contain any number of Permissions and the permission sets may also overlap as desired (again, remember to copy to your own `settings.py` file before making changes!). The only limitation is that the Permission must be defined previously in the settings file. As seen, the syntax here is the full name of the permission, as used in the rest of the system. 
+
+The `PERM_DEFAULT_PLAYER_GROUP` can be used to force all players to begin in a certain group. This is useful for allowing all users to begin with some certain permissions (which can then in principle be revoked should there be trouble). 
+
+=Using the Admin interface =
+
+The admin interface of Evennia allows to add/remove permissions using a graphical interface. 
+
+While `@setperm/list` only lists the permissions defined explicitly in the settings file, Django actually auto-creates a host of permissions beyond those you specify on your own. All these extra permissions will be visible in the admin interface's permission list and whereas they are not used in the default in-game commands, they might have uses for an eventual web-precense of the game.  
