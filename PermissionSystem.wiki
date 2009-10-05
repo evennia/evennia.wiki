@@ -41,6 +41,14 @@ GLOBAL_CMD_TABLE.add_command("@dig", cmd_dig,
 }}}
 You can add as many permission strings as you want to this tuple, just remember that if a user has _any one_ of them they are considered to have access. Also note that this _must_ be a tuple, so if there is only one argument, add an extra comma at the end (otherwise it becomes just a string).
 
+You can also demand a permission to be set at any place in your codes and scripts. This is checked using the `has_perm()` method, for example:
+{{{
+if not pobject.has_perm("objects.info"):
+    object.emit_to("You cannot see that info.")
+    return
+}}}
+
+
 == Defining new Permissions ==
 
 When developing your own game you might end up adding your own subsystems, like a combat system, an economic system or similar. These will probably have admin commands which requires new fresh permissions to be used.
@@ -56,7 +64,7 @@ PERM_GENPERMS = (
    ("genperms.announce", "May make announcements to everyone."), 
      ...
 }}}
-Each of these `PERM_x` tuples are called from the corresponding part of Evennia's engine as it is initialized. As you can see the subsystem (or "app" in django's lingo) is added with a dot when using the permission in the game - so the first row above will appear in the game as the permission string `helpsys.staff_help`.
+Each of these `PERM_x` tuples are called from the corresponding part of Evennia's engine as it is initialized (see for example `src/genperms/models.py`). As you can see the subsystem (or "app" in django's lingo) is added with a dot when using the permission in the game - so the first row above will appear in the game as the permission string `helpsys.staff_help`.
 
 There are two ways you can add your own permissions:
  # Copy over one of the PERM_x tuple lists, like PERM_GENPERMS, to your `settings.py` and just append your own tuple to it, it should be on the form `("code_name","longer description")`. PERM_GENPERMS is a good place to put your own custom permissions since this group ("app") is really intended just as a placeholder for all permissions that don't fit in elsewhere. 
@@ -78,6 +86,15 @@ The equivalence to `@setperm` for groups is, not surprising, `@setgroup`.
 Tommy(#3P) added to group 'Builders'.
 }}}
 Use `@setgroup/list` to see all groups or the group(s) of a particular player, including all permissions they contain.
+
+== Demanding a group ==
+
+Whereas not as common as checking for permissions, you can in your code check so that a player is a member of a particular group using the `object.has_group()` function.
+{{{
+if pobject.has_group("Builders"):
+    #allow builder stuff...
+}}}
+ 
 
 == Defining Groups ==
 
