@@ -22,8 +22,8 @@ You could envision expanding this by making generic event types separated by exe
 Try to make the event classes themselves as simple and robust as possible and leave the complex game code for the script parents only. The event system is run by twisted and if the {{{event_function()}}} called at a particular time fails with a traceback this can cause trouble (this is still work in progress). So once you have made sure {{{event_function()}}} itself is bug-free (it normally need to be only a few lines long), you should also handle any exceptions emerging from the called script parent. Here is an example to do this: 
 
 {{{
-import sys
-from src.logger import log_errmsg
+import traceback
+from src import logger
 from src.events import IntervalEvent}
 
 #[...]
@@ -41,8 +41,9 @@ class MyEvent(IntervalEvent):
    try:
        obj.scriptlink.myMethod()
    except:          
-       obj.get_owner().emit_to(sys.exc_info()[1])            
-       log_errmsg(sys.exc_info()[1])
+       t = traceback.print_exc()
+       obj.get_owner().emit_to(t)            
+       logger.log_errmsg(t)
 }}}
 
 In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
@@ -50,6 +51,60 @@ In the event_function we have previously somehow located an object {{{obj}}} tha
 The exception handler _must_ handle all tracebacks coming from this call or the event system will be confused. Here we consider all tracebacks as bugs and log the extracted tracback information to the Evennia logger. For easy debugging we also send a message to to owner of the object in-game. It should probably be turned off in a production environment. 
 
 See {{{gamesrc/events/example.py}}} for an example of this system used in a working event. 
+
+==Example: Another way to make a button==
+
+The event acting `red_button` in `gamesrc/events/examples` will blink _all_ red buttons in game _at the same time_. It is very efficient since it only creates _one_ counter and when that counter runs out it just calls all red buttons in one go. This is something you should try to use as much as possible, for efficiency reasons. It is also perfect for global things, like weather patterns, the passage of day and night and so on.
+
+But some things don't happen at the same pace for all objects just because they are of the same type. When you light the fuse of your dynamite, it starts its own, unique countdown. All sticks of dynamite in the game will not go boom at the same time regardless of when they where lit (or not) - that would be silly (and deadly!). 
+
+Here is an example of a button setting up its own, unique counter. Not as efficient game-wise, but it means that many buttons in a room may blink out of sync depending on when they where created. 
+
+First the event:
+{{{
+class BlinkEvent(IntervalEvent):
+    def __init__(self, object):
+        # note how we take an object as argument here!
+        ...
+        ...
+        # update time in seconds
+        self.interval = 30
+        # this lets us store a unique object to affect
+        self.object = object 
+    def event_function(self):
+        # this is called every self.interval seconds.
+        try:
+            # we call only our stored object!
+            self.object.update()
+        except:
+            logger.log_errmsg(traceback.print_exc())
+}}}
+Next we define a matching button obj (we can do it in the same file for simplicity)
+{{{
+class Button(BasicObject):
+    ...
+    def update():
+        # this is called by the event above
+        location = self.scripted_obj.get_location()
+        #send a message to everyone at the location
+        location.emit_to_contents("The button blinks")
+}}}
+This is the last bit, we have to make sure to add a new event
+whenever a new button is created. All script parent modules have a `class_factory` method at the bottom. This is what evennia calls when trying to make a new object with this parent. It looks something like this (docstring removed): 
+{{{
+def class_factory(source_obj):
+    return BasicObject(source_obj)     
+}}}
+This is the only point where we actually have an instance of the object.
+{{{
+from src import scheduler # this would be at the top of the file
+def class_factory(source_obj):
+    # we here create a new event and add it to the scheduler, with the 
+    # new object as an argument - so it will only call that one. 
+    scheduler.add_event(ButtonEvent(source_object))
+    return BasicObject(source_obj)
+}}}
+In the last step we make sure to make a new event using the correct object as an argument. 
 
 == Assorted Notes ==
 
