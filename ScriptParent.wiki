@@ -37,13 +37,16 @@ To show the difference, consider that there are many built-in methods defined di
 {{{
 value = object.get_attribute_value(attr)
 }}}
-That is the familiar bog-standard Python way to access an object's methods. But if you want to access the class methods of the _script parent_ this object is a _child_ of, you need to step through the _scriptlink_ to get it, like so: 
-
+This will access the current object's store of attributes in this case. But the whole idea of a script parent is that you can expand your basic object with plenty of new functionality. So if you want to access the class methods of the _script parent_ this object is a _child_ of, you need to step through the _scriptlink_ to get it, like so: 
 {{{
-value = object.scriptlink.the_script_parent's_custom_function()
+value = object.scriptlink.the_script_parent_custom_function()
 }}}
-
-(From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using `self.scripted_object)`.
+Inside your script_parent class, you can can do operations in the other direction, working with objects scripted by this parent (to save attributes etc). You do this with an attribute defined on all parents, `scripted_obj`:
+{{{
+obj = self.scripted_obj
+# save something to the scripted object
+obj.set_attribute("Test",1)
+}}}
 
 == Assorted Notes ==
 
