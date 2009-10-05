@@ -33,7 +33,7 @@ Below is a version of the example file found in `game/gamesrc/commands/examples/
 # This is an example batch build file for Evennia. 
 #
 
-# This creates a red button
+# This creates a button
 
 @create button
 
@@ -88,7 +88,7 @@ To take a look at the full command you are about to run, use `ll` (a batch-proce
 
 If there are errors, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun indidual troublesome commands -- as mentioned, in a large batch file this can be very useful. Do note that in many cases, commands depend on the previous ones (e.g. if `@create` had failed the following commands would have had nothing to operate on).
 
-Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward. The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
+Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward (without processing any command in between). The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
 
 === Caveats of Interactive mode ===
 
