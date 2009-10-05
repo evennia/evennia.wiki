@@ -82,6 +82,38 @@ This "local" help system can only be updated by using the `auto_help` functional
 
 A very useful feature of the State system is to override global commands. But whereas the global commands themselves will not be overwritten, even if they have the same name (they will return to normal once the state is exited), the help file for them _will_ ... This is something to remember when mixing state commands with global commands; If you want to keep your normal docs intact, either try to make the state-command's names unique, or avoid setting the `auto_help` flag for those commands whose names clash with a global command.
 
+== Example: Creating a dark state==
+
+This state is triggered when the player enters a room which is "dark". This check can be done in various ways, one is to use the [SriptParents script_parent] hooks triggered when entering a room. When this check happens, the `enter_darkness()` command is called and the player enters the dark state.  
+
+{{{
+
+from src.statetable import GLOBAL_STATE_TABLE
+
+STATENAME = "state_darkness"
+
+def enter_darkness(pobject):
+    pobject.set_state(STATENAME)
+
+def exit_darkness(pobejct):
+    pobject.clear_state(STATENAME)
+    pobject.execute_cmd("look")
+
+def cmd_look(command):
+    # we redefine the normal look command.
+    source_object = command.source_object
+    if source_object.has_flag("HAS_LIGHT"):
+       source_object.emit_to("You can see again!")
+       exit_darkness(source_object)
+    else:
+       command.source_object.emit_to("It's pitch black. You don't see a thing!")
+
+GLOBAL_STATE_TABLE.add_state(STATENAME, allow_exits=True, allow_obj_commands=True)
+GLOBAL_STATE_TABLE.add_command(STATENAME, cmd_look)
+}}}
+
+In this example,the player can't do much in darkness except trying to stumble to the 
+exit (if they can find it) or use objects. In this case we assume there is an object (like a torch) that sets the `HAS_LIGHT` flag on the player - if so we leave the darkness state and the player will be able to see what is in the room ...
 
 == Example: Creating a simple text editor using the State system ==
 
