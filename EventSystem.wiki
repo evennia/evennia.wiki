@@ -38,12 +38,12 @@ class MyEvent(IntervalEvent):
 
         #[... we somehow obtain the obj to update.]
 
-   try:
-       obj.scriptlink.myMethod()
-   except:          
-       t = traceback.print_exc()
-       obj.get_owner().emit_to(t)            
-       logger.log_errmsg(t)
+       try:
+           obj.scriptlink.myMethod()
+       except:          
+           t = traceback.print_exc()
+           obj.get_owner().emit_to(t)            
+           logger.log_errmsg(t)
 }}}
 
 In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
