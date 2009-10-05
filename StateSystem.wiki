@@ -84,36 +84,42 @@ A very useful feature of the State system is to override global commands. But wh
 
 == Example: Creating a dark state==
 
-This state is triggered when the player enters a room which is "dark". This check can be done in various ways, one is to use the [SriptParents script_parent] hooks triggered when entering a room. When this check happens, the `enter_darkness()` command is called and the player enters the dark state.  
-
+This state is triggered when the player enters a room which is "dark". This check can be done in various ways. Most likely the room in question has been implemented with a [ScriptParent script parent] that checks when a player first enters the room. When this happens, the room grabs the player object and sends it as an argument to `enter_darkness()` below. This function  shifts the player into the dark state unless they have some sort of light source. 
 {{{
-
 from src.statetable import GLOBAL_STATE_TABLE
 
 STATENAME = "state_darkness"
 
 def enter_darkness(pobject):
-    pobject.set_state(STATENAME)
+    if not pobject.has_flag("HAS_LIGHT"):
+        pobject.set_state(STATENAME)
 
-def exit_darkness(pobejct):
-    pobject.clear_state(STATENAME)
-    pobject.execute_cmd("look")
+def exit_darkness(pobject):
+    if pobject.get_state() == STATENAME:
+        # we check so we really are in this state 
+        # before clearing it. 
+        pobject.clear_state()
+        # we are out of the state, this is the normal 
+        # look command, showing us the lit-up room.
+        pobject.execute_cmd("look")
 
 def cmd_look(command):
     # we redefine the normal look command.
-    source_object = command.source_object
-    if source_object.has_flag("HAS_LIGHT"):
-       source_object.emit_to("You can see again!")
-       exit_darkness(source_object)
+    pobject = command.source_object
+    if pobject.has_flag("HAS_LIGHT"):
+       pobject.emit_to("You can see again!")
+       exit_darkness(pobject)
     else:
-       command.source_object.emit_to("It's pitch black. You don't see a thing!")
+       pobject.emit_to("It's pitch black. You can't see a thing!")
 
+# create the darkness state and add the look command to it 
 GLOBAL_STATE_TABLE.add_state(STATENAME, allow_exits=True, allow_obj_commands=True)
 GLOBAL_STATE_TABLE.add_command(STATENAME, cmd_look)
 }}}
 
-In this example,the player can't do much in darkness except trying to stumble to the 
-exit (if they can find it) or use objects. In this case we assume there is an object (like a torch) that sets the `HAS_LIGHT` flag on the player - if so we leave the darkness state and the player will be able to see what is in the room ...
+In this example, the player can't do much while in darkness except trying to stumble to the exit (if they can find it) or use objects. If they do leave the room, we must rely on the room itself to check this and have the player exit the darkness properly.
+ 
+The `HAS_LIGHT` light flag can be set on the player in various ways. Most likely it is set by a special object (like a torch) - this is why we allow object commands, so the player may use whatever command is required to light it. If so we leave the darkness state and the player will be able to see what is in the room ...
 
 == Example: Creating a simple text editor using the State system ==
 
