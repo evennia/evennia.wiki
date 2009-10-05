@@ -54,7 +54,7 @@ See {{{gamesrc/events/example.py}}} for an example of this system used in a work
 
 ==Example: Another way to make a button==
 
-The event acting `red_button` in `gamesrc/events/examples` will blink _all_ red buttons in game _at the same time_. It is very efficient since it only creates _one_ counter and when that counter runs out it just calls all red buttons in one go. This is something you should try to use as much as possible, for efficiency reasons. It is also perfect for global things, like weather patterns, the passage of day and night and so on.
+The event acting on `red_button` in `gamesrc/events/examples` will blink _all_ red buttons in game _at the same time_. It is very efficient since it only creates _one_ counter and when that counter runs out it just calls all red buttons in one go. This is something you should try to use as much as possible, for efficiency reasons. It is also perfect for global things, like weather patterns, the passage of day and night and so on.
 
 But some things don't happen at the same pace for all objects just because they are of the same type. When you light the fuse of your dynamite, it starts its own, unique countdown. All sticks of dynamite in the game will not go boom at the same time regardless of when they where lit (or not) - that would be silly (and deadly!). 
 
