@@ -61,6 +61,6 @@ scripted_obj = self.scripted_obj
 scripted_obj.set_attribute(attr, value)        # save a value on the object
 value = scripted_obj.get_attribute_value(attr) # get back the value from the object
 }}}
-Don not be tempted to do things like `scripted_obj.attribute = value`, it will _not_ work the way you expect. Use the access functions `set_attribute` and `get_attribute_value` to store everything you want to relate to a particular game object and which should survive a system reboot.  
+Do not be tempted to do things like `scripted_obj.attribute = value`, it will _not_ work the way you expect. Use the access functions `set_attribute` and `get_attribute_value` to store everything you want to relate to a particular game object and which should survive a system reboot.  
 
 Check out the examples, they contain templates for all useful functions. They are there to be used. 
