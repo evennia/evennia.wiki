@@ -3,59 +3,64 @@
 
 <wiki:toc max_depth="3" />
 
-== Default (base) parents ==
+== Base parents ==
 
-All objects in Evennia inherit from one of two base parent types depending on if they are player objects or not. If you do not define a parent explicitly, these will automatically be used instead. The two default parents are found in {{{game/gamesrc/parents/base}}}. 
+All objects in Evennia inherit from one of two base parent types depending on if they are player objects or not. If you do not define a parent explicitly, these will automatically be used instead. The two default parents are found in `game/gamesrc/parents/base`. 
 
-If you want to change the default (say you want all your players to start with attributes for a combat system, or all your things to have some special description), you should not edit the files in {{{base}}}. Instead create a new file in the {{{parents}}} directory and inherit from the stock classes in {{{base}}}. Next set/change the {{{SCRIPT_DEFAULT_OBJECT}}} and/or {{{SCRIPT_DEFAULT_PLAYER}}} in {{{game/settings.py}}} to point to your new scripts. 
+If you want to change the default (say you want all your players to start with attributes for a combat system, or all your things to have some special description), you should not edit the files in `base`. Instead create a new file in the `gamesrc/parents` directory and let your new object inherit from the stock classes in `base`. Next set/change the `SCRIPT_DEFAULT_OBJECT` and/or `SCRIPT_DEFAULT_PLAYER` in `game/settings.py` to point to your new scripts. 
 
-{{{/parents/examples}}} contain two example script parents for a custom default player and object respectively. To try e.g. the {{{custom_basicplayer.py}}} script parent, you would edit {{{game/settings.py}}} with the line 
-{{{SCRIPT_DEFAULT_PLAYER = 'examples.custom_basicplayer'}}}
+`game/gamesrc/parents/examples` contain two example script parents for a custom default player and object respectively. To try e.g. the `custom_basicplayer.py` script parent, you would edit `game/settings.py` like so:
+{{{
+SCRIPT_DEFAULT_PLAYER = 'examples.custom_basicplayer
+}}}
 
 Read the examples for more help with implementation details.
 
 == Adding a new script parent == 
 
-New script parents are by default placed under {{{game/gamesrc/parents}}}. You can change
-this location in settings.py using the {{{SCRIPT_IMPORT_PATH}}} variable. 
+New script parents are by default placed under `game/gamesrc/parents`. You can change
+this location in settings.py using the `SCRIPT_IMPORT_PATH` variable. 
 
-As an example of using a script parent, check out the {{{red button.py}}} parent in parents/examples. It is a custom object with some extra commands and attributes on it.  To try out the `red button` parent, enter your Evennia mud and give the command
+As an example of using a script parent, check out the `red button.py` parent in `parents/examples`. It is a custom object with some extra commands and attributes on it.  To try out the `red button` parent, enter your Evennia mud and give the command
 
 {{{
-@create button:examples.red_button
-drop button 
+@create/drop button:examples.red_button
 }}}
 
-Note (You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals until the bulb burns out.
+(You need to drop it in order to see its output). The button also demonstrates the use of the [EventSystem Event System] -- it will flash at regular intervals until the bulb burns out.
 
 ==Script Parents vs Script links ==
 
 This can be a source of confusion when reading the source. A _script parent_ is the actual module containing a re-definition of an object/player. It's usually located under  `gamesrc/parents`. A _script link_ is a transparent interface that allows external functions to access an object's script parent, maybe without even knowing what that parent is. 
 
 To show the difference, consider that there are many built-in methods defined directly on an object. For example Attributes are accessed through {{{get_attribute_value}}} which is defined on the object itself: 
-
-{{{value = object.get_attribute_value(attr)}}}
-
+{{{
+value = object.get_attribute_value(attr)
+}}}
 That is the familiar bog-standard Python way to access an object's methods. But if you want to access the class methods of the _script parent_ this object is a _child_ of, you need to step through the _scriptlink_ to get it, like so: 
 
-{{{value = object.scriptlink.the_script_parent's_custom_function()}}}
+{{{
+value = object.scriptlink.the_script_parent's_custom_function()
+}}}
 
-(From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using {{{self.scripted_object)}}}.
+(From inside the script-parent module there is of course no need for scriptlink, there you operate directly with the parent's methods and access its children using `self.scripted_object)`.
 
 == Assorted Notes ==
 
-There is no need to restart the server after updating a script parent, use the command {{{@reload/scripts}}} or {{{@reload/all}}}. 
+There is no need to restart the server after updating a script parent, use the command `@reload`:
+{{{
+@reload/scripts   # reloads only your script parents 
+@reload/all       # reloads all evennia components
+}}}
 
-There are a few functions that are very useful for customizing objects and players, like {{{at_object_creation()}}} and {{{at_player_creation()}}}; these are where main code for modifying/extending the object types should go. Player classes have a few more methods which are called at various stages of the login process. 
+There are a few functions that are very useful for customizing objects and players, like `at_object_creation()` and `at_player_creation()`; these are hooks called by the engine that are called whenever a new object with this parent is created. This is where your own code for modifying/extending the object types should go. Player classes have a few more methods which are called at various stages of the login process. 
 
-When you apply attributes you don't want to do it on the script parent itself, but on each individual object that inherits from it (its "children"). As mentioned, you can get that object easily with e.g. {{{scripted_obj = self.scripted_obj}}}. Next, you can set attributes with
-
-{{{scripted_obj.set_attribute(attr, value)}}} 
-
-and get them back with 
-
-{{{value = scripted_obj.get_attribute_value(attr)}}}. 
-
-Don't be tempted to do things like {{{scripted_obj.attribute = value}}} ... it will not work well (it will not save in the database, for one thing). Use the access functions.  
+When you apply attributes you don't want to do it on the script parent itself, but on each individual object that inherits from it (its "children"). As mentioned, you can get that object easily with `self.scripted_obj`.
+{{{
+scripted_obj = self.scripted_obj
+scripted_obj.set_attribute(attr, value)        # save a value on the object
+value = scripted_obj.get_attribute_value(attr) # get back the value from the object
+}}}
+Don not be tempted to do things like `scripted_obj.attribute = value`, it will _not_ work the way you expect. Use the access functions `set_attribute` and `get_attribute_value` to store everything you want to relate to a particular game object and which should survive a system reboot.  
 
 Check out the examples, they contain templates for all useful functions. They are there to be used. 
