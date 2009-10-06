@@ -4,7 +4,7 @@ _More information about applying locks to your objects_
 
 = Introduction =
 
-Sometimes you want to limit certain actions on an object level. A classical example is to prevent people from going places they don't have access to, or to prevent people from picking up that "tree" object and put it in their pocket. This is handled by _locks_
+Sometimes you want to limit certain actions on an object level. A classical example is to prevent people from going places they don't have access to, or to prevent people from picking up that "tree" object and put it in their pocket. This is handled by _locks_.
 
 = Setting a lock =
 
