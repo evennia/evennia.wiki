@@ -8,73 +8,93 @@ _A quick-start guide to in-game building in Evennia._
 Building your world in Evennia follows a style similar to that of MUX, so the commands should be familiar if you used any such code bases before.  
 Use `help <command>` for learning more about each command and their detailed options. 
 
-== Creating objects == 
+== Creating an object == 
 
 Basic objects can be anything -- swords, flowers and non-player characters. They are created using the `@create` command: 
-
-`> @create box`
-
+{{{
+> @create box
+}}}
 This created a new 'box' (an object of type THING) in your inventory. Use the command `inventory` (or `i`) to see it. 
-
-`> drop box`
-
-Hey presto - there it is on the ground, in all its normality. 
-
-`> examine box`
-
+{{{
+> drop box
+}}}
+Hey presto - there it is on the ground, in all its normality (you can also create & drop in one go using `@create/drop box`.
+{{{
+> examine box
+}}}
 This will show some details about the box (you can normally just write `ex` as a short for `examine`). Let's add some flavor. 
-
-`> @describe box = This is a very nice and normal box`
-
-You should see that the box has a 'dbref' (database reference number), something like #3 or higher. You can also use this to refer to the box of you want. 
+{{{
+> @describe box = This is a large and very heavy box.
+}}}
+You should see that the box has a 'dbref' (database reference number), something like #3 or higher. The pound sign `#` is always included. You can also use this to refer to the box of you want, this is the case every time you are asked to enter an object's name. 
 
 Try to `look` at the box to see the description. 
+
+If you try the `get` command we will pick up the box. So far so good, but if we really want this to be a large and heavy box, people should _not_ be able to run off with it that easily. To prevent this we need to _[Locks lock]_ it. Drop it in the room and try this: 
+{{{
+> @lock/add box
+}}}
+This will lock the box so noone but superusers can lift it (superusers will override the lock and pick it up anyhow). Make sure you log in as another user than #1 and try to get the box now: 
+{{{
+> get box
+You can't get that. 
+}}}
+Think the default error message looks dull? The argument `lock_msg` on box controls how that looks. You set arguments using the `@set` command (you need to have build permissions for this). 
+{{{
+> @set box = lock_msg: The box is way too heavy for you to lift. 
+}}}
+Try to get it now and you should see the `lock_msg` echoed back to you.
 
 There is only so much fun you can do with the box at this point, but by using Evennia's [ScriptParent Script Parent] system you could expand it and other items to be as complex and interactive as you want. 
 
 == Creating a room called 'house' ==
 
 The main command for shaping the game world is `@dig`. If you for example are standing in Limbo, you can in one go dig a route 'north' to your new house location like this: 
-
-`> @dig house = north,south`
-
+{{{
+> @dig house = north, south
+}}}
 This will create a new room named 'house'. It will also directly create an exit from your current location named 'north' and a corresponding exit named 'south' in the house room leading back to Limbo. Exits can have any name and need not be named after compass directions - we could have used door, entrance, northern-path or whatever. 
 
-You do not _have_ to supply exits when `dig`ging rooms; you can add exits from anywhere at any time using the `open` command: 
+You do not _have_ to supply exits when digging rooms; you can create exits from anywhere at any time using the `open` command: 
+{{{
+> @open north = house
+}}}
+This opens an exit `north` to the previously created room `house`.
 
-`> @open north = <house dbref #>`
+If you have many rooms named `house` you will get a list of matches and have to give the unique #dbref of the particular house you want to link to. These numbers are visible via the 'examine' command, `@find`, and in the room name for privileged users.
 
-Follow the north exit to your 'house' or @teleport to it:
-
-`> north`
-
+Follow the north exit to your 'house' or `@teleport` to it:
+{{{
+> north
+}}}
 or:
-
-`> @teleport <house dbref #>`
-
-To manually open an exit back to Limbo (if you didn't use the expanded `@dig` command):
-
-`> @open door = <limbo dbref #>`
-
-Substitute the <dbref #> strings for the database reference number of
-each object (pound sign included, for example #1, #2, #3). These
-numbers are visible via the 'examine' command, `@find`, and in
-the room name for privileged users.
+{{{
+> @teleport <house dbref>
+}}}
+To manually open an exit back to Limbo (if you didn't do so with the `@dig` command):
+{{{
+> @open door = limbo
+}}}
+(or give limbo's dbref which is #2)
 
 == Finding and manipulating existing objects ==
 
 To re-point an exit at another room or object, you can use 
-
-`> @link <exit dbref> = <new_target dbref>`
-
+{{{
+> @link <room name> = <new_target name>
+}}}
 To find something, use 
-
-`> @find <name>` .
-
+{{{
+> @find <name>
+}}}
 This will return a list of dbrefs that have a similar name. 
 
 To teleport something somewhere, one uses 
-
-`> @teleport <object dbref> = <destination dbref>`
-
-To destroy something, use `@destroy <object>`. You can destroy many objects in one go by giving a comma-separated list of objects to the command. Note that `@destroy`ing an object does not immediately erase it - rather it is marked for deletion next time Evennia cleans up the database. Until that happens (which can vary) you can still recover the object using the `@recover` command.  
+{{{
+> @teleport <object dbref> = <destination dbref>
+}}}
+To destroy something existing, use 
+{{{
+@destroy <object>
+}}}
+You can destroy many objects in one go by giving a comma-separated list of objects to the command. Note that `@destroy`ing an object does not immediately erase it - rather it is marked for deletion next time Evennia cleans up the database. Until that happens (which can vary) you can still recover the object using the `@recover` command.  
