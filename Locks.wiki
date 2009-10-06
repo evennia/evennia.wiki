@@ -1,4 +1,4 @@
-Applying locks
+_More information about applying locks to your objects_
 
 <wiki:toc max_depth="3" />
 
