@@ -34,7 +34,7 @@ If you try the `get` command we will pick up the box. So far so good, but if we 
 {{{
 > @lock/add box
 }}}
-This will lock the box so noone but superusers can lift it (superusers will override the lock and pick it up anyhow). Make sure you log in as another user than #1 and try to get the box now: 
+This will lock the box so noone but superusers can lift it (superusers will override the lock and pick it up anyway). Make sure you log in as another user than #1 and try to get the box now: 
 {{{
 > get box
 You can't get that. 
