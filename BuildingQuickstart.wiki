@@ -18,7 +18,7 @@ This created a new 'box' (an object of type THING) in your inventory. Use the co
 {{{
 > drop box
 }}}
-Hey presto - there it is on the ground, in all its normality (you can also create & drop in one go using `@create/drop box`.
+Hey presto - there it is on the ground, in all its normality (you can also create & drop in one go using `@create/drop box`).
 {{{
 > examine box
 }}}
