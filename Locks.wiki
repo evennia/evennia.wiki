@@ -1,0 +1,52 @@
+#Applying locks
+
+<wiki:toc max_depth="3" />
+
+= Introduction =
+
+Sometimes you want to limit certain actions on an object level. A classical example is to prevent people from going places they don't have access to, or to prevent people from picking up that "tree" object and put it in their pocket. This is handled by _locks_
+
+= Setting a lock =
+
+The basic command for handling locks is `@lock`. 
+
+{{{
+@lock/add tree
+}}}
+This will add a lock to the tree so that noone can pick it up. This type of lock is called a `DefaultLock` and is the most common way to lock things. A `DefaultLock` does different things depending on which object type you are locking. A THING, like the tree above becomes unable to pick up. An EXIT type object becomes impassable, while a ROOM gives a custom error message to those looking at it. 
+
+There are other types of locks, like `UseLock` and `EnterLock`. These stop users from using the commands of the locked object and prevents them from entering an object, respectively (see `help lock types` for more detailed info). To set one of the other lock types, use e.g. 
+{{{
+@lock/add tree : UseLock 
+}}}
+If the tree had a `climb` command defined on it, this would prevent users from accessing it.
+
+You can remove the lock again with 
+{{{
+@lock/del tree : UseLock
+}}}
+
+= Setting the lock message =
+
+If your lock is in place (and you are not a superuser) trying to pick up the tree will now give an error. 
+{{{
+get tree
+You can't get that.
+}}}
+You can customize this by setting the arguments `lock_msg` on the tree. 
+{{{
+@set tree = lock_msg : It's firmly rooted in the ground. 
+get tree
+It's firmly rooted in the ground.
+}}}
+Other lock types have their own customizable lock message attributes, like `use_lock_msg` and `enter_lock_msg`. 
+
+= Requiring keys = 
+
+Sometimes you want just certain people to be able to pass a lock. This is handled with Keys. A key can either be a [[PermissionSystem Permission/Group]] or an individual object dbref (#1, #45 etc). 
+{{{
+@lock/add door = #56, Builders, Player_Helpers, genperms.announce
+}}}
+This will lock the `door` for everyone except the individual object #56, those being members of the groups `Builders` or `Player_Helpers` as well as those having the permission `genperms.announce` (weird combination, but it's just an example).
+
+Using Locks and Keys you can create very powerful and interactive environments.
