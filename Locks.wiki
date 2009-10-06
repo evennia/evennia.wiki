@@ -43,7 +43,7 @@ Other lock types have their own customizable lock message attributes, like `use_
 
 = Requiring keys = 
 
-Sometimes you want just certain people to be able to pass a lock. This is handled with Keys. A key can either be a [[PermissionSystem Permission/Group]] or an individual object dbref (#1, #45 etc). 
+Sometimes you want just certain people to be able to pass a lock. This is handled with Keys. A key can either be a [PermissionSystem Permission/Group] or an individual object dbref (#1, #45 etc). 
 {{{
 @lock/add door = #56, Builders, Player_Helpers, genperms.announce
 }}}
