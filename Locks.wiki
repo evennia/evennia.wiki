@@ -13,7 +13,7 @@ The basic command for handling locks is `@lock`.
 {{{
 @lock/add tree
 }}}
-This will add a lock to the tree so that noone can pick it up. This type of lock is called a `DefaultLock` and is the most common way to lock things. A `DefaultLock` does different things depending on which object type you are locking. A THING, like the tree above becomes impossible to pick up. An EXIT-type object becomes impassable, while a ROOM gives a custom error message to those looking at it. 
+This will add a lock to the tree so that noone can pick it up. This type of lock is called a `DefaultLock` and is the most common way to lock things. A `DefaultLock` does different things depending on which object type you are locking. A THING, like the tree above becomes impossible to pick up. An EXIT-type object becomes impassable, while a ROOM gives an error message to those looking at it (if `lock_msg` is defined, see below). 
 
 There are other types of locks, like `UseLock` and `EnterLock`. These stop users from using the commands of the locked object and prevents them from entering an object, respectively (see `help lock types` for more detailed info). To set one of the other lock types, use e.g. 
 {{{
