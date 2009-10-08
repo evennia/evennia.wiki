@@ -9,7 +9,7 @@ For most games it is a good idea to instill some sort of player hierarchy, limit
 
 The smallest unit of Evennias access system is called a Permission. Permissions are defined for each of the main Evennia subsystems, such as the help system, comm-system and so on. They are simple binary flags - either you have the needed permission or you don't. 
 
-You can get a list of the most used permissions with the command `@setperm`, using the /list flag. Here's an example (it's easiest if you try most examples below as user #1): 
+You can get a list of the most used permissions with the command `@setperm`, using the /list flag. Here's an example (it's easiest if you try most examples below as user #1, or even better as a user being member of the _Immortals_ user group, see below): 
 {{{
 > @setperm/list 
 
