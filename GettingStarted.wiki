@@ -21,15 +21,13 @@ The only supported way to obtain Evennia is via our [http://code.google.com/p/ev
  * Windows users are probably best off with [http://tortoisesvn.tigris.org/ TortoiseSVN], which cleanly integrates with Windows Explorer's right-click context menu.
 
 == Step 2: Obtaining the Server ==
-Next you'll actually grab a copy of the source. The repository information is as follows:
-
-URL: http://evennia.googlecode.com/svn/trunk/ 
+Next you'll need to actually grab a copy of the source. 
 
 For command-line Subversion client users (Linux/Unix and Mac), something like this will do the trick:
 
 `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
 
-Tortoise and other clients will need to enter the URL (just the URL, not `svn checkout` or the `evennia` at the end) mentioned above and check out a copy.
+Tortoise and other clients will need to enter the URL http://evennia.googlecode.com/svn/trunk/  and check out a copy.
 
 == Step 3: Setting up the Server ==
 
