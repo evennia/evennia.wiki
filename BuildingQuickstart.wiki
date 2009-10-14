@@ -95,6 +95,13 @@ To teleport something somewhere, one uses
 }}}
 To destroy something existing, use 
 {{{
-@destroy <object>
+> @destroy <object>
 }}}
 You can destroy many objects in one go by giving a comma-separated list of objects to the command. Note that `@destroy`ing an object does not immediately erase it - rather it is marked for deletion next time Evennia cleans up the database. Until that happens (which can vary) you can still recover the object using the `@recover` command.  
+
+== Adding a help entry ==
+
+An important part of building is keeping the help files updated. You can add, delete and append to existing help entries using the `@sethelp` command.
+{{{
+> @sethelp/add MyTopic : This help topic is about ... 
+}}}
