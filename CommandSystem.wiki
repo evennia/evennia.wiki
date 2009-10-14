@@ -69,6 +69,10 @@ you'd like to add a login screen command, you'll want to add your module to
 If your game is currently running, shut it down via @shutdown or `evennia.py`.
 Start it back up and your new command module should be good to go.
 
+== Auto-help system == 
+
+Evennia can automatically create help entries for you using its _auto-help_ system. This use the `__doc__` string of your command and formats it into a nice help entry. While this is done automatically as long as you have not turned off `HELP_AUTO` in `settings.py`, you might want to customize things like help category and viewing permissions. See the [HelpSystem Help system] page for more information.  
+
 = Assorted Notes =
 == Command Sources ==
 Commands are issued from the perspective of Object classes, not sessions. 
