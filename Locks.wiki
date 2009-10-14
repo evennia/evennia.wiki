@@ -43,10 +43,48 @@ Other lock types have their own customizable lock message attributes, like `use_
 
 = Requiring keys = 
 
-Sometimes you want just certain people to be able to pass a lock. This is handled with Keys. A key can either be a [PermissionSystem Permission/Group] or an individual object dbref (#1, #45 etc). 
+The above lock commands are examples of`impassable` locks, that is, locks that lock out everyone (except superusers who gets a message when they force past a lock). 
+
+Often you want certain people or groups of people to be able to pass a lock. This is handled with _Keys_. Tehre are six different types of keys, searched in the following order:
+ * !ObjKey - only unique players with a certain database Object ID (#45, #21 etc) will pass the lock.
+ * !PermKeys - only players with the correct [PermissionSystem Permissions] will pass.
+ * !GroupKeys - only players belonging to the correct [PermissionSystem Groups] will pass.
+ * !FlagKeys - only players having a certain flag set will pass.
+ * !AttrKey - only players with a particular attribute set to the right value will pass.
+ * !FuncKey - this specifies a custom function on the locked object taking the player object as an argument. Only if this function returns the desired value will the player pass. This key is the most powerful but requires that a coder actually created such a function on the object. 
+
+The basic syntax for specifying a lock with keys is
+{{{
+@lock/add <obj> : LockType = Key1, Key2, Key3 ...
+}}}
+You can add as many Keys as you like for a particular lock, using any mix of the above types. Just remember that Keys operate with `OR` logic, that is if the player passes any one of the keys they are considered to have passed the lock altogether. 
+
+== Locking examples with keys ==
+{{{
+@lock/add door = #45
+}}}
+This will lock the `door` for everyone except the unique player #45.
 {{{
 @lock/add door = #56, Builders, Player_Helpers, genperms.announce
 }}}
-This will lock the `door` for everyone except the individual object #56, those being members of the groups `Builders` or `Player_Helpers` as well as those having the permission `genperms.announce` (weird combination, but it's just an example).
-
-Using Locks and Keys you can create very powerful and interactive environments.
+This will lock the `door` for everyone except the individual object #56, those being members of the groups `Builders` or `Player_Helpers` as well as those having the permission `genperms.announce`.
+{{{
+@lock/add door = alignment:Good
+}}}
+This is the syntax for defining an !AttrKey. Only if the player has the attribute `alignment` and it is set to the string _Good_ will they be able to get past the door. 
+{{{
+@lock/add door = alignment:
+}}}
+This is a variant of the above, with no return value specified. It will thus look for the default return value `True` from the `alignment` attribute. This syntax is a little more sophisticated than that though, since this is also the way to check for a set flag. So writing the Key like this will create both a check for the attribute `alignment=True` _and_ a check if the player has a flag `alignment` set on them. 
+{{{
+@lock/add door = haskey:
+}}}
+Just to repeat - this will unlock the door if the player has the flag `haskey`, but also if they have the attribute `haskey` and it is set equal to `True`. 
+{{{
+@lock/add car : UseLock = has_team():RedTeam
+}}}
+This creates a usage-lock with a !FuncKey for `car`, presumably to avoid anyone except those belonging to Red Team from using the vehicle. The Key tries to call the function `has_team(pobject)` on the locked `car` object, using the player trying to pass it as an argument. Only if this function returns the string _!RedTeam_ will they pass the lock and be able to use the car.
+{{{
+@lock stone = superstrength():
+}}}
+This locks `stone` (with a !DefaultLock) and a !FuncKey. The Key tries to call the function `superstrength(pobject)` on the locked `stone` object, with the player object as an argument. Since no return value is specified we require that the function returns `True` in order to pass the lock. This would for example mean that only a person with super strength (however that is defined) would be able to pick up the stone. 
