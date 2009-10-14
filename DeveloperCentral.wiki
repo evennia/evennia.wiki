@@ -15,6 +15,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [StateSystem State System]
  * [EventSystem Event System]
  * [PermissionSystem Permission and Groups System]
+ * [HelpSystem Help System]
 
 == Evennia Tips & Tricks ==
  * [UsefulFunctions Useful functions for development]
