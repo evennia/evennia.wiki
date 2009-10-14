@@ -9,7 +9,6 @@ Sometimes you want to limit certain actions on an object level. A classical exam
 = Setting a lock =
 
 The basic command for handling locks is `@lock`. 
-
 {{{
 @lock/add tree
 }}}
@@ -43,9 +42,9 @@ Other lock types have their own customizable lock message attributes, like `use_
 
 = Requiring keys = 
 
-The above lock commands are examples of`impassable` locks, that is, locks that lock out everyone (except superusers who gets a message when they force past a lock). 
+The above lock commands are examples of _impassable_ locks, that is locks that lock out everyone.
 
-Often you want certain people or groups of people to be able to pass a lock. This is handled with _Keys_. Tehre are six different types of keys, searched in the following order:
+Often you want certain people or groups of people to be able to pass a lock. This is handled with _Keys_. There are six different types of keys, searched in the following order:
  * !ObjKey - only unique players with a certain database Object ID (#45, #21 etc) will pass the lock.
  * !PermKeys - only players with the correct [PermissionSystem Permissions] will pass.
  * !GroupKeys - only players belonging to the correct [PermissionSystem Groups] will pass.
