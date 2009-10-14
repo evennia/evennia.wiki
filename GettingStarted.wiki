@@ -8,17 +8,17 @@ You'll need the following packages and minimum versions in order to run Evennia:
  * sqlite3 and pysqlite (if you're running the default SQLite setup - comes with most Python distros)
  * [http://python.org/ Python] >=2.4 (2.5 recommended)
  * [http://www.pythonware.com/products/pil/ PIL] >=1.1.6 (Python Imaging Library)
-As far as operating systems, the following are known to work and supported, although any that Python may be installed on should work:
- * Windows (2000, XP, Vista)
+As far as operating systems go, the following are known to work and supported, although any that Python may be installed on should work:
  * Linux/Unix
  * Mac OSX (>=10.5 recommended)
-
+ * Windows (2000, XP, Vista)
+ 
 == Step 1: Getting Subversion ==
 
 The only supported way to obtain Evennia is via our [http://code.google.com/p/evennia/source Subversion repository]. Consequently, you'll need to obtain an appropriate Subversion client for your operating system. Fortunately, this is relatively simple, free, and well worth the effort (it'll allow you to stay up-to-date with the latest developments by periodically executing an update command).
  * Linux users should, in all likelihood, have a package available for Subversion via their distribution's repositories (via apt, yum, etc.).
  * MacOS X users have Subversion included as of 10.5, and there are a number of installable packages for earlier releases.
- * Windows users are probably best with [http://tortoisesvn.tigris.org/ TortoiseSVN], which cleanly integrates with Windows Explorer's right-click context menu.
+ * Windows users are probably best off with [http://tortoisesvn.tigris.org/ TortoiseSVN], which cleanly integrates with Windows Explorer's right-click context menu.
 
 == Step 2: Obtaining the Server ==
 Next you'll actually grab a copy of the source. The repository information is as follows:
@@ -37,7 +37,7 @@ From within the Evennia `game` directory (`evennia/game/`, if you followed the S
 
 `python manage.py`
 
-This file will contain very little initially. If you look at `evennia/src/config_defaults.py`, those are all of the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default SQLite3 database engine. You never want to modify `config_defaults.py` directly!
+This file will contain very little initially. If you look at `evennia/src/config_defaults.py`, those are all of the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default SQLite3 database engine. You _never_ want to modify `config_defaults.py` directly - as the server is developed, this file might be overwritten with new versions and features. 
 
 If you would like to use something other than the default SQLite setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `config_defaults.py` and paste them to `settings.py`, making your modifications there.
 
@@ -45,26 +45,28 @@ Finally, enter the following command in a terminal or shell to create the databa
 
 `python manage.py syncdb`
 
-You should be asked for a superuser username, email, and password (make *sure* you create a superuser here when asked), followed by a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, double-check `settings.py` file.
+You should be asked for a superuser username, email, and password. Make *sure* you create a superuser here when asked, this becomes your login name for the superuser account `#1` in game. After this you will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
 
 == Step 4: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` via something like this:
 
 `python evennia.py start`
 
-This should start the game up on port 4000 (by default). When you're ready to stop the server, run:
+This should start the game up on port 4000 unless you changed it in `settings.py`. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the DB. If you are just testing the server out on your local machine, the server name will most likely be `localhost:`.
+
+When you're ready to stop the server, run:
 
 `python evennia.py stop`
 
-This only currently works on Linux/Unix/Mac. You're better off connecting to the game and using @shutdown, or killing the process manually. Alternatively, run the server in interactive mode (not suggested for production environments).
+Stopping from the command line currently only works on Linux/Unix/Mac. In Windows you're better off connecting to the game and using @shutdown, or killing the process manually. 
 
-*Windows Note:* On Windows, you'll want to go to Start -> Programs -> Twisted -> Twisted Command Prompt and run the above commands from there instead of opening up a normal Windows shell. The Twisted Command Prompt sets some important environmental variables.
-
-You should now be able to login with the email address and password you specified when syncing the DB. The default port is 4000 unless you changed it in `settings.py`.
-
-*Tip:* If you'd like to start the server in interactive mode (IE: in the foreground where you can CTRL+C to kill the process), you may run:
+You can also start the server in interactive mode. In this mode the game runs in the foreground which means you can use `CTRL+C` to kill the process.
 
 `python evennia.py start -i`
+
+Running the server in interactive mode is useful for development and debugging. It is not recommended for production environments.
+
+*Windows Note:* On Windows, you'll want to go to Start -> Programs -> Twisted -> Twisted Command Prompt and run the above commands from there instead of opening up a normal Windows shell. The Twisted Command Prompt sets some important environmental variables.
 
 == Optional: Web Interface (Via Django's built-in dev server) ==
 To fire up the web interface using Django's built in development server, make sure you're in the `evennia/game` directory and type the following:
