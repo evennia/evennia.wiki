@@ -1,14 +1,19 @@
-= Command System =
-Evennia's command system is easily extended and modified to fit your needs.
-The following sections will provide a brief overhead view of how everything
-fits together.
+_Details on how to use define and extend the command system_
+
+= Introduction =
+
+The basis of all in-game operations are _commands_. These can be anything from the simple `look` and `get` commands to complex esoteric administration and world-building functions. A host of default commands are present in plain Evennia (you can view them with the `help` command). Evennia's command system is however easily extended and modified, including making new commands as well as redefining any or all of the default ones.
+
 <wiki:toc max_depth="3" />
 
-== Command Table class ==
+= Command system basic structure =
+
+== The Command Table class ==
+
 The !CommandTable class in `src/cmdtable.py` serves as the backbone to the
 command system. It is relatively simple, in that it is a class that wraps
 a dictionary with some convenience methods. Of particular importance is
-the add_command() function.
+the `add_command()` function.
 
 Looking further down in `cmdtable.py`, you may notice that there are two
 global command tables: one for global logged in commands, and the other for
@@ -17,20 +22,24 @@ not when it sends a command, the Command Handler will run get_command_tuple()
 on the appropriate command table.
 
 == Command Handler ==
+
 The command handler is located in `src/cmdhandler.py` and handles parsing user
 input. The Command class is a container for each incoming command, assisting
 in parsing and storing input. 
 
-Looking at the handle() function in the main namespace of the module, this is
+Looking at the handle() function in the main name space of the module, this is
 where the command handling begins. A Command object is passed to it, and it
 attempts to find a command match.
 
-== Command Modules ==
+= Command Modules =
+
+All commands are defined in _command modules_, these are normal python modules containing command definitions as well as performing the necessary operations to register those commands with the game. 
+
 If you look in `src/config_defaults.py` at the `COMMAND_MODULES` tuple, this
 is the list of command modules that are imported when the server is started
 up. Take a look at any of the command modules under `src/commands/` and note
 that there are a few important things to keep in mind:
- * In the imports section, the needed command tables are imported.
+ * In the imports section, the needed command table(s) are imported.
  * After each command definition, the function is added to the appropriate command table via add_command().
  * One function may be added multiple times under different command names.
  * Look at `src/cmdtable.py` for the `add_command()` syntax.
@@ -62,23 +71,20 @@ def cmd_mycommand(command):
     args = command.command_argument
     switches = command.command_switches    
     #
-    # ... defining the command ...
+    # ... define the command ...
     #
 
 # add the finished command to the global command handler
 GLOBAL_CMD_TABLE.add_command("mycommand", cmd_mycommand)
 }}}
 
-
 == Adding Custom Commands ==
 When possible, one should never modify Evennia's codebase command modules in
 general game development. A module should be placed under `game/gamesrc/commands/`.
-In this directory is an `example.py` file that should serve as an example.
 
 === Step 1: Create command module ===
 Create your command module file under `game/gamesrc/commands`. It is suggested
-that you use the `example.py` example command module as a template. You may
-find this in the command modules directory.
+that you use the `game/gamesrc/commands/examples/example.py` command module as a template. 
 
 === Step 2: Add the module to settings.py ===
 Add the command module's python import name to `settings.py` in the
@@ -102,13 +108,51 @@ you'd like to add a login screen command, you'll want to add your module to
 
 === Step 3: Restart ===
 If your game is currently running, shut it down via @shutdown or `evennia.py`.
-Start it back up and your new command module should be good to go.
+Start it back up and your new command module should be good to go. You only need to do this the first time you add a new module to `settings.py`. Thereafter you just use `@reload/commands` from in game whenever you make changes. 
 
-== Auto-help system == 
+= Commands defined on objects =
 
-Evennia can automatically create help entries for you using its _auto-help_ system. This use the `__doc__` string of your command and formats it into a nice help entry. While this is done automatically as long as you have not turned off `HELP_AUTO` in `settings.py`, you might want to customize things like help category and viewing permissions. See the [HelpSystem Help system] page for more information.  
+You often might want to add commands that operates or works only on a particular object. For example you might want to be able to `climb` trees in your game. `climb` should then of course only be available when there actually is a tree present. 
+
+Object-based commands are created the same way as normal commands, the only difference is how they are stored in the system. Instead of adding your command to `GLOBAL_CMD_TABLE` you add it to the object's own individual command table through its [ScriptParent Script Parent]. 
+
+Take a look at `game/gamesrc/parents/examples/red_button.py`. This is an example of an object implementing two commands on itself. At the bottom of the module is a `class_factory()` function. This exists in all script parents and is called to instantiate a new object of this type. It to this newly created object that you need to add your commands.
+{{{
+# ... at the end of the script parent module
+# (above this you have defined your commands)
+def class_factory(source_obj):
+    # instantiate the object
+    obj = Tree(source_object)
+    # add your commands
+    obj.command_table.add_command("climb", cmd_climb)
+    return obj
+}}}
+Whenever players are in the same room as tree-objects inheriting from this script parent they will from now on be able to `climb` the tree.
+
+= Commands defined in States = 
+
+[StateSystem States] are special game modes where an entirely separate set of commands may come into play, completely separate from the normal game. State-commands are defined exactly like other commands, but instead of adding them to `src.cmdtable.GLOBAL_CMD_TABLE` you use `src.statetable.GLOBAL_STATE_TABLE` instead. 
+
+The procedure is slightly more complex than that however since the state itself must be created and defined first (this is done only once for each state). The syntax of `add_command()` is also slightly changed since adding a state command also requires you to specify which state you are adding the command to. 
+{{{
+from src.statetable import GLOBAL_STATE_TABLE
+# create a new state 
+GLOBAL_STATE_TABLE.add_state("mystate") 
+# add a state-only command to this state. Note 
+# that you have to specify the state name too. 
+GLOBAL_STATE_TABLE.add_command("mystate", "mycommand", cmd_mycommand)
+}}}
+See [StateSystem The State System] for more detailed information and options concerning defining and adding commands to states. 
+
+= Auto-help system =
+
+Evennia can automatically create help entries for you using its _auto-help_ system. 
+The auto-help use the `__doc__` string of your command and formats it into a nice help entry. This works for both global and state-based commands (objects have to define their own `help`-type commands if they want to offer help functionality).
+
+While this is done automatically as long as you have not turned off `HELP_AUTO` in `settings.py`, you might want to customize things like help category and viewing permissions. See the [HelpSystem Help system] page for more information.  
 
 = Assorted Notes =
+
 == Command Sources ==
 Commands are issued from the perspective of Object classes, not sessions. 
 This means that for each command issued, the originator is an Object, not a 
@@ -118,10 +162,9 @@ something, even without having a session associated to it.
 The object that executed the command is commonly referred to as `source_object`
 in the code.
 
-== Re-Loading after Changes ==
+== Reloading after Changes ==
 It is not necessary to restart your game after modifying a command module that
-is already in `CUSTOM_COMMAND_MODULES`. You may simply use the `@reload` command
-to rebuild the modules and apply any new changes.
+is already in `CUSTOM_COMMAND_MODULES`. You may simply use `@reload/commands` to rebuild the modules and apply any new changes.
 
 == Overriding Standard Commands ==
 If you would like to override a built-in command (IE: one that is in a command
@@ -129,5 +172,5 @@ module under `src/commands/`, you may `add_command()` over it in one of your
 custom command modules under `game/gamesrc/commands/` using the same name.
 This will replace the entry for the command with yours.
 
-Similarly, if you'd like to disable a command, `add_command() with a None value
+Similarly, if you'd like to disable a command, use `add_command()` with a `None` value
 for the command function.
