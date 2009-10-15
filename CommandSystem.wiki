@@ -35,6 +35,41 @@ that there are a few important things to keep in mind:
  * One function may be added multiple times under different command names.
  * Look at `src/cmdtable.py` for the `add_command()` syntax.
  
+Example:
+
+{{{
+# import the global command table
+import src.cmdtable.GLOBAL_CMD_TABLE
+
+# define the command. Add a useful docstring 
+# to it; this is used by evennia's auto-help
+# system. 
+def cmd_mycommand(command):
+    """
+    mycommand - my own command
+
+    Usage: 
+      mycommand[/switches] <arguments>
+
+    Switches:
+      switch1 : this does this ...
+      switch2 : this does that ...
+
+    Description of mycommand ...
+    """
+    # extract the command's arguments
+    source_object = command.source_object
+    args = command.command_argument
+    switches = command.command_switches    
+    #
+    # ... defining the command ...
+    #
+
+# add the finished command to the global command handler
+GLOBAL_CMD_TABLE.add_command("mycommand", cmd_mycommand)
+}}}
+
+
 == Adding Custom Commands ==
 When possible, one should never modify Evennia's codebase command modules in
 general game development. A module should be placed under `game/gamesrc/commands/`.
