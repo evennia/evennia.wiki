@@ -15,6 +15,11 @@ Basic objects can be anything -- swords, flowers and non-player characters. They
 > @create box
 }}}
 This created a new 'box' (an object of type THING) in your inventory. Use the command `inventory` (or `i`) to see it. 
+Now, 'box' is a rather short name, let's is give a few aliases.
+{{{
+> @name box = very large box;box;very;bo;crate
+}}}
+We now actually renamed the box to _very large box_ (and this is what we will see when looking at the room), but we will also recognize it by any of the other names we give - like _crate_ or simply _box_ as before. We could have given these aliases directly after the name in the `@create` command, this is the case for all creation commands below too - you can always tag on a list of ;-separated aliases to the name. 
 {{{
 > drop box
 }}}
@@ -51,9 +56,9 @@ There is only so much fun you can do with the box at this point, but by using Ev
 
 The main command for shaping the game world is `@dig`. If you for example are standing in Limbo, you can in one go dig a route 'north' to your new house location like this: 
 {{{
-> @dig house = north, south
+> @dig house = north;n;no, south;s;so
 }}}
-This will create a new room named 'house'. It will also directly create an exit from your current location named 'north' and a corresponding exit named 'south' in the house room leading back to Limbo. Exits can have any name and need not be named after compass directions - we could have used door, entrance, northern-path or whatever. 
+This will create a new room named 'house'. It will also directly create an exit from your current location named 'north' and a corresponding exit named 'south' in the house room leading back to Limbo. We also define a few common aliases to those exits, so people don't have to write the full thing all the time. Exits can have any name and need not be named after compass directions - we could have used door, entrance, northern-path or whatever. 
 
 You do not _have_ to supply exits when digging rooms; you can create exits from anywhere at any time using the `open` command: 
 {{{
