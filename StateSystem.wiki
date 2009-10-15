@@ -75,6 +75,8 @@ So, when you use the command `help` from inside the state it is actually this co
 
 You should always define doc-strings for your commands so that the auto-help system has something to fall back on. The only exception might be if you are overwriting the functionality of an already existing command. Not creating a doc-string for your replacement state-command will then not add an help entry for it. This means that you will get the help for the original command instead. 
 
+If you do not want the auto-help created help entries, create your own state- `help` command. The system also automatically defines `statehelp` as an alias to `help`; to completely hide the auto-help functionality you need to redefine this too. 
+
 See the [HelpSystem Help System] page for more information about defining help for state commands. 
  
 == Example: Creating a dark state==
