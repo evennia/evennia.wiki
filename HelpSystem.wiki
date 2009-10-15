@@ -53,8 +53,10 @@ Take a look at some of the example commands for more help.
 
 = Help markup =
 
-The help system supports limited markup: If you have a complex command with a lot of different aspects you might want to split its help into several different subtopics. You can do this by adding lines of the form ´[[MySubtopic]]´ to your doc string. This would create a subtopic named _MySubtopic_ with all the text following the markup in it. You can add as many such sub topics as you want. This is most useful in the case of command doc-strings, but you can also add subtopics by splitting your text with markup headers in the @sethelp command.
-
+The help system supports limited markup: If you have a complex command with a lot of different aspects you might want to split its help into several different subtopics. You can do this by adding lines of the form `[[MySubtopic]]` to your doc string. This would create a subtopic named _!MySubtopic_ with all the text following the markup in it. You can add as many such sub topics as you want. Using markup is mainly intended for use in command doc-strings, but you can also add subtopics by splitting your text with markup headers in the `@sethelp` command if you want.
+{{{
+> @sethelp/add roleplaying : Lots of text [[rp_2]] More text ... [[rp_3]] Yet more ...
+}}}
 The markup header for each subtopic also accepts an optional category and a permission tuple. If either is not specified the category and permissions of the main help entry will be used. 
 {{{
 
@@ -94,4 +96,4 @@ As seen, there is no way to turn on/off auto-help. Indeed, whenever you define n
 
 ... However, you do of course not have to use these auto-help entries if you don't want to. Maybe you just want to show a page with a summary of all commands instead of having to go to each individual entry? Just add your own version of the ´help´ command, overwriting the default one. 
 
-You can in fact get both your own way and the auto-help way if you want - the state system also maps `help` to the command `info` to allow for this. To completely hide the auto-help created help index in a state with your own stuff, redefine both ´help´ and ´info´. 
+You can in fact get both your own way and the auto-help way if you want - the state system also maps `help` to the command `info` to allow for this. To completely hide the auto-help created help index in a state with your own stuff, redefine both `help` and `info`. 
