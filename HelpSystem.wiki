@@ -96,6 +96,6 @@ As seen, there is no way to turn on/off auto-help. Indeed, whenever you define n
 
 ... However, you do of course not have to use these auto-help entries if you don't want to. Maybe you just want to show a page with a summary of all commands instead of having to go to each individual entry? Just add your own version of the ´help´ command, overwriting the default one. 
 
-You can in fact get both your own way and the auto-help way if you want - the state system also maps `help` to the command `info` to allow for this. To completely hide the auto-help created help index in a state with your own stuff, redefine both `help` and `info`. 
+You can in fact get both your own way and the auto-help way if you want - the state system also maps `statehelp` as an alias to `help` to allow for this. To completely hide the auto-help created help index in a state with your own stuff, redefine both `help` and `statehelp`. 
 
 *Tip*: There is one other way to avoid the state-auto-help, and that is to not create a `__doc__` string at all. This is generally not recommended (it is good form to properly document all your commands), but it can be useful in the situation when you are overwriting a global command in your state, but want to retain its original help entry. With no `__doc__` string, the state-help system will not create a help entry for the command and thus it will defer help searches to the normal help database. This is shown in an example on the [StateSystem State system] page.
