@@ -1,6 +1,6 @@
 = State System =
 
-'States' are special modes a player can end up in. Inside a state only certain commands - which can be completely different from the normal ones - are available to the player. This remains the case until they leave the state for some reason. States are useful to create anything from in-game text editors to NPC dialogues and character creation menus. 
+_States_ are special modes a player can end up in. Inside a state only certain commands - which can be completely different from the normal ones - are available to the player. This remains the case until they leave the state for some reason. States are useful to create anything from in-game text editors to NPC dialogues and character creation menus. 
 One could also imagine using them to let a player for example enter a special "combat mode" where only the relevant commands are available.
 
 <wiki:toc max_depth="3" />
@@ -69,19 +69,14 @@ With `exit_command=True` you will add the default `@exit` command to your state.
 
 ===On the State help system ===
 
-All states try to automatically include a `help` command of some type. 
+All states include a `help` command by default and use the auto-help functionality to build a separate help index for your state commands. This means that you can name your commands whatever you want - you will never interfere or overwrite anything outside the state. 
 
-There are basically two variants of a state, as far as help files are concerned - those states that include global commands in it, and those that don't.
+So, when you use the command `help` from inside the state it is actually this command and not the normal one which is executed. This command searches the state-defined help system for a match first. Only if no match is found does it defer control to the normal help system as usual. This way the player will have access to the help system at all times. 
 
-If you include _any_ global commands in your state (by setting the `global_cmds` argument to anything but `None` in `add_state()`), the state will automatically use the normal help system of Evennia -- the normal `help` command is imported automatically. This is usually what you want; a player might get frustrated if they cannot look up the help at any time.
+You should always define doc-strings for your commands so that the auto-help system has something to fall back on. The only exception might be if you are overwriting the functionality of an already existing command. Not creating a doc-string for your replacement state-command will then not add an help entry for it. This means that you will get the help for the original command instead. 
 
-When _no_ global commands are imported, the State system tries to isolate itself as much as possible from the rest of the game commands. It even sets up its own help mechanism that is not a part of the normal help index. This means you don't have to worry about name clashes or overwriting help files (see below), you have your own little game in the game. 
-This "local" help system can only be updated by using the `auto_help` functionality (it also supports markup (see the [CommandSystem Command System] page for more info). If you don't want to use `auto_help` it is probably a good idea to make your own `help` command and have it display a page with the relevant info. 
-
-===Caveats of the State help system===
-
-A very useful feature of the State system is to override global commands. But whereas the global commands themselves will not be overwritten, even if they have the same name (they will return to normal once the state is exited), the help file for them _will_ ... This is something to remember when mixing state commands with global commands; If you want to keep your normal docs intact, either try to make the state-command's names unique, or avoid setting the `auto_help` flag for those commands whose names clash with a global command.
-
+See the [HelpSystem Help System] page for more information about defining help for state commands. 
+ 
 == Example: Creating a dark state==
 
 This state is triggered when the player enters a room which is "dark". This check can be done in various ways. Most likely the room in question has been implemented with a [ScriptParent script parent] that checks when a player first enters the room. When this happens, the room grabs the player object and sends it as an argument to `enter_darkness()` below. This function  shifts the player into the dark state unless they have some sort of light source. 
@@ -105,6 +100,9 @@ def exit_darkness(pobject):
 
 def cmd_look(command):
     # we redefine the normal look command.
+    # since we add no docstring, the state help
+    # system will defer us to the normal 
+    # help entry in the global help db.
     pobject = command.source_object
     if pobject.has_flag("HAS_LIGHT"):
        pobject.emit_to("You can see again!")
