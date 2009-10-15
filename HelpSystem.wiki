@@ -1,4 +1,4 @@
-How to use Evennia's help system
+_How to use Evennia's help system_
 
 <wiki:toc max_depth="3" />
 
