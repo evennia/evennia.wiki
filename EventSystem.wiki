@@ -108,4 +108,4 @@ In the last step we make sure to make a new event using the correct object as an
 
 == Assorted Notes ==
 
-Since the event system is (currently) not covered by the @reload functionality but must be imported from a command or script-parent module, doing @reload will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. 
+Since the event system is not covered by the @reload functionality but must be imported from a command or script-parent module, doing @reload will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. If you include the event inside the parent definition (as in the second example above) this is of course not a problem, but in the case of global events it can be a good idea to have it in a separate module. 
