@@ -101,7 +101,7 @@ from src import scheduler # this would be at the top of the file
 def class_factory(source_obj):
     # we here create a new event and add it to the scheduler, with the 
     # new object as an argument - so it will only call that one. 
-    scheduler.add_event(ButtonEvent(source_object))
+    scheduler.add_event(BlinkEvent(source_object))
     return BasicObject(source_obj)
 }}}
 In the last step we make sure to make a new event using the correct object as an argument. 
