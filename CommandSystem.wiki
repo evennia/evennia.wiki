@@ -31,6 +31,19 @@ Looking at the handle() function in the main name space of the module, this is
 where the command handling begins. A Command object is passed to it, and it
 attempts to find a command match.
 
+== Parsing the command ==
+
+When entering a command into the MUD, there are a few ways it can look in order for Evennia's parser to understand it. Below are examples of the supported forms
+
+ # *command* - the simplest form of command, just the name in one word. 
+ # *command argument* - this is a command taking an argument.
+ # *command/switch argument* - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between. 
+ # *command/switch1/switch2* - any number of switches can be added to the command by just adding more /switch statements to the end of the command name. 
+ # *command with many words* - this command form consists of many words, separated by spaces (e.g. 'push button' instead of 'pushbutton'). This form does _not_ accept any switches and is intended for simple in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in settings.py, in the variable COMMAND_MAXLEN.
+ # *command with many words argument* - multi-word commands can also have arguments. 
+
+When parsing the raw input, the parser will build a _Command_ object specifying the command's name, switches and its argument. The argument is left completely unparsed - this must be handled by command's command module. 
+
 = Command Modules =
 
 All commands are defined in _command modules_, these are normal python modules containing command definitions as well as performing the necessary operations to register those commands with the game. 
@@ -127,7 +140,13 @@ def class_factory(source_obj):
     obj.command_table.add_command("climb", cmd_climb)
     return obj
 }}}
-Whenever players are in the same room as tree-objects inheriting from this script parent they will from now on be able to `climb` the tree.
+Whenever players are in the same room as tree-objects inheriting from this script parent they will from now on be able to `climb` the tree. 
+
+Multi-word commands (commands containing spaces) are particularly useful for object commands. 
+Consider for example that you have a room with three button objects, one green, one red and one blue. There are three (obvious) ways to allow you to choose which button to press.
+ # You could define a global command named `push` and have it look for a colour argument (`push blue`). This would be a _bad_ idea. Not only does your `push` command have to have a lot of checks to see that there really are buttons in the room, it is also hard to make it generic. Adding new buttons with new functionality will quickly have the `push` command grow larger and more bloated. No, this is clearly a job for on-object commands. 
+ # You could define the command `push` on each button and have each of them check so that the argument to the command matches their own colour. The parser does look for commands on objects before global commands, so we will not accidentally run the global `push` command. But the parser cannot differentiate between the `push`-commands on the three buttons! It will just grab the first one and use that. This means that the other two buttons will not be pushable. 
+ # The last, and recommended, way out of this is to assign _multi-word_ commands on the respective object. A command `push green button` or `push red button` can not be mistaken between the buttons and is also intuitive for the user while not bogging down a global `push` command with any extra checks. 
 
 = Commands defined in States = 
 
@@ -142,7 +161,7 @@ GLOBAL_STATE_TABLE.add_state("mystate")
 # that you have to specify the state name too. 
 GLOBAL_STATE_TABLE.add_command("mystate", "mycommand", cmd_mycommand)
 }}}
-See [StateSystem The State System] for more detailed information and options concerning defining and adding commands to states. 
+See [StateSystem The State System] for more detailed information and options concerning defining and adding commands to states.
 
 = Auto-help system =
 
@@ -150,6 +169,16 @@ Evennia can automatically create help entries for you using its _auto-help_ syst
 The auto-help use the `__doc__` string of your command and formats it into a nice help entry. This works for both global and state-based commands (objects have to define their own `help`-type commands if they want to offer help functionality).
 
 While this is done automatically as long as you have not turned off `HELP_AUTO` in `settings.py`, you might want to customize things like help category and viewing permissions. See the [HelpSystem Help system] page for more information.  
+
+= Command aliases =
+
+Some commands are used so often that they warrant a shorter version too. An example is `look` that is used so often that one usually wants `l` to work the same way. This is handled by _aliases_.
+The default aliases in Evennia are set up from a dictionary variable in the file `src/config_defaults.py` called COMMAND_ALIASES. Copy the dictionary over to your `game/settings.py` file and add your own. Note however that this setting is only used once, when the game starts for the very first time. To add command-aliases later you can use the 
+`@setcmdalias` command. 
+{{{
+@setcmdalias/add sh = @sethelp
+}}}
+The above example allows the user to use `sh` to edit help files instead of having to write out the full `@sethelp`. 
 
 = Assorted Notes =
 
