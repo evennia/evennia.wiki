@@ -36,7 +36,7 @@ attempts to find a command match.
 When entering a command into the MUD, there are a few ways it can look in order for Evennia's parser to understand it. Below are examples of the supported forms
 
  # *command* - the simplest form of command, just the name in one word. 
- # *command argument* - this is a command taking an argument.
+ # *command argument* - this is a command taking an argument. The argument is 'everything else' input by the user - the parser does not process it in any way. 
  # *command/switch argument* - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between. 
  # *command/switch1/switch2* - any number of switches can be added to the command by just adding more /switch statements to the end of the command name. 
  # *command with many words* - this command form consists of many words, separated by spaces (e.g. 'push button' instead of 'pushbutton'). This form does _not_ accept any switches and is intended for simple in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in settings.py, in the variable COMMAND_MAXLEN.
