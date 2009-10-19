@@ -33,16 +33,18 @@ attempts to find a command match.
 
 == Parsing the command ==
 
-When entering a command into the MUD, there are a few ways it can look in order for Evennia's parser to understand it. Below are examples of the supported forms
+When entering a command into the MUD, there are a few ways it can look in order for Evennia's parser to understand it. Below are examples of the supported forms.
 
- # *command* - the simplest form of command, just the name in one word. 
- # *command argument* - this is a command taking an argument. The argument is 'everything else' input by the user - the parser does not process it in any way. 
- # *command/switch argument* - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between. 
- # *command/switch1/switch2* - any number of switches can be added to the command by just adding more /switch statements to the end of the command name. 
- # *command with many words* - this command form consists of many words, separated by spaces (e.g. 'push button' instead of 'pushbutton'). This form does _not_ accept any switches and is intended for simple in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in settings.py, in the variable COMMAND_MAXLEN.
- # *command with many words argument* - multi-word commands can also have arguments. 
+ # *_command_* - the simplest form of command, just the name in one word (`look`). 
+ # _command *argument*_ - this is a command separated from its _argument_ by a space (`look here`). The argument consists 'everything else' not part of the command itself - it can have any number of words, white space, etc - the parser does not process it in any way and must be properly handled by the command's own programming.
+ # _command*/switch* argument_ - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between (`@sethelp/add`). 
+ # _command*/switch1/switch2* argument_ - any number of switches can be added to the command by just adding more /switch statements to the end of the command name (`@reload/aliases/commands/scripts`). 
+ # *_command with many words_* - this command form consists of many words, separated by spaces (e.g. `push green button` instead of `pushbutton` or `push_green_button`). This form does _not_ accept any switches and is intended for simple in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in settings.py, in the variable COMMAND_MAXLEN.
+ # _command with many words *argument*_ - multi-word commands can also have arguments (`read page 14`). 
 
-When parsing the raw input, the parser will build a _Command_ object specifying the command's name, switches and its argument. The argument is left completely unparsed - this must be handled by command's command module. 
+When parsing the raw input, the parser will build a _Command_ object specifying the command's name, switches and its argument. The treatment of eventual arguments are left completely up to the command's _command module_. This allows for considerable flexibility in defining what syntax your game's commands should have. For example, if you don't like the look of the (MUX-inspired) switches you could completely remove their use and handle options through the argument instead.
+
+Do not set COMMAND_MAXLEN larger than you actually plan to use - the parser has to search all possible command lengths in order to separate possible arguments from a multi-word command. 
 
 = Command Modules =
 
@@ -143,10 +145,11 @@ def class_factory(source_obj):
 Whenever players are in the same room as tree-objects inheriting from this script parent they will from now on be able to `climb` the tree. 
 
 Multi-word commands (commands containing spaces) are particularly useful for object commands. 
-Consider for example that you have a room with three button objects, one green, one red and one blue. There are three (obvious) ways to allow you to choose which button to press.
- # You could define a global command named `push` and have it look for a colour argument (`push blue`). This would be a _bad_ idea. Not only does your `push` command have to have a lot of checks to see that there really are buttons in the room, it is also hard to make it generic. Adding new buttons with new functionality will quickly have the `push` command grow larger and more bloated. No, this is clearly a job for on-object commands. 
- # You could define the command `push` on each button and have each of them check so that the argument to the command matches their own colour. The parser does look for commands on objects before global commands, so we will not accidentally run the global `push` command. But the parser cannot differentiate between the `push`-commands on the three buttons! It will just grab the first one and use that. This means that the other two buttons will not be pushable. 
- # The last, and recommended, way out of this is to assign _multi-word_ commands on the respective object. A command `push green button` or `push red button` can not be mistaken between the buttons and is also intuitive for the user while not bogging down a global `push` command with any extra checks. 
+Consider for example that you have a room with three different trees in it, one oak, one birch and one pine. Just writing `climb` now will not let you choose between the trees, rather the parser will search all objects in the room and stop at the first command match to `climb` that it finds (let's say it's the one defined on the oak). You will thus never get to climb the other two trees. There are two main ways to resolve this dilemma:
+
+ # You could define a global command named `climb` (instead of the ones on the trees) and use its argument to target the corect tree. So you would have to write `climb birch`, the handler would study the room to see if there is a `birch` object there and then you would climb it. This would be a _bad_ idea. Not only does your `climb` command have to have a lot of checks to see that there really are trees in the room, it is also hard to make the experience customized for different trees. Adding new trees will quickly have the `climb` command grow larger and more bloated. No, this is clearly a job for on-object commands. 
+ # As discussed above, just defining `climb` commands on all objects will confuse the parser, having it pick only the first match. 
+ # The last, and recommended, way out of this is to assign _multi-word_ commands on the respective object. The commands are really named `climb birch` or `climb oak` (no arguments). This can not be confused and is also intuitive to the user while not bogging down a global `climb` command (which you might want to have for other situations) with any extra checks. 
 
 = Commands defined in States = 
 
