@@ -35,16 +35,16 @@ attempts to find a command match.
 
 When entering a command into the MUD, there are a few ways it can look in order for Evennia's parser to understand it. Below are examples of the supported forms.
 
- # *_command_* - the simplest form of command, just the name in one word (`look`). 
- # _command *argument*_ - this is a command separated from its _argument_ by a space (`look here`). The argument consists 'everything else' not part of the command itself - it can have any number of words, white space, etc - the parser does not process it in any way and must be properly handled by the command's own programming.
- # _command*/switch* argument_ - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between (`@sethelp/add`). 
+ # *_command_* - the simplest form of command, just the name in one word (e.g. `look`). 
+ # _command *argument*_ - this command has an _argument_ separated from the command name by a space (e.g. `look here`). The argument consists of 'everything else' not part of the command itself - it can have any number of words, white space, etc - the parser does not process it in any way and the argument must must be properly handled by the command's own programming.
+ # _command*/switch* argument_ - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between (`@sethelp/add`). The list of switches always ends the command name.  
  # _command*/switch1/switch2* argument_ - any number of switches can be added to the command by just adding more /switch statements to the end of the command name (`@reload/aliases/commands/scripts`). 
- # *_command with many words_* - this command form consists of many words, separated by spaces (e.g. `push green button` instead of `pushbutton` or `push_green_button`). This form does _not_ accept any switches and is intended for simple in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in settings.py, in the variable COMMAND_MAXLEN.
- # _command with many words *argument*_ - multi-word commands can also have arguments (`read page 14`). 
+ # *_command with many words_* - this command form consists of many words, separated by spaces (e.g. `push green button` instead of `pushbutton` or `push_green_button`). This form does _not_ accept any switches (so the very first word of the command can not contain a `/` or it will be treated as a one-word command with a switch). Multi-word commands are intended for in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in `settings.py`, in the variable `COMMAND_MAXLEN`.
+ # _command with many words *argument*_ - multi-word commands can also have arguments (e.g. `read page 14`). 
 
-When parsing the raw input, the parser will build a _Command_ object specifying the command's name, switches and its argument. The treatment of eventual arguments are left completely up to the command's _command module_. This allows for considerable flexibility in defining what syntax your game's commands should have. For example, if you don't like the look of the (MUX-inspired) switches you could completely remove their use and handle options through the argument instead.
+When parsing the raw input, the parser will build a _Command_ object specifying the command's name, switches and its argument. The treatment of eventual arguments are left completely up to the command's _command module_ (see next section). This allows for considerable flexibility in defining what syntax your game's commands should have. For example, if you don't like the look of the (MUX-inspired) switches you could completely remove their use and handle options through the argument instead.
 
-Do not set COMMAND_MAXLEN larger than you actually plan to use - the parser has to search all possible command lengths in order to separate possible arguments from a multi-word command. 
+Do not set `COMMAND_MAXLEN` larger than you actually plan to use - the parser has to search all possible command lengths in order to separate possible arguments from a multi-word command. 
 
 = Command Modules =
 
@@ -129,9 +129,9 @@ Start it back up and your new command module should be good to go. You only need
 
 You often might want to add commands that operates or works only on a particular object. For example you might want to be able to `climb` trees in your game. `climb` should then of course only be available when there actually is a tree present. 
 
-Object-based commands are created the same way as normal commands, the only difference is how they are stored in the system. Instead of adding your command to `GLOBAL_CMD_TABLE` you add it to the object's own individual command table through its [ScriptParent Script Parent]. 
+Object-based commands are normally defined in the [ScriptParent Script Parent] module of the particular type of object you are building. The command definition is created in the same way as normal commands, but you also have access to `command.scripted_obj` inside the command definition to refer to the object the command is resides on. 
 
-Take a look at `game/gamesrc/parents/examples/red_button.py`. This is an example of an object implementing two commands on itself. At the bottom of the module is a `class_factory()` function. This exists in all script parents and is called to instantiate a new object of this type. It to this newly created object that you need to add your commands.
+There is also a difference in how they are stored in the system. Instead of adding your command to `GLOBAL_CMD_TABLE` you add it to the object's own individual command table through its script parent. Take a look at `game/gamesrc/parents/examples/red_button.py`. This is an example of an object implementing two commands on itself. At the bottom of the module is a `class_factory()` function. This exists in all script parents and is called to instantiate a new object of this type. It to this newly created object that you need to add your commands.
 {{{
 # ... at the end of the script parent module
 # (above this you have defined your commands)
@@ -169,7 +169,7 @@ See [StateSystem The State System] for more detailed information and options con
 = Auto-help system =
 
 Evennia can automatically create help entries for you using its _auto-help_ system. 
-The auto-help use the `__doc__` string of your command and formats it into a nice help entry. This works for both global and state-based commands (objects have to define their own `help`-type commands if they want to offer help functionality).
+The auto-help use the `__doc__` string of your command and formats it into a nice help entry. This works for both global and state-based commands. Object-commands have no auto-help functionality. Individual object types have to define their own `help`-type commands if they want to offer help functionality.
 
 While this is done automatically as long as you have not turned off `HELP_AUTO` in `settings.py`, you might want to customize things like help category and viewing permissions. See the [HelpSystem Help system] page for more information.  
 
