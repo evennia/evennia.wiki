@@ -92,6 +92,6 @@ Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will ju
 
 === Caveats of Interactive mode ===
 
-Interactive mode is very useful, but there is however one important caveat to remember: Technically, interactive mode is implemented as an Evennia [StateSystem State]. And since a player object (like the one you use to call `@batchcommand`) can only exist in one state at a time, this means that running _commands that change the player's state_ will kick you out of Interactive mode, aborting the batch processing. It won't damage the system, but you should be aware of it so as to not get confused. 
+Interactive mode is very useful, but there is however one important caveat to remember: You cannot enter [StateSystem states] while running the batch processor in interactive mode. This is intentional and almost always what you want. Imagine for example that you build a 'dark' room, like the one shown in the example [StateSystem here]. In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ... the batch processor allows you to create and detail rooms as you want, regardless of which state effects they have. 
 
-Easiest is to run state-changing commands from their own file and without the `/interactive` switch. At this time, none of the default commands in Evennia (apart from `@batchprocess` itself) changes the player state. 
+If you _want_ to be able to enter states from the batch processor (quite unlikely during the build process) you therefore have to run it non-interactively.
