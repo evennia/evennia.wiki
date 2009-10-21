@@ -8,7 +8,7 @@ An important part of Evennia is the online help system. This allows the players 
 
 = Viewing the help database =
 
-The main command for this is of course `help`. This will show a list of help _categories_, Using `help topics` will list all commands within each category.
+The main command for this is of course `help`. This will show a list of help _categories_, Using `help topics` will list all commands within each category. You can also list individual help categories and the topics within as desired. 
 
 = The parts of a help entry = 
 
