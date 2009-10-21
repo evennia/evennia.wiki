@@ -47,14 +47,6 @@ The `add_state()` function allows for considerable customization of your state b
            exit_command=False)
 }}}
 
-===Bypassing states ===
-
-When building a room like the 'dark room' mentioned below, you (the builder) generally don't want to be forced into the state yourself, where not all your normal build commands are not available. 
-
-For working on such rooms it is therefore easiest if you have the permission `genperms.admin_nostate` set on yourself; this will stop you from entering any states at all. This is intended as a temporary permission only used while building.
-
-In the case of a superuser, using the permission system does not work (they always have all permissions), so they have to instead set the flag `ADMIN_NOPERM` on themselves if they want to avoid entering states (of course, the superuser have access to the batchprocessor, which also avoids any states).
-
 ===Including global commands in your state===
 
 With "global commands" are meant all the normal commands in Evennia, every-day ones like `look`, `@create`, `examine`, etc. The state system allows you to include all or a part of these in your state. This way you can create states that work very similar to normal operation, except e.g. a few commands are removed or work differently. Just one example would be a "dark" state, where all commands involving looking are changed to return other texts (or removed completely!). 
@@ -74,6 +66,14 @@ In Evennia, an exit from a room can be named anything, like _door_ or _north_. N
 With `exit_command=True` you will add the default `@exit` command to your state. This quits the state right away and is good for testing and making sure players don't get stuck. In many situations you don't want the player to be able to leave the state too easily though. That, or you have coded things to clean up (like temporary variables and attributes) before exiting. In those cases it's better to leave this off and define your own custom exit command. 
 
 `add_state(statename, global_cmds=all,allow_exits=True,allow_obj_cmds=True)` will make your state indistinguishable from normal gameplay. 
+
+===Bypassing states ===
+
+When building a room like the 'dark room' mentioned below, you (the builder) generally don't want to be forced into the state yourself -- a state where some or all of your normal build commands are unavailable. 
+
+For working on such rooms it is therefore easiest if you have the permission `genperms.admin_nostate` set on yourself; this will stop you from entering any states at all. This is intended as a temporary permission only used while building.
+
+In the case of a superuser, using the permission system does not work (they always have all permissions), so they have to instead set the flag `ADMIN_NOPERM` on themselves if they want to avoid entering states (of course, the superuser has access to the batchprocessor, which also avoids entering any states).
 
 ===On the State help system ===
 
