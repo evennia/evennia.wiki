@@ -16,7 +16,11 @@ The batch processor is a superuser-only function, invoked by
 {{{
 @batchprocess my_batchfile.ev
 }}}
-Where `my_batchfile.ev` is the full path to a _batch file_ with Evennia commands that you have previously created. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
+Where `my_batchfile.ev` is the path to a _batch file_ of your choice. This path is given like a normal filename path relative to a folder you defien to hold your batch files. This is set in your settings file with the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/example_batch.ev`, you would use
+{{{
+@batchprocess examples/example_batch.ev
+}}}
+A batch file contains a list of Evennia commands that you have previously entered. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
 
 ==The batch file== 
 
@@ -71,8 +75,7 @@ know you want to!
 drop button
 }}}
 
-To test this, run `@batchprocess` with the full path to this file as argument. A 
-button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use `@batchprocess`. 
+To test this, run `@batchprocess` on the file (you can give the filename relative your `BATCH_IMPORT_PATH` setting, as mentioned above). A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use `@batchprocess`. 
 
 ==Interactive mode==
 
