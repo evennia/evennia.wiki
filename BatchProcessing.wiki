@@ -16,7 +16,7 @@ The batch processor is a superuser-only function, invoked by
 {{{
 @batchprocess my_batchfile.ev
 }}}
-Where `my_batchfile.ev` is the path to a _batch file_ of your choice. This path is given like a normal filename path relative to a folder you defien to hold your batch files. This is set in your settings file with the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/example_batch.ev`, you would use
+Where `my_batchfile.ev` is the path to a _batch file_ of your choice. This path is given like a normal file name path relative to a folder you define to hold your batch files. This folder is set in your `settings.py` file using the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/example_batch.ev`, you would use
 {{{
 @batchprocess examples/example_batch.ev
 }}}
@@ -79,17 +79,17 @@ To test this, run `@batchprocess` on the file (you can give the filename relativ
 
 ==Interactive mode==
 
-Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of @create, cause you to end up with multiple versions of objects, for example). Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
+Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of `@create`-ing objects you would to end up with multiple copies of same-named objects, for example). Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
 
 If you run interactive mode with the example file you will see this:
 {{{
 == 01/04: @create ===== (hh for help) ============================
 }}}
-This shows that you are on the `@create` command, the first out of only four commands in this batch file. It is worth to note that the command has _not_ been actually processed at this point!
+This shows that you are on the `@create` command, the first out of only four commands in this batch file. Observe that the command `@create` has _not_ been actually processed at this point!
 
-To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to process the current command -- make sure it worked as planned. Use `nn` (next) to go to the next command.
+To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to actually process the current command (this will actually `@create` the button) -- and make sure it worked as planned. Use `nn` (next) to go to the next command. And so on. 
 
-If there are errors, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun indidual troublesome commands -- as mentioned, in a large batch file this can be very useful. Do note that in many cases, commands depend on the previous ones (e.g. if `@create` had failed the following commands would have had nothing to operate on).
+If there are errors, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun indidual troublesome commands -- as mentioned, in a large batch file this can be very useful. Do note that in many cases, commands depend on the previous ones (e.g. if `@create` in the example above had failed, the following commands would have had nothing to operate on).
 
 Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward (without processing any command in between). The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
 
