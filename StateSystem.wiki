@@ -47,6 +47,14 @@ The `add_state()` function allows for considerable customization of your state b
            exit_command=False)
 }}}
 
+===Bypassing states ===
+
+When building a room like the 'dark room' mentioned below, you (the builder) generally don't want to be forced into the state yourself, where not all your normal build commands are not available. 
+
+For working on such rooms it is therefore easiest if you have the permission `genperms.admin_nostate` set on yourself; this will stop you from entering any states at all. This is intended as a temporary permission only used while building.
+
+In the case of a superuser, using the permission system does not work (they always have all permissions), so they have to instead set the flag `ADMIN_NOPERM` on themselves if they want to avoid entering states (of course, the superuser have access to the batchprocessor, which also avoids any states).
+
 ===Including global commands in your state===
 
 With "global commands" are meant all the normal commands in Evennia, every-day ones like `look`, `@create`, `examine`, etc. The state system allows you to include all or a part of these in your state. This way you can create states that work very similar to normal operation, except e.g. a few commands are removed or work differently. Just one example would be a "dark" state, where all commands involving looking are changed to return other texts (or removed completely!). 
