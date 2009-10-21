@@ -45,7 +45,7 @@ One caveat of the auto-help system is that it (intentionally) overwrites whateve
 == Customizing Auto-help for a command ==
 
 As described on the [CommandSystem Command System] page, you add a new command to the game using the `GLOBAL_CMD_TABLE.add_command()` function. If auto-help is on, a new help entry will be created named the same as the command. This function takes three optional arguments related to auto_help.
- * ´help_category´. This specifies which help category the created help entry will end up in, like _Comms_ or _Roleplaying_. If nothing is given, this defaults to `General`.
+ * `help_category`. This specifies which help category the created help entry will end up in, like _Comms_ or _Roleplaying_. If nothing is given, this defaults to `General`.
  * `help_priv_tuple`. This defines the permissions required in order to view the generated help entry. If nothing is given, this defaults to the same permission tuple as the command itself has.  
  * `auto_help_override`. This allows the admin to override the setting in ´game/settings.py´ on a per-command basis. If the flag is `None`, the value of ´HELP_AUTO´ will be used, otherwise the `True/False` value given will be used instead. This is useful for example if you have auto-help off globally but is developing a new command and want its help entry alone to be auto-updated while you work on it. 
 
