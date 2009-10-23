@@ -97,4 +97,4 @@ Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will ju
 
 Interactive mode is very useful, but there is however one important caveat to remember: You cannot enter [StateSystem states] while running the batch processor in interactive mode. This is intentional and almost always what you want. Imagine for example that you build a 'dark' room, like the one shown in the example [StateSystem here]. In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ... the batch processor allows you to create and detail rooms as you want, regardless of which state effects they have. 
 
-If you _want_ to be able to enter states from the batch processor (quite unlikely during the build process) you therefore have to run it non-interactively.
+If you _want_ to be able to enter states from the batch processor (quite unlikely during the build process) you therefore have to run it non-interactively (also make sure you do not have the flag `ADMIN_NOSTATE` set on yourself).
