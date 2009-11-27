@@ -12,6 +12,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
 == Evennia Component Documentation ==
  * [CommandSystem Command System]
  * [ScriptParent Script Parent System]
+ * [CacheSystem Cache System]
  * [StateSystem State System]
  * [EventSystem Event System]
  * [PermissionSystem Permission and Groups System]
