@@ -1,0 +1,101 @@
+_Using the evennia's caches to store data_
+
+<wiki:toc max_depth="3" />
+
+= Introduction =
+
+When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. And so on. Evennia defines its data after how _persistent_ it is. A fully persistent piece of data means that it will survive a reboot (or crash) of the server. If it is not at all persistent (so it will be completely lost upon a reboot), it is referred to as _volatile_. 
+
+Evennia supplies three ways to store your data, based on how persistent it is:
+ * *Persistent data* - this is the default data model of Evennia and means that all data is stored in the database right away. This is what you want for most in-game objects in your world. If you put your valuable sword down in a chest you certainly want it to remain there also after a server reboot! The drawback with fully persistent data is that it means writing to the disk a lot, which means an overhead that you might or might not always want to accept.
+ * *Volatile Cache* - this is data only stored in physical memory, not on disk in the database. The use of volatile cache (or just _cache_) is voluntary. This is most often useful for things that you need to save often (so it would mean a lot of writing to disk), but don't really want to save for posterity. Quickly-updating combat systems is an example. 
+ * *Semi-persistent data* (also known as _persistent cache_ or _pcache_) is a middle-way between the volatile and fully persistent data. The use of pcache is also completely voluntary. The pcache works like the normal cache, but at regular intervals (e.g. every 10 minutes or so) it is backed up to disk. So if the server crashes only the data since the last backup will be lost. 
+
+=Do I need to care?=
+
+If you are just beginning to play with Evennia, no - you probably don't need to care about caches at all. All you need to know about is the normal persistent data model. Virtually all MUD features can be implemented using this model. The caches are used behind the scenes in Evennia but you don't have to worry about them if you don't want to. Just use  `obj.get_attribute_value` and `obj.set_attribute_value` to save/load your data and be happy with that. 
+
+The caches will however be helpful to you in a few situations. 
+ * When you need to save _a lot_ every second. Automatic, rapid combat systems is an example of this. You have to save plenty of data over and over, maybe once every second to keep things going. If you have many players doing this at the same time that's a lot of data to read and write to disk every second, data that you might not even be interested in keeping. 
+ * When building a complex game subsystem that runs on its own and is just accessed now and then. It's not clear such a system would belong to any particular in-game object. You could of course make an invisible "save object" lying around in limbo for this purpose, but this is frankly a rather hack-ish solution when the caches allow data storage completely separated from any in-game object. 
+
+
+=Storing data using the object model=
+
+This is the default operating mode of Evennia and supplies full persistence to your data. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on objects. This is handled using the `set_attribute` and `get_attribute` methods defined in the object model. In e.g. a command definition (see the [CommandSystem Command System] page) you do:
+{{{
+def cmd_testfunc(command):
+   "Test of data storage function"
+   source_object = command.source_object
+   data = "This is the data to save!"
+   # store data in object model (this is saved to disk)
+   source_object.set_attribute("mydata", data)
+   # read data back from disk 
+   data = source_object.get_attribute_value("mydata")
+   # show data to player
+   source_object.emit_to(data)
+}}}
+
+=Storing in Volatile cache=
+
+Normally you use the volatile cache using standard python dot-notation related to the objects in question. The difference is that data is only stored in memory, not on disk. The volatile cache is used in the Evennia engine to remember the [StateSystem state] of a player at every moment.  
+
+{{{
+def cmd_testfunc(command):
+   "Test of data storage function"
+   source_object = command.source_object
+   data = "This is the data to save!"
+   # store data in volatile cache
+   source_object.cache.mydata = data
+   # get the data back from cache
+   data = source_object.cache.mydata
+   # show data to player
+   source_object.emit_to(data)
+}}}
+So far, we are still relating the cache data to a particular game object. Behind the scenes this means that the cache stores your data with an identifier same as the database ID of that object in question (`#3`, `#67` etc). 
+
+But you don't have to relate your data to an existing object. Another advantage of the volatile cache is for when creating your own more advanced subsystems. The volatile cache exists in `src/cache/cache.py` and it has a few useful access functions which you can use directly. This allows you to set up your own cache key and to store your data in whatever way you want at that spot (e.g. as a dict)
+
+For example, let's say you are creating your own economic system. This should be running on its own and remember its state over time. Objects should be able to access the system whenever they need, but it's not obvious that any particular in-game object should host its cache. So we set aside a cache area named `economic_cache` and stores a dictionary there with all the data that the economic system needs. 
+{{{
+from src.cache import cache
+...
+# we somehow obtain data we want to save
+data = MyEconomicSystem()
+
+# Let's say we are storing our data as a dict in cache.
+# We have chosen to save all our economic data in the
+# cache using the key 'economic_cache', so first we 
+# have to get that data back so we can append data to it.
+econom_cache_dict = cache.get_cache("economic_cache") 
+# We now deal with the existing cache, maybe operating on it etc
+# We then save the data in the right spot in the cache. 
+econom_cache_dict["data"] = data
+# And finally we return it to cache so it can be retrieved 
+# at a later time. 
+cache.set_cache("economic_cache", econom_cache_dict)
+}}}
+
+=Storing in Persistent cache=
+
+The persistent cache, or _pcache_ works almost identically to the volatile cache above except you use _pcache_ instead of _cache_ to access it. The pcache is backed up to disk at regular intervals and restored when the server is restored. How often the backup is made is defined in your settings file, using the `CACHE_BACKUP_INTERVAL` variable. 
+
+The pcache is used by Evennia's event system (it is what stores the events flagged as 'persistent') as well as the running in-game time.
+
+Example of storing and retrieving pcache:
+{{{
+# store with object reference
+source_object.pcache.myvar = data
+data = source_object.pcache.myvar
+# store using your own cache allocation
+from src.cache import cache
+cache.set_pcache("my_data_cache", data)
+data = cache.get_pcache("my_data_cache")
+}}}
+If you want to make sure the pcache is saved when you first store the data, you can use the  `cache.save_pcache()` command. 
+
+The default `@time` command will tell you how long time ago the pcache was last saved. Also the `@ps` command will show the default events running in Evennia, one of which handles the saving of the pcache at regular intervals. 
+
+==Advanced topic: Custom persistent storage==
+
+The pcache is actually more advanced than this: If you want you can even set aside a completely separate cache storage object that you save and load from separately from Evennia's _pcache_ object. This allows you to e.g. create a completely separate full-persistence storage scheme (just always call `cache.save_pcache` with the name of your custom cache whenever you write to it) without any relation to the in-game object model. An example of use for this would be to implement a recognition database or other stand-alone database. See the docstrings of the methods in `src/cache/cache` for more help. 
