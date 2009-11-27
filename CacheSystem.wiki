@@ -13,7 +13,7 @@ Evennia supplies three ways to store your data, based on how persistent it is:
 
 =Do I need to care?=
 
-If you are just beginning to play with Evennia, no - you probably don't need to care about caches at all. All you need to know about is the normal persistent data model. Virtually all MUD features can be implemented using this model. The caches are used behind the scenes in Evennia but you don't have to worry about them if you don't want to. Just use  `obj.get_attribute_value` and `obj.set_attribute_value` to save/load your data and be happy with that. 
+If you are just beginning to play with Evennia, no - you probably don't need to care about caches at all. All you need to know about is the normal persistent data model. Virtually all MUD features can be implemented using this model. The caches are used behind the scenes in Evennia but you don't have to worry about them if you don't want to. Just use  `obj.get_attribute_value` and `obj.set_attribute` to save/load your data and be happy with that. 
 
 The caches will however be helpful to you in a few situations. 
  * When you need to save _a lot_ every second. Automatic, rapid combat systems is an example of this. You have to save plenty of data over and over, maybe once every second to keep things going. If you have many players doing this at the same time that's a lot of data to read and write to disk every second, data that you might not even be interested in keeping. 
@@ -22,7 +22,7 @@ The caches will however be helpful to you in a few situations.
 
 =Storing data using the object model=
 
-This is the default operating mode of Evennia and supplies full persistence to your data. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on objects. This is handled using the `set_attribute` and `get_attribute` methods defined in the object model. In e.g. a command definition (see the [CommandSystem Command System] page) you do:
+This is the default operating mode of Evennia and means full persistence of your data all the time. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on each object. This is handled using the `set_attribute` and `get_attribute_value` methods defined in the object model. So in e.g. a command definition (see the [CommandSystem Command System] page) you do:
 {{{
 def cmd_testfunc(command):
    "Test of data storage function"
@@ -52,7 +52,7 @@ def cmd_testfunc(command):
    # show data to player
    source_object.emit_to(data)
 }}}
-So far, we are still relating the cache data to a particular game object. Behind the scenes this means that the cache stores your data with an identifier same as the database ID of that object in question (`#3`, `#67` etc). 
+So far, we are still relating the cache data to a particular game object (`source_object` above). Behind the scenes this means that the cache stores your data with an identifier same as the database ID of that object in question (`#3`, `#67` etc). 
 
 But you don't have to relate your data to an existing object. Another advantage of the volatile cache is for when creating your own more advanced subsystems. The volatile cache exists in `src/cache/cache.py` and it has a few useful access functions which you can use directly. This allows you to set up your own cache key and to store your data in whatever way you want at that spot (e.g. as a dict)
 
@@ -98,4 +98,4 @@ The default `@time` command will tell you how long time ago the pcache was last 
 
 ==Advanced topic: Custom persistent storage==
 
-The pcache is actually more advanced than this: If you want you can even set aside a completely separate cache storage object that you save and load from separately from Evennia's _pcache_ object. This allows you to e.g. create a completely separate full-persistence storage scheme (just always call `cache.save_pcache` with the name of your custom cache whenever you write to it) without any relation to the in-game object model. An example of use for this would be to implement a recognition database or other stand-alone database. See the docstrings of the methods in `src/cache/cache` for more help. 
+The pcache is actually more advanced than this: If you want you can even set aside a completely separate cache storage object that you save and load from separately from Evennia's _pcache_ object. This allows you to e.g. create a completely separate full-persistence storage scheme (just always call `cache.save_pcache` with the name of your custom cache whenever you write to it) without any relation to the in-game object model. An example of use for this would be to implement a recognition database or other stand-alone database. You need to use the access functions in `src.cache.cache` for all this access. See the docstrings of the methods in `src/cache/cache` for more help. 
