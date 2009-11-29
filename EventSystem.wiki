@@ -25,6 +25,9 @@ class MyEvent(IntervalEvent):
         self.interval = 30     #repeats every 30 seconds
         self.repeats = 4       #repeats 4 times, then removes itself
         self.persistent = True #survives a reboot  
+    def event_function(self):
+        #this is called every 30 seconds
+        pass
 }}}
 
 
