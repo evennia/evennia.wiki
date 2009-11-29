@@ -26,18 +26,9 @@ class MyEvent(IntervalEvent):
         self.repeats = 4       #repeats 4 times, then removes itself
         self.persistent = True #survives a reboot  
     def event_function(self):
-        #this is called every 30 seconds
+        #this is called every 30 seconds (see below)
         pass
 }}}
-
-
-
-
-==How to tie the event to your object ==
-
-What should be in the event's {{{event_function()}}} method? If you look at the example, you find that all event_function actually does is perform an object search for all objects having the particular [ScriptParent script parent] we want to affect. It then proceeds to call a custom method in all such objects. The script parent itself handles all the "game stuff", the event simply cranks the wheels at regular intervals. 
-
-You could envision expanding this by making generic event types separated by execution interval only -- for example you could have an event call a range of different script parents whose only common characteristic is that they should all be updated at a particular interval.  
 
 ==Handling event errors==
 
@@ -68,7 +59,7 @@ class MyEvent(IntervalEvent):
            logger.log_errmsg(t)
 }}}
 
-In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
+In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this (like in the example event in the evennia distribution) is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
 
 The exception handler _must_ handle all tracebacks coming from this call or the event system will be confused. Here we consider all tracebacks as bugs and log the extracted tracback information to the Evennia logger. For easy debugging we also send a message to to owner of the object in-game. It should probably be turned off in a production environment. 
 
@@ -76,11 +67,11 @@ See {{{gamesrc/events/example.py}}} for an example of this system used in a work
 
 ==Example: Another way to make a button==
 
-The event acting on `red_button` in `gamesrc/events/examples` will blink _all_ red buttons in game _at the same time_. It is very efficient since it only creates _one_ counter and when that counter runs out it just calls all red buttons in one go. This is something you should try to use as much as possible, for efficiency reasons. It is also perfect for global things, like weather patterns, the passage of day and night and so on.
+The event acting on `red_button` in `gamesrc/events/examples` will blink _all_ red buttons in game _at the same time_. It is very efficient since it only creates _one_ counter event and when that counter runs out it just calls all red buttons in one go. This is something you should try to use as much as possible, for efficiency reasons. It is also perfect for global things, like weather patterns, the passage of day and night and so on.
 
 But some things don't happen at the same pace for all objects just because they are of the same type. When you light the fuse of your dynamite, it starts its own, unique countdown. All sticks of dynamite in the game will not go boom at the same time regardless of when they where lit (or not) - that would be silly (and deadly!). 
 
-Here is an example of a button setting up its own, unique counter. Not as efficient game-wise, but it means that many buttons in a room may blink out of sync depending on when they where created. 
+Here is an example of a button setting up its own, unique counter. Not as efficient game-wise, but it means that many buttons in a room may blink out of sync depending on when they where created (or dynamite sticks will explode after a time only determined by when the fuse was lit). 
 
 First the event:
 {{{
@@ -119,7 +110,7 @@ class Button(BasicObject):
         location.emit_to_contents("The button blinks")
 }}}
 
-_Note - in an earlier version of the wiki, it was suggested the event should be added in the parent's _class factory_ function. This does not really work for events - since the class factory is called whenever the parent of a particular object is accessed, it means multiple events would be created repeatedly._
+_Note - in an earlier version of the wiki, it was suggested the event should be added in the parent's _class factory_ function. This does not work for events - since the class factory is called whenever the parent of a particular object is accessed, it means multiple events would be created repeatedly. For the same reason, it should not be put in the __init__ function of the script parent._
 
 == Assorted Notes ==
 
