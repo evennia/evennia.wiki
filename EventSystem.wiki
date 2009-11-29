@@ -110,7 +110,7 @@ class Button(BasicObject):
         location.emit_to_contents("The button blinks")
 }}}
 
-_Note - in an earlier version of the wiki, it was suggested the event should be added in the parent's _class factory_ function. This does not work for events - since the class factory is called whenever the parent of a particular object is accessed, it means multiple events would be created repeatedly. For the same reason, it should not be put in the __init__ function of the script parent._
+_Note - in an earlier version of the wiki, it was suggested the event should be added in the parent's _class factory_ function. This does not work for events - since the class factory is called whenever the parent of a particular object is accessed, it means multiple events would be created repeatedly. For the same reason, it should not be put in the `__init__` function of the script parent._
 
 == Assorted Notes ==
 
