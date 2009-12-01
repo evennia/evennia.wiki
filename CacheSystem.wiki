@@ -16,19 +16,22 @@ Evennia supplies three ways to store your data, based on how persistent it is:
 If you are just beginning to play with Evennia, no - you probably don't need to care about caches at all. All you need to know about is the normal persistent data model. Virtually all MUD features can be implemented using this model. The caches are used behind the scenes in Evennia but you don't have to worry about them if you don't want to. Just use  `obj.get_attribute_value` and `obj.set_attribute` to save/load your data and be happy with that. 
 
 The caches will however be helpful to you in a few situations. 
- * When you need to save _a lot_ every second. Automatic, rapid combat systems is an example of this. You have to save plenty of data over and over, maybe once every second to keep things going. If you have many players doing this at the same time that's a lot of data to read and write to disk every second, data that you might not even be interested in keeping. 
+ * When you need to save _a lot_ every second. Automatic, rapid combat systems are examples of this - you might have to save plenty of data over and over, maybe once every second to keep things going. If you have many players doing this at the same time that's a lot of data to read and write to disk every second, data that you might not even be interested in keeping in the database at all. 
  * When building a complex game subsystem that runs on its own and is just accessed now and then. It's not clear such a system would belong to any particular in-game object. You could of course make an invisible "save object" lying around in limbo for this purpose, but this is frankly a rather hack-ish solution when the caches allow data storage completely separated from any in-game object. 
 
+==What types of data can I save (using either type of storage)?==
+
+You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia use the `pickle` module to serialize data into the database. The volatile cache does not use `pickle` at all (since nothing is saved to disk), removing this limitation as well. Since `pickle` is very capable one seldomly has to worry about this. 
 
 =Storing data using the object model (default)=
 
-This is the default operating mode of Evennia and means _full_ persistence of your data all the time. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on each object. This is handled using the `set_attribute` and `get_attribute_value` methods defined in the object model. So in e.g. a command definition (see the [CommandSystem Command System] page) you do:
+This is the default operating mode of Evennia and means _full_ persistence of your data all the time. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on each object. This is handled using the `set_attribute` and `get_attribute_value` methods defined in the object model. So in e.g. a command definition (see the [CommandSystem Command System] page for more info on command definitions) you do:
 {{{
 def cmd_testfunc(command):
    "Test of data storage function"
    source_object = command.source_object
-   data = "This is the data to save!"
-   # store data in object model (this is saved to disk)
+   data = "This is the data string to save!"
+   # store data in object model (this is saved to the database)
    source_object.set_attribute("mydata", data)
    # read data back from disk 
    data = source_object.get_attribute_value("mydata")
@@ -38,7 +41,7 @@ def cmd_testfunc(command):
 
 =Storing in Volatile cache=
 
-Normally you use the volatile cache using standard python dot-notation related to the objects in question. The difference is that data is only stored in memory, not on disk. The volatile cache is used in the Evennia engine to remember the [StateSystem state] of a player at every moment.  
+Normally you use the volatile cache using standard python dot-notation related to the objects in question. The difference is that data is only stored in memory, not on disk and will thus get lost in a server reboot. 
 
 {{{
 def cmd_testfunc(command):
