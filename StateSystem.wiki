@@ -47,7 +47,7 @@ The `add_state()` function allows for considerable customization of your state b
            exit_command=False)
 }}}
 
-==States are not persistent ==
+===States are not persistent===
 
 The state of a player is saved using the _volatile cache_ of Evennia (see [CacheSystem Cache system] page). This means that by default the player that logs out will no longer be in any state. Same if the server crashes. This is the safe way to do it, to make sure players are never irrevocably stuck - it is possible to have a worst case scenario with a buggy state where the poor player could not do anything, nor contact staff about their problems. So allowing a logout as a sure way to leave the state is a good default.  
 
