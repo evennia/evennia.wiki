@@ -44,7 +44,7 @@ You can add as many permission strings as you want to this tuple, just remember 
 You can also demand a permission to be set at any place in your codes and scripts. This is checked using the `has_perm()` method, for example:
 {{{
 if not pobject.has_perm("objects.info"):
-    object.emit_to("You cannot see that info.")
+    pobject.emit_to("You cannot see that info.")
     return
 }}}
 
