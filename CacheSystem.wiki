@@ -11,7 +11,7 @@ Evennia supplies three ways to store your data, based on how persistent it is:
  * *Volatile Cache* - this is data only stored in physical memory, not on disk in the database. The use of volatile cache (or just _cache_) is voluntary. This is most often useful for things that you need to save often (so it would mean a lot of writing to disk), but don't really want to save for posterity. Quickly-updating combat systems is an example. 
  * *Semi-persistent data* (also known as _persistent cache_ or _pcache_) is a middle-way between the volatile and fully persistent data. The use of pcache is also completely voluntary. The pcache works like the volatile cache, but at regular intervals (e.g. every 10 minutes or so) it is backed up to disk. So if the server crashes only the data since the last backup will be lost. 
 
-=Do I need to care?=
+==Do I need to care?==
 
 If you are just beginning to play with Evennia, no - you probably don't need to care about caches at all. All you need to know about is the normal persistent data model. Virtually all MUD features can be implemented using this model. The caches are used behind the scenes in Evennia but you don't have to worry about them if you don't want to. Just use  `obj.get_attribute_value` and `obj.set_attribute` to save/load your data and be happy with that. 
 
@@ -20,9 +20,9 @@ The caches will however be helpful to you in a few situations.
  * When building a complex game subsystem that runs on its own and is just accessed now and then. It's not clear such a system would belong to any particular in-game object. You could of course make an invisible "save object" lying around in limbo for this purpose, but this is frankly a rather hack-ish solution when the caches allow data storage completely separated from any in-game object. 
 
 
-=Storing data using the object model=
+=Storing data using the object model (default)=
 
-This is the default operating mode of Evennia and means full persistence of your data all the time. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on each object. This is handled using the `set_attribute` and `get_attribute_value` methods defined in the object model. So in e.g. a command definition (see the [CommandSystem Command System] page) you do:
+This is the default operating mode of Evennia and means _full_ persistence of your data all the time. The object model is (as the name implies) directly related to objects in Evennia and stored in the database at every access. You store your data in data structures called _attributes_ on each object. This is handled using the `set_attribute` and `get_attribute_value` methods defined in the object model. So in e.g. a command definition (see the [CommandSystem Command System] page) you do:
 {{{
 def cmd_testfunc(command):
    "Test of data storage function"
