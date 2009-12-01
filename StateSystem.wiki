@@ -51,7 +51,7 @@ The `add_state()` function allows for considerable customization of your state b
 
 The state of a player is saved using the _volatile cache_ of Evennia (see [CacheSystem Cache system] page). This means that by default the player that logs out will no longer be in any state. Same if the server crashes. This is the safe way to do it, to make sure players are never irrevocably stuck - it is possible to have a worst case scenario with a buggy state where the poor player could not do anything, nor contact staff about their problems. So allowing a logout as a sure way to leave the state is a good default.  
 
-However, if you are afraid of player cheating (e.g. logging out to exit the combat they were just involved in), you might want to make the state persistent. This you have to hand-code yourself. Easiest is to have your state save a flag or attribute on the player entering the state. The flag will survive a logout or server crash. Then modify the base player class to check this flag upon startup and move the player into the given state
+However, if you are afraid of player cheating (e.g. logging out to exit the combat they were just involved in), you might want to make the state persistent. This you have to hand-code yourself. Easiest is to have your state save a flag or attribute on the player entering the state. The flag will survive a logout or server crash. Then modify the base player class to check this flag upon startup so the player can be moved back into the given state.
 
 ===Including global commands in your state===
 
