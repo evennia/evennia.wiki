@@ -8,7 +8,7 @@ When performing actions in Evennia it is often important that you store data for
 
 Evennia supplies three ways to store your data, based on how persistent it is:
  * *Persistent data* - this is the default data model of Evennia and means that all data is stored in the database right away. This is what you want for most in-game objects in your world. If you put your valuable sword down in a chest you certainly want it to remain there also after a server reboot! The drawback with fully persistent data is that it means writing to the disk a lot, which means an overhead that you might or might not always want to accept.
- * *Volatile Cache* - this is data only stored in physical memory, not on disk in the database. The use of volatile cache (or just _cache_) is voluntary. This is most often useful for things that you need to save often (so it would mean a lot of writing to disk), but don't really want to save for posterity. Quickly-updating combat systems is an example. 
+ * *Volatile data* - this is data only stored in physical memory, not on disk in the database. The use of volatile cache (or just _cache_) is voluntary. This is most often useful for things that you need to save often (so it would mean a lot of writing to disk), but don't really want to save for posterity. Quickly-updating combat systems is an example. 
  * *Semi-persistent data* (also known as _persistent cache_ or _pcache_) is a middle-way between the volatile and fully persistent data. The use of pcache is also completely voluntary. The pcache works like the volatile cache, but at regular intervals (e.g. every 10 minutes or so) it is backed up to disk. So if the server crashes only the data since the last backup will be lost. 
 
 ==Do I need to care?==
@@ -19,7 +19,7 @@ The caches will however be helpful to you in a few situations.
  * When you need to save _a lot_ every second. Automatic, rapid combat systems are examples of this - you might have to save plenty of data over and over, maybe once every second to keep things going. If you have many players doing this at the same time that's a lot of data to read and write to disk every second, data that you might not even be interested in keeping in the database at all. 
  * When building a complex game subsystem that runs on its own and is just accessed now and then. It's not clear such a system would belong to any particular in-game object. You could of course make an invisible "save object" lying around in limbo for this purpose, but this is frankly a rather hack-ish solution when the caches allow data storage completely separated from any in-game object. 
 
-==What types of data can I save (using either type of storage)?==
+==What types of data can I save?==
 
 You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia use the `pickle` module to serialize data into the database. The volatile cache does not use `pickle` at all (since nothing is saved to disk), removing this limitation as well. Since `pickle` is very capable one seldomly has to worry about this. 
 
