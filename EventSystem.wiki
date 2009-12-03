@@ -11,7 +11,7 @@ Events are subclasses of {{{src.events.IntervalEvent}}}. This class holds a few 
 
 Once you have created your new event class, start it up by adding it to the global event list with {{{src.schedule.add_event(event)}}}. 
 
-There is an example event in {{{game/gamesrc/events/example.py}}}. Note that the event is only added if the module is somehow called. Easiest is to make sure your event is imported from some part of the system which is affected by @reload -- the example event is imported from {{{parents/examples/red_button.py}}} which also defines a second event on its own. 
+There is an example event in {{{game/gamesrc/events/example.py}}}. Note that the event is only added if the module is somehow called. Easiest is to make sure your event is imported from some part of the system which is affected by `@reload` -- the example event is imported from {{{parents/examples/red_button.py}}} which also defines a second event on its own. 
 
 ==Customizing events==
 
@@ -60,7 +60,7 @@ class MyEvent(IntervalEvent):
            obj.get_owner().emit_to(t)            
            logger.log_errmsg(t)
 }}}
-In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this (like in the example event for the red button) is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
+In `event_function` we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this (like in the example event for the red button) is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
 
 The exception handler _must_ handle all tracebacks coming from this call or the event system will be confused. Here we consider all tracebacks as bugs and log the extracted tracback information to the Evennia logger. For easy debugging we also send a message to to owner of the object in-game. It should probably be turned off in a production environment. 
 
