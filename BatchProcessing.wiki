@@ -1,4 +1,4 @@
-#summary Using the Evennia command batch processor
+#summary : Using the Evennia command batch processor
 
 =The Command batch processor =
 
@@ -93,6 +93,9 @@ If there are errors, fix them in the batch file, then use `rr` to reload the fil
 
 Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward (without processing any command in between). The batch processor has many useful commands, use `hh` for a list. Also note that (almost) all normal evennia commands work as usual, including `help`. 
 
-=== Caveats of Interactive mode ===
+=== Assorted notes ===
 
-Interactive mode is very useful, but there is however one important caveat to remember: You cannot enter [StateSystem states] while running the batch processor in interactive mode. This is intentional and almost always what you want. Imagine for example that you build a 'dark' room, like the one shown in the example [StateSystem here]. In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ... the batch processor allows you to create and detail rooms as you want, regardless of which state effects they have. 
+As you run a batch script you ('you' as in your superuser account) are moving around creating and building rooms in sequence. During this time your persona is protected against all [StateSystem state] changes. Imagine for example that you build a 'dark' room, like the one shown in the example [StateSystem here]. In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ... the batch processor allows you to create and detail rooms as you want, regardless of which state effects they have. 
+
+Another thing that might be tricky to design using the batch processor are auto-teleport rooms; that is rooms that automatically teleport those that enter them to another place. To make sure you can build them peacefully without getting teleported away, the best way is to plan ahead and make it possible to turn them off with a flag. So make the room teleport only if that flag is set. Once you have built and described everything in the room, you can activate the flag to get the room operational. 
+Designing with this on/off capability is useful for many things, including mobiles, which you will want to make sure they stay in the same spot until you are done describing and equipping them. 
