@@ -131,16 +131,21 @@ You often might want to add commands that operates or works only on a particular
 
 Object-based commands are normally defined in the [ScriptParent Script Parent] module of the particular type of object you are building. The command definition is created in the same way as normal commands, but you also have access to `command.scripted_obj` inside the command definition to refer to the object the command is resides on. 
 
-There is also a difference in how they are stored in the system. Instead of adding your command to `GLOBAL_CMD_TABLE` you add it to the object's own individual command table through its script parent. Take a look at `game/gamesrc/parents/examples/red_button.py`. This is an example of an object implementing two commands on itself. At the bottom of the module is a `class_factory()` function. This exists in all script parents and is called to instantiate a new object of this type. It to this newly created object that you need to add your commands.
+There is also a difference in how they are stored in the system. Instead of adding your command to `GLOBAL_CMD_TABLE` you add it to the object's own individual command table through its script parent. Take a look at `game/gamesrc/parents/examples/red_button.py`. This is an example of a button object implementing several commands on itself. Commands are added to objects using the object's `add_command()` function, which works the same as seen above. This call is best done in the script parent's `at_object_creation()` method.
 {{{
-# ... at the end of the script parent module
-# (above this you have defined your commands)
-def class_factory(source_obj):
-    # instantiate the object
-    obj = Tree(source_object)
-    # add your commands
-    obj.command_table.add_command("climb", cmd_climb)
-    return obj
+def cmd_climb(command):
+   #[define climb command here]
+
+class Tree(BasicObject):
+    "Script parent for all climbable trees"
+
+    def at_object_creation(self):     
+        # get the scripted object
+        obj = self.scripted_obj 
+        # add the command
+        obj.add_command("climb", cmd_climb)
+
+    #[...]
 }}}
 Whenever players are in the same room as tree-objects inheriting from this script parent they will from now on be able to `climb` the tree. 
 
