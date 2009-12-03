@@ -1,3 +1,5 @@
+_Using the Event system_
+
 = Event System =
 Events are time dependent triggers that has your objects do things at regular intervals. Possible uses for events would be day/night information, weather and real-time actions. 
 
@@ -9,7 +11,7 @@ Events are subclasses of {{{src.events.IntervalEvent}}}. This class holds a few 
 
 Once you have created your new event class, start it up by adding it to the global event list with {{{src.schedule.add_event(event)}}}. 
 
-There is an example event in {{{game/gamesrc/events/example.py}}}. Note that the event is only added if the module is somehow called. Easiest is to make sure your event is imported from some part of the system which is affected by @reload -- the example event is imported from {{{parents/examples/red_button.py}}}. 
+There is an example event in {{{game/gamesrc/events/example.py}}}. Note that the event is only added if the module is somehow called. Easiest is to make sure your event is imported from some part of the system which is affected by @reload -- the example event is imported from {{{parents/examples/red_button.py}}} which also defines a second event on its own. 
 
 ==Customizing events==
 
@@ -58,8 +60,7 @@ class MyEvent(IntervalEvent):
            obj.get_owner().emit_to(t)            
            logger.log_errmsg(t)
 }}}
-
-In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this (like in the example event in the evennia distribution) is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
+In the event_function we have previously somehow located an object {{{obj}}} that we want to update regularly. One way to do this (like in the example event for the red button) is by searching for all objects with a particular script parent (thus assuming all children of that parent will want to update in the same way). The method `event_function` is called by Evennia every `self.interval` and all it does is pass the call on to the object's `myMethod()` function. All advanced game logic and code should be in the `myMethod` function. 
 
 The exception handler _must_ handle all tracebacks coming from this call or the event system will be confused. Here we consider all tracebacks as bugs and log the extracted tracback information to the Evennia logger. For easy debugging we also send a message to to owner of the object in-game. It should probably be turned off in a production environment. 
 
@@ -71,10 +72,12 @@ The event acting on `red_button` in `gamesrc/events/examples` will blink _all_ r
 
 But some things don't happen at the same pace for all objects just because they are of the same type. When you light the fuse of your dynamite, it starts its own, unique countdown. All sticks of dynamite in the game will not go boom at the same time regardless of when they where lit (or not) - that would be silly (and deadly!). 
 
-Here is an example of a button setting up its own, unique counter. Not as efficient game-wise, but it means that many buttons in a room may blink out of sync depending on when they where created (or dynamite sticks will explode after a time only determined by when the fuse was lit). 
+Here is an example of a button setting up its own, unique counter. Not as efficient game-wise, but it means that many buttons in a room may blink out of sync depending on when they where created (or dynamite sticks will explode after a time only determined by when the fuse was lit). Another example of this type of event is the `EventCloselid` found in `red_button.py`.
 
 First the event:
 {{{
+from src.object.models import Object
+
 class BlinkEvent(IntervalEvent):
     def __init__(self, object):
         # note how we take an object as argument here!
@@ -82,16 +85,20 @@ class BlinkEvent(IntervalEvent):
         ...
         # update time in seconds
         self.interval = 30
-        # this lets us store a unique object to affect
-        self.object = object 
+        # this lets us store the ref to a unique object to affect
+        self.object_dbref = object.dbref() 
     def event_function(self):
         # this is called every self.interval seconds.
         try:
-            # we call only our stored object!
-            self.object.update()
+            # We find our stored object and call it.
+            object = Object.objects.get_object_from_dbref(self.object_dbref) 
+            object.update()
         except:
             logger.log_errmsg(traceback.print_exc())
 }}}
+
+_*Advanced note*: Notice how we store the dbref (`#1, #56` etc) and not the object itself. This difference is not so important in this simple example, but consider what happens if we had saved the object itself instead, so `self.obj=object` in `_init_` and then we'd call self.obj.update() instead in `event_function`. This looks perfectly fine, and will indeed work. But there is a subtle difference - this object is not guaranteed to be in sync with the database. So if the event is testing e.g. a flag on the object (as seen in the `red_button` example) the event will not detect changes to it if i happens after the event was first created. By storing only the dbref we search the database and make sure to retrieve an updated object when the event fires._
+
 Next we define a matching button obj (we can do it in the same file for simplicity)
 {{{
 class Button(BasicObject):
@@ -114,4 +121,4 @@ _Note - in an earlier version of the wiki, it was suggested the event should be 
 
 == Assorted Notes ==
 
-Since the event system is not covered by the @reload functionality but must be imported from a command or script-parent module, doing @reload will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. If you include the event inside the parent definition (as in the second example above) this is of course not a problem, but in the case of global events it can be a good idea to have it in a separate module. 
+Since the event system is not covered by the `@reload` functionality but must be imported from a command or script-parent module, doing `@reload` will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. If you include the event inside the parent definition (as in the second example above) this is of course not a problem, but in the case of global events it can be a good idea to have it in a separate module. 
