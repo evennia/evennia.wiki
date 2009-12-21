@@ -19,7 +19,7 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [HelpSystem Help System]
 
 == Evennia Tips & Tricks ==
- * [UsefulFunctions Useful functions for development]
+ * [UsefulFunctions Getting started/Useful functions]
 
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]
