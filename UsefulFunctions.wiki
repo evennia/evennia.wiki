@@ -29,4 +29,4 @@ The root of this directory holds your `settings.py` file and the evennia executa
  * `game/gamesrc/commands`: All your command definitions, old and new. 
  * `game/gamesrc/events`: Your global events; Most events work in a similar way. It is therefore good practice to define them in one place and just have other modules import what they need. 
  * `game/gamesrc/parents`: This holds all custom objects in-game and will probably grow to contain many, many modules. It might therefore be an idea to design some sort of directory structure to organize things (like one for mobs, one for rooms etc). Just remember to put an `__init__.py` file in each subdirectory so you can properly import from it. 
- * `game/gamesrc/world`: This is a directory intended to hold files for building the world itself. It is intended to hold *.ev files for use with Evennias batchprocessor, but any form of game design document or code may go here. 
+ * `game/gamesrc/world`: This is a directory intended to hold files for building the world itself. It is intended to hold .ev files for use with Evennias batchprocessor, but any form of game design document or code may go here. 
