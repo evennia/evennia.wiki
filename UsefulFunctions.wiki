@@ -3,7 +3,7 @@
 
 = Introduction =
 
-This is a small summary of what is where in the Evennia codebase. There are many options and features available, so it's a good idea to familiarize yourself how the codebase looks. 
+This is a small summary of what is where in the Evennia codebase. There are many options and features available, so it's a good idea to familiarize yourself how the codebase looks. For more information about the various subsystems, refer to the pages of this wiki. 
 
 Basically there are two main important directories in your Evennia install; `game` and `src`. The idea is that you should do all your game coding in the `game` directory. If you want to change or customize a feature from `src` you should copy that over to `game` and make the changes there. The reason is that `src` contains the default codebase and if you keep that "clean", it will be easy to update it (using e.g. `svn update`) whenever new Evennia updates and bugfixes are released. Your own changes will take precedence over the defaults. 
 
