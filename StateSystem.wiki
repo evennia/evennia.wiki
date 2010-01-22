@@ -157,3 +157,11 @@ What shall the editor do? We want to call it with, say `@edit obj=attribute`. An
   # Add all the state-only commands to the _editor_ state by `GLOBAL_STATE_TABLE.add_command('editor', 'cmdname', cmd_funcname,...)`. You can pick short command names for the editor, there is no risk of confusion with other commands while we are in the editor state (there are no global commands included at all). 
   
 Use @reload/commands (and fix the bugs ;-) ) and you have a basic text editor! Of course you should add more useful things to it, like formatting and replacing text etc.
+
+==Questions==
+
+*Q:* _I want to nest states. What if I have a man in a boat. That would be suitable for a "boat" state with a bunch of special commands to steer the boat. But what if he now decided to fish from the side of the boat? Fishing is also suitable to put in a state, but that doesn't make him any less on the boat ..._
+
+*A:* Adding nested states to the engine is technically tricky and adds a lot of complexity to the state system for something that can often be solved in other ways.  This is why there is a "one state at at time" restriction. 
+Almost always you can achieve the same effect by "faking" the nested state. In the case of the fisherman on his boat, you can have a separate state "boat+fish" to handle the fishing situation. Leaving that state always drops you off in the boat state again, as expected. 
+Alteratively you might ask yourself if fishing needs a state at all ... those extra commands could just as well just be added to the fishing equipment itself, possibly giving a bonus if you are also on a boat.
