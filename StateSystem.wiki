@@ -9,7 +9,7 @@ One could also imagine using them to let a player for example enter a special "c
 
 There is no direct way to change a state from inside the MUD. This is a system that is accessed on the coding level, usually from [CommandSystem command definitions], [EventSystem events] or [ScriptParent script parents]. 
 
-Each player can be in only one state at a time. The normal mode is to have no state at all. You manipulate a player's state using the `playerobj.set_state(state_name)`, `get_state()` and `clear_state()` functions.
+Each player can be in only one state at a time. The normal mode is to have state `None`, which means normal operation using the normal global commands. You manipulate a player's state using the `playerobj.set_state(state_name)`, `get_state()` and `clear_state()` functions.
 
 Giving a player a state using `set_state()` does not do anything in itself. You must also define which commands should be a part of it. 
 
@@ -47,15 +47,9 @@ The `add_state()` function allows for considerable customization of your state b
            exit_command=False)
 }}}
 
-===States are not persistent===
-
-The state of a player is saved using the _volatile cache_ of Evennia (see [CacheSystem Cache system] page). This means that by default the player that logs out will no longer be in any state. Same if the server crashes. This is the safe way to do it, to make sure players are never irrevocably stuck - it is possible to have a worst case scenario with a buggy state where the poor player could not do anything, nor contact staff about their problems. So allowing a logout as a sure way to leave the state is a good default.  
-
-However, if you are afraid of player cheating (e.g. logging out to exit the combat they were just involved in), you might want to make the state persistent. This you have to hand-code yourself. Easiest is to have your state save a flag or attribute on the player entering the state. The flag will survive a logout or server crash. Then modify the base player class to check this flag upon startup so the player can be moved back into the given state.
-
 ===Including global commands in your state===
 
-With "global commands" are meant all the normal commands in Evennia, every-day ones like `look`, `@create`, `examine`, etc. The state system allows you to include all or a part of these in your state. This way you can create states that work very similar to normal operation, except e.g. a few commands are removed or work differently. Just one example would be a "dark" state, where all commands involving looking are changed to return other texts (or removed completely!). 
+With "global commands" are meant all the normal commands in Evennia, every-day ones like `look`, `@create`, `examine`, etc (the ones available when state is `None`). The state system allows you to include all or a part of these in your state. This way you can create states that work very similar to normal operation, except e.g. a few commands are removed or work differently. Just one example would be a "dark" state, where all commands involving looking are changed to return other texts (or removed completely!). 
 
 The `global_cmds` and `global_filter` arguments together fine-control the inclusion of global commands.
  * `global_cmds=None` is default. No global commands are included in state. 
@@ -65,13 +59,19 @@ The `global_cmds` and `global_filter` arguments together fine-control the inclus
 
 ===Other flags===
 
-In Evennia, an exit from a room can be named anything, like _door_ or _north_. Normally when in a state, such exit names are not searched. `allow_exits=True` allows the user to move about as usual. 
+In Evennia, an exit from a room can be named anything, like _door_, _north_ or _a dark alley_. Normally when in a state, such exit names are not searched. `allow_exits=True` allows the user to move about as usual. 
 
 `allow_obj_cmds` allows the engine to match commands also on objects in the same location of the player. 
  
 With `exit_command=True` you will add the default `@exit` command to your state. This quits the state right away and is good for testing and making sure players don't get stuck. In many situations you don't want the player to be able to leave the state too easily though. That, or you have coded things to clean up (like temporary variables and attributes) before exiting. In those cases it's better to leave this off and define your own custom exit command. 
 
 `add_state(statename, global_cmds=all,allow_exits=True,allow_obj_cmds=True)` will make your state indistinguishable from normal gameplay. 
+
+===States are not persistent===
+
+The state of a player is saved using the [CacheSystem volatile cache] of Evennia. This means that by default the player that logs out will no longer be in any state. Same if the server crashes. This is the safe way to do it, to make sure players are never irrevocably stuck - it is possible to have a worst case scenario with a buggy state where the poor player could not do anything, nor contact staff about their problems. So allowing a logout as a sure way to leave the state is a good default.  
+
+However, if you are afraid of player cheating (e.g. logging out to exit the combat they were just involved in), you might want to make the state persistent. This you have to hand-code yourself. Easiest is to have your state save a flag or attribute on the player entering the state. The flag will survive a logout or server crash. Then modify the base player class to check this flag upon startup so the player can be moved back into the given state. Just be careful to add plenty of safety checks to make sure the player is not forever stuck in a buggy or no-longer valid state when entering the game. 
 
 ===Bypassing states ===
 
@@ -81,7 +81,7 @@ For working on such rooms it is therefore easiest if you have the permission `ge
 
 In the case of a superuser, using the permission system does not work (they always have all permissions), so they have to instead set the flag `ADMIN_NOPERM` on themselves if they want to avoid entering states (of course, the superuser has access to the batchprocessor, which also avoids entering any states).
 
-===On the State help system ===
+===On the State Help system ===
 
 All states include a `help` command by default and use the auto-help functionality to build a separate help index for your state commands. This means that you can name your commands whatever you want - you will never interfere or overwrite anything outside the state. 
 
