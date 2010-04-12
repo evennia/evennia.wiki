@@ -1,4 +1,4 @@
 = SVN Commit Access Policy =
 Our SVN commit policy is very loose in that we're willing to add people who are willing to help and have demonstrated some understanding of our [http://evennia.googlecode.com/svn/trunk/CODING_STYLE code style] and the tools we use.
 
-If you would like to obtain commit access,[mailto:griatch@gmail.com email Griatch] about it.
+If you would like to obtain commit access, [mailto:griatch@gmail.com email Griatch] about it.
