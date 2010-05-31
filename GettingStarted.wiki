@@ -29,6 +29,12 @@ For command-line Subversion client users (Linux/Unix and Mac), something like th
 
 Tortoise and other clients will need to enter the URL http://evennia.googlecode.com/svn/trunk/  and check out a copy.
 
+In the future, you just need to do
+
+`svn update`
+
+from your evennia/ directory to obtain the latest updates (or the equivalent command from your SVN GUI client). 
+
 == Step 3: Setting up the Server ==
 
 From within the Evennia `game` directory (`evennia/game/`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
