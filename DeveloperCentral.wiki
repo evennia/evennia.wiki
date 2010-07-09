@@ -18,6 +18,9 @@ Evennia development is still in early stages, but everyone is welcome to help wi
  * [PermissionSystem Permission and Groups System]
  * [HelpSystem Help System]
 
+== Evennia Devel (pending wiki updates) ==
+ * [EvenniaDevel Summary of changes in devel-branch]
+
 == Evennia Tips & Tricks ==
  * [UsefulFunctions Getting started/Useful functions]
 
