@@ -58,10 +58,14 @@ Oh, and Scripts have typeclasses too, just like Objects, and carries all the sam
 ==User + player -> User + Player + character ==
 
 In trunk there is no clear separation between the User (which is the django model representing the player connecting to the mud) and the player object. They are both forced to the same dbref and are essentially the same for most purposes. This has its advantages, but the problem is configurability for different game types - the in-game player object becomes the place to store also OOC info, and allowing a player to have many characters is a hassle (although doable, I have coded such a system for trunk privately). 
+Devel-branch instead separate these things into three tiers: 
 
-Devel-branch instead separate these things into three tiers: The User, the Player and the Character. User is not something we can get out of without changing Django; this is permission/password sensitive objects through which all Django users connect. It is not configurable to any great extent except through it's _profile_, a django feature that allows you to have a separate model that configures the User. We call this profile 'Player', and for almost all situations we deal with this rather than User. Player ca hold attributes and is typeclassed just like Objects and Scripts, allowing very big configurability options (although you can probably get away with just the default + attributes for all but the most exotic designs). 
-The Character, finally, is the in-game Object that the player controls. The neat thing with this separation is that the Player object can easily switch out its Character object if desired - the two are just linking to each other. This makes implementing multi-character game types much easier and less contrived. 
+  * The User
+  * The Player (+ Character typeclass) 
+  * The ObjectDB (+ Character typeclass)
 
+User is not something we can get out of without changing Django; this is permission/password sensitive objects through which all Django users connect. It is not configurable to any great extent except through it's _profile_, a django feature that allows you to have a separate model that configures the User. We call this profile 'Player', and for almost all situations we deal with this rather than User. Player can hold attributes and is typeclassed just like Objects and Scripts, allowing very big configurability options (although you can probably get away with just the default + attributes for all but the most exotic designs). 
+The last stage is the in-game djangp ObjectDB model, typeclassed with a class called 'Character' by default. This is the in-game object that the player controls. The neat thing with this separation is that the Player object can easily switch out its Character object if desired - the two are just linking to each other through attributes. This makes implementing multi-character game types much easier and less contrived than in the old system. 
 
 == Help database -> command help + help database ==
 
