@@ -11,7 +11,7 @@ Meanwhile Evennia is still in an alpha stage and not yet largely used. If one ne
 
 The "devel-branch" of Evennia is a clean rework of Evennia based on trunk. I should point out that the main goal has been to make system names consistent, to add all features in a fully integrated way, and to give all subsystems a more common API for the admin to work against. This means that in the choice between a cleaner implementation and backwards-compatability with trunk, the latter has had to stand back. However, you'll hopefully find that converting old codes shouldn't be too hard. Another goal is to further push Evennia as a full-fledged barebones system for _any_ type of mud, not just MUX. So you'll find far more are now user-configurability now than ever before (MUX remains the default though).
 
-Devel is not quite ready for prime time (there are a few show-stopping bugs still), but it's lurking in the repository. If you are brave and want to help report bugs, you can get it from the _griatch_ branch with
+Devel is now almost ready for merging with the main trunk, but it needs some more eyes to look at it first. If you are brave and want to help report bugs, you can get it from the _griatch_ branch with
 
 {{{svn checkout http://evennia.googlecode.com/svn/branches/griatch evennia-devel}}}
 
