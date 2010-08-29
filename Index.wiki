@@ -1,5 +1,5 @@
 = Evennia Documentation =
-The Evennia documentation may be accessed by selecting any of the categories below or in the left sidebar. If you are unable to find what you are looking for or have other questions, please direct them to our [http://groups.google.com/group/evennia Evennia Community]. Or why not join in to help expanding the documentation yourself! 
+The Evennia documentation may be accessed by selecting any of the categories below or in the left sidebar. If you are unable to find what you are looking for or have other questions, please direct them to our [http://groups.google.com/group/evennia Evennia Community] or to the IRC channel. Or why not join in to help expanding the documentation yourself! 
 
 == Sections ==
  * The [GettingStarted Getting Started] is a good place to start. This guide helps you with installing and setting up the codebase. 

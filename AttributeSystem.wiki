@@ -1,6 +1,9 @@
-_Using the evennia's caches to store data_
+_Using attributes to store data_
 
 <wiki:toc max_depth="3" />
+
+
+_This entire page is deprecated in recent Evennia and needs updating._
 
 = Introduction =
 

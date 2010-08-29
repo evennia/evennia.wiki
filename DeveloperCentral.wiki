@@ -1,28 +1,35 @@
 = Developer Central =
 Evennia development is still in early stages, but everyone is welcome to help with a number of different tasks. This page serves as a central nexus for useful information regarding codebase development. If you have any questions, please feel free to ask them in the [http://groups-beta.google.com/group/evennia/topics?hl=en Discussions Group].
 
-== Evennia General Info ==
+_OBS - the wiki is not completely updated to the changes in Devel-branch yet. Please be patient._
+
+== Evennia important Links ==
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [http://code.google.com/p/evennia/ Evennia Google Group]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
  * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
+
+== Evennia introduction ==
+ * [EvenniaIntroduction Evennia philosophy and policy]
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [UsingMUXAsAStandard Using MUX as a Standard]
  
 == Evennia Component Documentation ==
- * [CommandSystem Command System]
- * [ScriptParent Script Parent System]
- * [CacheSystem Cache System]
- * [StateSystem State System]
- * [EventSystem Event System]
- * [PermissionSystem Permission and Groups System]
+ * [DirectoryOverview Directory Overview]
+ * [CommandSystem Commands]
+ * [TypeclassSystem Objects]
+ * [PlayerSystem Players]
+ * [AttributeSystem Attributes] 
+ * [ScriptSystem Scripts]
+ * [PermissionSystem Permission and Groups]
+ * [CommSystem In-game communications] 
  * [HelpSystem Help System]
 
-== Evennia Devel (pending wiki updates) ==
- * [EvenniaDevel Summary of changes in devel-branch]
+== Evennia Devel ==
+ * [EvenniaDevel Summary of changes in latest devel vs the old Evennia.]
 
 == Evennia Tips & Tricks ==
- * [UsefulFunctions Getting started/Useful functions]
+ * (DEPRECATED) [UsefulFunctions Getting started/Useful functions]
 
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]

@@ -1,17 +1,15 @@
 = Using MUX as a Standard =
 
-Evennia is a highly customizable codebase. Among many things, its command structure and indeed the very way that commands look can all be changed by the admin. If you like the way, say, DikuMUDs handle things, you could emulate that with Evennia. Or LPMuds, or MOOs. Or if you are ambitious you could design a whole new style, perfectly fitting your own dreams of the ideal MUD.  
+Evennia is a highly customizable codebase. Among many things, its command structure and indeed the very way that commands look can all be changed by you. If you like the way, say, DikuMUDs handle things, you could emulate that with Evennia. Or LPMuds, or MOOs. Or if you are ambitious you could design a whole new style, perfectly fitting your own dreams of the ideal MUD.  
 
-We do offer a default however. The default Evennia setup tend to resemble [http://www.tinymux.org/ MUX2], and its cousins [http://www.pennmush.org PennMUSH], [http://tinymush.sourceforge.net/ TinyMUSH], and [http://www.rhostmush.org/ RhostMUSH]. We emulate these Tiny derivatives (MUX2, Penn, etc) as much as possible in the user interface and building commands. We believe these codebases have found a great way to do things in terms of building and administration.
+If you are not as ambitious, we do offer a default however. The default Evennia setup tend to resemble [http://www.tinymux.org/ MUX2], and its cousins [http://www.pennmush.org PennMUSH], [http://tinymush.sourceforge.net/ TinyMUSH], and [http://www.rhostmush.org/ RhostMUSH]. By default we emulate these Tiny derivatives (MUX2, Penn, etc) in the user interface and building commands. We believe these codebases have found a great way to do things in terms of building and administration. We hope this will also make it more familiar for new users coming from those communities to start using Evennia. 
 
-However, Evennia has taken a completely different stance on how admins extend and improve their games. Instead of implementing a special in-game language (!Softcode), all game extension is done through Python modules, like the rest of Evennia. This gives the admin practically unlimited power to extend the game leveraging the full power of a mature high level programming language. 
-
-See the later [#Areas_Where_MUX_Differs Areas Where MUX Differs] section for more details.
+However, Evennia has taken a completely different stance on how admins extend and improve their games. Instead of implementing a special in-game language (!Softcode), all game extension is done through Python modules, like the rest of Evennia. This gives the admin practically unlimited power to extend the game leveraging the full power of a mature high level programming language.
 
 == WWMD - What Would MUX Do? ==
 In implementing the default commands, we tend to look at MUX2's implementation before contriving one of our own. There are some cases where this is impossible without sacrificing the usability and utility of the codebase. If you must deviate from MUX2's implementation of something, please make it known on the mailing list.
 
 == Areas Where MUX Differs ==
-Since we have taken a completely different approach to scripting (ours is external to the game), we can't go with MUX's interpretation of certain in-game things like !SoftCode, which also changes a lot of other things. You will find that our equivalent to !SoftCode is Python modules beneath `evennia/game/gamesrc`, which objects are `@parent`'d to (like MUX).
+Since we have taken a completely different approach to scripting (ours is external to the game), we can't go with MUX's interpretation of certain in-game things like !SoftCode, which also changes a lot of other things. You will find that our equivalent to !SoftCode is Python modules beneath `evennia/game/gamesrc/objects`, which objects are inheriting from.
 
-Summarily, there are some things that Evennia does differently than MUX. This is OK, but whenever possible, we want to preserve backwards compatibility when it does not mean sacrificing utility or usability.
+Summarily, there are some things that Evennia default does differently than MUX. This is OK, but whenever possible, we want to preserve backwards compatibility when it does not mean sacrificing utility or usability.

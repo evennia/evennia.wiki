@@ -99,3 +99,5 @@ As you run a batch script you ('you' as in your superuser account) are moving ar
 
 Another thing that might be tricky to design using the batch processor are auto-teleport rooms; that is rooms that automatically teleport those that enter them to another place. To make sure you can build them peacefully without getting teleported away, the best way is to plan ahead and make it possible to turn them off with a flag. So make the room teleport only if that flag is set. Once you have built and described everything in the room, you can activate the flag to get the room operational. 
 Designing with this on/off capability is useful for many things, including mobiles, which you will want to make sure they stay in the same spot until you are done describing and equipping them. 
+
+If you want more control, you might want to take a look at the [BatchCode Batch code processor] instead. 

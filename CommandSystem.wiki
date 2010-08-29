@@ -1,213 +1,219 @@
 _Details on how to use and extend the command system._
 
-= Introduction =
-
-The basis of all in-game operations are _commands_. These can be anything from the simple `look` and `get` commands to complex esoteric administration and world-building functions. A host of default commands are present in plain Evennia (you can view them with the `help` command). Evennia's command system is however easily extended and modified, including making new commands as well as redefining any or all of the default ones.
-
 <wiki:toc max_depth="3" />
 
-= Command system basic structure =
+==Introduction==
 
-== The Command Table class ==
+The basic way for users to communicate with the game is through
+_Commands_. These can be commands directly related to the game world
+such as _look_, _get_, _drop_ and so on, or administrative commands
+such as _examine_ or _@dig_. 
 
-The !CommandTable class in `src/cmdtable.py` serves as the backbone to the
-command system. It is relatively simple, in that it is a class that wraps
-a dictionary with some convenience methods. Of particular importance is
-the `add_command()` function.
+The default commands coming with Evennia are 'MUX-like' in that they
+support things like switches, syntax with the '=' symbol etc, but
+there is nothing that prevents you from implementing a completely
+different command scheme for your game. You can find the default
+commands in `game/gamesrc/commands/default`, they make for a good
+base to build from when defining your own commands.
 
-Looking further down in `cmdtable.py`, you may notice that there are two
-global command tables: one for global logged in commands, and the other for
-connect screen commands. Depending on whether a user session is logged in or
-not when it sends a command, the Command Handler will run get_command_tuple()
-on the appropriate command table.
+==How commands work==
 
-== Command Handler ==
+Any time the user enters some text on the command line and presses
+enter, Evennia tries to figure out if the text entered corresponds to
+a known command. This is how the default command interpreter handles
+it: 
 
-The command handler is located in `src/cmdhandler.py` and handles parsing user
-input. The Command class is a container for each incoming command, assisting
-in parsing and storing input. 
+ * A user enters a string of text and presses enter.
+ * Evennia's _command interpreter_ takes this string and picks out the
+   first few words of the string to produce a few possible candidates
+   for a command name (a command name might have spaces too). 
+ * The _command sets_ (groups of commands) currently valid for the
+   user's character are gathered and summed up to a list of commands
+   to check. 
+ * If one of these commands' names (or aliases) match one of the command
+   candidates, the correct command class is plucked out ofstorage and
+   instantiated. The new command object gets assigned several useful
+   variables (such as a reference to the calling object).
+ * The command object's `perm()`, `parse()` and finally its `func()`
+   methods are called in sequence. These are what is actually 'doing'
+   whatever the command is supposed to do. 
 
-Looking at the handle() function in the main name space of the module, this is
-where the command handling begins. A Command object is passed to it, and it
-attempts to find a command match.
+==How to define your own command==  
 
-== Parsing the command ==
+All commands are implemented as normal Python classes and inherit from
+the class `Command` in `game/gamesrc/commands/basecommand.py`. Each
+command class normally implements one or two methods, named `parse()`
+and `func()` (`perm()` is usually not implemented unless you want to
+completely redefine the way permissions are handled). 
 
-When entering a command into the MUD, there are a few ways it can look in order for Evennia's parser to understand it. Below are examples of the supported forms.
+Once the command has been identified and instantiated by the command interpreter (see
+the list above), the `parse()` method is called. At this point the
+name of command has been stripped out, and the rest of the text on the
+line has been stored in a variable `args` on the command object. The
+`parse()` method should be responsible for interpreting all those
+things coming after the command name, i.e. if the command was `look
+here`, the `parse()` should make sense of what `here` means. The
+`parse()` method should store its results in variables on the command
+object (in what way is up to you).  
 
- # *_command_* - the simplest form of command, just the name in one word (e.g. `look`). 
- # _command *argument*_ - this command has an _argument_ separated from the command name by a space (e.g. `look here`). The argument consists of 'everything else' not part of the command itself - it can have any number of words, white space, etc - the parser does not process it in any way and the argument must must be properly handled by the command's own programming.
- # _command*/switch* argument_ - the _switch_ is like an option to the command, always marked at the end of the command name, beginning with a / and without any spaces in between (`@sethelp/add`). The list of switches always ends the command name.  
- # _command*/switch1/switch2* argument_ - any number of switches can be added to the command by just adding more /switch statements to the end of the command name (`@reload/aliases/commands/scripts`). 
- # *_command with many words_* - this command form consists of many words, separated by spaces (e.g. `push green button` instead of `pushbutton` or `push_green_button`). This form does _not_ accept any switches (so the very first word of the command can not contain a `/` or it will be treated as a one-word command with a switch). Multi-word commands are intended for in-game use in states and on objects (see the relevant sections below). The maximum number of words a command can contain is set in `settings.py`, in the variable `COMMAND_MAXLEN`.
- # _command with many words *argument*_ - multi-word commands can also have arguments (e.g. `read page 14`). 
+Next the system calls a method `func()` on the command object. This is
+what is actually _doing_ things. In the case of `look here`, `func()`
+would be the method to actually find the object represented by `here`,
+examine it and inform the user issuing the command what could be seen. 
 
-When parsing the raw input, the parser will build a _Command_ object specifying the command's name, switches and its argument. The treatment of eventual arguments are left completely up to the command's _command module_ (see next section). This allows for considerable flexibility in defining what syntax your game's commands should have. For example, if you don't like the look of the (MUX-inspired) switches you could completely remove their use and handle options through the argument instead.
-
-Do not set `COMMAND_MAXLEN` larger than you actually plan to use - the parser has to search all possible command lengths in order to separate possible arguments from a multi-word command. 
-
-= Command Modules =
-
-All commands are defined in _command modules_, these are normal python modules containing command definitions as well as performing the necessary operations to register those commands with the game. 
-
-If you look in `src/config_defaults.py` at the `COMMAND_MODULES` tuple, this
-is the list of command modules that are imported when the server is started
-up. Take a look at any of the command modules under `src/commands/` and note
-that there are a few important things to keep in mind:
- * In the imports section, the needed command table(s) are imported.
- * After each command definition, the function is added to the appropriate command table via add_command().
- * One function may be added multiple times under different command names.
- * Look at `src/cmdtable.py` for the `add_command()` syntax.
- 
-Example:
-
+Below is how you define the simple look command mentioned above:
 {{{
-# import the global command table
-import src.cmdtable.GLOBAL_CMD_TABLE
+from game.gamesrc.commands.basecommand import Command
 
-# define the command. Add a useful docstring 
-# to it; this is used by evennia's auto-help
-# system. 
-def cmd_mycommand(command):
+class CmdLookHere(Command):
     """
-    mycommand - my own command
+    This initial string (the __doc__ string)
+    is also used to auto-generate the help 
+    for this command ...
 
     Usage: 
-      mycommand[/switches] <arguments>
+      look here
 
-    Switches:
-      switch1 : this does this ...
-      switch2 : this does that ...
+    """ 
+    
+    key = "look here" # this is the command name to use
+    aliases = ["lh", "look h"] # aliases to the command name
+    help_category = "General"
 
-    Description of mycommand ...
-    """
-    # extract the command's arguments
-    source_object = command.source_object
-    args = command.command_argument
-    switches = command.command_switches    
-    #
-    # ... define the command ...
-    #
+    def parse(self):
+        """
+        A simple (and rather pointless) parser example. All
+        we do is to parse the self.args coming from Evennia
+        and strip all whitespace into a new variable 
+        self.where that can later be accessed from func().
+        """        
+        self.what = self.args.strip() 
 
-# add the finished command to the global command handler
-GLOBAL_CMD_TABLE.add_command("mycommand", cmd_mycommand)
+    def func(self):
+        """
+        This actually does things. We make use of the 
+        variable self.where that we setup in parse() above.
+        """
+        # self.caller is made available by the server
+        caller = self.caller
+        if not self.what:
+            caller.msg("Look at what?")
+        elif self.what == 'here':
+            #look at the current location
+            description = caller.location.db.desc  
+            caller.msg(description)
+        else:
+            # we don't add any more functionality
+            # in this example
+            caller.msg("You can't look at that...")
 }}}
+The power of having commands as classes and to separate `parse()` and
+`func()` lies in the ability to inherit functionality without having
+to parse every command individually. If you look at the default
+commands in `gamesrc/commands/commands/default` you'll find that they
+all inherit from a custom class `MuxCommand` that implements a
+`parse()` that understands all the specifics of MUX-like
+commands. Almost all the other commands thus don't need to implement
+`parse()` at all, but can rely on the incoming string being parsed by
+the parent.
 
-== Adding Custom Commands ==
-When possible, one should never modify Evennia's codebase command modules in
-general game development. A module should be placed under `game/gamesrc/commands/`.
 
-=== Step 1: Create command module ===
-Create your command module file under `game/gamesrc/commands`. It is suggested
-that you use the `game/gamesrc/commands/examples/example.py` command module as a template. 
+==CmdSets==
 
-=== Step 2: Add the module to settings.py ===
-Add the command module's python import name to `settings.py` in the
-`CUSTOM_COMMAND_MODULES` tuple. This is in the same vein as `src/config_defaults.py`
-`COMMAND_MODULES` tuple. So if my module is `game/gamesrc/commands/combat.py`,
-my new `COMMAND_MODULES` tuple would be something like `('game.gamesrc.commands.combat',)`.
-Note that in the case of there only being one module in `COMMAND_MODULES`, a
-comma must appear after the one and only member or it will be a string and
-not a tuple. For example, this is a tuple:
+All commands in Evennia are always grouped together into `CmdSet`s
+(command sets). A particular command class definition can be part of any
+number of different CmdSets. 
 
- {{{('game.gamesrc.commands.combat',)}}}
+The most basic use of CmdSets is to define the _Default CmdSet_ of
+player characters. All player characters must have such a set or the
+user would not be able to issue any commands. This set contains basic
+commands such as `look`, `drop`, `@dig` etc.
 
-While this is not (it's a string):
+All in-game objects may store command sets on themselves by use of the
+`cmdset` variable which stores which cmdset is currently
+available. Also objects can hold cmdsets. An example would be a
+'button' object that has a cmdset containing commands such as `push
+button`, `open lid` and so on.
 
- {{{('game.gamesrc.commands.combat')}}}
+CmdSets have the special ability that they can be merged together
+into a new, temporary set. Which of the ingoing commands end up in the
+merged set is defined by the _merge rule_ and the relative
+_priorities_ of the two sets. Why can this be useful? An example would
+be when you want to limit the commands available to a player. Imagine
+for example a player entering a dark room. You don't want the player
+to be able to find everything in the room at a glance - maybe you even
+want them to have a hard time to find stuff in their backpack! You can
+then define a different CmdSet with commands that override the normal
+ones. Maybe the `look` and `inv` commands now just tell the player they cannot
+see anything! Another example would be to offer special combat
+commands only when the player is in combat. 
 
-Another important thing to keep in mind is that `CUSTOM_COMMAND_MODULES` needs
-to be in your `game/settings.py`, do not modify `src/config_defaults.py`. If
-you'd like to add a login screen command, you'll want to add your module to
-`CUSTOM_UNLOGGED_COMMAND_MODULES` in `settings.py`.
-
-=== Step 3: Restart ===
-If your game is currently running, shut it down via @shutdown or `evennia.py`.
-Start it back up and your new command module should be good to go. You only need to do this the first time you add a new module to `settings.py`. Thereafter you just use `@reload/commands` from in game whenever you make changes. 
-
-= Commands defined on objects =
-
-You often might want to add commands that operates or works only on a particular object. For example you might want to be able to `climb` trees in your game. `climb` should then of course only be available when there actually is a tree present. 
-
-Object-based commands are normally defined in the [ScriptParent Script Parent] module of the particular type of object you are building. The command definition is created in the same way as normal commands, but you also have access to `command.scripted_obj` inside the command definition to refer to the object the command is resides on. 
-
-There is also a difference in how they are stored in the system. Instead of adding your command to `GLOBAL_CMD_TABLE` you add it to the object's own individual command table through its script parent. Take a look at `game/gamesrc/parents/examples/red_button.py`. This is an example of a button object implementing several commands on itself. Commands are added to objects using the object's `add_command()` function, which works the same as seen above. This call is best done in the script parent's `at_object_creation()` method.
+A CmdSet is, as most things in Evennia, defined as a Python class
+inheriting from the correct parent. The CmdSet class only need to
+define one method, called `at_cmdset_creation()`.
 {{{
-def cmd_climb(command):
-   #[define climb command here]
+from src.commands.cmdset import CmdSet
+from game.gamesrc.commands import mycommands
 
-class Tree(BasicObject):
-    "Script parent for all climbable trees"
-
-    def at_object_creation(self):     
-        # get the scripted object
-        obj = self.scripted_obj 
-        # add the command
-        obj.add_command("climb", cmd_climb)
-
-    #[...]
+class MyCmdSet(CmdSet):
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.                                        
+        """     
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())       
 }}}
-Whenever players are in the same room as tree-objects inheriting from this script parent they will from now on be able to `climb` the tree. 
 
-Multi-word commands (commands containing spaces) are particularly useful for object commands. 
-Consider for example that you have a room with three different trees in it, one oak, one birch and one pine. Just writing `climb` now will not let you choose between the trees, rather the parser will search all objects in the room and stop at the first command match to `climb` that it finds (let's say it's the one defined on the oak). You will thus never get to climb the other two trees. There are two main ways to resolve this dilemma:
+The full description of all the functionality of CmdSets can be found
+in the header of `src/commands/cmdset.py`.
 
- # You could define a global command named `climb` (instead of the ones on the trees) and use its argument to target the corect tree. So you would have to write `climb birch`, the handler would study the room to see if there is a `birch` object there and then you would climb it. This would be a _bad_ idea. Not only does your `climb` command have to have a lot of checks to see that there really are trees in the room, it is also hard to make the experience customized for different trees. Adding new trees will quickly have the `climb` command grow larger and more bloated. No, this is clearly a job for on-object commands. 
- # As discussed above, just defining `climb` commands on all objects will confuse the parser, having it pick only the first match. 
- # The last, and recommended, way out of this is to assign _multi-word_ commands on the respective object. The commands are really named `climb birch` or `climb oak` (no arguments). This can not be confused and is also intuitive to the user while not bogging down a global `climb` command (which you might want to have for other situations) with any extra checks. 
+==System commands, channels and exits==
 
-= Commands defined in States = 
+There are several situations that are exceptional when it comes to the
+player sending commands to the game, all of which can be customizable
+in Evennia. These are handled by _system commands_. These are
+specially named commands defined in `src.commands.cmdhandler` and
+whose names always start with double underscore (__). Just import the
+relevant name variables from `src.commands.cmdhandler` and use that as
+your command name - your command will then be called when the
+exceptional situation occurs. 
+ * No input (`cmdhandler.CMD_NOINPUT`) - the player just pressed return without any
+ input. Default is to do nothing, but you might want to change this if
+ you are for example implementing a line-text editor and want to
+ recognize the user wanting to enter an empty line. 
+ * Command not found (`cmdhandler.CMD_NOMATCH`) - No command was
+ found. Default is to display a simple error message.
+ * Several matching commands where found
+ (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
+ * User is not allowed to execute the command
+ (`cmdhandler.CMD_NOPERM`) - Default is to just display an error
+ message. 
+ 
+There are two more exceptional situations - [CommSystem Channels] and Exits. When
+the user wants to send messages to a channel, they want to just be
+able to write the name of the channel and then the message to
+send. For example, if there is a channel named `ooc`, one should be
+able to give the command 
+{{{> ooc Hello everybody!}}}
+and have `Hello everybody!` being sent to the channel `ooc`. Not all
+players might be listening to this channel at all times though, and
+channels might be added/removed on the fly. Evennia
+resolves this by dynamically creating a 'command' for each channel in
+the game (so one such 'command' would be named `ooc`), tug them all
+into a cmdset and the merge it all into the set of commands that are
+searched for a match. The system command that is created for each
+channel is found in `src/comms/channelhandler.py`, but you can also
+define a command with the name in `src.cmdhandler.CMD_CHANNEL` to
+completely customize the behaviour.
 
-[StateSystem States] are special game modes where an entirely separate set of commands may come into play, completely separate from the normal game. State-commands are defined exactly like other commands, but instead of adding them to `src.cmdtable.GLOBAL_CMD_TABLE` you use `src.statetable.GLOBAL_STATE_TABLE` instead. 
+The final special circumstance concerns exits from rooms. Users will
+regularly give commands such as `North`, `door`, `in` and so on to
+traverse exits, and which such command-words should be available
+depend on the current location. Evennia handles this in a similar way
+as channels, namely by dynamically creating 'commands' for each valid
+exit, named the same as the exits. These commands are searched along with
+all other commands to find the best match. To customize the behaviour,
+create a command with the name from `cmdhandler.CMD_EXIT`.
 
-The procedure is slightly more complex than that however since the state itself must be created and defined first (this is done only once for each state). The syntax of `add_command()` is also slightly changed since adding a state command also requires you to specify which state you are adding the command to. 
-{{{
-from src.statetable import GLOBAL_STATE_TABLE
-# create a new state 
-GLOBAL_STATE_TABLE.add_state("mystate") 
-# add a state-only command to this state. Note 
-# that you have to specify the state name too. 
-GLOBAL_STATE_TABLE.add_command("mystate", "mycommand", cmd_mycommand)
-}}}
-See [StateSystem The State System] for more detailed information and options concerning defining and adding commands to states.
-
-= Auto-help system =
-
-Evennia can automatically create help entries for you using its _auto-help_ system. 
-The auto-help use the `__doc__` string of your command and formats it into a nice help entry. This works for both global and state-based commands. Object-commands have no auto-help functionality. Individual object types have to define their own `help`-type commands if they want to offer help functionality.
-
-While this is done automatically as long as you have not turned off `HELP_AUTO` in `settings.py`, you might want to customize things like help category and viewing permissions. See the [HelpSystem Help system] page for more information.  
-
-= Command aliases =
-
-Some commands are used so often that they warrant a shorter version too. An example is `look` that is used so often that one usually wants `l` to work the same way. This is handled by _aliases_.
-The default aliases in Evennia are set up from a dictionary variable in the file `src/config_defaults.py` called COMMAND_ALIASES. Copy the dictionary over to your `game/settings.py` file and add your own. Note however that this setting is only used once, when the game starts for the very first time. To add command-aliases later you can use the 
-`@setcmdalias` command. 
-{{{
-@setcmdalias/add sh = @sethelp
-}}}
-The above example allows the user to use `sh` to edit help files instead of having to write out the full `@sethelp`. 
-
-= Assorted Notes =
-
-== Command Sources ==
-Commands are issued from the perspective of Object classes, not sessions. 
-This means that for each command issued, the originator is an Object, not a 
-Session. The reason for this is that it allows objects to be @force'd to do
-something, even without having a session associated to it.
-
-The object that executed the command is commonly referred to as `source_object`
-in the code.
-
-== Reloading after Changes ==
-It is not necessary to restart your game after modifying a command module that
-is already in `CUSTOM_COMMAND_MODULES`. You may simply use `@reload/commands` to rebuild the modules and apply any new changes.
-
-== Overriding Standard Commands ==
-If you would like to override a built-in command (IE: one that is in a command
-module under `src/commands/`, you may `add_command()` over it in one of your
-custom command modules under `game/gamesrc/commands/` using the same name.
-This will replace the entry for the command with yours.
-
-Similarly, if you'd like to disable a command, use `add_command()` with a `None` value
-for the command function.

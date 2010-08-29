@@ -1,0 +1,151 @@
+_TypeClassSystem_
+
+<wiki:toc max_depth="3" />
+
+
+=Objects and their TypeClasses=
+
+All in-game objects in Evennia, be it characters, chairs, monsters,
+rooms or hand grenades are represented by an Evennia
+_Object_. Objects form the core of Evennia and is probably what you'll
+spend most time working with. 
+
+==How to create your own object types==
+
+An Object is, as most things in Evennia, defined as a Python
+class . This class inherits from
+`game.gamesrc.objects.baseobjects.Object` and by re-defining a set of
+methods on it you can customize the object as desired. 
+
+All objects have, among others, following basic properties (see
+`src.objects.models.ObjectDB` for more info:
+ * `key` or `name` - the main identifier for the obj 
+ * `aliases` - alternative names for object
+ * `permissions` - permission strings
+ * `db` - (database) use this to store data persistently on the
+ object. You can do e.g. `myobject.db.myattr = value` to store `value`
+ in an attribute `myattr` on the object `myobject`. This value is
+ automatically saved to the database and will survive a server
+ reboot. You can retrieve and delete the data as you would any Python
+ variable (for example `value = myobject.db.myattr` will retrieve the
+ data again). 
+ * `ndb` - (non-database) data stored in this variable is lost if the
+ server restarts. It is handled in the same way as `db` above.
+
+All Objects can also store [CommandSystem CmdSets] and [ScriptSystem
+Scripts] in variables `cmdsets` and `scripts` respectively. All
+objects also have a `location` and a `home` property that points to
+the object they are inside of (except for _Rooms_ which has a
+`location` of `None`. `home` is a backup location to put the object in
+in case its location is deleted.  
+{{{
+from game.gamesrc.objects.baseobjects import Object
+
+class Rose(Object):
+    """
+    This creates a simple rose object        
+    """
+    key = "Rose"
+    aliases = ["flower", "red rose"]   
+    
+    at_object_creation(self):
+        "this is called only once, when object is first created"
+        self.db.desc = "This is a pretty rose with thorns."        
+}}}
+Look at the `Object` class in `game/gamesrc/objects/baseobjects.py` to
+see all the other hook functions available. 
+
+To actually create objects there are two ways. Let us
+say our new rose object is stored in `game/gamesrc/objects/myrose.py`.
+In-game you can use the default `@create` command:
+{{{
+> @create rose:myrose.Rose
+}}}
+(`@create` assumes your object is located in `game/gamesrc/objects` so
+you don't have to give the full path). If you want to create a rose
+object as part of your coding (or when using the [BatchProcess
+Batch-code processor]), you should use the help methods in
+`src.utils.create`:
+{{{
+from src.utils import create
+new_rose = create.create_object("game.gamesrc.objects.myrose.Rose")
+}}}
+(You have to give the full path to the Rose class in this case)
+
+Beyond the basic Object, there are three special types of objects in
+default Evennia - _Characters_, _Rooms_ and _Exits_. The reason they
+are separated is because these particular object types require some
+extra attention from the game engine; but in reality it's not much
+separating them from Object.
+
+ * _Characters_ are objects controlled by [[Players]]. A Character
+   object has a property `player` connected to the relevant Player
+   object. Any object can be connected and controlled by a Player this
+   way (you also need to connect a cmdset to the object to actually be
+   able to do things as the object). 
+ * _Rooms_ are the basic containers of all other objects. The only
+   thing separating a room from any other object is that their
+   `location` property is set to `None`. For convenience you can
+   let your rooms inherit from `game.gamesrc.objects.baseobjects.Room`.
+ * _Exits_ are objects connecting locations together. An object named
+   `North` might be an exit, as well as more physical things like
+   doors and paths. In practice, the only thing telling Evennia to
+   interpret an object as an exit is that it has an attribute named
+   `_destination` pointing to a valid location (set it with
+   `door.db._destination = location`). 
+
+==TypeClasses and Attributes: How objects really work==
+
+You don't need to read this section to use objects, but it might be
+useful to know how Evennia actually does things behind the scenes. 
+
+Objects (and actually also Players and Scripts) all consist of two
+parts - a Django _model_ and what is called a _typeclass_. The Django
+model allows for saving data to the database, but it is not suitable
+for representing all the various objects a game need - it's not
+flexible enough for that and you don't want to have to redefine a new
+database representation for each new object (well you could, but it'd
+be a chore). Enter the _typeclass_. A typeclass is a normal Python
+class (inheriting from `gamesrc.objects.baseobjects.Object`) 
+that sort of 'decorates' a Django database model. The typeclass
+communicates behind the scenes with the Django model, but this is all
+hidden from you, the coder. You can deal with the typeclass almost as
+you would any Python class, extend it, inherit from it etc mostly
+without caring that it is infact hiding a full persistent database
+representation. 
+
+There is a third component, and that is the `Attribute`. An
+`Attribute` is a Django model that takes care of storing attributes on
+other objects in the database. It is hidden behind the `db` attribute
+of all typeclassed objects. So when you do `myobj.db.myattr = value`,
+what is actually happening is that a new `Attribute` object is
+created, linked to `myobj`, named `myattr` and storing `value` in
+itself. 
+
+Let's take a look at how it looks more exactly for our `Rose` object
+defined above. 
+
+ * There is a Django model called _ObjectDB_. You can find it in
+   `src.objects.models`. This Django model defines database fields for
+   very basic things all in-game objects have, like `name`,
+   `location`, `home`, `permissions` and so on. In our example, the
+   key will be `Rose` and so on. 
+ * On the _ObjectDB_ object there is a property `typeclass` that
+   connects the database object with one particular _TypeClass_. The
+   default typeclass is `game.gamesrc.objects.baseobjects.Object`. The
+   typeclass for our Rose is shown in an example in a previous
+   section. 
+ * The typeclass `Rose` connects back to its ObjectDB Django model through a property
+   `dbobj`. Due to some careful modifications to the typeclass'
+   __getattribute__ and __setattr__ methods, attributes are
+   transparently saved/retrieved to/from the Django model at all
+   times. ObjectDB connects back to its typeclass
+   as well. In effect this means that you can deal with the typeclass as
+   if it was the Django model and vice versa - usually you just work 
+   with the typeclass and forget about the underlying Django model. 
+ * The _ObjectDB_ also has an associated _ObjAttribute_ Django model
+   to hold persistent attributes. This is accessed through the `db`
+   property. 
+
+Scripts and Players are all typeclassed in the same way, and have their
+own assigned `Attribute`s for storing data. 

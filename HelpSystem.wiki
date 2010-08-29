@@ -17,7 +17,7 @@ A help entry consists of four parts:
  * The _topic_. This is the name of the help entry. This is what players search when they are looking for help. It can contain spaces too.
  * The help _category_. Examples are _Admin_, _Comms_ or _General_. This is an overall grouping of similar help topics, used by the engine to give a better overview. 
  * The _text_ - the help text itself, of any length. This can also include _markup_, see below. 
- * A tuple of permissions, e.g. `(genperms.announce, objects.dig)`. These permissions dictate if a person is able to view this help topic or not. See [PermissionSystem Permissions] for more information. In the case of help specified for in-game commands, this tuple defaults to the same permissions as the command. Help entries which you do not have the permission to view will not appear in help indices. 
+ * A tuple of permissions, e.g. These permissions dictate if a person is able to view this help topic or not. See [PermissionSystem Permissions] for more information. In the case of help specified for in-game commands, this tuple defaults to the same permissions as the command. Help entries which you do not have the permission to view will not appear in help indices. 
 
 = Manually updating the help database =
 
@@ -36,66 +36,6 @@ If the category _Roleplaying_ did not exist it is created and will appear in the
 
 = Auto-help system =
 
-One important use of the help system is to teach the use of in-game commands. By default Evennia offers a dynamically updated help system for all your commands, new and old, known simply as the _auto-help_ system. 
+One important use of the help system is to teach the use of in-game commands. Evennia offers a dynamically updated help system for all your commands, new and old, known simply as the _auto-help_ system. 
 
-The auto-help system use the `__doc__` strings of your command definitions and formats this to a nice-looking help entry. This makes for a very easy way to keep the help updated - just document your commands well - updating the help system is just a `@reload` away.
-
-One caveat of the auto-help system is that it (intentionally) overwrites whatever was in it before. This also means that any manual changes you do to a command's help entry (e.g. those made with `@sethelp`) will also be lost when the game is reloaded. While useful in development it might thus be an idea to turn auto-help off in a production environment, especially if admins often make online edits. The auto-help can be deactivated from the `game/settings.py` file, by setting the variable `HELP_AUTO` to `False`. 
-
-== Customizing Auto-help for a command ==
-
-As described on the [CommandSystem Command System] page, you add a new command to the game using the `GLOBAL_CMD_TABLE.add_command()` function. If auto-help is on, a new help entry will be created named the same as the command. This function takes three optional arguments related to auto_help.
- * `help_category`. This specifies which help category the created help entry will end up in, like _Comms_ or _Roleplaying_. If nothing is given, this defaults to `General`.
- * `help_priv_tuple`. This defines the permissions required in order to view the generated help entry. If nothing is given, this defaults to the same permission tuple as the command itself has.  
- * `auto_help_override`. This allows the admin to override the setting of `HELP_AUTO` in `game/settings.py` on a per-command basis. If the flag is `None` (default), the value of `HELP_AUTO` will be used, otherwise the `True/False` value given will be used instead. This is useful for example if you have auto-help off globally but is developing a new command and want its help entry alone to be auto-updated while you work on it. 
-
-Take a look at some of the example commands for more help. 
-
-= Help markup =
-
-The help system supports limited markup: If you have a complex command with a lot of different aspects you might want to split its help into several different subtopics. You can do this by adding lines of the form `[[MySubtopic]]` to your doc string. This would create a subtopic named _!MySubtopic_ with all the text following the markup in it. You can add as many such sub topics as you want. Using markup is mainly intended for use in command doc-strings, but you can also add subtopics by splitting your text with markup headers in the `@sethelp` command if you want.
-{{{
-> @sethelp/add roleplaying : Lots of text [[rp_2]] More text ... [[rp_3]] Yet more ...
-}}}
-The markup header for each subtopic also accepts an optional category and a permission tuple. If either is not specified the category and permissions of the main help entry will be used. 
-{{{
-
-def cmd_myemote(command):
-    """   
-    myemote - my own emote function
-
-    Usage:
-      myemote <text> 
-    
-    This is the help for my emote function ...
-   
-   [[Emote_hidden]]
-   
-   Hidden emotes are useful because ... 
-
-   [[Emote_staff, Admin, (genperms.gamemaster)]]
-
-   Staff can edit the available emotes using ...
-   """
-   #
-   # (... command definition ...) 
-   #
-
-GLOBAL_CMD_TABLE.add_command("myemote", cmd_myemote, help_category="Roleplaying",
-                             help_priv_tuple=('genperms.rp', 'genperms.announce'))
-}}}
-The above example will create a new command `myemote` and at the same time create a new help entry with the same name. It will also create two more help entries, `Emote_hidden` and `Emote_staff`. The first of these will have the same category and permission as the main `myemote` help entry (as specified in the call to `add_command` at the bottom). `Emote_staff` on the other hand will end up in the _Admin_ category and be limited to game masters only. All this of course assumes that `HELP_AUTO` is set in `game/settings.py`. To make sure auto-help was always performed on this command we could add `auto_help_override=True` to the argument list. 
-
-= State Help system =
-
-A [StateSystem State] is a stand-alone part of the game, also when it comes to the help system. Each state uses its own mini-version of a help index completely unrelated to the normal, global help database. It is so stand-alone in fact that it creates its own version of the `help` command. This version of `help` first searches the state's own help index before relenquishing control to the global help. 
-
-The `STATE_CMD_TABLE.add_command()` function accepts only two arguments compared to the one for global commands - `help_category` and `help_priv_tuple`. 
-
-As seen, there is no way to turn on/off auto-help. Indeed, whenever you define new commands in a state, the auto-help system will _always_ create entries for them in the state's help index. The value of `HELP_AUTO` in `game/settings.py` does not matter for states either. The reason for this is simple - these help entries will never interfere with anything else and you cannot edit them later with `@sethelp` anyway.
-
-... However, you do of course not have to use these auto-help entries if you don't want to. Maybe you just want to show a page with a summary of all commands instead of having to go to each individual entry? Just add your own version of the ´help´ command, overwriting the default one. 
-
-You can in fact get both your own way and the auto-help way if you want - the state system also maps `statehelp` as an alias to `help` to allow for this. To completely hide the auto-help created help index in a state with your own stuff, redefine both `help` and `statehelp`. 
-
-*Tip*: There is one other way to avoid the state-auto-help, and that is to not create a `__doc__` string at all. This is generally not recommended (it is good form to properly document all your commands), but it can be useful in the situation when you are overwriting a global command in your state, but want to retain its original help entry. With no `__doc__` string, the state-help system will not create a help entry for the command and thus it will defer help searches to the normal help database. This is shown in an example on the [StateSystem State system] page.
+The auto-help system use the `__doc__` strings of your command definitions and formats this to a nice-looking help entry. This makes for a very easy way to keep the help updated - just document your commands well - updating the help system is just a `@reload` away. There is no need to manually create help database entries for commands; as long as you keep the docstrings updated your help will be dynamically updated for you as well.

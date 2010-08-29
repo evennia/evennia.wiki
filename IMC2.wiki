@@ -3,6 +3,9 @@
 = IMC2 =
 Intermud Communications (IMC) is a protocol that allows individual games to connect to a remote server for the purpose of IRC-like communication with other games. By connecting your MUD to IMC, you and your admins/players will be able to communicate with the other members of the community on the network. Note that you can use IMC2 also if your Evennia install is only running locally on your computer! All you need is an internet connection.
 
+_OBS: IMC2 support is not yet implemented in the latest Evennia update._
+
+
 <wiki:toc max_depth="3" />
 
 == Configuring IMC ==

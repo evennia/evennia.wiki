@@ -4,6 +4,8 @@
 
 IRC (Internet Relay Chat) is a long standing chat protocol used by many open-source projects for communicating in real time. By connecting your Evennia server to an IRC channel you can communicate also with people not on an mud themselves. Note that you can use IRC also if you are only running your Evennia MUD locally on your computer! All you need is an internet connection. 
 
+_OBS: IRC support is not yet implemented in the latest Evennia devel._
+
 <wiki:toc max_depth="3" />
 
 = Configuring IRC = 
