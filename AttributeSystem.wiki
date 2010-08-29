@@ -3,8 +3,9 @@ _Using attributes to store data_
 <wiki:toc max_depth="3" />
 
 
-_This entire page is deprecated in recent Evennia and needs updating._
+_DEPRECATED: This entire page is deprecated in recent Evennia and needs updating._
 
+<wiki: comment>
 = Introduction =
 
 When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. And so on. Evennia defines its data after how _persistent_ it is. A fully persistent piece of data means that it will survive a reboot (or crash) of the server. If it is not at all persistent (so it will be completely lost upon a reboot), it is referred to as _volatile_. 
@@ -105,3 +106,5 @@ The default `@time` command will tell you how long time ago the pcache was last 
 ==Advanced topic: Custom persistent storage==
 
 The pcache is actually more advanced than this: If you want you can even set aside a completely separate cache storage object that you save and load from separately from Evennia's _pcache_ object. This allows you to e.g. create a completely separate full-persistence storage scheme (just always call `cache.save_pcache` with the name of your custom cache whenever you write to it) without any relation to the in-game object model. An example of use for this would be to implement a recognition database or other stand-alone database. You need to use the access functions in `src.cache.cache` for all this access. See the docstrings of the methods in `src/cache/cache` for more help. 
+
+</wiki: comment>

@@ -13,7 +13,7 @@ As far as operating systems go, any system with Python support should work.
  * Linux/Unix 
  * Windows (2000, XP, Vista, Win7) 
  * Mac OSX (>=10.5 recommended) 
-Of these, only Linux/Unix and Windows XP have been confirmed to work with latest Evennia at this time. Let us know. 
+Of these, only Linux/Unix and Windows XP have actually been run by devs and shown to work at this time. Let us know. 
 
 You'll need the following packages and minimum versions in order to run Evennia:
  * [http://python.org/ Python] >=2.4 (2.5 or 2.6 recommended)
@@ -56,7 +56,7 @@ From within the Evennia `game` directory (`evennia/game/`, if you followed the S
 
 Your new `settings.py` file will just be an empty template initially. In `evennia/src/settings_default.py` you will find the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default SQLite3 database engine. You _never_ want to modify `settings_default.py` directly - as the server is developed, this file might be overwritten with new versions and features. 
 
-If you would like to use something other than the default SQLite setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `config_defaults.py` and paste them to `settings.py`, making your modifications there.
+If you would like to use something other than the default SQLite setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `settings_defaults.py` and paste them to `settings.py`, making your modifications there.
 
 Finally, enter the following command in a terminal or shell to create the database file (in the case of SQLite) and populate the database with the standard tables and values:
 
@@ -81,10 +81,12 @@ Stopping from the command line currently only works on Linux/Unix/Mac. In Window
 
 == Step 5: Connecting to the server ==
 
-The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the DB. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. Welcome to Evennia!
+The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the DB. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
+
+Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
 
-== Optional: Web Interface (Via Django's built-in dev server) ==
+= Optional: Web Interface (Via Django's built-in dev server) =
 To fire up the web interface using Django's built in development server, make sure you're in the `evennia/game` directory and type the following:
 
 `python manage.py runserver`

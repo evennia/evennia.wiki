@@ -8,17 +8,17 @@
 
 Building a game world is a lot of work, especially when starting out. Rooms should be created, descriptions have to be written, objects must be detailed and placed in their proper places. You can do all this online of course, through your chosen MUD client or other online connection. But often some things, like long texts, are easier to write in a real text editor with all the facilities they offer. 
 
-Evennia's _batch processor_ allows you, as a game admin, to build your game offline in a special text file and then read it all into Evennia in one go.
+Evennia's _batch command processor_ allows you, as a game admin, to build your game offline in a special text file and then read it all into Evennia in one go.
 
 == Basic Usage ==
 
 The batch processor is a superuser-only function, invoked by 
 {{{
-@batchprocess my_batchfile.ev
+@batchcommand my_batchfile.ev
 }}}
 Where `my_batchfile.ev` is the path to a _batch file_ of your choice. This path is given like a normal file name path relative to a folder you define to hold your batch files. This folder is set in your `settings.py` file using the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/example_batch.ev`, you would use
 {{{
-@batchprocess examples/example_batch.ev
+@batchcommand examples/example_batch.ev
 }}}
 A batch file contains a list of Evennia commands that you have previously entered. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
 
@@ -75,11 +75,11 @@ know you want to!
 drop button
 }}}
 
-To test this, run `@batchprocess` on the file (you can give the filename relative your `BATCH_IMPORT_PATH` setting, as mentioned above). A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use `@batchprocess`. 
+To test this, run `@batchcommand` on the file (you can give the filename relative your `BATCH_IMPORT_PATH` setting, as mentioned above). A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. Note that you have to be superuser to use `@batchcommand`. 
 
 ==Interactive mode==
 
-Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of `@create`-ing objects you would to end up with multiple copies of same-named objects, for example). Use `@batchprocess` with the `/interactive` flag to enter interactive mode. 
+Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of `@create`-ing objects you would to end up with multiple copies of same-named objects, for example). Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
 
 If you run interactive mode with the example file you will see this:
 {{{

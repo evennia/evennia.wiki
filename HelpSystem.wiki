@@ -23,15 +23,15 @@ A help entry consists of four parts:
 
 This is using the `@sethelp` command and is the simplest form of updating the help system. 
 {{{
-> @sethelp/add emote : The emote command is ...
+> @sethelp/add emote = The emote command is ...
 }}}
 Using `@sethelp` you can add, delete and append text to existing entries. By default new entries will go in the _General_ help category. You can change this using a different form of the `@sethelp` command:
 {{{
-> @sethelp/add emote, Roleplaying : The emote command is ...
+> @sethelp/add emote, Roleplaying = The emote command is ...
 }}}
-If the category _Roleplaying_ did not exist it is created and will appear in the help index. You can, finally, also set the permission tuple of the help entry by encasing a list of permission strings in parentheses: 
+If the category _Roleplaying_ did not exist it is created and will appear in the help index. You can, finally, also set the permission tuple of the help entry by following the category with [PermissionSystem permission strings]: 
 {{{
-> @sethelp/add emote, Roleplaying (genperms.announce) : The emote command ...
+> @sethelp/add emote, Roleplaying, Roleplaying, Admin, Builders = The emote command ...
 }}}
 
 = Auto-help system =

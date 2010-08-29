@@ -12,24 +12,21 @@ _OBS - the wiki is not completely updated to the changes in Devel-branch yet. Pl
 == Evennia introduction ==
  * [EvenniaIntroduction Evennia philosophy and policy]
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
- * [UsingMUXAsAStandard Using MUX as a Standard]
+ * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
  
 == Evennia Component Documentation ==
  * [DirectoryOverview Directory Overview]
  * [CommandSystem Commands]
  * [TypeclassSystem Objects]
- * [PlayerSystem Players]
- * [AttributeSystem Attributes] 
- * [ScriptSystem Scripts]
- * [PermissionSystem Permission and Groups]
- * [CommSystem In-game communications] 
+ * (TODO) [PlayerSystem Players]
+ * (TODO) [AttributeSystem Attributes] 
+ * (TODO) [ScriptSystem Scripts]
+ * (TODO) [PermissionSystem Permission and Groups]
+ * (TODO) [CommSystem In-game communications] 
  * [HelpSystem Help System]
 
 == Evennia Devel ==
  * [EvenniaDevel Summary of changes in latest devel vs the old Evennia.]
-
-== Evennia Tips & Tricks ==
- * (DEPRECATED) [UsefulFunctions Getting started/Useful functions]
 
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]

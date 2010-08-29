@@ -3,7 +3,10 @@ This section contains information that is generally only useful to world builder
 
 == Building basics ==
  * [BuildingQuickstart Building Quick-start]
+ <wiki: comment>
  * (deprecated) [Locks Locking objects]
+ </wiki: comment>
 
 == World creation ==
- * [BatchProcessing Batch-processing build commands]
+ * [BatchCommandProcessor Batch-command processing]
+ * [BatchCodeProcessor Batch-code processing]

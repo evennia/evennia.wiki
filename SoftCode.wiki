@@ -1,7 +1,10 @@
 #summary A brief explanation of what MUSH softcode is.
 
-= Softcode: A brief overview =
-Evennia was created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. This document will provide a quick overview of what softcode is, why it drove us to write Evennia, and why we instead use Python.
+= On MUX and Softcode: A brief overview =
+
+Evennia was originally created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. Although it has since grown to be adaptable to any style of MU`*` it still ships with 'MUX-like' default commands. 
+
+This document will provide a quick overview of what softcode is, why it drove us to write Evennia, and why we instead use Python.
 
 <wiki:toc max_depth="3" />
 
@@ -32,18 +35,27 @@ If you are still curious, take a look at some external resources:
  * http://heimsath.org/downloads/Muse/doc/
 
 == Problems with Softcode ==
+
 Softcode is excellent at what it was intended for: simple things. It is an incredible tool if used for its intended purposes. An interactive object, a room with ambiance, simple global commands, simple economies and coded systems. However, once you start to try to write something like a complex combat system or a higher end economy, you're likely to find yourself buried under a mountain of functions that span various objects and are of various length.
 
 Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they were even seven or eight years ago, they can still stutter under the weight of the more complex systems if not designed properly.
 
 == Changing Times ==
+
 Now that starting text-based games is easy and an option for even the most technically inarticulate, new projects are a dime a dozen. People are starting new MUDs every day with varying levels of commitment and ability. Because of this shift from fewer, larger, well-staffed games to a bunch of small, one or two developer games, some of the benefit of softcode fades.
 
 Softcode is great in that it allows a mid to large sized staff all work on the same game without stepping on one another's toes. As mentioned before, shell access is not necessary to develop a MUX or a MUSH. However, now that we are seeing a lot more small, one or two-man shops, the issue of shell access and stepping on each other's toes is a lot less.
 
-Perhaps developers can expect to reach the same level of rapid development using a source control system and a largely re-loadable on the fly codebase.
+= Our Solution =
 
-== Our Solution ==
-For the hobbyist who would like the option to use a full-featured language, we created Evennia. We are no longer bound to single lines of softcode. Game developers now have access to the entire library of Python modules out there in the wild. Our complex systems may be organized neatly into modules, sub-modules, or even broken out into Python packages.
+For the hobbyist who would like the option to use a full-featured language, we created Evennia. We are no longer bound to single lines of softcode. Game developers now have access to the entire library of Python modules out there in the wild. Our complex systems may be organized neatly into modules, sub-modules, or even broken out into entire Python packages.
 
-At the same time, the game administration commands largely follow the lead of MUX/MUSH, as we think they really "got it right" more so than the Diku derivatives. The result is something that feels like a MUX or a MUSH, but wields the power, readability, and accessibility of Python under the hood.
+So what is _not_ included in Evennia is a MUX/MOO-like online player building system. 
+Advanced coding and building in Evennia is primarily intended to be done outside the game, in
+full-fledged Python modules. We feel that with a small development team you are better off using 
+a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
+
+There is of course nothing stopping you from adding very advanced online building commands 
+to Evennia (or even re-implement MUX' softcode in Python should you be very ambitious), 
+but at this time this is not something planned to come with he core distribution 
+since softcode is precicely what Evennia was originally created to avoid. 

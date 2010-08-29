@@ -2,6 +2,11 @@
 
 <wiki:toc max_depth="3" />
 
+
+_DEPRECATED: This page is deprecated in recent Evennia and needs updating._
+
+<wiki: comment>
+
 = Introduction =
 For most games it is a good idea to instill some sort of player
 hierarchy, limiting specialized functionality to particular player
@@ -251,7 +256,7 @@ for mud-use, which is why Evennia has a separate structure.
 Django does these checks completely separately from the mud permission system, see
  the Django manuals for details.
 
-
+</wiki: comment>
 
 
 

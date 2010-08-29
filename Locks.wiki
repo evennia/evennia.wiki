@@ -2,9 +2,9 @@ _More information about applying locks to your objects_
 
 <wiki:toc max_depth="3" />
 
-_NOTE: This entire page is all deprecated relative to latest Evennia. The lock functionality is not yet functional._
+_DEPRECATED: This functionality is deprecated relative to latest Evennia. This page need to be reworked._
 
-
+<wiki: comment>
 = Introduction =
 
 Sometimes you want to limit certain actions on an object level. A classical example is to prevent people from going places they don't have access to, or to prevent people from picking up that "tree" object and put it in their pocket. This is handled by _locks_.
@@ -90,3 +90,5 @@ This creates a usage-lock with a !FuncKey for `car`, presumably to avoid anyone 
 @lock stone = superstrength():
 }}}
 This locks `stone` (with a !DefaultLock) and a !FuncKey. The Key tries to call the function `superstrength(pobject)` on the locked `stone` object, with the player object as an argument. Since no return value is specified we require that the function returns `True` in order to pass the lock. This would for example mean that only a person with super strength (however that is defined) would be able to pick up the stone. 
+
+</wiki: comment>
