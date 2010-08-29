@@ -2,7 +2,7 @@
 
 <wiki:toc max_depth="3" />
 
-_Note: This is a temporary page for this time before the devel branch is in a state that can be merged, and the wiki can be updated. If you are confused, stay with trunk for now._
+_Note: The devel branch merged with trunk as of r970. So if you are new to Evennia, this page is of no real interest to you._
 
 = Introduction =
 
@@ -152,7 +152,7 @@ features available in Trunk that is not going to work in Devel until after
 it merges with Trunk:
 
  * IMC2/IRC support is not implemented.
- * Web integration (Admin interface) is completely un-worked and probably broken. 
+ * Attribute-level permissions are not formalized in the default cmdset.
  * Some of the more esoteric commands are not converted. 
 
 Please play with it and report bugs to our bug tracker!
