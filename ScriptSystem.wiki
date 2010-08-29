@@ -7,7 +7,7 @@ _Using the Event system_
 
 _DEPRECATED: This entire page is deprecated in recent Evennia and needs updating._
 
-<wiki: comment>
+<wiki:comment>
 ==Creating an Event==
 
 Events are subclasses of {{{src.events.IntervalEvent}}}. This class holds a few parameters, such as {{{self.interval}}} which specify how often the event should be triggered, in seconds. The event class has a stub function {{{event_function()}}} that you need to define yourself with whatever you want the event to do -- the event system calls this function at the interval specified. 
@@ -126,4 +126,4 @@ _Note - in an earlier version of the wiki, it was suggested the event should be 
 
 Since the event system is not covered by the `@reload` functionality but must be imported from a command or script-parent module, doing `@reload` will not update the event definition. This is due to how Python imports modules in a lazy way. So at the moment you need to restart the Evennia server to see the effects of a changed event definition. If you include the event inside the parent definition (as in the second example above) this is of course not a problem, but in the case of global events it can be a good idea to have it in a separate module. 
 
-</wiki: comment>
+</wiki:comment>

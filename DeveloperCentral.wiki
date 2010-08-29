@@ -1,7 +1,7 @@
 = Developer Central =
 Evennia development is still in early stages, but everyone is welcome to help with a number of different tasks. This page serves as a central nexus for useful information regarding codebase development. If you have any questions, please feel free to ask them in the [http://groups-beta.google.com/group/evennia/topics?hl=en Discussions Group].
 
-_OBS - the wiki is not completely updated to the changes in Devel-branch yet. Please be patient._
+_OBS - the wiki is not completely updated to the changes in recent Evennia yet. Please be patient._
 
 == Evennia important Links ==
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
