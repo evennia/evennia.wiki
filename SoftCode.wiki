@@ -57,5 +57,4 @@ a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
 There is of course nothing stopping you from adding very advanced online building commands 
 to Evennia (or even re-implement MUX' softcode in Python should you be very ambitious), 
-but at this time this is not something planned to come with he core distribution 
-since softcode is precicely what Evennia was originally created to avoid. 
+but at this time this is not something planned to come with he core distribution.
