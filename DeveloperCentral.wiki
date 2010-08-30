@@ -11,7 +11,7 @@ _OBS - the wiki is not completely updated to the changes in recent Evennia yet. 
 
 == Evennia introduction ==
  
-* [EvenniaIntroduction Evennia philosophy and policy]
+ * [EvenniaIntroduction Evennia philosophy and policy]
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
  
@@ -25,8 +25,8 @@ _OBS - the wiki is not completely updated to the changes in recent Evennia yet. 
   * [Scripts]
   * [Players]
   * [Attributes] 
- * [Permissions Permissions and Locks]
- * [Communications] 
+ * (TODO) [Permissions Permissions and Locks]
+ * (TODO) [Communications] 
  * [HelpSystem Help System]
 
 == Evennia Devel ==
