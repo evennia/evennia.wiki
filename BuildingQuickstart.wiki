@@ -55,7 +55,7 @@ Try to get it now and you should see the `lock_msg` echoed back to you.
 == Pushing your buttons ==
 
 There is only so much fun you can do with the box at this point. It's just a dumb generic object. If you renamed it `carpet` and changed its description noone would be the wiser. 
-However, with the use of custom [TypeclassSystem typeclasses], [ScriptSystem scripts] and object-based [CommandSystem commands], you could expand it and other items to be as unique, complex and interactive as you want. 
+However, with the use of custom [Typeclassess], [Scripts] and object-based [Commands], you could expand it and other items to be as unique, complex and interactive as you want. 
 
 Let's take an example. So far we have only created objects that use the default object typeclass found in `game/gamesrc/objects/baseobjects.py`. It is called simply _Object_. Let's create an object that is a little more interesting. Under `game/gamesrc/objects/` there is a directory `examples` with a module `red_button.py`. It contains the enigmatic _!RedButton_ typeclass.
 
@@ -65,7 +65,7 @@ Let's make us one of _those_!
 }}}
 With the `/drop` switch we make sure to drop the button right away without having to use the `drop` command later. We import the _!RedButton_ python class the same way you would import it in Python except Evennia defaults to looking in `game/gamesrc/objects/` so you don't have to write the full path every time. There you go - one red button. 
 
-The _!RedButton_ is an example object intended to show off many of Evennia's features. You will find that the [ScriptSystem scripts] and [CommandSystem command sets] controlling it are scattered in `examples`-folders all across `game/gamesrc/`. 
+The _!RedButton_ is an example object intended to show off many of Evennia's features. You will find that the [Scripts] and [Commands] controlling it are scattered in `examples`-folders all across `game/gamesrc/`. 
 
 If you wait for a while (make sure you dropped it!) the button will blink invitingly. Why don't you try to push it ...? Surely a big red button is meant to be pushed. You know you want to. 
 

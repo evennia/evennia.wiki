@@ -1,0 +1,105 @@
+_Script typeclass_
+
+= Script System =
+
+<wiki:toc max_depth="3" />
+
+=Scripts=
+
+_Scripts_ are the way to implement everything in Evennia that may change with time.
+ * It can serve to control the beginning and end conditions of an objects 'state'.
+ * It can run on a timer to perform various actions, once or repeatedly
+In this simple concept hide a world of possibilities. 
+
+Scripts are [TypeClasses TypeClassed] entities.
+
+==How to create your own Script types==
+
+An Evennia Script is, per definition, a Python class that includes 
+`src.scripts.scripts.Script` among its parents (if you are aware 
+of how typeclasses work, this is a typeclass linked to the 
+`ScriptDB` database model). Scripts have no in-game representation and you
+cannot create them with any simple commands. Rather they have to be created
+in python code and instantiated there. 
+
+The vast majority of scripts are always run 'on' an [Object]. The only ones that currently
+don't are some of the global book-keeping scripts that started by the Evennia server itself. 
+
+Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can 
+inherit all scripts from `game.gamesrc.scripts.basescript.Script`.
+
+If `myobj` is an [Object], you add the script to the `scripts` property of the Object. `scripts`
+is a handler that takes the script and initializes it as necessary. 
+{{{
+# adding a script to an existing object 'myobj'
+
+myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
+}}}
+The `myobj.scripts.add()` method also takes an argument _key_ that allows you to name your script
+uniquely before adding it. This is not necessary, but is useful if you add many scripts of the 
+same class and later plan to use `myobj.scripts.delete`to remove individual scripts.
+
+== Properties and functions defined on Scripts ==
+
+It's important to know the variables controlling the script before one can create one. 
+Beyond those properties assigned to all typeclassed objects (see TypeClasses), the Script
+also has the following custom properties: 
+
+ * `desc` - an optional description of the script's function.
+ * `interval` - how often the script should run. If 0, it runs forever.
+ * `start_delay` - (bool), if we should wait `interval` before firing for the first time.
+ * `repeats` - How many times we should repeat, if `interval > 0`. If 0, repeat indefinitely.
+ * `persistent`- if this script should survive a server reboot
+ * `is_active` - if this script is currently running
+
+There is one special property:
+
+ * `obj` - the [Object] this script is acting on (if any). Remember that you should usually _not_ set this in your custom _class_ unless you want _all_ scripts of that class to always work on that same object! Normally you should never need to assign to `obj` directly. Just add the script to the Object with `myobj.scripts.add(myscriptpath)` and things should be set up for you.
+
+It's also imperative to know the hook functions. Normally, overriding these are all the customization
+you'll regularly use in Scripts. You can find longer descriptions of these in `gamesrc/scripts/basescript.py`.
+
+ * at_script_creation() - this is usually where the script class sets things like `interval` and `repeats`; things that control how the script runs. It is only called once - when the script is first created. 
+ * is_valid() - this is called by evennia at regular intervals and you may also run it yourself to check if this script is really supposed to be running now. This is useful for using scripts as state managers. If the method returns `False`, the script is stopped and cleanly removed. 
+ * at_start() - this is called when the script first starts. For persistent scripts this is at least once ever server startup. Note that this will _always_ be called right away, also if `start_delay` is `True`.
+ * at_repeat() - this is called every `interval` seconds, or not at all. It is called right away at startup, unless `start_delay` is `True`, in which case the system will wait `interval` seconds before calling. 
+ * `at_stop()` - this is called when the script stops for whatever reason. It's a good place to do cleanup. 
+
+{{{
+import random
+from game.gamesrc.scripts.basescript import Script
+
+class Weather(Script): 
+    "Displays weather info. Meant to be stored on a room."
+
+    def at_script_creation(self):
+        self.desc = "Random weather script"
+        self.self.interval = 300 # seconds
+        self.persistent = True
+    self.at_repeat(self):
+        "run every self.interval seconds."        
+
+        rand = random.random()
+        if rand < 0.5:
+            weather = "A faint breeze is felt."
+        elif rand < 0.7:
+            weather = "Clouds sweep across the sky."                          
+        else:
+            weather = "There is a light drizzle of rain."
+        # send this message to objects inside itself
+        self.obj.contents.msg_contents(weather)
+}}}
+This is a simple weather script that we can put on an object. Every 5 minutes it will
+then tell everyone inside that object how the weather is (rather annoying, but ...).  
+
+To add it, just use the script handler on the [Object]:
+{{{
+# Assuming script is in game/gamesrc/scripts/weather.py
+
+myroom.scripts.add(weather.Weather)
+}}}
+
+== Further notes ==
+
+Should you _really_ need to create a script unrelated to a particular Object, you
+can create it with `src.utils.create.create_script()`. See that module for more info. 

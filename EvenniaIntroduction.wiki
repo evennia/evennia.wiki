@@ -65,8 +65,8 @@ able to read example code containing these basic Python features:
 
 Obviously, the more things you feel comfortable with, the easier time you'll have to find your way. 
 With just basic knowledge you
-should be able to define your own [CommandSystem commands], define custom [TypeclassSystem objects] as
-well as make your world come alive with [ScriptSystem scripts]. By following the
+should be able to define your own [Commands], define custom [Objects] as
+well as make your world come alive with [Scripts]. By following the
 examples supplied with Evennia you can definitely build a whole advanced and customized 
 game from extending examples only.
 

@@ -10,19 +10,23 @@ _OBS - the wiki is not completely updated to the changes in recent Evennia yet. 
  * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
 
 == Evennia introduction ==
- * [EvenniaIntroduction Evennia philosophy and policy]
+ 
+* [EvenniaIntroduction Evennia philosophy and policy]
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
  
 == Evennia Component Documentation ==
+
  * [DirectoryOverview Directory Overview]
- * [CommandSystem Commands]
- * [TypeclassSystem Objects]
- * (TODO) [PlayerSystem Players]
- * (TODO) [AttributeSystem Attributes] 
- * (TODO) [ScriptSystem Scripts]
- * (TODO) [PermissionSystem Permission and Groups]
- * (TODO) [CommSystem In-game communications] 
+ * [Commands]
+ * Typeclass system
+  * [Typeclasses What are typeclasses?]
+  * [Objects]
+  * [Scripts]
+  * [Players]
+  * [Attributes] 
+ * [Permissions Permissions and Locks]
+ * [Communications] 
  * [HelpSystem Help System]
 
 == Evennia Devel ==

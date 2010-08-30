@@ -77,8 +77,7 @@ define different aspects of a special object called _Red Button_. This
 is a button that blinks and does nasty stuff when pressed, showing off
 several advanced features of the server. 
 
-The `commands` directory contains modules for defining [CommandSystem
-commands]. The
+The `commands` directory contains modules for defining [Commands]. The
 `default` subdirectory contains a multitude of modules that defines
 Evennia's default (MUX-like) command set. Whereas it's best if you
 copy from these before changing them (since we might update these with
@@ -87,8 +86,7 @@ great reference for learning to do your own commands. The `examples`
 folder defines special commands for the _Red Button_, such as being
 able to 'push' it. 
 
-The `scripts` folder holds everything related to [ScriptSystem
-scripts]. It has a file `basescript.py` that hold the parent for all
+The `scripts` folder holds everything related to [Scripts]. It has a file `basescript.py` that hold the parent for all
 scripts and which you should inherit from. 
 
 The `objects` directory should contain the definitions for all your

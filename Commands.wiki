@@ -161,7 +161,7 @@ commands only when the player is in combat.
 The full description of all the functionality of CmdSets can be found
 in the header of `src/commands/cmdset.py`.
 
-The adding/removal of CmdSets from objects are closely related to [ScriptSystem scripts]. 
+The adding/removal of CmdSets from objects are closely related to [Scripts]. 
 For more advanced use of commands you do need to learn to use scripts too. 
 
 
@@ -191,7 +191,7 @@ Here are the exceptional situations that triggers system commands:
  * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
  * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display a 'no permission' error. 
 
-There are two more exceptional situations - _[CommSystem Channels]_ and _Exits_. When
+There are two more exceptional situations - _[Communications Channels]_ and _Exits_. When
 the user wants to send messages to a channel, they want to just be
 able to write the name of the channel and then the message to
 send. For example, if there is a channel named _ooc_, one should be
