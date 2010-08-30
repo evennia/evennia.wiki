@@ -2,14 +2,14 @@
 
 <wiki:toc max_depth="3" />
 
-= TypeClasses = 
+= Typeclassed objects = 
 
-Several of the the main game _entities_ in Evennia, nameley - [Players], 
+Several of the the main game 'entities' in Evennia, namely [Players], 
 [Objects] and [Scripts] - are what we call _typeclassed_. 
 This basically means that they hide underlying database models ... 
 
 ... and that's basically all you _really_ need to know about how typeclasses work. If 
-you want more technicalities, see the last section. Until then, what you do need to know 
+you want more technicalities, see the next section. Until then, what you do need to know 
 is that all the listed game entities inherit a common interface from the typeclass
 system, properties you can always expect a typeclassed entity to have. 
 
@@ -29,7 +29,7 @@ Each of the typeclassed entities also add their own properties in excess to thos
 Go to pages [Objects], [Scripts] or [Players] for more info.  
 
 
-== How the typeclass system actually works == 
+= How the typeclass system actually works =
 
 _You don't need to read this section to use typeclassed entities, but it's the place to go if you
 are interested in knowing how Evennia actually does things behind the scenes._
@@ -57,7 +57,7 @@ The Database model holds the following (typeclass-related) features:
 The _Attributes_ are not really part of the typeclass scheme, but are very important for saving data without
 having to change the database object itself. They are covered in a separate entry [Attributes here].
 
-=== Why split it like this? ===
+== Why split it like this? ==
 
 The _Database model_ (Django model) allows for saving data to the database and is a great place for
 storing stuff an object might need during a session and also between sessions. But it is not suitable
