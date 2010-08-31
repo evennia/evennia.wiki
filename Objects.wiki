@@ -7,7 +7,7 @@
 All in-game objects in Evennia, be it characters, chairs, monsters,
 rooms or hand grenades are represented by an Evennia
 _Object_. Objects form the core of Evennia and is probably what you'll
-spend most time working with. Objects are [TypeClasses TypeClassed] entities.
+spend most time working with. Objects are [Typeclasses TypeClassed] entities.
 
 ==How to create your own object types==
 
@@ -51,11 +51,11 @@ define a new Object class (inheriting from the base one), and wants that to be t
 
 Beyond those properties assigned to all [Typeclasses typeclassed] objects, the Object also has the following custom properties: 
 
- * `aliases` - a list of alternative names for object, like ['flower', 'red blossom']  
+ * `aliases` - a list of alternative names for object, like `['flower', 'red blossom']` 
  * `location` - a reference to the object currently storing this object. 
  * `home` is a backup location. The main motivation for it is to have a safe place to move the object to if its `location` is destroyed. 
  * `nicks` - this is a clever python dictionary that storesthe object's [Nicks nicknames] to commands and other objects. 
- * `player` - this holds a reference to a connected [Player] controlling this object (if any). Note that this is set also if te controlling player is _not_ currently online. 
+ * `player` - this holds a reference to a connected [Players Player] controlling this object (if any). Note that this is set also if te controlling player is _not_ currently online. 
  * `sessions` - if `player` field is set _and the player is online_, this is a list of all active sessions (server connections) to contact them through.
  * `has_player` - a shorthand for checking if an online player is currently connected to this object. 
  * `contents` - this is a list referencing all objects 'inside' this object, that is which has this object set as their `location`.
