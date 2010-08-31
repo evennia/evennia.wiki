@@ -2,33 +2,31 @@
 
 <wiki:toc max_depth="3" />
 
+= Permissions and Locks =
 
-_DEPRECATED: This page is deprecated in recent Evennia and needs updating._
+For most games it is a good idea to limit what people can do. In Evennia
+this is handled by the interaction of _permissons_ and _locks_. 
 
-<wiki:comment>
+== Setting Permissions ==
 
-= Introduction =
-For most games it is a good idea to instill some sort of player
-hierarchy, limiting specialized functionality to particular player
-groups. A common example is to have a group of Builders capable of
-using world-building commands as well as various staff levels and for
-managing different aspects of the mud. 
-
-== Permissions ==
-
-A _permission_, is simply a case-sensitive text string following some minor
-limitations (see below). When a user or object tries to do something involving
-one of Evennia's systems, a _lock_ on that system is checked against the 
-permissions and the type of access attempted. If the result of the check is False
+A _permission_ is simply a case-sensitive text string following some minor
+limitations (see below). A permission string may contain both _lock_ and _key_ 
+definitions. When a user or object tries to do something involving
+one of Evennia's systems,  _locks_ on that system is checked against the 
+_keys_ on the calling object according to certain rules. If the result of the check is False
 the action is forbidden, otherwise it goes through. 
 
-By default, you can assign any permission to a user with the `@setperm` command. 
+Please note, that when trying things out, _don't_ do it as user #1, that is a _superuser_ account
+and that automatically bypasses all security checks. Try with a less privileged account to 
+see the effects of locks and keys. 
+
+By default, you can assign any lock/key to a user with the `@setperm` command. 
 {{{
 > @setperm/add Tommy = channel_admin 
 
 Tommy(#3P) gained the permission 'channel_admin'
 }}}
-You can also remove permissions this way. The user will be notified that you changed their access. 
+You can also remove locks/keys this way. The user will be notified that you changed their access. 
 
 == Defining new Permission Groups ==
 
@@ -37,19 +35,26 @@ is just a convenient way of assigning multiple permissions to a user/object in o
 go. Logical (and classical) groups would for example be _Wizard_, _Builder_, _Player_ 
 and so on, each containing a subset of the available commands. 
 
-A convenient way to setup your permissions into groups is to have them read from 
+A convenient way to clump your available permissions into groups is to have them read from 
 a file when the server first starts up. The module in question is set with the 
 `PERMISSION_SETUP_MODULE` variable in your settings. The default setup is found 
-in `src/permissions/permissions_setup.py`, that shows you how to start. 
+in `src/permissions/permissions_setup.py`, that shows you how to start. It currently 
+assigns keys (only) to new players.
 
+= The mechanics of permissions =
 
-== How permissions work ==
+The Permission engine of Evennia is flexible enough to allow you to
+create very different schemes as well as implement sophisticated locks and limitations
+for your objects. This might be a bit tricky to absorb first time through though, 
+so take your time. 
 
 Almost all engine elements (Commands, Players, Objects, Scripts,
 Channels) have a string variable called `permissions`. This 
 variable contains both the _keys_ (the permissions needed to access _other_ 
 game elements) as well as _locks_ (for blocking access when other elements 
-try to access _this_ object).
+try to access _this_ object), all in the same variable.
+
+== Doing a permission check == 
 
 Whenever a permission is to be checked there is always an _Accessing
 object_ and an _Accessed object_. The `permissions` field on the two
@@ -64,7 +69,6 @@ It is defined in `src/permissions/permissions.py`. Also normal game
 objects have a method `has_perm` which is a shortcut to this function.
 The return from `has_perm` is a boolean value that determines if 
 the accessing object has access or not. 
-
 {{{
 access_obj.permissions (keys)    ---> |            |
                        lock_type ---> | has_perm() | ---> False/True 
@@ -75,6 +79,26 @@ If there are no locks (of the right type) available on accessed_obj, access is
 granted by  default. You can however give an argument to has_perm() to reverse 
 this policy to one where default is no access until explicitly granted.
 
+Here is an example of doing a permission check, from a command:
+{{{
+from src.permissions.permissions import has_perm
+
+# ...
+# we have obtained 'obj' earlier and want 
+# to do something with it. 
+
+if not has_perm(self.caller, obj, 'edit', default_deny=True): 
+   self.caller.msg("Sorry, can't edit that.")
+
+}}}
+In this example, `self.caller` (Accessing object) is trying to do things
+to `obj` (Accessed object). We are comparing whatever permissions `self.caller` has
+with eventual locks of type _edit_ defined on `obj` (see below on what a lock type means).
+Normally, if there were no such locks on `obj` we would pass by default. But since we have 
+set `default_deny=True` we won't pass at all unless there _are_ such locks _and_ we pass them.
+
+== Defining Locks and Keys ==
+
 Below are the detailed specifics of what can be stored in the `permissions` field.
 
 === Keys ===
@@ -84,106 +108,97 @@ be of any length. They are case-sensitive. Whitespace, colons(:) and
 commas (,) are _not_ allowed in keys. 
 
 examples: 
+{{{
   myperm 
   look_perm
   Builders
-  obj.create (this is what a general Django key looks like)
+  obj.create  # (this is what a general Django key looks like)
+}}}
 
 === Locks ===
 
 A lock always consists of two parts separated by a colon (:). A lock must nowhere
 contain commas (,) since these are used as separators between different locks and keys
 during storage. 
- 
+
+The structure of a lock is more complex than a key: 
 {{{
   -type header-         -lock body- 
 type1 type2 FLAG:string1 string2 string3()
 }}}
-
-type header
-
-  The first part is the 'type' of lock, i.e. what kind of functionality
-  this lock regulates. The function has_perm() takes this as an argument and uses it to sort
-  out which locks are checked (if any).
-  A type name is not case sensitive but may not contain any whitespace (or colons). Use   
-  whitespaces to expand the number of types this lock represents. 
-  The last word in the type header may be a special flag that regulates how the second 
-  part of the lock is handled, especially if the second part is a space-separated list 
-  of permissions: 
-  - OR or ANY (or none, default) - ANY one match in list means that the entire lock is passed. 
-  - AND or ALL - ALL permissions in list must be matched by accessing obj for lock to pass
-  - NOT - inverses the lock. A matched lock means False and vice versa.
+ * _type header_: The first part (before the colon) is the 'type' of lock, i.e. what kind of functionality this lock regulates. The function has_perm() takes this as an argument and uses it to sort  out which locks are checked (if any). A type name is not case sensitive but may not contain any whitespace (or colons). Use whitespaces to expand the number of types this lock represents. The last word in the type header may be a special flag that regulates how the second part of the lock is handled, especially if the second part is a space-separated list of permissions: 
+  * OR or ANY (or none, default) - ANY one match in list means that the entire lock is passed. 
+  * AND or ALL - ALL permissions in list must be matched by accessing obj for lock to pass
+  * NOT - inverses the lock. A matched lock means False and vice versa.
  
-lock body
-      
-  The second part, after the comma, is the function body of the lock. The function body
-  can look in several ways:
-  - it could be a permission string, to be matched directly with a key
-  - it could be a function call to a function defined in a safe module (this returns True/False)
-  - it could be a space-separated list of any combination of the above.
-  - it could be one of the non-passable keywords FALSE, LOCK or IMPASSABLE (can be put in a 
-    list too, but the list will then always return False, so they are usually
-    used on their own). 
+ * _lock body_: The second part, after the comma, is the function body of the lock. The function body can look in several ways:
+  * it could be a permission string, to be matched directly with a key
+  * it could be a function call to a function defined in a safe module (this returns True/False)
+  * it could be a space-separated list of any combination of the above.
+  * it could be one of the non-passable keywords FALSE, LOCK or IMPASSABLE (can be put in a list too, but the list will then always return False, so they are usually used on their own). 
     
 examples:
-
+{{{
   look:look_perm
  
-   this lock is of type 'look' and simply checks if the accessing_obj has 
-   they key look_perm or not. 
+   # this lock is of type 'look' and simply checks if the accessing_obj has 
+   # they key look_perm or not. 
 
   add edit:Builders
 
-   this lock regulates two lock types, 'add' and 'edit'. In both cases, 
-   having the key 'Builders' will pass the lock.
+   # this lock regulates two lock types, 'add' and 'edit'. In both cases, 
+   # having the key 'Builders' will pass the lock.
 
   add edit:Builders Admin
 
-    this is like above, but it is passed if the accessing object has either
-    the key Builders or the key Admin (or both)
+    # this is like above, but it is passed if the accessing object has either
+    # the key Builders or the key Admin (or both)
 
   system NOT: Untrusted
    
-   this lock of type 'system' is passed if the accessing object does NOT have 
-   the key 'Untrusted', since the NOT flag inverses the lock result.
+   # this lock of type 'system' is passed if the accessing object does NOT have 
+   # the key 'Untrusted', since the NOT flag inverses the lock result.
 
   delete:FALSE 
 
-   this lock, of type 'delete' can never be passed since the keyword FALSE
-   is always False (same with LOCK and IMPASSABLE). 
+   # this lock, of type 'delete' can never be passed since the keyword FALSE
+   # is always False (same with LOCK and IMPASSABLE). 
 
   open:
 
-    this lock has an empty lock body and is an always passable lock. Unless you 
-    change how has_perm() behaves you can usually just completely skip defining 
-    this lock to get the same effect.
+    # this lock has an empty lock body and is an always passable lock. Unless you 
+    # change how has_perm() behaves you can usually just completely skip defining 
+    # this lock to get the same effect.
 
   enter:has_key()
 
-   this 'enter'-type lock might for example be placed on a door. The lock body
-   is a function has_key() defined in a module set in the settings. See below 
-   for more info on lock functions. It is up the admin to create
-   these lock functions ahead of time as needed for the game. 
+   # this 'enter'-type lock might for example be placed on a door. The lock body
+   # is a function has_key() defined in a module set in the settings. See below 
+   # for more info on lock functions. It is up the admin to create
+   # these lock functions ahead of time as needed for the game. 
 
   unlock:has_pickpocket_lvl(4,difficulty=7)
 
-   function locks can even take arguments, in this case it calls a function
-   has_pick() with info on how hard the lock is. 
+   # function locks can even take arguments, in this case it calls a function
+   # has_pick() with info on how hard the lock is. 
 
   delete AND: Builders can_delete has_credits()
 
-   Since the keyword AND is set (ALL would also work), the 
-   accessing object must have both the 'Builders', 'can_delete' 
-   *and* the function lock 'has_credits()' in order to pass the lock. 
+   # Since the keyword AND is set (ALL would also work), the 
+   # accessing object must have both the 'Builders', 'can_delete' 
+   # *and* the function lock 'has_credits()' in order to pass the lock. 
+}}}
 
 === More on functional locks ===
 
 A function lock goes into the second part of a lock definition (after the colon). 
 
 Syntax:
+{{{
   funcname(arg3, arg4, ...)
-  arg1 == always accessing_obj
-  arg2 == always accessed_obj
+  # arg1 == always accessing_obj
+  # arg2 == always accessed_obj
+}}}
 
 A function lock is called just like any Python function and should be defined in
 the same way. The system searches for the first matching function in one of the 
@@ -196,13 +211,40 @@ the first two arguments (such as Command objects, Scripts or whatever). There is
 convenience function available in this module (get_types) for doing just that.
 
 examples: 
-  'is_stronger_than(40)'
-  'is_suitably_dressed()'
-  'has_lockpick_higher_than(24, difficulty=4)'
-  'has_attr_value('mood', 'happy')
+{{{
+  is_stronger_than(40)
+  is_suitably_dressed()
+  has_lockpick_higher_than(24, difficulty=4)
+  has_attr_value('mood', 'happy')
+}}}
 
+Below is an example lock function:
+{{{
+def has_id(checking_obj, checked_obj, *args):
+    """
+    Usage: 
+       has_id(<num>)
+    """
+    if not args:
+        return False
+    try:
+        dbref = int(args[0].strip())
+    except ValueError:
+        return False
+    if hasattr(checking_obj, 'id'):
+        return dbref == checking_obj.id
+    return False 
+}}}
+This checks if the checking object has a particular database id. 
+To use this in a lock you could add for example the following string to the `permissions` of 
+the object you want to lock: 
+{{{
+  may_open:has_id(4)
+}}}
+Last you need your `open` command to use `has_perm` to check the `may_open` lock type - and only
+objects with the id 4 will be able to open it. 
 
-=== Permissions string ===
+== Storing longer permission strings ==
 
 As mentioned, keys and locks are stored together on an object in a string 
 called 'permissions'. You are most likely to come into contact with this 
@@ -213,50 +255,90 @@ are not allowed in keys nor in locks). Keys and Locks can appear in any
 order in the permission string, they are easily separated by the colon 
 appearing only in locks. 
 
-example:
-
+examples:
+{{{
   'call ALL:can_edit Builders'
 
-    this might be a Command permission and has only one lock on it (a command usually have no need
-    for keys of its own) but two requirements to be able to call it: The accessing object
-    (probably a player) must have both the can_edit and Builders keys (one is not enough
-    since the ALL flag is set). 
+    # this might be a Command permission and has only one lock on it (a command usually have no need
+    # for keys of its own) but two requirements to be able to call it: The accessing object
+    # (probably a player) must have both the can_edit and Builders keys (one is not enough
+    # since the ALL flag is set). 
 
   'Builders, edit_channels, control:has_id(45)'
     
-    this permission string could sit on a Character object. It has two keys and one lock. 
-    The keys tell us Character is a Builder and also has the edit_channels permission. 
-    The lock is checked when someone tries to gain 'control' over this object (whatever 
-    this means in your game). This lock calls the function has_id() with the argument 45. 
-    We can't see here what has_id() actually does, but a likely implementation would 
-    be to return True only if the accessing object actually has an id of 45.
-
-- Default lock types 
+    # This permission string could sit on a Character object. It has two keys and one lock. 
+    # The keys tell us Character is a Builder and also has the edit_channels permission. 
+    # The lock is checked when someone tries to gain 'control' over this object (whatever 
+    # this means in your game). This lock calls the function has_id() with the argument 45. 
+    # We can't see here what has_id() actually does, but a likely implementation would 
+    # be to return True only if the accessing object actually has an id of 45.
+}}}
  
 The Evennia server (i.e. everything in /src) tries to 'outsource' as many permission checks 
 as possible to what the admin can customize in /game. All the admin needs to do is import
 `has_perm()` to use the system. As seen above, the actual syntax of 
 locks and keys above gives the admin much freedom in designing their own system. 
 
-There are however a default system shipped with Evennia. These are the lock types
-looked for by the system: 
+= A complete example of defining a usable permission = 
 
-TODO
+Assume we have two objects - one is ourselves (who are not superuser) and the other
+is an [Objects Object] called `box`. 
+{{{
+ > @create/drop box
+ > @desc box = "This is a very big and heavy box."
+}}}
+We want to limit which objects can pick up this heavy box. Let's say that to do that we 
+require the would-be lifter to to have an attribute _strength_ on themselves, with a value
+of _very_strong_. We assign it to ourselves to begin with.
+{{{
+ > @set self/strength = very_strong 
+}}}
+Ok, so we are very strong now! Now we need to look at what happens when someone tries to pick
+up the the box - they use the `get` command (in the default set). This is defined in 
+`game/gamesrc/commands/default/general.py`. In its code we find this snippet: 
+{{{
+if not has_perm(caller, obj, 'get'):
+    if obj.db.get_err_msg:
+        caller.msg(obj.db.get_err_msg)
+    else:
+        caller.msg("You can't get that.")
+    return
+}}}
+So the `get` command looks for a lock with the type _get_ (not so surprising). It also looks
+for an [Attributes Attribute] on the checked object called _get_err_msg_ in order to geturn
+a customized error message. Sounds good! Let's start by setting that on the box: 
+{{{
+@set box/get_err_msg = You are not strong enough to lift this box.
+}}}
+Next we need to craft a Lock of type _get_ on our box. We want it to only be passed if 
+the accessing object has the attribute _strength_ set to _very_strong_. For this we would
+need to create a lock function that checks attributes. Luckily there is already such a one
+included in evennia (see `src/permissions/lockfunc_default.py`. It is called `has_attr` and
+can check both for an attrname and its value. 
 
+So the lock string will look like this: "`get:has_attr(strength, very_strong)`". We put this
+on the box now: 
+{{{
+ > @setperm box = get:has_attr(strength, very_strong)
+}}}
 
-== Django's permissions ==
+Try to `get` the object and you should be able to take it no problem - we are after all very strong! Remove
+that attribute and you will see the error message. Done! A very heavy box!
 
-Django's in-built permission checking is still used for web-related access
-to the admin site etc. This uses the normal django permission
-strings of the form `appname.permstring` and automatically adds three of them
-for each model - for src/object this would be for example
- 'object.create', 'object.admin' and 'object.edit'. 
- Since this system is using an app-centric structure, it's not really suitable 
-for mud-use, which is why Evennia has a separate structure. 
-Django does these checks completely separately from the mud permission system, see
- the Django manuals for details.
+Note that this example could just as well have been implemented by putting a permission Key on ourselves
+called "`very_strong`". The lock would then be much simpler: just "`get:very_strong`".
 
-</wiki:comment>
+= Django's permission system =
 
+Django also implements a comprehensive permission system out of the box. 
+The reason we don't use that is because it is app-centric (app in the Django sense). 
+Its permission strings are of the form `appname.permstring` and it automatically adds three of them
+for each database model in the app - for the app src/object this would be for example
+ 'object.create', 'object.admin' and 'object.edit'. This makes a lot of sense for a web
+application, not so much for a MUD, especially when we try to hide away as much of the 
+underlying architecture as possible.  
 
-
+The django permissions are not completely gone however. We use it for logging in users (the `User` object
+tied to [Players] is a part of Djangos's auth system). It is also used exclusively for managing Evennia's 
+web-based admin site, which is a graphical front-end for the database of Evennia. You edit and assign 
+such permissions directly from the web interface. It's stand-alone from the permissions described above.

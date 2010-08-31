@@ -35,22 +35,25 @@ Let's add some flavor.
 }}}
 Try to `look` at the box to see the description. 
 
-<wiki:comment>
-If you try the `get` command we will pick up the box. So far so good, but if we really want this to be a large and heavy box, people should _not_ be able to run off with it that easily. To prevent this we need to _[Locks lock]_ it. Drop it in the room and try this: 
+If you try the `get` command we will pick up the box. So far so good, but if we really want this to be a large and heavy box, people should _not_ be able to run off with it that easily. To prevent this we need to lock it down. This is done by assigning a [Permissions Permission] to it. Drop it in the room and try this: 
 {{{
-> @lock/add box
+> @setperm box = get:FALSE
 }}}
-This will lock the box so noone but superusers can lift it (superusers will override the lock and pick it up anyway). Make sure you log in as another user than #1 and try to get the box now: 
+Permissions are a rather big topic, but for now that will do what we want. This will lock the box 
+so noone can lift it (except superusers, they override all locks and pick it up anyway). Make 
+sure you log in as another user than #1 and try to get the box now: 
 {{{
 > get box
 You can't get that. 
 }}}
-Think the default error message looks dull? The argument `lock_msg` on box controls how that looks. You set arguments using the `@set` command (you need to have build permissions for this). 
+Think the default error message looks dull? The `get` command looks for an [Attributes Attribute] 
+named `get_err_msg` for returning a nicer error message (we just happen to know this, you would have 
+to peek into the codes to find out). You set attributes using the `@set` command (you need to have 
+build permissions for this):
 {{{
-> @set box = lock_msg: The box is way too heavy for you to lift. 
+> @set box/get_err_msg = The box is way too heavy for you to lift. 
 }}}
-Try to get it now and you should see the `lock_msg` echoed back to you.
-</wiki:comment>
+Try to get it now and you should see a nicer error message echoed back to you.
 
 == Pushing your buttons ==
 

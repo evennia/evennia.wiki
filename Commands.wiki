@@ -42,7 +42,7 @@ the list above), the `parse()` method is called. At this point the
 name of the command has been stripped out, and the rest of the text on the
 line has been stored in a variable `args` on the command object. The
 `parse()` method should be responsible for interpreting all those
-things coming after the command name, i.e. if the command was `look
+things coming after the command name, i.e. if the command was `look`
 here`, the `parse()` should make sense of what `here` means. The
 `parse()` method should store its results in variables on the command
 object (in what way is up to you).  
@@ -111,24 +111,24 @@ commands. Almost all the other commands thus don't need to implement
 the parent.
 
 So we have created our own first command! But Evennia doesn't know about
-it yet. To tell it we have to add it to a _!CmdSet_.
+it yet. To tell it we have to add it to a `CmdSet`.
 
 =!CmdSets=
 
 All commands in Evennia are always grouped together into `CmdSet`s
 (command sets). A particular command class definition can be part of any
-number of different !CmdSets. !CmdSets are stored on objects, including 
+number of different `CmdSet`s. `CmdSet`s are stored on objects, including 
 player characters. When a user issues a command, all the command sets 
-available (this might also include !CmdSets on objects in the same location)
+available (this might also include `CmdSet`s on objects in the same location)
 are added up and searched to see if there is a command matching that the 
 user supplied. 
 
-The default !CmdSet shipping with Evennia is automatically added to all 
+The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
 You can find it defined in `game/gamesrc/commands/default/cmdset_default.py`.
 
-A CmdSet is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent. The CmdSet class only need to
+A `CmdSet` is, as most things in Evennia, defined as a Python class
+inheriting from the correct parent. The `CmdSet` class only need to
 define one method, called `at_cmdset_creation()`.
 {{{
 from src.commands.cmdset import CmdSet
@@ -145,7 +145,7 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand3())       
 }}}
 
-CmdSets have the special ability that they can be merged together
+`CmdSet`s have the special ability that they can be merged together
 into a new, temporary set. Which of the ingoing commands end up in the
 merged set is defined by the _merge rule_ and the relative
 _priorities_ of the two sets. Why can this be useful? An example would
@@ -153,15 +153,15 @@ be when you want to limit the commands available to a player. Imagine
 for example a player entering a dark room. You don't want the player
 to be able to find everything in the room at a glance - maybe you even
 want them to have a hard time to find stuff in their backpack! You can
-then define a different CmdSet with commands that override the normal
+then define a different `CmdSet` with commands that override the normal
 ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot
 see anything! Another example would be to offer special combat
 commands only when the player is in combat. 
 
-The full description of all the functionality of CmdSets can be found
+The full description of all the functionality of `CmdSet`s can be found
 in the header of `src/commands/cmdset.py`.
 
-The adding/removal of CmdSets from objects are closely related to [Scripts]. 
+The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. 
 For more advanced use of commands you do need to learn to use scripts too. 
 
 
@@ -180,9 +180,9 @@ name (key) must be set to one reserved by the engine (the names are defined at
 the top of `src/commands/cmdhandler.py`). You can find (unused)
 implementations of the system commands in 
 `game/gamesrc/commands/default/system_commands.py`. Since these are not 
-(by default) included in any !CmdSet they are not actually used, they are 
+(by default) included in any `CmdSet` they are not actually used, they are 
 just there for show. When the special situation occurs, Evennia will look
-through all valid !CmdSets for your custom system command. Only if it 
+through all valid `CmdSet`s for your custom system command. Only if it 
 cannot find it will it resort to its own, hard-coded implementation. 
 
 Here are the exceptional situations that triggers system commands:

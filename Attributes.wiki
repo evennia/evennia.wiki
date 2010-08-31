@@ -4,15 +4,14 @@ _Using attributes to store data_
 
 = Attributes = 
 
-_Attributes_ are always associated with [TypeClasses TypeClassed] game entities ([Players], [Objects] and [Scripts]).
-Attributes are used to store data 'on' such entities. This is different from storing data in properties already defined 
-on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python list to `key` no matter how hard you tried). 
+When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. And so on.
 
-Attributes come into play when you want to assign arbitrary data to arbitrary names.
+[TypeClasses TypeClassed] game entities ([Players], [Objects] and [Scripts]) always have _Attributes_ associated with them.
+Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python list to `key` no matter how hard you tried). So `Attributes` come into play when you want to assign arbitrary data to arbitrary names.
 
 == Saving data == 
 
-To save your data persistently (so it survives a server reboot), use the `db` (_d_ata_b_ase) interface. Let's try to save some data to a _Rose_ (an [Object]). 
+To save your data persistently (so it survives a server reboot), use the `db` (DataBase) interface. Let's try to save some data to a _Rose_ (an [Objects Object]). 
 {{{
 # saving 
 rose.db.has_thorns = True 
@@ -23,7 +22,7 @@ is_ouch = rose.db.has_thorns
 This creates a new `Attribute` object and links it uniquely to `rose`. 
 
 
-To save non-persistently, you use `ndb` (_n_on-_d_ata_b_ase). It works in the same way:
+To save non-persistently, you use `ndb` (NonDataBase). It works in the same way:
 {{{
 # saving 
 rose.ndb.has_thorns = True 
@@ -31,33 +30,35 @@ rose.ndb.has_thorns = True
 # getting it back
 is_ouch = rose.ndb.has_thorns
 }}}
-The only difference is that no `Attribute` object is created behind the scenes. In fact the database is not invoked at all since we are not interested in persistence. 
+Strictly speaking, `ndb` has nothing to do with `Attributes`, despite how similar they look. No `Attribute` object is created behind the scenes when using `ndb`. In fact the database is not invoked at all since we are not interested in persistence. 
 
-You can also `del` properties as normal. 
-
+You can also `del` properties as normal. This will delete the `Attribute`:
+{{{
+del rose.db.has_thorns
+}}} 
 
 == Persistent vs non-persistent ==
 
-When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. And so on. Evennia defines its data after how _persistent_ it is. A fully persistent piece of data means that it will survive a reboot (or crash) of the server. If it is not at all persistent (so it will be completely lost upon a reboot), it is, well, _non_-persistent. 
+So _persistent_ data means that your data will survive a server reboot, whereas with _non-persistent_ data you will not.
 
-Why would you ever want to use non-persistent data. The answer is, you don't have to. Most of the time you really want to save as much as you possibly can. Non-persistent data is useful in a few situations though. 
+... So why would you ever want to use non-persistent data? The answer is, you don't have to. Most of the time you really want to save as much as you possibly can. Non-persistent data is potentially useful in a few situations though.
  * You are worried about database performance. Maybe you are reading/storing data many times a second (for whatever reason) or you have many players doing things at the same time. Hitting the database over an over might not be ideal in that case. Non-persistent data simply writes to memory, it doesn't hit the database at all. With the speed and quality of hardware these days, this point is probably less likely to be of any big concern except for the most extreme of situations.
  * You _want_ to loose your state when logging off. Maybe you are testing a buggy [Script] that does potentially harmful stuff to your character object. With non-persistent storage you can be sure that whatever the script messes up, it's nothing a server reboot can't clear up. 
  * You want to implement a fully or partly _non-persistent world_. Whereas this sounds to us like something of an under-use of the codebase's potential, who are we to argue with your grand vision!
 
 == FULL_PERSISTENCE ==
 
-Evennia allows to ease/hide this operation even more. If `FULL_PERSISTENCE` is active in `settings.py` (it's the default), you can actually completely ignore `db` and use assign properties to your object as you would any python object. Behind the scenes that will still be saved to the database! Only thing you have to do explicitly is if you _don't want persistence, where you use `ndb`. 
+Evennia allows you to change the default operation when storing attributes by using `FULL_PERSISTENCE` in `settings.py` 
+
+With `FULL_PERSISTENCE` active (it's the default), you can actually completely ignore `db` and use assign properties to your object as you would any python object. Behind the scenes that will still be saved to the database! Only thing you have to do explicitly is if you _don't_ want persistence, where you use `ndb`. 
 
 With `FULL_PERSISTENCE` off, the inverse is true. You then have to specify `db` if you want to save whereas normal assignment means non-persistence. 
 
 Regardless of the setting, you can always use `db` and `ndb` explicitly to get the result you want. If you plan to distribute your code to others, it's recommended you use explicit assignment to avoid weird errors if the user don't have the save setting as you. 
 
-
 ==What types of data can I save?==
 
 You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia use the `pickle` module to serialize data into the database. One notable type of object that cannot be pickled are Django database objects. These are instead stored in a very efficient way using their database IDs, and re-read using that same ID. 
-
 
 ==Notes==
 

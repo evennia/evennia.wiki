@@ -1,0 +1,48 @@
+#summary Using nicknames
+
+<wiki:toc max_depth="3" />
+
+= Nicks = 
+
+_Nicks_, short for _Nicknames_ are a system allowing an object (usually a [Objects Player Character]) to assign custom 
+replacement names for other game entities. 
+
+Nicks are not to be confused with _Aliases_. Setting an Alias on a game entity actually changes an attribute of that 
+entity, and everyone in the game will be able to use that alias to address the entity thereafter. A _Nick_ on the 
+other hand is an 'alias' you yourself secretly assign to that entity. Only you will be able to use the nick and the 
+nicknamed entitity is not changed or notified in any way. 
+
+Nicks come in three flavors that determine when Evennia actually tries to do the substitution.
+
+ * channels/commands - this basically means that just writing the nick on the command line will convert it into its mapped equivalence. 
+ * objects - this is used when referring to objects, such as in searches
+ * players - this is used when reffering to players, such as in searches
+
+Here's how to use it in the default command set:
+{{{
+ > nick/obj rose = my beautiful flower
+}}} 
+With this (rather silly) example, inputting _rose_ when referring to an object will come out as _my beautiful flower_. 
+{{{
+ > nick pe = @setperm
+}}}
+Here we add ourselves a quicker way to run `@setperm` by making our own nick _pe_. 
+{{{
+ > nick/player Arnold = The myserious hooded man
+}}}
+This nick type could be the start for building a "recog" system suitable for an RP mud. 
+
+== Coding with nicks == 
+
+Nicks are stored on [Objects] (only), in the dictionary property `nicks`, but you usually work with them using the method 
+`set_nick()`. To store them you need to also include the type of nick.
+{{{
+# The alias is 'rose',
+# A command/channel nick:
+  rose
+# An obj nick:  
+  _obj:rose
+# An player nick:
+  _player:rose
+}}}
+See the `nick` command in `game/gamesrc/commands/default/general.py` for an example. 

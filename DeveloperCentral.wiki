@@ -25,9 +25,10 @@ _OBS - the wiki is not completely updated to the changes in recent Evennia yet. 
   * [Scripts]
   * [Players]
   * [Attributes] 
- * (TODO) [Permissions Permissions and Locks]
- * (TODO) [Communications] 
+ * [Permissions Permission system]
+ * [Communications] 
  * [HelpSystem Help System]
+ * [Nicks]
 
 == Evennia Devel ==
  * [EvenniaDevel Summary of changes in latest devel vs the old Evennia.]
