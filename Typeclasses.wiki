@@ -22,8 +22,8 @@ system, properties you can always expect a typeclassed entity to have.
  * `dbref` - the database id (database ref) of the object.
  
 There are two final properties that warrant special mention: 
- * `db` (_d_ata_b_ase) - this is the interface to the [Attributes Attribute system], allowing for persistent data storage on the entity (i.e. data that will survive a server restart). 
- * `ndb` (_n_on _d_ata_b_ase) - this is equivalent to the functionality of `db` (see [Attributes]) but is used to store non-peristent data (i.e. data that will be lost on server restart).
+ * `db` (!DataBase) - this is the interface to the [Attributes Attribute system], allowing for persistent data storage on the entity (i.e. data that will survive a server restart). 
+ * `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store non-peristent data (i.e. data that will be lost on server restart).
 
 Each of the typeclassed entities also add their own properties in excess to those listed above. 
 Go to pages [Objects], [Scripts] or [Players] for more info.  
@@ -92,6 +92,6 @@ Be careful when not using Evennia's search and create methods. Almost all code i
 obj = ObjectDB.objects.get_id(1) # custom evennia manager method. This returns the typeclass.
 obj = ObjectDB.objects.get(1) # standard Django. Returns a django model object.
 }}} 
-Read the `manager.py` file in each relevant folder in `src/` to see which database access methods are available.  
+Read the `manager.py` files in each relevant folder under `src/` to see which database access methods are available.  
 
 Even more important to know for Django affectionados: Evennia's custom methods return _lists_ where you with normal Django methods would expect `Query` objects (e.g. from the `filter()` method). As long as you don't confuse what result type you are dealing with you should be fine.
