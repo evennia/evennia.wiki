@@ -1,9 +1,8 @@
 = Developer Central =
-Evennia development is still in early stages, but everyone is welcome to help with a number of different tasks. This page serves as a central nexus for useful information regarding codebase development. If you have any questions, please feel free to ask them in the [http://groups-beta.google.com/group/evennia/topics?hl=en Discussions Group].
-
-_OBS - the wiki is not completely updated to the changes in recent Evennia yet. Please be patient._
+This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Evennia development is still in its early stages, but everyone is welcome to help out with a number of different tasks. If you have any questions, please feel free to ask them in the [http://groups-beta.google.com/group/evennia/topics?hl=en Discussions Group].
 
 == Evennia important Links ==
+
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [http://code.google.com/p/evennia/ Evennia Google Group]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
@@ -29,8 +28,8 @@ _OBS - the wiki is not completely updated to the changes in recent Evennia yet. 
  * [HelpSystem Help System]
  * [Nicks]
 
-== Evennia Devel ==
- * [EvenniaDevel Summary of changes in latest devel vs the old Evennia.]
+== Change list ==
+ * [EvenniaDevel Summary of changes] of latest version versus old Evennia (pre aug2010)
 
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]
