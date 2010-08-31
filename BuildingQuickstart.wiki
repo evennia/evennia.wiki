@@ -37,7 +37,7 @@ Try to `look` at the box to see the description.
 
 If you try the `get` command we will pick up the box. So far so good, but if we really want this to be a large and heavy box, people should _not_ be able to run off with it that easily. To prevent this we need to lock it down. This is done by assigning a [Permissions Permission] to it. Drop it in the room and try this: 
 {{{
-> @setperm box = get:FALSE
+> @perm box = get:FALSE
 }}}
 Permissions are a rather big topic, but for now that will do what we want. This will lock the box 
 so noone can lift it (except superusers, they override all locks and pick it up anyway). Make 
@@ -122,13 +122,11 @@ To destroy something existing, use
 {{{
 > @destroy <object>
 }}}
-You can destroy many objects in one go by giving a comma-separated list of objects to the command. Note that `@destroy`ing an object does not immediately erase it - rather it is marked for deletion next time Evennia cleans up the database. Until that happens (which can vary) you can still recover the object using the `@recover` command.  
-
-
+You can destroy many objects in one go by giving a comma-separated list of objects to the command. 
 
 == Adding a help entry ==
 
 An important part of building is keeping the help files updated. You can add, delete and append to existing help entries using the `@sethelp` command.
 {{{
-> @sethelp/add MyTopic : This help topic is about ... 
+> @sethelp/add MyTopic = This help topic is about ... 
 }}}

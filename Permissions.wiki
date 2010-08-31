@@ -20,9 +20,9 @@ Please note, that when trying things out, _don't_ do it as user #1, that is a _s
 and that automatically bypasses all security checks. Try with a less privileged account to 
 see the effects of locks and keys. 
 
-By default, you can assign any lock/key to a user with the `@setperm` command. 
+By default, you can assign any lock/key to a user with the `@perm` command. 
 {{{
-> @setperm/add Tommy = channel_admin 
+> @perm/add Tommy = channel_admin 
 
 Tommy(#3P) gained the permission 'channel_admin'
 }}}
@@ -319,7 +319,7 @@ can check both for an attrname and its value.
 So the lock string will look like this: "`get:has_attr(strength, very_strong)`". We put this
 on the box now: 
 {{{
- > @setperm box = get:has_attr(strength, very_strong)
+ > @perm box = get:has_attr(strength, very_strong)
 }}}
 
 Try to `get` the object and you should be able to take it no problem - we are after all very strong! Remove
