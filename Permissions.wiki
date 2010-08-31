@@ -123,8 +123,8 @@ during storage.
 
 The structure of a lock is more complex than a key: 
 {{{
-  -type header-         -lock body- 
-type1 type2 FLAG:string1 string2 string3()
+# type header   :      lock body
+type1 type2 FLAG:string1 string2 string3
 }}}
  * _type header_: The first part (before the colon) is the 'type' of lock, i.e. what kind of functionality this lock regulates. The function has_perm() takes this as an argument and uses it to sort  out which locks are checked (if any). A type name is not case sensitive but may not contain any whitespace (or colons). Use whitespaces to expand the number of types this lock represents. The last word in the type header may be a special flag that regulates how the second part of the lock is handled, especially if the second part is a space-separated list of permissions: 
   * OR or ANY (or none, default) - ANY one match in list means that the entire lock is passed. 
@@ -333,12 +333,9 @@ called "`very_strong`". The lock would then be much simpler: just "`get:very_str
 Django also implements a comprehensive permission system out of the box. 
 The reason we don't use that is because it is app-centric (app in the Django sense). 
 Its permission strings are of the form `appname.permstring` and it automatically adds three of them
-for each database model in the app - for the app src/object this would be for example
- 'object.create', 'object.admin' and 'object.edit'. This makes a lot of sense for a web
+for each database model in the app - for the app src/object this would be for example 'object.create', 'object.admin' and 'object.edit'. This makes a lot of sense for a web
 application, not so much for a MUD, especially when we try to hide away as much of the 
 underlying architecture as possible.  
 
-The django permissions are not completely gone however. We use it for logging in users (the `User` object
-tied to [Players] is a part of Djangos's auth system). It is also used exclusively for managing Evennia's 
-web-based admin site, which is a graphical front-end for the database of Evennia. You edit and assign 
-such permissions directly from the web interface. It's stand-alone from the permissions described above.
+The django permissions are not completely gone however. We use it for logging in users (the `User` object tied to [Players] is a part of Djangos's auth system). It is also used exclusively for managing Evennia's 
+web-based admin site, which is a graphical front-end for the database of Evennia. You edit and assign such permissions directly from the web interface. It's stand-alone from the permissions described above.
