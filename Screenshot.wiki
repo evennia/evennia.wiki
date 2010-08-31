@@ -1,0 +1,13 @@
+#summary A screenshot of Evennia
+
+= Screenshot = 
+
+It is of course rather pointless to take screenshots of a server for creating online text games. But to our defense Evennia _is_ rather flashy compared to most text games since a web interface is also shipped with it out of the box (_besides this gives us somewhere to point when newcomers claim they "need to see a screenshot before deciding to install anything" ..._). 
+
+http://a.imagehost.org/0643/evennia_screenshot.png
+
+This is a vanilla [GettingStarted install] of the Evennia MUD server just started for the first time. We see the default website of our new game displayed in a web browser. It shows some brief info about the database, and from here you can also reach Django's _admin interface_ for editing the database online. 
+
+To the right is a login into the stock game using a linux MUD client ([http://kildclient.sourceforge.net/phpwebsite/index.php kildclient]). We take the opportunity to create and examine the illustrious _Red button_ object. 
+
+The bottom window shows log messages from the running server. Spectacular ain't it!
