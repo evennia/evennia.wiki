@@ -49,8 +49,7 @@ define a new Object class (inheriting from the base one), and wants that to be t
 
 == Properties and functions on Objects == 
 
-Beyond those properties assigned to all typeclassed objects (see TypeClasses), the Object
-also has the following custom properties: 
+Beyond those properties assigned to all [Typeclasses typeclassed] objects, the Object also has the following custom properties: 
 
  * `aliases` - a list of alternative names for object, like ['flower', 'red blossom']  
  * `location` - a reference to the object currently storing this object. 
@@ -72,19 +71,19 @@ There are three special subclasses of _Object_ in default Evennia -
 _Characters_, _Rooms_ and _Exits_. The reason they
 are separated is because these particular object types require some
 extra attention in order to be recognized by the game engine. In practice they are however 
-all very, very similar to the base Object. You will import them all from  `game.gamesrc.objects.baseobjects.py`. 
+all very, very similar to the base Object. You will import them all from  `game.gamesrc.objects.baseobjects`. 
 
 === Characters ===
 
-Characters are objects controlled by [Players]. When a new Player logs in to Evennia for the first time, a new `Character` object is created and the Player object is assigned to the `player` attribute. In `game/settings.py` you can change which class is to act the 'Character' class if you want. A `Character` object must also have a [Commands Default Commandset] set on itself at creation, or the player will not be able to issue any commands! If you just inherit your own class from `baseobjects.Character and make sure the parent methods are run you should not have to worry about this. You can change the default typeclass assigned to new Players in your settings with `BASE_CHARACTER_TYPECLASS`.
+Characters are objects controlled by [Players]. When a new Player logs in to Evennia for the first time, a new `Character` object is created and the Player object is assigned to the `player` attribute. In `game/settings.py` you can change which class is to act the 'Character' class if you want. A `Character` object must also have a [Commands Default Commandset] set on itself at creation, or the player will not be able to issue any commands! If you just inherit your own class from `baseobjects.Character` and make sure the parent methods are run you should not have to worry about this. You can change the default typeclass assigned to new Players in your settings with `BASE_CHARACTER_TYPECLASS`.
 
 === Rooms === 
 
-_Rooms_ are the basic containers of all other objects. The only thing really separating a room from any other object is that their `location` property is unset, and that commands like `@dig` creates objects of this class - so if you want to expand your rooms with more functionality, just inherit from `baseobjects.Room`. Change the default `@dig` creates with `BASE_ROOM_TYPECLASS`.
+_Rooms_ are the basic containers of all other objects. The only thing really separating a room from any other object is that their `location` property is unset, and that commands like `@dig` creates objects of this class - so if you want to expand your rooms with more functionality, just inherit from `baseobjects.Room`. Change the default used by `@dig` with `BASE_ROOM_TYPECLASS`.
 
 === Exits ===
 
-_Exits_ are objects connecting _Rooms_ together. An object named `North` or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. In practice, the only thing telling Evennia to interpret an object as an exit and not a normal Object is that it has an [Attributes Attribute] set on itself named `_destination` pointing to a valid Object (most likely a _Room_). Inherit from `baseobjects.Exit` to make new exit types. Change the default by editing `BASE_EXIT_TYPECLASS` in your settings.
+_Exits_ are objects connecting _Rooms_ together. An object named _North_ or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. In practice, the only thing telling Evennia to interpret an object as an exit and not a normal Object is that it has an [Attributes Attribute] set on itself named `_destination` pointing to a valid Object (most likely a _Room_). Inherit from `baseobjects.Exit` to make new exit types. Change the default by editing `BASE_EXIT_TYPECLASS` in your settings.
 
 == Further notes ==
 
