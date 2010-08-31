@@ -9,9 +9,7 @@ _Script typeclass_
 _Scripts_ are the way to implement everything in Evennia that may change with time.
  * It can serve to control the beginning and end conditions of an objects 'state'.
  * It can run on a timer to perform various actions, once or repeatedly
-In this simple concept hide a world of possibilities. 
-
-Scripts are [TypeClasses TypeClassed] entities.
+This simple concept hide a world of possibilities. Scripts are [Typeclasses TypeClassed] entities.
 
 ==How to create your own Script types==
 
@@ -23,7 +21,7 @@ cannot create them with any simple commands. Rather they have to be created
 in python code and instantiated there. 
 
 The vast majority of scripts are always run 'on' an [Object]. The only ones that currently
-don't are some of the global book-keeping scripts that started by the Evennia server itself. 
+don't are some of the global book-keeping scripts started by the Evennia server itself. 
 
 Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can 
 inherit all scripts from `game.gamesrc.scripts.basescript.Script`.
@@ -36,8 +34,7 @@ is a handler that takes the script and initializes it as necessary.
 myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
 }}}
 The `myobj.scripts.add()` method also takes an argument _key_ that allows you to name your script
-uniquely before adding it. This is not necessary, but is useful if you add many scripts of the 
-same class and later plan to use `myobj.scripts.delete`to remove individual scripts.
+uniquely before adding it. This is not necessary, but is useful if you add many scripts of the same class and later plan to use `myobj.scripts.delete` to remove individual scripts.
 
 == Properties and functions defined on Scripts ==
 
@@ -70,11 +67,11 @@ import random
 from game.gamesrc.scripts.basescript import Script
 
 class Weather(Script): 
-    "Displays weather info. Meant to be stored on a room."
+    "Displays weather info. Meant to be acting on a room."
 
     def at_script_creation(self):
         self.desc = "Random weather script"
-        self.self.interval = 300 # seconds
+        self.interval = 300 # seconds
         self.persistent = True
     self.at_repeat(self):
         "run every self.interval seconds."        
