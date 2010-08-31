@@ -19,8 +19,7 @@ _OBS - the wiki is not completely updated to the changes in recent Evennia yet. 
 
  * [DirectoryOverview Directory Overview]
  * [Commands]
- * Typeclass system
-  * [Typeclasses What are typeclasses?]
+ * [Typeclasses Typeclass system]
   * [Objects]
   * [Scripts]
   * [Players]
