@@ -20,7 +20,7 @@ of how typeclasses work, this is a typeclass linked to the
 cannot create them with any simple commands. Rather they have to be created
 in python code and instantiated there. 
 
-The vast majority of scripts are always run 'on' an [Object]. The only ones that currently
+The vast majority of scripts are always run 'on' an [Objects Object]. The only ones that currently
 don't are some of the global book-keeping scripts started by the Evennia server itself. 
 
 Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can 
@@ -39,8 +39,7 @@ uniquely before adding it. This is not necessary, but is useful if you add many 
 == Properties and functions defined on Scripts ==
 
 It's important to know the variables controlling the script before one can create one. 
-Beyond those properties assigned to all typeclassed objects (see TypeClasses), the Script
-also has the following custom properties: 
+Beyond those properties assigned to all typeclassed objects (see [Typeclasses]), the Script also has the following custom properties: 
 
  * `desc` - an optional description of the script's function.
  * `interval` - how often the script should run. If 0, it runs forever.
