@@ -10,14 +10,13 @@ the out-of-character representation of the User. The Player object is what is ch
 on `Communications Channels`. It is also a good place to store configuration
 options, account info and other things related to the user. Players are [TypeClasses TypeClassed] entities.
 
-==How to create your own Playet types==
+==How to create your own Player types==
 
-You will usually not want more than one Player typeclass for all new players
- (but you could in principle create a system that changes a players typeclass later). 
+You will usually not want more than one Player typeclass for all new players (but you could in principle create a system that changes a players typeclass later). 
 
 An Evennia Player is, per definition, a Python class that includes 
 `src.players.player.Player` among its parents (if you are aware 
-of how typeclasses work, this is a typeclass linked to the 
+of how [Typeclasses] work, this is a typeclass linked to the 
 `PlayerDB` database model). There is no equivalence to this in the `game/gamesrc` folder, 
 you need to inherit from the base object directly. 
 
@@ -29,7 +28,7 @@ class ConfigPlayer(Player):
     """
     This creates a Player with some configuration options
     """        
-    at_object_creation(self):
+    at_player_creation(self):
         "this is called only once, when player is first created"
 
         self.db.real_name = None      # this is set later
@@ -60,8 +59,7 @@ also has the following custom properties:
 Looking at the above list, it's clear there are more to `Player`s than what first meets the eye. 
 
 What happens when a person connects to Evennia and logs in is that they log in as a `User` object. This
-is a Django object that knows all about keeping track of authentication - it stores the login name (`username`),
- password, e-mail etc. 
+is a Django object that knows all about keeping track of authentication - it stores the login name (`username`), password, e-mail etc. 
 
 We can't change `User` very much unless we want to start digging down 
 into Django source code (and we don't). Django however allows another model (technically called a _profile_)
