@@ -3,6 +3,7 @@
  * [GettingStarted Getting Started]
  * [GettingHelp Getting Help]
  * [HowToHelp How to Help]
+ * [http://groups.google.com/group/evennia Community]
 
 *Sections*
  * [AdminDocs Administrative Docs]
