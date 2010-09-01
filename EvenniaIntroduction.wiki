@@ -49,7 +49,7 @@ a very basic game indeed if you are unwilling to do at least _some_ coding.
 
 ==I know basic Python, or am willing to learn ==
 
-Evennia's [http:/code.evennia.com/p/evennia/source/browse/ code] is extensively 
+Evennia's [http://code.google.com/p/evennia/source/browse/trunk code] is extensively 
 documented and viewable online. But while Python is a
 relatively easy programming language, it still represents a learning
 threshold if you are new to programming. You should probably sit down
