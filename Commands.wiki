@@ -16,12 +16,12 @@ different command scheme for your game. You can find the default
 commands in `game/gamesrc/commands/default`, they make for a good
 base to build from when defining your own commands.
 
-= Defining your own commands =
+== Defining your own commands ==
 
 All commands are implemented as normal Python classes and inherit from
 the class `Command` in `game/gamesrc/commands/basecommand.py`. You define a new command by defining a few global properties on this class, and overload one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
 
-== Properties assigned to the command instance at run-time ==
+=== Properties assigned to the command instance at run-time ===
 
 Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`. After the system having successfully found out that there is really a command named `look`, it chugs the command class out of storage and instantiates a new instance of it. After some more checks it then assigns it the following properties:
  * `caller` - a reference to the object executing the command - this is _!BigGuy_, not _Bob_! The command system always deals with things on the character level. If you want to do something to the player in your command, do so through `caller.player`.
@@ -30,7 +30,7 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`
  * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller (look at the [Objects Red Button] for an example), but since `look` is a common command, this is probably _!BigGuy_.
  * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system]. 
  
-== Defining your own command classes ==
+=== Defining your own command classes ===
 
 Beyond what Evennia automatically adds to your class instance at run-time, your job is to define the following class properties: 
  * `key` - the identifier for the command, like `look`.
@@ -40,22 +40,24 @@ Beyond what Evennia automatically adds to your class instance at run-time, your 
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how permissions work). 
 
-`perm()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the results as any free variables on the command object itself. 
+`perm()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself. 
 
 `func()` is called right after `perm()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
 
 Finally, you should always make an informative `__doc__` string at the top of your class. This string is dynamically read by the [HelpSystem Help system] to create the help for this command. You should decided on a way to format it and stick to it. 
 
-Below is how you define a simple alternative `look at` command:
+Below is how you define a simple alternative "`look at`" command:
 {{{
 from game.gamesrc.commands.basecommand import Command
 
-class CmdLookHere(Command):
+class CmdLookAt(Command):
     """
     An alternative look command
 
     Usage: 
       look at <what>
+
+    Where <what> may only be 'here' in this example.
 
     This initial string (the __doc__ string)
     is also used to auto-generate the help 
@@ -72,7 +74,7 @@ class CmdLookHere(Command):
 
     def func(self):
         "This actually does things"
-        caller = self.caller # made available by the server
+        caller = self.caller
         if not self.what:
             caller.msg("Look at what?")
         elif self.what == 'here':
@@ -96,7 +98,7 @@ the parent.
 So we have created our own first command! But Evennia doesn't know about
 it yet. To tell it we have to add it to a `CmdSet`.
 
-=!CmdSets=
+== !CmdSets ==
 
 All commands in Evennia are always grouped together into `CmdSet`s
 (command sets). A particular command class definition can be part of any
@@ -147,7 +149,7 @@ in the header of `src/commands/cmdset.py`.
 The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. 
 For more advanced use of commands you do need to learn to use scripts too. 
 
-=System commands, channels and exits=
+== System commands, channels and exits ==
 
 _This is a more complex topic. Skip it if you are just learning about commands._
 
@@ -178,7 +180,9 @@ the user wants to send messages to a channel, they want to just be
 able to write the name of the channel and then the message to
 send. For example, if there is a channel named _ooc_, one should be
 able to give the command 
-{{{> ooc Hello everybody!}}}
+{{{
+ > ooc Hello everybody!
+}}}
 and have _Hello everybody!_ be sent to the channel `ooc`. Not all
 players might be listening to this channel at all times though, and
 channels might be added/removed on the fly. Evennia
@@ -199,7 +203,7 @@ exit, named the same as the exits. These commands are searched along with
 all other commands to find the best match. To customize the behaviour,
 create a command with the name from `cmdhandler.CMD_EXIT`.
 
-=How commands actually work=
+== How commands actually work ==
 
 Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks: 
 
