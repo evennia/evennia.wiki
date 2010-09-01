@@ -70,7 +70,7 @@ well as make your world come alive with [Scripts]. By following the
 examples supplied with Evennia you can definitely build a whole advanced and customized 
 game from extending examples only.
 
-==I know my Python stuff and is willing to use it!==
+==I know my Python stuff and am willing to use it!==
 
 With more general knowledge in Python the full power of Evennia opens
 up for you (if nothing else, you will likely get to this point after working with Evennia for a while). 
