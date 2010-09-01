@@ -47,7 +47,7 @@ social or free-form MU`*`. Combat, mobs and similar are not included. Evennia is
 planned to ship with a `contrib` folder in the future, but for now you have 
 a very basic game indeed if you are unwilling to do at least _some_ coding. 
 
-==I know basic Python, or is willing to learn ==
+==I know basic Python, or am willing to learn ==
 
 Evennia's [http:/code.evennia.com/p/evennia/source/browse/ code] is extensively 
 documented and viewable online. But while Python is a
