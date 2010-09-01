@@ -2,7 +2,7 @@ _Details on how to use and extend the command system._
 
 <wiki:toc max_depth="3" />
 
-=Introduction=
+=Command system=
 
 The basic way for users to communicate with the game is through
 _Commands_. These can be commands directly related to the game world
@@ -16,55 +16,50 @@ different command scheme for your game. You can find the default
 commands in `game/gamesrc/commands/default`, they make for a good
 base to build from when defining your own commands.
 
-=How commands work=
-
-Any time the user enters some text on the command line and presses
-enter, Evennia tries to figure out if the text entered corresponds to
-a known command. This is how the default command interpreter handles
-it: 
-
- * A user enters a string of text and presses enter.
- * Evennia's _command interpreter_ takes this string and picks out the first few words of the string to produce a few possible candidates for a command name (a command name might have spaces too). 
- * The _command sets_ (groups of commands) currently valid for the user's character are gathered and summed up to a list of commands to check. 
- * If one of these commands' names (or aliases) match one of the command candidates, the correct command class is plucked out ofstorage and instantiated. The new command object gets assigned several useful variables (such as a reference to the calling object).
- * The command object's `perm()`, `parse()` and finally its `func()` methods are called in sequence. These are what is actually _doing_ whatever the command is supposed to do. 
-
-=How to define your own command=
+= Defining your own commands =
 
 All commands are implemented as normal Python classes and inherit from
-the class `Command` in `game/gamesrc/commands/basecommand.py`. Each
-command class normally implements one or two methods, named `parse()`
-and `func()` (`perm()` is usually not implemented unless you want to
-completely redefine the way permissions are handled). 
+the class `Command` in `game/gamesrc/commands/basecommand.py`. You define a new command by defining a few global properties on this class, and overload one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
 
-Once the command has been identified and instantiated by the command interpreter (see
-the list above), the `parse()` method is called. At this point the
-name of the command has been stripped out, and the rest of the text on the
-line has been stored in a variable `args` on the command object. The
-`parse()` method should be responsible for interpreting all those
-things coming after the command name, i.e. if the command was `look`
-here`, the `parse()` should make sense of what `here` means. The
-`parse()` method should store its results in variables on the command
-object (in what way is up to you).  
+== Properties assigned to the command instance at run-time ==
 
-Next the system calls a method `func()` on the command object. This is
-what is actually _doing_ things. In the case of `look here`, `func()`
-would be the method to actually find the object represented by `here`,
-examine it and inform the user issuing the command what could be seen. 
+Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`. After the system having successfully found out that there is really a command named `look`, it chugs the command class out of storage and instantiates a new instance of it. After some more checks it then assigns it the following properties:
+ * `caller` - a reference to the object executing the command - this is _!BigGuy_, not _Bob_! The command system always deals with things on the character level. If you want to do something to the player in your command, do so through `caller.player`.
+ * `cmdstring` - the matched key for the command. This would be `look` in our example.
+ * `args` - these are all the rest of the string, except the command name. So if the string entered was `look here`, `args` would be simply "`here`".  
+ * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller (look at the [Objects Red Button] for an example), but since `look` is a common command, this is probably _!BigGuy_.
+ * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system]. 
+ 
+== Defining your own command classes ==
 
-Below is how you define the simple look command mentioned above:
+Beyond what Evennia automatically adds to your class instance at run-time, your job is to define the following class properties: 
+ * `key` - the identifier for the command, like `look`.
+ * `aliases` (optional) - a list of alternate names for the command (`[l, glance, see]`).
+ * `permissions` (optional) - A [Permissions permission string].
+ * `help category` - helps structure your command auto-help into categories. If none is set, this will be set to _General_. 
+
+You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how permissions work). 
+
+`perm()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the results as any free variables on the command object itself. 
+
+`func()` is called right after `perm()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
+
+Finally, you should always make an informative `__doc__` string at the top of your class. This string is dynamically read by the [HelpSystem Help system] to create the help for this command. You should decided on a way to format it and stick to it. 
+
+Below is how you define a simple alternative `look at` command:
 {{{
 from game.gamesrc.commands.basecommand import Command
 
 class CmdLookHere(Command):
     """
-    This initial string (the __doc__ string)
-    is also used to auto-generate the help 
-    for this command ...
+    An alternative look command
 
     Usage: 
       look at <what>
 
+    This initial string (the __doc__ string)
+    is also used to auto-generate the help 
+    for this command ...
     """ 
     
     key = "look at" # this is the command name to use
@@ -72,23 +67,12 @@ class CmdLookHere(Command):
     help_category = "General"
 
     def parse(self):
-        """
-        A simple (and rather pointless) parser example. All
-        we do is to parse the self.args coming from Evennia
-        and strip all whitespace into a new variable 
-        self.what that can later be accessed from func().
-        """        
+        "Very trivial parser" 
         self.what = self.args.strip() 
 
     def func(self):
-        """
-        This actually does things. We make use of the 
-        variable self.what that we setup in parse() above.
-
-        In this simple example we only allow to look 'here'.
-        """
-        # self.caller is made available by the server
-        caller = self.caller
+        "This actually does things"
+        caller = self.caller # made available by the server
         if not self.what:
             caller.msg("Look at what?")
         elif self.what == 'here':
@@ -96,9 +80,8 @@ class CmdLookHere(Command):
             description = caller.location.db.desc  
             caller.msg(description)
         else:
-            # we don't add any more functionality
-            # (in this example)
-            caller.msg("You can't look at that...")
+            # we don't add any more functionality in this example
+            caller.msg("Sorry, you can only look 'here'...")
 }}}
 The power of having commands as classes and to separate `parse()` and
 `func()` lies in the ability to inherit functionality without having
@@ -120,7 +103,7 @@ All commands in Evennia are always grouped together into `CmdSet`s
 number of different `CmdSet`s. `CmdSet`s are stored on objects, including 
 player characters. When a user issues a command, all the command sets 
 available (this might also include `CmdSet`s on objects in the same location)
-are added up and searched to see if there is a command matching that the 
+are added up and searched to see if there is a command matching that of the 
 user supplied. 
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
@@ -164,8 +147,7 @@ in the header of `src/commands/cmdset.py`.
 The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. 
 For more advanced use of commands you do need to learn to use scripts too. 
 
-
-==System commands, channels and exits==
+=System commands, channels and exits=
 
 _This is a more complex topic. Skip it if you are just learning about commands._
 
@@ -217,8 +199,21 @@ exit, named the same as the exits. These commands are searched along with
 all other commands to find the best match. To customize the behaviour,
 create a command with the name from `cmdhandler.CMD_EXIT`.
 
-=Tips and tricks=
+=How commands actually work=
 
-If you are confused with the underlying details of commands, it's easiest to just
-head into `game/gamesrc/commands/default/general.py`and peek at the default 
-implementations of some of the most common commands.
+Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks: 
+
+ # A user (the _caller_) enters a string of text and presses enter.
+ # Evennia's _command interpreter_ takes this string and picks out the first few words of the string to produce a few possible candidates for a command name (this is because a command name might have spaces too). 
+ # The currently available _command sets_ (!CmdSets, groups of commands) are collected:
+  * The caller's own currently active !CmdSet.
+  * The active !CmdSets of eventual objects in the same location (if any).
+  * Sets of dynamically created _System commands_ representing available [Communications Channels].
+  * Sets of Dynamically created _System commands_ representing [Objects Exits] in caller's current location. 
+ # All the !CmdSets are _merged_ into one combined !CmdSet according to each set's merge rules. 
+ # All the commands of the merge sets are now matched against the command candidates supplied by Evennia's command interpreter. 
+ # If a command in the merged set matches has a key (or alias) that match one of the command candidates, the correct command class is plucked out of storage and instantiated. As part of this check, it is also made sure that the caller actually has access to the command by use of the command's `has_perm()` method. If not, it is not considered as a suitable match. 
+ # If the command is tagged as a _System command_, it is branched off and run separately, either launching a user-supplied system command or Evennia's default.
+ # The new command instance gets assigned several useful variables unique to this particular command call.
+ # `parse()` is called on the command object. This is is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string int a form useful for the next function:
+ # Finally, `func()` is called on the command object. This is the functional body of the command, actually doing useful things. 
