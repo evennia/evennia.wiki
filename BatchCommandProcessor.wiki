@@ -18,13 +18,13 @@ This page describes the Batch-_command_ processor. The Batch-_code_ one is cover
 
 The batch-command processor is a superuser-only function, invoked by 
 {{{
-@batchcommand my_batchfile.ev
+@batchcommand path.to.batchcmdfile
 }}}
-Where `my_batchfile.ev` is the path to a _batch file_ of your choice. This path is given like a normal file name path relative to a folder you define to hold your batch files. This folder is set in your `settings.py` file using the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_cmds.ev`, you would use
+Where `my_batchfile` is the path to a _batch-command file_ with the "`*.ev`" file ending. This path is given like a python path relative to a folder you define to hold your batch files. This folder is set in your `settings.py` file using the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_cmds.ev`, you could use
 {{{
-@batchcommand examples/batch_cmds.ev
+@batchcommand examples.batch_cmds
 }}}
-A batch file contains a list of Evennia commands that you have previously entered. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
+A batch-command file contains a list of Evennia commands that you have previously entered. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
 
 ==The batch file== 
 
@@ -89,7 +89,7 @@ Interactive mode allows you to more step-wise control over how the batch file is
 
 If you run interactive mode with the example file you will see this:
 {{{
-== 01/04: @create ===== (hh for help) ============================
+01/04: @create button:examples.red_button.RedButton  (hh for help) 
 }}}
 This shows that you are on the `@create` command, the first out of only four commands in this batch file. Observe that the command `@create` has _not_ been actually processed at this point!
 
