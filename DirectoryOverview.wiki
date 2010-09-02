@@ -45,7 +45,7 @@ game/
     world/     
       examples/
         batch_cmds.ev
-        batch_code.ev
+        batch_code.py
 }}}
 
 The `game` directory contains everything related to a particular game
