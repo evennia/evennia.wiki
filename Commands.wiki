@@ -1,8 +1,8 @@
 _Details on how to use and extend the command system._
 
-<wiki:toc max_depth="3" />
-
 =Command system=
+
+<wiki:toc max_depth="3" />
 
 The basic way for users to communicate with the game is through
 _Commands_. These can be commands directly related to the game world
