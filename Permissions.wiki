@@ -1,8 +1,8 @@
 #summary The Permission system
 
-<wiki:toc max_depth="3" />
-
 = Permissions and Locks =
+
+<wiki:toc max_depth="3" />
 
 For most games it is a good idea to limit what people can do. In Evennia
 this is handled by the interaction of _permissons_ and _locks_. 
@@ -16,15 +16,13 @@ one of Evennia's systems,  _locks_ on that system is checked against the
 _keys_ on the calling object according to certain rules. If the result of the check is False
 the action is forbidden, otherwise it goes through. 
 
-Please note, that when trying things out, _don't_ do it as user #1, that is a _superuser_ account
-and that automatically bypasses all security checks. Try with a less privileged account to 
-see the effects of locks and keys. 
+Remember that when trying things out, _don't_ do it as user #1. That is a _superuser_ account and automatically bypasses all security checks. Try with a less privileged account (but one with build privileges) to see the effects of locks and keys. 
 
 By default, you can assign any lock/key to a user with the `@perm` command. 
 {{{
-> @perm/add Tommy = channel_admin 
+ > @perm/add Tommy = channel_admin 
 
-Tommy(#3P) gained the permission 'channel_admin'
+ Tommy(#3P) gained the permission 'channel_admin'
 }}}
 You can also remove locks/keys this way. The user will be notified that you changed their access. 
 
@@ -33,10 +31,13 @@ You can also remove locks/keys this way. The user will be notified that you chan
 Permissions can be clumped together into _Permission groups_. A permission group 
 is just a convenient way of assigning multiple permissions to a user/object in one
 go. Logical (and classical) groups would for example be _Wizard_, _Builder_, _Player_ 
-and so on, each containing a subset of the available commands. 
+and so on, each containing a subset of the available commands. If you assign a group name to an object, the object automatically receive all the permissions the group contains.
+{{{
+ > @perm/add Tommy = Builder
+}}}
+This in effect makes Tommy inherit all permissions a _Builder_ needs. 
 
-A convenient way to clump your available permissions into groups is to have them read from 
-a file when the server first starts up. The module in question is set with the 
+A convenient way to clump your available permissions into groups is to have them read from a file when the server first starts up. The module in question is set with the 
 `PERMISSION_SETUP_MODULE` variable in your settings. The default setup is found 
 in `src/permissions/permissions_setup.py`, that shows you how to start. It currently 
 assigns keys (only) to new players.
@@ -79,13 +80,13 @@ If there are no locks (of the right type) available on accessed_obj, access is
 granted by  default. You can however give an argument to has_perm() to reverse 
 this policy to one where default is no access until explicitly granted.
 
-Here is an example of doing a permission check, from a command:
+Here is an example of doing a permission check in code:
 {{{
 from src.permissions.permissions import has_perm
 
 # ...
-# we have obtained 'obj' earlier and want 
-# to do something with it. 
+# we have obtained 'obj' earlier and want to test if it 
+# passes the lock type 'edit'. 
 
 if not has_perm(self.caller, obj, 'edit', default_deny=True): 
    self.caller.msg("Sorry, can't edit that.")
@@ -93,7 +94,7 @@ if not has_perm(self.caller, obj, 'edit', default_deny=True):
 }}}
 In this example, `self.caller` (Accessing object) is trying to do things
 to `obj` (Accessed object). We are comparing whatever permissions `self.caller` has
-with eventual locks of type _edit_ defined on `obj` (see below on what a lock type means).
+with eventual locks of _type_ '`edit`' defined on `obj` (see below on what a lock type means).
 Normally, if there were no such locks on `obj` we would pass by default. But since we have 
 set `default_deny=True` we won't pass at all unless there _are_ such locks _and_ we pass them.
 
@@ -109,10 +110,10 @@ commas (,) are _not_ allowed in keys.
 
 examples: 
 {{{
-  myperm 
-  look_perm
-  Builders
-  obj.create  # (this is what a general Django key looks like)
+myperm 
+look_perm
+Builders
+obj.create  # (this is what a general Django key looks like)
 }}}
 
 === Locks ===
@@ -121,9 +122,8 @@ A lock always consists of two parts separated by a colon (:). A lock must nowher
 contain commas (,) since these are used as separators between different locks and keys
 during storage. 
 
-The structure of a lock is more complex than a key: 
+The structure of a lock is more complex than a key.
 {{{
-# type header   :      lock body
 type1 type2 FLAG:string1 string2 string3
 }}}
  * _type header_: The first part (before the colon) is the 'type' of lock, i.e. what kind of functionality this lock regulates. The function has_perm() takes this as an argument and uses it to sort  out which locks are checked (if any). A type name is not case sensitive but may not contain any whitespace (or colons). Use whitespaces to expand the number of types this lock represents. The last word in the type header may be a special flag that regulates how the second part of the lock is handled, especially if the second part is a space-separated list of permissions: 
@@ -137,74 +137,60 @@ type1 type2 FLAG:string1 string2 string3
   * it could be a space-separated list of any combination of the above.
   * it could be one of the non-passable keywords FALSE, LOCK or IMPASSABLE (can be put in a list too, but the list will then always return False, so they are usually used on their own). 
     
-examples:
+=== Examples of lock definitions ===
 {{{
-  look:look_perm
- 
-   # this lock is of type 'look' and simply checks if the accessing_obj has 
-   # they key look_perm or not. 
-
-  add edit:Builders
-
-   # this lock regulates two lock types, 'add' and 'edit'. In both cases, 
-   # having the key 'Builders' will pass the lock.
-
-  add edit:Builders Admin
-
-    # this is like above, but it is passed if the accessing object has either
-    # the key Builders or the key Admin (or both)
-
-  system NOT: Untrusted
-   
-   # this lock of type 'system' is passed if the accessing object does NOT have 
-   # the key 'Untrusted', since the NOT flag inverses the lock result.
-
-  delete:FALSE 
-
-   # this lock, of type 'delete' can never be passed since the keyword FALSE
-   # is always False (same with LOCK and IMPASSABLE). 
-
-  open:
-
-    # this lock has an empty lock body and is an always passable lock. Unless you 
-    # change how has_perm() behaves you can usually just completely skip defining 
-    # this lock to get the same effect.
-
-  enter:has_key()
-
-   # this 'enter'-type lock might for example be placed on a door. The lock body
-   # is a function has_key() defined in a module set in the settings. See below 
-   # for more info on lock functions. It is up the admin to create
-   # these lock functions ahead of time as needed for the game. 
-
-  unlock:has_pickpocket_lvl(4,difficulty=7)
-
-   # function locks can even take arguments, in this case it calls a function
-   # has_pick() with info on how hard the lock is. 
-
-  delete AND: Builders can_delete has_credits()
-
-   # Since the keyword AND is set (ALL would also work), the 
-   # accessing object must have both the 'Builders', 'can_delete' 
-   # *and* the function lock 'has_credits()' in order to pass the lock. 
+look:look_perm
 }}}
+This lock is of type `look` and simply checks if the accessing_obj has they key `look_perm or not`. If accessing_obj is part of a permission group containing the `look_perm` permission, they will also pass. 
+{{{
+add edit:Builders
+}}}
+This lock regulates two lock types, 'add' and 'edit'. In both cases, having the key 'Builders' will pass the lock (note that if Builders is a group, it's _not_ enough for the accessing object to just happen to match one of the permissions defined in the group. This is a lock checking specifically for the string _Builders_).
+{{{
+add edit:Builders Admin
+}}}
+This is like above, but it is passed if the accessing object has either the key `Builders` or the key `Admin` (or both)
+{{{
+system NOT: Untrusted
+}}}   
+This lock of type 'system' is passed if the accessing object does NOT have the key `Untrusted`, since the `NOT` flag inverses the lock result.
+{{{
+delete:FALSE 
+}}}
+This lock, of type 'delete' can never be passed since the keyword FALSE is always False (same with LOCK and IMPASSABLE). 
+{{{
+open:
+}}}
+This lock has an empty lock body and is an always passable lock. Unless you change how has_perm() behaves you can usually just completely skip defining this lock to get the same effect.
+{{{
+enter:has_key()
+}}}
+This 'enter'-type lock might for example be placed on a door. The lock body is a function has_key() defined in a module searched among the modules defined by setting `PERMISSION_FUNC_MODULES`. It is up the admin to create these lock functions ahead of time as needed for the game. See below for more info on lock functions.
+{{{
+unlock:has_pickpocket_lvl(4,difficulty=7)
+}}}
+Function locks can even take arguments, in this case it calls a function has_pick() with info on how hard the lock is. 
+{{{
+delete AND: Builders can_delete has_credits()
+}}}
+Since the keyword AND is set (ALL would also work), the accessing object must have both the `Builders` and `can_delete`- permissions *and* pass the function lock `has_credits()` in order to pass this lock of type _delete_. 
 
-=== More on functional locks ===
+=== More on function locks ===
 
 A function lock goes into the second part of a lock definition (after the colon). 
 
 Syntax:
 {{{
-  funcname(arg3, arg4, ...)
-  # arg1 == always accessing_obj
-  # arg2 == always accessed_obj
+funcname(arg3, arg4, ...)
+# arg1 == accessing_obj
+# arg2 == accessed_obj
 }}}
 
 A function lock is called just like any Python function and should be defined in
 the same way. The system searches for the first matching function in one of the 
 modules defined by settings.PERMISSION_FUNC_MODULES and executes it. 
 
-Accessing_object and Accessed_object are always passed, followed by the arguments
+`accessing_object` and `accessed_object` are always passed, followed by the arguments
 and keywords supplied in the permission. The function should return a boolean and 
 must make sure to handle any possible type of objects being passed in 
 the first two arguments (such as Command objects, Scripts or whatever). There is a 
@@ -212,10 +198,10 @@ convenience function available in this module (get_types) for doing just that.
 
 examples: 
 {{{
-  is_stronger_than(40)
-  is_suitably_dressed()
-  has_lockpick_higher_than(24, difficulty=4)
-  has_attr_value('mood', 'happy')
+is_stronger_than(40)
+is_suitably_dressed()
+has_lockpick_higher_than(24, difficulty=4)
+has_attr_value('mood', 'happy')
 }}}
 
 Below is an example lock function:
@@ -239,7 +225,7 @@ This checks if the checking object has a particular database id.
 To use this in a lock you could add for example the following string to the `permissions` of 
 the object you want to lock: 
 {{{
-  may_open:has_id(4)
+may_open:has_id(4)
 }}}
 Last you need your `open` command to use `has_perm` to check the `may_open` lock type - and only
 objects with the id 4 will be able to open it. 
@@ -257,27 +243,15 @@ appearing only in locks.
 
 examples:
 {{{
-  'call ALL:can_edit Builders'
-
-    # this might be a Command permission and has only one lock on it (a command usually have no need
-    # for keys of its own) but two requirements to be able to call it: The accessing object
-    # (probably a player) must have both the can_edit and Builders keys (one is not enough
-    # since the ALL flag is set). 
-
-  'Builders, edit_channels, control:has_id(45)'
-    
-    # This permission string could sit on a Character object. It has two keys and one lock. 
-    # The keys tell us Character is a Builder and also has the edit_channels permission. 
-    # The lock is checked when someone tries to gain 'control' over this object (whatever 
-    # this means in your game). This lock calls the function has_id() with the argument 45. 
-    # We can't see here what has_id() actually does, but a likely implementation would 
-    # be to return True only if the accessing object actually has an id of 45.
+"call ALL:can_edit Builders"
 }}}
+This might be a Command permission and has only one lock on it (a command usually have no need for keys of its own) but two requirements to be able to call it: The accessing object (probably a player) must have both the can_edit and Builders keys (one is not enough since the ALL flag is set). 
+{{{
+"Builders, edit_channels, control:has_id(45)"
+}}}    
+This permission string could sit on a Character object. It has two keys and one lock. The keys tell us Character is a Builder and also has the edit_channels permission. The lock is checked when someone tries to gain 'control' over this object (whatever this means in your game). This lock calls the function has_id() with the argument 45. We can't see here what has_id() actually does, but a likely implementation would be to return True only if the accessing object actually has an id of 45.
  
-The Evennia server (i.e. everything in /src) tries to 'outsource' as many permission checks 
-as possible to what the admin can customize in /game. All the admin needs to do is import
-`has_perm()` to use the system. As seen above, the actual syntax of 
-locks and keys above gives the admin much freedom in designing their own system. 
+The Evennia server (i.e. everything in /src) tries to 'outsource' as many permission checks as possible to what the admin can customize in /game. All the admin needs to do is import `has_perm()` to use the system. As seen above, the actual syntax of locks and keys above gives the admin much freedom in designing their own system. 
 
 = A complete example of defining a usable permission = 
 
@@ -308,7 +282,7 @@ So the `get` command looks for a lock with the type _get_ (not so surprising). I
 for an [Attributes Attribute] on the checked object called _get_err_msg_ in order to geturn
 a customized error message. Sounds good! Let's start by setting that on the box: 
 {{{
-@set box/get_err_msg = You are not strong enough to lift this box.
+ > @set box/get_err_msg = You are not strong enough to lift this box.
 }}}
 Next we need to craft a Lock of type _get_ on our box. We want it to only be passed if 
 the accessing object has the attribute _strength_ set to _very_strong_. For this we would
