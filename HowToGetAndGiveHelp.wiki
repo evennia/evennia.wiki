@@ -1,18 +1,20 @@
-#summary Getting and giving Evennia-help 
+#summary Getting and giving Evennia-help
 
 = How to get Help =
 
-If you cannot find what you are looking for in the [Index online documentation], the best way to get help with Evennia is via our [http://evennia.com Google group]. Simply post a message with a clear question and you are more than likely to receive a response. This way issues can be tracked over time too. 
+If you cannot find what you are looking for in the [Index online documentation], here's what to do:
 
-If you want more direct discussions with developers and other users, consider dropping into our IRC chat channel [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network. Please note however that you have to be patient if you don't get any response immediately; we are all in very different time zones and many have busy personal lifes. So you might have to lurk about for a while - but if you are patient you'll get noticed eventually! 
+ * The best way to get help with Evennia is via our [http://evennia.com Google group]. Simply post a message with a clear question and you are more than likely to receive a response. This way issues can be tracked over time too. 
+ * If you want more direct discussions with developers and other users, consider dropping into our IRC chat channel [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network. Please note however that you have to be patient if you don't get any response immediately; we are all in very different time zones and many have busy personal lifes. So you might have to lurk about for a while - but if you are patient you'll get noticed eventually! 
 
 
 = How to Help =
 
- Evennia is a completely un-funded project, relying on donations of time from its developers and users in order to progress. If you'd like to help develop Evennia, there are three good ways to find something to do:
+Evennia is a completely un-funded project, relying on time-donations from its developers and users in order to progress. If you'd like to help develop Evennia, there are three good ways to find something to do:
 
  * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and find something you feel like handling.
  * Send a message to our [http://groups.google.com/group/evennia/ Google group] asking about what needs doing, along with what you're interested in helping with.
- * Go and become a regular in our IRC chatroom [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network.
+ * Go and become a regular in our IRC chatroom [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network. Same note as above, about people being in different timezones, apply. 
+ * Look through our [Index online documentation wiki] and see if you can help improve/add to the docs.  
 
 In either case, you may find documentation useful to developers in the [DeveloperCentral Developer Central]. 
