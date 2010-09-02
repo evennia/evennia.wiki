@@ -10,26 +10,28 @@ For an introduction and motivation to using batch processors, see [BatchProcesso
 
 The batch-command processor is a superuser-only function, invoked by 
 {{{
-@batchcode path.to.batchcodefile
+ > @batchcode path.to.batchcodefile
 }}}
-Where `my_batchfile` is the path to a _batch-code file_ with the "`*.py`" file ending. This path is given like a python path relative to a folder you define to hold your batch files. This folder is set in your `settings.py` file using the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_code.py`, you could use
+Where `path.to.batchcodefile` is the path to a _batch-code file_ with the "`.py`" file ending. This path is given like a python path relative to a folder you define to hold your batch files, set by `BATCH_IMPORT_PATH` in your settings. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_code.py`, you could simply use
 {{{
-@batchcommand examples.batch_code
+ > @batchcommand examples.batch_code
 }}}
-This command accepts two switches, `/interactive` and `/debug`. Read below for more info. 
+This will try to run through the entire batch file in one go. For more gradual, _interactive_ control you can use the `/interactive` switch. The switch `/debug` will put the processor in _debug_ mode. Read below for more info. 
 
 ==The batch file== 
 
-A batch-code file is mostly a normal Python source file. The only thing separating a batch file from any Python module is that the code are wrapped into _blocks_ using a special syntax. These blocks allow the batch processor more control over execution, for example they allow the default `@batchcommand` to pause and only execute certain blocks interactively. 
+A batch-code file is mostly a normal Python source file. The only thing separating a batch file from any Python module is that the code are wrapped into _blocks_ using a special syntax. These blocks allow the batch processor more control over execution, especially when using the processor's _interactive_ mode, where they allow the default `@batchcommand` to pause and only execute certain blocks at a time. 
 
-Here's the rules of syntax of the batch-command `*.py` file. 
+Here are the rules of syntax of the batch-command `*.py` file. 
 
- * There are two special commands, that always appear as the first on a line:
-  * `#HEADER` - this marks the start of a _header_ block. This is intended to hold imports and variables that might be of use for for other blocks. All python code defined in a header block will always be inserted at the top of all `#CODE` blocks in the file. You may have more than one `#HEADER` block, that is however equivalent to having just one big one.
-  * `#CODE (info) obj1, obj2, ...` - this marks the start of a _code_ block. Code blocks contain functional python code. `#HEADER` blocks are added to the top of code blocks at runtime. The `#CODE` block header may optionally define a `(info)` field in parentheses. This is displayed by the batch processor. The `obj1, obj2, ...` are optional named of database objects that are being created in the block. If the batch processor is run in `debug` mode, this allows it to delete those newly created objects again to avoid multiple same-named objects being created when testing things out. 
+ * `#HEADER` as the first on a line marks the start of a _header_ block. This is intended to hold imports and variables that might be of use for for other blocks. All python code defined in a header block will always be inserted at the top of all `#CODE` blocks in the file. You may have more than one `#HEADER` block, but that is equivalent to having just one big one. Comments in `#HEADER` blocks are stripped out before merging. 
+ * `#CODE as the first on a line marks the start of a _code_ block. Code blocks contain functional python code. `#HEADER` blocks are added to the top of code blocks at runtime. 
+  * `#CODE (info) obj1, obj2, ...` is an optional form of the code block header. The `(info)` field gives extra info about what's going on in the block and is displayed by the batch processor. The `obj1, obj2, ...` parts are optional object labels used by the processors _debug_ mode in order to auto-delete objects during testing.
  * A new `#HEADER` or `#CODE` (or the end of the file) ends the previous block. Text before the first block are ignored.
- * The variable `caller` should always be available to the script, pointing to the one executing the batchcommand.  
-
+ * A `#` that is not starting a `#HEADER` or `#CODE` block is considered a comment. 
+ * Inside a block, normal Python syntax rules apply. For the sake of indentation, each block acts as a separate python module. 
+ * The variable `caller` is always made available to the script, pointing to the object executing the batchcommand.  
+  
 Below is a version of the example file found in `game/gamesrc/commands/examples/batch_code.py`. 
 {{{
 #
@@ -64,6 +66,7 @@ chair = create.create_object(baseobjects.Object, key="Blue Chair", location=limb
 string = "A %s and %s were created. If debug was active, they were deleted again." 
 caller.msg(string % (table, chair))
 }}}
+This uses Evennia's Python API to create three objects in sequence. 
 
 == Debug mode == 
 
@@ -88,13 +91,15 @@ any such variables the processor can't help us there - meaning the button stays 
 
 == Interactive mode ==
 
-Interactive mode works very similar to the [BatchCommandProcessor batch-command processor counterpart]. It allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of `@create`-ing objects you would to end up with multiple copies of same-named objects, for example). Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
-
-If you run interactive mode with the example file you will see this:
+Interactive mode works very similar to the [BatchCommandProcessor batch-command processor counterpart]. It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run. Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
+{{{
+ > @batchcode/interactive examples.batch_code
+}}}
+You should see the following:
 {{{
 01/02: #CODE (create red button) [...]         (hh for help) 
 }}}
-This shows that you are on the first `#CODE` block, the first out of only two commands in this batch file. Observe that the block has _not_ actually been executed at this point!
+This shows that you are on the first `#CODE` block, the first of only two commands in this batch file. Observe that the block has _not_ actually been executed at this point!
 
 To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). 
 {{{
@@ -112,9 +117,9 @@ caller.msg("A red button was created.")
 }}}
 Compare with the example code given earlier. Notice how the content of `#HEADER` has been pasted at the top of the `#CODE` block. Use `pp` to actually execute this block (this will create the button and give you a message). Use `nn` (next) to go to the next command. Use `hh` for a list of commands.  
 
-If there are tracebacks, fix them in the batch file, then use `rr` to reload the file. You will still be at the same command and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun individual troublesome blocks - as mentioned, in a large batch file this can be very useful (don't forget the `/debug` mode either). 
+If there are tracebacks, fix them in the batch file, then use `rr` to reload the file. You will still be at the same code block and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun individual troublesome blocks - as mentioned, in a large batch file this can be very useful (don't forget the `/debug` mode either). 
 
-Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward (without processing any command in between). All normal commands of Evennia should work too while working in interactive mode. 
+Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward (without processing any blocks in between). All normal commands of Evennia should work too while working in interactive mode. 
 
 == Limitations and Caveats ==
 
