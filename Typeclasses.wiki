@@ -1,8 +1,8 @@
 #summary Descibing how Objects and Typeclasses work
 
-<wiki:toc max_depth="3" />
-
 = Typeclassed objects = 
+
+<wiki:toc max_depth="3" />
 
 Several of the the main game 'entities' in Evennia, namely [Players], 
 [Objects] and [Scripts] - are what we call _typeclassed_. 
@@ -22,8 +22,8 @@ system, properties you can always expect a typeclassed entity to have.
  * `dbref` - the database id (database ref) of the object.
  
 There are two final properties that warrant special mention: 
- * `db` (!DataBase) - this is the interface to the [Attributes Attribute system], allowing for persistent data storage on the entity (i.e. data that will survive a server restart). 
- * `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store non-peristent data (i.e. data that will be lost on server restart).
+ * `db` (!DataBase) - this is the interface to the [Attributes Attribute system], allowing for _persistently_ storing your own custom data on the entity (i.e. data that will survive a server restart). 
+ * `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store _non-peristent_ data (i.e. data that will be lost on server restart).
 
 Each of the typeclassed entities also add their own properties in excess to those listed above. 
 Go to pages [Objects], [Scripts] or [Players] for more info.  
