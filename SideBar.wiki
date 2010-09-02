@@ -1,11 +1,12 @@
 *Navigation*
+
  * [Index]
  * [GettingStarted Getting Started]
- * [GettingHelp Getting Help]
- * [HowToHelp How to Help]
+ * [HowToGetAndGiveHelp Get and Give Help] 
  * [http://groups.google.com/group/evennia Community]
 
 *Sections*
+
  * [AdminDocs Administrative Docs]
  * [BuilderDocs Builder Docs]
  * [DeveloperCentral Developer Central]

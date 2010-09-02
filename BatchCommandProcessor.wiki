@@ -1,20 +1,12 @@
 #summary : Using the Evennia command batch processors
 
-=The Command batch processor =
+=The Batch-Command processor =
 
 <wiki:toc max_depth="3" />
 
-== Introduction ==
+For an introduction and motivation to using batch processors, see [BatchProcessors here]. This page describes the Batch-_command_ processor. The Batch-_code_ one is covered [BatchCodeProcessor here].
 
-Building a game world is a lot of work, especially when starting out. Rooms should be created, descriptions have to be written, objects must be detailed and placed in their proper places. You can do all this online of course, through your chosen MUD client or other online connection. But often some things, like long texts, are easier to write in a real text editor with all the facilities they offer. 
-
-Evennia's _batch command processors_ allows you, as a game admin, to build your game offline in a special text file and then read it into Evennia all in one go. 
-
-There are two batch processors, the Batch-_command_ processor and the Batch-_code_ processor. The first one is the simpler of the two. It has the advantage of you not needing to know any programming - you basically just list game commands in a text file. The code-processor is much more powerful but also more complex - it allows you to use Evennia's API to code your world in Python directly. 
-
-This page describes the Batch-_command_ processor. The Batch-_code_ one is covered [BatchCodeProcessor here].
-
-== Basic Usage of the Batch-command processor ==
+== Basic Usage ==
 
 The batch-command processor is a superuser-only function, invoked by 
 {{{
@@ -99,7 +91,7 @@ If there are errors, fix them in the batch file, then use `rr` to reload the fil
 
 Use `nn` and `bb` (next and back) to step through the file; e.g. `nn 12` will jump 12 steps forward (without processing any command in between). All normal commands of Evennia should work too while working in interactive mode. 
 
-== Limitations ==
+== Limitations and Caveats ==
 
 The batch-command processor is great for automating smaller builds or for testing new commands and objects repeatedly without having to write so much. There are several caveats you have to be aware of when using the batch-command processor for building larger, complex worlds though. 
 
@@ -112,4 +104,4 @@ This also means there are several pitfalls when designing and adding certain typ
 
 The solution to all these is to plan ahead. Make sure that superusers are never affected by whatever effects are in play. Add an on/off switch to objects and make sure it's always set to _off_ upon creation. It's all doable, one just needs to keep it in mind. 
 
-... But, if you are knowledgeable enough a coder to create custom objects and mobiles, you should probably consider switching to the [BatchCode Batch code processor] and get the full flexibility anyway! 
+The fact that you build as 'yourself' can also be considered an advantage however, should you ever decide to change the default command to allow others than superusers to call the processor. Since normal access-checks are still performed, a malevolent builder with access to the processor should not be able to do all that much damage (this is the main drawback of the [BatchCodeProcessor batch-code processor])

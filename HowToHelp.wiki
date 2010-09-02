@@ -1,8 +1,0 @@
-= How to Help =
-While Evennia started as a really strange experiment of sorts, it quickly evolved into something that others started taking interest in. With the contributions of a small, driven group of people, the codebase has reached the point where it's at today. Evennia is a completely un-funded project, relying on donations of time from its developers and users in order to progress. If you'd like to help develop Evennia, there are two good ways to find something to do:
-
- * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and find something you feel like handling.
- * Send a message to our [http://groups.google.com/group/evennia/ Google group] asking about what needs doing, along with what you're interested in helping with.
- * Go and become a regular in our IRC chatroom (_#evennia_ on the _!FreeNode_ network)!
-
-In either case, you may find documentation that is useful to developers at our [DeveloperCentral Developer Central] page. 

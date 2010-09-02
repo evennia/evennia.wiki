@@ -1,0 +1,20 @@
+#summary Introduction to batch processors
+
+= Batch Processors - overview = 
+
+Building a game world is a lot of work, especially when starting out. Rooms should be created, descriptions have to be written, objects must be detailed and placed in their proper places. In many traditional MUD setups you had to do all this online, line by line, over a telnet session. 
+
+Evennia already moves away from much of this by shifting the main coding work to external Python modules. But also building would be helped if one could do some or all of it externally. Enter Evennia's _batch command processors_ (there are two of them). The processors allows you, as a game admin, to build your game completely offline in normal text files (_batch files_) that the processors understands. Then, when you are ready, you use the processors to read it all into Evennia (and into the database) in one go.
+
+You can of course still build completely online should you want to - this is certainly the easiest way to go when learning and for small build projects. But for major building work, the advantages of using the batch-processors are many: 
+ * It's hard to compete with the comfort of a modern desktop text editor; Compared to a traditional MUD line input, you can get much better overview and many more features. Also, accidentally pressing Return won't immediately commit things to the database.
+ * In the case of one of the batch-processors (the one that deals with Python code), you can run external debuggers on your file before feeding it to Evennia.
+ * The batch files (as long as you keep them) are records of your work. They make a natural starting point for quickly re-building your world should you ever decide to start over.
+ * If you are an Evennia developer, using a batch file is a fast way to setup a test-game after having reset the database.
+ * The batch files might come in useful should you ever decide to distribute all or part of your world to others. 
+
+
+There are two batch processors, the Batch-_command_ processor and the Batch-_code_ processor. The first one is the simpler of the two. It has the advantage of you not needing to know any programming - you basically just list game commands in a text file. The code-processor on the other hand is much more powerful but also more complex - it lets you to use Evennia's API to code your world in full-fledged Python code. 
+
+ * The [BatchCommandProcessor Batch-command processor]
+ * The [BatchCodeProcessor Batch-code processor]
