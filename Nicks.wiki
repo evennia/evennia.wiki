@@ -1,8 +1,8 @@
 #summary Using nicknames
 
-<wiki:toc max_depth="3" />
-
 = Nicks = 
+
+<wiki:toc max_depth="3" />
 
 _Nicks_, short for _Nicknames_ are a system allowing an object (usually a [Objects Player Character]) to assign custom 
 replacement names for other game entities. 
