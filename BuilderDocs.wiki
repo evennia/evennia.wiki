@@ -8,6 +8,6 @@ This section contains information useful to world builders.
 
 == World creation ==
 
- * [BatchProcesssors Overview of batch processors]
+ * [BatchProcessors Overview of batch processors]
   * [BatchCommandProcessor Batch-command processor]
   * [BatchCodeProcessor Batch-code processor]
