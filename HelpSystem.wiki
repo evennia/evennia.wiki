@@ -1,16 +1,16 @@
 _How to use Evennia's help system_
 
-= Introduction =
+= Help system =
 
 An important part of Evennia is the online help system. This allows the players and staff alike to learn how to use the game's commands as well as other information pertinent to the game. The help system has many different aspects, from the normal editing of help entries from inside the game, to auto-generated help entries during code development using the _auto-help_ system. 
 
 <wiki:toc max_depth="3" />
 
-= Viewing the help database =
+== Viewing the help database ==
 
-The main command for this is of course `help`. This will show a list of help _categories_, Using `help topics` will list all commands within each category. You can also list individual help categories and the topics within as desired. 
+The main command for this is of course `help`. This will show a list of help entries, ordered after categories. You will find two sections, _Command help entries_ and _Other help entries_ (initially you will only have the first one). Command-help are auto-generated help entries created directly from the [Commands command objects] available to you at the moment. The _Other help_ section shows all help entries that has been manually added to the database by staff. This is intended for game-info, tutorials and other types of useful information not directly tied to a command. 
 
-= The parts of a help entry = 
+== The parts of a help entry ==
 
 A help entry consists of four parts: 
 
@@ -19,7 +19,7 @@ A help entry consists of four parts:
  * The _text_ - the help text itself, of any length. This can also include _markup_, see below. 
  * A tuple of permissions, e.g. These permissions dictate if a person is able to view this help topic or not. See [Permission] for more information. In the case of help specified for in-game commands, this tuple defaults to the same permissions as the command. Help entries which you do not have the permission to view will not appear in help indices. 
 
-= Manually updating the help database =
+== Manually updating the help database ==
 
 This is using the `@sethelp` command and is the simplest form of updating the help system. 
 {{{
@@ -34,7 +34,7 @@ If the category _Roleplaying_ did not exist it is created and will appear in the
 > @sethelp/add emote, Roleplaying, Roleplaying, Admin, Builders = The emote command ...
 }}}
 
-= Auto-help system =
+== Auto-help system ==
 
 One important use of the help system is to teach the use of in-game commands. Evennia offers a dynamically updated help system for all your commands, new and old, known simply as the _auto-help_ system. 
 
