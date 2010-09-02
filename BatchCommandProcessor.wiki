@@ -10,11 +10,11 @@ For an introduction and motivation to using batch processors, see [BatchProcesso
 
 The batch-command processor is a superuser-only function, invoked by 
 {{{
-@batchcommand path.to.batchcmdfile
+ > @batchcommand path.to.batchcmdfile
 }}}
-Where `my_batchfile` is the path to a _batch-command file_ with the "`*.ev`" file ending. This path is given like a python path relative to a folder you define to hold your batch files. This folder is set in your `settings.py` file using the variable `BATCH_IMPORT_PATH`. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_cmds.ev`, you could use
+Where `path.to.batchcmdfile` is the path to a _batch-command file_ with the "`.ev`" file ending. This path is given like a python path relative to a folder you define to hold your batch files, set with `BATCH_IMPORT_PATH` in your settings. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_cmds.ev`, you could use
 {{{
-@batchcommand examples.batch_cmds
+ > @batchcommand examples.batch_cmds
 }}}
 A batch-command file contains a list of Evennia commands that you have previously entered. The processor will run the batch file from beginning to end. Note that _it will not stop if commands in it fail_ (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use _Interactive mode_ (see below) to run the file in a more controlled, gradual manner. 
 
@@ -73,13 +73,15 @@ know you want to!
 drop button
 }}}
 
-To test this, run `@batchcommand` on the file (you can give the filename relative your `BATCH_IMPORT_PATH` setting, as mentioned above). A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. _Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works._
+To test this, run `@batchcommand` on the file. A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. _Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works._
 
 == Interactive mode ==
 
 Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of `@create`-ing objects you would to end up with multiple copies of same-named objects, for example). Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
-
-If you run interactive mode with the example file you will see this:
+{{{
+ > @batchcommand/interactive examples.batch_cmds
+}}}
+You will see this:
 {{{
 01/04: @create button:examples.red_button.RedButton  (hh for help) 
 }}}
@@ -103,5 +105,7 @@ This also means there are several pitfalls when designing and adding certain typ
  * _Mobiles_: If you add aggressive mobs, they might attack you, drawing you into combat. If they have AI they might even follow you around when building - or they might move away from you before you've had time to finish describing and equipping them!
 
 The solution to all these is to plan ahead. Make sure that superusers are never affected by whatever effects are in play. Add an on/off switch to objects and make sure it's always set to _off_ upon creation. It's all doable, one just needs to keep it in mind. 
+
+== Assorted notes  ==
 
 The fact that you build as 'yourself' can also be considered an advantage however, should you ever decide to change the default command to allow others than superusers to call the processor. Since normal access-checks are still performed, a malevolent builder with access to the processor should not be able to do all that much damage (this is the main drawback of the [BatchCodeProcessor batch-code processor])
