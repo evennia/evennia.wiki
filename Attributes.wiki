@@ -11,6 +11,18 @@ Attributes are used to store any type of data 'on' such entities. This is differ
 
 == Saving data == 
 
+The default way of storing data on Typeclassed objects is simply to assign data to your object like so:
+ (*NOTE:* This relies on the `FULL_PERSISTENCE` setting below)
+{{{
+# saving
+rose.has_thorns = True
+
+# getting it back
+is_ouch = rose.has_thorns
+}}}
+
+----
+
 To save your data persistently (so it survives a server reboot), use the `db` (!DataBase) interface. Let's try to save some data to a _Rose_ (an [Objects Object]). 
 {{{
 # saving 
