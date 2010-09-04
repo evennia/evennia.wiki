@@ -18,3 +18,21 @@ There are two batch processors, the Batch-_command_ processor and the Batch-_cod
 
  * The [BatchCommandProcessor Batch-command processor]
  * The [BatchCodeProcessor Batch-code processor]
+
+If you plan to use international characters in your batchfiles you are wise to read about _file encodings_ below.
+
+== A note on File Encodings ==
+
+As mentioned, both the processors take text files as input and then proceeds to process them. As long as you stick to the standard [http://en.wikipedia.org/wiki/Ascii ASCII] character set (which means the normal English characters, basically) you should not have to worry much about this section.
+
+Many languages however use characters outside the simple `ASCII` table. Common examples languages with various apostrophes and umlauts but also completely foreign characters like the last three characters of the Swedish alphabet.
+
+First, we should make it clear that Evennia itself handles international characters just fine. It (and Django) uses [http://en.wikipedia.org/wiki/Unicode unicode] strings internally and when saving to the database. When sending text from a mud client you should be able to use international characters just fine too, since we know well the telnet protocol and how it encodes its characters. 
+
+The problem is that when reading a text file like the batchfile, we need to know how to decode the byte-data stored therein to universal unicode. That means we need an _encoding_ (a mapping) for how the file stores its data. There are many, many byte-encodings used around the world, with obscure names such as `Latin-1` or `ISO-8859-3` or `ARMSCII-8` to pick just a few examples. Problem is that it's practially impossible to determine which encoding was used to save a file just by looking at it (it's just a bunch of bytes!). You have to _know_.
+
+With this little introduction it should be clear that Evennia has to assume an encoding when trying to load a batchfile. We choose to use the `UTF-8` encoding, which is the standard used both internationally and in Python. All output from Evennia (to console, to logfiles, print statements etc) is always converted from the internal unicode representation back to `UTF-8` bytecode before being shown to you. 
+
+A part of the `UTF-8` encoding directly matches that of the `ASCII` encoding, which is why English users normally don't have to worry about any of this. But if you use international characters in your batchfiles it suddenly becomes imperative that you encode your text file in `UTF-8`. If not, Evennia will not now how to decode that mysterious string of bytes into unicode, and will give you an error instead. 
+
+... So you want to use international characters in your batchfiles. How do you save your text file with the `UTF-8` encoding instead of whatever it's using? Unfortunately this is different from text editor to text editor. You have to refer to the editor's docs for that. If your editor doesn't support `UTF-8`, it's probably a good idea to start looking for a more modern one with more features. 
