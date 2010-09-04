@@ -11,7 +11,7 @@ Attributes are used to store any type of data 'on' such entities. This is differ
 
 == Saving data == 
 
-The default way of storing data on Typeclassed objects is simply to assign data to your object like so:
+The *default* way of storing data on Typeclassed objects is simply to assign data to your object like so:
  (*NOTE:* This relies on the `FULL_PERSISTENCE` setting below)
 {{{
 # saving
@@ -23,7 +23,7 @@ is_ouch = rose.has_thorns
 
 ----
 
-To save your data persistently (so it survives a server reboot), use the `db` (!DataBase) interface. Let's try to save some data to a _Rose_ (an [Objects Object]). 
+To save your data *persistently* (so it survives a server reboot), use the `db` (!DataBase) interface. Let's try to save some data to a _Rose_ (an [Objects Object]).
 {{{
 # saving 
 rose.db.has_thorns = True 
@@ -33,7 +33,10 @@ is_ouch = rose.db.has_thorns
 }}}
 This creates a new `Attribute` object and links it uniquely to `rose`. 
 
-To save non-persistently, you use `ndb` (!NonDataBase). It works in the same way:
+Storing attributes this way means you don't have to worry about the `FULL_PERSISTENCE` setting (see below).  Data you store using this `db` method will *ALWAYS* use the database. 
+----
+
+To save *non-persistently*, you use `ndb` (!NonDataBase). It works in the same way:
 {{{
 # saving 
 rose.ndb.has_thorns = True 
@@ -41,7 +44,12 @@ rose.ndb.has_thorns = True
 # getting it back
 is_ouch = rose.ndb.has_thorns
 }}}
+
+(Using `ndb` like this will *NEVER* use the database.)
+
 Strictly speaking, `ndb` has nothing to do with `Attributes`, despite how similar they look. No `Attribute` object is created behind the scenes when using `ndb`. In fact the database is not invoked at all since we are not interested in persistence. 
+
+----
 
 You can also `del` properties as normal. This will delete the `Attribute`:
 {{{
