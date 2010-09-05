@@ -7,12 +7,11 @@
 When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. And so on.
 
 [Typeclasses Typeclassed] game entities ([Players], [Objects] and [Scripts]) always have _Attributes_ associated with them.
-Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python list to `key` no matter how hard you tried). So `Attributes` come into play when you want to assign arbitrary data to arbitrary names.
+Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python _list_ to the `key` property no matter how hard you tried). `Attributes` come into play when you want to assign arbitrary data to arbitrary names.
 
-== Saving data == 
+== Saving and Retrieving data == 
 
-The *default* way of storing data on Typeclassed objects is simply to assign data to your object like so:
- (*NOTE:* This relies on the `FULL_PERSISTENCE` setting below)
+The *default* way of storing data on Typeclassed objects is simply to assign data to it.  Let's try to save some data to a _Rose_ (an [Objects Object]):
 {{{
 # saving
 rose.has_thorns = True
@@ -20,10 +19,9 @@ rose.has_thorns = True
 # getting it back
 is_ouch = rose.has_thorns
 }}}
+Whether this data is saved _persistently_ to the database or not (i.e. if it survives a server reboot) depends on the setting of the variable `FULL_PERSISTENCE` in the settings (it's described in more detail later on this page). 
 
-----
-
-To save your data *persistently* (so it survives a server reboot), use the `db` (!DataBase) interface. Let's try to save some data to a _Rose_ (an [Objects Object]).
+To be *sure* to save your data persistently, regardless of the setting of `FULL_PERSISTENCE`, use the `db` (!DataBase) interface.
 {{{
 # saving 
 rose.db.has_thorns = True 
@@ -31,12 +29,9 @@ rose.db.has_thorns = True
 # getting it back
 is_ouch = rose.db.has_thorns
 }}}
-This creates a new `Attribute` object and links it uniquely to `rose`. 
+This creates a new `Attribute` object and links it uniquely to `rose`. Using `db` `will` always save to the database
 
-Storing attributes this way means you don't have to worry about the `FULL_PERSISTENCE` setting (see below).  Data you store using this `db` method will *ALWAYS* use the database. 
-----
-
-To save *non-persistently*, you use `ndb` (!NonDataBase). It works in the same way:
+To be sure to save *non-persistently*, you use `ndb` (!NonDataBase). It works in the same way:
 {{{
 # saving 
 rose.ndb.has_thorns = True 
@@ -49,9 +44,8 @@ is_ouch = rose.ndb.has_thorns
 
 Strictly speaking, `ndb` has nothing to do with `Attributes`, despite how similar they look. No `Attribute` object is created behind the scenes when using `ndb`. In fact the database is not invoked at all since we are not interested in persistence. 
 
-----
 
-You can also `del` properties as normal. This will delete the `Attribute`:
+You can also `del` properties on `db` and `ndb` as normal. This will for example delete an `Attribute`:
 {{{
 del rose.db.has_thorns
 }}} 
@@ -67,17 +61,17 @@ So _persistent_ data means that your data will survive a server reboot, whereas 
 
 == FULL_PERSISTENCE ==
 
-Evennia allows you to change the default operation when storing attributes by using `FULL_PERSISTENCE` in `settings.py` 
+As mentioned above, Evennia allows you to change the default operation when storing attributes by using `FULL_PERSISTENCE` in `settings.py`. 
 
-With `FULL_PERSISTENCE` active (it's the default), you can actually completely ignore `db` and assign properties to your object as you would any python object. Behind the scenes that will still be saved to the database! Only thing you have to do explicitly is if you _don't_ want persistence, where you have to use `ndb`. 
+With `FULL_PERSISTENCE` on, you can completely ignore `db` and assign properties to your object as you would any python object. This is the 'default' method shown at the top). Behind the scenes an `Attribute will be created and your data will be saved to the database. Only thing you have to do explicitly is if you _don't_ want persistence, where you have to use `ndb`. 
 
-With `FULL_PERSISTENCE` off, the inverse is true. You then have to specify `db` if you want to save whereas normal assignment means non-persistence. 
+With `FULL_PERSISTENCE` off, the inverse is true. You then have to specify `db` if you want to save, whereas normal assignment means non-persistence. 
 
-Regardless of the setting, you can always use `db` and `ndb` explicitly to get the result you want. If you plan to distribute your code to others, it's recommended you use explicit assignment to avoid weird errors if the user don't have the save setting as you. 
+Regardless of the setting you can always use `db` and `ndb` explicitly to get the result you want. This means writing a little bit more, but has the advantage of clarity and portability: If you plan to distribute your code to others, it's recommended you use explicit assignment. This avoids weird errors when your users don't happen to use the save persistence setting as you. 
 
 ==What types of data can I save?==
 
-You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia use the `pickle` module to serialize data into the database. One notable type of object that cannot be pickled are Django database objects. These are instead stored in a very efficient way using their database IDs, and re-read using that same ID. 
+You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia uses the `pickle` module to serialize data into the database. One notable type of object that cannot be pickled are Django database objects. You can still store them though - they are instead stored and retrieved in a very efficient way using their database IDs.
 
 ==Notes==
 
