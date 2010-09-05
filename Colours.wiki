@@ -1,6 +1,6 @@
-#summary Adding colour to your game
+#summary Adding colour
 
-=Putting Colour to your text= 
+=Putting Colour to your game= 
 
 <wiki:comment> <wiki:toc max_depth="3" /> </wiki:comment>
 
