@@ -5,6 +5,7 @@ This section contains information useful to world builders.
 == Building basics ==
 
  * [BuildingQuickstart Building Quick-start]
+ * [Colours Adding colour]
 
 == World creation ==
 
