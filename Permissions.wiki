@@ -5,7 +5,7 @@
 <wiki:toc max_depth="3" />
 
 For most games it is a good idea to limit what people can do. In Evennia
-this is handled by the interaction of _permissons_ and _locks_. 
+this is handled by the interaction of _keys_ and _locks_. The both of them are jointly referred to as _permissions_.
 
 == Setting Permissions ==
 
