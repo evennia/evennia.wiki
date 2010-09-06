@@ -4,7 +4,7 @@
 
 <wiki:comment> <wiki:toc max_depth="3" /> </wiki:comment>
 
-In the Building guide's [Colour] page you can learn how to add Colour to your game by using special markup. Colours enhance the gaming experience, but not all users want colour. Examples would be users working from clients that don't support colour, or people with various seeing disabilities that rely on screen readers to play your game. 
+In the Building guide's [Colours] page you can learn how to add Colour to your game by using special markup. Colours enhance the gaming experience, but not all users want colour. Examples would be users working from clients that don't support colour, or people with various seeing disabilities that rely on screen readers to play your game. 
 
 So here's how to allow those users to remove colour. It basically means you implementing a simple configuration system for your characters. This is the basic sequence: 
 
