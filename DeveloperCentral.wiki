@@ -28,6 +28,9 @@ This page serves as a central nexus for useful information regarding coding usin
  * [HelpSystem Help System]
  * [Nicks]
 
+== Tips&tricks ==
+ * [RemovingColour Removing Colour from your game]
+
 == Change list ==
  * [EvenniaDevel Summary of changes] of latest version versus old Evennia (pre aug2010)
 
