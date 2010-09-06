@@ -1,0 +1,63 @@
+#summary Removing colour
+
+= Removing colour from your game =
+
+<wiki:comment> <wiki:toc max_depth="3" /> </wiki:comment>
+
+In the Building guide's [Colour] page you can learn how to add Colour to your game by using special markup. Colours enhance the gaming experience, but not all users want colour. Examples would be users working from clients that don't support colour, or people with various seeing disabilities that rely on screen readers to play your game. 
+
+So here's how to allow those users to remove colour. It basically means you implementing a simple configuration system for your characters. This is the basic sequence: 
+
+ # Define your own default character typeclass, inheriting from Evennia's default.
+ # Set an attribute on the character to control markup on/off.
+ # overload the `msg()` method on the typeclass and change how it uses markup. 
+
+== Recipe ==
+ 
+Create a new [Typeclasses typeclass] inheriting from `game.gamesrc.objects.baseobjecs.Character`.
+{{{
+from game.gamesrc.objects.baseobjects import Character
+
+class ColourableCharacter(Character):
+    at_object_creation(self):
+        # this is important, it sets up default cmdsets etc
+        super(ColourableCharacter, self).at_object_creation()          
+        # set a colour config value
+        self.db.config_colour = True 
+}}}
+Above we set a simple config value as an [Attributes attribute]. Next we need to overload the `msg()` method. This method is normally defined on the typeclassed database object (`ObjectDB`). What we want is to check the configuration value before calling the main function. 
+The `msg` method found on `src.objects.models.ObjectDB` is defined like this:
+{{{
+msg(self, message, from_obj=None, markup=True):
+    """
+    message (str): The message to send
+    from_obj (obj): object that is sending.
+    markup (bool): Markup. Determines if the message is parsed
+                   for special markup, such as ansi colors. If
+                   false, all markup will be cleaned from the
+                   message in the session.msg() and message
+                   passed on as raw text. 
+    """
+    ...
+}}}
+It seems clear that what we want to control is the `markup` keyword. Switching this off will kill all colour markup used. To overload it, we put `msg()` in our typeclass; it will be searched for and called in preference of the the default method on `ObjectDB`.
+
+So a bit further down in our own `ColourableCharacter` class we redefine this method as follows:
+{{{
+...
+def msg(self, message, from_obj=None, markup=None):
+     # We actually ignore the 'markup' keyword, but we have 
+     # to include it to not change the interface.
+
+     # determine markup from the config value
+     use_markup = self.db.config_colour
+
+     # call the main method on the linked database object
+     self.dbobj.msg(message, from_obj=from_obj, markup=use_markup)
+}}}
+So we set the `markup` keyword to the original `msg()` command based 
+on the config value our own version of `msg` digs up. 
+
+The last part is to make sure that new characters are created of this type. Edit your `game/settings.py` file and change `BASE_CHARACTER_TYPECLASS` to point to your new character class. 
+
+There we go! Just flip the attribute `config_colour` to False and your users will not see any colour. If you add a custom command, like `@setcolour`, users will be able to switch their setting on the fly.
