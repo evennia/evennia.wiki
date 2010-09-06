@@ -52,7 +52,7 @@ Beyond those properties assigned to all typeclassed objects (see [Typeclasses]),
 
 There is one special property:
 
- * `obj` - the [Object] this script is acting on (if any). Remember that you should usually _not_ set this in your custom _class_ unless you want _all_ scripts of that class to always work on that same object! Normally you should never need to assign to `obj` directly. Just add the script to the Object with `myobj.scripts.add(myscriptpath)` and things should be set up for you.
+ * `obj` - the [Objects Object] this script is acting on (if any). Remember that you should usually _not_ set this in your custom _class_ unless you want _all_ scripts of that class to always work on that same object! Normally you should never need to assign to `obj` directly. Just add the script to the Object with `myobj.scripts.add(myscriptpath)` and things should be set up for you.
 
 It's also imperative to know the hook functions. Normally, overriding these are all the customization
 you'll regularly use in Scripts. You can find longer descriptions of these in `gamesrc/scripts/basescript.py`.
