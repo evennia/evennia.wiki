@@ -1,6 +1,6 @@
 = Evennia Documentation =
 
-The Evennia documentation may be accessed by selecting any of the categories below or in the left sidebar. If are lost, or want to help, see the [HowToGetAndGiveHelp how to get and give help] page. 
+The Evennia documentation may be accessed by selecting any of the categories below or in the left sidebar. If you get lost, or want to help out, see the [HowToGetAndGiveHelp how to get and give help] page. 
 
 == Sections ==
 
