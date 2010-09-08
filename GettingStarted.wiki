@@ -17,7 +17,7 @@ Of these, only Linux/Unix and Windows XP have actually been run by devs and show
 
 You'll need the following packages and minimum versions in order to run Evennia:
  * [http://python.org/ Python] >=2.4 (2.5 or 2.6 recommended)
- * [http://djangoproject.com Django] >=1.1 (Subversion trunk recommended)
+ * [http://djangoproject.com Django] >=1.1 (Django 1.2 or Subversion trunk highly recommended)
  * [http://twistedmatrix.com/ Twisted] >=8.0 (10.0+ recommended)
  * sqlite3 and pysqlite (if you're running the default SQLite setup - comes with most Python distros) 
  * [http://www.pythonware.com/products/pil/ PIL] >=1.1.6 (Python Imaging Library)
