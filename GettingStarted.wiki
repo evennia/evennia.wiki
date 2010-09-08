@@ -95,6 +95,8 @@ If all goes well, you may point your web browser at `http://localhost:8000/` and
 
 *Warning:* It is a *very* bad idea to use the development server in a production environment. It is insecure, slow, and will buckle under load. This really is only for testing and development.
 
+*Please note* that current versions of Evennia are built for Django 1.2 (not Django 1.1 or earlier).  Django 1.2 will run "out of the box", but you will most likely get errors if trying to use the web interface with Django 1.1.  The rest of the core system will work just fine, but not the web interface.  We strongly recommend you upgrade to Django 1.2 or later in order to have the best web interface experience.
+
 *Tip:* In the event that you want anyone aside from localhost being able to reach your dev server instance, you'll need to provide an IP address and port to the runserver command like so:
 
 `python manage.py runserver 192.168.1.5:8000`
