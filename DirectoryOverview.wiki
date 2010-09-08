@@ -52,12 +52,12 @@ The `game` directory contains everything related to a particular game
 world. If you ever wanted to start over with a new game implementation
 you could replace the `game` directory and start from scratch. The
 root of this directory contains the all-important `manage.py` and
-`evennia.py` which you need to [GettingStarted get started]
+`evennia.py` which you need to [GettingStarted get started].
 
 The `web` directory contains features related to integrating
 Evennia/Django with a web server. There is a rough default already, but 
 this needs more development. You are probably best off referring to 
-the Django documentation for how to tweak this. 
+the [http://docs.djangoproject.com Django documentation] for how to tweak this. 
 
 The `gamesrc` directory is where you will be spending most of your
 time. All the things going into your own dream game should be put
@@ -123,7 +123,7 @@ updates. If you find bugs or features missing, file a bug report or
 send us a message. 
 
 Many of the folders in `src/` are technically Django 'apps', which
-means that they all contain a file `models.py` and usually `managers.py`. A Django _model_ is a template for how to save data to the database and in order to offer full-persistence, Evennia uses models extensively. The _manager_ on the other hand is used to conveniently objects in the database. Even if you don't know Django, you can easily use the methods in the managers by accessing them through the _objects_ property of each corresponding model. Example: in `src/objects/models.py` there is a model named
+means that they all contain a file `models.py` and usually `managers.py`. A Django _model_ is a template for how to save data to the database and in order to offer full-persistence, Evennia uses models extensively. The _manager_ on the other hand is used to conveniently find objects in the database. Even if you don't know Django, you can easily use the methods in the managers by accessing them through the _objects_ property of each corresponding model. Example: in `src/objects/models.py` there is a model named
 `ObjectDB`. In the same folder, there is also a manager in `src/objects/managers.py`. To access one of the manager methods, such as `object_search()`, you would need to do `ObjectDB.objects.object_search()`.
 
 All Django app folders also have a file `admin.py`. This is used by
