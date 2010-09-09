@@ -31,6 +31,10 @@ This page serves as a central nexus for useful information regarding coding usin
 == Tips&tricks ==
  * [RemovingColour Removing Colour from your game]
 
+== WIP ==
+
+ * [Workshop Devel workshop] is a place for devs to discuss features and drop temporary descriptions about features that are not yet fully implemented or is being planned. 
+
 == Change list ==
  * [EvenniaDevel Summary of changes] of latest version versus old Evennia (pre aug2010)
 
