@@ -33,7 +33,7 @@ This page serves as a central nexus for useful information regarding coding usin
 
 == WIP ==
 
- * [Workshop Devel workshop] is a place for devs to discuss features and drop temporary descriptions about features that are not yet fully implemented or is being planned. 
+ * [Workshop Devel workshop] - a place for devs to outline and discuss the implementation of (possible) future features using the wiki format.
 
 == Change list ==
  * [EvenniaDevel Summary of changes] of latest version versus old Evennia (pre aug2010)
@@ -47,7 +47,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [http://www.stack.nl/~dimitri/doxygen/ Doxygen] (build auto-docs)
 
 == Python Info ==
- * [http://groups.google.com/ Python Website]
+ * [http://www.python.org/ Python Website]
    * [http://www.python.org/doc/ Documentation]
    * [http://docs.python.org/tut/tut.html Tutorial]
    * [http://docs.python.org/lib/lib.html Library Reference]
