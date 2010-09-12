@@ -66,7 +66,7 @@ database representation just because a `CarObject` needs to look and behave diff
 a `ChairObject`. So instead we keep the database model pretty "generic", and 
 only put database Fields on it that we know that all objects would need. 
 
-Enter the _Typeclass_. For lack of a better workd, a typeclass
+Enter the _Typeclass_. For lack of a better word, a typeclass
 'decorates' a Django database model. Through the re-definition of the
 class' get/set methods, the typeclass constantly communicates behind
 the scenes with the Django model. The beauty of it is that this is all hidden from you, the
