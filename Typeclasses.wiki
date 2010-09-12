@@ -18,7 +18,7 @@ system, properties you can always expect a typeclassed entity to have.
  * `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'.
  * `name` - this is an alias for `key` above. 
  * `date_created` - time stamp when this object was created.
- * `permissions` - an [Permissions permission string]
+ * `permissions` - a [Permissions permission string]
  * `dbref` - the database id (database ref) of the object.
  
 There are two final properties that warrant special mention: 
