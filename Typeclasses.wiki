@@ -45,7 +45,7 @@ This is what makes the class special:
  * `__init__()` is reserved for various custom startup procedures (see below). So *use hook methods, not `__init__()`* to customize things. 
  * It always initiates a property `dbobj` that point to a _Database model_. 
  * It redefines python's normal `__getattribute__()` and `__set_attr__()` on itself to relay all data on itself to/from `dbobj` (i.e. to/from the database model).
- * Typeclasses specific to a particular entity (like Scripts or Players) may initialize special handlers, like in the case of  Objects], which starts the `cmdset`- and `scripts`-handlers on itself. 
+ * Typeclasses specific to a particular entity (like Scripts or Players) may initialize special handlers, like in the case of  [Objects], which starts the `cmdset`- and `scripts`-handlers on itself. 
 
 The related _Database model_ in turn communicates data in and out of the the database. 
 The Database model holds the following (typeclass-related) features:  
