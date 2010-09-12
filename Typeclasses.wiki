@@ -80,17 +80,17 @@ Let's see how it looks in an example.
  # We have defined a _typeclass_ called _Rose_ in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object` (which is a grandchild of `src.typeclasses.typeclass.TypeClass` and thus makes this a TypeClass). 
  # Now we create a new Rose instance (e.g. with `@create rose:flowers.Rose`). A new database model is created (in the case of [Objects], this is the Django model `ObjectDB`. This inherits directly from `src.typeclasses.models.TypedObject`). This new Django model instance is fed with the path to the Rose typeclass we gave. 
  # The database model now imports the typeclass and creates an instance of it. This runs the `__init__()` method of the typeclass which makes sure to store the back-reference to the Django model in a variable `dbobj`.  
- # The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`. Note that all properties that the typeclass may be assigning to itself is _actually_ being saved on the django model now! 
+ # The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`. Note that all properties that the typeclass may be assigning to itself is _actually_ being saved on the Django model now! 
  # Later on we change the name of the rose to _!MyRose_. The property `key` on the typeclass is assigned to. We don't need to know that `key` is actually a primary database field on the underlying Django model, and that the system _actually_ saves _Rose_ to that. In the same way, when we use our typeclass to later find out what the value of `key` is, we don't need to bother that it's infact read from the database behind the scenes ... Pretty nifty eh? 
 
 == Caveats of the typeclass system ==
 
 While there are many advantages to the typeclass system over working with Django models directly, there are also some caveats to remember. 
 
-Be careful when not using Evennia's search and create methods. Almost all code in evennia (including default commands) assume that what is returned from searches or creates are Typeclasses, not django models (i.e. the first of the two in the pair). This is what you get if you use any of the model manager methods, and also the create/search functions in `src.utils.create` and `src.utils.serach`. Old django-gurus will find it tempting to use Django's in-build database query methods, such as `ObjectDB.objects.filter()` to get data. This works, but the result will then of course _not_ be a typeclass but a django model object (a query). You can easily convert between them with `dbobj.typeclass` and `typeclass.dbobj`, but you should be aware of this distinction. 
+Be careful when not using Evennia's search and create methods. Almost all code in evennia (including default commands) assume that what is returned from searches or creates are Typeclasses, not Django models (i.e. the first of the two in the pair). This is what you get if you use any of the model manager methods, and also the create/search functions in `src.utils.create` and `src.utils.serach`. Old Django-gurus will find it tempting to use Django's in-build database query methods, such as `ObjectDB.objects.filter()` to get data. This works, but the result will then of course _not_ be a typeclass but a Django model object (a query). You can easily convert between them with `dbobj.typeclass` and `typeclass.dbobj`, but you should be aware of this distinction. 
 {{{
 obj = ObjectDB.objects.get_id(1) # custom evennia manager method. This returns the typeclass.
-obj = ObjectDB.objects.get(1) # standard Django. Returns a django model object.
+obj = ObjectDB.objects.get(1) # standard Django. Returns a Django model object.
 }}} 
 Even more important to know for Django affectionados: Evennia's custom methods return _lists_ where you with normal Django methods would expect `Query` objects (e.g. from the `filter()` method). As long as you don't confuse what result type you are dealing with (for example you cannot 'link' `list`s together the way you can `Querysets`), you should be fine.
 
