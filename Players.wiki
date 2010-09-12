@@ -52,7 +52,7 @@ also has the following custom properties:
  * `obj` - an alias for `character`.
  * `name` - an alias for `user.username`
  * `sessions` - a list of all connected Sessions (physical connections) this object listens to.
- * `is_superuser` (bool - if this player is a superuser. 
+ * `is_superuser` (bool: True/False) - if this player is a superuser. 
 
 == How it all hangs together ==
 
