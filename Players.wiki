@@ -20,7 +20,7 @@ of how [Typeclasses] work, this is a typeclass linked to the
 `PlayerDB` database model). There is no equivalence to this in the `game/gamesrc` folder, 
 you need to inherit from the base object directly. 
 
-Here's how to define a new Object typeclass in code: 
+Here's how to define a new Player typeclass in code: 
 {{{
 from src.players.players import Player
 
