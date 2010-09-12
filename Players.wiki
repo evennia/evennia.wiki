@@ -40,7 +40,7 @@ class ConfigPlayer(Player):
 
         # ... whatever our game needs to know
 }}}
-There is no pre-made folder in `game/gamesrc` to store custom player typeclasses. Either make your own folder or store it in `gamesrc/objects` (remember that if you make your own folder you need to add an empty file `__init__.py` file so that you can import the file later). To change which object becomes the Player object for new players, set the variable `BASE_PLAYER_TYPECLASS` in your `settings.py` file. 
+There is no pre-made folder in `game/gamesrc` to store custom player typeclasses. Either make your own folder or store it in `gamesrc/objects` (remember that if you make your own folder you need to add an empty `__init__.py` file so that you can import the file later). To change which object becomes the Player object for new players, set the variable `BASE_PLAYER_TYPECLASS` in your `settings.py` file. 
 
 == Properties on Players == 
 
