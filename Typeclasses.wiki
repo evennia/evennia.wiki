@@ -63,7 +63,7 @@ The _Database model_ (Django model) allows for saving data to the database and i
 storing stuff an object might need during a session and also between sessions. But it is not suitable
 for representing all the various objects a game needs. You _don't_ want to have to redefine a new
 database representation just because a `CarObject` needs to look and behave differently than 
-a `ChairObject`does. So instead we keep the database model pretty "generic", and 
+a `ChairObject`. So instead we keep the database model pretty "generic", and 
 only put database Fields on it that we know that all objects would need. 
 
 Enter the _Typeclass_. For lack of a better workd, a typeclass
