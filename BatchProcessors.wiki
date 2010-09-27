@@ -27,7 +27,7 @@ As mentioned, both the processors take text files as input and then proceeds to 
 
 Many languages however use characters outside the simple `ASCII` table. Common examples are various apostrophes and umlauts but also completely different symbols like those of the greek or cyrillic alphabets.
 
-First, we should make it clear that Evennia itself handles international characters just fine. It (and Django) uses [http://en.wikipedia.org/wiki/Unicode unicode] strings internally and when saving to the database. When sending text from a mud client you should be able to use international characters just fine too, since we know well the telnet protocol and how it encodes its characters.
+First, we should make it clear that Evennia itself handles international characters just fine. It (and Django) uses [http://en.wikipedia.org/wiki/Unicode unicode] strings internally and when saving to the database.
 
 The problem is that when reading a text file like the batchfile, we need to know how to decode the byte-data stored therein to universal unicode. That means we need an _encoding_ (a mapping) for how the file stores its data. There are many, many byte-encodings used around the world, with opaque names such as `Latin-1`, `ISO-8859-3` or `ARMSCII-8` to pick just a few examples. Problem is that it's practially impossible to determine which encoding was used to save a file just by looking at it (it's just a bunch of bytes!). You have to _know_.
 
