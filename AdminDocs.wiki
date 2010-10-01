@@ -7,6 +7,6 @@ The following pages are aimed at game administrators. These are defined as the h
  * [GettingStarted Getting Started - Installing Evennia]
  * [UpdatingYourGame Keeping your game up to date]
  * [ApacheConfig Apache Configuration]
- * [Encodings] used when connecting to Evennia 
+ * [TextEncodings Text encodings] used when connecting to Evennia 
  * (TODO) [IMC2 IMC2 - What it is and how to set it up]
  * (TODO) [IRC IRC - How to connect Evennia to an IRC channel]
