@@ -1,0 +1,21 @@
+#summary Text encodings
+
+= Introduction =
+
+Text _byte encodings_ describe how a string of text is actually stored in the computer - that is, the particular sequence of bytes used to represent the letters of your particular alphabet. A common encoding used in English-speaking languages is the _ASCII_ encoding. This describes the letters in the English alphabet (Aa-Zz) as well as a bunch of special characters. For describing other character sets (such as that of other languages with other letters than English), sets with names such as _Latin-1_, _ISO-8859-3_ and _ARMSCII-8_ are used. There are hundreds of different byte encodings in use around the world. 
+
+In contrast to the byte encoding is the _unicode representation_. The unicode is an internationally agreed-upon table describing essentially all available letters you could ever want to print. Everything from English to Chinese alphabets and all in between. So what Evennia (as well as Python and Django) does is to store everything in Unicode internally, but then converts the data to one of the encodings whenever outputting data to the user. 
+
+The problem is that when receiving a string of bytes from a user it's impossible for Evennia to guess which encoding was used - it's just a bunch of bytes! Evennia must know the encoding in order to convert back and from the correct unicode representation. 
+
+=Which encoding to use=
+
+As long as you stick to the standard ASCII character set (which means the normal English characters, basically) you should not have to worry much about this section.
+
+Many languages however use characters outside the simple ASCII table. Common examples are various apostrophes and umlauts but also completely different symbols like those of the greek or cyrillic alphabets.
+
+As mentioned, there are many, many byte-encodings used around the world. It should be clear at this point that Evennia can't guess but has to assume an encoding when trying to load a batchfile. We choose to use the _UTF-8_ encoding. This is for a good reason - UTF-8 is the standard used both internationally as well as in Python. All output from Evennia (to console, to logfiles, print statements etc) is always converted from the internal unicode representation back to UTF-8 bytecode before being passed to you.
+
+A part of the UTF-8 encoding directly matches that of the ASCII encoding, which is why English users normally don't have to worry about any of this. But if you choose to use interational characters in your batchfiles it suddenly becomes imperative that you really do encode your text file in UTF-8. If not, Evennia will not now how to decode that mysterious string of bytes into unicode, and will give you an error instead.
+
+What this means is that users that want to connect to Evennia and use non-ASCII characters need to do so with a a client working in the UTF-8 encoding. Most reasoable clients should be able to switch to such an encoding. We might check for some other encodings in the future (e.g. Latin-1), but time will tell. 
