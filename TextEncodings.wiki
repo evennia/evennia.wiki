@@ -8,14 +8,15 @@ In contrast to the byte encoding is the _unicode representation_. The unicode is
 
 The problem is that when receiving a string of bytes from a user it's impossible for Evennia to guess which encoding was used - it's just a bunch of bytes! Evennia must know the encoding in order to convert back and from the correct unicode representation. 
 
-=Which encoding to use=
+=How to customize encodings=
 
 As long as you stick to the standard ASCII character set (which means the normal English characters, basically) you should not have to worry much about this section.
 
-Many languages however use characters outside the simple ASCII table. Common examples are various apostrophes and umlauts but also completely different symbols like those of the greek or cyrillic alphabets.
+If you want to build your game in another language however, or expect your users to want to use special characters not in ASCII, you need to consider which encodings you want to support. 
 
-As mentioned, there are many, many byte-encodings used around the world. It should be clear at this point that Evennia can't guess but has to assume an encoding when trying to load a batchfile. We choose to use the _UTF-8_ encoding. This is for a good reason - UTF-8 is the standard used both internationally as well as in Python. All output from Evennia (to console, to logfiles, print statements etc) is always converted from the internal unicode representation back to UTF-8 bytecode before being passed to you.
+As mentioned, there are many, many byte-encodings used around the world. It should be clear at this point that Evennia can't guess but has to assume or somehow be told which encoding you want to use to communicate with the server. Basically the encoding used by your client must be the same encoding used by the server. This can be customized in two complementary ways. 
 
-A part of the UTF-8 encoding directly matches that of the ASCII encoding, which is why English users normally don't have to worry about any of this. But if you choose to use interational characters in your batchfiles it suddenly becomes imperative that you really do encode your text file in UTF-8. If not, Evennia will not now how to decode that mysterious string of bytes into unicode, and will give you an error instead.
+ # Point users to the default `@encoding` command. This allows them to themselves set which encoding they (and their client of choice) uses. Whereas data will remain stored as unicode internally in Evennia, all data received from and sent to this particular player will be converted to the given format before transmitting.  
+ # As a back-up, in case the user-set encoding translation is erroneous or fails in some other way, Evennia will fall back to trying with the names defined in the settings variable `ENCODINGS`. This is a list of encoding names Evennia will try, in order, before giving up and giving an encoding error message. 
 
-What this means is that users that want to connect to Evennia and use non-ASCII characters need to do so with a a client working in the UTF-8 encoding. Most reasoable clients should be able to switch to such an encoding. We might check for some other encodings in the future (e.g. Latin-1), but time will tell. 
+Note that having to try several different encodings every input/output adds unneccesary overhead. Try to guess the most common encodings you players will use and make sure these are tried first. The International _UTF-8_ encoding is what Evennia assumes by default (and also what Python/Django use normally). See the Wikipedia article [http://en.wikipedia.org/wiki/Text_encodings here] for more help. 
