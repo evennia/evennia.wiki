@@ -10,10 +10,10 @@ This is an initiative to create a "base" game system to be shipped with Evennia 
 
 The first stage serves to establish a prototype implementation - something that shows the parts hanging together, but with only a subset of the functionality. 
 
- # Create custom TypeClasses supporting the SMAUG system:
-  * Object->SmaugObject->SmaugBeing->SmaugCharacter,Character
-  * Object->SmaugObject->SmaugBeing->SmaugMob-> ...
-  * Object->SmaugObject->SmaugThing-> ...    
+ # Create custom [Objects TypeClasses] supporting the SMAUG system:
+  * Object->!SmaugObject->!SmaugBeing->!SmaugCharacter,Character
+  * Object->!SmaugObject->!SmaugBeing->!SmaugMob-> ...
+  * Object->!SmaugObject->!SmaugThing-> ...    
  # Create limited subclasses or attributes on objects
   * Limited classes/races (1-2?)
   * Skills (<lvl 5?) - not too many!
