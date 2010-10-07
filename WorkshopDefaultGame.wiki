@@ -1,10 +1,10 @@
-#summary Workshop: Default game whitepage
+#summary Workshop: Default-game whitepage
 
 <wiki:toc max_depth="3" />
 
 = Introduction =
 
-This is an initiative to create a "base" game system to be shipped with Evennia in a "contrib" folder. The game is an re-implementation of the old SMAUG system without any licensed content; and as such it's intended as a start to build from. For easy testing of content, rcaskey's SMAUG importer will be used. 
+This is an initiative to create a "base" game system to be shipped with Evennia in a "contrib" folder. The game is an independent re-implementation of the [http://www.smaug.org SMAUG] system. No code from the original will be used, and no licensed content will be included in the release. For easy testing of content, rcaskey's SMAUG importer will be used. 
 
 = TODO, first prototype =
 
