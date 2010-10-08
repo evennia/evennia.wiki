@@ -29,14 +29,12 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Nicks]
 
 == Tips&tricks ==
- * [RemovingColour Removing Colour from your game]
+ * [RemovingColour Removing Colour from your game - redefining typeclass methods]
 
 ==  Developer brainstorms and whitepages == 
- * [WorkshopDefaultGame Base game implementation]
- * [Workshop Rtclient protocol] - 
-
-== Change list ==
- * [EvenniaDevel Summary of changes] of latest version versus old Evennia (pre aug2010)
+ * [WorkshopDefaultGame Basic game system implementation]
+ * [Workshop Rtclient protocol]
+ * [EvenniaDevel Summary of changes] of latest version vs old Evennia (pre aug2010)
 
 == Framework Documentation ==
  * [http://www.djangoproject.com/ Django]
