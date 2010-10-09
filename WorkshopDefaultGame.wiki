@@ -17,6 +17,14 @@ The first stage serves to establish a prototype implementation - something that 
  # Create limited subclasses or attributes on objects
   * Limited classes/races (1-2?)
   * Skills (<lvl 5?) - not too many!
+ # Behind-the-scenes SMAUG engine
+  * Contest resolution
+  * Mobs moving around, "AI"
+  * Base combat system
+ # Import of small data set, testing.
+
+=SMAUG specifics=
+
 ===Code Availability By Lvl===
 ||Lvl||Code Bit||
 ||0||spell_disenchant_weapon||
@@ -139,10 +147,4 @@ The first stage serves to establish a prototype implementation - something that 
 ||51||do_slice||
 ||51||spell_polymorph||
 ||51||do_berserk||
-
 + the affects they apply float, sneak, hide, detect invisibility, detect magic, detect evil, invisibility
- # Behind-the-scenes SMAUG engine
-  * Contest resolution
-  * Mobs moving around, "AI"
-  * Base combat system
- # Import of small data set, testing.
