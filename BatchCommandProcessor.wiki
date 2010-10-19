@@ -101,7 +101,7 @@ The main issue is that when you run a batch-command script you (_you_, as in you
 
 This also means there are several pitfalls when designing and adding certain types of objects. Here are some examples: 
  * _Rooms that changes your [Commands cmdset]_: Imagine that you build a 'dark' room, which severely limits the cmdsets of those entering it (maybe you have to find the light switch to proceed). In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ... 
- * _Auto-teleportation_: Roms that automatically teleport those that enter them to another place (like a trap room, for example). You would be teleported away too. 
+ * _Auto-teleportation_: Rooms that automatically teleport those that enter them to another place (like a trap room, for example). You would be teleported away too. 
  * _Mobiles_: If you add aggressive mobs, they might attack you, drawing you into combat. If they have AI they might even follow you around when building - or they might move away from you before you've had time to finish describing and equipping them!
 
 The solution to all these is to plan ahead. Make sure that superusers are never affected by whatever effects are in play. Add an on/off switch to objects and make sure it's always set to _off_ upon creation. It's all doable, one just needs to keep it in mind. 
