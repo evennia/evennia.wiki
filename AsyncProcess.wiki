@@ -6,7 +6,7 @@ _This is considered an advanced topic, probably not useful for most users_
 
 = Synchronous versus Asynchronous = 
 
-Most code written and used operate _synchronously_. This means that each statement in your code gets processed and finishes before the next can begin. This makes for easy to understand code. It is also a requirement in many cases - a subsequent piece of code might indeed depend on something calculated previously. 
+Most code operate _synchronously_. This means that each statement in your code gets processed and finishes before the next can begin. This makes for easy to understand code. It is also a requirement in many cases - a subsequent piece of code might indeed depend on something calculated previously. 
 
 Consider this piece of code: 
 {{{
