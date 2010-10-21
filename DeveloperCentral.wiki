@@ -28,8 +28,8 @@ This page serves as a central nexus for useful information regarding coding usin
  * [HelpSystem Help System]
  * [Nicks]
 
-== Tips&tricks ==
- * [ExecutePythonCode Running Python code from inside the game]
+== Programming Evennia ==
+ * [ExecutePythonCode Running and Testing Python code from inside the game]
  * [RemovingColour Removing Colour from your game - redefining typeclass methods]
 
 ==  Developer brainstorms and whitepages == 
