@@ -1,0 +1,100 @@
+#summary Running python code parsers for testing and debugging
+
+<wiki:toc max_depth="3" />
+
+= The `@py` command =
+
+The `@py` command supplied with the default command set of Evennia allows you to execute Python commands directly from inside the game. An alias to `@py` is simply "`!`". _Access to the `@py` command should be severely restricted only to game admins._ Being able to execute arbitrary Python code on the server is not something you should entrust to just anybody. 
+{{{
+@py 1+2 
+<<< 3
+}}}
+
+== Available variables ==
+
+A few local variables are made available when running `@py` in order to offer entry into the system as well as allow for quick exploration of the standard objects. 
+ * self / me - the calling object (i.e. you)
+ * here - the current caller's location
+ * obj - a dummy [Objects Object] instance
+ * scrit - a dummy [Scripts Script] instance
+ * config - a dummy !ConfigValue instance
+ * ObjectDB - direct reference to the ObjectDB database class
+ * ScriptDB - direct reference to the ScriptDB database class
+ * !ConfigValue - direct reference to the !ConfigValue database class
+
+== Returning output ==
+
+This is an example where we import and test one of Evennia's utilities found in `src/utils/utils.py`:
+{{{
+@py from src.utils import utils; utils.time_format(33333)
+<<< Done.
+}}}
+Note that we don't see any obvious return value here, all we know is that the code finished executing without error. This is often the case in more complex pieces of code which might have more than one return value. To see the output from the `time_format()` function we need to tell the system to echo it to us. Using self.msg() you can echo the value back.
+{{{
+@py from src.utils import utils; self.msg(utils.time_format(33333))
+09:15
+<<< Done.
+}}}
+If you were to use Python's standard `print`, you will see the result in your current `stdout` (your terminal by default), _if_ you are running Evennia in _interactive mode_ (with the -i flag). 
+
+== Finding objects ==
+
+A common use for `@py` is to explore objects in the database, for debugging and performing specific operations that are not covered by a particular command. 
+
+Locating an object is best done using `self.search()`:
+{{{
+@py self.search("red_ball")
+<<< Ball 
+
+@py self.search("red_ball").db.color = "red"
+<<< Done. 
+
+@py self.search("red_ball").db.color
+<<< red
+}}}
+`self.search()` is by far the most used case, but you can also search other database tables for other Evennia entities like scripts or configuration entities. To do this you can use the generic search entries found in `src.utils.search`:ir `objects` property).
+{{{
+@py from src.utils import search; self.msg(search.scripts("sys_game_time"))
+<<< [<src.utils.gametime.GameTime object at 0x852be2c>]
+}}}
+You can also use the database model managers directly. This is a bit more flexible since it gives you access to the full range of database search methods defined in each manager.
+{{{
+@py ScriptDB.objects.script_search("sys_game_time")
+<<< [<src.utils.gametime.GameTime object at 0x852be2c>]
+}}}
+(Note that since this second example becomes a simple statement, we don't have to wrap it in `self.msg()` to get the output). Through the manger you can also view the contents of the database using normal Django query operations: 
+{{{
+@py ConfigValue.objects.all()
+<<< [<ConfigValue: default_home]>, <ConfigValue:site_name>, ...]
+}}}
+In doing so however, keep in mind the difference between [TypeClasses Typeclasses and Database Objects]: Using the search commands in the managers will return _!TypeClasses_. Using Django's default search methods (`get`, `filter` etc) will return _Database objects_. This distinction can often be disregarded, but as a convention you should try to stick with the manager search functions and work with !TypeClasses in most situations. 
+{{{
+# this uses Evennia's manager method get_id(). 
+# It returns a Character typeclass instance
+@py ObjectDB.objects.get_id(1).__class__
+<<< Character
+
+# this uses the standard Django get() query. 
+# It returns a django database model instance.
+@py ObjectDB.objects.get(id=1).__class__
+<<< <class 'src.objects.models.ObjectDB'>
+
+}}}
+
+
+
+=Running a Python Parser outside the game = 
+
+`@py` has the advantage of operating inside a running server, where you can test things in real time. Much of this _can_ be done from the outside too though. 
+
+Go to the `game` directory and run `python manage.py shell` in a new terminal - your default Python intrepeter will start up, configured to be able to work with and import all modules of your Evennia installation. From here you can explore the database and test-run individual modules as desired. Not only does a fully featured Python interpreter like [http://ipython.scipy.org/moin/ iPython] allow you to work over several lines, it also has lots of other editing features, usch as tab-completion and `__doc__`-string reading.  
+{{{
+> python manage.py shell
+
+IPython 0.10 -- An enhanced Interactive Python
+...
+
+In [1]: from src.objects.models import ObjectDB
+In [2]: ObjectDB.objects.all()
+Out[3]: [<ObjectDB: Harry>, <ObjectDB: Limbo>, ...]
+}}}
