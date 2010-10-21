@@ -29,6 +29,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Nicks]
 
 == Tips&tricks ==
+ * [InlinePython Running Python code from inside the game]
  * [RemovingColour Removing Colour from your game - redefining typeclass methods]
 
 ==  Developer brainstorms and whitepages == 
