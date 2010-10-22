@@ -50,23 +50,24 @@ from src.utils import utils
 
    def long_running_function():  
        #[... lots of time-consuming code  
-       return final_ value
+       return final_value
        
-   def at_return(final_value):
-       self.caller.msg("The final value is %s" % final_value)
+   def at_return(r):
+       self.caller.msg("The final value is %s" % r)
 
-   def at_err(err):
-       self.caller.msg("There was an error: %s" % err)
+   def at_err(e):
+       self.caller.msg("There was an error: %s" % e)
 
    # do the async call, setting all callbacks
    utils.run_async(long_running_function, at_return, at_err) 
 }}}
 That's it - from here on we can forget about `long_running_function` and go on with what else need to be done. _Whenever_ it finishes, the `at_return` function will be called and the final value will pop up for us to see. If not we will see an error message. 
 
-=Assorted Notes=
+=Assorted notes=
 
-Be careful as to when to use asynchronous operation. It is mainly useful for large administration operations that has no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
+Be careful with choosing when to use asynchronous calls. It is mainly useful for large administration operations that has no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to potentially invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
 
-The very first example above is not _really_ correct in the case of Twisted. Twisted is by its nature an asynchronous server. The result of tying up the server with a very long-running command might therefore not always be as expected, also in synchronous mode. Notably you might find that you will _not_ see the first `starting ...` text being printed out before the long-running function begins. Instead all texts could end up being delayed until after the long-running process finishes. So all commands will retain their relative order as expected, but they may appear with delays or in groups. 
+The very first synchronous example above is not _really_ correct in the case of Twisted, which is inherently an asynchronous server. Notably you might find that you will _not_ see the first `starting ...` text being printed out right away. Instead all texts could end up being delayed until after the long-running process finishes. So all commands will retain their relative order as expected, but they may appear with delays or in groups. 
+= Further reading =
 
 Technically, `run_async` is just a very thin and simplified wrapper around a Twisted [http://twistedmatrix.com/documents/9.0.0/core/howto/defer.html Deferred] object; the wrapper sets up a separate thread and assigns a default errback also if none are supplied. If you know what you are doing there is nothing stopping you from bypassing the utility function, building a more sophisticated callback chain after your own liking. 
