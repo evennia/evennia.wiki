@@ -12,15 +12,15 @@ The `@py` command supplied with the default command set of Evennia allows you to
 
 == Available variables ==
 
-A few local variables are made available when running `@py` in order to offer entry into the system as well as allow for quick exploration of the standard objects. 
- * self / me - the calling object (i.e. you)
- * here - the current caller's location
- * obj - a dummy [Objects Object] instance
- * scrit - a dummy [Scripts Script] instance
- * config - a dummy !ConfigValue instance
- * ObjectDB - direct reference to the ObjectDB database class
- * ScriptDB - direct reference to the ScriptDB database class
- * !ConfigValue - direct reference to the !ConfigValue database class
+A few local variables are made available when running `@py`. These offer entry into the running system and allows for quick exploration of the standard objects. 
+ * *self* / *me* - the calling object (i.e. you)
+ * *here* - the current caller's location
+ * *obj* - a dummy [Objects Object] instance
+ * *script* - a dummy [Scripts Script] instance
+ * *config* - a dummy !ConfigValue instance
+ * *ObjectDB* - direct reference to the ObjectDB database class
+ * *ScriptDB* - direct reference to the ScriptDB database class
+ * *!ConfigValue* - direct reference to the !ConfigValue database class
 
 == Returning output ==
 
@@ -29,13 +29,13 @@ This is an example where we import and test one of Evennia's utilities found in 
 @py from src.utils import utils; utils.time_format(33333)
 <<< Done.
 }}}
-Note that we don't see any obvious return value here, all we know is that the code finished executing without error. This is often the case in more complex pieces of code which might have more than one return value. To see the output from the `time_format()` function we need to tell the system to echo it to us. Using self.msg() you can echo the value back.
+Note that we didn't get any return value, all we where told is that the code finished executing without error. This is often the case in more complex pieces of code which has no single obvious return value. To see the output from the `time_format()` function we need to tell the system to echo it to us explicitly with `self.msg()`.
 {{{
 @py from src.utils import utils; self.msg(utils.time_format(33333))
 09:15
 <<< Done.
 }}}
-If you were to use Python's standard `print`, you will see the result in your current `stdout` (your terminal by default), _if_ you are running Evennia in _interactive mode_ (with the -i flag). 
+If you were to use Python's standard `print`, you will see the result in your current `stdout` (your terminal by default), _if_ you are running Evennia in _interactive mode_ (with the `-i` flag). 
 
 == Finding objects ==
 
@@ -52,17 +52,17 @@ Locating an object is best done using `self.search()`:
 @py self.search("red_ball").db.color
 <<< red
 }}}
-`self.search()` is by far the most used case, but you can also search other database tables for other Evennia entities like scripts or configuration entities. To do this you can use the generic search entries found in `src.utils.search`:ir `objects` property).
+`self.search()` is by far the most used case, but you can also search other database tables for other Evennia entities like scripts or configuration entities. To do this you can use the generic search entries found in `src.utils.search`.
 {{{
 @py from src.utils import search; self.msg(search.scripts("sys_game_time"))
 <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 }}}
-You can also use the database model managers directly. This is a bit more flexible since it gives you access to the full range of database search methods defined in each manager.
+You can also use the database model managers directly (accessible through the `objects` properties of database models). This is a bit more flexible since it gives you access to the full range of database search methods defined in each manager.
 {{{
 @py ScriptDB.objects.script_search("sys_game_time")
 <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 }}}
-(Note that since this second example becomes a simple statement, we don't have to wrap it in `self.msg()` to get the output). Through the manger you can also view the contents of the database using normal Django query operations: 
+(Note that since this second example becomes a simple statement, we don't have to wrap it in `self.msg()` to get the output). If you want to see what is available, the managers are found in the `manager.py` files throughout the `src` directory (e.g. `src/objects/manager.py`). Through the manager you can also view the contents of the database using normal Django query operations: 
 {{{
 @py ConfigValue.objects.all()
 <<< [<ConfigValue: default_home]>, <ConfigValue:site_name>, ...]
