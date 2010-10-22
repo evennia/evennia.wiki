@@ -1,4 +1,4 @@
-#summary Player typeclass
+ #summary Player typeclass
 
 <wiki:toc max_depth="3" />
 
@@ -6,13 +6,13 @@
 
 All users (in the sense of actual people) connecting to Evennia are doing so through an 
 object called _Player_. The Player object has no in-game representation; rather it is 
-the out-of-character representation of the User. The Player object is what is chatting  
-on `Communications Channels`. It is also a good place to store configuration
+the out-of-character representation of the user. The Player object is what is chatting  
+on [Communications Channels]. It is also a good place to store [Permissions] to be consistent between different in-game characters, configuration
 options, account info and other things related to the user. Players are [TypeClasses TypeClassed] entities.
 
 ==How to create your own Player types==
 
-You will usually not want more than one Player typeclass for all new players (but you could in principle create a system that changes a players typeclass later). 
+You will usually not want more than one Player typeclass for all new players (but you could in principle create a system that changes a player's typeclass dynamically). 
 
 An Evennia Player is, per definition, a Python class that includes 
 `src.players.player.Player` among its parents (if you are aware 
