@@ -31,7 +31,8 @@ Perhaps I want to break the Hello World into an attribute which is retrieved whe
 The v() function returns the HELLO_VALUE.D attribute on the object that the command resides (`me`, which is yourself in this case). This should yield the same output as the first example.
 
 If you are still curious about how Softcode works, take a look at some external resources:
- * http://heimsath.org/downloads/Muse/doc/
+ * http://www.tinymux.com/wiki/index.php/Softcode
+ * http://www.duh.com/discordia/mushman/man2x1
 
 == Problems with Softcode ==
 
