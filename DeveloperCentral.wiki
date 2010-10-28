@@ -1,10 +1,10 @@
 = Developer Central =
-This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Evennia development is still in its early stages, but everyone is welcome to help out with a number of different tasks. If you have any questions, please feel free to ask them in the [http://groups-beta.google.com/group/evennia/topics?hl=en Discussions Group].
+This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Evennia development is still in its early stages, but everyone is welcome to help out with a number of different tasks. If you have any questions, please feel free to ask them in the [http://www.evennia.com/discussions Forum/Discussion Group].
 
 == Evennia important Links ==
 
- * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
- * [http://code.google.com/p/evennia/ Evennia Google Group]
+ * [http://www.evennia.com Evennia's main homepage] (RSS feeds to updates)
+ * [http://www.evennia.com/discussions Evennia forums]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
  * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
 
@@ -29,11 +29,13 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Nicks]
 
 == Programming Evennia ==
+ * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [ExecutePythonCode Running and Testing Python code from inside the game]
  * [RemovingColour Removing Colour from your game - redefining typeclass methods]
  * [AsyncProcess Running processes asynchronously]
 
 ==  Developer brainstorms and whitepages == 
+_In this section, contributors may suggest, discuss and plan out new features and ideas._
  * [WorkshopDefaultGame Basic game system implementation]
  * [Workshop Rtclient protocol]
  * [EvenniaDevel Summary of changes] of latest version vs old Evennia (pre aug2010)
