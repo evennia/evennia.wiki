@@ -1,12 +1,12 @@
-#summary A brief explanation of what MUSH softcode is.
+#summary A brief explanation of what MUSH softcode is and why we use Python instead.
+
+<wiki:toc max_depth="3" />
 
 = On MUX and Softcode: A brief overview =
 
 Evennia was originally created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. Although it has since grown to be adaptable to any style of MU`*` it still ships with 'MUX-like' default commands. 
 
 This document will provide a quick overview of what softcode is, why it drove us to write Evennia, and why we instead use Python.
-
-<wiki:toc max_depth="3" />
 
 Softcode is a very simple programming language that was created for in-game development on TinyMUD derivatives such as MUX, PennMUSH, TinyMUSH, and RhostMUSH. The idea is that by providing a stripped down, minimalistic language for in-game use, you can allow quick and easy building and game development to happen without having to learn C/C++. There is an added benefit of not having to have to hand out shell access to all developers, and permissions can be used to alleviate many security problems.
 
@@ -15,28 +15,27 @@ Writing and installing softcode is done through a MUD client. As is such, it is 
 == Examples of Softcode ==
 Here is a simple 'Hello World!' command:
 {{{
-&HELLO_WORLD.C me=$hello:@pemit %#=Hello World!
+@set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
 }}}
 Pasting this into a MUX/MUSH and typing 'hello' will theoretically yield 'Hello World!', assuming certain flags are not set on your player object.
 
-As is the case with Evennia, setting attributes is done via @set or with the ampersand (&) character. The Hello World example above makes use of the short-hand ampersand statement. The longer equivalent is:
+Setting attributes is done via `@set`. Softcode also allows the use of the ampersand (`&`) symbol. This shorter version looks like this:
 {{{
-@set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
+&HELLO_WORLD.C me=$hello:@pemit %#=Hello World!
 }}}
 Perhaps I want to break the Hello World into an attribute which is retrieved when emitting:
 {{{
 &HELLO_VALUE.D me=Hello World
 &HELLO_WORLD.C me=$hello:@pemit %#=[v(HELLO_VALUE.D)]
 }}}
-The v() function returns the HELLO_VALUE.D attribute on the object that the command resides (me, which is you in this case). This should yield the same output as the first example.
+The v() function returns the HELLO_VALUE.D attribute on the object that the command resides (`me`, which is yourself in this case). This should yield the same output as the first example.
 
-== Further explanations and examples ==
-If you are still curious, take a look at some external resources:
+If you are still curious about how Softcode works, take a look at some external resources:
  * http://heimsath.org/downloads/Muse/doc/
 
 == Problems with Softcode ==
 
-Softcode is excellent at what it was intended for: simple things. It is an incredible tool if used for its intended purposes. An interactive object, a room with ambiance, simple global commands, simple economies and coded systems. However, once you start to try to write something like a complex combat system or a higher end economy, you're likely to find yourself buried under a mountain of functions that span various objects and are of various length.
+Softcode is excellent at what it was intended for: simple things. It is an incredible tool if used for its intended purposes - an interactive object, a room with ambiance, simple global commands, simple economies and coded systems. However, once you start to try to write something like a complex combat system or a higher end economy, you're likely to find yourself buried under a mountain of functions that span various objects and are of various length.
 
 Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they were even seven or eight years ago, they can still stutter under the weight of the more complex systems if not designed properly.
 
