@@ -58,6 +58,8 @@ Your new `settings.py` file will just be an empty template initially. In `evenni
 
 If you would like to use something other than the default SQLite setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `settings_defaults.py` and paste them to `settings.py`, making your modifications there.
 
+_Note that the settings.py file is in fact a normal python module which imports the default settings. This means that all variables have been set to default values by the time you get to change things. So to customize a particular variable you have to copy&paste it to your settings file - and you have to do so also for variables that depend on that variable (if any), or the dependent variables will remain at the default values._
+
 Finally, enter the following command in a terminal or shell to create the database file (in the case of SQLite) and populate the database with the standard tables and values:
 
 `python manage.py syncdb`
