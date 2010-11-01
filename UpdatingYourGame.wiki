@@ -6,4 +6,19 @@ Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subv
 Assuming you've got the command line client. If you're using a graphical client, you will probably want to navigate to the `evennia` directory and either right click and find your client's update function, or use one of the menus (if applicable).
 
 == A Note on Schema Migration ==
-Presently, any changes to Evennia's database schema must be applied by you manually. For example, if we add a field to the `HelpFile` model's table, you must add that yourself. We'll keep everyone informed of what they need to add, and will have a longer term solution in place for automated migration once we move closer to stability.
+
+Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Using South is optional.
+
+Database migration becomes an issue when/if the database models of Evennia changes in an update (this should be gradually more and more rare as Evennia matures). If you already have a database, this then has to be updated to match the latest server version or you are likely to run into trouble down the line.
+
+One way to solve this is to manually add/remove the new tables or fields to your existing database (or simply reset your database if you don't have anything important in it yet). Enter South. South keeps tracks of changes in the database schema and applies those changes to your database automatically. 
+
+See the Migration section of GettingStarted to install South.
+
+In the `game` folder is a little program called `migrate.py`
+
+`python migrate.py`
+
+From its menu, choose _initialize_ the first time, to prepare your database. In the future you can then just use the _update_ option to auto-migrate eventual changes to your database.
+
+The migrate.py program works for not-too-advanced changes. For more advanced schema modifications, one has to custom-write a little code snippet (a "migration") to handle the translation. More info can be found on South's homepage.
