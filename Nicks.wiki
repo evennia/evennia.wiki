@@ -9,29 +9,37 @@ replacement names for other game entities.
 
 Nicks are not to be confused with _Aliases_. Setting an Alias on a game entity actually changes an inherent attribute on that 
 entity, and everyone in the game will be able to use that alias to address the entity thereafter. A _Nick_ on the 
-other hand is an 'alias' you yourself privately assign to that entity to be able to refer to it more easily. Only you will be able to use the nick and the 
-nicknamed entitity is not changed or notified in any way. The technique is very simple - Evennia simply scans your input looking for a defined nick and replaces it with the full, "real" name before passing it on. In the default system nicks are controlled with the simple `nick` command, but the system can be expanded for other uses too. 
+other hand, is an alternate name _you alone_ can use to refer to that entity. The 
+nicknamed entitity is not changed in any way. The principle is very simple - Evennia simply scans your input looking for a defined nick and replaces it with the full, "real" name before passing it on. In the default system nicks are controlled with the simple `nick` command, but the system can be expanded for other uses too. 
 
 Nicks come in three flavors that determine when Evennia actually tries to do the substitution.
 
- * channels/commands - this basically means that just writing the nick on the command line will convert it into its mapped equivalence. 
- * objects - this is used when referring to objects
- * players - this is used when refering to players
+ * channels/commands - replacement is attempted whenever you write anything on the command line
+ * objects - replacement is only attempted when referring an object
+ * players - replacement is only attempted when referring a player
 
-Here's how to use it in the default command set:
+Here's how to use it in the default command set (using the `nick` command):
 {{{
  > nick/obj mycar2 = The red sports car
 }}} 
-With this example, inputting _mycar2_ in commands that expects an object reference will instead automatically try to match against _The red sports car_. 
-
+With this example, substitutions will only be done specifically for commands expecting an object reference. 
 {{{
- > nick br = @create button:examples.red_button.RedButton
+ > @find mycar2 
 }}}
-Here we add ourselves a quicker way to build red buttons. In the future just writing _rb_ will be enough to execute that whole long string.
+becomes equivalent to 
+{{{
+ > @find The red sports car
+}}}
+One can also use nicks to speed up input. 
+Below we add ourselves a quicker way to build red buttons. In the future just writing _rb_ will be enough to execute that whole long string.
+{{{
+ > nick rb = @create button:examples.red_button.RedButton
+}}}
+
+Nicks could also be used as the start for building a "recog" system suitable for an RP mud. 
 {{{
  > nick/player Arnold = The myserious hooded man
 }}}
-This nick type could be the start for building a "recog" system suitable for an RP mud. 
 
 == Coding with nicks == 
 
