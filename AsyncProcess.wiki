@@ -57,9 +57,7 @@ class CmdAsync(Command):
    key = "asynccommand"
 
    def func(self):     
-
-       caller = self.caller        
-
+       
        def long_running_function():  
            #[... lots of time-consuming code  
            return final_value
