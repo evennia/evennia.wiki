@@ -1,73 +1,86 @@
 #summary Running code asynchronously
 
+= Asynchronous code =
+
 <wiki:toc max_depth="3" />
 
-_This is considered an advanced topic, probably not useful for most users_
+_This is considered an advanced topic, probably not useful for most users._
 
-= Synchronous versus Asynchronous = 
+== Synchronous versus Asynchronous ==
 
-Most code operate _synchronously_. This means that each statement in your code gets processed and finishes before the next can begin. This makes for easy to understand code. It is also a requirement in many cases - a subsequent piece of code might indeed depend on something calculated previously. 
+Most code operate _synchronously_. This means that each statement in your code gets processed and finishes before the next can begin. This makes for easy to understand code. It is also a _requirement_ in many cases - a subsequent piece of code often depend on something calculated or defined in a previous statement.
 
 Consider this piece of code: 
 {{{
-print "starting ..."
+print "before call ..."
 long_running_function()
-print "done ..."
+print "after call ..."
 }}}
-When run, this will print `"starting ..."`, after which the `long_running_function` gets to work for however long time. Once that is done, we see `"done ..."` printed out. Easy and logical to follow. Most of Evennia work in this way. Most of the time we want to make sure that commands get executed in strict order after when they where entered. 
+When run, this will print `"before call ..."`, after which the `long_running_function` gets to work for however long time. Only once that is done, the system prints `"after call ..."`. Easy and logical to follow. Most of Evennia work in this way. Most of the time we want to make sure that commands get executed in strict order after when they where entered. 
 
-The main problem is that Evennia is a multi-user server. It swiftly switches between dealing with player input in the order it is sent to it. So if one user, say, run a command containing that `long_running_function`, _all_ other players are effectively forced to wait until it finishes... hardly an ideal solution.
+The main problem is that Evennia is a multi-user server. It swiftly switches between dealing with player input in the order it is sent to it. So if one user, say, run a command containing that `long_running_function`, _all_ other players are effectively forced to wait until it finishes ... hardly an ideal solution.
 
-As mentioned, most of the time you _want_ to enforce all commands to occur in strict sequence (and on a modern computer very few commands normally take so long that it is noticed by other users). When it does matter though, you can run it _asynchronously_. This makes use of the `run_async()` function in `src/utils/utils.py`.
+Now, it should be said that on a modern computer system this is rarely an issue. Very few commands are so slow as to affect other other users. And as mentioned, most of the time you _want_ to enforce all commands to occur in strict sequence. 
+
+When delays do become noticeable and you don't care which order the command actually completes, you can run it _asynchronously_. This makes use of the `run_async()` function in `src/utils/utils.py`.
 {{{
-print "starting ..."
+print "before call ..."
 utils.run_async(long_running_function)
-print "done ..."
+print "after call ..."
 }}}
-Now, when running this you will find that the program will not wait around for `long_running_function` to finish. Infact you will see `"starting ..."` and `"done ..."` printed out right away. The function will run in the background and you (and other users) can go on as normal.  
+Now, when running this you will find that the program will not wait around for `long_running_function` to finish. Infact you will see `"before call ..."` and `"after call ..."` printed out right away. The long-running function will run in the background and you (and other users) can go on as normal.  
 
-= Customizing asynchronous operation =
+== Customizing asynchronous operation ==
 
-A complication with using asynchronous calls is what to do with the result from that call. It makes no real sense to put any lines of code after the call that tries to deal with the result from `long_running_function` above - as we saw the `"done ..."` got printed even before `long_running_function` was finished, making that line quite pointless. Instead one has to use _Callbacks_. 
+A complication with using asynchronous calls is what to do with the result from that call. It makes no real sense to put any lines of code after the call that tries to deal with the result from `long_running_function` above - as we saw the `"after call ..."` got printed even before `long_running_function` was finished, making that line quite pointless for processing any data from the function. Instead one has to use _callbacks_. 
 
 `utils.run_async` takes to optional arguments, `at_return` and `at_err`. Both of these should be function defitions. Each will be called automatically. 
- * `at_return(r)` is called when the asynchronous function (`long_running_function` above) finishes. The argument `r` will then be the return value of that function.  
- * `at_err(e)` is called if the asynchronous function fails and raises an exception `e`. This exception is passed to this function as a _Failure_ object that has a few special properties.
-
-The two callback functions work pretty much as normal, the only thing you need to know about _Failure_ instances is that in order to mimic a `try ... except` statement you would usually use 
-{{{
-def my_error(e):
-    e.trap(AttributeError, ValueError)
-    ... do stuff ...
+ * `at_return(r)` (the _callback_) is called when the asynchronous function (`long_running_function` above) finishes successfully. The argument `r` will then be the return value of that function (or `None`).  
+ {{{
+ def at_return(r):
+     print r    
 }}}
-All exceptions that are not "trapped" this way are raised normally. 
+
+ * `at_err(e)` (the _errback_) is called if the asynchronous function fails and raises an exception. This exception is passed to this function wrapped in a _Failure_ object `e`. See the Twisted Deferred documentation for more info about Failure objects.    
+ {{{
+def at_err(e):   
+    print "There was an error:", str(e)    
+}}} 
 
 An example of making an asynchronous call from inside a [Commands Command] definition:
 {{{
 from src.utils import utils
+from game.gamesrc.commands.basecommand import Command
     
-   #[... inside the command function definition]
+class CmdAsync(Command):
 
-   def long_running_function():  
-       #[... lots of time-consuming code  
-       return final_value
+   key = "asynccommand"
+
+   def func(self):     
+
+       caller = self.caller        
+
+       def long_running_function():  
+           #[... lots of time-consuming code  
+           return final_value
        
-   def at_return(r):
-       self.caller.msg("The final value is %s" % r)
+       def at_return(r):
+           self.caller.msg("The final value is %s" % r)
 
-   def at_err(e):
-       self.caller.msg("There was an error: %s" % e)
+       def at_err(e):
+           self.caller.msg("There was an error: %s" % e)
 
-   # do the async call, setting all callbacks
-   utils.run_async(long_running_function, at_return, at_err) 
+       # do the async call, setting all callbacks
+       utils.run_async(long_running_function, at_return, at_err) 
 }}}
 That's it - from here on we can forget about `long_running_function` and go on with what else need to be done. _Whenever_ it finishes, the `at_return` function will be called and the final value will pop up for us to see. If not we will see an error message. 
 
-=Assorted notes=
+== Assorted notes ==
 
 Be careful with choosing when to use asynchronous calls. It is mainly useful for large administration operations that has no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to potentially invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
 
 The very first synchronous example above is not _really_ correct in the case of Twisted, which is inherently an asynchronous server. Notably you might find that you will _not_ see the first `starting ...` text being printed out right away. Instead all texts could end up being delayed until after the long-running process finishes. So all commands will retain their relative order as expected, but they may appear with delays or in groups. 
-= Further reading =
+
+== Further reading ==
 
 Technically, `run_async` is just a very thin and simplified wrapper around a Twisted [http://twistedmatrix.com/documents/9.0.0/core/howto/defer.html Deferred] object; the wrapper sets up a separate thread and assigns a default errback also if none are supplied. If you know what you are doing there is nothing stopping you from bypassing the utility function, building a more sophisticated callback chain after your own liking. 
