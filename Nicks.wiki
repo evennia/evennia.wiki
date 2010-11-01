@@ -38,7 +38,7 @@ Below we add ourselves a quicker way to build red buttons. In the future just wr
 
 Nicks could also be used as the start for building a "recog" system suitable for an RP mud. 
 {{{
- > nick/player Arnold = The myserious hooded man
+ > nick/player Arnold = The mysterious hooded man
 }}}
 
 == Coding with nicks == 
