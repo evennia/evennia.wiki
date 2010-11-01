@@ -124,7 +124,7 @@ Database migration becomes an issue when/if the database models of Evennia chang
 One way to solve this is to manually add/remove the new tables or fields to your existing database (or simply reset your database if you don't have anything important in it yet).
 Enter South. South keeps tracks of changes in the database schema and applies those changes to your database automatically. 
 
-You can get it from http://south.aeracode.org/. Linux users can install it through their package manger of choice. 
+You can get it from http://south.aeracode.org/. Linux users can install it through their package manger of choice, easy_install, or pypm (see above notes). 
 
 For simple use, you can run the little wrapper program `migration.py` found in the `game` folder. From its menu, choose _initialize_ the first time, to prepare your database. In the future you can then just use the _update_ option to auto-migrate eventual changes to your database. 
 
