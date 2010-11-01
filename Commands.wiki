@@ -42,7 +42,7 @@ You should also implement at least two methods, `parse()` and `func()` (You coul
 
 `parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). 
 
-`func()` is called right after `perm()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
+`func()` is called right after `parse()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
 
 Finally, you should always make an informative [http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring `__doc__` string] at the top of your class. This string is dynamically read by the [HelpSystem Help system] to create the help for this command. You should decide on a way to format your help and stick to that. 
 
