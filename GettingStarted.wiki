@@ -13,16 +13,22 @@ As far as operating systems go, any system with Python support should work.
  * Linux/Unix 
  * Windows (2000, XP, Vista, Win7) 
  * Mac OSX (>=10.5 recommended) 
-Of these, only Linux/Unix and Windows XP have actually been run by devs and shown to work at this time. Let us know. 
+Of these, only Linux/Unix, Windows XP, and Windows 7 have actually been run by devs and shown to work at this time. Let us know. 
 
 You'll need the following packages and minimum versions in order to run Evennia:
- * [http://python.org/ Python] >=2.4 (2.5 or 2.6 recommended)
- * [http://djangoproject.com Django] >=1.1 (Django 1.2 or Subversion trunk highly recommended)
+ * [http://python.org/ Python] >=2.4 (2.5 or 2.6 strongly recommended; Python 3.x is NOT supported yet)
+ * [http://djangoproject.com Django] >=1.1 (Django 1.2 or Subversion trunk strongly recommended in order to run the web interface)
  * [http://twistedmatrix.com/ Twisted] >=8.0 (10.0+ recommended)
- * sqlite3 and pysqlite (if you're running the default SQLite setup - comes with most Python distros) 
+ * sqlite3 (if you're running the default Evennia database setup, based on SQLite - comes with Python v2.5+) 
  * [http://www.pythonware.com/products/pil/ PIL] >=1.1.6 (Python Imaging Library)
 Some of these packages may themselves have dependencies, see their respective pages for more info. 
-Linux package managers should usually handle all this for you. Windows users will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. It's really not very hard.
+
+
+Linux package managers should usually handle all this for you. Please prefer using your operating system's package manager when installing these dependencies.  However, if the dependencies are not readily available (for example, running some flavors of RedHat/CentOS) you can still retrieve them easily using "easy_install".  See http://packages.python.org/distribute/easy_install.html for more information.
+
+Windows users may choose to install ActivePython (www.activestate.com/activepython) instead of the stock Python (www.python.org).  If ActivePython is installed, you can use "pypm" in the same manner as the "easy_install" method above.  This GREATLY simplifies getting started on Windows.  See: http://docs.activestate.com/activepython/2.6/pypm.html Example: pypm install Django Twisted PIL South
+
+Windows users not using ActivePython will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts.
 
 _Note: You don't need to setup any web servers or make anything visible to the 'net in order to run and test out Evennia. Of course you'll probably want to do that as your game matures, but until then it works nicely to develop and play around completely in the sanctity of your local machine._ 
  
