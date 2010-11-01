@@ -1,5 +1,5 @@
 = Updating your Game =
-Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subversion. If you haven't already, see the [GettingStarted Getting Started guide] and get your installation up. You'll then want to join the [http://commits.evennia.com/ Evennia Commit Log] group. This will notify you via email whenever updates are made to the source in the Subversion repository, letting you know you need to update. When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
+Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subversion. If you haven't already, see the [GettingStarted Getting Started guide] and get your installation up. You'll then want to join the [http://groups.google.com/group/evennia-commits/ Evennia Commit Log] group. This will notify you via email whenever updates are made to the source in the Subversion repository, letting you know you need to update. When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
 
 `svn update`
 
