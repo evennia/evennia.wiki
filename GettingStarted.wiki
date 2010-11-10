@@ -60,13 +60,13 @@ Next you'll need to actually grab a copy of the source.
 
 For command-line Subversion client users (Linux/Unix and Mac), something like this will do the trick:
 
-`svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
+ `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
 
 Tortoise and other clients will need to enter the URL http://evennia.googlecode.com/svn/trunk/  and check out a copy.
 
 In the future, you just need to do
 
-`svn update`
+ `svn update`
 
 from your evennia/ directory to obtain the latest updates (or the equivalent command from your graphical client). 
 
@@ -74,7 +74,7 @@ from your evennia/ directory to obtain the latest updates (or the equivalent com
 
 From within the Evennia `game` directory (`evennia/game/`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
 
-`python manage.py`
+ `python manage.py`
 
 Your new `settings.py` file will just be an empty template initially. In `evennia/src/settings_default.py` you will find the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default SQLite3 database engine. You _never_ want to modify `settings_default.py` directly - as the server is developed, this file might be overwritten with new versions and features. 
 
@@ -84,28 +84,30 @@ _Note that the settings.py file is in fact a normal python module which imports 
 
 Finally, enter the following command in a terminal or shell to create the database file (in the case of SQLite) and populate the database with the standard tables and values:
 
-`python manage.py syncdb`
+ `python manage.py syncdb`
 
 You should be asked for a superuser username, email, and password. Make *sure* you create a superuser here when asked, this becomes your login name for the superuser account `#1` in game. After this you will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
 
 == Step 4: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` like this:
 
-`python evennia.py -i start`
+ `python evennia.py -i start`
 
-This should start the game up on port 4000 unless you changed it in `settings.py`. The `-i` means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. To shut down the server, simply press `Ctrl-C`. Running the server in interactive mode is very useful for development and debugging but is not recommended for production environments. For the latter you'll want to run it as a _daemon_ by skipping the `-i` flag:
+This should start the game up on port 4000 unless you changed it in `settings.py`. The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. To shut down the server, simply press `Ctrl-C`. 
 
-`python evennia.py start`
+Running the server in interactive mode is very useful for development and debugging but is not recommended for production environments. For the latter you'll want to run it as a _daemon_ by skipping the `-i` flag:
 
-This will start the server as a background process and start logging to a file you set in your config. To stop the server, run:
+ `python evennia.py start`
 
-`python evennia.py stop`
+This will start the server as a background process. Server messages will be logged to a file you specify in your configuration file (default is a file in `game/logs`. To stop the server daemon, run:
+
+ `python evennia.py stop`
 
 Stopping from the command line currently only works on Linux/Unix/Mac. In Windows you're better off connecting to the game and using `@shutdown`, or by killing the process manually. 
 
 == Step 5: Connecting to the server ==
 
-The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the DB. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
+The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
 
 Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
@@ -113,7 +115,7 @@ Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 = Optional: Web Interface (Via Django's built-in dev server) =
 To fire up the web interface using Django's built in development server, make sure you're in the `evennia/game` directory and type the following:
 
-`python manage.py runserver`
+ `python manage.py runserver`
 
 If all goes well, you may point your web browser at `http://localhost:8000/` and find a page waiting there for you. The admin interface is located at `http://localhost:8000/admin/` by default.
 
@@ -123,7 +125,7 @@ If all goes well, you may point your web browser at `http://localhost:8000/` and
 
 *Tip:* In the event that you want anyone aside from localhost being able to reach your dev server instance, you'll need to provide an IP address and port to the runserver command like so:
 
-`python manage.py runserver 192.168.1.5:8000`
+ `python manage.py runserver 192.168.1.5:8000`
 
 If you don't do this, the dev server will only be accessible to localhost.
 
@@ -137,6 +139,8 @@ Evennia supports database migrations using [http://south.aeracode.org/ South], a
 
 You can install South from from http://south.aeracode.org/. It is also available through the normal package distributions, easy_install, or pypm (see above notes). 
 
-For simple use, you can run the little wrapper program `migration.py` found in the `game` folder. From its menu, choose _initialize_ the first time, to prepare your database. In the future you can then just use the _update_ option to auto-migrate eventual changes to your database. 
+For simple use, you can run the little wrapper program `migration.py` found in the `game` folder. 
+ 
+ `python migration.py`
 
-The `migrate.py` program works for not-too-advanced changes. For more advanced schema modifications, one has to custom-write a little code snippet (a "migration") to handle the translation. More info can be found on South's homepage.
+From its menu, choose _initialize_ the first time, to prepare your database. In the future you can then just use the _update_ option to auto-migrate eventual changes to your database. The `migrate.py` program works for simple auto-detected changes. For more advanced schema modifications and data transferrence, one has to custom-write a little code snippet (a "migration") to handle the translation. More info can be found on South's homepage.
