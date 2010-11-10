@@ -74,6 +74,8 @@ typeclass almost as you would any normal Python
 class. You can extend it, inherit from it, and so on, mostly without caring that it is 
 infact hiding a full persistent database representation. So you can now create a typeclass-class _Flowers_ and then inherit a bunch of other typeclass-classes from that one, like _Rose_, _Tulip_, _Sunflower_ as examples. As your classes are instantiated they will each secretly carry a reference to a database model to which all data _actually_ goes. We, however, can treat the two as if they where one. 
 
+http://d.imagehost.org/0739/typeclasses1.png
+
 Let's see how it looks in an example. 
 
  # We have defined a _typeclass_ called _Rose_ in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object`, which is a grandchild of `src.typeclasses.typeclass.TypeClass`, making the rose a typeclassed object as we wanted. 
