@@ -71,7 +71,7 @@ Regardless of the setting you can always use `db` and `ndb` explicitly to get th
 
 ==What types of data can I save?==
 
-You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia uses the `pickle` module to serialize data into the database. One notable type of object that cannot be pickled are Django database objects. You can still store them though - they are instead stored and retrieved in a very efficient way using their database IDs.
+You can store virtually any form of python object or structure that can be [http://docs.python.org/library/pickle.html pickled]. Evennia uses the `pickle` module to serialize data into the database. One notable type of object that cannot be pickled are Django database objects. You can still store them though - they are instead stored and retrieved in a very efficient way using their database IDs. Note however that you won't recover any non-persistent data on the object you retrieve this way. 
 
 ==Notes==
 
