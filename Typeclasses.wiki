@@ -9,27 +9,26 @@ Several of the the main game 'entities' in Evennia, namely [Players],
 This basically means that they hide underlying database models ... 
 
 ... and that's basically all you _really_ need to know about how typeclasses work. If 
-you want more technicalities, see the next section. Until then, what you do need to know 
+you want more technicalities, see the next section, _How typeclasses actually work_. Until then, what you do need to know 
 is that all the listed game entities inherit a common interface from the typeclass
-system, properties you can always expect a typeclassed entity to have. 
+system, properties you can _always_ expect a typeclassed entity to have. 
 
-== Properties passed down to all typeclassed entities ==
+=== Properties available to all typeclassed entities (Players, Objects, Scripts)===
 
  * `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'.
  * `name` - this is an alias for `key` above. 
  * `date_created` - time stamp when this object was created.
  * `permissions` - a [Permissions permission string]
- * `dbref` - the database id (database ref) of the object.
+ * `dbref` - the database id (database ref) of the object. This is a unique integer. 
  
 There are two final properties that warrant special mention: 
  * `db` (!DataBase) - this is the interface to the [Attributes Attribute system], allowing for _persistently_ storing your own custom data on the entity (i.e. data that will survive a server restart). 
  * `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store _non-peristent_ data (i.e. data that will be lost on server restart).
 
-Each of the typeclassed entities also add their own properties in excess to those listed above. 
-Go to pages [Objects], [Scripts] or [Players] for more info.  
+Each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects], [Scripts] and [Players] respectively for more info.  
 
 
-= How the typeclass system actually works =
+= How typeclasses actually work =
 
 _You don't need to read this section to use typeclassed entities, but it's the place to go if you
 are interested in knowing how Evennia actually does things behind the scenes._
@@ -43,7 +42,7 @@ The _Typeclass_ is an almost normal Python class, and holds all the flexibility 
 This is what makes the class special:
  * It inherits from `src.typeclasses.typeclass.TypeClass`.
  * `__init__()` is reserved for various custom startup procedures (see below). So *use hook methods, not `__init__()`* to customize things. 
- * It always initiates a property `dbobj` that point to a _Database model_. 
+ * It always initiates a property `dbobj` that points to a _Database model_. 
  * It redefines python's normal `__getattribute__()` and `__set_attr__()` on itself to relay all data on itself to/from `dbobj` (i.e. to/from the database model).
  * Typeclasses specific to a particular entity (like Scripts or Players) may initialize special handlers, like in the case of  [Objects], which starts the `cmdset`- and `scripts`-handlers on itself. 
 
