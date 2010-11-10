@@ -16,26 +16,26 @@ As far as operating systems go, any system with Python support should work.
 Of these, only Linux/Unix, Windows XP, and Windows 7 have actually been run by devs and shown to work at this time. Let us know. 
 
 You'll need the following packages and minimum versions in order to run Evennia:
- * Python (http://www.python.org)
+ * *Python* (http://www.python.org)
   * Version 2.5+ strongly recommended, although 2.3 or 2.4 *may* work. 
   * The default database system SQLite3 only comes as part of Python2.5 and later. 
   * Python is available in all modern operating systems (Linux, Mac, etc). 
   * !ActivePython is recommended for Windows (www.activestate.com/activepython)
- * Twisted (http://twistedmatrix.com) 
+ * *Twisted* (http://twistedmatrix.com) 
   * Version 10.0+
   * Twisted also requires: 
-   * ZopeInterface 3.0+ (www.zope.org/Products/ZopeInterface)
+   * !ZopeInterface 3.0+ (http://www.zope.org/Products/ZopeInterface)
    * For Windows only: pywin32 (sourceforge.net/projects/pywin32)
- * Django (www.djangoproject.com)
+ * *Django* (http://www.djangoproject.com)
   * Version 1.2.1+ or latest subversion trunk highly recommended. 
-  * PIL library (www.pythonware.com/products/pil)
- * Subversion (subversion.apache.org) 
+  * PIL library (http://www.pythonware.com/products/pil)
+ * *Subversion* (http://subversion.apache.org) 
   * This is needed to download and update Evennia itself. 
 
-Optional packages
- * Apache2 (http://httpd.apache.org)
+Optional packages:
+ * *Apache2* (http://httpd.apache.org)
   * Optional. Other equivalent webservers with a Python interpreter module can also be used. Required for serving final production web interface (not needed for web development, django has a test server that's good enough for that).
- * South (http://south.aeracode.org/)
+ * *South* (http://south.aeracode.org/)
   * Version 0.6+ (0.7+ recommended)
   * Optional. Used for database migrations. 
 
