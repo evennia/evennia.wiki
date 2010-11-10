@@ -17,7 +17,7 @@ Of these, only Linux/Unix, Windows XP, and Windows 7 have actually been run by d
 
 You'll need the following packages and minimum versions in order to run Evennia:
  * *Python* (http://www.python.org)
-  * Version 2.5+ strongly recommended, although 2.3 or 2.4 *may* work. 
+  * Version 2.5+ strongly recommended, although 2.3 or 2.4 *may* work. Obs- Python3.x is not supported yet.
   * The default database system SQLite3 only comes as part of Python2.5 and later. 
   * Python is available in all modern operating systems (Linux, Mac, etc). 
   * !ActivePython is recommended for Windows (www.activestate.com/activepython)
