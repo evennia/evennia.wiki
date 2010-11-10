@@ -31,6 +31,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
   * PIL library (http://www.pythonware.com/products/pil)
  * *Subversion* (http://subversion.apache.org) 
   * This is needed to download and update Evennia itself. 
+  * Windows users can use TortoiseSVN (http://tortoisesvn.tigris.org).
 
 Optional packages:
  * *Apache2* (http://httpd.apache.org)
@@ -39,7 +40,7 @@ Optional packages:
   * Version 0.6+ (0.7+ recommended)
   * Optional. Used for database migrations. 
 
-Linux package managers should usually handle all this for you. In the case of Debian-derived systems you might have to get some packages from the "testing" distribution. If the dependencies are not readily available (for example, running some flavors of RedHat/CentOS) you can still retrieve them easily using "easy_install". See http://packages.python.org/distribute/easy_install.html for more information. 
+Linux package managers should usually handle all this for you. In the case of Debian-derived systems you might have to get some packages from the "testing" distribution. If the dependencies are not readily available (for example, running some flavors of !RedHat/CentOS) you can still retrieve them easily using "easy_install". See http://packages.python.org/distribute/easy_install.html for more information. 
 
 Windows users may choose to install ActivePython (www.activestate.com/activepython) instead of the stock Python (www.python.org).  If ActivePython is installed, you can use "pypm" in the same manner as the "easy_install" method above.  This GREATLY simplifies getting started on Windows.  See: http://docs.activestate.com/activepython/2.6/pypm.html Example: `pypm install Django Twisted PIL South`
 
