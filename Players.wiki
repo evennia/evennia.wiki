@@ -8,7 +8,7 @@ All users (in the sense of actual people) connecting to Evennia are doing so thr
 object called _Player_. The Player object has no in-game representation; rather it is 
 the out-of-character representation of the user. The Player object is what is chatting  
 on [Communications Channels]. It is also a good place to store [Permissions] to be consistent between different in-game characters, configuration
-options, account info and other things related to the user. Players are [TypeClasses TypeClassed] entities.
+options, account info and other things related to the user. Players are [Typeclasses TypeClassed] entities.
 
 ==How to create your own Player types==
 
