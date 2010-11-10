@@ -25,7 +25,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
   * Version 10.0+
   * Twisted also requires: 
    * !ZopeInterface 3.0+ (http://www.zope.org/Products/ZopeInterface)
-   * For Windows only: pywin32 (sourceforge.net/projects/pywin32)
+   * For Windows only: pywin32 (http://sourceforge.net/projects/pywin32)
  * *Django* (http://www.djangoproject.com)
   * Version 1.2.1+ or latest subversion trunk highly recommended. 
   * PIL library (http://www.pythonware.com/products/pil)
@@ -39,12 +39,9 @@ Optional packages:
   * Version 0.6+ (0.7+ recommended)
   * Optional. Used for database migrations. 
 
- 
+Linux package managers should usually handle all this for you. In the case of Debian-derived systems you might have to get some packages from the "testing" distribution. If the dependencies are not readily available (for example, running some flavors of RedHat/CentOS) you can still retrieve them easily using "easy_install". See http://packages.python.org/distribute/easy_install.html for more information. 
 
-
-Linux package managers should usually handle all this for you. Please prefer using your operating system's package manager when installing these dependencies.  However, if the dependencies are not readily available (for example, running some flavors of RedHat/CentOS) you can still retrieve them easily using "easy_install".  See http://packages.python.org/distribute/easy_install.html for more information.
-
-Windows users may choose to install ActivePython (www.activestate.com/activepython) instead of the stock Python (www.python.org).  If ActivePython is installed, you can use "pypm" in the same manner as the "easy_install" method above.  This GREATLY simplifies getting started on Windows.  See: http://docs.activestate.com/activepython/2.6/pypm.html Example: pypm install Django Twisted PIL South
+Windows users may choose to install ActivePython (www.activestate.com/activepython) instead of the stock Python (www.python.org).  If ActivePython is installed, you can use "pypm" in the same manner as the "easy_install" method above.  This GREATLY simplifies getting started on Windows.  See: http://docs.activestate.com/activepython/2.6/pypm.html Example: `pypm install Django Twisted PIL South`
 
 Windows users not using ActivePython will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts.
 
