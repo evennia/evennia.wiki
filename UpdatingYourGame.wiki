@@ -1,7 +1,7 @@
 = Updating your Game =
-Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subversion. If you haven't already, see the [GettingStarted Getting Started guide] and get your installation up. You'll then want to join the [http://groups.google.com/group/evennia-commits/ Evennia Commit Log] group. This will notify you via email whenever updates are made to the source in the Subversion repository, letting you know you need to update. When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
+Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subversion. If you haven't already, see the [GettingStarted Getting Started guide] and get your installation up. You'll then want to join the [http://groups.google.com/group/evennia-commits/ Evennia Commit Log] group. This will notify you via email whenever updates are made to the source in the Subversion repository, letting you know you need to update. You can also subscribe to the RSS feed or check up on the feeds from http://www.evennia.com. When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
 
-`svn update`
+ `svn update`
 
 Assuming you've got the command line client. If you're using a graphical client, you will probably want to navigate to the `evennia` directory and either right click and find your client's update function, or use one of the menus (if applicable).
 
@@ -15,9 +15,9 @@ One way to solve this is to manually add/remove the new tables or fields to your
 
 See correct section of GettingStarted on how to install South.
 
-In the `game` folder is a little program called `migrate.py`:
+In the `game` folder is a little program called `migrate.py`. Run that: 
 
-`python migrate.py`
+ `python migrate.py`
 
 From its menu, choose _initialize_ the first time to prepare your database. In the future you just use the _update_ option to auto-migrate eventual changes to your database.
 
