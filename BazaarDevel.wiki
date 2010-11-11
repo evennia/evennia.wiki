@@ -1,6 +1,8 @@
 #summary Using Bazaar version control for coding
 
-= Setting up a coding environment with version control=
+= Setting up a solo coding environment with version control=
+
+_This page deals with working as a lone coder. See also how to use version control to collaborate with many people on a game [StaffVersionControl here]._
 
 Version control software allows you to easily backtrack changes to your code, help to share your development efforts and more. Even if you are not contributing to Evennia itself, but is "just" developing your own game using Evennia, having a version control system in place is a good idea. If you want more info, start with the wikipedia article about it [http://en.wikipedia.org/wiki/Version_control here]. Note that this page deals with commands in the Linux operating system. Details may vary for other systems. 
 
