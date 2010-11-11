@@ -71,7 +71,7 @@ You could have one branch for all builders (so they could collaborate amongst th
 
  `bzr init peter-builds`
 
-You could for example copy example files / builder instructions etc in there as needed:
+You could for example copy example files / builder instructions etc in there as needed (`cp` is a Linux/Unix command, use whatever method is suitable in your OS):
  
  `cp instructions.txt anna-builds`
 
