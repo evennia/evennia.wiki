@@ -2,7 +2,7 @@
 
 = Using Version Control to code a game=
 
-_TODO: This page does not yet deal much with the specifics of access control and protocols used when allowing access to a remove repository. The examples also lack testing _
+_TODO: This page does not yet deal much with the specifics of access control and protocols used when allowing access to a remove repository. The example commands also lack proper testing!_
 
 <wiki:toc max_depth="3" />
 
@@ -35,17 +35,17 @@ The absolutely easiest way is to have them use Bazaar to simply branch your `eve
 
 Then they branch normally, but over the net:
 
- `bzr branch sftp://URL.TO.evennia-mygame`
+ `bzr branch sftp://url.to.your.computer/evennia-mygame myworkcopy`
 
 (This example uses sftp, but which protocol is used need to be setup and agreed on. You also need to check so you don't have a firewall blocking that protocol. The [http://doc.bazaar.canonical.com/bzr.2.2/en/user-guide/branching_a_project.html Bazaar branching manual] gives a lot more info.)
 
-This will create their very own copy of the branch, which they can work on as if it was their own. They can commit changes to it etc without affecting you. To keep their branches up-to-date against your branch they need to do a _pull_:
+This will create their very own copy of the branch named `myworkcopy`, which they can work on as if it was their own. They can commit changes to it etc without affecting you. To keep their branches up-to-date against your branch they need to do a _pull_:
 
- `bzr pull sftp://URL.TO.evennia-mygame`
+ `bzr pull sftp://url.to.your.computer/evennia-mygame`
 
 When they are ready to merge back their changes into your branch, they need to do a _push_:
 
- `bzr push sftp://URL.TO.evennia-mygame`
+ `bzr push sftp://url.to.your.computer/evennia-mygame`
 
 
 ===SVN-like checkout ===
@@ -55,7 +55,7 @@ Another variant is to make a separate branch for your development effort, and ma
 
  `bzr branch evennia-mygame evennia-share`
 
-So far this is the same as `evennia-mygame` But with the _bind_ command you make this branch act as a centralized, SVN-like repository:
+So far this is the same as `evennia-mygame`. With the _bind_ command you make this branch act as a centralized, SVN-like repository:
 
  `bzr bind evennia-share`
 
