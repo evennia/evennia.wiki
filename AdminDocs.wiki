@@ -6,6 +6,7 @@ The following pages are aimed at game administrators. These are defined as the h
  * [ChoosingAnSQLServer Choosing an SQL Server]
  * [GettingStarted Getting Started - Installing Evennia]
  * [UpdatingYourGame Keeping your game up to date]
+ * [StaffVersionControl Collaborate with others using version control]
  * [ApacheConfig Apache Configuration]
  * [TextEncodings Text encodings] used when connecting to Evennia 
  * (TODO) [IMC2 IMC2 - What it is and how to set it up]
