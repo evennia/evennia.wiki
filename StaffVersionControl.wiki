@@ -1,6 +1,6 @@
-#summary Using Version control software to collaboratively develop a game
+#summary Collaborative development using version control software
 
-= Using Version Control to code a game=
+= Using Version Control to collaboratively manage and develop a game=
 
 _TODO: This page does not yet deal much with the specifics of access control and protocols used when allowing access to a remove repository. The example commands also lack proper testing!_
 
@@ -10,14 +10,11 @@ Using modern [http://en.wikipedia.org/wiki/Version_control version control softw
 
 Evennia uses version control in the form of the program Subversion (SVN) to manage the entire project. It allows multiple coders to contribute without getting in each other's way. The same mechanic would work just as well on the next level - with several people collaborating to build and code a MUD. 
 
-This example uses the Python-based [http://bazaar.canonical.com/en/ Bazaar] version control system to manage your MUD project. There are many other options though, notably _GIT_ or _Mercurial_ should you prefer those.
+This page uses the Python-based [http://bazaar.canonical.com/en/ Bazaar] version control system as an example of how to manage your MUD project. There are many other options though, notably _GIT_ or _Mercurial_ are worth checking out if Bazaar is not your thing. We use Bazaar's command-line interface, but Bazaar also has a full graphical GUI called _Bazaar Explorer_ that might make it easier for newbies to get their head around the concept of version control. We also cannot go into much detail here, please refer to the very good Bazaar manuals for more help. 
 
-This page uses Bazaar's command-line interface, but Bazaar also has a full graphical GUI called _Bazaar Explorer_ that might make it easier for newbies to get their head around the concept of version control. 
+==Premise==
 
-
-==Set up==
-
-Let's say you are the admin/owner of this new MUD initiative, based on Evennia. The whole project will primarily be hosted on your computer. You have a friend or two with coding skills that will help you implement the game. You also have a few Builders - apart from building through their MUD clients, you also want them to be able to submit build-batchfiles, objects maybe other code snippets without giving them full access to your custom-coded game source. 
+Let's say you are the admin/owner of a new MUD initiative, based on Evennia. The whole project will primarily be hosted on your computer. You are doing this with a few good friends that will help you implement the actual game system. You also have a few Builders/Coders of varying skill to help with creating the game world. Apart from building through their MUD clients, you also want them to be able to submit build-batchfiles, small code snippets, custom typeclasses and scripts -- without giving them full access to your custom-coded game source. 
 
 First you need to set up a [BazaarDevel development environment for a single developer]. That link will also teach you the basics of using Bazaar. Return here when you are done.
 
