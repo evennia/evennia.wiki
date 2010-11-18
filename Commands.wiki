@@ -25,9 +25,9 @@ the class `Command` in `game/gamesrc/commands/basecommand.py`. You define a new 
 
 Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`. After the system having successfully found out that there is really a command named `look`, it chugs the command class out of storage and instantiates a new instance of it. After some more checks it then assigns it the following properties:
  * `caller` - a reference to the object executing the command - this is _!BigGuy_, not _Bob_! The command system always deals with things on the character level. If you want to do something to the player in your command, do so through `caller.player`.
- * `cmdstring` - the matched key for the command. This would be `look` in our example.
+ * `cmdstring` - the matched key for the command. This would be "`look`" in our example.
  * `args` - these are all the rest of the string, except the command name. So if the string entered was `look here`, `args` would be simply "`here`".  
- * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller (look at the [Objects Red Button] for an example), but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_, which means that `obj` will point to !BigGuy.  Otherwise `obj` could be any interactive object with commands defined on it. A few examples would be a `box` object that allows you to `open` it, or the before mentioned `red button` that you can `push`.
+ * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_ - so `obj` will point to !BigGuy.  Otherwise `obj` could be any interactive object with commands defined on it. A few examples would be a `box` object that allows you to "`open`" it, or a [https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py red button] that you can "`push`".
  * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system]. 
  
 === Defining your own command classes ===
