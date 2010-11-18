@@ -149,6 +149,8 @@ in the header of `src/commands/cmdset.py`.
 The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. 
 For more advanced use of commands you do need to learn to use scripts too. 
 
+_Note: Currently, when creating a new !CmdSet class or adding new commands to an existing class definition, you need to restart the server to update objects (just giving the `@reload` command is not enough)._ 
+
 == System commands, channels and exits ==
 
 _This is a more complex topic. Skip it if you are just learning about commands._
@@ -216,7 +218,7 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
   * Sets of Dynamically created _System commands_ representing [Objects Exits] in caller's current location. 
  # All the !CmdSets are _merged_ into one combined !CmdSet according to each set's merge rules. 
  # All the commands of the merge sets are now matched against the command candidates supplied by Evennia's command interpreter. 
- # If a command in the merged set matches has a key (or alias) that match one of the command candidates, the correct command class is plucked out of storage and instantiated. As part of this check, it is also made sure that the caller actually has access to the command by use of the command's `has_perm()` method. If not, it is not considered as a suitable match. 
+ # If a command in the merged set has a key (or alias) that match one of the command candidates, the correct command class is plucked out of storage and instantiated. As part of this check, it is also made sure that the caller actually has access to the command by use of the command's `perm()` method. If not, it is not considered as a suitable match. 
  # If the command is tagged as a _System command_, it is branched off and run separately, either launching a user-supplied system command or Evennia's default.
  # The new command instance gets assigned several useful variables unique to this particular command call.
  # `parse()` is called on the command object. This is is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string int a form useful for the next function:
