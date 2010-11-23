@@ -13,13 +13,17 @@ The default commands coming with Evennia are 'MUX-like' in that they
 support things like switches, syntax with the '=' symbol etc, but
 there is nothing that prevents you from implementing a completely
 different command scheme for your game. You can find the default
-commands in `game/gamesrc/commands/default`, they make for a good
-base to build from when defining your own commands.
+commands in `src/commands/default`. You should not edit these directly - they will be updated by the Evennia team as new features are added. Rather you should look to them for inspiration and inherit your own designs from them. 
 
 == Defining your own commands ==
 
-All commands are implemented as normal Python classes and inherit from
-the class `Command` in `game/gamesrc/commands/basecommand.py`. You define a new command by defining a few global properties on this class, and overload one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
+There are two components to having a command running - the _Command_ class, and the _Command Set_ you want to store that command in. A command set can contain any number of commands, and one command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character (you can also store command sets on normal objects).
+
+All commands are implemented as normal Python classes and should usually inherit from
+the class `Command` in `game/gamesrc/commands/basecommand.py` (this is a convenent shortcut to the base class in `src/commands/commands`). You define a new command by defining a few global properties on this class, and overload one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
+
+A command set (cmdset) is also just a normal Python class. It inherits from `src.commands.cmdset.CmdSet`, or from one of the helper classes in `gamesrc/commands`. You simply import and add instances of commands to this class to populate your set. See below for more detailed info about cmdsets. 
+
 
 === Properties assigned to the command instance at run-time ===
 
