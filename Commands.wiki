@@ -15,15 +15,15 @@ there is nothing that prevents you from implementing a completely
 different command scheme for your game. You can find the default
 commands in `src/commands/default`. You should not edit these directly - they will be updated by the Evennia team as new features are added. Rather you should look to them for inspiration and inherit your own designs from them. 
 
-== Defining your own commands ==
+There are two components to having a command running - the _Command_ class and the _Command Set_ (cmdset) you want to store that command in. 
 
-There are two components to having a command running - the _Command_ class, and the _Command Set_ you want to store that command in. A command set can contain any number of commands, and one command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character (you can also store command sets on normal objects).
+A Command class contains all the functioning code for what a command does - for example, a _look_ command would contain code for describing the contents of a room. 
 
-All commands are implemented as normal Python classes and should usually inherit from
-the class `Command` in `game/gamesrc/commands/basecommand.py` (this is a convenent shortcut to the base class in `src/commands/commands`). You define a new command by defining a few global properties on this class, and overload one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
+A Command Set holds any number of Command class instances, and one Command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character (you can also store command sets on normal objects).
 
-A command set (cmdset) is also just a normal Python class. It inherits from `src.commands.cmdset.CmdSet`, or from one of the helper classes in `gamesrc/commands`. You simply import and add instances of commands to this class to populate your set. See below for more detailed info about cmdsets. 
+== Command ==
 
+All commands are implemented as normal Python classes inheriting from the base `Command` class `src/commands/commands.Command`. You define a new command by defining a few global properties on this inherited class, and overload one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
 
 === Properties assigned to the command instance at run-time ===
 
@@ -104,20 +104,18 @@ it yet. To tell it we have to add it to a `CmdSet`.
 
 == !CmdSets ==
 
-All commands in Evennia are always grouped together into `CmdSet`s
-(command sets). A particular command class definition can be part of any
-number of different `CmdSet`s. `CmdSet`s are stored on objects, including 
-player characters. When a user issues a command, all the command sets 
-available (this might also include `CmdSet`s on objects in the same location)
+All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular Command class definition can be part of any
+number of different !CmdSets. !CmdSets are stored on game [Objects objects], such as player characters. When a user issues a command, all the command sets 
+available (this might also include !CmdSets on other objects in the same location)
 are added up and searched to see if there is a command matching that of the 
 user supplied. 
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
-You can find it defined in `game/gamesrc/commands/default/cmdset_default.py`.
+You can find it defined in `src/commands/default/cmdset_default.py`.
 
-A `CmdSet` is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent. The `CmdSet` class only need to
+A !CmdSet is, as most things in Evennia, defined as a Python class
+inheriting from the correct parent. The !CmdSet class only needs to
 define one method, called `at_cmdset_creation()`.
 {{{
 from src.commands.cmdset import CmdSet
@@ -134,7 +132,7 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand3())       
 }}}
 
-`CmdSet`s have the special ability that they can be merged together
+!CmdSets have the special ability that they can be merged together
 into a new, temporary set. Which of the ingoing commands end up in the
 merged set is defined by the _merge rule_ and the relative
 _priorities_ of the two sets. Why can this be useful? An example would
@@ -169,7 +167,7 @@ command is defined in the same way as other commands, except that their
 name (key) must be set to one reserved by the engine (the names are defined at
 the top of `src/commands/cmdhandler.py`). You can find (unused)
 implementations of the system commands in 
-`game/gamesrc/commands/default/system_commands.py`. Since these are not 
+`src/commands/default/system_commands.py`. Since these are not 
 (by default) included in any `CmdSet` they are not actually used, they are 
 just there for show. When the special situation occurs, Evennia will look
 through all valid `CmdSet`s for your custom system command. Only if it 
@@ -208,6 +206,96 @@ as channels, namely by dynamically creating 'commands' for each valid
 exit, named the same as the exits. These commands are searched along with
 all other commands to find the best match. To customize the behaviour,
 create a command with the name from `cmdhandler.CMD_EXIT`.
+
+== Adding a new command - a step by step guide ==
+
+You have just downloaded Evennia and wants to try to add a new command to use. This is the way to do it. 
+
+ # In `game/gamesrc/commands`, create a new module. Name it, say, `mycommand.py`.
+ # Import `game.gamesrc.commands.basecommands.MuxCommand` (this is a convenient shortcut so you don't have to import from src/ directly). The MuxCommand parent parses the input for you, giving you stuff like /switches, the syntax using '=' etc).
+ # Create a new class in `mycommand` that inherits from MuxCommand
+ # Set the class variable `key` to the name to call your command with, say `mycommand`.
+ # Define a class method `func()` that does stuff. 
+ # Give your class a useful __doc__ string, this acts as the help entry for the command.
+Your command definition is now ready. Here's an example of how it could look: 
+{{{
+from game.gamesrc.commands.baecommand import MuxCommand
+
+class MyCommand(MuxCommand):
+    """
+    Simple command example
+
+    Usage: 
+      mycommand <text>
+
+    This command simple echoes text back to the caller.
+    (this string is also the help text for the command)
+    """
+
+    key = "mycommand"
+
+    def func(self):
+        "This actually does things"
+ 
+        if not self.args:
+            self.caller.msg("You didn't enter anything!")           
+        else:
+            self.caller.msg("You gave the string: '%s'" % self.args)        
+}}}
+
+Next we want to make this command avaiable to us. There are many ways to do this, but all of them involves putting this command in a Command Set. First, let's try the more involved way. 
+
+ # Create a new cmdset class. Put it in a new module `gamesrc/commands/mycmdset.py`. 
+ # Create a class that inherits from `game.gamesrc.commands.basecmdset.CmdSet`. 
+ # (Optionally) set a key to name your command set.
+ # Add a method `at_cmdset_creation()` and use the `self.add()` method to add your command to the command set. 
+This is what we have now:
+{{{
+from game.gamesrc.commands import mycommand
+from game.gamesrc.commands.basecmdset import CmdSet
+
+class MyCmdSet(CmdSet):
+    
+    key = "MyCmdSet"
+
+    def at_cmdset_creation(self):
+        self.add(mycommand.MyCommand)
+}}}
+
+This new command set could of course contain any number of commands. We will now temporarily _merge_ this command set to your current set. This is a convenient way to test cmdsets without messing with your default setup - if you reset those extra comands will be gone again. 
+
+Log into your game and add the cmdset to yourself like this: 
+
+ `@py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')`
+
+There, you should now be able to run the `mycommand` command. This is infact exactly how [Scripts scripts] go about adding cmdsets "permanently" to objects - all they do is perform something like that command every time the server starts up!
+
+
+You don't have to learn scripting to add your command permanently though. Instead of manually appending your custom cmdset you can choose to extend the default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
+
+The default command set is found in `src/commands/default/cmdset_default.py` but there is already a shortcut to it in `gamesrc/commands/basecmdset.py` called `DefaultCmdSet`. Add your command to the end of the `DefaultSet` class and you will in fact append it to the existing command set. 
+{{{
+
+from game.gamesrc.commands import mycommand
+
+class DefaultSet(BaseDefaultSet):
+    
+    key = DefaultMUX
+
+    def at_cmdset_creation(self):
+
+        # this first adds all default commands
+        super(DefaultSet, self).at_cmdset_creation()
+
+        # all commands added after this point will extend or 
+        # overwrite the default commands.
+       
+        self.add(mycommand.MyCommand())
+}}}
+
+You need to restart your server when adding new commands to an existing cmdset like this, or the new command will only be available for new characters. 
+
+_Also, note that if you change your default cmdset (in `settings.CMDSET_DEFAULT`), existing objects will *not* know of this (they only gets assigned their cmdset once, when they are first created). The `@typeclass` command with the /force switch, forces objects to re-initialize their cmdsets._
 
 == How commands actually work ==
 
