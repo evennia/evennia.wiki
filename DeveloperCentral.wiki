@@ -32,7 +32,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [BazaarDevel Setting up a Bazaar environment for coding]
  * [ExecutePythonCode Running and Testing Python code from inside the game]
- * [UnitTesting Unit testing suite]
+ * [UnitTesting Running and writing unit tests for Evennia]
  * [RemovingColour Removing Colour from your game - redefining typeclass methods]
  * [AsyncProcess Running processes asynchronously]
 
