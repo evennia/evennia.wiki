@@ -212,14 +212,14 @@ create a command with the name from `cmdhandler.CMD_EXIT`.
 You have just downloaded Evennia and wants to try to add a new command to use. This is the way to do it. 
 
  # In `game/gamesrc/commands`, create a new module. Name it, say, `mycommand.py`.
- # Import `game.gamesrc.commands.basecommands.MuxCommand` (this is a convenient shortcut so you don't have to import from src/ directly). The MuxCommand parent parses the input for you, giving you stuff like /switches, the syntax using '=' etc).
- # Create a new class in `mycommand` that inherits from MuxCommand
+ # Import `game.gamesrc.commands.basecommands.MuxCommand` (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
+ # Create a new class in `mycommand` that inherits from `MuxCommand`.
  # Set the class variable `key` to the name to call your command with, say `mycommand`.
  # Define a class method `func()` that does stuff. 
  # Give your class a useful __doc__ string, this acts as the help entry for the command.
 Your command definition is now ready. Here's an example of how it could look: 
 {{{
-from game.gamesrc.commands.baecommand import MuxCommand
+from game.gamesrc.commands.basecommand import MuxCommand
 
 class MyCommand(MuxCommand):
     """
@@ -268,8 +268,7 @@ Log into your game and add the cmdset to yourself like this:
 
  `@py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')`
 
-There, you should now be able to run the `mycommand` command. This is infact exactly how [Scripts scripts] go about adding cmdsets "permanently" to objects - all they do is perform something like that command every time the server starts up!
-
+There, you should now be able to run the `mycommand` command. This is infact exactly how the `add_cmdset` [Scripts script] go about adding cmdsets "permanently" to objects - all the script does is automatically running the above command on the object every time the server starts up!
 
 You don't have to learn scripting to add your command permanently though. Instead of manually appending your custom cmdset you can choose to extend the default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
 
