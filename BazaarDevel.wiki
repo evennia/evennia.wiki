@@ -12,11 +12,11 @@ Version control software allows you to easily backtrack changes to your code, he
 
 Evennia itself uses the _Subversion_ (SVN)version control system. This relatively old version control system lacks some of the more modern features of later systems, but is universally recognized and easy to use. Just because we use SVN centrally does not mean that you have to use it when working with Evennia on your local machine however. 
 
-[http://bazaar.canonical.com Bazaar] (bzr) is a version control system written entirely in Python. It's a more modern system than SVN and is generally easy to use, also for newbies (other commonly seen systems similar to Bazaar are GIT and Mercurial). We won't go into the details of what makes Bazaar different from SVN, there are many texts about this on the internet. What is important though is that Bazaar interfaces very well with SVN, by use of a plugin called, _bzr-svn_.
+[http://bazaar.canonical.com Bazaar] (bzr) is a version control system written entirely in Python. It's available for all major platforms. It's a more modern system than SVN and is generally easy to use, also for newbies (other commonly seen systems similar to Bazaar are GIT and Mercurial). We won't go into the details of what makes Bazaar different from SVN, there are many texts about this on the internet. What is important though is that Bazaar interfaces very well with SVN, by use of a plugin called, _bzr-svn_.
 
 ==Prerequisites==
 
-Bazaar and bzr-svn are both available from the normal Linux package managers. Install those first, then give the command `bzr` in a terminal to make sure it's available.
+Bazaar and bzr-svn are both available from the normal Linux package managers (see the homepage for how to download for other systems). Install those first, then give the command `bzr` in a terminal to make sure it's available.
 
 First, identify to bazaar by giving the command `bzr whoami name <email>`
 
