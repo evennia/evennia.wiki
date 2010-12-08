@@ -35,7 +35,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
 
 Optional packages:
  * *Apache2* (http://httpd.apache.org)
-  * Optional. Other equivalent webservers with a Python interpreter module can also be used. Required for serving final production web interface (not needed for web development, django has a test server that's good enough for that).
+  * Optional. Other equivalent web servers with a Python interpreter module can also be used. Most likely you'll not need to bother with this since Evennia can run its own threaded web server based on Twisted. 
  * *South* (http://south.aeracode.org/)
   * Version 0.7+
   * Optional. Used for database migrations. 
@@ -112,26 +112,17 @@ The Evennia server is now up and running. You should now be able to login with a
 Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
 
-= Optional: Web Interface (Via Django's built-in dev server) =
-To fire up the web interface using Django's built in development server, make sure you're in the `evennia/game` directory and type the following:
+= Web Interface =
 
- `python manage.py runserver`
+If the defaults are not changed, Evennia will start its own Twisted-based web server on port 8000. You will see it listed at startup. If all goes well, you may henceforth point  your web browser to `http://localhost:8000/` and find a webpage waiting. The _admin interface_ allows you to edit the game database online. You can get to it from a page link or at `http://localhost:8000/admin/`.
 
-If all goes well, you may point your web browser at `http://localhost:8000/` and find a page waiting there for you. The admin interface is located at `http://localhost:8000/admin/` by default.
+The Evennia web server also offers a basic ajax web client intended to be modified for your specific needs. This allows users to connect to your game through their normal web browsers instead of relying on a custom MUD client. You can find it at `http://localhost:8000/webclient`. 
 
-*Warning:* It is a *very* bad idea to use the development server in a production environment. It is insecure, slow, and will buckle under load. This really is only for testing and development.
-
-*Please note* that current versions of Evennia are built for Django 1.2 (not Django 1.1 or earlier).  Django 1.2 will run "out of the box", but you will most likely get errors if trying to use the web interface with Django 1.1.  The rest of the core system will work just fine, but not the web interface.  We strongly recommend you upgrade to Django 1.2 or later in order to have the best web interface experience.
-
-*Tip:* In the event that you want anyone aside from localhost being able to reach your dev server instance, you'll need to provide an IP address and port to the runserver command like so:
-
- `python manage.py runserver 192.168.1.5:8000`
-
-If you don't do this, the dev server will only be accessible to localhost.
+You can turn off some or all web features through your settings file.
 
 == Optional: Web Interface (Via Apache) ==
 
-Once your game has entered production, you will want to serve your web presence via a full-fledged web server such as Apache. See our [ApacheConfig Apache Configuration] page for details on how to do this.
+If you really, _really_ want a separate web server solution once your game has entered production, you can get that too, for example by using a third-party web server such as Apache. See our [ApacheConfig Apache Configuration] page for details on how to set it up. The default ajax client is not guaranteed to work out of the box with this solution.
 
 = Optional: Database migrations with South =
 
