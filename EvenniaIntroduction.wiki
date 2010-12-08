@@ -25,8 +25,7 @@ but we had to pick some default to go with (see [SoftCode this] for
 more about our original motivations). 
 
 Using Python, Django and Twisted as a foundation means that web
-integration is made easy. There is already a default django website shipping
-with Evennia, more elaborate web features is in the works. 
+integration is made easy. There is already a default django website as well as an ajax web client shipping with Evennia, more web features are in the works. 
 
 =What you need to know to work with Evennia=
 
