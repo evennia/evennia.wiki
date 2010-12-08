@@ -52,10 +52,10 @@ First we make sure our copy of Evennia is up-to-date. Go to `evennia-trunk`
 Bazaar goes online and gets the latest Evennia revision from the central repository, merging it automatically into the branch. 
 
 So `evennia-trunk` is now up-to-date. Go to `evennia-mygame`.
-
+  
  `bzr merge ../evennia-trunk`
 
-The changes in `evennia-trunk` are pulled in and merged with `evennia-mygame`. You now hack away in `evennia-mygame`. Maybe you define new commands, fix bugs, create batchfiles or what have you. If you create any new files, you must tell Bazaar to handle them too, using the `add` command:
+The changes in `evennia-trunk` are pulled in and merged with `evennia-mygame`. You can now continue to hack away in `evennia-mygame`. Maybe you define new commands, fix bugs, create batchfiles or what have you. If you create any new files, you must tell Bazaar to handle them too, using the `add` command:
 
  `bzr add <filenames>`
 
@@ -73,17 +73,21 @@ This will open a text editor where you can add a message detailing your changes.
 
  `bzr commit -m "This should fix the bug Sarah talked about."`
 
-You can view the full log of changes with
+If you did changes that you wish you hadn't, you can easily get rid of everything since your latest commit:
+
+ `bzr revert`
+
+You can view the full log of committed changes with
 
  `bzr log`
 
-See the Bazaar manuals for learning more about useful day-to-day commands, and special things such as dealing with text collisions etc. 
+See the Bazaar manuals for learning more about useful day-to-day commands, and special situations such as dealing with text collisions etc. 
 
 ===Evennia Contributor===
 
 If you are an Evennia contributor, you can also have use of the Bazaar setup above. The only difference is that you then also have commit permission to the Evennia main repository.
 
-You can have any number of work branches in your `evennia` folder. Let's say your work branch for fixing Evennia bugs and features is `evennia-work`. You update and work with this the same way as `evennia-game` above. 
+You can have any number of work branches in your `evennia` folder. Let's say your work branch for fixing Evennia bugs and features is `evennia-work`. You update and work with this the same way as `evennia-mygame` above. 
 
 After having committed your latest changes, move to the `evennia-trunk` folder.
 
