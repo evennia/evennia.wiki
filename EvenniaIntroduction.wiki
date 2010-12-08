@@ -74,5 +74,4 @@ redefining how commands, players or channels themselves work - Evennia
 allows for tremendeous freedom to create the game of your dreams and since the system
 relies on importing normal Python modules, there are few limits to what you can accomplish.
 
-... If you _also_ happen to know some web programming, making Evennia playable from a
-web browser might also be in relatively easy reach due to our Django foundations ... 
+If you _also_ happen to know some web programming (HTML, CSS, Javascript) there is also a web presence (a website and an mud web client) to play around with ...
