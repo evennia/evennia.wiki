@@ -1,13 +1,17 @@
 *Navigation*
 
  * [Index]
+ 
+ * [EvenniaIntroduction Introduction to Evennia]
  * [GettingStarted Getting Started]
  * [HowToGetAndGiveHelp Get and Give Help] 
- * [http://groups.google.com/group/evennia Community]
+
+ * [Links]
 
 *Sections*
 
  * [AdminDocs Administrative Docs]
  * [BuilderDocs Builder Docs]
  * [DeveloperCentral Developer Central]
- * [Links External links]
+
+ 
