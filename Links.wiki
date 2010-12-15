@@ -1,0 +1,31 @@
+#summary External links
+
+=External links and resources=
+
+This is a list of resources that may be useful for Evennia users and developers.
+
+== Evennia links ==
+ * [http://www.evennia.com Evennia's main homepage] (RSS feeds to updates)
+ * [http://www.evennia.com/discussions Evennia forums]
+ * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
+ * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
+ * [http://groups.google.com/group/evennia Evennia mailing list] (better web interface can be found from the portal)
+
+== Frameworks ==
+ * [http://www.djangoproject.com/ Django's homepage]
+  * [http://docs.djangoproject.com/en Documentation]
+  * [http://code.djangoproject.com/ Code]
+ * [http://twistedmatrix.com/ Twisted homepage]
+  * [http://twistedmatrix.com/documents/current/core/howto/index.html Documentation]
+  * [http://twistedmatrix.com/trac/browser Code]
+
+== Tools ==
+ * [http://svnbook.red-bean.com/ Subversion Manual]
+ * [http://www.stack.nl/~dimitri/doxygen/ Doxygen] (build auto-docs)
+
+== Python Info ==
+ * [http://www.python.org/ Python Website]
+   * [http://www.python.org/doc/ Documentation]
+   * [http://docs.python.org/tut/tut.html Tutorial]
+   * [http://docs.python.org/lib/lib.html Library Reference]
+   * [http://docs.python.org/ref/ref.html Language Reference]
