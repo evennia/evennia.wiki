@@ -1,18 +1,13 @@
 = Developer Central =
-This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Evennia development is still in its early stages, but everyone is welcome to help out with a number of different tasks. If you have any questions, please feel free to ask them in the [http://www.evennia.com/discussions Forum/Discussion Group].
+This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Evennia development is still in its early stages, but everyone is welcome to help out with a number of different tasks. If you have any questions, please feel free to ask them in the [http://www.evennia.com/discussions Forum/Discussion Group]. Bugs should be reported to the [http://code.google.com/p/evennia/issues/list Issue tracker]. You can find more links to Evennia resources from the [Links External links] page.
 
-== Evennia important Links ==
-
- * [http://www.evennia.com Evennia's main homepage] (RSS feeds to updates)
- * [http://www.evennia.com/discussions Evennia forums]
- * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
- * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
-
-== Evennia introduction ==
+== Evennia development introduction and policies ==
  
- * [EvenniaIntroduction Evennia philosophy and policy]
+ * [EvenniaIntroduction Evennia philosophy and policy] 
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
+ * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
+ * [BazaarDevel Setting up a Bazaar environment for coding]
  
 == Evennia Component Documentation ==
 
@@ -29,30 +24,14 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Nicks]
 
 == Programming Evennia ==
- * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
- * [BazaarDevel Setting up a Bazaar environment for coding]
- * [ExecutePythonCode Running and Testing Python code from inside the game]
+
+ * [ExecutePythonCode Running and Testing Python code from inside the game]  
  * [UnitTesting Running and writing unit tests for Evennia]
  * [RemovingColour Removing Colour from your game - redefining typeclass methods]
  * [AsyncProcess Running processes asynchronously]
 
-==  Developer brainstorms and whitepages == 
-_In this section, contributors may suggest, discuss and plan out new features and ideas._
+==  Work in Progress - Developer brainstorms and whitepages == 
+_In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
  * [WorkshopDefaultGame Basic game system implementation]
  * [Workshop Rtclient protocol]
  * [EvenniaDevel Summary of changes] of latest version vs old Evennia (pre aug2010)
-
-== Framework Documentation ==
- * [http://www.djangoproject.com/ Django]
- * [http://twistedmatrix.com/ Twisted]
-
-== Tools ==
- * [http://svnbook.red-bean.com/ Subversion Manual]
- * [http://www.stack.nl/~dimitri/doxygen/ Doxygen] (build auto-docs)
-
-== Python Info ==
- * [http://www.python.org/ Python Website]
-   * [http://www.python.org/doc/ Documentation]
-   * [http://docs.python.org/tut/tut.html Tutorial]
-   * [http://docs.python.org/lib/lib.html Library Reference]
-   * [http://docs.python.org/ref/ref.html Language Reference]
