@@ -2,12 +2,14 @@
 
 = Screenshot = 
 
-It is of course rather pointless to take screenshots of a server for creating online text games. But to our defense Evennia _is_ rather flashy compared to most text games since a web interface is also shipped with it out of the box (_besides this gives us somewhere to point when newcomers claim they "need to see a screenshot before deciding to install anything" ..._). 
+It is of course rather pointless to take screenshots of a server for creating online text games. But to our defense Evennia _is_ rather flashy compared to most text games since a web interface is also shipped with it out of the box. Also, there are some users who just _has_ to see a screenshot before downloading anything ... so here it is. 
 
-http://a.imagehost.org/0643/evennia_screenshot.png
+http://lh5.ggpht.com/_YGZ2e2GuefA/TSmuPHw3WtI/AAAAAAAAA1o/Qu4JKD9hkJs/s800/evennia_screenshot2.png
 
-This is a vanilla [GettingStarted install] of the Evennia MUD server just started for the first time. We see the default website of our new game displayed in a web browser. It shows some brief info about the database, and from here you can also reach Django's _admin interface_ for editing the database online. 
+This (somewhat crowded) screenshot shows a vanilla [GettingStarted install] of the just started Evennia MUD server. In the bottom window we can see the log messages from the running server. We have two ports open, one for the telnet connections and another for web connections. 
 
-To the right is a login into the stock game using a linux MUD client ([http://kildclient.sourceforge.net/phpwebsite/index.php kildclient]). We take the opportunity to create and examine the illustrious _Red button_ object. 
+In the top left window we see the default website of our new game displayed in a web browser. Evennia contains its own webserver to serve this page. The default site shows some brief info about the database. From here you can also reach Django's _admin interface_ for editing the database online. 
 
-The bottom window shows log messages from the running server. Spectacular ain't it!
+To the upper right is the included web-browser client showing a connection to the server on port 8000. This allows users to access the game without downloading a mud client separately. 
+
+Bottom right we see a login into the stock game using a third-party MUD client ([http://sourceforge.net/projects/spyrit/ spyrit]). This connects to the server via the telnet protocol on port 4000. 
