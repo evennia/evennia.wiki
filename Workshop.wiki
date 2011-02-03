@@ -2,6 +2,8 @@
 
 =rtclient protocol=
 
+_Note: Most functionality of a webcliebnt implementation is already added to trunk as of Nov 2010. That implementation does however not use a custom protocol as suggested below. Rather it parses telnet-formatted ansi text and converts it to html. Custom client operations (such as opening windows or other features not relevant to telnet or other protocols) should instead eb handled by a second "data" object being passed to the server through the msg() method._
+
 rtclient is an extended and bastardized telnet protocol that processes html and javascript embedded in the telnet session. 
 
 rtclient is implemented by the Teltola client, a web-based html/js telnet client that is being integrated with Evennia and is written in twisted/python.
