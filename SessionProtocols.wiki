@@ -1,0 +1,55 @@
+#summary Describing the Session and Protocol system
+
+= Sessions and Protocols =
+
+_Note: This is considered an advanced topic and not relevant to most users._
+
+<wiki:toc max_depth="3" />
+
+A _Session_ is the basic data object representing an external connection to the Evennia server, usually a human player running a web client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection _Protocol_. The most common such protocol for MUD:s is the _Telnet_ protocol.
+
+It's technically sometimes hard to separate the concept of _Session_ from the concept of _Protocol_ since both depend heavily on the other.
+
+Protocols and Sessions both belong in `src/server/`, so adding new protocols is one of the rare situations where development needs to happen in `src/` (on the other hand, if you do, consider contacting Evennia devs so we can include the protocol in the distribution).
+
+== Protocols ==
+
+Writing a stable communication protocol from scratch is not something we'll cover here, it's no trivial task. The good news is that the Twisted library Evennia uses offers implementations of many common protocols, ready for adapting. 
+
+Writing a protocol implementation in Twisted usually involves creating a class inheriting from a suitable Twisted parent, then overloading the methods that particular protocol requires with stuff relevant for Evennia. Whenever a new connection is made via this protocol, an instance of this class will be called. As various states change, specific-named methods on the class will be called (what they are named depends on the Twisted implementation). 
+
+A straight-forward protocol (like Telnet) is assumed to at least have the following components (although the actual method names migth vary):
+ * `connectionMade` - called when a new connection is made
+ * `connectionLost` - called when connection is dropped for whatever reason
+ * `getData` - data arriving from the player, such as commands
+ * `sendData` - data from Evennia being sent back to the player
+
+See an example of this in [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py server/telnet.py].
+
+These might not be as clear-cut in all protocols, but the principle is there. These four basic components - however they are accessed - links to the _Session_, which is the actual common interface between the different low-level protocols and Evennia. 
+
+==Sessions ==
+
+As far as Evennia is concerned, a _Session_ must be a class inheriting from `src.server.session.Session`. If you read the Telnet example above, the Protocol and Session are infact sometimes conveniently implemented in the same class through multiple inheritance.  
+
+Whereas we don't know the method names of a Twisted Protocol (this varies depending on implementation), the Session has a strict naming scheme for Evennia to use; it is the glue that connects the Protocol to Evennia (along with some other convenient features).
+
+The Session class must implement the following hooks (which must be named exactly like this):
+ * `at_connect` - called upon connecting
+ * `at_login` - called upon successfully identifying to the server (e.g. by giving a password)
+ * `at_disconnect` - called when disconnecting
+ * `at_data_out` - data from Evennia to player
+ * `at_data_in` - data from player to Evennia
+
+Also aliases `login`, `disconnect` and `msg` are available from inside Evennia. 
+
+==Protocol + Session ==
+
+To build a functioning system, the methods of the Protocol must be connected to the relevant hooks of the Session. The simplest cases would be the Protocol's `getData` that should pass its incoming data to `at_data_in`, and the Session's `at_data_out` that should forward to the Protocol's `sendData`. 
+
+Handling connecting and disconnecting is more tricky since 
+the Session must also register/deregister itself with Evennia. This is done through `src.server.sessionhandler.SESSIONS` and its helper methods `session_connect` and `session_disconnect`. There is also an issue with avoiding circular calls that forces disconnection to be done as a two-step process in some cases. See the header of [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py session.py] for detailed description. Also the telnet class is a good example to look at. 
+
+== Assorted notes ==
+
+At the current time, Evennia supports the _telnet_ protocol as well as _webclient_, a custom ajax protocol. You'll find that whereas telnet is a textbook example of a Twisted protocol as seen above, the ajax client protocol looks quite different due to how it interacts with the webserver through long-polling (comet) style requests.
