@@ -25,7 +25,6 @@ You can however create the _autodocs_ of Evennia by following the instructions i
 game/
   evennia.py
   manage.py
-  web/
   gamesrc/
     commands/ 
       basecommand.py
@@ -52,8 +51,6 @@ world. If you ever wanted to start over with a new game implementation
 you could replace the `game` directory and start from scratch. The
 root of this directory contains the all-important `manage.py` and
 `evennia.py` which you need in order to [GettingStarted get started].
-
-`game/web` contains features related to integrating Evennia/Django with a web server. There is a rough default already, but this needs more development. You are probably best off referring to the [http://docs.djangoproject.com Django documentation] for how to tweak and expand this. 
 
 `game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of a special [Objects object] called _Red Button_. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
 
@@ -92,6 +89,7 @@ src/
   server/
   typeclasses/
   utils/
+  web/
 }}}
 
 `src` contains the main running code of the Evennia
@@ -115,3 +113,5 @@ you want to customize any setting.
 and `typeclasses` are all describing the respective evennia subsystem/entity along with their database models/managers. See the documentation for each system for more information. The `server` folder contains the twisted-centric modules to start and connect the server to the net as well as to handle the connection protocols Evennia supports. 
 
 `utils` is a useful directory that contains helper functions for the MUD coder. The `utils/create.py` module for example gathers methods for creating all sorts of database models (objects, scripts, help entries etc) without having to go into the respective managers directly. `utils/search.py` search a similar function for searching the database.
+
+`web`, finally contains features related to running Evennia's web site and ajax web client. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment, modifying the source files is the only way. If you want to keep compatability, make copies of the originals and change your settings to point to your custom versions. 
