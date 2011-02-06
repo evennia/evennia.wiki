@@ -10,15 +10,15 @@ A _Session_ is the basic data object representing an external connection to the 
 
 It's technically sometimes hard to separate the concept of _Session_ from the concept of _Protocol_ since both depend heavily on the other.
 
-Protocols and Sessions both belong in `src/server/`, so adding new protocols is one of the rare situations where development needs to happen in `src/` (on the other hand, if you do, consider contacting Evennia devs so we can include the protocol in the distribution).
+Protocols and Sessions both belong in `src/server/`, so adding new protocols is one of the rare situations where development needs to happen in `src/` (in fact, if you do add a new useful protocol, consider contacting Evennia devs so we can include it in the main Evennia distribution!).
 
 == Protocols ==
 
-Writing a stable communication protocol from scratch is not something we'll cover here, it's no trivial task. The good news is that the Twisted library Evennia uses offers implementations of many common protocols, ready for adapting. 
+Writing a stable communication protocol from scratch is not something we'll cover here, it's no trivial task. The good news is that Twisted offers implementations of many common protocols, ready for adapting. 
 
-Writing a protocol implementation in Twisted usually involves creating a class inheriting from a suitable Twisted parent, then overloading the methods that particular protocol requires with stuff relevant for Evennia. Whenever a new connection is made via this protocol, an instance of this class will be called. As various states change, specific-named methods on the class will be called (what they are named depends on the Twisted implementation). 
+Writing a protocol implementation in Twisted usually involves creating a class inheriting from a suitable Twisted parent, then overloading the methods that particular protocol requires so that it talks to Evennia. Whenever a new connection is made via this protocol, an instance of this class will be called. As various states change, specific-named methods on the class will be called (what they are named depends on the Twisted implementation). 
 
-A straight-forward protocol (like Telnet) is assumed to at least have the following components (although the actual method names migth vary):
+A straight-forward protocol (like Telnet) is assumed to at least have the following components (although the actual method names might vary):
  * `connectionMade` - called when a new connection is made
  * `connectionLost` - called when connection is dropped for whatever reason
  * `getData` - data arriving from the player, such as commands
@@ -26,29 +26,28 @@ A straight-forward protocol (like Telnet) is assumed to at least have the follow
 
 See an example of this in [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py server/telnet.py].
 
-These might not be as clear-cut in all protocols, but the principle is there. These four basic components - however they are accessed - links to the _Session_, which is the actual common interface between the different low-level protocols and Evennia. 
+These might not be as clear-cut in all protocols, but the principle is there. These four basic components - however they are accessed - links to the _Session_, which is the actual common interface between the different low-level protocols and Evennia.
 
 ==Sessions ==
 
-As far as Evennia is concerned, a _Session_ must be a class inheriting from `src.server.session.Session`. If you read the Telnet example above, the Protocol and Session are infact sometimes conveniently implemented in the same class through multiple inheritance.  
+A _Session_ is an Evennia-specific thing. It must be a class inheriting from `src.server.session.Session`. If you read the Telnet example above, the Protocol and Session are infact sometimes conveniently implemented in the same class through multiple inheritance.
 
-Whereas we don't know the method names of a Twisted Protocol (this varies depending on implementation), the Session has a strict naming scheme for Evennia to use; it is the glue that connects the Protocol to Evennia (along with some other convenient features).
+Whereas we don't know the method names of a Twisted Protocol (this can vary from protocol to protocol), the Session has a strict naming scheme that may not change; it is the glue that connects the Protocol to Evennia (along with some other convenient features).
 
 The Session class must implement the following hooks (which must be named exactly like this):
- * `at_connect` - called upon connecting
- * `at_login` - called upon successfully identifying to the server (e.g. by giving a password)
- * `at_disconnect` - called when disconnecting
- * `at_data_out` - data from Evennia to player
- * `at_data_in` - data from player to Evennia
-
-Also aliases `login`, `disconnect` and `msg` are available from inside Evennia. 
+ * `at_connect()` - called upon connecting
+ * `at_login(player)` - Should be called by the Protocol upon successfully identifying to the server (e.g. by giving a password). `player` is the logged-in player object. `login` is an alias to this method.
+ * `at_disconnect()` - called when disconnecting. Simply `disconnect` is an alias.
+ * `at_data_out(string="", data=None)` - data from Evennia to player. `string` is normally a raw text string with formatting. `data` can be a collection of any extra information the server want to give to the protocol; it's completely up to the Protocol to handle this (e.g. telnet completely ignores the `data` variable). From inside Evennia, this if often called with the alias `msg` instead.
+ * `at_data_in(string="", data=None)` - data from player to Evennia. Again, `data` can be any extra information relayed from the protocol and it's up to the Evennia server implementation to properly handle/ignore `data`.
 
 ==Protocol + Session ==
 
-To build a functioning system, the methods of the Protocol must be connected to the relevant hooks of the Session. The simplest cases would be the Protocol's `getData` that should pass its incoming data to `at_data_in`, and the Session's `at_data_out` that should forward to the Protocol's `sendData`. 
+To build a functioning system, the methods of the _Protocol_ must be connected to the relevant hooks of the _Session_. The simplest cases would be the Protocol's `getData` that should pass its incoming data to `at_data_in`, and the Session's `at_data_out` that should forward to the Protocol's `sendData` after suitable formatting (some protocols support more or less info to be transmitted). 
 
 Handling connecting and disconnecting is more tricky since 
-the Session must also register/deregister itself with Evennia. This is done through `src.server.sessionhandler.SESSIONS` and its helper methods `session_connect` and `session_disconnect`. There is also an issue with avoiding circular calls that forces disconnection to be done as a two-step process in some cases. See the header of [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py session.py] for detailed description. Also the telnet class is a good example to look at. 
+the Session must also register/deregister itself with the Evennia process. This is done through `src.server.sessionhandler.SESSIONS` and its helper methods `session_connect` and `session_disconnect`. 
+Disconnection is especially tricky since one must take care to avoid circular calls while still calling all hooks. This forces disconnection to be done as a two-step process in some cases. See the header of [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py session.py] for detailed description on how to implement this. The telnet protocol/session type is a good reference. 
 
 == Assorted notes ==
 
