@@ -24,7 +24,7 @@ A straight-forward protocol (like Telnet) is assumed to at least have the follow
  * `getData` - data arriving from the player, such as commands
  * `sendData` - data from Evennia being sent back to the player
 
-See an example of this in [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py server/telnet.py].
+See an example of this in [http://code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py server/telnet.py].
 
 These might not be as clear-cut in all protocols, but the principle is there. These four basic components - however they are accessed - links to the _Session_, which is the actual common interface between the different low-level protocols and Evennia.
 
@@ -47,7 +47,7 @@ To build a functioning system, the methods of the _Protocol_ must be connected t
 
 Handling connecting and disconnecting is more tricky since 
 the Session must also register/deregister itself with the Evennia process. This is done through `src.server.sessionhandler.SESSIONS` and its helper methods `session_connect` and `session_disconnect`. 
-Disconnection is especially tricky since one must take care to avoid circular calls while still calling all hooks. This forces disconnection to be done as a two-step process in some cases. See the header of [code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py session.py] for detailed description on how to implement this. The telnet protocol/session type is a good reference. 
+Disconnection is especially tricky since one must take care to avoid circular calls while still calling all hooks. This forces disconnection to be done as a two-step process in some cases. See the header of [http://code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py session.py] for detailed description on how to implement this. The telnet protocol/session type is a good reference. 
 
 == Assorted notes ==
 
