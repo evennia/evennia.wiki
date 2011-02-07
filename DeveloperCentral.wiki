@@ -23,6 +23,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [HelpSystem Help System]
  * [Nicks]
  * [SessionProtocols Sessions and Protocols]
+ * [WebFeatures Web features]
 
 == Programming Evennia ==
 
