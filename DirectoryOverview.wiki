@@ -158,7 +158,7 @@ This directory is the heart of Evennia. It holds the server process itself (star
 
 === `src/web`===
 
-This directory contains features related to running Evennia's [WebFeeatures web site and ajax web client]. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
+This directory contains features related to running Evennia's [WebFeatures web site and ajax web client]. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
 
 
 =Assorted notes=
