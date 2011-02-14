@@ -2,10 +2,9 @@ _The layout of the evennia package_
 
 =Evennia directory overview=
 
-Evennia's main directory (`evennia`) is divided into two primary sub
-directories - `src/` and `game/`. Of these two, `game` is the
-one where you will create your own game, whereas you should usually
-just import from `src` and not change anything in there. 
+Evennia's main directory (`evennia`) is divided into three sub directories -  `src/`, `game/` and `doc/`. The first two are the important ones. `game` is the
+place where you will create your own game, whereas your code should usually
+just import resources from `src` and not change anything in there. 
 
 All directories contain files ending in `.py` are Python
 _modules_ and the basic unit of Python code. The roots of directories
@@ -15,16 +14,22 @@ have run Evennia at least once you will find that there will also be
 `.pyc` files appearing, these are pre-compiled versions of the `.py`
 files to speed up execution. 
 
-... First a brief note on the `evennia/docs` directory though. You may have noticed that it is rather empty. This is because you are in fact reading the documentation right now - this wiki _is_ what you want. 
-You can however create the _autodocs_ of Evennia by following the instructions in  
-`docs/README`. This creates a nice browsable web-index of all the sources and comments. In the same way you could in theory also create nice `LaTeX`-formatted PDFs of the Evennia source (all 300+ pages of it ...). 
+== The `docs` directory ==
+
+You may have noticed that `docs/` is pretty empty. This is because you are in fact reading the docs right now - this wiki _is_ the documentation. 
+
+You can create the _autodocs_ of Evennia by following the instructions in  
+`docs/README`. This will make use of the source code itself to create a nice browsable web-index of all the sources and comments. In the same way you could in theory also create nice `LaTeX`-formatted PDFs of the Evennia source (all 300+ pages of it ...). 
 
 ==The `game` directory==
+
+`game` contains everything related to a particular game world. If you ever wanted to start over with a new game implementation you could replace the `game` directory and start from scratch. The root of this directory contains the all-important `manage.py` and `evennia.py` which you need in order to [GettingStarted get started] and run the server.
 
 {{{
 game/
   evennia.py
   manage.py
+
   gamesrc/
     commands/ 
       basecommand.py
@@ -46,33 +51,37 @@ game/
         batch_code.py
 }}}
 
-`game` contains everything related to a particular game
-world. If you ever wanted to start over with a new game implementation
-you could replace the `game` directory and start from scratch. The
-root of this directory contains the all-important `manage.py` and
-`evennia.py` which you need in order to [GettingStarted get started].
 
-`game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of a special [Objects object] called _Red Button_. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
+===`game/gamesrc`===
 
-`gamesrc/commands` contains modules for defining [Commands]. It contains a file `basecommand.py` that is the root object from which all your own command classes will inherit.       
+`game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of an example [Objects object] called _Red Button_. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
 
-`commands/default` holds a multitude of modules that together form Evennia's default ('[UsingMUXAsAStandard MUX-like]') command set. It's best if you just copy code from these into your own modules rather than editing them yourself since we might update these with eventual bug-fixes/additions as time goes by. All the default commands serve as a great reference for learning how to designing your own commands.
+==== `gamesrc/commands` ====
 
-`commands/examples` contains the main interactive commands and cmdsets of the _Red Button_. 
+`gamesrc/commands` contains modules for defining [Commands]. It contains a file `basecommand.py` which defines the root object from which all your own command classes will inherit.The file `basecmdset.py` is where you'll inherit your [Commands Command Set] classes from. `commands/examples` contains the main interactive commands and cmdsets of the _Red Button_. 
 
-`gamesrc/scripts` holds everything related to [Scripts]. It has a file `basescript.py` that hold the parent for all scripts and which you should inherit from. 
+==== `gamesrc/scripts` ====
 
-`scripts/examples` holds the _Red Button_'s scripts. 
+`gamesrc/scripts` holds everything related to [Scripts]. It has a file `basescript.py` that hold the parent for all scripts and which you should inherit from. `scripts/examples` holds the _Red Button_'s scripts. 
+ 
+==== `gamesrc/objects` ====
 
-`gamesrc/objects` should contain the definitions for all your [Objects]. `baseobjects.py` contains the parent classes for the normal _Object_ as well as its three basic subclasses _Character_, _Room_ and _Exit_. Your own objects will inherit from the classes in this file. 
+`gamesrc/objects` should contain the definitions for all your [Objects]. `baseobjects.py` contains the parent classes for the normal _Object_ as well as its three basic subclasses _Character_, _Room_ and _Exit_. Your own objects will inherit from the classes in this file. `objects/examples` define the example _Red Button_ object itself. 
 
-`objects/examples` define the example _Red Button_ object itself. 
+==== `gamesrc/world` ====
 
 `gamesrc/world`, finally, contains all the rest that make up your world. This is where you would put your own custom economic system, combat mechanic, emote-parser or what have you; organized in whatever way you like. Just remember that if you create new folders under `world`, they must contain an empty file `__init__.py`, or Python will not know how to import modules from them. The `world` folder is also where Evennia's [BatchProcessors batch processors] by default look for their input files. These allow you to build your world offline using your favourite text editor rather than have to do it online over a command line. The [BatchCommandProcessor Batch-Command processor] expects files ending with `.ev`, whereas the more advanced [BatchCodeProcessor Batch-Code processor] takes `.py` with some special formatting. 
 
 `world/examples` contains one batch file for each processor. Each creates a _Red Button_ object in _Limbo_ using their respective special syntax. 
 
 ==The `src` directory==
+
+`src` contains the main running code of the Evennia
+server. You will often need to import modules from here to access the
+functionality of Evennia. You should generally not modify
+anything in this folder directly since it might be changed when we release
+updates. If you find bugs or features missing, file a bug report or
+send us a message. 
 
 {{{
 src/
@@ -92,26 +101,67 @@ src/
   web/
 }}}
 
-`src` contains the main running code of the Evennia
-server. You will often need to import modules from here to access the
-functionality of Evennia. You should however generally not modify
-anything in this folder since it might be changed when we release
-updates. If you find bugs or features missing, file a bug report or
-send us a message. 
+Most of the folders in `src/` are technically "Django apps", identified by containing a file `models.py` and usually `managers.py`. A Django _model_ is a template for how to save data to the database. In order to offer full-persistence, Evennia uses models extensively. The _manager_ is used to conveniently access objects in the database. Even if you don't know Django, you can easily use the methods in the respective managers by accessing them through the _objects_ property of each corresponding model. Example: in `src/objects/models.py` there is a model named `ObjectDB`. In the same folder, there is also a manager found in `src/objects/managers.py`. To access one of the manager's methods, such as `object_search()`, you would need to do `ObjectDB.objects.object_search(...)`.
 
-Many of the folders in `src/` are technically Django 'apps', seen by them all containing a file `models.py` and usually `managers.py`. A Django _model_ is a template for how to save data to the database and in order to offer full-persistence, Evennia uses models extensively. The _manager_ on the other hand is used to conveniently access objects in the database. Even if you don't know Django, you can easily use the methods in the managers by accessing them through the _objects_ property of each corresponding model. Example: in `src/objects/models.py` there is a model named
-`ObjectDB`. In the same folder, there is also a manager found in `src/objects/managers.py`. To access one of the manager's methods, such as `object_search()`, you would need to do `ObjectDB.objects.object_search(...)`.
-
-All Django app folders also have a file `admin.py`. This is tells Django's web features to automatically build a nice web-based admin interface to the database. This means that you can add/edit/delete objects through your browser!
+All Django app folders also have a file `admin.py`. This tells Django's web features to automatically build a nice web-based admin interface to the database. This means that you can add/edit/delete objects through your browser.
 
 In the root of the `src` directory lies the `settings_defaults.py`
 file. This is the main configuration file of Evennia. You should
 copy&paste entries from this file to your `game/settings.py` file if
 you want to customize any setting. 
 
-`commands`, `comms`, `config`, `help`, `objects`, `players`, `scripts`
-and `typeclasses` are all describing the respective evennia subsystem/entity along with their database models/managers. See the documentation for each system for more information. The `server` folder contains the twisted-centric modules to start and connect the server to the net as well as to handle the connection protocols Evennia supports. 
+=== `src/commands` ===
 
-`utils` is a useful directory that contains helper functions for the MUD coder. The `utils/create.py` module for example gathers methods for creating all sorts of database models (objects, scripts, help entries etc) without having to go into the respective managers directly. `utils/search.py` search a similar function for searching the database.
+This directory contains the [Commands command system] of Evennia. It defines basic command function, parsing and command-set handling.  
 
-`web`, finally contains features related to running Evennia's web site and ajax web client. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment, modifying the source files is the only way. If you want to keep compatability, make copies of the originals and change your settings to point to your custom versions. 
+`commands/default` holds a multitude of modules that together form Evennia's default ('[UsingMUXAsAStandard MUX-like]') command set. The files `game/gamesrc/basecommand.py` and `game/gamesrc/basecmdset.py` both link to their respective parents here. If you want to edit a default command, copy&paste the respective module to `game/gamesrc/commands` and edit the default cmdset to point to your copy.  
+
+=== `src/comms` ===
+
+`src/comms` defines all aspects of OOC [Communications communication], notably _channels_ and the basic operations for storing listeners to channels. 
+
+=== `src/config`===
+
+The `config` application sets up a simple way to store arbitrary server config settings in the database at runtime. It is mostly of internal server use. It is _not_ involved in storing the core configuration of Evennia, that is handled by the main Django configuration utilities through the `game/settings.py` and `src/settings_default.py`.
+
+=== `src/help` ===
+
+This defines the [HelpSystem help system] of Evennia, the command auto-help as well as the database-centric storage of in-game help files. 
+
+=== `src/objects` ===
+
+`src/objects` defines how the in-game [Objects objects] are stored, found and handled in the database. 
+
+=== `src/permissions`===
+
+This directory defines the powerful [Permissions permission system] of Evennia, a system that serves both as access limiter and as the "lock" functionality found in other code bases. Here you will also find the default permission setup and access groups used by the server if no custom setup is given. 
+
+=== `src/players` ===
+
+The [Players Player] is the OOC-represention of the person behind the game character. This directory defines the database handling and methods acting on the Player object. 
+
+=== `src/scripts` ===
+
+`src/scripts` defines all aspects of [Scripts] - how they are activated, repeated and stored in-memory or in-database. The main engine scripts (e.g. for keeping track of game-time, uptime and connection timeouts) are also defined here. 
+
+=== `src/server` ===
+
+This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`) and all [SessionProtocols sessions and protocols] that allow users to connect to it. 
+
+=== `src/typeclasses`===
+
+`src/typeclasses` defines the [Typeclasses Typeclass system] that permeates Evennia, allowing coders to interact with normal Python classes instead of caring about the underlying database implementation. This directory is rarely accessed directly, rather both Objects, Scripts and Players all inherit from its core classes. Also [Attributes attributes] are defined here, being an vital part of the typeclass system. 
+
+=== `src/utils` === 
+
+`src/utils` is a useful directory that contains helper functions for the MUD coder. The `utils/create.py` module for example gathers methods for creating all sorts of database models (objects, scripts, help entries etc) without having to go into the respective database managers directly. `utils/search.py` search a similar function for searching the database. This directory also contains many helper modules for parsing and converting data in various ways. 
+
+=== `src/web`===
+
+This directory contains features related to running Evennia's web site and ajax web client. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
+
+
+=Assorted notes=
+
+Whereas `game/gamesrc` contains a set of directories already, you might find that another structure suits your development better. For example, it could sometimes easier to put all the commands and scripts a certain object needs in the same module as that object, rather than slavishly split them out into their respective directories and import. Don't be shy to define your own directory structure as needed. 
+A basic rule of thumb should nevertheless be to avoid code-duplication. So if a certain script or command could be useful for other objects, break it out into its own module and import from it.
