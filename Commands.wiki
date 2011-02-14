@@ -341,10 +341,10 @@ def msg(self, outgoing_message, from_obj=None, data=None):
     mp = self.db.mp 
     prompt = "%s, %s, %s -- " % (hp, sp, mp)
     outgoing_message = prompt + outgoing_message
-    # now we pass this on to the original parent method
-    super(MyChar, self).msg(outgoing_message, from_obj=from_obj, data=data)    
+    # now we pass this on to the real msg() method
+    self.dbobj.msg(outgoing_message, from_obj=from_obj, data=data)    
 }}}
-Here we have assumed that `MyChar` stores health, stamina and magic points as simple  [Attributes] on itself. We get those, add them to the beginning of the output and pass the whole thing on to the parent function. 
+Here we have assumed that `MyChar` stores health, stamina and magic points as simple  [Attributes] on itself. We get those, add them to the beginning of the output and pass the whole thing on to the original function on the database object. 
 
 Note that this solution will _always_ give you the prompt, also if you use admin commands, which could get annoying. You might want to have some flag defined on your character for turning on/off the prompt. You can of course also name the above method `msg_prompt()` and make sure that only commands that _should_ return a prompt call this messaging version.
 
