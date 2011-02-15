@@ -2,7 +2,7 @@
 
 = Screenshot = 
 
-It is of course rather pointless to take screenshots of a server for creating online text games. But to our defense Evennia _is_ rather flashy compared to most text games since a web interface is also shipped with it out of the box. Also, there are some users who just _has_ to see a screenshot before downloading anything ... so here it is. 
+It is of course rather pointless to take screenshots of a server for creating online text games. But to our defense Evennia _is_ rather flashy compared to most text games since a web interface is also shipped with it out of the box. Also, there are some users who just _have_ to see a screenshot before downloading anything ... so here it is. 
 
 http://lh5.ggpht.com/_YGZ2e2GuefA/TSmuPHw3WtI/AAAAAAAAA1o/Qu4JKD9hkJs/s800/evennia_screenshot2.png
 
