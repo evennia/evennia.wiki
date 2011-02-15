@@ -20,4 +20,10 @@ You also need to modify the settings file. Set `ROOT_URLCONF` to `game.gamesrc.w
 
 Evennia comes with a MUD client accessible from inside a normal web browser. It is technically a javascript client polling an asynchronous webserver through long-polling (this is also known as a _COMET_ setup). The webclient server is defined in `src/server/webclient` and is not something that should normally need to be edited unless you are creating a custom client. The client javascript, html and css files are located under the respective folders of `src/web/`. 
 
-The webclient requires the webserver to be running and is found on `http://localhost:8000/webclient`. For now it's best to follow the procedure suggested in the previous section if you want to customize it. 
+The webclient uses the [http://jquery.com/ jQuery] javascript library. By default, this is imported automatically over the internet when running the server. If you want to run the client without an internet connection, you need to download the library from the jQuery homepage and put it in `src/web/media/javascript`. Then edit `src/web/templates/prosimii/webclient.html` and uncomment the line:
+{{{
+<script src="/media/javascript/jquery-1.4.4.js" type="text/javascript" charset="utf-8"></script>
+}}}
+(edit it to match the name of the `*.js` for the jQuery version you downloaded). 
+
+The webclient requires the webserver to be running and is then found on `http://localhost:8000/webclient`. For now it's best to follow the procedure suggested in the previous section if you want to customize it. 
