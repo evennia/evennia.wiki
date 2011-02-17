@@ -107,12 +107,11 @@ it yet. To tell it we have to add it to a `CmdSet`.
 All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any
 number of different !CmdSets. !CmdSets are stored on game [Objects objects], such as player characters. When a user issues a command, all the command sets 
 available (this might also include !CmdSets on other objects in the same location)
-are added up and searched to see if there is a command matching that of the 
-user supplied. 
+are added up and searched to see if there is a command matching that of the user supplied. 
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
-You can find it defined in `src/commands/default/cmdset_default.py`.
+You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by `game/gamesrc/commands/basecmdset.py`.
 
 A !CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent. The !CmdSet class only needs to
@@ -122,6 +121,9 @@ from src.commands.cmdset import CmdSet
 from game.gamesrc.commands import mycommands
 
 class MyCmdSet(CmdSet):
+
+    key = "MyCmdSet"
+
     def at_cmdset_creation(self):
         """
         The only thing this method should need
@@ -141,30 +143,31 @@ _Note: When creating a new !CmdSet class or adding new commands to an existing c
 
 ===Adding and merging command sets ===
 
-_Note: This is a complex topic mostly interesting for advanced users._
+_Note: This is a complex topic mostly interesting to advanced users._
 
 !CmdSets have the special ability that they can be merged together
-into a new, temporary set. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` to an object that already had a command set defined on it. The two sets will be evaluated and a temporary, _merged set_ will be created out of the commands in both sets. 
+into a new, temporary set. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` to an object that already had a command set defined on it. The two sets will be evaluated and a temporary, _merged set_ will be created out of the commands in both sets. Only the commands in this merged set is from that point available to the player. 
 Which of the ingoing commands end up in the merged set is defined by the _merge rule_ and the relative _priorities_ of the two sets. Removing the new set again will non-destructively restore the previous set. 
 
-This can be very useful for implementing powerful game effects. An example would be when you want to limit the commands available to a player. Imagine
+!CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
 for example a player entering a dark room. You don't want the player
 to be able to find everything in the room at a glance - maybe you even
 want them to have a hard time to find stuff in their backpack! You can
-then define a different `CmdSet` with commands that override the normal
+then define a different !CmdSet with commands that override the normal
 ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot
 see anything! Another example would be to offer special combat
-commands only when the player is in combat. All this can be done on the fly by merging command sets. 
+commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
 
 ==== Merge rules ====
 
-To understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where *B* is already the active cmdset on `object` since before.
+To understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where *B* is already the active cmdset on `object` since earlier.
 
-We let *A* set have higher priority than *B*. We could actually also let both have the same priority, in that case the new set (*A*) is given priority anyway, so the result would be the same. A priority is simply an integer number. Default is 0. 
+We let the *A* set have higher priority than *B* (in this example we could actually also let both have the same priority, since in that case the new set (*A*) is given priority by default). A priority is simply an integer number. Default is 0. 
 
-Both sets contain a number of commands named by numbers, like `A1, A2` for set *A* and `B1, B2, B3, B4` for *B*. So both sets contain commands with the same keys 1 and 2 3, whereas commands 3 and 4 are unique to *B*. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type and priorities the two sets have. By convention, we read this statement as "New command set *A* is merged onto the old command set *B* to form *?*".
+Both sets contain a number of commands named by numbers, like `A1, A2` for set *A* and `B1, B2, B3, B4` for *B*. So both sets contain commands with the same keys 1 and 2, whereas commands 3 and 4 are unique to *B*. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type *A* has, and which relative priorities the two sets have. By convention, we read this statement as "New command set *A* is merged onto the old command set *B* to form *?*".
 
-Below are the available merge types and how they work. Names are partly borrowed from [http://en.wikipedia.org/wiki/Set_theory Set theory]:
+Below are the available merge types and how they work. Names are partly borrowed from [http://en.wikipedia.org/wiki/Set_theory Set theory].
+
 *Union* (default) - The two cmdsets are merged so that as many commands as possible from each cmdset ends up in the merged cmdset. Same-key commands are merged by priority. 
 {{{
 # Union
@@ -188,8 +191,27 @@ A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
 
 Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:         
 
- * _duplicates_ (bool)- determines what happens when two sets of equal      priority merge. Default has the first of them in the                    merger (i.e. A above) automatically taking precedence. But if _allow_duplicates_ is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road,                      but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that                      more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to                     select which ball to kick ...  Allowing duplicates                      only makes sense for _Union_ and _Intersect_, the setting                     is ignored for the other mergetypes.   
- * _key_mergetype_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is {CmdSetkeystring:mergetype}. Priorities still apply.                 Example: {'Myevilcmdset','Replace'} which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no what _mergetype_ is set to.
+ * _allow_duplicates_ (bool) - determines what happens when two sets of equal      priority merge. Default has the first of them in the                    merger (i.e. A above) automatically taking precedence. But if _allow_duplicates_ is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road,                      but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that                      more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to                     select which ball to kick ...  Allowing duplicates                      only makes sense for _Union_ and _Intersect_, the setting                     is ignored for the other mergetypes.   
+ * _key_mergetype_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply.                 Example: `{'Myevilcmdset','Replace'}` which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what _mergetype_ is set to.
+
+More advanced cmdset example: 
+{{{
+class MyCmdSet(CmdSet):
+
+    key = "MyCmdSet"
+    priority = 4
+    mergetype = "Replace"
+    key_mergetype = {'MyOtherCmdSet':'Union'}  
+
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.                                        
+        """     
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())       
+}}}
 
 == System commands, channels and exits ==
 
@@ -296,7 +318,8 @@ class MyCmdSet(CmdSet):
     key = "MyCmdSet"
 
     def at_cmdset_creation(self):
-        self.add(mycommand.MyCommand()) # if you don't call MyCommand here, the engine will do it for you.
+        # if you don't call MyCommand here, the engine will do it for you.
+        self.add(mycommand.MyCommand()) 
 }}}
 
 This new command set could of course contain any number of commands. We will now temporarily _merge_ this command set to your current set. This is a convenient way to test cmdsets without messing with your default setup - if you reset those extra comands will be gone again. 
