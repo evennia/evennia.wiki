@@ -6,12 +6,10 @@
 
 Several of the the main game 'entities' in Evennia, namely [Players], 
 [Objects] and [Scripts] - are what we call _typeclassed_. 
-This basically means that they hide underlying database models ... 
+This basically means that they are almost normal Python classes that hide underlying database models ... 
 
-... and that's basically all you _really_ need to know about how typeclasses work. If 
-you want more technicalities, see the next section, _How typeclasses actually work_. Until then, what you do need to know 
-is that all the listed game entities inherit a common interface from the typeclass
-system, properties you can _always_ expect a typeclassed entity to have. 
+... and that's basically all you _really_ need to know about how typeclasses work. What you do need to know 
+is that all the listed game entities inherit a common interface from the typeclass system, properties you can _always_ expect a typeclassed entity to have. 
 
 === Properties available to all typeclassed entities (Players, Objects, Scripts)===
 
@@ -27,8 +25,16 @@ There are two final properties that warrant special mention:
 
 Each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects], [Scripts] and [Players] respectively for more info.  
 
+=== Things to remember when using Typclasses ===
+ 
+Typeclasses work pretty much like normal Python classes, and you can inherit from them as normal. You need to remember a few things when coding them though: 
 
-= How typeclasses actually work =
+ * Don't use `__init__()` to set up your typeclass. Use the _hook method_ instead, usually named something like _at_object_creation()_ or _at_script_creation()_ etc, depending on which typeclassed entity you are working with. 
+ * Don't overload the python special methods `__set_atttribute__` and  `__get_attribute__`. These are used extensively by the Typeclass system. 
+ * Don't try to redefine any of the typeclass properties unless you really know that it's the only way and you know what you are doing. 
+ * Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are _id_, _dbobj_, _db_, _objects_, _typeclass_,_attr_, _save_ and _delete_.
+
+== How typeclasses actually work ==
 
 _You don't need to read this section to use typeclassed entities, but it's the place to go if you
 are interested in knowing how Evennia actually does things behind the scenes._
@@ -56,7 +62,7 @@ The Database model holds the following (typeclass-related) features:
 The _Attributes_ are not really part of the typeclass scheme, but are very important for saving data without
 having to change the database object itself. They are covered in a separate entry [Attributes here].
 
-== Why split it like this? ==
+=== Why split it like this? ===
 
 The _Database model_ (Django model) allows for saving data to the database and is a great place for
 storing stuff an object might need during a session and also between sessions. But it is not suitable
@@ -89,7 +95,7 @@ Another example:
 http://b.imagehost.org/0023/typeclasses2.png
 
 
-== Caveats of the typeclass system ==
+=== Caveats of the typeclass system ===
 
 While there are many advantages to the typeclass system over working with Django models directly, there are also some caveats to remember. 
 
