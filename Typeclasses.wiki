@@ -30,9 +30,9 @@ Each of the typeclassed entities then extend this list with their own properties
 Typeclasses work pretty much like normal Python classes, and you can inherit from them as normal. You need to remember a few things when coding them though: 
 
  * Don't use `__init__()` to set up your typeclass. Use the _hook method_ instead, usually named something like _at_object_creation()_ or _at_script_creation()_ etc, depending on which typeclassed entity you are working with. 
- * Don't overload the python special methods `__set_atttribute__` and  `__get_attribute__`. These are used extensively by the Typeclass system. 
- * Don't try to redefine any of the typeclass properties unless you really know that it's the only way and you know what you are doing. 
+ * Don't overload the python special class methods `__setattr__`,  `__getattribute__` and `__delattr__`. These are used extensively by the Typeclass system.  
  * Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are _id_, _dbobj_, _db_, _objects_, _typeclass_,_attr_, _save_ and _delete_.
+ * Overall, even if they are not protected, make sure to only redefine existing typeclass properties if you really know that it's the only way and you know what you are doing. 
 
 == How typeclasses actually work ==
 
