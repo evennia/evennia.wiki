@@ -25,7 +25,7 @@ There are two final properties that warrant special mention:
 
 Each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects], [Scripts] and [Players] respectively for more info.  
 
-=== Things to remember when using Typclasses ===
+=== Things to remember when using !TypeClasses ===
  
 Typeclasses work pretty much like normal Python classes, and you can inherit from them as normal. You need to remember a few things when coding them though: 
 
