@@ -1,5 +1,5 @@
 #labels Featured
-svn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evennia= Getting Started =
+= Getting Started =
 
 This will help you download, install and start Evennia for the first time. 
 
