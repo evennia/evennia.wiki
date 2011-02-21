@@ -1,5 +1,5 @@
 #labels Featured
-= Getting Started =
+svn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evenniasvn checkout http://evennia.googlecode.com/svn/trunk/ evennia= Getting Started =
 
 This will help you download, install and start Evennia for the first time. 
 
@@ -136,3 +136,28 @@ For simple use, you can run the little wrapper program `migration.py` found in t
  `python migration.py`
 
 From its menu, choose _initialize_ the first time, to prepare your database. In the future you can then just use the _update_ option to auto-migrate eventual changes to your database. The `migrate.py` program works for simple auto-detected changes. For more advanced schema modifications and data transferrence, one has to custom-write a little code snippet (a "migration") to handle the translation. More info can be found on South's homepage.
+
+= Optional: A separate installation environment with virtualenv =
+
+Apart from installing the packages and versions as above, you can also set up a very fast self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
+This is an example for setting up Evennia in an isolated new folder _mudfolder_:
+{{{
+python virtualenv mudfolder --no-site-packages
+cd mudfolder
+}}}
+Now we should be in our new directory _mudfolder_. Next we activate the virtual environment in here. 
+{{{
+# for Linux:
+source bin/activate
+# for Windows:
+<path_to_this_place>\bin\activate.bat
+}}}
+Next we get all the requirements with _pip_, which comes with virtualenv. This is the cool bit. 
+{{{
+pip install django twisted pil south 
+}}}
+Next we get Evennia itself.
+{{{
+svn checkout http://evennia.googlecode.com/svn/trunk/ evennia
+}}}
+A new folder _evennia_ wacd evennia s installed in our virtual environment. You can now refer to *Step 3* above and continue on from there. In the future, just go into the folder and activate it to make this separate virtual environment available to Evennia. 
