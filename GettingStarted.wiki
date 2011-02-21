@@ -159,5 +159,5 @@ pip install django twisted pil south
 Next we get Evennia itself.
 {{{
 svn checkout http://evennia.googlecode.com/svn/trunk/ evennia
-}}}
-A new folder _evennia_ wacd evennia s installed in our virtual environment. You can now refer to *Step 3* above and continue on from there. In the future, just go into the folder and activate it to make this separate virtual environment available to Evennia. 
+}}}    
+A new folder _evennia_  was installed in our virtual environment. You can now refer to *Step 3* above and continue on from there. In the future, just go into the folder and activate it to make this separate virtual environment available to Evennia. 
