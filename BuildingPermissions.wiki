@@ -1,6 +1,9 @@
 #summary Introduction to setting permissions
 
-= Setting permissions =
+= Giving permissions to your staff=
+
+_OBS: This gives only a brief introduction to the permission system. The permission system is fully detailed [Permissions here]._
+
 <wiki:toc max_depth="3" />
 
 ==The super user ==
@@ -13,7 +16,7 @@ By default, Evennia lists the following groups of [Permissions]. They are all se
  # _Immortals_ - these basically have all the same access as superusers (except that they operate through the normal Permission system). Assign only to really trusted server-admin staff. 
  # _Wizards_ can do everything except affecting the server functions itself. So a wizard couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive. 
  # _Builders_ has all the build commands, but cannot affect other players or mess with the server. 
- # _PlayerHelpers_ are almost like a normal _Player_, but they can also add help files to the database. 
+ # _!PlayerHelpers_ are almost like a normal _Player_, but they can also add help files to the database. 
  # _Players_ is the default group that new players end up in. A new player have permission to use tells, to use and create new channels. 
 
 To assign a new permission from inside the game, you need to be able to use the `@perm` command. This is an _Immortal_-level command. To for example assign a new player "Tommy" to your core staff, give the command
