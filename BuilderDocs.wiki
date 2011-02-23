@@ -3,8 +3,9 @@
 This section contains information useful to world builders. 
 
 == Building basics ==
-
+ 
  * [BuildingQuickstart Building Quick-start]
+ * [BuildingPermissions Giving build permissions to others]
  * [Colours Adding colour]
 
 == World creation ==
