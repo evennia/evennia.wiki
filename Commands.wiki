@@ -134,7 +134,6 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand3())       
 }}}
 
-
 The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. 
 For more advanced use of commands you do need to learn to use scripts too. 
 
@@ -325,11 +324,24 @@ class MyCmdSet(CmdSet):
 This new command set could of course contain any number of commands. We will now temporarily _merge_ this command set to your current set. This is a convenient way to test cmdsets without messing with your default setup - if you reset those extra comands will be gone again. 
 
 Log into your game and add the cmdset to yourself like this: 
-
- `@py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')`
-
+{{{
+@py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+}}}
 There, you should now be able to run the `mycommand` command. This is infact exactly how the `add_cmdset` [Scripts script] go about adding cmdsets "permanently" to objects - all the script does is automatically running the above command on the object every time the server starts up!
 
+To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set (you can also name the set to remove). You will never remove the default set, if any. 
+
+You can add your command set to an object's default command set with this command:
+{{{
+@py myobject.cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet')
+}}}
+If you want to this to survive a reboot, use the `permanent` keyword:
+{{{
+@py myobject.cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet', permanent=True)
+}}}
+The default cmdset is never affected by `cmdset.add()` or `cmdset.delete()`, you have to use cmdset.add_default() to set it explicitly (give a cmdset of `None` to remove it). 
+Be careful to replace the default cmdset on yourself unless you really know what you are doing - you will loose all the default Evennia commands and might not be able to get them back ... 
+ 
 === Appending a new command to the default command set ===
 
 You don't have to learn scripting to add your command permanently though. Instead of manually appending your custom cmdset you can choose to extend the default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
