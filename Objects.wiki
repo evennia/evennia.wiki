@@ -59,7 +59,7 @@ Beyond those properties assigned to all [Typeclasses typeclassed] objects, the O
 
 The last two properties are special:
 
- * `cmdsets` - this is a handler that stores all [Commands command sets] defined on the object (if any).
+ * `cmdset` - this is a handler that stores all [Commands command sets] defined on the object (if any).
  * `scripts` - this is a handler that manages [Scripts scripts] attached to the object (if any).
 
 == Subclasses of _Object_ ==
