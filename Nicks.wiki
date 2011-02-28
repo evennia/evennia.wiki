@@ -14,7 +14,7 @@ nicknamed entitity is not changed in any way. The principle is very simple - Eve
 
 Nicks come in three flavors that determine when Evennia actually tries to do the substitution.
 
- * channels/commands - replacement is attempted whenever you write anything on the command line
+ * inputline - replacement is attempted whenever you write anything on the command line.
  * objects - replacement is only attempted when referring an object
  * players - replacement is only attempted when referring a player
 
