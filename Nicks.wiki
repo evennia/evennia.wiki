@@ -12,47 +12,66 @@ entity, and everyone in the game will be able to use that alias to address the e
 other hand, is an alternate name _you alone_ can use to refer to that entity. The 
 nicknamed entitity is not changed in any way. The principle is very simple - Evennia simply scans your input looking for a defined nick and replaces it with the full, "real" name before passing it on. In the default system nicks are controlled with the simple `nick` command, but the system can be expanded for other uses too. 
 
-Nicks come in three flavors that determine when Evennia actually tries to do the substitution.
+Default Evennia use Nicks in three flavours that determine when Evennia actually tries to do the substitution.
 
- * inputline - replacement is attempted whenever you write anything on the command line.
+ * inputline - replacement is attempted whenever you write anything on the command line. This is the default. 
  * objects - replacement is only attempted when referring an object
  * players - replacement is only attempted when referring a player
 
 Here's how to use it in the default command set (using the `nick` command):
 {{{
- > nick/obj mycar2 = The red sports car
-}}} 
-With this example, substitutions will only be done specifically for commands expecting an object reference. 
+ nick ls = look
+}}}
+This is a good one for unix/linux users who are accustomed to using the `ls` command in their daily life. It is equivalent to `nick/inputline ls = look`.
 {{{
- > @find mycar2 
+ nick/object mycar2 = The red sports car
+}}} 
+With this example, substitutions will only be done specifically for commands expecting an object reference, such as
+{{{
+ look mycar2 
 }}}
 becomes equivalent to 
 {{{
- > @find The red sports car
+ look The red sports car
 }}}
-One can also use nicks to speed up input. 
-Below we add ourselves a quicker way to build red buttons. In the future just writing _rb_ will be enough to execute that whole long string.
 {{{
- > nick rb = @create button:examples.red_button.RedButton
+ nick/players tom = TommyBoy
+}}}
+This is useful for commands searching for players explicitly:
+{{{
+ @find *tom 
+}}}
+
+One can use nicks to speed up input. Below we add ourselves a quicker way to build red buttons. In the future just writing _rb_ will be enough to execute that whole long string.
+{{{
+ nick rb = @create button:examples.red_button.RedButton
 }}}
 
 Nicks could also be used as the start for building a "recog" system suitable for an RP mud. 
 {{{
- > nick/player Arnold = The mysterious hooded man
+ nick/player Arnold = The mysterious hooded man
 }}}
 
 == Coding with nicks == 
 
-Nicks are stored as a normal dictionary on [Objects] (only), in the property `nicks`, but you usually work with them using the method 
-`set_nick()`. To store them you need to also include the type of nick.
+Nicks are are stored as the `Nick` database model and are referred from the normal Evennia [Objects object] through the `nicks` property. You usually want to access them through the `ObjectDB.nickhandler` method however, since this offers effective error checking, searches and conversion. Using the nickhandler is also the only supported way of setting nicks with the correct type. 
 {{{
 # A command/channel nick:
-  self.set_nick("greetjack", "tell Jack = Hello pal!")
+  object.nickhandler("greetjack", "tell Jack = Hello pal!")
 
-# An obj nick (marked with _obj:):  
-  self.set_nick("_obj:rose", "The red flower")
+# An object nick:  
+  object.nickhandler("rose", "The red flower", nick_type="object")
 
-# An player nick (marked with _player:):
-  self.set_nick("_player:hood", "The mysterious hooded man")
+# An player nick:
+  object.nickhandler("tom", "Tommy Hill", nick_type="player")
+
+# My own custom nick type (handled by my own game code somehow):
+  object.nickhandler("hood", "The hooded man", nick_type="my_identsystem")
+
+# get back the translated nick:
+ full_name = object.nickhandler("rose", nick_type="object")
+
+# delete a previous set nick
+  object.nickhandler("rose", nick_type="object", delete=True)
 }}}
-See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
+In a command definition you can reach the nickhandler through `self.caller` as all methods on the base Evennia object. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
