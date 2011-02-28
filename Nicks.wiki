@@ -30,10 +30,7 @@ With this example, substitutions will only be done specifically for commands exp
 {{{
  look mycar2 
 }}}
-becomes equivalent to 
-{{{
- look The red sports car
-}}}
+becomes equivalent to "`look The red sports car`".
 {{{
  nick/players tom = TommyBoy
 }}}
@@ -75,3 +72,5 @@ Nicks are are stored as the `Nick` database model and are referred from the norm
   object.nickhandler("rose", nick_type="object", delete=True)
 }}}
 In a command definition you can reach the nickhandler through `self.caller` as all methods on the base Evennia object. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
+
+As a last note, The Evennia [Communications channel] alias systems are using nicks with the `nick_type="channel"` in order to allow users to create their own custom aliases to channels. 
