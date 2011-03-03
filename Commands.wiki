@@ -34,13 +34,13 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`
  * `cmdstring` - the matched key for the command. This would be "`look`" in our example.
  * `args` - these are all the rest of the string, except the command name. So if the string entered was `look here`, `args` would be simply "`here`".  
  * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_ - so `obj` will point to !BigGuy.  Otherwise `obj` could be any interactive object with commands defined on it. A few examples would be a `box` object that allows you to "`open`" it, or a [https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py red button] that you can "`push`".
- * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system]. 
+ * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system] (_Advanced note: the merged cmdset need NOT be the same as BigGuy.cmdset. The merged set can be a combination of the cmdsets from other objects in the room, for example_). 
  
 === Defining your own command classes ===
 
 Beyond what Evennia automatically adds to your class instance at run-time, your job is to define the following class properties: 
- * `key` - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string "like this".
- * `aliases` (optional) - a list of alternate names for the command (`["l", "glance", "see"]`).
+ * `key` - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button". Maximum number of space-separated words that can be part of a command name is given by `settings.CMD_MAXLEN`.  
+ * `aliases` (optional) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
  * `permissions` (optional) - a [Permissions permission string].
  * `help category` (optional) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
 
@@ -93,7 +93,7 @@ class CmdLookAt(Command):
 }}}
 The power of having commands as classes and to separate `parse()` and
 `func()` lies in the ability to inherit functionality without having
-to parse every command individually. For example, as mentioned the default commands, all inherit from `MuxCommand`. `MuxCommand` implements its own version of 
+to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of 
 `parse()` that understands all the specifics of MUX-like
 commands. Almost none of the default commands thus need to implement
 `parse()` at all, but can rely on the incoming string being parsed by
@@ -134,8 +134,11 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand3())       
 }}}
 
-The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. 
-For more advanced use of commands you do need to learn to use scripts too. 
+A simple way to add this (temporarily) to yourself for testing would be to use the `@py` command to execute a python snippet:
+{{{
+ @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+}}}
+For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. For more advanced use of commands you do need to learn to use scripts too. 
 
 _Note: When creating a new !CmdSet class or adding new commands to an existing cmdset definition, you need to restart the server to update objects (just giving the `@reload` command is not enough). This is due to how Python lazy-loads modules._ 
 
