@@ -48,20 +48,34 @@ define a new Object class (inheriting from the base one), and wants that to be t
 
 Beyond those properties assigned to all [Typeclasses typeclassed] objects, the Object also has the following custom properties: 
 
- * `aliases` - a list of alternative names for object, like `['flower', 'red blossom']` 
+ * `aliases` - a list of alternative names for the object. Aliases are stored database objects, but the `aliases` property receives and returns lists - so assign to it like normal, e.g. `obj.aliases=['flower', 'red blossom']` 
  * `location` - a reference to the object currently storing this object. 
  * `home` is a backup location. The main motivation for it is to have a safe place to move the object to if its `location` is destroyed. 
- * `nicks` - this is a clever python dictionary that stores the object's [Nicks nicknames] to commands and other objects. 
+ * `nicks` - as opposed to aliases, a [Nick] holds a convenient nickname replacement for a real name, word or sequence, only valid for this object. Nicks are stored in the database and are a bit more complex than aliases since they have a _type_ that defines where Evennia tries to do the substituion. You can get all stored nicks through the `nicks` property, but not assign anything to it - use `obj.nickhandler()` instead. 
  * `player` - this holds a reference to a connected [Players Player] controlling this object (if any). Note that this is set also if the controlling player is _not_ currently online - to test if a server is online, use `has_player` instead. 
  * `sessions` - if `player` field is set _and the player is online_, this is a list of all active sessions (server connections) to contact them through.
  * `has_player` - a shorthand for checking if an online player is currently connected to this object. 
  * `contents` - this is a list referencing all objects 'inside' this object, that is which has this object set as their `location`.
+ * `exits` - this returns all objects inside this object that are _Exits_, that is, has the `_destination` attribute assigned to them.
 
 The last two properties are special:
 
  * `cmdset` - this is a handler that stores all [Commands command sets] defined on the object (if any).
  * `scripts` - this is a handler that manages [Scripts scripts] attached to the object (if any).
 
+The Object also has a host of useful utility functions. See the function headers in `src/objects/models.py` for arguments and more details. 
+ * `msg` - this function is used to send messages from the server to a player connected to this object. 
+ * `msg_contents` - calls `msg` on all objects inside this object.
+ * `search` - this is a convenient way to search for a specific object, at a given location or globally. 
+ * `nickhandler` - Allows for the setting of _Nicks_ (see _nicks_ above).
+ * `execute_cmd` - Lets the object execute the given string as if it was given on the command line.
+ * `has_perm` - Lets another object decide if they are allowed to access this object (See [Permissions])
+ * `has_perm_on` - Like `has_perm` but reversed. Lets _this_ object check its permission on a given object. See [Permissions].
+ * `move_to` - perform a full move of this object to a new location. This is the main move method and will call all relevant hooks, do all checks etc. 
+ * `clear_exits` - will delete all [Objects#Exits Exits] to _and_ from this object. 
+ * `clear_contents` - this will not delete anything, but rather move all contents (except Exits) to their designated `Home` locations.
+ * `delete` - deletes this object, first calling `clear_exits()` and `clear_contents()`.
+ 
 == Subclasses of _Object_ ==
 
 There are three special subclasses of _Object_ in default Evennia - 
@@ -80,7 +94,7 @@ _Rooms_ are the basic containers of all other objects. The only thing really sep
 
 === Exits ===
 
-_Exits_ are objects connecting _Rooms_ together. An object named _North_ or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. In practice, the only thing telling Evennia to interpret an object as an exit and not a normal Object is that it has an [Attributes Attribute] set on itself named `_destination` pointing to a valid Object (most likely a _Room_). Inherit from `baseobjects.Exit` to make new exit types. Change the default by editing `BASE_EXIT_TYPECLASS` in your settings.
+_Exits_ are objects connecting _Rooms_ together. An object named _North_ or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. In practice, the only thing telling Evennia to interpret an object as an exit and not a normal Object is that it has an [Attributes Attribute] set on itself named `_destination` pointing to a valid Object (most likely a _Room_). Inherit from `baseobjects.Exit` to make new exit types. Change the default by editing `BASE_EXIT_TYPECLASS` in your settings. 
 
 == Further notes ==
 
