@@ -36,7 +36,7 @@ ENTRY = \
  * `aliases` = `%s`
  * [Permissions `permissions`] = `%s`
  * [HelpSystem `help_category`] = `%s` 
-`%s`
+{{{%s}}}
 """
 
 def get_command_docs(sets):
