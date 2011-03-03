@@ -15,12 +15,12 @@ from src.commands.default import cmdset_unloggedin
 HEADER = \
 """#summary Auto-generated list of default Evennia commands
 
-= Commands in the default (Mux-like) command set = 
+= Commands in Evennia's default command set = 
 
 _Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually.__
 
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
-for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`. 
+for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
 The default [Commands#Command_Sets command set] currently contains %i commands in %i categories. More information about 
 how commands work can be found in the [Commands Command documentation].
