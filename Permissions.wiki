@@ -66,8 +66,8 @@ accessing object's locks depending on which type of access is
 required. 
 
 This comparison is always done by a special function named `has_perm`. 
-It is defined in `src/permissions/permissions.py`. Also normal game
-objects have a method `has_perm` which is a shortcut to this function.
+It is defined in `src/permissions/permissions.py`. Normal game
+[Objects objects] also have a method `has_perm` which is a shortcut to this function.
 The return from `has_perm` is a boolean value that determines if 
 the accessing object has access or not. 
 {{{
@@ -118,60 +118,80 @@ obj.create  # (this is what a general Django key looks like)
 
 === Locks ===
 
-A lock always consists of two parts separated by a colon (:). A lock must nowhere
-contain commas (,) since these are used as separators between different locks and keys
-during storage. 
+A lock is a normal string that always have two parts separated by a colon (:). The part left of the colon is called the _type header_ and the right part is the _lock body_. Apart from having a colon, a lock string must nowhere
+contain commas (,) since these are used as separators between different locks and keys during storage. 
 
 The structure of a lock is more complex than a key.
 {{{
 type1 type2 FLAG:string1 string2 string3
 }}}
- * _type header_: The first part (before the colon) is the 'type' of lock, i.e. what kind of functionality this lock regulates. The function has_perm() takes this as an argument and uses it to sort  out which locks are checked (if any). A type name is not case sensitive but may not contain any whitespace (or colons). Use whitespaces to expand the number of types this lock represents. The last word in the type header may be a special flag that regulates how the second part of the lock is handled, especially if the second part is a space-separated list of permissions: 
-  * OR or ANY (or none, default) - ANY one match in list means that the entire lock is passed. 
-  * AND or ALL - ALL permissions in list must be matched by accessing obj for lock to pass
-  * NOT - inverses the lock. A matched lock means False and vice versa.
+ * _type header_: The first part (before the colon) is the 'type' of lock, i.e. what kind of functionality this lock regulates. `has_perm()` takes this as an argument and uses it to sort  out which of the available locks are checked (if any). 
+  * A type name is not case sensitive but may not contain any whitespace or colons. 
+  * Multiple types can be added to the type header by separating types with space.  
+  * The last word in the type header may optionally be one of these special flags:
+   * OR or ANY (default) - any _one_ match against the contents of the lock body means that the entire lock is passed. 
+   * AND or ALL - All locks in the lock body must match to pass
+   * NOT - inverses the lock. A matched lock means False and vice versa.
  
- * _lock body_: The second part, after the comma, is the function body of the lock. The function body can look in several ways:
+ * _lock body_: The second part, after the colon, is the function body of the lock. The function body can look in several ways:
   * it could be a permission string, to be matched directly with a key
   * it could be a function call to a function defined in a safe module (this returns True/False)
-  * it could be a space-separated list of any combination of the above.
-  * it could be one of the non-passable keywords FALSE, LOCK or IMPASSABLE (can be put in a list too, but the list will then always return False, so they are usually used on their own). 
+  * it could be one of the non-passable keywords FALSE, LOCK or IMPASSABLE
+  * it could be a space-separated list of any combination of the above. How many of the locks in this list must be passed (one or all) depends on the OR/AND setting in the type header. Adding an impassable keyword to a list will make the whole list always fail - might be useful for debugging.
     
 === Examples of lock definitions ===
 {{{
 look:look_perm
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'look')
 }}}
-This lock is of type `look` and simply checks if the accessing_obj has they key `look_perm or not`. If accessing_obj is part of a permission group containing the `look_perm` permission, they will also pass. 
+This lock is of type `look` and simply checks if the accessing_obj has they key `look_perm` or not (maybe you are only allowed to see accessed_object if you have some special ability). If accessing_obj is part of a permission group containing the `look_perm` permission, they will also pass. 
 {{{
 add edit:Builders
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'add')
+# or 
+has_perm(accessing_obj, accessed_obj, 'edit')
 }}}
-This lock regulates two lock types, 'add' and 'edit'. In both cases, having the key 'Builders' will pass the lock (note that if Builders is a group, it's _not_ enough for the accessing object to just happen to match one of the permissions defined in the group. This is a lock checking specifically for the string _Builders_).
+This lock regulates two lock types, 'add' and 'edit'. In both cases, having the key 'Builders' will pass the lock (note that if Builders is a group, it's _not_ enough for the accessing object to just happen to match one of the permissions defined in the group. This is a lock checking specifically for having the string _Builders_).
 {{{
 add edit:Builders Admin
 }}}
 This is like above, but it is passed if the accessing object has either the key `Builders` or the key `Admin` (or both)
 {{{
 system NOT: Untrusted
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'system')
 }}}   
 This lock of type 'system' is passed if the accessing object does NOT have the key `Untrusted`, since the `NOT` flag inverses the lock result.
 {{{
 delete:FALSE 
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'delete')
 }}}
 This lock, of type 'delete' can never be passed since the keyword FALSE is always False (same with LOCK and IMPASSABLE). 
 {{{
 open:
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'open')
 }}}
 This lock has an empty lock body and is an always passable lock. Unless you change how has_perm() behaves you can usually just completely skip defining this lock to get the same effect.
 {{{
 enter:has_key()
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'enter')
 }}}
 This 'enter'-type lock might for example be placed on a door. The lock body is a function has_key() defined in a module searched among the modules defined by setting `PERMISSION_FUNC_MODULES`. It is up the admin to create these lock functions ahead of time as needed for the game. See below for more info on lock functions.
 {{{
 unlock:has_pickpocket_lvl(4,difficulty=7)
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'unlock')
 }}}
 Function locks can even take arguments, in this case it calls a function has_pick() with info on how hard the lock is. 
 {{{
 delete AND: Builders can_delete has_credits()
+# check with: 
+has_perm(accessing_obj, accessed_obj, 'delete')
 }}}
 Since the keyword AND is set (ALL would also work), the accessing object must have both the `Builders` and `can_delete`- permissions *and* pass the function lock `has_credits()` in order to pass this lock of type _delete_. 
 
