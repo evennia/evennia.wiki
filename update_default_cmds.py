@@ -33,10 +33,11 @@ CATEGORY = \
 
 ENTRY = \
 """=== %s ===
-||`key`|| `%s` ||
-||`aliases`|| `%s` ||
-||[Permissions permissions] || `%s` ||
-||[HelpSystem help_category] = `%s` ||
+ * `key` = `%s`
+ * `aliases` =`%s` 
+ * [Permissions permissions] = `%s` 
+ * [HelpSystem help_category] = `%s` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{%s}}}
 """
 
