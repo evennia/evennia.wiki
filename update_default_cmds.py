@@ -19,22 +19,24 @@ HEADER = \
 
 _Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually.__
 
-The commands are ordered after their given help category, which oftenmost match a module in `src/commands/default`. So
-the code for a command in the "General" category can most likely be found in `src/commands/default/general.py`.
+The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
+for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`. 
 
-More information about how commands work can be found in the [Commands Command documentation].
+The default [Commands#Command_Sets command set] currently contains %i commands in %i categories. More information about 
+how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
 
 """
 CATEGORY = \
-"""== %s ==
+"""== %s == 
+[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/%s.py Link to Python module]
 """
 
 ENTRY = \
 """=== %s ===
  * `key` = `%s`
- * `aliases` =`%s` 
+ * `aliases` = `%s` 
  * [Permissions permissions] = `%s` 
  * [HelpSystem help_category] = `%s` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
@@ -67,11 +69,12 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
     """
     Write a properly formatted wiki page
     """
-    string = HEADER
+    string = HEADER % (sum([len(clist) for clist in cmddict.values()]), len(cmddict))
     for help_category, cmdlist in sorted(cmddict.items()):
-        string += CATEGORY % help_category
+        string += CATEGORY % (help_category, help_category.lower())
         for cmdtup in cmdlist:
-            string += ENTRY % (cmdtup[0], cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), cmdtup[3], cmdtup[4])
+            string += ENTRY % (cmdtup[0], cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), 
+                               cmdtup[3], cmdtup[4])
     wfile = open(filename, 'w')
     wfile.write(string)
     wfile.close()
