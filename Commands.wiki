@@ -241,7 +241,7 @@ Here are the exceptional situations that triggers system commands:
  * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
  * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display a 'no permission' error. 
 
-There are two more exceptional situations - _[Communications Channels]_ and _Exits_. When
+There are two more exceptional situations - _[Communications Channels]_ and [Objects#Exits Exits]. When
 the user wants to send messages to a channel, they want to just be
 able to write the name of the channel and then the message to
 send. For example, if there is a channel named _ooc_, one should be
@@ -268,6 +268,17 @@ as channels, namely by dynamically creating 'commands' for each valid
 exit, named the same as the exits. These commands are searched along with
 all other commands to find the best match. To customize the behaviour,
 create a command with the name from `cmdhandler.CMD_EXIT`.
+
+Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
+{{{
+from src.commands import cmdhandler
+from game.gamesrc.commands.basecommand import Command
+class MyNoInputCommand(Command):
+    key = cmdhandler.CMD_NOINPUT
+    def func(self):
+        self.msg("Don't just press return like that, talk to me!")
+}}}
+
 
 == Adding a new command - a step by step guide ==
 
