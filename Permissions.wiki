@@ -85,8 +85,8 @@ Here is an example of doing a permission check in code:
 from src.permissions.permissions import has_perm
 
 # ...
-# we have obtained 'obj' earlier and want to test if it 
-# passes the lock type 'edit'. 
+# we have obtained 'obj' earlier and want to test if we (self.caller) can 
+# pass the lock of type "edit" on it. 
 
 if not has_perm(self.caller, obj, 'edit', default_deny=True): 
    self.caller.msg("Sorry, can't edit that.")
