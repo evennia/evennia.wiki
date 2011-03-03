@@ -33,10 +33,10 @@ CATEGORY = \
 
 ENTRY = \
 """=== %s ===
- * ||`key`|| `%s` ||
- * ||`aliases`|| `%s` ||
- * ||[Permissions permissions] || `%s` ||
- * || [HelpSystem help_category] = `%s` ||
+||`key`|| `%s` ||
+||`aliases`|| `%s` ||
+||[Permissions permissions] || `%s` ||
+||[HelpSystem help_category] = `%s` ||
 {{{%s}}}
 """
 
