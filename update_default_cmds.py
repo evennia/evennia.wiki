@@ -66,7 +66,7 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
     Write a properly formatted wiki page
     """
     string = HEADER
-    for help_category, cmdlist in cmddict.items():
+    for help_category, cmdlist in sorted(cmddict.items()):
         string += CATEGORY % help_category
         for cmdtup in cmdlist:
             string += ENTRY % (cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), cmdtup[3], cmdtup[4])
