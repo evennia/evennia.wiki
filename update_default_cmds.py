@@ -72,7 +72,7 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
     string = HEADER % (sum([len(clist) for clist in cmddict.values()]), len(cmddict))
     for help_category, cmdlist in sorted(cmddict.items()):
         string += CATEGORY % (help_category, help_category.lower())
-        for cmdtup in cmdlist:
+        for cmdtup in sorted(cmdlist, key= lambda x: x[0]):
             string += ENTRY % (cmdtup[0], cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), 
                                cmdtup[3], cmdtup[4])
     wfile = open(filename, 'w')
