@@ -273,10 +273,12 @@ Below is an example of redefining what happens when the player don't give any in
 {{{
 from src.commands import cmdhandler
 from game.gamesrc.commands.basecommand import Command
+
 class MyNoInputCommand(Command):
+    "Usage: Just press return, I dare you"
     key = cmdhandler.CMD_NOINPUT
     def func(self):
-        self.msg("Don't just press return like that, talk to me!")
+        self.caller.msg("Don't just press return like that, talk to me!")
 }}}
 
 
