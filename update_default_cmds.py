@@ -36,6 +36,7 @@ ENTRY = \
  * `aliases` = `%s`
  * [Permissions `permissions`] = `%s`
  * [HelpSystem `help_category`] = `%s` 
+ * Auto-help (__doc__ string): 
 {{{%s}}}
 """
 
@@ -44,17 +45,17 @@ def get_command_docs(sets):
     Extract all commands from the command set
     """
     cmddict = {}
-    for cmdset in sets:
+    for iset, cmdset in enumerate(sets):
         for command in cmdset.commands:
-            key = command.key
-            #import pdb
-            #pdb.set_trace()
-    
+            key = command.key    
             aliases = command.__class__.__dict__.get("aliases", None)
             if not aliases: aliases = ["<None>"]
             permissions = command.__class__.__dict__.get("permissions", None)
             if not permissions: permissions = ["<No restrictions>"]
-            help_category = command.__class__.__dict__.get("help_category", "General")
+            help_category = command.__class__.__dict__.get("help_category", "General").capitalize()
+            if iset == 1:
+                # we are in the unloggedin set.
+                help_category = "Unloggedin"
             if not help_category in cmddict:
                 cmddict[help_category] = [(key, aliases, permissions, help_category, command.__doc__)]
             else:

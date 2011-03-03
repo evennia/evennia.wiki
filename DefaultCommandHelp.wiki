@@ -11,45 +11,12 @@ More information about how commands work can be found in the [Commands Command d
 
 <wiki:toc max_depth="3" />
 
-== admin ==
-=== @boot ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:boot`
- * [HelpSystem `help_category`] = `admin` 
-{{{
-    @boot 
-
-    Usage
-      @boot[/switches] <player obj> [: reason]
-
-    Switches:
-      quiet - Silently boot without informing player
-      port - boot by port number instead of name or dbref
-      
-    Boot a player object from the server. If a reason is
-    supplied it will be echoed to the user unless /quiet is set. 
-    }}}
-=== @delplayer ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:delplayer`
- * [HelpSystem `help_category`] = `admin` 
-{{{
-    delplayer - delete player from server
-
-    Usage:
-      @delplayer[/switch] <name> [: reason]
-      
-    Switch:
-      delobj - also delete the player's currently
-                assigned in-game object.   
-
-    Completely deletes a user from the server database,
-    making their nick and e-mail again available.    
-    }}}
+== Admin ==
 === @emit ===
  * `aliases` = `@pemit, @remit`
  * [Permissions `permissions`] = `cmd:emit`
- * [HelpSystem `help_category`] = `admin` 
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
 {{{
     @emit
 
@@ -69,22 +36,25 @@ More information about how commands work can be found in the [Commands Command d
     limited forms of @emit, for sending to rooms and 
     to players respectively.
     }}}
-=== @userpassword ===
+=== @puppet ===
  * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:newpassword`
- * [HelpSystem `help_category`] = `admin` 
+ * [Permissions `permissions`] = `cmd:puppet`
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
 {{{
-    @setpassword
-
+    Switch control to an object
+    
     Usage:
-      @userpassword <user obj> = <new password>
-
-    Set a player's password.
+      @puppet <character object>
+      
+    This will attempt to "become" a different character. Note that this command does not check so that
+    the target object has the appropriate cmdset. You cannot puppet a character that is already "taken".
     }}}
 === @perm ===
  * `aliases` = `@setperm`
  * [Permissions `permissions`] = `cmd:perm`
- * [HelpSystem `help_category`] = `admin` 
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
 {{{
     @perm - set permissions
 
@@ -101,23 +71,42 @@ More information about how commands work can be found in the [Commands Command d
     Use /list without any arguments to see all available permissions
     or those defined on the <object>/<player> argument. 
     }}}
-=== @puppet ===
+=== @userpassword ===
  * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:puppet`
- * [HelpSystem `help_category`] = `admin` 
+ * [Permissions `permissions`] = `cmd:newpassword`
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
 {{{
-    Switch control to an object
-    
+    @setpassword
+
     Usage:
-      @puppet <character object>
+      @userpassword <user obj> = <new password>
+
+    Set a player's password.
+    }}}
+=== @boot ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:boot`
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
+{{{
+    @boot 
+
+    Usage
+      @boot[/switches] <player obj> [: reason]
+
+    Switches:
+      quiet - Silently boot without informing player
+      port - boot by port number instead of name or dbref
       
-    This will attempt to "become" a different character. Note that this command does not check so that
-    the target object has the appropriate cmdset. You cannot puppet a character that is already "taken".
+    Boot a player object from the server. If a reason is
+    supplied it will be echoed to the user unless /quiet is set. 
     }}}
 === @wall ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:wall`
- * [HelpSystem `help_category`] = `admin` 
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
 {{{
     @wall
 
@@ -126,11 +115,90 @@ More information about how commands work can be found in the [Commands Command d
       
     Announces a message to all connected players.
     }}}
-== building ==
+=== @delplayer ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:delplayer`
+ * [HelpSystem `help_category`] = `Admin` 
+ * Auto-help (__doc__ string): 
+{{{
+    delplayer - delete player from server
+
+    Usage:
+      @delplayer[/switch] <name> [: reason]
+      
+    Switch:
+      delobj - also delete the player's currently
+                assigned in-game object.   
+
+    Completely deletes a user from the server database,
+    making their nick and e-mail again available.    
+    }}}
+== Building ==
+=== @batchcommands ===
+ * `aliases` = `@batchcommand, @batchcmd`
+ * [Permissions `permissions`] = `cmd:batchcommands`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{    
+    Build from batch-command file
+
+    Usage:
+     @batchcommands[/interactive] <python path to file>
+
+    Switch:
+       interactive - this mode will offer more control when
+                     executing the batch file, like stepping,
+                     skipping, reloading etc. 
+
+    Runs batches of commands from a batch-cmd text file (*.ev). 
+
+    }}}
+=== @wipe ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:wipe`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    @wipe - clears attributes
+
+    Usage:
+      @wipe <object>[/attribute[/attribute...]]
+
+    Example:
+      @wipe box 
+      @wipe box/colour
+
+    Wipes all of an object's attributes, or optionally only those
+    matching the given attribute-wildcard search string. 
+    }}}
+=== @batchcode ===
+ * `aliases` = `@batchcodes`
+ * [Permissions `permissions`] = `cmd:batchcodes`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{    
+    Build from batch-code file
+
+    Usage:
+     @batchcode[/interactive] <python path to file>
+
+    Switch:
+       interactive - this mode will offer more control when
+                     executing the batch file, like stepping,
+                     skipping, reloading etc. 
+       debug - auto-delete all objects that has been marked as
+               deletable in the script file (see example files for
+               syntax). This is useful so as to to not leave multiple
+               object copies behind when testing out the script.
+
+    Runs batches of commands from a batch-code text file (*.py). 
+
+    }}}
 === @set ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:set`
- * [HelpSystem `help_category`] = `building` 
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
     @set - set attributes
 
@@ -144,10 +212,197 @@ More information about how commands work can be found in the [Commands Command d
     inspects the current value of the attribute 
     (if any).
     }}}
+=== @cmdsets ===
+ * `aliases` = `@listcmsets`
+ * [Permissions `permissions`] = `cmd:listcmdsets`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    list command sets on an object
+
+    Usage:
+      @cmdsets [obj]
+
+    This displays all cmdsets assigned
+    to a user. Defaults to yourself.
+    }}}
+=== @debug ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:debug`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    Debug game entities
+
+    Usage:
+      @debug[/switch] <path to code>
+
+    Switches:
+      obj - debug an object
+      script - debug a script
+
+    Examples:
+      @debug/script game.gamesrc.scripts.myscript.MyScript
+      @debug/script myscript.MyScript
+      @debug/obj examples.red_button.RedButton
+
+    This command helps when debugging the codes of objects and scripts.
+    It creates the given object and runs tests on its hooks. You can 
+    supply both full paths (starting from the evennia base directory),
+    otherwise the system will start from the defined root directory
+    for scripts and objects respectively (defined in settings file). 
+
+    }}}
+=== @open ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:open`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{    
+    @open - create new exit
+    
+    Usage:
+      @open <new exit>[;alias;alias..][:typeclass] = <destination> [,<return exit>[;alias;..][:typeclass]]]  
+
+    Handles the creation of exits. If a destination is given, the exit
+    will point there. The <return exit> argument sets up an exit at the
+    destination leading back to the current room. Destination name
+    can be given both as a #dbref and a name, if that name is globally
+    unique. 
+
+    }}}
+=== @copy ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:copy`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    @copy - copy objects
+    
+    Usage:
+      @copy[/reset] <original obj> [= new_name][;alias;alias..][:new_location] [,new_name2 ...] 
+
+    switch:
+      reset - make a 'clean' copy off the object, thus
+              removing any changes that might have been made to the original
+              since it was first created. 
+
+    Create one or more copies of an object. If you don't supply any targets, one exact copy
+    of the original object will be created with the name *_copy. 
+    }}}
+=== @find ===
+ * `aliases` = `@locate, find, locate`
+ * [Permissions `permissions`] = `cmd:find`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    find objects
+
+    Usage:
+      @find <searchname>
+
+    Searches for an object of a particular name.
+    }}}
+=== @destroy ===
+ * `aliases` = `@delete`
+ * [Permissions `permissions`] = `cmd:destroy`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    @destroy - remove objects from the game
+    
+    Usage: 
+       @destroy[/<switches>] obj [,obj2, obj3, ...]
+       @delete             '' 
+
+    switches:
+       override - The @destroy command will usually avoid accidentally destroying
+                  player objects. This switch overrides this safety.            
+
+    Destroys one or many objects. 
+    }}}
+=== @dig ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:dig`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    @dig - build and connect new rooms to the current one
+
+    Usage: 
+      @dig[/switches] roomname[;alias;alias...][:typeclass] 
+            [= exit_to_there[;alias][:typeclass]] 
+               [, exit_to_here[;alias][:typeclass]] 
+
+    Switches:
+       teleport - move yourself to the new room
+
+    Example:
+       @dig kitchen = north; n, south;s : big_scary_door
+
+    This command is a convenient way to build rooms quickly; it creates the new room and you can optionally
+    set up exits back and forth between your current room and the new one. You can add as many aliases as you
+    like to the name of the room and the exits in question; an example would be 'north;no;n'.
+    }}}
+=== @create ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:create`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    @create - create new objects
+
+    Usage:
+      @create[/drop] objname[;alias;alias...][:typeclass], objname...
+
+    switch:
+       drop - automatically drop the new object into your current location (this is not echoed)
+
+    Creates one or more new objects. If typeclass is given, the object
+    is created as a child of this typeclass. The typeclass script is
+    assumed to be located under game/gamesrc/types and any further
+    directory structure is given in Python notation. So if you have a
+    correct typeclass object defined in
+    game/gamesrc/types/examples/red_button.py, you could create a new
+    object of this type like this: 
+
+       @create button;red : examples.red_button.RedButton       
+
+    }}}
+=== @unlink ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:unlink`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{
+    @unlink - unconnect objects
+
+    Usage:
+      @unlink <Object>
+
+    Unlinks an object, for example an exit, disconnecting
+    it from whatever it was connected to.
+    }}}
+=== @examine ===
+ * `aliases` = `@ex, ex, exam`
+ * [Permissions `permissions`] = `cmd:examine`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
+{{{    
+    examine - detailed info on objects
+
+    Usage: 
+      examine [<object>[/attrname]]
+
+    The examine command shows detailed game info about an
+    object and optionally a specific attribute on it. 
+    If object is not specified, the current location is examined. 
+    }}}
 === @typeclass ===
  * `aliases` = `@type, @parent`
  * [Permissions `permissions`] = `cmd:typeclass`
- * [HelpSystem `help_category`] = `building` 
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
     @typeclass - set object typeclass 
 
@@ -172,34 +427,11 @@ More information about how commands work can be found in the [Commands Command d
     the default typeclass directory, as defined in the server settings.
 
     }}}
-=== @create ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:create`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    @create - create new objects
-
-    Usage:
-      @create[/drop] objname[;alias;alias...][:typeclass], objname...
-
-    switch:
-       drop - automatically drop the new object into your current location (this is not echoed)
-
-    Creates one or more new objects. If typeclass is given, the object
-    is created as a child of this typeclass. The typeclass script is
-    assumed to be located under game/gamesrc/types and any further
-    directory structure is given in Python notation. So if you have a
-    correct typeclass object defined in
-    game/gamesrc/types/examples/red_button.py, you could create a new
-    object of this type like this: 
-
-       @create button;red : examples.red_button.RedButton       
-
-    }}}
 === @link ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:link`
- * [HelpSystem `help_category`] = `building` 
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
     @link - connect objects
 
@@ -222,7 +454,8 @@ More information about how commands work can be found in the [Commands Command d
 === @help ===
  * `aliases` = `@sethelp`
  * [Permissions `permissions`] = `cmd:sethelp`
- * [HelpSystem `help_category`] = `building` 
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
     @help - edit the help database
 
@@ -244,81 +477,26 @@ More information about how commands work can be found in the [Commands Command d
       @sethelp/append pickpocketing, ,is_thief, is_staff) = This steals ...
       
     }}}
-=== @batchcode ===
- * `aliases` = `@batchcodes`
- * [Permissions `permissions`] = `cmd:batchcodes`
- * [HelpSystem `help_category`] = `building` 
-{{{    
-    Build from batch-code file
-
-    Usage:
-     @batchcode[/interactive] <python path to file>
-
-    Switch:
-       interactive - this mode will offer more control when
-                     executing the batch file, like stepping,
-                     skipping, reloading etc. 
-       debug - auto-delete all objects that has been marked as
-               deletable in the script file (see example files for
-               syntax). This is useful so as to to not leave multiple
-               object copies behind when testing out the script.
-
-    Runs batches of commands from a batch-code text file (*.py). 
-
-    }}}
-=== @alias ===
- * `aliases` = `@setobjalias`
- * [Permissions `permissions`] = `cmd:setobjalias`
- * [HelpSystem `help_category`] = `building` 
+=== @desc ===
+ * `aliases` = `@describe`
+ * [Permissions `permissions`] = `cmd:desc`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
-    Adding permanent aliases
+    @desc - describe an object or room
 
     Usage:
-      @alias <obj> = [alias[,alias,alias,...]]
+      @desc [<obj> =] >description>
 
-    Assigns aliases to an object so it can be referenced by more 
-    than one name. Assign empty to remove all aliases from object.
-    Observe that this is not the same thing as aliases 
-    created with the 'alias' command! Aliases set with @alias are 
-    changing the object in question, making those aliases usable 
-    by everyone. 
-    }}}
-=== @examine ===
- * `aliases` = `@ex, ex, exam`
- * [Permissions `permissions`] = `cmd:examine`
- * [HelpSystem `help_category`] = `building` 
-{{{    
-    examine - detailed info on objects
-
-    Usage: 
-      examine [<object>[/attrname]]
-
-    The examine command shows detailed game info about an
-    object and optionally a specific attribute on it. 
-    If object is not specified, the current location is examined. 
-    }}}
-=== @batchcommands ===
- * `aliases` = `@batchcommand, @batchcmd`
- * [Permissions `permissions`] = `cmd:batchcommands`
- * [HelpSystem `help_category`] = `building` 
-{{{    
-    Build from batch-command file
-
-    Usage:
-     @batchcommands[/interactive] <python path to file>
-
-    Switch:
-       interactive - this mode will offer more control when
-                     executing the batch file, like stepping,
-                     skipping, reloading etc. 
-
-    Runs batches of commands from a batch-cmd text file (*.ev). 
-
+    Setts the "desc" attribute on an 
+    object. If an object is not given,
+    describe the current room. 
     }}}
 === @name ===
  * `aliases` = `@rename`
  * [Permissions `permissions`] = `cmd:rename`
- * [HelpSystem `help_category`] = `building` 
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
     cname - change the name and/or aliases of an object
     
@@ -331,7 +509,8 @@ More information about how commands work can be found in the [Commands Command d
 === @tel ===
  * `aliases` = `@teleport`
  * [Permissions `permissions`] = `cmd:teleport`
- * [HelpSystem `help_category`] = `building` 
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
     teleport
 
@@ -345,180 +524,30 @@ More information about how commands work can be found in the [Commands Command d
     Teleports an object somewhere. If no object is
     given we are teleporting ourselves. 
     }}}
-=== @dig ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:dig`
- * [HelpSystem `help_category`] = `building` 
+=== @alias ===
+ * `aliases` = `@setobjalias`
+ * [Permissions `permissions`] = `cmd:setobjalias`
+ * [HelpSystem `help_category`] = `Building` 
+ * Auto-help (__doc__ string): 
 {{{
-    @dig - build and connect new rooms to the current one
-
-    Usage: 
-      @dig[/switches] roomname[;alias;alias...][:typeclass] 
-            [= exit_to_there[;alias][:typeclass]] 
-               [, exit_to_here[;alias][:typeclass]] 
-
-    Switches:
-       teleport - move yourself to the new room
-
-    Example:
-       @dig kitchen = north; n, south;s : big_scary_door
-
-    This command is a convenient way to build rooms quickly; it creates the new room and you can optionally
-    set up exits back and forth between your current room and the new one. You can add as many aliases as you
-    like to the name of the room and the exits in question; an example would be 'north;no;n'.
-    }}}
-=== @unlink ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:unlink`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    @unlink - unconnect objects
+    Adding permanent aliases
 
     Usage:
-      @unlink <Object>
+      @alias <obj> = [alias[,alias,alias,...]]
 
-    Unlinks an object, for example an exit, disconnecting
-    it from whatever it was connected to.
+    Assigns aliases to an object so it can be referenced by more 
+    than one name. Assign empty to remove all aliases from object.
+    Observe that this is not the same thing as aliases 
+    created with the 'alias' command! Aliases set with @alias are 
+    changing the object in question, making those aliases usable 
+    by everyone. 
     }}}
-=== @open ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:open`
- * [HelpSystem `help_category`] = `building` 
-{{{    
-    @open - create new exit
-    
-    Usage:
-      @open <new exit>[;alias;alias..][:typeclass] = <destination> [,<return exit>[;alias;..][:typeclass]]]  
-
-    Handles the creation of exits. If a destination is given, the exit
-    will point there. The <return exit> argument sets up an exit at the
-    destination leading back to the current room. Destination name
-    can be given both as a #dbref and a name, if that name is globally
-    unique. 
-
-    }}}
-=== @cmdsets ===
- * `aliases` = `@listcmsets`
- * [Permissions `permissions`] = `cmd:listcmdsets`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    list command sets on an object
-
-    Usage:
-      @cmdsets [obj]
-
-    This displays all cmdsets assigned
-    to a user. Defaults to yourself.
-    }}}
-=== @wipe ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:wipe`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    @wipe - clears attributes
-
-    Usage:
-      @wipe <object>[/attribute[/attribute...]]
-
-    Example:
-      @wipe box 
-      @wipe box/colour
-
-    Wipes all of an object's attributes, or optionally only those
-    matching the given attribute-wildcard search string. 
-    }}}
-=== @debug ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:debug`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    Debug game entities
-
-    Usage:
-      @debug[/switch] <path to code>
-
-    Switches:
-      obj - debug an object
-      script - debug a script
-
-    Examples:
-      @debug/script game.gamesrc.scripts.myscript.MyScript
-      @debug/script myscript.MyScript
-      @debug/obj examples.red_button.RedButton
-
-    This command helps when debugging the codes of objects and scripts.
-    It creates the given object and runs tests on its hooks. You can 
-    supply both full paths (starting from the evennia base directory),
-    otherwise the system will start from the defined root directory
-    for scripts and objects respectively (defined in settings file). 
-
-    }}}
-=== @destroy ===
- * `aliases` = `@delete`
- * [Permissions `permissions`] = `cmd:destroy`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    @destroy - remove objects from the game
-    
-    Usage: 
-       @destroy[/<switches>] obj [,obj2, obj3, ...]
-       @delete             '' 
-
-    switches:
-       override - The @destroy command will usually avoid accidentally destroying
-                  player objects. This switch overrides this safety.            
-
-    Destroys one or many objects. 
-    }}}
-=== @desc ===
- * `aliases` = `@describe`
- * [Permissions `permissions`] = `cmd:desc`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    @desc - describe an object or room
-
-    Usage:
-      @desc [<obj> =] >description>
-
-    Setts the "desc" attribute on an 
-    object. If an object is not given,
-    describe the current room. 
-    }}}
-=== @find ===
- * `aliases` = `@locate, find, locate`
- * [Permissions `permissions`] = `cmd:find`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    find objects
-
-    Usage:
-      @find <searchname>
-
-    Searches for an object of a particular name.
-    }}}
-=== @copy ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:copy`
- * [HelpSystem `help_category`] = `building` 
-{{{
-    @copy - copy objects
-    
-    Usage:
-      @copy[/reset] <original obj> [= new_name][;alias;alias..][:new_location] [,new_name2 ...] 
-
-    switch:
-      reset - make a 'clean' copy off the object, thus
-              removing any changes that might have been made to the original
-              since it was first created. 
-
-    Create one or more copies of an object. If you don't supply any targets, one exact copy
-    of the original object will be created with the name *_copy. 
-    }}}
-== comms ==
+== Comms ==
 === page ===
  * `aliases` = `tell`
  * [Permissions `permissions`] = `cmd:tell`
- * [HelpSystem `help_category`] = `comms` 
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
 {{{
     page - send private message
 
@@ -534,48 +563,11 @@ More information about how commands work can be found in the [Commands Command d
     argument is given, you will instead see who was the last
     person you paged to. 
     }}}
-=== @ccreate ===
- * `aliases` = `channelcreate`
- * [Permissions `permissions`] = `cmd:ccreate`
- * [HelpSystem `help_category`] = `comms` 
-{{{
-    @ccreate
-    channelcreate 
-    Usage:
-     @ccreate <new channel>[;alias;alias...] = description
-
-    Creates a new channel owned by you.
-    }}}
-=== @cdestroy ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `comms` 
-{{{
-    @cdestroy
-
-    Usage:
-      @cdestroy <channel>
-
-    Destroys a channel that you control.
-    }}}
-=== delcom ===
- * `aliases` = `delaliaschan, delchanalias`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `comms` 
-{{{
-    delcom - unsubscribe from channel or remove channel alias
-
-    Usage:
-       delcom <alias or channel>
-
-    If the full channel name is given, unsubscribe from the
-    channel. If an alias is given, remove the alias but don't
-    unsubscribe.
-    }}}
 === @cdesc ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:cdesc`
- * [HelpSystem `help_category`] = `comms` 
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
 {{{
     @cdesc - set channel description
 
@@ -585,10 +577,24 @@ More information about how commands work can be found in the [Commands Command d
     Changes the description of the channel as shown in
     channel lists. 
     }}}
+=== @cdestroy ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
+{{{
+    @cdestroy
+
+    Usage:
+      @cdestroy <channel>
+
+    Destroys a channel that you control.
+    }}}
 === @channels ===
  * `aliases` = `@clist, channels, comlist, chanlist, channellist, all channels`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `comms` 
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
 {{{
     @clist
 
@@ -600,10 +606,26 @@ More information about how commands work can be found in the [Commands Command d
     Lists all available channels available to you, wether you listen to them or not. 
     Use 'comlist" to only view your current channel subscriptions.
     }}}
+=== delcom ===
+ * `aliases` = `delaliaschan, delchanalias`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
+{{{
+    delcom - unsubscribe from channel or remove channel alias
+
+    Usage:
+       delcom <alias or channel>
+
+    If the full channel name is given, unsubscribe from the
+    channel. If an alias is given, remove the alias but don't
+    unsubscribe.
+    }}}
 === addcom ===
  * `aliases` = `aliaschan, chanalias`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `comms` 
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
 {{{
     addcom - subscribe to a channel with optional alias
 
@@ -615,50 +637,38 @@ More information about how commands work can be found in the [Commands Command d
     name. Subsequent calls of this command can be used to add multiple
     aliases to an already joined channel.
     }}}
-== general ==
-=== drop ===
+=== @ccreate ===
+ * `aliases` = `channelcreate`
+ * [Permissions `permissions`] = `cmd:ccreate`
+ * [HelpSystem `help_category`] = `Comms` 
+ * Auto-help (__doc__ string): 
+{{{
+    @ccreate
+    channelcreate 
+    Usage:
+     @ccreate <new channel>[;alias;alias...] = description
+
+    Creates a new channel owned by you.
+    }}}
+== General ==
+=== @quit ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
-    drop
+    quit
 
     Usage:
-      drop <obj>
-      
-    Lets you drop an object from your inventory into the 
-    location you are currently in.
-    }}}
-=== inventory ===
- * `aliases` = `inv, i`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    inventory
+      @quit 
 
-    Usage:
-      inventory
-      inv
-      
-    Shows a player's inventory.
-    }}}
-=== get ===
- * `aliases` = `grab`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    get
-
-    Usage:
-      get <obj>
-      
-    Picks up an object from your location and puts it in
-    your inventory.
+    Gracefully disconnect from the game.
     }}}
 === home ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:home`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
     home
 
@@ -670,7 +680,8 @@ More information about how commands work can be found in the [Commands Command d
 === @encoding ===
  * `aliases` = `@encode`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
     encoding - set a custom text encoding
 
@@ -690,10 +701,95 @@ More information about how commands work can be found in the [Commands Command d
     
     If you don't submit an encoding, the current encoding will be displayed instead. 
     }}}
+=== get ===
+ * `aliases` = `grab`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
+{{{
+    get
+
+    Usage:
+      get <obj>
+      
+    Picks up an object from your location and puts it in
+    your inventory.
+    }}}
+=== help ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
+{{{
+    The main help command
+
+    Usage:
+      help <topic or command>
+      help list
+      help all
+
+    This will search for help on commands and other
+    topics related to the game. 
+    }}}
+=== say ===
+ * `aliases` = `"`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
+{{{
+    say
+
+    Usage:
+      say <message>
+      
+    Talk to those in your current location. 
+    }}}
+=== @password ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
+{{{
+    @password - set your password
+
+    Usage:
+      @password <old password> = <new password>
+
+    Changes your password. Make sure to pick a safe one.
+    }}}
+=== access ===
+ * `aliases` = `groups`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
+{{{
+    group - show your groups
+
+    Usage:
+      group
+
+    This command shows you which user permission groups
+    you are a member of, if any. 
+    }}}
+=== inventory ===
+ * `aliases` = `inv, i`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
+{{{
+    inventory
+
+    Usage:
+      inventory
+      inv
+      
+    Shows a player's inventory.
+    }}}
 === look ===
  * `aliases` = `l`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
     look
 
@@ -704,22 +800,11 @@ More information about how commands work can be found in the [Commands Command d
 
     Observes your location or objects in your vicinity.
     }}}
-=== @quit ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    quit
-
-    Usage:
-      @quit 
-
-    Gracefully disconnect from the game.
-    }}}
 === nick ===
  * `aliases` = `nickname, nicks, @nick, alias`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
     Define a personal alias/nick
 
@@ -746,77 +831,11 @@ More information about how commands work can be found in the [Commands Command d
     if you want to change the inherent aliases of an object,
     use the @alias command instead. 
     }}}
-=== who ===
- * `aliases` = `doing`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    who
-
-    Usage:
-      who 
-      doing 
-
-    Shows who is currently online. Doing is an 
-    alias that limits info also for those with 
-    all permissions.
-    }}}
-=== say ===
- * `aliases` = `"`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    say
-
-    Usage:
-      say <message>
-      
-    Talk to those in your current location. 
-    }}}
-=== access ===
- * `aliases` = `groups`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    group - show your groups
-
-    Usage:
-      group
-
-    This command shows you which user permission groups
-    you are a member of, if any. 
-    }}}
-=== help ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    The main help command
-
-    Usage:
-      help <topic or command>
-      help list
-      help all
-
-    This will search for help on commands and other
-    topics related to the game. 
-    }}}
-=== @password ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    @password - set your password
-
-    Usage:
-      @password <old password> = <new password>
-
-    Changes your password. Make sure to pick a safe one.
-    }}}
 === pose ===
  * `aliases` = `:, emote`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
     pose - strike a pose
 
@@ -832,61 +851,42 @@ More information about how commands work can be found in the [Commands Command d
     Describe an script being taken. The pose text will
     automatically begin with your name. 
     }}}
-=== connect ===
- * `aliases` = `conn, con, co`
+=== drop ===
+ * `aliases` = `<None>`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
-    Connect to the game.
+    drop
 
-    Usage (at login screen): 
-      connect <email> <password>
+    Usage:
+      drop <obj>
       
-    Use the create command to first create an account before logging in.
+    Lets you drop an object from your inventory into the 
+    location you are currently in.
     }}}
-=== help ===
- * `aliases` = `h, ?`
+=== who ===
+ * `aliases` = `doing`
  * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
+ * [HelpSystem `help_category`] = `General` 
+ * Auto-help (__doc__ string): 
 {{{
-    This is an unconnected version of the help command,
-    for simplicity. It shows a pane or info. 
-    }}}
-=== quit ===
- * `aliases` = `q, qu`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    We maintain a different version of the quit command
-    here for unconnected players for the sake of simplicity. The logged in
-    version is a bit more complicated.
-    }}}
-=== create ===
- * `aliases` = `cre, cr`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    Create a new account.
+    who
 
-    Usage (at login screen):
-      create "playername" <email> <password>
+    Usage:
+      who 
+      doing 
 
-    This creates a new player account.
-
+    Shows who is currently online. Doing is an 
+    alias that limits info also for those with 
+    all permissions.
     }}}
-=== look ===
- * `aliases` = `l`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `general` 
-{{{
-    This is an unconnected version of the look command for simplicity. 
-    All it does is re-show the connect screen. 
-    }}}
-== system ==
+== System ==
 === @reload ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:reload`
- * [HelpSystem `help_category`] = `system` 
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{
     Reload the system
 
@@ -896,30 +896,68 @@ More information about how commands work can be found in the [Commands Command d
     This reloads the system modules and
     re-validates all scripts. 
     }}}
-=== @scripts ===
- * `aliases` = `@listscripts`
- * [Permissions `permissions`] = `cmd:listscripts`
- * [HelpSystem `help_category`] = `system` 
+=== @stats ===
+ * `aliases` = `@db`
+ * [Permissions `permissions`] = `cmd:stats`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{
-    Operate on scripts.
+    @stats - show object stats
 
     Usage:
-      @scripts[/switches] [<obj or scriptid>]
-      
-    Switches:
-      stop - stops an existing script
-      validate - run a validation on the script(s)
+      @stats
 
-    If no switches are given, this command just views all active
-    scripts. The argument can be either an object, at which point it
-    will be searched for all scripts defined on it, or an script name
-    or dbref. For using the /stop switch, a unique script dbref is
-    required since whole classes of scripts often have the same name.
+    Shows stats about the database.
+    }}}
+=== @version ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
+{{{
+    @version - game version
+
+    Usage:
+      @version
+
+    Display the game version info.
+    }}}
+=== @service ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:service`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
+{{{
+    @service - manage services
+
+    Usage:
+      @service[/switch] <service>
+
+    Switches:
+      start  - activates a service
+      stop   - stops a service
+      list   - shows all available services
+      
+    Service management system. Allows for the listing,
+    starting, and stopping of services.
+    }}}
+=== @ps ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:ps`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
+{{{
+    @ps - list processes
+    Usage
+      @ps 
+
+    Shows the process/event table.
     }}}
 === @py ===
  * `aliases` = `!`
  * [Permissions `permissions`] = `cmd:py`
- * [HelpSystem `help_category`] = `system` 
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{
     Execute a snippet of python code 
 
@@ -941,72 +979,11 @@ More information about how commands work can be found in the [Commands Command d
     own object, and 'here' which refers to the current
     location. 
     }}}
-=== @objects ===
- * `aliases` = `@listobjects, @listobjs`
- * [Permissions `permissions`] = `cmd:listobjects`
- * [HelpSystem `help_category`] = `system` 
-{{{
-    Give a summary of object types in database
-
-    Usage:
-      @objects [<nr>]
-
-    Gives statictics on objects in database as well as 
-    a list of <nr> latest objects in database. If not 
-    given, <nr> defaults to 10.
-    }}}
-=== @stats ===
- * `aliases` = `@db`
- * [Permissions `permissions`] = `cmd:stats`
- * [HelpSystem `help_category`] = `system` 
-{{{
-    @stats - show object stats
-
-    Usage:
-      @stats
-
-    Shows stats about the database.
-    }}}
-=== @shutdown ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:shutdown`
- * [HelpSystem `help_category`] = `system` 
-{{{
-    @shutdown
-
-    Usage:
-      @shutdown [announcement]
-
-    Shut the game server down gracefully. 
-    }}}
-=== @version ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `<No restrictions>`
- * [HelpSystem `help_category`] = `system` 
-{{{
-    @version - game version
-
-    Usage:
-      @version
-
-    Display the game version info.
-    }}}
-=== @time ===
- * `aliases` = `@uptime`
- * [Permissions `permissions`] = `cmd:time`
- * [HelpSystem `help_category`] = `system` 
-{{{
-    @time
-
-    Usage:
-      @time 
-    
-    Server local time.
-    }}}
 === @list ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:list`
- * [HelpSystem `help_category`] = `system` 
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{ 
     @list - list info
 
@@ -1022,63 +999,74 @@ More information about how commands work can be found in the [Commands Command d
     Shows game related information depending
     on which argument is given.
     }}}
-=== @ps ===
+=== @shutdown ===
  * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:ps`
- * [HelpSystem `help_category`] = `system` 
+ * [Permissions `permissions`] = `cmd:shutdown`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{
-    @ps - list processes
-    Usage
-      @ps 
-
-    Shows the process/event table.
-    }}}
-=== @service ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:service`
- * [HelpSystem `help_category`] = `system` 
-{{{
-    @service - manage services
+    @shutdown
 
     Usage:
-      @service[/switch] <service>
+      @shutdown [announcement]
 
-    Switches:
-      start  - activates a service
-      stop   - stops a service
-      list   - shows all available services
+    Shut the game server down gracefully. 
+    }}}
+=== @scripts ===
+ * `aliases` = `@listscripts`
+ * [Permissions `permissions`] = `cmd:listscripts`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
+{{{
+    Operate on scripts.
+
+    Usage:
+      @scripts[/switches] [<obj or scriptid>]
       
-    Service management system. Allows for the listing,
-    starting, and stopping of services.
+    Switches:
+      stop - stops an existing script
+      validate - run a validation on the script(s)
+
+    If no switches are given, this command just views all active
+    scripts. The argument can be either an object, at which point it
+    will be searched for all scripts defined on it, or an script name
+    or dbref. For using the /stop switch, a unique script dbref is
+    required since whole classes of scripts often have the same name.
     }}}
-== testing ==
-=== @test ===
- * `aliases` = `@te, @test all`
- * [Permissions `permissions`] = `cmd:immortals`
- * [HelpSystem `help_category`] = `testing` 
+=== @time ===
+ * `aliases` = `@uptime`
+ * [Permissions `permissions`] = `cmd:time`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{
-    test the command system
+    @time
 
     Usage:
-      @test <any argument or switch>
-
-    This command will echo back all argument or switches
-    given to it, showcasing the muxcommand style. 
+      @time 
+    
+    Server local time.
     }}}
-=== @testcom ===
- * `aliases` = `<None>`
- * [Permissions `permissions`] = `cmd:immortals wizards`
- * [HelpSystem `help_category`] = `testing` 
+=== @objects ===
+ * `aliases` = `@listobjects, @listobjs`
+ * [Permissions `permissions`] = `cmd:listobjects`
+ * [HelpSystem `help_category`] = `System` 
+ * Auto-help (__doc__ string): 
 {{{
-    Test the command system
+    Give a summary of object types in database
 
     Usage:
-      @testcom/create/list [channel]
+      @objects [<nr>]
+
+    Gives statictics on objects in database as well as 
+    a list of <nr> latest objects in database. If not 
+    given, <nr> defaults to 10.
     }}}
+== Testing ==
 === @testperm ===
  * `aliases` = `<None>`
  * [Permissions `permissions`] = `cmd:immortals wizards`
- * [HelpSystem `help_category`] = `testing` 
+ * [HelpSystem `help_category`] = `Testing` 
+ * Auto-help (__doc__ string): 
 {{{
     Test command - test permissions 
 
@@ -1092,4 +1080,85 @@ More information about how commands work can be found in the [Commands Command d
     against these locks. If also <permstring> is given,
     match this against the given locks instead.
 
+    }}}
+=== @testcom ===
+ * `aliases` = `<None>`
+ * [Permissions `permissions`] = `cmd:immortals wizards`
+ * [HelpSystem `help_category`] = `Testing` 
+ * Auto-help (__doc__ string): 
+{{{
+    Test the command system
+
+    Usage:
+      @testcom/create/list [channel]
+    }}}
+=== @test ===
+ * `aliases` = `@te, @test all`
+ * [Permissions `permissions`] = `cmd:immortals`
+ * [HelpSystem `help_category`] = `Testing` 
+ * Auto-help (__doc__ string): 
+{{{
+    test the command system
+
+    Usage:
+      @test <any argument or switch>
+
+    This command will echo back all argument or switches
+    given to it, showcasing the muxcommand style. 
+    }}}
+== Unloggedin ==
+=== look ===
+ * `aliases` = `l`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Unloggedin` 
+ * Auto-help (__doc__ string): 
+{{{
+    This is an unconnected version of the look command for simplicity. 
+    All it does is re-show the connect screen. 
+    }}}
+=== connect ===
+ * `aliases` = `conn, con, co`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Unloggedin` 
+ * Auto-help (__doc__ string): 
+{{{
+    Connect to the game.
+
+    Usage (at login screen): 
+      connect <email> <password>
+      
+    Use the create command to first create an account before logging in.
+    }}}
+=== create ===
+ * `aliases` = `cre, cr`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Unloggedin` 
+ * Auto-help (__doc__ string): 
+{{{
+    Create a new account.
+
+    Usage (at login screen):
+      create "playername" <email> <password>
+
+    This creates a new player account.
+
+    }}}
+=== help ===
+ * `aliases` = `h, ?`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Unloggedin` 
+ * Auto-help (__doc__ string): 
+{{{
+    This is an unconnected version of the help command,
+    for simplicity. It shows a pane or info. 
+    }}}
+=== quit ===
+ * `aliases` = `q, qu`
+ * [Permissions `permissions`] = `<No restrictions>`
+ * [HelpSystem `help_category`] = `Unloggedin` 
+ * Auto-help (__doc__ string): 
+{{{
+    We maintain a different version of the quit command
+    here for unconnected players for the sake of simplicity. The logged in
+    version is a bit more complicated.
     }}}
