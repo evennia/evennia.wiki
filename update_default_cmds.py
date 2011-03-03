@@ -33,10 +33,10 @@ CATEGORY = \
 
 ENTRY = \
 """=== %s ===
- * `aliases` = `%s`
- * [Permissions `permissions`] = `%s`
- * [HelpSystem `help_category`] = `%s` 
- * Auto-help (__doc__ string): 
+ * ||`key`|| `%s` ||
+ * ||`aliases`|| `%s` ||
+ * ||[Permissions permissions] || `%s` ||
+ * || [HelpSystem help_category] = `%s` ||
 {{{%s}}}
 """
 
@@ -70,7 +70,7 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
     for help_category, cmdlist in sorted(cmddict.items()):
         string += CATEGORY % help_category
         for cmdtup in cmdlist:
-            string += ENTRY % (cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), cmdtup[3], cmdtup[4])
+            string += ENTRY % (cmdtup[0], cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), cmdtup[3], cmdtup[4])
     wfile = open(filename, 'w')
     wfile.write(string)
     wfile.close()
