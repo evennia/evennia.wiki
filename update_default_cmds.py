@@ -1,0 +1,90 @@
+#
+#
+# This creates a Google wiki page for all default commands with __doc__ strings. 
+#
+# Import this from a Django-aware shell, then call run_update.
+#
+#
+
+import os
+import imp
+
+from src.commands.default import cmdset_default
+from src.commands.default import cmdset_unloggedin
+
+HEADER = \
+"""#summary Auto-generated list of default Evennia commands
+
+= Commands in the default (Mux-like) command set = 
+
+_Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually.__
+
+The commands are ordered after their given help category, which oftenmost match a module in `src/commands/default`. So
+the code for a command in the "General" category can most likely be found in `src/commands/default/general.py`.
+
+More information about how commands work can be found in the [Commands Command documentation].
+
+<wiki:toc max_depth="3" />
+
+"""
+CATEGORY = \
+"""== %s ==
+"""
+
+ENTRY = \
+"""=== %s ===
+ * `aliases` = `%s`
+ * [Permissions `permissions`] = `%s`
+ * [HelpSystem `help_category`] = `%s` 
+`%s`
+"""
+
+def get_command_docs(sets):
+    """
+    Extract all commands from the command set
+    """
+    cmddict = {}
+    for cmdset in sets:
+        for command in cmdset.commands:
+            key = command.key
+            #import pdb
+            #pdb.set_trace()
+    
+            aliases = command.__class__.__dict__.get("aliases", None)
+            if not aliases: aliases = ["<None>"]
+            permissions = command.__class__.__dict__.get("permissions", None)
+            if not permissions: permissions = ["<No restrictions>"]
+            help_category = command.__class__.__dict__.get("help_category", "General")
+            if not help_category in cmddict:
+                cmddict[help_category] = [(key, aliases, permissions, help_category, command.__doc__)]
+            else:
+                cmddict[help_category].append((key, aliases, permissions, help_category, command.__doc__))
+    return cmddict
+        
+def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
+    """
+    Write a properly formatted wiki page
+    """
+    string = HEADER
+    for help_category, cmdlist in cmddict.items():
+        string += CATEGORY % help_category
+        for cmdtup in cmdlist:
+            string += ENTRY % (cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), cmdtup[3], cmdtup[4])
+    wfile = open(filename, 'w')
+    wfile.write(string)
+    wfile.close()
+
+def run_update():
+    fname = "DefaultCommandHelp.wiki"
+    sets = [cmdset_default.DefaultCmdSet(), cmdset_unloggedin.UnloggedinCmdSet()]
+    print "... obtained default cmdsets"
+    cmd_dict = get_command_docs(sets)
+    ncmd = sum([len(clist) for clist in cmd_dict.values()])
+    ncat = len(cmd_dict)
+    cats = ", ".join(cmd_dict.keys())
+    print "... parsed %i commands in %i categories. (%s)" % (ncmd, ncat, cats)
+    write_wiki_page(cmd_dict, filename=fname)
+    print "... Sucessfully re-created %s" % fname
+
+if __name__ == "__main__": 
+    print "Import this module from a django-aware shell, then call run_update"
