@@ -3,7 +3,8 @@
 This section contains information useful to world builders. 
 
 == Building basics ==
- 
+
+ * [DefaultCommandHelp Default in-game commands] 
  * [BuildingQuickstart Building Quick-start]
  * [BuildingPermissions Giving build permissions to others]
  * [Colours Adding colour]
