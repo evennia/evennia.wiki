@@ -23,7 +23,9 @@ A _Command Set_ holds any number of Command class instances, and one Command can
 
 == Defining a Command ==
 
-All commands are implemented as normal Python classes inheriting from the base `Command` class `src/commands/commands.Command`. You define a new command by assigning a few class-global properties on this inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you should be aware that the command handler creates an instance of this class when you call that command, and assigns the new object a few useful properties that you can assume to be there when coding. 
+All commands are implemented as normal Python classes inheriting from the base `Command` class `game.gamesrc.commands.basecommand.Command`. You will however find that this Command class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
+
+You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class when you call that command, then assigns the new object a few useful properties that you can assume to always assume to be available. 
 
 === Properties assigned to the command instance at run-time ===
 
@@ -91,11 +93,9 @@ class CmdLookAt(Command):
 }}}
 The power of having commands as classes and to separate `parse()` and
 `func()` lies in the ability to inherit functionality without having
-to parse every command individually. If you look at the default
-commands in `src/commands/default` you'll find that they
-all inherit from a custom class `MuxCommand`. That parent class implements a
+to parse every command individually. For example, as mentioned the default commands, all inherit from `MuxCommand`. `MuxCommand` implements its own version of 
 `parse()` that understands all the specifics of MUX-like
-commands. Almost all the other commands thus don't need to implement
+commands. Almost none of the default commands thus need to implement
 `parse()` at all, but can rely on the incoming string being parsed by
 the parent.
 
