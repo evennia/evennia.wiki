@@ -140,8 +140,6 @@ A simple way to add this (temporarily) to yourself for testing would be to use t
 }}}
 For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. For more advanced use of commands you do need to learn to use scripts too. 
 
-_Note: When creating a new !CmdSet class or adding new commands to an existing cmdset definition, you need to restart the server to update objects (just giving the `@reload` command is not enough). This is due to how Python lazy-loads modules._ 
-
 
 ===Adding and merging command sets ===
 
