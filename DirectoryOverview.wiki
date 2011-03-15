@@ -92,7 +92,7 @@ src/
   config/
   help/
   objects/
-  permissions/
+  locks/
   players/
   scripts/
   server/
@@ -132,9 +132,10 @@ This defines the [HelpSystem help system] of Evennia, the command auto-help as w
 
 `src/objects` defines how the in-game [Objects objects] are stored, found and handled in the database. 
 
-=== `src/permissions`===
+=== `src/locks`===
 
-This directory defines the powerful [Permissions permission system] of Evennia, a system that serves both as access limiter and as the "lock" functionality found in other code bases. Here you will also find the default permission setup and access groups used by the server if no custom setup is given. 
+This directory defines the powerful [Locks lock system] of Evennia, a system that serves to restrict access to objects. 
+The default lock functions are found here.
 
 === `src/players` ===
 

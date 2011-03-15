@@ -51,9 +51,10 @@ Beyond those properties assigned to all [Typeclasses typeclassed] objects, the O
  * `aliases` - a list of alternative names for the object. Aliases are stored database objects, but the `aliases` property receives and returns lists - so assign to it like normal, e.g. `obj.aliases=['flower', 'red blossom']` 
  * `location` - a reference to the object currently storing this object. 
  * `home` is a backup location. The main motivation for it is to have a safe place to move the object to if its `location` is destroyed. 
- * `nicks` - as opposed to aliases, a [Nick] holds a convenient nickname replacement for a real name, word or sequence, only valid for this object. Nicks are stored in the database and are a bit more complex than aliases since they have a _type_ that defines where Evennia tries to do the substituion. You can get all stored nicks through the `nicks` property, but not assign anything to it - use `obj.nickhandler()` instead. 
+ * `nicks` - as opposed to aliases, a [Nick] holds a convenient nickname replacement for a real name, word or sequence, only valid for this object. Nicks are stored in the database and are a bit more complex than aliases since they have a _type_ that defines where Evennia tries to do the substituion. Use nicks.get(alias) to get a nick, or nicks.add() to add a new one.
  * `player` - this holds a reference to a connected [Players Player] controlling this object (if any). Note that this is set also if the controlling player is _not_ currently online - to test if a server is online, use `has_player` instead. 
  * `sessions` - if `player` field is set _and the player is online_, this is a list of all active sessions (server connections) to contact them through.
+ * `permissions` - a list of [Locks permission strings] for defining access rights.
  * `has_player` - a shorthand for checking if an online player is currently connected to this object. 
  * `contents` - this is a list referencing all objects 'inside' this object, that is which has this object set as their `location`.
  * `exits` - this returns all objects inside this object that are _Exits_, that is, has the `_destination` attribute assigned to them.
@@ -67,10 +68,7 @@ The Object also has a host of useful utility functions. See the function headers
  * `msg` - this function is used to send messages from the server to a player connected to this object. 
  * `msg_contents` - calls `msg` on all objects inside this object.
  * `search` - this is a convenient way to search for a specific object, at a given location or globally. 
- * `nickhandler` - Allows for the setting of _Nicks_ (see _nicks_ above).
  * `execute_cmd` - Lets the object execute the given string as if it was given on the command line.
- * `has_perm` - Lets another object decide if they are allowed to access this object (See [Permissions])
- * `has_perm_on` - Like `has_perm` but reversed. Lets _this_ object check its permission on a given object. See [Permissions].
  * `move_to` - perform a full move of this object to a new location. This is the main move method and will call all relevant hooks, do all checks etc. 
  * `clear_exits` - will delete all [Objects#Exits Exits] to _and_ from this object. 
  * `clear_contents` - this will not delete anything, but rather move all contents (except Exits) to their designated `Home` locations.

@@ -37,7 +37,7 @@ ENTRY = \
 """=== %s ===
  * `key` = `%s`
  * `aliases` = `%s` 
- * [Permissions permissions] = `%s` 
+ * [Locks locks] = `%s` 
  * [HelpSystem help_category] = `%s` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{%s}}}
@@ -53,16 +53,16 @@ def get_command_docs(sets):
             key = command.key    
             aliases = command.__class__.__dict__.get("aliases", None)
             if not aliases: aliases = ["<None>"]
-            permissions = command.__class__.__dict__.get("permissions", None)
-            if not permissions: permissions = ["<No restrictions>"]
+            locks = command.__class__.__dict__.get("locks", None)
+            if not locks: locks = ["<No access>"]
             help_category = command.__class__.__dict__.get("help_category", "General").capitalize()
             if iset == 1:
                 # we are in the unloggedin set.
                 help_category = "Unloggedin"
             if not help_category in cmddict:
-                cmddict[help_category] = [(key, aliases, permissions, help_category, command.__doc__)]
+                cmddict[help_category] = [(key, aliases, locks, help_category, command.__doc__)]
             else:
-                cmddict[help_category].append((key, aliases, permissions, help_category, command.__doc__))
+                cmddict[help_category].append((key, aliases, locks, help_category, command.__doc__))
     return cmddict
         
 def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):

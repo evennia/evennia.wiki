@@ -46,11 +46,11 @@ Let's add some flavor.
 {{{
 > @describe box = This is a large and very heavy box.
 }}}
-If you try the `get` command we will pick up the box. So far so good, but if we really want this to be a large and heavy box, people should _not_ be able to run off with it that easily. To prevent this we need to lock it down. This is done by assigning a _Permission_  to it. Make sure the box was dropped in the room, then try this: 
+If you try the `get` command we will pick up the box. So far so good, but if we really want this to be a large and heavy box, people should _not_ be able to run off with it that easily. To prevent this we need to lock it down. This is done by assigning a _Lock_  to it. Make sure the box was dropped in the room, then try this: 
 {{{
-> @perm box = get:FALSE
+> @lock box = get:false()
 }}}
-Permissions are a rather [Permissions big topic], but for now that will do what we want. This will lock the box 
+Locks are a rather [Locks big topic], but for now that will do what we want. This will lock the box 
 so noone can lift it (except superusers, they override all locks and pick it up anyway). Make 
 sure you log in as another user than #1 and try to get the box now: 
 {{{
@@ -58,7 +58,7 @@ sure you log in as another user than #1 and try to get the box now:
 You can't get that. 
 }}}
 Think the default error message looks dull? The `get` command looks for an [Attributes Attribute] 
-named `get_err_msg` for returning a nicer error message (we just happen to know this, you currently would have to peek into the code for the `get` command to find out). You set attributes using the `@set` command (if you logged in as another user, you need to have 
+named `get_err_msg` for returning a nicer error message (we just happen to know this, you can peek into the code for the `get` command to find out. You can also look at the list [Locks here]). You set attributes using the `@set` command (if you logged in as another user, you need to have 
 build permissions again for this):
 {{{
 > @set box/get_err_msg = The box is way too heavy for you to lift. 

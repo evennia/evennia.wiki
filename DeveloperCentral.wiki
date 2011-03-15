@@ -18,7 +18,7 @@ This page serves as a central nexus for useful information regarding coding usin
   * [Scripts]
   * [Players]
   * [Attributes] 
- * [Permissions Permission system]
+ * [Locks Locks and Permissions]
  * [Communications] 
  * [HelpSystem Help System]
  * [Nicks]

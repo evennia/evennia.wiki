@@ -41,10 +41,10 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`
 Beyond what Evennia automatically adds to your class instance at run-time, your job is to define the following class properties: 
  * `key` - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button". Maximum number of space-separated words that can be part of a command name is given by `settings.CMD_MAXLEN`.  
  * `aliases` (optional) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
- * `permissions` (optional) - a [Permissions permission string].
+ * `locks`  - a [Locks lock definition], usually on the form "cmd:<lockfuncs>".
  * `help category` (optional) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
 
-You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how permissions work). 
+You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
 
 `parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). 
 

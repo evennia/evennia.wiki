@@ -16,7 +16,7 @@ is that all the listed game entities inherit a common interface from the typecla
  * `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'.
  * `name` - this is an alias for `key` above. 
  * `date_created` - time stamp when this object was created.
- * `permissions` - a [Permissions permission string]
+ * `locks` - the [Locks lockhandler] that manages access restrictsions. Use locks.add(), locks.get() etc. 
  * `dbref` - the database id (database ref) of the object. This is a unique integer. 
  
 There are two final properties that warrant special mention: 
