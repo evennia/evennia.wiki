@@ -11,6 +11,10 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
  * [http://groups.google.com/group/evennia Evennia mailing list] (better web interface can be found from the portal)
 
+== Third-party Evennia links ==
+
+ * [http://lotek.heavy.ch/evennia#Hosting Hosting Evennia on Webfaction]
+
 == Frameworks ==
  * [http://www.djangoproject.com/ Django's homepage]
   * [http://docs.djangoproject.com/en Documentation]
