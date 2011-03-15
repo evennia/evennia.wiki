@@ -157,7 +157,7 @@ obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
 obj2.access(obj1, "enter") # this returns True!
 }}}
 
-= Superusers =
+== Superusers ==
 
 There is normally only one _superuser_ account and that is the the one
 first created when starting Evennia (User #1). This is sometimes known
@@ -169,7 +169,8 @@ in your lock definitions. So when trying out game systems you should
 use a secondary character rather than #1 so your locks get tested
 correctly.
 
-== More Lock definition examples ==
+
+= More Lock definition examples =
 
 {{{
 examine: attr(eyesight, 20) or perm(Builders)
