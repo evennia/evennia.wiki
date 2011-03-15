@@ -5,14 +5,13 @@
 = Locks =
 
 For most games it is a good idea to restrict what people can do. In Evennia
-such restrictions are applied and checked by _locks_. All Evennia entities (commands,
-objects, scripts, players, help system and channels) are a
+such restrictions are applied and checked by something called _locks_. All Evennia entities ([Commands commands], [Objects objects], [Scripts scripts], [Players players], [Help help system], [Communications#Msg messages] and [Communications#Channels channels]) are accessed through locks. 
 
 A lock can be thought of as an "access rule" restricting a particular
-type of access to an object.  Whenever another object wants that kind
-of access the lock will analyze that object in different ways to
+use of an Evennia entity.  Whenever another entity wants that kind
+of access the lock will analyze that entity in different ways to
 determine if access should be granted or not. Evennia implements a "lockdown" 
-philosophy - all objects are inaccessible unless you explicitly define a lock
+philosophy - all entities are inaccessible unless you explicitly define a lock
 that allows some or full access. 
 
 Let's take an example: An object has a lock on itself that restricts
@@ -32,13 +31,12 @@ The in-game command for setting locks on objects is `@locks`:
 }}}
 The `<lockstring>` is a string on a certain form that defines the behaviour of the lock. We will go into more detail on how `<lockstring>` should look in the next section.
 
-Code-wise, Evennia handles locks through the `locks` property of all relevant entities. This is a 
+Code-wise, Evennia handles locks through what is usually called `locks` on all relevant entities. This is a 
 handler that allows you to add, delete and check locks. 
 {{{
  myobj.locks.add(<lockstring>)
 }}}
-One can call `locks.check()` to perform a lock check, but to hide the underlying implementation 
-all objects also have a convenience function called `access`. This should preferably be used.
+One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used.
 In the example below, `accessing_obj` is the object requesting the 'delete' access. This is how it would (and do) look from inside the `@delete` command:
 {{{
  if not obj.access(accessing_obj, 'delete'):
@@ -59,8 +57,7 @@ This form of writing may look complicated, so let's immediately give some much n
 {{{
  delete:id(34)   # only allow obj #34 to delete
  edit:all()      # let everyone edit 
- # only those who are not "very_weak" or are Wizards may pick this up
- get: not attr(very_weak) or perm(Wizard) 
+ get: not attr(very_weak) or perm(Wizard) # only those who are not "very_weak" or are Wizards may pick this up
 }}}
 So, a lockstring consists of the type of restriction (the `access_type`), a colon (`:`) and then a list of function calls that determine
 what is needed to pass the lock. Each function returns either `True` or `False`. AND/OR and NOT works like normal Python to combine several function checks. If the total result is True, the lock is passed. 
@@ -69,20 +66,20 @@ You can create several lock types one after the other by separating them with a 
 
 === Valid access_types ===
 
-An `access_type`, the first part of a lockstring, defines what kind of capability a lock controls, such as "delete" or "edit". You may in principle name your `access_type` anythin as long as it is unique for the particular object. Access_types are not case-sensitive.
+An `access_type`, the first part of a lockstring, defines what kind of capability a lock controls, such as "delete" or "edit". You may in principle name your `access_type` anything as long as it is unique for the particular object. Access_types are not case-sensitive.
 
 If you want to make sure the lock is used however, you should pick 
 `access_type` names that you (or the default command set) actually tries, as in the example of `@delete` above that uses the 'delete' `access_type`.
 
 Below are the access_types checked by the default commandset.
- * Commands: `cmd`
- * Objects: `owner, examine, delete, edit, get`
- * Character: Same as Objects + `puppet`
- * Exits: Same as Objects + `traverse`
- * Player: examine, delete, edit, msg
- * Attributes: None currently
- * Channel: admin, send, listen
- * HelpEntry: examine, edit
+ * [Commands]: `cmd`
+ * [Objects]: `owner, examine, delete, edit, get`
+ * [Objects#Characters Characters]: Same as Objects + `puppet`
+ * [Objects#Exits Exits]: Same as Objects + `traverse`
+ * [Players]: `examine, delete, edit, msg`
+ * [Attributes]: None currently
+ * [Communications#Channels Channels]: `admin, send, listen`
+ * [Help HelpEntry]: `examine, edit`
 
 So whenever e.g. an exit is to be traversed, a lock of the type _traverse_ will be checked. Defining a suitable lock type for an exit object would thus involve a lockstring `traverse: <lock functions>`.
 
@@ -107,8 +104,8 @@ dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**
 Some useful default lockfuncs (see lockfuncs.py for a full list):
  * `true()/all()` - give access to everyone
  * `false()/none()` - give access to noone
- * `perm(perm)` - this tries to match a given `permission` property. See below.
- * `perm_above(perm)` - requres a "higher" permission level than the one given. See below.
+ * `perm(perm)` - this tries to match a given `permission` property. See [Locks#Permissions below].
+ * `perm_above(perm)` - requres a "higher" permission level than the one given.
  * `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id. 
  * `attr(attrname)` - checks if a certain [Attributes Attribute] exists on accessing_object.
  * `attr(attrname, value)` - checks so an attribute exists on accessing_object _and_ has the given value.
@@ -169,10 +166,9 @@ correctly.
 = More Lock definition examples =
 
 {{{
-examine: attr(eyesight, 20) or perm(Builders)
+examine: attr(eyesight, excellent) or perm(Builders)
 }}}
-You are only allowed to use _examine_ on this object if you have level 20 eyesight
-or is a Builder. 
+You are only allowed to do _examine_ on this object if you have 'excellent' eyesight or is a Builder. 
 {{{
 # this limits what commands are visible to the user
 cmd: perm(Builders)
