@@ -384,9 +384,7 @@ class DefaultSet(BaseDefaultSet):
         self.add(mycommand.MyCommand())
 }}}
 
-You need to restart your server when adding new commands to an existing cmdset like this, or the new command will only be available for new characters. 
-
-_Also, note that if you change your default cmdset (in `settings.CMDSET_DEFAULT`), existing objects will *not* know of this (they only gets assigned their cmdset once, when they are first created). The `@typeclass` command with the /force switch, forces objects to re-initialize their cmdsets._
+You need to run the `@reload` command to make these changes available. 
 
 === Editing/replacing an existing default command ===
 
