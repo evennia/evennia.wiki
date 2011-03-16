@@ -5,11 +5,11 @@ _A quick-start guide to in-game building in Evennia._
 <wiki:toc max_depth="3" />
 
 
-The default command definitions coming with Evennia follows a style [UsingMUXAsAStandard similar] to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
+The default [Commands command] definitions coming with Evennia follows a style [UsingMUXAsAStandard similar] to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
 
 The default commands have the following style (where `[...]` marks optional parts):
 {{{
- command[/switch/switch...] [arguments/objects][= values]
+ command[/switch/switch...] [arguments ...]
 }}}
 A _switch_ is a special, optional flag to the command to make it behave differently. It is always put directly after the command name, and begins with a forward slash (`/`). The _arguments_ are one or more inputs to the commands. It's common to use an equal sign (`=`) when assigning something to an object. 
 
