@@ -41,7 +41,7 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`
 Beyond what Evennia automatically adds to your class instance at run-time, your job is to define the following class properties: 
  * `key` - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button". Maximum number of space-separated words that can be part of a command name is given by `settings.CMD_MAXLEN`.  
  * `aliases` (optional) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
- * `locks`  - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`.
+ * `locks`  - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Until you learn more about locks, give the lockstring `cmd:all()` to make the command available to everyone. 
  * `help category` (optional) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
@@ -148,6 +148,8 @@ _Note: This is a complex topic mostly interesting to advanced users._
 !CmdSets have the special ability that they can be merged together
 into a new, temporary set. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` to an object that already had a command set defined on it. The two sets will be evaluated and a temporary, _merged set_ will be created out of the commands in both sets. Only the commands in this merged set is from that point available to the player. 
 Which of the ingoing commands end up in the merged set is defined by the _merge rule_ and the relative _priorities_ of the two sets. Removing the new set again will non-destructively restore the previous set. 
+
+Cmdsets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. The very first cmdset in this stack is called the _Default cmdset_ and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
 
 !CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
 for example a player entering a dark room. You don't want the player
@@ -288,6 +290,7 @@ You have just downloaded Evennia and wants to try to add a new command to use. T
  # Import `game.gamesrc.commands.basecommands.MuxCommand` (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
  # Create a new class in `mycommand` that inherits from `MuxCommand`.
  # Set the class variable `key` to the name to call your command with, say `mycommand`.
+ # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring], such as `cmd:all()`.
  # Define a class method `func()` that does stuff. 
  # Give your class a useful __doc__ string, this acts as the help entry for the command.
 Your command definition is now ready. Here's an example of how it could look: 
@@ -306,6 +309,7 @@ class MyCommand(MuxCommand):
     """
 
     key = "mycommand"
+    locks = "cmd:all()"
 
     def func(self):
         "This actually does things"
@@ -341,9 +345,9 @@ Log into your game and add the cmdset to yourself like this:
 {{{
 @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
-There, you should now be able to run the `mycommand` command. This is infact exactly how the `add_cmdset` [Scripts script] go about adding cmdsets "permanently" to objects - all the script does is automatically running the above command on the object every time the server starts up!
+There, you should now be able to run the `mycommand` command. This is infact exactly how the `add_cmdset` [Scripts script] go about adding cmdsets "permanently" to objects - all the script does is automatically run the above command on the object every time the server starts up!
 
-To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set (you can also name the set to remove). You will never remove the default set, if any. 
+To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set (you can also name the set to remove, this where the cmdset's key comes in handy). 
 
 You can add your command set to an object's default command set with this command:
 {{{
