@@ -390,7 +390,7 @@ You need to run the `@reload` command to make these changes available.
 
 This works the same way as in the previous section. Just set your new command class' `key` variable to be the same as that of the command to replace. So if you want to replace the default `look` command, just make sure to set your new command's `key` variable to `look` as well. 
 
-If you want to expand/build on the original command, just copy&paste its command class from `src/commands/default`(the `look` class is for example found in `src/commands/default/general.py`) into `game/gamesrc/commands` and edit it there. Again, remember that you have to restart the server when adding a new command to a command set. 
+If you want to expand/build on the original command, just copy&paste its command class from `src/commands/default`(the `look` class is for example found in `src/commands/default/general.py`) into `game/gamesrc/commands` and edit it there. 
 
 == Adding a command prompt ==
 
