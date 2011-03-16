@@ -9,7 +9,7 @@ The default command definitions coming with Evennia follows a style [UsingMUXAsA
 
 The default commands have the following style (where `[...]` marks optional parts):
 {{{
- command[/switch/switch...] [arguments ...]
+ command[/switch/switch...] [arguments/objects][= values]
 }}}
 A _switch_ is a special, optional flag to the command to make it behave differently. It is always put directly after the command name, and begins with a forward slash (`/`). The _arguments_ are one or more inputs to the commands. It's common to use an equal sign (`=`) when assigning something to an object. 
 
