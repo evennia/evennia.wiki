@@ -169,6 +169,15 @@ examine: attr(eyesight, excellent) or perm(Builders)
 }}}
 You are only allowed to do _examine_ on this object if you have 'excellent' eyesight or is a Builder. 
 {{{
+# lock for the tell command
+cmd: perm(Builders) and not perm(no_tell)
+}}}
+Locks can be used to implement highly specific bans. Set this on e.g. the `tell` command, then give a player the "permission" `no_tell` to disable their use of this particular command henceforth. 
+{{{
+open: holds('the green key') or perm(Builder) 
+}}}
+This would be called by the `open` command on the door and allows the door to be passed if you are a Builder or has the right key in your inventory.
+{{{
 # this limits what commands are visible to the user
 cmd: perm(Builders)
 }}}
