@@ -29,7 +29,13 @@ don't (_Global_ scripts) are some of the book-keeping scripts started by the Eve
 Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can 
 inherit all scripts from `game.gamesrc.scripts.basescript.Script`.
 
-If `myobj` is an [Objects Object], you add the script to the _script handler_ called `scripts` that all Objects have. The handler takes care of all initialization and startup of the script for you.
+You can try out scripts an add them to objects by use of the `@script` command (not to the confused with `@scripts` which lists scripts). You can try it out with an example script: 
+{{{
+ > @script self = examples.bodyfunctions.BodyFunctions
+}}}
+This should cause some random messages. The `/stop` switch will kill the script again. 
+
+In code, you add scripts to [Objects] and the script can then manipulate the object as desired. The script is added to the object's _script handler_ called `scripts`. The handler takes care of all initialization and startup of the script for you.
 {{{
 # adding a script to an existing object 'myobj'
 
