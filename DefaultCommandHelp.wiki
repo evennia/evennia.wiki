@@ -505,6 +505,28 @@ how commands work can be found in the [Commands Command documentation].
     unique. 
 
     }}}
+=== @script ===
+ * `key` = `@script`
+ * `aliases` = `@addscript` 
+ * [Locks locks] = `cmd:perm(script) or perm(Wizards)` 
+ * [HelpSystem help_category] = `Building` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    attach scripts
+
+    Usage:
+      @script[/switch] <obj> = <script.path or scriptkey>
+    
+    Switches:
+      start - start a previously added script
+      stop - stop a previously added script
+
+    Attaches the given script to the object and starts it. Script path can be given
+    from the base location for scripts as given in settings. 
+    If stopping/starting an already existing script, the script's key
+    can be given instead (if giving a path, *all* scripts with this path 
+    on <obj> will be affected).
+    }}}
 === @set ===
  * `key` = `@set`
  * `aliases` = `<None>` 
@@ -778,28 +800,6 @@ how commands work can be found in the [Commands Command documentation].
 
     Gracefully disconnect from the game.
     }}}
-=== @script ===
- * `key` = `@script`
- * `aliases` = `@addscript` 
- * [Locks locks] = `cmd:perm(script) or perm(Wizards)` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{
-    attach scripts
-
-    Usage:
-      @script[/switch] <obj> = <script.path or scriptkey>
-    
-    Switches:
-      start - start a previously added script
-      stop - stop a previously added script
-
-    Attaches the given script to the object and starts it. Script path can be given
-    from the base location for scripts as given in settings. 
-    If stopping/starting an already existing script, the script's key
-    can be given instead (if giving a path, *all* scripts with this path 
-    on <obj> will be affected).
-    }}}
 === access ===
  * `key` = `access`
  * `aliases` = `groups, hierarchy` 
@@ -977,7 +977,7 @@ how commands work can be found in the [Commands Command documentation].
 === who ===
  * `key` = `who`
  * `aliases` = `doing` 
- * [Locks locks] = `['<No access>']` 
+ * [Locks locks] = `<No access>` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1154,7 +1154,7 @@ how commands work can be found in the [Commands Command documentation].
 === @version ===
  * `key` = `@version`
  * `aliases` = `<None>` 
- * [Locks locks] = `['<No access>']` 
+ * [Locks locks] = `<No access>` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
