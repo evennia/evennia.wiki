@@ -7,7 +7,7 @@ _Note: This wiki page is auto-generated from the current status of the code base
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
-The default [Commands#Command_Sets command set] currently contains 67 commands in 7 categories. More information about 
+The default [Commands#Command_Sets command set] currently contains 68 commands in 7 categories. More information about 
 how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
@@ -344,8 +344,10 @@ how commands work can be found in the [Commands Command documentation].
     Switches:
        teleport - move yourself to the new room
 
-    Example:
-       @dig kitchen = north; n, south;s : big_scary_door
+    Examples:
+       @dig kitchen = north;n, south;s
+       @dig house:myrooms.MyHouseTypeclass
+       @dig sheer cliff;cliff;sheer = climb up, climb down
 
     This command is a convenient way to build rooms quickly; it creates the new room and you can optionally
     set up exits back and forth between your current room and the new one. You can add as many aliases as you
@@ -776,6 +778,28 @@ how commands work can be found in the [Commands Command documentation].
 
     Gracefully disconnect from the game.
     }}}
+=== @script ===
+ * `key` = `@script`
+ * `aliases` = `@addscript` 
+ * [Locks locks] = `c, m, d, :, p, e, r, m, (, s, c, r, i, p, t, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [HelpSystem help_category] = `General` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    attach scripts
+
+    Usage:
+      @script[/switch] <obj> = <script.path or scriptkey>
+    
+    Switches:
+      start - start a previously added script
+      stop - stop a previously added script
+
+    Attaches the given script to the object and starts it. Script path can be given
+    from the base location for scripts as given in settings. 
+    If stopping/starting an already existing script, the script's key
+    can be given instead (if giving a path, *all* scripts with this path 
+    on <obj> will be affected).
+    }}}
 === access ===
  * `key` = `access`
  * `aliases` = `groups, hierarchy` 
@@ -1011,7 +1035,9 @@ how commands work can be found in the [Commands Command documentation].
     Usage:
       @py <cmd>
 
-    In this limited python environment.
+    In this limited python environment, there are a 
+    few variables made available to give access to 
+    the system. 
 
     available_vars: 'self','me'  : caller
                     'here'  : caller.location
@@ -1023,7 +1049,7 @@ how commands work can be found in the [Commands Command documentation].
                     'ConfigValue' ConfigValue class
     only two
     variables are defined: 'self'/'me' which refers to one's
-    own object, and 'here' which refers to the current
+    own object, and 'here' which refers to self's current
     location. 
     }}}
 === @reload ===
