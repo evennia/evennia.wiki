@@ -103,7 +103,7 @@ dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**
 
 Some useful default lockfuncs (see lockfuncs.py for a full list):
  * `true()/all()` - give access to everyone
- * `false()/none()` - give access to noone
+ * `false()/none()/superuser()` - give access to noone. Superusers bypass the check entirely.
  * `perm(perm)` - this tries to match a given `permission` property. See [Locks#Permissions below].
  * `perm_above(perm)` - requres a "higher" permission level than the one given.
  * `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id. 
@@ -111,6 +111,8 @@ Some useful default lockfuncs (see lockfuncs.py for a full list):
  * `attr(attrname, value)` - checks so an attribute exists on accessing_object _and_ has the given value.
  * `attr_gt(attrname, value)` - checks so accessing_object has a value larger (>) than the given value.
  * `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for >=, <, <= and !=. 
+ * `holds(objid)` - checks so the accessing objects contains an object of given name or dbref. 
+
 
 ==Default locks==
 
