@@ -138,7 +138,7 @@ A simple way to add this (temporarily) to yourself for testing would be to use t
 {{{
  @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
-For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. The adding/removal of `CmdSet`s from objects are closely related to [Scripts]. For more advanced use of commands you do need to learn to use scripts too. 
+For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()` in e.g. `object.at_object_creation()`. 
 
 
 ===Adding and merging command sets ===
@@ -345,11 +345,11 @@ Log into your game and add the cmdset to yourself like this:
 {{{
 @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
-There, you should now be able to run the `mycommand` command. This is infact exactly how the `add_cmdset` [Scripts script] go about adding cmdsets "permanently" to objects - all the script does is automatically run the above command on the object every time the server starts up!
+There, you should now be able to run the `mycommand` command. 
 
 To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set (you can also name the set to remove, this where the cmdset's key comes in handy). 
 
-You can add your command set to an object's default command set with this command:
+You can replace an object's default command set with this command:
 {{{
 @py myobject.cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
@@ -362,7 +362,7 @@ Be careful to replace the default cmdset on yourself unless you really know what
  
 === Appending a new command to the default command set ===
 
-You don't have to learn scripting to add your command permanently though. Instead of manually appending your custom cmdset you can choose to extend the default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
+Instead of manually appending your custom cmdset you can choose to extend Evennia's  default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
 
 The default command set is found in `src/commands/default/cmdset_default.py` but there is already a shortcut to it in `gamesrc/commands/basecmdset.py` called `DefaultCmdSet`. Add your command to the end of the `DefaultSet` class and you will in fact append it to the existing command set. 
 {{{
