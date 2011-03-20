@@ -17,7 +17,7 @@ how commands work can be found in the [Commands Command documentation].
 === @boot ===
  * `key` = `@boot`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, o, o, t, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, )` 
+ * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, o, o, t, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -87,17 +87,13 @@ how commands work can be found in the [Commands Command documentation].
     @perm - set permissions
 
     Usage:
-      @perm[/switch] [<object>] = [<permission>]
-      @perm[/switch] [*<player>] = [<permission>]
-
+      @perm[/switch] <object> [= <permission>[,<permission>,...]]
+      
     Switches:
       del : delete the given permission from <object>.
-      list : list all permissions, or those set on <object>
             
-    Use * before the search string to add permissions to a player. 
     This command sets/clears individual permission strings on an object.
-    Use /list without any arguments to see all available permissions
-    or those defined on the <object>/<player> argument. 
+    If no permission is given, list all permissions on <object>
     }}}
 === @puppet ===
  * `key` = `@puppet`
@@ -166,7 +162,7 @@ how commands work can be found in the [Commands Command documentation].
 === @batchcode ===
  * `key` = `@batchcode`
  * `aliases` = `@batchcodes` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, a, t, c, h, c, o, m, m, a, n, d, s, )` 
+ * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, a, t, c, h, c, o, m, m, a, n, d, s, ),  , o, r,  , s, u, p, e, r, u, s, e, r, (, )` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{    
@@ -190,7 +186,7 @@ how commands work can be found in the [Commands Command documentation].
 === @batchcommands ===
  * `key` = `@batchcommands`
  * `aliases` = `@batchcommand, @batchcmd` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, a, t, c, h, c, o, m, m, a, n, d, s, )` 
+ * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, a, t, c, h, c, o, m, m, a, n, d, s, ),  , o, r,  , s, u, p, e, r, u, s, e, r, (, )` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{    
