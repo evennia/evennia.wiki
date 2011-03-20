@@ -54,7 +54,7 @@ def get_command_docs(sets):
             aliases = command.__class__.__dict__.get("aliases", None)
             if not aliases: aliases = ["<None>"]
             locks = command.__class__.__dict__.get("locks", None)
-            if not locks: locks = ["<No access>"]
+            if not locks: locks = "<No access>"
             help_category = command.__class__.__dict__.get("help_category", "General").capitalize()
             if iset == 1:
                 # we are in the unloggedin set.
@@ -73,7 +73,7 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
     for help_category, cmdlist in sorted(cmddict.items()):
         string += CATEGORY % (help_category, help_category.lower())
         for cmdtup in sorted(cmdlist, key= lambda x: x[0]):
-            string += ENTRY % (cmdtup[0], cmdtup[0], ", ".join(list(cmdtup[1])), ", ".join(list(cmdtup[2])), 
+            string += ENTRY % (cmdtup[0], cmdtup[0], ", ".join(list(cmdtup[1])), cmdtup[2], 
                                cmdtup[3], cmdtup[4])
     wfile = open(filename, 'w')
     wfile.write(string)

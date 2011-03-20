@@ -17,7 +17,7 @@ how commands work can be found in the [Commands Command documentation].
 === @boot ===
  * `key` = `@boot`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, o, o, t, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(boot) or perm(Wizards)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -36,7 +36,7 @@ how commands work can be found in the [Commands Command documentation].
 === @delplayer ===
  * `key` = `@delplayer`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, d, e, l, p, l, a, y, e, r, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(delplayer) or perm(Immortals)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -55,7 +55,7 @@ how commands work can be found in the [Commands Command documentation].
 === @emit ===
  * `key` = `@emit`
  * `aliases` = `@pemit, @remit` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, e, m, i, t, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(emit) or perm(Builders)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -80,7 +80,7 @@ how commands work can be found in the [Commands Command documentation].
 === @perm ===
  * `key` = `@perm`
  * `aliases` = `@setperm` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, p, e, r, m, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(perm) or perm(Immortals)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -98,7 +98,7 @@ how commands work can be found in the [Commands Command documentation].
 === @puppet ===
  * `key` = `@puppet`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, p, u, p, p, e, t, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(puppet) or perm(Builders)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -113,7 +113,7 @@ how commands work can be found in the [Commands Command documentation].
 === @userpassword ===
  * `key` = `@userpassword`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, n, e, w, p, a, s, s, w, o, r, d, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(newpassword) or perm(Wizards)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -127,7 +127,7 @@ how commands work can be found in the [Commands Command documentation].
 === @wall ===
  * `key` = `@wall`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, w, a, l, l, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(wall) or perm(Wizards)` 
  * [HelpSystem help_category] = `Admin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -143,7 +143,7 @@ how commands work can be found in the [Commands Command documentation].
 === @alias ===
  * `key` = `@alias`
  * `aliases` = `@setobjalias` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, s, e, t, o, b, j, a, l, i, a, s, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(setobjalias) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -162,7 +162,7 @@ how commands work can be found in the [Commands Command documentation].
 === @batchcode ===
  * `key` = `@batchcode`
  * `aliases` = `@batchcodes` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, a, t, c, h, c, o, m, m, a, n, d, s, ),  , o, r,  , s, u, p, e, r, u, s, e, r, (, )` 
+ * [Locks locks] = `cmd:perm(batchcommands) or superuser()` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{    
@@ -186,7 +186,7 @@ how commands work can be found in the [Commands Command documentation].
 === @batchcommands ===
  * `key` = `@batchcommands`
  * `aliases` = `@batchcommand, @batchcmd` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, b, a, t, c, h, c, o, m, m, a, n, d, s, ),  , o, r,  , s, u, p, e, r, u, s, e, r, (, )` 
+ * [Locks locks] = `cmd:perm(batchcommands) or superuser()` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{    
@@ -206,7 +206,7 @@ how commands work can be found in the [Commands Command documentation].
 === @cmdsets ===
  * `key` = `@cmdsets`
  * `aliases` = `@listcmsets` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, l, i, s, t, c, m, d, s, e, t, s, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(listcmdsets) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -221,7 +221,7 @@ how commands work can be found in the [Commands Command documentation].
 === @copy ===
  * `key` = `@copy`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, c, o, p, y, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(copy) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -241,7 +241,7 @@ how commands work can be found in the [Commands Command documentation].
 === @create ===
  * `key` = `@create`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, c, r, e, a, t, e, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(create) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -267,7 +267,7 @@ how commands work can be found in the [Commands Command documentation].
 === @debug ===
  * `key` = `@debug`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, d, e, b, u, g, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(debug) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -295,7 +295,7 @@ how commands work can be found in the [Commands Command documentation].
 === @desc ===
  * `key` = `@desc`
  * `aliases` = `@describe` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, d, e, s, c, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(desc) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -311,7 +311,7 @@ how commands work can be found in the [Commands Command documentation].
 === @destroy ===
  * `key` = `@destroy`
  * `aliases` = `@delete` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, d, e, s, t, r, o, y, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(destroy) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -330,7 +330,7 @@ how commands work can be found in the [Commands Command documentation].
 === @dig ===
  * `key` = `@dig`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, d, i, g, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(dig) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -356,7 +356,7 @@ how commands work can be found in the [Commands Command documentation].
 === @examine ===
  * `key` = `@examine`
  * `aliases` = `@ex, ex, exam` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, e, x, a, m, i, n, e, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(examine) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{    
@@ -372,7 +372,7 @@ how commands work can be found in the [Commands Command documentation].
 === @find ===
  * `key` = `@find`
  * `aliases` = `@locate, find, locate` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, f, i, n, d, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(find) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -386,7 +386,7 @@ how commands work can be found in the [Commands Command documentation].
 === @help ===
  * `key` = `@help`
  * `aliases` = `@sethelp` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, P, l, a, y, e, r, H, e, l, p, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(PlayerHelpers)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -413,7 +413,7 @@ how commands work can be found in the [Commands Command documentation].
 === @link ===
  * `key` = `@link`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, l, i, n, k, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(link) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -438,7 +438,7 @@ how commands work can be found in the [Commands Command documentation].
 === @lock ===
  * `key` = `@lock`
  * `aliases` = `@locks, lock, locks` 
- * [Locks locks] = `c, m, d, :,  , p, e, r, m, (, @, l, o, c, k, s, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd: perm(@locks) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -474,7 +474,7 @@ how commands work can be found in the [Commands Command documentation].
 === @name ===
  * `key` = `@name`
  * `aliases` = `@rename` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, r, e, n, a, m, e, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(rename) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -489,7 +489,7 @@ how commands work can be found in the [Commands Command documentation].
 === @open ===
  * `key` = `@open`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, o, p, e, n, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(open) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{    
@@ -508,7 +508,7 @@ how commands work can be found in the [Commands Command documentation].
 === @set ===
  * `key` = `@set`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, s, e, t, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(set) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -527,7 +527,7 @@ how commands work can be found in the [Commands Command documentation].
 === @tel ===
  * `key` = `@tel`
  * `aliases` = `@teleport` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, t, e, l, e, p, o, r, t, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(teleport) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -546,7 +546,7 @@ how commands work can be found in the [Commands Command documentation].
 === @typeclass ===
  * `key` = `@typeclass`
  * `aliases` = `@type, @parent` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, t, y, p, e, c, l, a, s, s, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(typeclass) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -576,7 +576,7 @@ how commands work can be found in the [Commands Command documentation].
 === @unlink ===
  * `key` = `@unlink`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, u, n, l, i, n, k, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(unlink) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -591,7 +591,7 @@ how commands work can be found in the [Commands Command documentation].
 === @wipe ===
  * `key` = `@wipe`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, w, i, p, e, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(wipe) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -612,7 +612,7 @@ how commands work can be found in the [Commands Command documentation].
 === @ccreate ===
  * `key` = `@ccreate`
  * `aliases` = `channelcreate` 
- * [Locks locks] = `c, m, d, :, n, o, t,  , p, e, r, m, (, c, h, a, n, n, e, l, _, b, a, n, n, e, d, )` 
+ * [Locks locks] = `cmd:not perm(channel_banned)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -626,7 +626,7 @@ how commands work can be found in the [Commands Command documentation].
 === @cdesc ===
  * `key` = `@cdesc`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, n, o, t,  , p, e, r, m, (, c, h, a, n, n, e, l, _, b, a, n, n, e, d, )` 
+ * [Locks locks] = `cmd:not perm(channel_banned)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -641,7 +641,7 @@ how commands work can be found in the [Commands Command documentation].
 === @cdestroy ===
  * `key` = `@cdestroy`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -655,7 +655,7 @@ how commands work can be found in the [Commands Command documentation].
 === @channels ===
  * `key` = `@channels`
  * `aliases` = `@clist, channels, comlist, chanlist, channellist, all channels` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -672,7 +672,7 @@ how commands work can be found in the [Commands Command documentation].
 === addcom ===
  * `key` = `addcom`
  * `aliases` = `aliaschan, chanalias` 
- * [Locks locks] = `c, m, d, :, n, o, t,  , p, e, r, m, (, c, h, a, n, n, e, l, _, b, a, n, n, e, d, )` 
+ * [Locks locks] = `cmd:not perm(channel_banned)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -689,7 +689,7 @@ how commands work can be found in the [Commands Command documentation].
 === delcom ===
  * `key` = `delcom`
  * `aliases` = `delaliaschan, delchanalias` 
- * [Locks locks] = `c, m, d, :, n, o, t,  , p, e, r, m, (, c, h, a, n, n, e, l, _, b, a, n, n, e, d, )` 
+ * [Locks locks] = `cmd:not perm(channel_banned)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -705,7 +705,7 @@ how commands work can be found in the [Commands Command documentation].
 === page ===
  * `key` = `page`
  * `aliases` = `tell` 
- * [Locks locks] = `c, m, d, :, n, o, t,  , p, e, r, m, (, p, a, g, e, _, b, a, n, n, e, d, )` 
+ * [Locks locks] = `cmd:not perm(page_banned)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -728,7 +728,7 @@ how commands work can be found in the [Commands Command documentation].
 === @encoding ===
  * `key` = `@encoding`
  * `aliases` = `@encode` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -753,7 +753,7 @@ how commands work can be found in the [Commands Command documentation].
 === @password ===
  * `key` = `@password`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -767,7 +767,7 @@ how commands work can be found in the [Commands Command documentation].
 === @quit ===
  * `key` = `@quit`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -781,7 +781,7 @@ how commands work can be found in the [Commands Command documentation].
 === @script ===
  * `key` = `@script`
  * `aliases` = `@addscript` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, s, c, r, i, p, t, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(script) or perm(Wizards)` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -803,7 +803,7 @@ how commands work can be found in the [Commands Command documentation].
 === access ===
  * `key` = `access`
  * `aliases` = `groups, hierarchy` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -818,7 +818,7 @@ how commands work can be found in the [Commands Command documentation].
 === drop ===
  * `key` = `drop`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -833,7 +833,7 @@ how commands work can be found in the [Commands Command documentation].
 === get ===
  * `key` = `get`
  * `aliases` = `grab` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -848,7 +848,7 @@ how commands work can be found in the [Commands Command documentation].
 === help ===
  * `key` = `help`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -865,7 +865,7 @@ how commands work can be found in the [Commands Command documentation].
 === home ===
  * `key` = `home`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, h, o, m, e, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(home) or perm(Builders)` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -879,7 +879,7 @@ how commands work can be found in the [Commands Command documentation].
 === inventory ===
  * `key` = `inventory`
  * `aliases` = `inv, i` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -894,7 +894,7 @@ how commands work can be found in the [Commands Command documentation].
 === look ===
  * `key` = `look`
  * `aliases` = `l` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -910,7 +910,7 @@ how commands work can be found in the [Commands Command documentation].
 === nick ===
  * `key` = `nick`
  * `aliases` = `nickname, nicks, @nick, alias` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -942,7 +942,7 @@ how commands work can be found in the [Commands Command documentation].
 === pose ===
  * `key` = `pose`
  * `aliases` = `:, emote` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -963,7 +963,7 @@ how commands work can be found in the [Commands Command documentation].
 === say ===
  * `key` = `say`
  * `aliases` = `"` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -977,7 +977,7 @@ how commands work can be found in the [Commands Command documentation].
 === who ===
  * `key` = `who`
  * `aliases` = `doing` 
- * [Locks locks] = `<No access>` 
+ * [Locks locks] = `['<No access>']` 
  * [HelpSystem help_category] = `General` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -996,7 +996,7 @@ how commands work can be found in the [Commands Command documentation].
 === @objects ===
  * `key` = `@objects`
  * `aliases` = `@listobjects, @listobjs, @stats, @db` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, l, i, s, t, o, b, j, e, c, t, s, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(listobjects) or perm(Builders)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1012,7 +1012,7 @@ how commands work can be found in the [Commands Command documentation].
 === @ps ===
  * `key` = `@ps`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, p, s, ),  , o, r,  , p, e, r, m, (, B, u, i, l, d, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(ps) or perm(Builders)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1026,7 +1026,7 @@ how commands work can be found in the [Commands Command documentation].
 === @py ===
  * `key` = `@py`
  * `aliases` = `!` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, p, y, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(py) or perm(Immortals)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1055,7 +1055,7 @@ how commands work can be found in the [Commands Command documentation].
 === @reload ===
  * `key` = `@reload`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, r, e, l, o, a, d, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(reload) or perm(Immortals)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1070,7 +1070,7 @@ how commands work can be found in the [Commands Command documentation].
 === @scripts ===
  * `key` = `@scripts`
  * `aliases` = `@listscripts` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, l, i, s, t, s, c, r, i, p, t, s, ),  , o, r,  , p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(listscripts) or perm(Wizards)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1092,7 +1092,7 @@ how commands work can be found in the [Commands Command documentation].
 === @serverload ===
  * `key` = `@serverload`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, l, i, s, t, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(list) or perm(Immortals)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{ 
@@ -1106,7 +1106,7 @@ how commands work can be found in the [Commands Command documentation].
 === @service ===
  * `key` = `@service`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, s, e, r, v, i, c, e, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(service) or perm(Immortals)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1126,7 +1126,7 @@ how commands work can be found in the [Commands Command documentation].
 === @shutdown ===
  * `key` = `@shutdown`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, s, h, u, t, d, o, w, n, ),  , o, r,  , p, e, r, m, (, I, m, m, o, r, t, a, l, s, )` 
+ * [Locks locks] = `cmd:perm(shutdown) or perm(Immortals)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1140,7 +1140,7 @@ how commands work can be found in the [Commands Command documentation].
 === @time ===
  * `key` = `@time`
  * `aliases` = `@uptime` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, t, i, m, e, ),  , o, r,  , p, e, r, m, (, P, l, a, y, e, r, s, )` 
+ * [Locks locks] = `cmd:perm(time) or perm(Players)` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1154,7 +1154,7 @@ how commands work can be found in the [Commands Command documentation].
 === @version ===
  * `key` = `@version`
  * `aliases` = `<None>` 
- * [Locks locks] = `<No access>` 
+ * [Locks locks] = `['<No access>']` 
  * [HelpSystem help_category] = `System` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1170,7 +1170,7 @@ how commands work can be found in the [Commands Command documentation].
 === connect ===
  * `key` = `connect`
  * `aliases` = `conn, con, co` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Unloggedin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1184,7 +1184,7 @@ how commands work can be found in the [Commands Command documentation].
 === create ===
  * `key` = `create`
  * `aliases` = `cre, cr` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Unloggedin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1199,7 +1199,7 @@ how commands work can be found in the [Commands Command documentation].
 === help ===
  * `key` = `help`
  * `aliases` = `h, ?` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Unloggedin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1209,7 +1209,7 @@ how commands work can be found in the [Commands Command documentation].
 === look ===
  * `key` = `look`
  * `aliases` = `l` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Unloggedin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1219,7 +1219,7 @@ how commands work can be found in the [Commands Command documentation].
 === quit ===
  * `key` = `quit`
  * `aliases` = `q, qu` 
- * [Locks locks] = `c, m, d, :, a, l, l, (, )` 
+ * [Locks locks] = `cmd:all()` 
  * [HelpSystem help_category] = `Unloggedin` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1232,7 +1232,7 @@ how commands work can be found in the [Commands Command documentation].
 === @test ===
  * `key` = `@test`
  * `aliases` = `@te, @test all` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(Wizards)` 
  * [HelpSystem help_category] = `Utils` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -1247,7 +1247,7 @@ how commands work can be found in the [Commands Command documentation].
 === @testcom ===
  * `key` = `@testcom`
  * `aliases` = `<None>` 
- * [Locks locks] = `c, m, d, :, p, e, r, m, (, W, i, z, a, r, d, s, )` 
+ * [Locks locks] = `cmd:perm(Wizards)` 
  * [HelpSystem help_category] = `Utils` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
