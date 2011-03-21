@@ -89,6 +89,10 @@ Finally, enter the following command in a terminal or shell to create the databa
 
 You should be asked for a superuser username, email, and password. Make *sure* you create a superuser here when asked, this becomes your login name for the superuser account `#1` in game. After this you will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
 
+If you installed South for DB schema migrations, you will then need to do this:
+
+ `python manage.py migrate`
+
 == Step 4: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` like this:
 
@@ -127,15 +131,13 @@ If you really, _really_ want a separate web server solution once your game has e
 
 = Optional: Database migrations with South =
 
-Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Using South is optional. 
+Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Using South is optional. You can install South from from http://south.aeracode.org/. It is also available through the normal package distributions, easy_install, pip, or pypm (see above notes). 
 
-You can install South from from http://south.aeracode.org/. It is also available through the normal package distributions, easy_install, or pypm (see above notes). 
-
-For simple use, you can run the little wrapper program `migration.py` found in the `game` folder. 
+Whenever you see a commit or mailing list message instructing you to run migrations to update your DB schema, simply do the following from within the `evennia/game` directory:
  
- `python migration.py`
+ `python manage.py migrate`
 
-From its menu, choose _initialize_ the first time, to prepare your database. In the future you can then just use the _update_ option to auto-migrate eventual changes to your database. The `migrate.py` program works for simple auto-detected changes. For more advanced schema modifications and data transferrence, one has to custom-write a little code snippet (a "migration") to handle the translation. More info can be found on South's homepage.
+You should see migrations being applied, and should be left with an updated DB schema afterwards.
 
 = Optional: A separate installation environment with virtualenv =
 
