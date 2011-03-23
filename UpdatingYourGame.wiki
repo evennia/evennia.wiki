@@ -5,20 +5,22 @@ Fortunately, it's extremely easy to keep your Evennia server up-to-date via Subv
 
 Assuming you've got the command line client. If you're using a graphical client, you will probably want to navigate to the `evennia` directory and either right click and find your client's update function, or use one of the menus (if applicable).
 
-== A Note on Schema Migration ==
+You can review the latest changes with 
 
-Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Using South is optional.
+ `svn log`
+
+or the equivalent in the graphical client. You can also see the latest changes online [http://code.google.com/p/evennia/source/list here].
+
+== A Note on Schema Migration ==
 
 Database migration becomes an issue when/if the database models of Evennia changes in an update (this should be gradually more and more rare as Evennia matures). If you already have a database, this then has to be updated to match the latest server version or you are likely to run into trouble down the line.
 
-One way to solve this is to manually add/remove the new tables or fields to your existing database (or simply reset your database if you don't have anything important in it yet). Enter South. South keeps tracks of changes in the database schema and applies those changes to your database automatically. 
+One way to solve this is to manually add/remove the new tables or fields to your existing database (or simply reset your database if you don't have anything important in it yet). Enter [http://south.aeracode.org/ South]. South is a Django database schema migration tool. It keep tracks of changes in the database schema and applies those changes to the  database for you. 
 
-See correct section of GettingStarted on how to install South.
+Using South is optional, but if you install South, Evennia will use it automatically. See correct section of GettingStarted on how to install South and the slightly changed way to start a clean database server when South is used (you have to give the `mange.py migrate` command as well as `manage.py syncdb`). 
 
-In the `game` folder is a little program called `migrate.py`. Run that: 
+Once you have a database ready to use South, you work as normal. Whenever a new Evennia update  tells you that the database schema has changed (check `svn log` or the online list), you go to `game/` and run this command:
 
- `python migrate.py`
+ `python manage.py migrate`
 
-From its menu, choose _initialize_ the first time to prepare your database. In the future you just use the _update_ option to auto-migrate eventual changes to your database.
-
-The migrate.py program works for not-too-advanced changes. For more advanced schema modifications, one might have to custom-write a little code snippet (a "migration") to handle the translation. More info can be found on South's homepage.
+This will convert your database to the new schema and you should be set to go. 
