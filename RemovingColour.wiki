@@ -17,42 +17,44 @@ So here's how to allow those users to remove colour. It basically means you impl
  # Create a custom command to allow users to change their setting.
 
 == Setting up a custom Typeclass ==
- 
-Create a new [Typeclasses typeclass] inheriting from `game.gamesrc.objects.baseobjecs.Character`.
+
+Create a new module in `game/gamesrc/objects` named, for example, `mycharacter.py`. 
+
+In your new module, create a new [Typeclasses typeclass] inheriting from `game.gamesrc.objects.baseobjecs.Character`.
 {{{
 from game.gamesrc.objects.baseobjects import Character
 
 class ColourableCharacter(Character):
-    at_object_creation(self):
-        # this is important, it sets up default cmdsets etc
-        super(ColourableCharacter, self).at_object_creation()          
+    at_object_creation(self):              
         # set a colour config value
         self.db.config_colour = True 
 }}}
 Above we set a simple config value as an [Attributes attribute]. 
 
-Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect _new_ characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (be careful to test that everything works first though, or you could render your root user unusable!).
+Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect _new_ characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (try on a secondary character first though, to test that everything works - you don't want to render your root user unusable!).
+{{{
+ @typeclass/reset/force mycharacter.ColourableCharacter
+}}}
+The `/reset` switch clears all attributes and properties back to the default for the new typeclass and forces the object to re-run all its creation hooks (important in this case). `/force` might be needed if you edit the typeclass and want to update the object despite the actual typeclass name not having changed. 
 
 == Overload the `msg()` method ==
 
-Next we need to overload the `msg()` method. This method is normally defined on the typeclassed database object (`ObjectDB`). What we want is to check the configuration value before calling the main function. 
-The `msg` method found on `src.objects.models.ObjectDB` is defined like this:
+Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function. 
+The original `msg` method is found on `src.objects.models.ObjectDB` and is called like this: 
 {{{
-
+msg(message, from_obj=None, data=None)
+}}}
+As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
+{{{
 from src.utils import ansi
 
 msg(self, message, from_obj=None, data=None):
-    """
-    message (str): The message to send
-    from_obj (obj): object that is sending.
-    data (object): an optional data object that may or may not
-                       be used by the protocol.
-    """
+    "our custom msg()"
     if not self.db.config_colour:
         message = ansi.parse_ansi(message, strip_ansi=True)
     self.dbobj.msg(message, from_obj, data)
 }}}
-Above we create a custom version of the `msg()` method that cleans all ansi characters if the config value is not set to True. Once that's done, we call the normal `msg()` on the database object (`ObjectDB`). 
+Above we create a custom version of the `msg()` method that cleans all ansi characters if the config value is not set to True. Once that's done, we pass it all on to the normal `msg()` on the database object (`ObjectDB`) to do its thing. 
 
 Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
 
@@ -62,7 +64,7 @@ There we go! Just flip the attribute `config_colour` to False and your users wil
 
 For completeness, let's add a custom command so users can turn off their colour display themselves if they want.
 
-In game/gamesrc/commands, create a new file, call it for example  `configcmds.py` (it's likely that you'll want the user to customize other stuff as well down the line). 
+In game/gamesrc/commands, create a new file, call it for example  `configcmds.py` (it's likely that you'll want to add other commands for configuration down the line). 
 
 {{{
 from game.gamesrc.commands.basecommand import MuxCommand
@@ -74,7 +76,7 @@ class ConfigColourCmd(MuxCommand):
     Usage:
       @setcolour on|off
 
-    This turns on/off ansii-colours for your display. 
+    This turns ansii-colours on/off. 
     Default is on. 
     """
 
@@ -92,8 +94,7 @@ class ConfigColourCmd(MuxCommand):
             self.caller.db.config_colour = False  
         self.caller.msg("Colour was turned %s." % self.args)
 }}}
-
-Lastly, we make this command available to the user by adding it to the command set. Easiest is to add it to the end of `DefaultCmdSet` class in gamesrc/commands/basecmdset.py: 
+Lastly, we make this command available to the user by adding it to the default command set. Easiest is to add it to the end of `DefaultCmdSet` class in gamesrc/commands/basecmdset.py: 
 {{{
 from game.gamesrc.commands import configcmds
 class DefaultCmdSet(cmdset_default.DefaultCmdSet):
@@ -104,4 +105,4 @@ class DefaultCmdSet(cmdset_default.DefaultCmdSet):
         super(DefaultCmdSet, self).at_cmdset_creation()        
         self.add(configcmds.ConfigColourCmd())             
 }}}
-When adding a new command to a cmdset like this you have to restart the server due to how Python lazily loads data (changing/debugging already added command, on the other hand, can be re-loaded with `@reload`). From here on, your users should be able to turn on or off their colour as they please. 
+When adding a new command to a cmdset like this you need to run the `@reload` command (or reboot the server). From here on out, your users should be able to turn on or off their colour as they please. 
