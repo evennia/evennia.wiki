@@ -5,7 +5,7 @@
 This is a list of resources that may be useful for Evennia users and developers.
 
 == Evennia links ==
- * [http://www.evennia.com Evennia's main homepage] (RSS feeds to updates)
+ * [http://www.evennia.com Evennia's main portal page] (RSS feeds to updates)
  * [http://www.evennia.com/discussions Evennia forums]
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (SVN commit notification)
  * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
@@ -14,6 +14,9 @@ This is a list of resources that may be useful for Evennia users and developers.
 == Third-party Evennia links ==
 
  * [http://lotek.heavy.ch/evennia#Hosting Hosting Evennia on Webfaction]
+ * [http://www.ohloh.net/projects/6906 Evennia on Ohloh]
+ * [http://openhatch.org/+projects/Evennia Evennia on OpenHatch]
+ * [http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha Evennia on PyPi]
 
 == Frameworks ==
  * [http://www.djangoproject.com/ Django's homepage]
