@@ -51,26 +51,26 @@ Nicks could also be used as the start for building a "recog" system suitable for
 
 == Coding with nicks == 
 
-Nicks are are stored as the `Nick` database model and are referred from the normal Evennia [Objects object] through the `nicks` property. You usually want to access them through the `ObjectDB.nickhandler` method however, since this offers effective error checking, searches and conversion. Using the nickhandler is also the only supported way of setting nicks with the correct type. 
+Nicks are are stored as the `Nick` database model and are referred from the normal Evennia [Objects object] through the `nicks` property. ` nicks` is a special handler that offers effective error checking, searches and conversion.  
 {{{
 # A command/channel nick:
-  object.nickhandler("greetjack", "tell Jack = Hello pal!")
+  object.nicks.add("greetjack", "tell Jack = Hello pal!")
 
 # An object nick:  
-  object.nickhandler("rose", "The red flower", nick_type="object")
+  object.nicks.add("rose", "The red flower", nick_type="object")
 
 # An player nick:
-  object.nickhandler("tom", "Tommy Hill", nick_type="player")
+  object.nicks("tom", "Tommy Hill", nick_type="player")
 
 # My own custom nick type (handled by my own game code somehow):
-  object.nickhandler("hood", "The hooded man", nick_type="my_identsystem")
+  object.nicks.add("hood", "The hooded man", nick_type="my_identsystem")
 
 # get back the translated nick:
- full_name = object.nickhandler("rose", nick_type="object")
+ full_name = object.nicks.get("rose", nick_type="object")
 
 # delete a previous set nick
-  object.nickhandler("rose", nick_type="object", delete=True)
+  object.nicks.del("rose", nick_type="object")
 }}}
-In a command definition you can reach the nickhandler through `self.caller` as all methods on the base Evennia object. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
+In a command definition you can reach the nick handler through `self.caller.nicks`. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
 
 As a last note, The Evennia [Communications channel] alias systems are using nicks with the `nick_type="channel"` in order to allow users to create their own custom aliases to channels. 
