@@ -84,6 +84,7 @@ Examples of valid attribute data:
 {{{
 # a single value
 obj.db.test1 = 23
+obj.db.test1 = False 
 # a database object (will be stored as dbref)
 obj.db.test2 = myobj
 # a list of objects
@@ -92,6 +93,9 @@ obj.db.test3 = [obj1, 45, obj2, 67]
 obj.db.test4 = {'str':34, 'dex':56, 'agi':22, 'int':77}
 # a mixed dictionary/list
 obj.db.test5 = {'members': [obj1,obj2,obj3], 'enemies':[obj4,obj5]}
+
+# a tuple will stored and returned as a list [1,2,3,4,5]!
+obj.db.test6 = (1,2,3,4,5)
 }}}
 
 
