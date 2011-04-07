@@ -45,7 +45,7 @@ There is no pre-made folder in `game/gamesrc` to store custom player typeclasses
 
 == Properties on Players == 
 
-Beyond those properties assigned to all typeclassed objects (see TypeClasses), the Player
+Beyond those properties assigned to all typeclassed objects (see [Typelasses]), the Player
 also has the following custom properties: 
 
  * `user` - a unique link to a `User` Django object, representing the logged-in user. 
