@@ -23,7 +23,7 @@ you need to inherit from the base object directly.
 
 Here's how to define a new Player typeclass in code: 
 {{{
-from src.players.players import Player
+from src.players.player import Player
 
 class ConfigPlayer(Player):
     """
