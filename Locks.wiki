@@ -83,7 +83,7 @@ Below are the access_types checked by the default commandset.
  * [Players]: `examine, delete, edit, msg, boot`
  * [Attributes]: None currently
  * [Communications#Channels Channels]: `admin, send, listen`
- * [Help HelpEntry]: `examine, edit`
+ * [HelpSystem HelpEntry]: `examine, edit`
 
 So whenever e.g. an exit is to be traversed, a lock of the type _traverse_ will be checked. Defining a suitable lock type for an exit object would thus involve a lockstring `traverse: <lock functions>`.
 
