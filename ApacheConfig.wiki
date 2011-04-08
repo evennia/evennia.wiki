@@ -1,6 +1,8 @@
 = Apache Configuration =
 <wiki:toc max_depth="3" />
-The suggested stack for running Evennia's web front end is [http://httpd.apache.org/ apache2] and [http://code.google.com/p/modwsgi/ mod_wsgi]. However, the codebase may run just fine on other servers and modules (apache2 + mod_python, lighttpd, nginx, etc.) Below are instructions on how to set things up with various apache2 Python modules. If you get things working using a different setup, please feel free to provide details below.
+_OBS: Evennia has a powerful in-built Twisted-based web server for handling all web features. This works out of the box without any special setup. This page is only of interest if you really want/need to run Apache instead Evennia's in-built server. Note that the ajax web client is not guaranteed to work (at least not without tweaking) on a third-party server._
+
+The suggested third-party stack for running Evennia's web front end is [http://httpd.apache.org/ apache2] and [http://code.google.com/p/modwsgi/ mod_wsgi]. However, the codebase may run just fine on other servers and modules (apache2 + mod_python, lighttpd, nginx, etc.) Below are instructions on how to set things up with various apache2 Python modules. If you get things working using a different setup, please feel free to provide details below.
 
 ----
 
