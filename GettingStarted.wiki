@@ -131,7 +131,7 @@ If you really, _really_ want a separate web server solution once your game has e
 
 = Optional: Database migrations with South =
 
-Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Using South is optional, but if it is installed, Evennia _will_ use it automatically, meaning this section comes into play. You can install South from from http://south.aeracode.org/. It is also available through the normal package distributions, easy_install, pip, or pypm (see above notes). 
+Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Installing South is optional, but if it is installed, Evennia _will_ use it automatically, meaning this section comes into play. You can install South from http://south.aeracode.org/. It is also available through the normal package distributions, easy_install, pip, or pypm (see above notes). 
 
 Whenever you see a commit or mailing list message instructing you to run migrations to update your DB schema, simply do the following from within the `evennia/game` directory:
  
