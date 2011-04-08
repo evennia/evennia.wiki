@@ -50,11 +50,11 @@ It's important to know the variables controlling the script before one can creat
 Beyond those properties assigned to all typeclassed objects (see [Typeclasses]), the Script also has the following custom properties: 
 
  * `desc` - an optional description of the script's function.
- * `interval` - how often the script should run. If 0, it runs forever.
+ * `interval` - how often the script should run. If `interval < 0`, it runs forever.
  * `start_delay` - (bool), if we should wait `interval` before firing for the first time.
- * `repeats` - How many times we should repeat, if `interval > 0`. If 0, repeat indefinitely.
+ * `repeats` - How many times we should repeat, assuming `interval > 0`. If repeats is set to `<= 0`, the script will repeat indefinitely.
  * `persistent`- if this script should survive a server reboot
- * `is_active` - if this script is currently running
+ * `is_active` - if this script is currently running or not.
 
 There is one special property:
 
