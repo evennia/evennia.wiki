@@ -182,7 +182,7 @@ Locks can be used to implement highly specific bans. Set this on e.g. the `tell`
 {{{
 open: holds('the green key') or perm(Builder) 
 }}}
-This would be called by the `open` command on the door and allows the door to be passed if you are a Builder or has the right key in your inventory.
+This could be called by the `open` command on a "door" object. The check is passed if you are a Builder or has the right key in your inventory.
 {{{
 # this limits what commands are visible to the user
 cmd: perm(Builders)
@@ -192,7 +192,7 @@ call upon a particular command or not. When you define a command, this is the ki
 must set. See the default command set for lots of examples. 
 {{{
 dbref = caller.id
-lockstring = "owner:id(%s);examine:perm(Builders);delete:id(%s) or perm(Wizards);get:all()" % (dbref, dbref)
+lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Wizards);get:all()" % (dbref, dbref)
 new_obj.locks.add(lockstring)
 }}}
 This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of 
