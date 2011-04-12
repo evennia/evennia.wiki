@@ -6,12 +6,12 @@ Evennia's main directory (`evennia`) is divided into three sub directories -  `s
 place where you will create your own game, whereas your code should usually
 just import resources from `src` and not change anything in there. 
 
-All directories contain files ending in `.py` are Python
-_modules_ and the basic unit of Python code. The roots of directories
+All directories contain files ending in `.py`. These are Python
+_modules_ and are the basic units of Python code. The roots of directories
 also have empty files named `__init__.py`. These are required by
-Python so as to be able to find modules in other directories. When you
+Python so as to be able to find and import modules in other directories. When you
 have run Evennia at least once you will find that there will also be
-`.pyc` files appearing, these are pre-compiled versions of the `.py`
+`.pyc` files appearing, these are pre-compiled binary versions of the `.py`
 files to speed up execution. 
 
 == The `docs` directory ==
@@ -89,7 +89,6 @@ src/
 
   commands/
   comms/
-  config/
   help/
   objects/
   locks/
@@ -120,10 +119,6 @@ This directory contains the [Commands command system] of Evennia. It defines bas
 
 `src/comms` defines all aspects of OOC [Communications communication], notably _channels_ and the basic operations for storing listeners to channels. 
 
-=== `src/config`===
-
-The `config` application sets up a simple way to store arbitrary server config settings in the database at runtime. It is mostly of internal server use. It is _not_ involved in storing the core configuration of Evennia, that is handled by the main Django configuration utilities through the `game/settings.py` and `src/settings_default.py`.
-
 === `src/help` ===
 
 This defines the [HelpSystem help system] of Evennia, the command auto-help as well as the database-centric storage of in-game help files. 
@@ -147,7 +142,7 @@ The [Players Player] is the OOC-represention of the person behind the game chara
 
 === `src/server` ===
 
-This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`) and all [SessionProtocols sessions and protocols] that allow users to connect to it. 
+This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`) and all [SessionProtocols sessions and protocols] that allow users to connect to it. It also knows how to store dynamic server info in the database. 
 
 === `src/typeclasses`===
 
