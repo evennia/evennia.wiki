@@ -2,80 +2,57 @@
 
 = IRC =
 
-IRC (Internet Relay Chat) is a long standing chat protocol used by many open-source projects for communicating in real time. By connecting your Evennia server to an IRC channel you can communicate also with people not on an mud themselves. Note that you can use IRC also if you are only running your Evennia MUD locally on your computer! All you need is an internet connection. 
-
-_OBS: IRC support is not yet implemented in the latest Evennia devel._
+[http://en.wikipedia.org/wiki/Internet_Relay_Chat IRC (Internet Relay Chat)] is a long standing chat protocol used by many open-source projects for communicating in real time. By connecting one of Evennia's [Communications Channels] to an IRC channel you can communicate also with people not on an mud themselves. Note that you can use IRC also if you are only running your Evennia MUD locally on your computer! All you need is an internet connection. 
 
 <wiki:toc max_depth="3" />
 
 = Configuring IRC = 
 
-To configure IRC, you'll want to open up `evennia/src/config_defaults.py` and `evennia/game/settings.py`. Since `settings.py` is used to override directives in `config_defaults.py`, you'll want to paste the `IRC_` variables from `config_defaults.py` into your `settings.py` file to modify them there.
+To configure IRC, you'll need to activate it in your settings file. You do this by copying the `IRC_ENABLED` flag from `evennia/src/config_defaults.py` into your `evennia/game/settings.py` and setting it to `True`. 
 
-For this example, we will connect Evennia to a channel on the irc.freenode.net network (there are many, many others). 
+Start Evennia and log in as a privileged user. You should now have a new command availabele: `@irc2chan`. This command is called like this: 
 {{{
-#Activate the IRC bot. 
-IRC_ENABLED = True
-#Which IRC network (e.g. irc.freenode.net)
-IRC_NETWORK = "irc.freenode.net"
-#Which IRC port to connect to (e.g. 6667)
-IRC_PORT = 6667
-#Which channel on the network to connect to (including the #)
-IRC_CHANNEL = ""
-#Under what nickname should Evennia connect to the channel
-IRC_NICKNAME = ""
+ @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
+}}} 
+
+If you already know how IRC works, this should be pretty self-evident to use. Read the help entry for more features. 
+
+== Setting up IRC, step by step ==
+
+You can connect IRC to any Evennia channel, but for testing, let's set up a new channel `irc`. 
+{{{
+ @ccreate irc = This is connected to an irc channel!
 }}}
-Choose some good name for the IRC_CHANNEL and IRC_NICKNAME to represent your game. Note that channels always start with a # in IRC. 
+You will automatically join the new channel. 
 
-To test that everything works, it's best if you use an obscure channel name so you get a new, empty channel on the IRC network (if it didn't exist, it is created automatically). You also want to log onto this channel with a stand-alone IRC client. There are hundreds of such clients available. If you use Firefox, the _Chatzilla_ plugin is good and easy. There are also web-based clients like _Mibbit_ that you can try. Once you have connected to a network, the command to join is usually `/join channelname` (don't forget the #).
+Next we will create a connection to an external IRC network and channel. There are many, many IRC nets. [http://www.irchelp.org/irchelp/networks/popular.html Here] is a list of some of the biggest ones, the one you choose is not really very important unless you want to connect to a particular channel (also make sure that the network allows for "bots" to connect). 
 
-Stop and start your game. If you have used a separate IRC-client to join the channel beforehand you should soon see a new user joining the chat, using the nickname you specified. This is the Evennia 'bot' and it will be relaying information between the IRC channel and one or more normal chat channels in game. 
+For testing, we choose the _Freenode_ network, `irc.freenode.net`. We will connect to a test channel, let's call it _#myevennia-test_ (an IRC channel always begins with `#`). It's best if you pick an obscure channel name that didn't exist previously - if it didn't exist it will be created for you. _Don't_ connect to `#evennia`, that is Evennia's official chat channel!
 
-== Channel bindings ==
+A _port_ needed depends on the network. For Freenode this is `6667`.  
 
-For users in-game, talking to people on IRC use no special commands, only the normal channel commands. This works by _binding_ the IRC channel to one or more evennia channels. Here we show an example setting up the *ircevennia* channel. 
+What will happen is that your Evennia server will connect to this IRC channel as a normal user. This "user" (or "bot") needs a name, which you must also supply. Let's call it "mud-bot".
+
+You also want to log onto this channel with a stand-alone IRC client. There are hundreds of such clients available. If you use Firefox, the _Chatzilla_ plugin is good and easy. There are also web-based clients like _Mibbit_ that you can try. Once you have connected to a network, the command to join is usually  `/join channelname` (don't forget the #).
+
+Next we connect Evennia with the IRC channel.
 {{{
-@ccreate ircevennia
-Channel ircevennia created.
+ @irc2chan irc = irc.freenode.net 6667 #myevennia-test mud-bot
 }}}
-You'll then want to join the channel.
-{{{
-addcom ic=ircevennia
-You join ievennia, with an alias of ic.
-}}}
-At this point, the only thing missing is the mapping between the IRC channel and ircevennia. 
-{{{
-@irc2chan #myIRCchannel ircevennia
-}}}
-Here we bound the IRC channel #myIRCchannel (put the name you defined in the settings.py file here) to the channel ircevennia.  
+Evennia will now create a new IRC bot `mud-bot` and connect it to the IRC network and the channel #myevennia. If you are connected to the IRC channel you will soon see the user _mud-bot_ connect. 
 
-You should now be mapped and ready to go. Try it out:
+Write something in the Evennia channel _irc_. 
 {{{
-ic Hello, World!
-[ircevennia] Anna: Hello, World!
+ irc Hello, World!
+[irc] Anna: Hello, World!
 }}}
-If you are on your IRC channel with a separate IRC client you should see your text appearing there, spoken by the bot (having the nick _evennia-bot_ in this example): 
+If you are viewing your IRC channel with a separate IRC client you should see your text appearing there, spoken by the bot: 
 {{{
-evennia-bot> [ircevennia] Anna: Hello, World!
+mud-bot> [irc] Anna: Hello, World!
 }}}
 Write `Hello!` in your IRC client window and it will appear in your normal channel, marked with the name of the IRC channel you used (#evennia here).
 {{{ 
-[ircevennia]Anna@#evennia: Hello!
+[irc] Anna@#myevennia-test: Hello!
 }}}
 
-== Using with IMC ==
-
-If you have also configured IMC (as seen [IMC2 here]) you can allow IMC and IRC users to chat to each other by binding both protocols to the same Evennia channel. Let's create a new channel *chatall* from scratch for this and join it. 
-{{{
-@ccreate chatall
-addcom ch=chatall
-}}}
-Now bind the IMC channel to your new channel. We assume the IMC channel we want is called *ievennia* and is on Server01 on the mudbytes network (use *imcchanlist* to find IMC channels).
-{{{
-@imc2chan Server01:ievennia chatall
-}}}
-Next bind the IRC channel to the same local channel.
-{{{
-@irc2chan #myIRCchannel chatall
-}}}
-All users should now be able to chat with each other on the *chatall* channel. You can of course also bind the IRC/IMC channels to an existing channel. 
+Your Evennia gamers can now chat with users on external IRC channels! 
