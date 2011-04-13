@@ -9,5 +9,5 @@ The following pages are aimed at game administrators. These are defined as the h
  * [StaffVersionControl Collaborate with others using version control]
  * [ApacheConfig Apache Configuration] (optional)
  * [TextEncodings Text encodings] used when connecting to Evennia 
- * [IRC - How to connect Evennia to an IRC channel]
+ * [IRC How to connect Evennia to an IRC channel]
  * (TODO) [IMC2 - How to connect Evennia to an IMC2 channel]
