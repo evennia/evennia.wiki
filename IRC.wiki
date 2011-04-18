@@ -33,7 +33,7 @@ A _port_ needed depends on the network. For Freenode this is `6667`.
 
 What will happen is that your Evennia server will connect to this IRC channel as a normal user. This "user" (or "bot") needs a name, which you must also supply. Let's call it "mud-bot".
 
-You also want to log onto this channel with a stand-alone IRC client. There are hundreds of such clients available. If you use Firefox, the _Chatzilla_ plugin is good and easy. There are also web-based clients like _Mibbit_ that you can try. Once you have connected to a network, the command to join is usually  `/join channelname` (don't forget the #).
+To test that the bot connects correctly you also want to log onto this channel with a separate, third-party IRC client. There are hundreds of such clients available. If you use Firefox, the _Chatzilla_ plugin is good and easy. There are also web-based clients like _Mibbit_ that you can try. Once you have connected to a network, the command to join is usually  `/join channelname` (don't forget the #).
 
 Next we connect Evennia with the IRC channel.
 {{{
