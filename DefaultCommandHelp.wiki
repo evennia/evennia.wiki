@@ -7,7 +7,7 @@ _Note: This wiki page is auto-generated from the current status of the code base
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
-The default [Commands#Command_Sets command set] currently contains 69 commands in 7 categories. More information about 
+The default [Commands#Command_Sets command set] currently contains 73 commands in 7 categories. More information about 
 how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
@@ -410,6 +410,25 @@ how commands work can be found in the [Commands Command documentation].
       @sethelp/append pickpocketing, ,is_thief, is_staff) = This steals ...
       
     }}}
+=== @home ===
+ * `key` = `@home`
+ * `aliases` = `<None>` 
+ * [Locks locks] = `cmd:perm(@home) or perm(Builders)` 
+ * [HelpSystem help_category] = `Building` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    @home - control an object's home location
+
+    Usage:
+      @home <obj> [= home_location]
+
+    The "home" location is a "safety" location for objects; they
+    will be moved there if their current location ceases to exist. All
+    objects should always have a home location for this reason. 
+    It is also a convenient target of the "home" command. 
+
+    If no location is given, just view the object's home location. 
+    }}}
 === @link ===
  * `key` = `@link`
  * `aliases` = `<None>` 
@@ -423,17 +442,16 @@ how commands work can be found in the [Commands Command documentation].
       @link[/switches] <object> = <target>
       @link[/switches] <object> = 
       @link[/switches] <object> 
-      
-    Switches:
-      twoway  - this is only useful when both <object> 
-                and <target> are Exits. If so, a link back
-                from <target> to <object> will also be created.      
+     
+    Switch:
+      twoway - connect two exits. For this to, BOTH <object>
+               and <target> must be exit objects. 
 
-
-    If <object> is an exit, set its destination. For all other object types, this
-    command sets the object's Home. 
-    The second form sets the destination/home to None and the third form inspects
-    the current value of destination/home on <object>.
+    If <object> is an exit, set its destination to <target>. Two-way operation
+    instead sets the destination to the *locations* of the respective given
+    arguments. 
+    The second form (a lone =) sets the destination to None (same as the @unlink command)
+    and the third form (without =) just shows the currently set destination.
     }}}
 === @lock ===
  * `key` = `@lock`
@@ -691,6 +709,53 @@ how commands work can be found in the [Commands Command documentation].
     Lists all available channels available to you, wether you listen to them or not. 
     Use 'comlist" to only view your current channel subscriptions.
     }}}
+=== @imc2chan ===
+ * `key` = `@imc2chan`
+ * `aliases` = `<None>` 
+ * [Locks locks] = `cmd:serversetting(IMC2_ENABLED) and perm(Immortals)` 
+ * [HelpSystem help_category] = `Comms` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    imc2chan - link an evennia channel to imc2
+
+    Usage:
+      @imc2chan[/switches] <evennia_channel> = <imc2network> <port> <imc2channel> <imc2_client_pwd> <imc2_server_pwd>
+
+    Switches:
+      /disconnect - this will delete the bot and remove the imc2 connection to the channel.
+      /remove     -                                 " 
+      /list       - show all imc2<->evennia mappings
+
+    Example:
+      @imc2chan myimcchan = server02.mudbytes.net 9000 ievennia Gjds8372 LAKdf84e
+      
+    Connect an existing evennia channel to an IMC2 network and channel. You must have registered with the network
+    beforehand and obtained valid server- and client passwords. You will always connect using the name of your
+    mud, as defined by settings.SERVERNAME, so make sure this was the name you registered to the imc2 network. 
+
+    }}}
+=== @imcinfo ===
+ * `key` = `@imcinfo`
+ * `aliases` = `@imcchanlist, @imclist` 
+ * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) or perm(Immortals)` 
+ * [HelpSystem help_category] = `Comms` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    imcchanlist
+
+    Usage:
+      @imcinfo[/switches]
+      @imcchanlist - list imc2 channels
+      @imclist -     list connected muds 
+
+    Switches:
+      channels - as @imcchanlist (default)
+      games or muds - as @imclist 
+      update - force an update of all lists
+
+     
+    Shows lists of games or channels on the IMC2 network.
+    }}}
 === @irc2chan ===
  * `key` = `@irc2chan`
  * `aliases` = `<None>` 
@@ -749,6 +814,22 @@ how commands work can be found in the [Commands Command documentation].
     If the full channel name is given, unsubscribe from the
     channel. If an alias is given, remove the alias but don't
     unsubscribe.
+    }}}
+=== imctell ===
+ * `key` = `imctell`
+ * `aliases` = `imcpage, imc2tell, imc2page` 
+ * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) or perm(Immortals)` 
+ * [HelpSystem help_category] = `Comms` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    imctell - send a page to a remote IMC player
+
+    Usage: 
+      imctell User@MUD = <msg> 
+      imcpage      " 
+
+    Sends a page to a user on a remote MUD, connected
+    over IMC2. 
     }}}
 === page ===
  * `key` = `page`
