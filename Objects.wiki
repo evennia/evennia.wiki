@@ -34,7 +34,7 @@ Save your class to a module under `game/gamesrc/objects`, say `flowers.py`. Now 
 {{{
  > @create/drop MyRose:flowers.Rose
 }}}
-To create a new object in code, use the method `src.create.create_object()`:
+To create a new object in code, use the method `src.utils.create.create_object()`:
 {{{
 from src.utils import create
 new_rose = create.create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
