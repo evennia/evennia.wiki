@@ -719,47 +719,49 @@ how commands work can be found in the [Commands Command documentation].
     imc2chan - link an evennia channel to imc2
 
     Usage:
-      @imc2chan[/switches] <evennia_channel> = <imc2network> <port> <imc2channel> <imc2_client_pwd> <imc2_server_pwd>
+      @imc2chan[/switches] <evennia_channel> = <imc2_channel>
 
     Switches:
-      /disconnect - this will delete the bot and remove the imc2 connection to the channel.
-      /remove     -                                 " 
+      /disconnect - this clear the imc2 connection to the channel.
+      /remove     -                " 
       /list       - show all imc2<->evennia mappings
 
     Example:
-      @imc2chan myimcchan = server02.mudbytes.net 9000 ievennia Gjds8372 LAKdf84e
+      @imc2chan myimcchan = ievennia
       
-    Connect an existing evennia channel to an IMC2 network and channel. You must have registered with the network
-    beforehand and obtained valid server- and client passwords. You will always connect using the name of your
-    mud, as defined by settings.SERVERNAME, so make sure this was the name you registered to the imc2 network. 
+    Connect an existing evennia channel to a channel on an IMC2
+    network. The network contact information is defined in settings and
+    should already be accessed at this point. Use @imcchanlist to see
+    available IMC channels.
 
     }}}
 === @imcinfo ===
  * `key` = `@imcinfo`
- * `aliases` = `@imcchanlist, @imclist` 
- * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) or perm(Immortals)` 
+ * `aliases` = `@imcchanlist, @imclist, @imcwhois` 
+ * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) and perm(Wizards)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
-    imcchanlist
+    imcinfo - package of imc info commands
 
     Usage:
       @imcinfo[/switches]
       @imcchanlist - list imc2 channels
       @imclist -     list connected muds 
+      @imcwhois <playername> - whois info about a remote player
 
-    Switches:
+    Switches for @imcinfo:
       channels - as @imcchanlist (default)
       games or muds - as @imclist 
+      whois - as @imcwhois (requires an additional argument)
       update - force an update of all lists
-
      
     Shows lists of games or channels on the IMC2 network.
     }}}
 === @irc2chan ===
  * `key` = `@irc2chan`
  * `aliases` = `<None>` 
- * [Locks locks] = `cmd:serversetting(IRC_ENABLED) and perm(Wizards)` 
+ * [Locks locks] = `cmd:serversetting(IRC_ENABLED) and perm(Immortals)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
@@ -818,7 +820,7 @@ how commands work can be found in the [Commands Command documentation].
 === imctell ===
  * `key` = `imctell`
  * `aliases` = `imcpage, imc2tell, imc2page` 
- * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) or perm(Immortals)` 
+ * [Locks locks] = `cmd: serversetting(IMC2_ENABLED)` 
  * [HelpSystem help_category] = `Comms` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
 {{{
