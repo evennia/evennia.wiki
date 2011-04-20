@@ -16,8 +16,10 @@ Next you need to register your mud at a IMC2 network. We suggest the [http://www
  # You will get to a form. In "Short Mud name" you need to enter the name of your mud as defined by `settings.SERVERNAME`. 
  # Give client- and server passwords to anything you want, but remember them. 
  # Give an admin e-mail. This shouldn't be too critical. 
- # Choose a server. It shouldn't really matter which you choose, as long as you remember what you picked. Click "Join".
+ # Choose a server. It shouldn't really matter which you choose, as long as you remember what you picked (Evennia's development channel `ievennia` is found on `Server01`). Click "Join". 
 You have now created an account on the Mudbytes IMC network and are ready to go on. 
+
+Now fill in the rest of the IMC2 information in your settings file - give the network name and port, as well as the client- and server passwords you used when registering on mudbytes. 
 
 For testing, you can connect your mud client to the IMC mini-mud called _Talon_ on `talon.mudbytes.net:2000`. This works pretty much like an IRC client. 
 
@@ -35,21 +37,22 @@ You should join the channel automatically.
 
 Evennia developers have an open-access IMC channel called `ievennia` on `Server01` of the Mudbytes network. For Evennia development we recommend you connect to this for sharing evennia anecdotes!
 
-Activating IMC2 have made new commands available, the one you need is `@imc2chan`. You use this to create a permanent link between an IMC channel and an existing Evennia channel of your choice. You only need to run it once. Let's connect our new `imc2` channel to the `ievennia` channel. We assume we registered on `Server01` and that our mud's name is `MyEvennia`.
+Activating IMC2 have made new commands available, the one you need is `@imc2chan`. You use this to create a permanent link between an IMC channel and an existing Evennia channel of your choice. You can use the `imcchanlist` to see which IMC channels are available on the network. 
+
+ Let's connect our new `imc2` channel to the `ievennia` channel on Server01.
 {{{
- @imc2chan imc2 = server01.mudbytes.net 5000 ievennia H39fk3k Ild38wd
+ @imc2chan imc2 = ievennia
 }}}
-Here we gave the server and the port as well as the remote imc channel followed by the client- and server passwords we chose earlier.
-
-You should see Evennia happily connecting to mudbytes. If you don't, make sure you entered the right server and passwords as you entered when registering. 
-
 To test, use the IMC mud _Talon_, make sure you "listen" to `ievennia`, then write something to the channel. You should see the text appear in Evennia's `imc2` channel and vice versa. 
 
 ==Administration and notes ==
 
-You can temporarily start and stop an IMC connection using `@service/start/stop`. To permanently remove a connection, use `@imc2chan` with the `/delete` switch. 
-
-You can have your Evennia channel _listen_ to any number of remote IMC channels. You can however only ever _send_ to one channel, the first one you connect to (`ievennia` in this example). To listen to more channels, simply re-run `@imc2chan`, replacing `ievennia` with another remote channel name. You can use the command `@imcchanlist` to see which remote channels are available. Alas, you cannot "un-listen" from remote channels this way - delete your connection and re-add only those remote channels you want. 
+You can view all your IMC-to-Evennia mappings using `@imc2chan/list`. To permanently remove a connection, use `@imc2chan` with the `/delete` switch like this:
+{{{
+ @imc2chan/delete imc2 = ievennia
+}}}
+ 
+A single Evennia channel may _listen_ to any number of remote IMC channels. Just use `@imc2chan` to add more connections. Your channel can however only ever _send_ to one IMC2 channel and that is the first one you link to it (`ievennia` in this example). 
 
 The `@imclist` command will list all other MUDs connected to the network (not including yourself). 
 
