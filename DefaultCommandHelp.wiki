@@ -7,7 +7,7 @@ _Note: This wiki page is auto-generated from the current status of the code base
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
-The default [Commands#Command_Sets command set] currently contains 73 commands in 7 categories. More information about 
+The default [Commands#Command_Sets command set] currently contains 74 commands in 7 categories. More information about 
 how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
@@ -371,7 +371,7 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @find ===
  * `key` = `@find`
- * `aliases` = `@locate, find, locate` 
+ * `aliases` = `find, @search, search, @locate, locate` 
  * [Locks locks] = `cmd:perm(find) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
@@ -379,9 +379,17 @@ how commands work can be found in the [Commands Command documentation].
     find objects
 
     Usage:
-      @find <searchname>
+      @find[/switches] <name or dbref or *player> [= dbrefmin[ dbrefmax]]
 
-    Searches for an object of a particular name.
+    Switches:
+      room - only look for rooms (location=None)
+      exit - only look for exits (destination!=None)
+      char - only look for characters (BASE_CHARACTER_TYPECLASS)
+
+    Searches the database for an object of a particular name or dbref.
+    Use *playername to search for a player. The switches allows for
+    limiting matches to certain game entities. Dbrefmin and dbrefmax 
+    limits matches to within the given dbrefs, or above/below if only one is given. 
     }}}
 === @help ===
  * `key` = `@help`
@@ -706,7 +714,7 @@ how commands work can be found in the [Commands Command documentation].
       @clist
       comlist
 
-    Lists all available channels available to you, wether you listen to them or not. 
+    Lists all channels available to you, wether you listen to them or not. 
     Use 'comlist" to only view your current channel subscriptions.
     }}}
 === @imc2chan ===
@@ -800,6 +808,24 @@ how commands work can be found in the [Commands Command documentation].
     refer to the channel by this alias rather than the full channel
     name. Subsequent calls of this command can be used to add multiple
     aliases to an already joined channel.
+    }}}
+=== allcom ===
+ * `key` = `allcom`
+ * `aliases` = `<None>` 
+ * [Locks locks] = `cmd: not perm(channel_banned)` 
+ * [HelpSystem help_category] = `Comms` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    allcom - operate on all channels
+
+    Usage:    
+      allcom [on | off | who | destroy]      
+
+    Allows the user to universally turn off or on all channels they are on,
+    as well as perform a 'who' for all channels they are on. Destroy deletes
+    all channels that you control.
+
+    Without argument, works like comlist.
     }}}
 === delcom ===
  * `key` = `delcom`
