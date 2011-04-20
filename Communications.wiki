@@ -66,6 +66,10 @@ object behind the scenes for you:
 mychan.msg("Hello!", from_obj=sender)
 }}}
 
+As a more advanced note, sending text to channels is a "special exception" as far as commands are concerned, and you may
+completely customize how this works by defining a _system_command_ with your own code. See [Commands] 
+for more details.
+
 === Properties defined on `Channel` ===
 
  * `key` - main name for channel 
@@ -74,8 +78,6 @@ mychan.msg("Hello!", from_obj=sender)
  * `keep_log` (bool) - if the channel should store messages (default)
  * `locks` - A [Locks lock definition]. Channels normally use the access_types `send, admin` and `listen`.
 
-= Advanced Notes = 
+= External Connections =
 
-Sending text to channels is a "special exception" as far as commands are concerned, and you may
-completely customize how this works by defining a _system_command_ with your own code. See [Commands] 
-for more details.
+Channels may also communicate through what is called an _External Connection_. Whereas normal users send messages through in-game Evennia commands, an external connection instead takes data from a remote location. [IMC2] and [IRC] connections make use of this.  
