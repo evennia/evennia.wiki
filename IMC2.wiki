@@ -29,7 +29,7 @@ Evennia maps in-game channels to remote IMC channels. This means that you get al
 
 Let's create a dedicated Evennia channel to host imc communications (you could also use an existing channel like `ooc` if you wanted):
 {{{
- @ccreate imc2 
+ @ccreate imc2 = This is connected to an IMC2 channel!
 }}}
 You should join the channel automatically. 
 
