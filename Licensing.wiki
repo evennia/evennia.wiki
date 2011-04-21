@@ -19,4 +19,4 @@ You should read the full license file to know what it says exactly, but here are
 
 === Q: Can I re-distribute Evennia along with my custom game implementation? ===
 
-*A:* Sure. This is covered in *§4* - just package the "Standard version" (that is, the one you download from us) with your package and make sure to note where users may get it if they want to download it on their own.
+*A:* Sure. This is covered in *§4* - just package the "Standard version" (that is, the one you download from us) with your package. Make sure to include the original license and disclaimers and note where users may get it if they want to download it of their own.
