@@ -11,7 +11,7 @@ You should read the full license file to know what it says exactly, but here are
 
 *A:* It's your own world to do with what you please! In summary, a MU`*` world you create using Evennia (i.e. the files you create in `game`) falls under *§6* of the license (it's a sort of "library"). So your game world and all its content belongs to you (as it should be). Keep it to yourself or re-distribute it under any license of your choice - or sell it and become filthy rich for all we care.
 
-=== Q: I have modified Evennia itself, what do I do?===
+=== Q: I have modified Evennia itself, what does the license say about that?===
 
 *A:* The Evennia package itself (i.e. the stuff you download from us) is referred to as "The Package", "Standard version" in the license. 
  * If you just fixed a typo or bug, that falls under *§2* - that is, you don't _have_ to do anything to appease the license. Regardless, we'd of course appreciate it if you submitted bugs/fixes to us so Evennia becomes more complete!. 
