@@ -9,7 +9,7 @@ _Commands_. These can be commands directly related to the game world
 such as _look_, _get_, _drop_ and so on, or administrative commands
 such as _examine_ or _@dig_. 
 
-The default commands coming with Evennia are 'MUX-like' in that they
+The [DefaultCommandHelp default commands] coming with Evennia are 'MUX-like' in that they
 support things like switches, syntax with the '=' symbol etc, but
 there is nothing that prevents you from implementing a completely
 different command scheme for your game. You can find the default
