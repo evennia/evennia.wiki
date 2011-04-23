@@ -105,13 +105,13 @@ it yet. To tell it we have to add it to a `CmdSet`.
 == Command Sets ==
 
 All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any
-number of different !CmdSets. !CmdSets are stored on game [Objects objects], such as player characters. When a user issues a command, all the command sets 
+number of different !CmdSets. !CmdSets can be stored on game [Objects objects] and on [Players] respectively. When a user issues a command, all the command sets 
 available (this might also include !CmdSets on other objects in the same location)
 are added up and searched to see if there is a command matching that of the user supplied. 
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
-You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by `game/gamesrc/commands/basecmdset.py`.
+You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by `game/gamesrc/commands/basecmdset.py`. Players have an Out-of-character cmdset called `cmdset_ooc` that can also be found from the same place. There is finally an "unloggedin" cmdset that is used before the Player has authenticated to the game. The path to these three standard command sets are defined in settings, as `CMDSET_UNLOGGEDIN`, `CMDSET_DEFAULT` and `CMDSET_OOC`. You can create any number of command sets besides those to fit your needs. 
 
 A !CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent. The !CmdSet class only needs to
