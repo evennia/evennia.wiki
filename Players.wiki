@@ -9,8 +9,12 @@ object called _Player_. The Player object has no in-game representation; rather 
 the out-of-character representation of the user. The Player object is what is chatting  
 on [Communications Channels]. It is also a good place to store [Locks Permissions] to be consistent 
 between different in-game characters, configuration options, account info and other things related to the user. Players are 
-[Typeclasses TypeClassed] entities.
+[Typeclasses TypeClassed] entities and can store a [Commands CmdSet] of their own for OOC-type commands.
+
+If you are logged in into default Evennia, you can use the `@ooc` command to leave your current [Objects Character] and go into OOC mode. You are quite limited in this mode, basically it works like a simple chat program. It acts as a staging area for switching between Characters (if your game supports that) or as a safety mode if your Character gets deleted. . Use `@ic` to switch back "into" your character. 
  
+Also note that the Player object can have a different set of [Locks#Permissions Permissions] from the Character they control (in the first character you create permissions for Player and Character are the same, however).
+
 ==How to create your own Player types==
 
 You will usually not want more than one Player typeclass for all new players (but you could in principle create a system that changes a player's typeclass dynamically). 
@@ -54,6 +58,10 @@ also has the following custom properties:
  * `name` - an alias for `user.username`
  * `sessions` - a list of all connected Sessions (physical connections) this object listens to.
  * `is_superuser` (bool: True/False) - if this player is a superuser. 
+
+Special handlers:
+ * `cmdset` - This holds all the current [Commands] of this Player. By default these are the commands found in the cmdset defined by `settings.CMDSET_OOC`. 
+ * `nicks` - This stores and handles [Nicks], in the same way as nicks it works on Objects. For Players, nicks are primarily used to store custom aliases for [Communications#Channels Channels].
 
 == How it all hangs together ==
 
