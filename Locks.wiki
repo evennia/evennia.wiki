@@ -76,16 +76,33 @@ If you want to make sure the lock is used however, you should pick
 `access_type` names that you (or the default command set) actually tries, as in the example of `@delete` above that uses the 'delete' `access_type`.
 
 Below are the access_types checked by the default commandset.
- * [Commands]: `cmd`
- * [Objects]: `control, examine, delete, edit, get`
- * [Objects#Characters Characters]: Same as Objects + `puppet`
- * [Objects#Exits Exits]: Same as Objects + `traverse`
- * [Players]: `examine, delete, edit, msg, boot`
- * [Attributes]: None currently
- * [Communications#Channels Channels]: `admin, send, listen`
- * [HelpSystem HelpEntry]: `examine, edit`
+ * [Commands]: `cmd` - this defines who may call this command at all.  
+ * [Objects]: 
+  * `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object. 
+  * `call` - who may call object-commands  on this object.
+  * `examine` - who may examine this object's properties. 
+  * `delete` - who may delete the object.
+  * `edit` - who may edit properties and attributes of the object.
+  * `get`- who may pick up the object and carry it around. 
+  * `puppet` - who may "become" this object and control it as their "character". 
+ * [Objects#Characters Characters]: `<Same as Objects>`
+ * [Objects#Exits Exits]: `<Same as Objects>` + `traverse` - who may pass the exit.
+ * [Players]: 
+  * `examine` - who may examine the player's properties.
+  * `delete` - who may delete the player.
+  * `edit` - who may edit the player's attributes and properties.
+  * `msg` - who may send messages to the player.
+  * `boot` - who may boot the player. 
+ * [Attributes]: `<None>`
+ * [Communications#Channels Channels]: 
+  * `control` - who is administrating the channel. This means the ability to delete the channel, boot listeners etc.
+  * `send` - who may send to the channel.
+  * `listen` - who may subscribe and listen to the channel. 
+ * [HelpSystem HelpEntry]: 
+  * `examine` - who may view this help entry (usually everyone)
+  * `edit` - who may edit this help entry. 
 
-So whenever e.g. an exit is to be traversed, a lock of the type _traverse_ will be checked. Defining a suitable lock type for an exit object would thus involve a lockstring `traverse: <lock functions>`.
+So to take an example, whenever an exit is to be traversed, a lock of the type _traverse_ will be checked. Defining a suitable lock type for an exit object would thus involve a lockstring `traverse: <lock functions>`. 
 
 ===Lock functions ===
 
