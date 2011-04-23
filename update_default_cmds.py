@@ -11,6 +11,7 @@ import imp
 
 from src.commands.default import cmdset_default
 from src.commands.default import cmdset_unloggedin
+from src.commands.default import cmdset_ooc
 
 HEADER = \
 """#summary Auto-generated list of default Evennia commands
@@ -81,7 +82,7 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
 
 def run_update():
     fname = "DefaultCommandHelp.wiki"
-    sets = [cmdset_default.DefaultCmdSet(), cmdset_unloggedin.UnloggedinCmdSet()]
+    sets = [cmdset_default.DefaultCmdSet(), cmdset_unloggedin.UnloggedinCmdSet(), cmdset_ooc.OOCCmdSet()]
     print "... obtained default cmdsets"
     cmd_dict = get_command_docs(sets)
     ncmd = sum([len(clist) for clist in cmd_dict.values()])
