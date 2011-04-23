@@ -133,7 +133,7 @@ Some useful default lockfuncs (see lockfuncs.py for a full list):
  * `attr_gt(attrname, value)` - checks so accessing_object has a value larger (>) than the given value.
  * `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for >=, <, <= and !=. 
  * `holds(objid)` - checks so the accessing objects contains an object of given name or dbref. 
-
+ * `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of _Players_, not on Characters. 
 
 ==Default locks==
 
