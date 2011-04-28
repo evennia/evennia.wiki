@@ -7,6 +7,18 @@ This will help you download, install and start Evennia for the first time.
 
 _The latest updated install information can be found in the [http://evennia.googlecode.com/svn/trunk/INSTALL INSTALL] file._
 
+== Quick start ==
+
+For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running:
+ # _Get the pre-requisites (mainly Python, Django, Twisted and subversion)_.
+ # `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
+ # _Change directory to evennia/game_.
+ #  `python manage.py`
+ #  `python manage.py syncdb`
+ #  `python evennia.py -i start`
+Evennia should now run and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`. 
+Read on for more detailed instructions and configurations. 
+
 == Pre-Requesites ==
 
 As far as operating systems go, any system with Python support should work.
