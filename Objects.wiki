@@ -74,6 +74,8 @@ The Object also has a host of useful utility functions. See the function headers
  * `clear_exits` - will delete all [Objects#Exits Exits] to _and_ from this object. 
  * `clear_contents` - this will not delete anything, but rather move all contents (except Exits) to their designated `Home` locations.
  * `delete` - deletes this object, first calling `clear_exits()` and `clear_contents()`.
+
+Objects also define a host of _hook methods_ beyond `at_object_creation`. When implementing your custom objects, you will inherit from the base parent and overload these hooks with your own custom code. See `game.gamesrc.baseobjects` for an updated list of all the available hooks. 
  
 == Subclasses of _Object_ ==
 
@@ -91,7 +93,7 @@ _Rooms_ are the root containers of all other objects. The only thing really sepa
 
 === Exits ===
 
-_Exits_ are objects connecting _Rooms_ together. An object named _North_ or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. An exit has two things that separate them from other objects. Firstly, their _destination_ property is set and points to a valid object (usually a _Room_). This fact makes it easy and fast to locate exits in the database. Secondly, exits define a special [Commands Command] on themselves when they are created. This command is named the same as the exit object and handles the practicalities of moving the character to the Exits's _destination_ when it is invoked - this allows you to just enter the name of the exit on its own to move around, just as you would expect. 
+_Exits_ are objects connecting other objects (usually _Rooms_) together. An object named _North_ or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. An exit has two things that separate them from other objects. Firstly, their _destination_ property is set and points to a valid object. This fact makes it easy and fast to locate exits in the database. Secondly, exits define a special [Commands Command] on themselves when they are created. This command is named the same as the exit object and handles the practicalities of moving the character to the Exits's _destination_ when it is invoked - this allows you to just enter the name of the exit on its own to move around, just as you would expect. 
 
 The exit functionality is all defined on the Exit typeclass, so you could in principle completely change how exits work in your game (it's not recommended though, unless you really know what you are doing). Exits are [Locks locked] using an access_type called _traverse_ and also make use of a few hook methods for giving feedback if the traversal fails.  See `baseobjects.Exit` for more info, that is also what you should inherit from to make custom exit types. Change the default class used by e.g. `@dig` and `@open` by editing `BASE_EXIT_TYPECLASS` in your settings. 
 
