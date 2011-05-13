@@ -76,9 +76,9 @@ If you store a single object (that is, not a iterable list of objects), you can 
 There is one notable type of object that cannot be pickled - and that is a Django database object. These will instead be stored as database IDs and read back to a [Typeclasses typeclass] when the Attribute is accessed. 
 Evennia will try to detect database objects to convert by analyzing the data being stored. This means that Evennia must recursively traverse all iterables to make sure all database objects in them are stored safely. So a good idea is to avoid deeply nested lists with objects if you can. 
 
-Note that you _can_ fool this safety check if you for example create custom classes and store database objects in them. Saving such an object is not supported and will probably make your game unstable. 
+To store several objects, you may only use python _lists_ or _dictionaries_ to store them. If you try to save any other form of iterable (like a `set` or a home-made class), the Attribute will convert, store  and retrieve it as a list instead. Since you can nest dictionaries and lists together in any combination, this is usually not a limitation you need to worry about. 
 
-If you want to store several objects, you may only use python _lists_ or _dictionaries_ to store them. If you use any other form of iterable (like a `set` or a home-made class), the Attribute will convert and store it as a list instead. This should usually not be much of a limitation - you can mix and nest lists and dictionaries together as you please. 
+_Note that you could fool the safety check if you for example created custom, non-iterable classes and stored database objects in them. So to make this clear - saving such an object is *not supported* and will probably make your game unstable. Store your database objects using lists, dictionaries or a combination of the two and you should be fine._ 
 
 Examples of valid attribute data:
 {{{
