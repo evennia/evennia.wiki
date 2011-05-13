@@ -23,14 +23,14 @@ class MyCommand(Command):
     [...]
 
     def at_post_command(self):
-        """
-        This is called after the parse() and func() methods.
-        """
+    
         # we assume health/stamina/magic are just stored
         # as simple attributes on the character. 
+
         hp = self.caller.db.hp
         sp = self.caller.db.sp
         mp = self.caller.db.mp
+
         self.caller.msg("HP: %i, SP: %i, MP: %i" % (hp, sp, mp))
 }}}
 
@@ -41,7 +41,7 @@ Another, more advanced type of prompt is one that appears before the return of e
   > look
 HP: 10, SP:20, MP:5 -- You see nothing special.
 }}}
-Now, there is a `at_pre_cmd()` hook analogous to the hook from last section. It is called just before parsing of the command. But putting prompt code in that would just have the prompt appear on the _line before_ the function return:
+Now, there is an `at_pre_cmd()` hook analogous to the hook from last section except called just _before_ parsing of the command. But putting prompt code in that would just have the prompt appear on the _line before_ the function return:
 {{{
   > look
 HP:10, SP:20, MP: 5 
@@ -52,18 +52,20 @@ You see nothing special.
 def msg(self, outgoing_message, from_obj=None, data=None): 
    ...
 }}}
-The only argument we are interested in here is the `outgoing_message`, which contains the text that is about to be passed on to the player. We want to make sure that `msg()` always tack our prompt in front of the `outgoing_message` before sending it on. This is done by simply overloading the `msg()` method in our custom Character class. On your custom Character typeclass (let's call it `MyChar` for simplicity), add this:
+The only argument we are interested in here is the `outgoing_message`, which contains the text that is about to be passed on to the player. We want to make sure that `msg()` always tack our prompt in front of the `outgoing_message` before sending it on. This is done by simply overloading the `msg()` method in our custom Character class. On your custom Character typeclass add this:
 {{{
-def msg(self, outgoing_message, from_obj=None, data=None):
-    "My overloaded msg()"
-    # add the prompt. Again we assume health/stamina/magic
-    # is stored simply as attributes on the character.   
+def msg(self, outgoing_message, from_obj=None, data=None):  
+ 
+    # prepend the prompt in front of the message
+
     hp = self.db.hp
     sp = self.db.sp
     mp = self.db.mp 
     prompt = "%i, %i, %i -- " % (hp, sp, mp)
     outgoing_message = prompt + outgoing_message
-    # now we pass this on to the original msg() method
+
+    # pass this on to the original msg() method on the database object
+
     self.dbobj.msg(outgoing_message, from_obj=from_obj, data=data)    
 }}}
 Note that this solution will _always_ give you the prompt, also if you use admin commands, which could get annoying. You might want to have some attribute defined on your character for turning on/off the prompt (the msg() method could look for it to determine if it should add the prompt or not). You can of course also name the above method `msg_prompt()` and make sure that only commands that _should_ return a prompt call this version.
