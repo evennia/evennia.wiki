@@ -1,4 +1,4 @@
- #summary Player typeclass
+#summary Player typeclass
 
 <wiki:toc max_depth="3" />
 
