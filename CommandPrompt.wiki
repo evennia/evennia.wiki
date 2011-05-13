@@ -1,4 +1,4 @@
-#adding a command prompt to your game
+#summary Adding a command prompt to your game
 
 = Adding a command prompt =
 
