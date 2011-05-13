@@ -1,4 +1,4 @@
-_Details on how to use and extend the command system._
+#summary Details on how to use and extend the command system.
 
 =Command system=
 
