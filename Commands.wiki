@@ -109,7 +109,7 @@ All commands in Evennia are always grouped together into _Command Sets_ (!CmdSet
  * The active cmdset on the character 
  * The cmdsets of objects carried by the character
  * The cmdset of the current location
- * The cmdset of objects in the currrent location 
+ * The cmdset of objects in the currrent location (this includes exits)
  * The channel commandset
  * The cmdset defined on the Player object controlling the character (OOC cmdset)
 These are all [Commands#Adding_and_merging_command_sets merged together] into a combined set and used for matching against the given command input. 
@@ -218,7 +218,7 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand3())       
 }}}
 
-== System commands, channels and exits ==
+== System commands ==
 
 _This is a more complex topic. Skip it if you are just learning about commands._
 
@@ -239,38 +239,12 @@ through all valid `CmdSet`s for your custom system command. Only if it
 cannot find it will it resort to its own, hard-coded implementation. 
 
 Here are the exceptional situations that triggers system commands:
- * No input (`cmdhandler.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but you might want to change this if you are for example implementing a line-text editor and want to recognize the user wanting to enter an empty paragraph. 
- * Command not found (`cmdhandler.CMD_NOMATCH`) - No command was found. Default is to display a simple error message.
+ * No input (`cmdhandler.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be
+useful for certain implementations such as line editors that interpret non-commands as text input.
+ * Command not found (`cmdhandler.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
  * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
- * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display a 'no permission' error. 
-
-There are two more exceptional situations - _[Communications Channels]_ and [Objects#Exits Exits]. When
-the user wants to send messages to a channel, they want to just be
-able to write the name of the channel and then the message to
-send. For example, if there is a channel named _ooc_, one should be
-able to give the command 
-{{{
- > ooc Hello everybody!
-}}}
-and have _Hello everybody!_ be sent to the channel `ooc`. Not all
-players might be listening to this channel at all times though, and
-channels might be added/removed on the fly. Evennia
-resolves this by dynamically creating a 'command' for each channel in
-the game (so one such 'command' would be named `ooc`), tug them all
-into a cmdset and the merge it all into the set of commands that are
-searched for a match. The default system command that is created for each
-channel is found in `src/comms/channelhandler.py`, but you can also
-define a command with the name in `src.cmdhandler.CMD_CHANNEL` to
-completely customize the behaviour.
-
-The final special circumstance concerns exits from rooms. Users will
-regularly give commands such as _north_, _door_, _in_ and so on to
-traverse exits, and which such command-words should be available
-depend on the current location. Evennia handles this in a similar way
-as channels, namely by dynamically creating 'commands' for each valid
-exit, named the same as the exits. These commands are searched along with
-all other commands to find the best match. To customize the behaviour,
-create a command with the name from `cmdhandler.CMD_EXIT`.
+ * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display the "Huh?" error message.
+ * Channel (`cmdhandler.CMD_CHANNEL`) - This is a [Communications Channel] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
 
 Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
 {{{
@@ -395,75 +369,28 @@ This works the same way as in the previous section. Just set your new command cl
 
 If you want to expand/build on the original command, just copy&paste its command class from `src/commands/default`(the `look` class is for example found in `src/commands/default/general.py`) into `game/gamesrc/commands` and edit it there. 
 
-== Adding a command prompt ==
-
-A _prompt_ is quite common in MUDs. The prompt display useful details about your character that you are likely to want to keep tabs on at all times, such as health, magical power etc. It might also show things like in-game time, weather and so on. 
-
-===Prompt after the command===
-
-The easiest form of prompt is one that is sent after every command you send. So, say you enter the look command; you would then get the result of the look command, followed by the prompt. 
-{{{
-  > look
-You see nothing special.
-HP:10, SP:20, MP: 5 
-}}}
-(just to take an example). MUD clients can be set to detect prompts like this and display them in various client-specific ways. 
-
-To add this kind of "after-every-command-prompt", you can use the `at_post_cmd()` hook. This is to be defined on the Command class and Evennia will always call it right after `func()` has finished executing. For this to appear after every command you enter, it's best to put this in the parent for your commands (i.e. in `MuxCommand` for the default commands). In the body of `at_post_cmd()`, just call `self.caller` to get access to whatever attributes hold the health, stamina etc you need.
-
-===Prompt on the return line ===
-
-Another, more advanced type of prompt is one that appears before the return of every command, on the same line:
-{{{
-  > look
-HP: 10, SP:20, MP:5 -- You see nothing special.
-}}}
-Now, there is a `at_pre_cmd()` hook analogous to the hook from last section. It is called just before parsing of the command. But putting prompt code in that would just have the prompt appear on the _line before_ the function return:
-{{{
-  > look
-HP:10, SP:20, MP: 5 
-You see nothing special.
-}}}
-... which might be cool too, but we wanted it _on the same line_ as the function return. To change this, we need to change how messages are returned to the player. This means a slight modification to our _Character class_ (see [Objects Objects/Characters] on how to change your default Character class). Now, all commands use the `object.msg()` method for communicating with the player. This is defined in `src/objects/models.py`, on the `ObjectDB` base class. This is how the `msg()` method is defined:
-{{{
-def msg(self, outgoing_message, from_obj=None, data=None): 
-   ...
-}}}
-The only argument we are interested in here is the `outgoing_message`, which contains the text that is about to be passed on to the player. All we need is to overload this method on our own Character class, so that we will always return the prompt when doing `msg()` from a command. On your custom Character typeclass (let's call it `MyChar` for simplicity), add this:
-{{{
-def msg(self, outgoing_message, from_obj=None, data=None):
-    "My overloaded msg()"
-    # add the prompt
-    hp = self.db.hp
-    sp = self.db.sp
-    mp = self.db.mp 
-    prompt = "%s, %s, %s -- " % (hp, sp, mp)
-    outgoing_message = prompt + outgoing_message
-    # now we pass this on to the real msg() method
-    self.dbobj.msg(outgoing_message, from_obj=from_obj, data=data)    
-}}}
-Here we have assumed that `MyChar` stores health, stamina and magic points as simple  [Attributes] on itself. We get those, add them to the beginning of the output and pass the whole thing on to the original function on the database object. 
-
-Note that this solution will _always_ give you the prompt, also if you use admin commands, which could get annoying. You might want to have some flag defined on your character for turning on/off the prompt. You can of course also name the above method `msg_prompt()` and make sure that only commands that _should_ return a prompt call this messaging version.
-
-
 == How commands actually work ==
 
-Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks: 
+Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks for a logged-in user: 
 
  # A user (the _caller_) enters a string of text and presses enter.
- # Evennia's _command interpreter_ takes this string and picks out the first few words of the string to produce a few possible candidates for a command name (this is because a command name might have spaces too). 
- # The currently available _command sets_ (!CmdSets, groups of commands) are collected:
+  * If input is an empty string, resend command as `CMD_NOINPUT`. If no such command is found in cmdset, ignore. 
+  * If command.key matches `settings.IDLE_COMMAND`, update timers but don't do anything more. 
+ # Evennia's _commandhandler_ gathers the !CmdSets available to _caller_ at the time:
   * The caller's own currently active !CmdSet.
-  * The active !CmdSets of eventual objects in the same location (if any).
+  * The active !CmdSets of eventual objects in the same location (if any). This includes commands on [Objects#Exits Exits]. 
   * Sets of dynamically created _System commands_ representing available [Communications Channels].
-  * Sets of Dynamically created _System commands_ representing [Objects Exits] in caller's current location. 
+  * !CmdSet defined on the _caller.player_ (OOC cmdset).
  # All the !CmdSets are _merged_ into one combined !CmdSet according to each set's merge rules. 
- # All the commands of the merge sets are now matched against the command candidates supplied by Evennia's command interpreter. 
- # If a command in the merged set has a key (or alias) that match one of the command candidates, the correct command class is plucked out of storage and instantiated. As part of this check, it is also made sure that the caller actually has access to the command by use of the command's `perm()` method. If not, it is not considered as a suitable match. 
- # If the command is tagged as a _System command_, it is branched off and run separately, either launching a user-supplied system command or Evennia's default.
- # The new command instance gets assigned several useful variables unique to this particular command call.
- # `at_pre_command()` hook is called on the command object.
- # `parse()` is called on the command object. This is is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string int a form useful for the next function:
- # `func()` is called on the command object. This is the functional body of the command, actually doing useful things. 
- # `at_post_command()` is called on the command object. 
+ # Evennia's _command parser_ takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by _caller_. This produces a set of candidates. 
+ # The _cmd parser_ next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches. 
+  * If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
+  * If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message. 
+ # If a single command was found by the parser, the correct command class is plucked out of storage and instantiated. 
+ # It is checked that the caller actually has access to the command by validating the _lockstring_ of the command. If not, it is not considered as a suitable match it is resent as `CMD_NOPERM` is created. If no such command is found in cmdset, use hard-coded error message. 
+ # If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation. 
+ # Assign several useful variables to the command instance.
+ # Call `at_pre_command()` on the command instance.
+ # Call `parse()` on the command instance. This is is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string int a form useful for the `func()` method.
+ # Call `func()` on the command instance. This is the functional body of the command, actually doing useful things. 
+ # Call `at_post_command()` on the command instance. 
