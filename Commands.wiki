@@ -17,13 +17,13 @@ commands in `src/commands/default`. You should not edit these directly - they wi
 
 There are two components to having a command running - the _Command_ class and the _Command Set_ (cmdset) you want to store that command in. 
 
-A _Command class_ contains all the functioning code for what a command does - for example, a _look_ command would contain code for describing the contents of a room. 
+A _Command_ is a python class containing all the functioning code for what a command does - for example, a _look_ command would contain code for describing other objects.
 
-A _Command Set_ holds any number of Command class instances, and one Command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Examples would be a _climb_ command on a tree-object or a _lock_ command on a door.
+A _Command Set_ (often referred to as a !CmdSet) is a python class holding any number of Command class instances, and one Command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Examples would be a _climb_ command on a tree-object or a _lock_ command on a door.
 
 == Defining a Command ==
 
-All commands are implemented as normal Python classes inheriting from the base `Command` class `game.gamesrc.commands.basecommand.Command`. You will however find that this Command class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
+All commands are implemented as normal Python classes inheriting from the base class `Command` (`game.gamesrc.commands.basecommand.Command`). You will find that this base class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
 
 You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class when you call that command, then assigns the new object a few useful properties that you can assume to always be available. 
 
@@ -34,15 +34,15 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command `look here`
  * `cmdstring` - the matched key for the command. This would be "`look`" in our example.
  * `args` - these are all the rest of the string, except the command name. So if the string entered was `look here`, `args` would be simply "`here`".  
  * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_ - so `obj` will point to !BigGuy.  Otherwise `obj` could be any interactive object with commands defined on it. A few examples would be a `box` object that allows you to "`open`" it, or a [https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py red button] that you can "`push`".
- * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system] (_Advanced note: the merged cmdset need NOT be the same as BigGuy.cmdset. The merged set can be a combination of the cmdsets from other objects in the room, for example_). 
+ * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system] (_Advanced note: the merged cmdset need NOT be the same as !BigGuy.cmdset. The merged set can be a combination of the cmdsets from other objects in the room, for example_). 
  
 === Defining your own command classes ===
 
-Beyond what Evennia automatically adds to your class instance at run-time, your job is to define the following class properties: 
+Beyond the properties Evennia assigns to the command at runtime (listed above), your job is to define the following class properties: 
  * `key` - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button". Maximum number of space-separated words that can be part of a command name is given by `settings.CMD_MAXLEN`.  
  * `aliases` (optional) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
- * `locks`  - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Until you learn more about locks, give the lockstring `cmd:all()` to make the command available to everyone. 
- * `help category` (optional) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
+ * `locks`  - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone. 
+ * `help_category` (optional) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
 
@@ -58,7 +58,7 @@ from game.gamesrc.commands.basecommand import Command
 
 class CmdLookAt(Command):
     """
-    An alternative look command
+    An alternative (and silly) look command
 
     Usage: 
       look at <what>
@@ -72,6 +72,7 @@ class CmdLookAt(Command):
     
     key = "look at" # this is the command name to use
     aliases = ["la", "look a"] # aliases to the command name
+    locks = "cmd:all()"
     help_category = "General"
 
     def parse(self):
@@ -104,10 +105,14 @@ it yet. To tell it we have to add it to a `CmdSet`.
 
 == Command Sets ==
 
-All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any
-number of different !CmdSets. !CmdSets can be stored on game [Objects objects] and on [Players] respectively. When a user issues a command, all the command sets 
-available (this might also include !CmdSets on other objects in the same location)
-are added up and searched to see if there is a command matching that of the user supplied. 
+All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored on game [Objects objects] and on [Players] respectively. When a user issues a command, all the currently valid command sets are collected from these 
+ * The active cmdset on the character 
+ * The cmdsets of objects carried by the character
+ * The cmdset of the current location
+ * The cmdset of objects in the currrent location 
+ * The channel commandset
+ * The cmdset defined on the Player object controlling the character (OOC cmdset)
+These are all [Commands#Adding_and_merging_command_sets merged together] into a combined set and used for matching against the given command input. 
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
@@ -115,15 +120,13 @@ You can find it defined in `src/commands/default/cmdset_default.py`, but it is a
 
 A !CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent. The !CmdSet class only needs to
-define one method, called `at_cmdset_creation()`.
+define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [Commands#Merge_rules merge rules] section). 
 {{{
 from src.commands.cmdset import CmdSet
 from game.gamesrc.commands import mycommands
 
 class MyCmdSet(CmdSet):
-
-    key = "MyCmdSet"
-
+    
     def at_cmdset_creation(self):
         """
         The only thing this method should need
