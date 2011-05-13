@@ -73,8 +73,7 @@ Regardless of the setting you can always use `db` and `ndb` explicitly to get th
 
 If you store a single object (that is, not a iterable list of objects), you can practically store any Python object that can be [http://docs.python.org/library/pickle.html pickled]. Evennia uses the `pickle` module to serialize data into the database. 
 
-There is one notable type of object that cannot be pickled - and that is a Django database object. These will instead be stored as database IDs and read back to a [Typeclasses typeclass] when the Attribute is accessed. 
-Evennia will try to detect database objects to convert by analyzing the data being stored. This means that Evennia must recursively traverse all iterables to make sure all database objects in them are stored safely. So a good idea is to avoid deeply nested lists with objects if you can. 
+There is one notable type of object that cannot be pickled - and that is a Django database object. These will instead be stored as wrapper object containing the ID and its database model. It will be read back to a new instantiated [Typeclasses typeclass] when the Attribute is accessed. Since erroneously trying to save database objects in an Attribute will lead to errors, Evennia will try to detect database objects by analyzing the data being stored. This means that Evennia must recursively traverse all iterables to make sure all database objects in them are stored safely. So for efficiently, it can be a good idea is to avoid deeply nested lists with objects if you can. 
 
 To store several objects, you may only use python _lists_ or _dictionaries_ to store them. If you try to save any other form of iterable (like a `set` or a home-made class), the Attribute will convert, store  and retrieve it as a list instead. Since you can nest dictionaries and lists together in any combination, this is usually not a limitation you need to worry about. 
 
