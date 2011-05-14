@@ -1,10 +1,11 @@
+ext
 _The layout of the evennia package_
 
 =Evennia directory overview=
 
-Evennia's main directory (`evennia`) is divided into three sub directories -  `src/`, `game/` and `doc/`. The first two are the important ones. `game` is the
-place where you will create your own game, whereas your code should usually
-just import resources from `src` and not change anything in there. 
+Evennia's main directory (`evennia`) is divided into four sub directories -  `src/`, `game/`, `contrib/` and `doc/`. The first two are the most important ones. `game/` is the
+place where you will create your own game, whereas `src/` is the home of the Evennia server itself. Your code should usually
+just import resources from `src/` and not change anything in there. 
 
 All directories contain files ending in `.py`. These are Python
 _modules_ and are the basic units of Python code. The roots of directories
@@ -23,7 +24,7 @@ You can create the _autodocs_ of Evennia by following the instructions in
 
 ==The `game` directory==
 
-`game` contains everything related to a particular game world. If you ever wanted to start over with a new game implementation you could replace the `game` directory and start from scratch. The root of this directory contains the all-important `manage.py` and `evennia.py` which you need in order to [GettingStarted get started] and run the server.
+`game/` contains everything related to a particular game world. If you ever wanted to start over with a new game implementation you could replace the `game` directory and start from scratch. The root of this directory contains the all-important `manage.py` and `evennia.py` which you need in order to [GettingStarted get started] and run the server.
 
 {{{
 game/
@@ -156,6 +157,9 @@ This directory is the heart of Evennia. It holds the server process itself (star
 
 This directory contains features related to running Evennia's [WebFeatures web site and ajax web client]. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
 
+== The `contrib` ("contributions") directory ==
+
+This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them for your own game. See `contrib/README` for more information. 
 
 =Assorted notes=
 
