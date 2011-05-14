@@ -33,10 +33,9 @@ game/
   gamesrc/
     commands/ 
       basecommand.py
+      basecmdset.py
       examples/
         cmdset_red_button.py
-      default/
-        ...
     scripts/
       basescript.py
       examples/
