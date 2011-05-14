@@ -1,5 +1,4 @@
-ext
-_The layout of the evennia package_
+#summary The layout of the evennia package
 
 =Evennia directory overview=
 
