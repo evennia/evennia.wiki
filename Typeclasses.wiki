@@ -27,19 +27,18 @@ Each of the typeclassed entities then extend this list with their own properties
 
 === Things to remember when using !TypeClasses ===
  
-Typeclasses work pretty much like normal Python classes, and you can inherit from them as normal. You need to remember a few things when coding them though: 
+Typeclasses mostly behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
- * Evennia will look for and call especially named _hook methods_ on the typeclass in different situations. It is your main way to interact with the server. Available hook methods are listed in `game.gamesrc.objects.baseobjects.py`. 
- * Don't use `__init__()` to set up your typeclass. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
- * Don't overload the python special class methods `__setattr__()`,  `__getattribute__()` and `__delattr__()`. These are used extensively by the Typeclass system.  
- * Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are _id_, _dbobj_, _db_, _objects_, _typeclass_,_attr_, _save_ and _delete_.
- * Even if they are not explicitly protected, you should not redefine the types of the default typeclass properties listed above and on each typeclassed entity (such as trying to store an integer in the `key` property). These properties are often called by the engine expecting a certain type of return, and some are even tied directly to the database and will thus return errors if given a value of the wrong type. 
- * _Advanced note_: If you are doing advanced coding you might (very rarely) find that overloading  `__init__`, `_setattr__` etc allows for some functionality not possible with hooks alone. In this case you _must_ remember to use Python's built-in function `super()` to call the parent method, or you _will_  crash the server! 
-
+ * Evennia will look for and call especially named _hook methods_ on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in `game.gamesrc.objects.baseobjects.py`. 
+ * Don't use the normal `__init__()` to set up your typeclass. It is used by Evennia to set up the mechanics of the Typeclass system. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
+ * Don't re-implement the python special class methods `__setattr__()`,  `__getattribute__()` and `__delattr__()`. These are used extensively by the Typeclass system.  
+ * Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are _id_, _dbobj_, _db_, _ndb_, _objects_, _typeclass_, _attr_, _save_ and _delete_.
+ * Even if they are not explicitly protected, you should not redefine the "type" of the default typeclass properties listed above and on each typeclassed entity (such as trying to store an integer in the `key` property). These properties are often called by the engine expecting a certain type of return, and some are even tied directly to the database and will thus return errors if given a value of the wrong type. 
+ * _Advanced note_: If you are doing advanced coding you might (very rarely) find that overloading  `__init__`, `_setattr__` etc allows for some functionality not possible with hooks alone. You _can_ do it if you know what you are doing, but you _must_ then remember to use Python's built-in function `super()` to call the parent method too, or you _will_  crash the server! You have been warned. 
 
 == How typeclasses actually work ==
 
-_You don't need to read this section to use typeclassed entities, but it's the place to go if you
+_You don't need to read this section to use typeclassed entities, but it might be useful if you want to do advanced things or 
 are interested in knowing how Evennia actually does things behind the scenes._
 
 All typeclassed entities actually consist of two (three) parts: 
@@ -52,13 +51,12 @@ This is what makes the class special, some of which was already mentioned above:
  * It inherits from `src.typeclasses.typeclass.TypeClass`.
  * `__init__()` is reserved for various custom startup procedures.
  * It always initiates a property `dbobj` that points to a _Database model_. 
- * It redefines python's normal `__getattribute__()` and `__set_attr__()` on itself to relay all data on itself to/from `dbobj` (i.e. to/from the database model).
- * Typeclasses specific to a particular entity (like Scripts or Players) may initialize special handlers, like in the case of  [Objects], which starts the `cmdset`- and `scripts`-handlers on itself. 
+ * It redefines python's normal `__getattribute__()`, `__setattr__()` and `__delattr__` on itself to relay all data on itself to/from `dbobj` (i.e. to/from the database model).
 
 The related _Database model_ in turn communicates data in and out of the the database. 
 The Database model holds the following (typeclass-related) features:  
  * It inherits from `src.typeclasses.models.TypedObject` (this actually implements a [http://github.com/dcramer/django-idmapper idmapper]-type model. If that doesn't mean anything to you, never mind).
- * It has a field `typelcass_path` that gives the python path to the _Typeclass_ associated with this particular model instance. 
+ * It has a field `typelclass_path` that gives the python path to the _Typeclass_ associated with this particular model instance. 
  * It has a property _typeclass_ that dynamically imports nad loads the _Typeclass_ from `tupeclass_path`, and assigns itself to the Typeclass' `dbobj` property.  
  * It redefines `__getattribute__()` to search its typeclass too, while avoiding loops. This means you can search either object and find also data stored on the other. 
 
@@ -68,30 +66,39 @@ having to change the database object itself. They are covered in a separate entr
 === Why split it like this? ===
 
 The _Database model_ (Django model) allows for saving data to the database and is a great place for
-storing stuff an object might need during a session and also between sessions. But it is not suitable
+storing persistent data an object might need during and between sessions. But it is not suitable
 for representing all the various objects a game needs. You _don't_ want to have to redefine a new
 database representation just because a `CarObject` needs to look and behave differently than 
 a `ChairObject`. So instead we keep the database model pretty "generic", and 
-only put database Fields on it that we know that all objects would need. 
+only put database Fields on it that we know that _all_ objects would need (or that require fast and regular database searches). Examples of such fields are "key" and  "location". 
 
 Enter the _Typeclass_. For lack of a better word, a typeclass
-'decorates' a Django database model. Through the re-definition of the
+"decorates" a Django database model. Through the re-definition of the
 class' get/set methods, the typeclass constantly communicates behind
 the scenes with the Django model. The beauty of it is that this is all hidden from you, the
 coder. As long as you don't overwrite the few magic methods listed above you can deal with the 
 typeclass almost as you would any normal Python
 class. You can extend it, inherit from it, and so on, mostly without caring that it is 
-infact hiding a full persistent database representation. So you can now create a typeclass-class _Flowers_ and then inherit a bunch of other typeclass-classes from that one, like _Rose_, _Tulip_, _Sunflower_ as examples. As your classes are instantiated they will each secretly carry a reference to a database model to which all data _actually_ goes. We, however, can treat the two as if they where one. 
+infact hiding a full persistent database representation. So you can now create a typeclass-class _Flowers_ and then inherit a bunch of other typeclass-classes from that one, like _Rose_, _Tulip_, _Sunflower_. As your classes are instantiated they will each secretly carry a reference to a database model to which all data _actually_ goes. We, however, can treat the two as if they where one. 
+
+
+Below is a schematic of the database/typeclass structure. 
 
 http://d.imagehost.org/0784/typeclasses1.png
 
-Let's see how it looks in an example. 
+Let's see how object creation looks like in an example. 
 
- # We have defined a _typeclass_ called _Rose_ in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object`, which is a grandchild of `src.typeclasses.typeclass.TypeClass`, making the rose a typeclassed object as we wanted. 
- # Now we create a new Rose instance (e.g. with `@create rose:flowers.Rose`). A new database model is created (in the case of [Objects], this is the Django model `ObjectDB` which inherits directly from `src.typeclasses.models.TypedObject`). This new Django model instance is fed with the path to the Rose typeclass we gave. 
- # The database model now imports the typeclass and creates an instance of it. This runs the `__init__()` method of the typeclass which makes sure to store the back-reference to the Django model in a variable `dbobj`.  
- # The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`. Note that all properties that the typeclass may be assigning to itself is _actually_ being saved on the Django model now! 
- # Later on we change the name of the rose to _!MyRose_. The property `key` on the typeclass is assigned, too. We don't need to know that `key` is actually a primary database field on the underlying Django model, and that the system _actually_ saves _Rose_ to that. In the same way, when we use our typeclass to later find out what the value of `key` is, we don't need to bother that it's infact read from the database behind the scenes ... Pretty nifty eh? 
+ # We have defined a Typeclass called _Rose_ in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object`, which is a grandchild of `src.typeclasses.typeclass.TypeClass`. So the rose a typeclassed object, just as it should be.
+ # Using a command we create a new _Rose_ instance _!RedRose_ (e.g. with `@create redrose:flowers.Rose`). 
+ # A new database model is created and given the key _!RedRose_. Since this is an [Objects Object] typeclass (rather than a Script or Player), the database model used is `src.objects.models.ObjectDB`, which inherits directly from `src.typeclasses.models.TypedObject`). 
+ # This new Django-model instance receives the python-path to the _Rose_ typeclass and stores it as a string on itself (in a database field `typeclass_path`). When the server restarts in the future, the database model will restart from this point. 
+ # The database model next _imports_ the Typeclass from its stored path and creates a new instance of it in memory. It stores a reference to this instance of _Rose_ (_!RedRose_)in a property called `typeclass`.
+ # As _Rose_ is instantiated, its `__init__()` method is called. What this does it to make sure to store the back-reference to the Django model on our new _Rose_ instance. This back-reference is called `dbobj`.
+ # The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`. 
+
+Storing properties on the typeclass-instance will in fact transparently save to the database object. So `RedRose.thorns = True` is the same as `RedRose.dbobj.thorns = True` (note also that depending on your `FULL_PERSISTENCE` setting, this may or may not save `thorns` as an [Attributes Attribute] behind the scenes). 
+
+Doing `ouch = RedRose.thorns` is however not really as symmetric. The system will in this case _first_ check the Typeclass instance and only if no property _thorns_ was found will go on to examine the database object. So `ouch = RedRose.thorns` is not necessarily the same as `ouch = RedRose.dbobj.thorns` in this case. The reason we don't assume everything to be on the database object is that you are likely to customize your _Rose_ typeclass with custom parameters and methods that are intended to _overload_ the default methods on the database object. These are thus searched and run first, and you can then safely use `self.dbobj` from the typeclass to call the original function if you want. An example of Typeclass overloading is found [CommandPrompt#Prompt_on_the_same_line here].
 
 Another example: 
 
