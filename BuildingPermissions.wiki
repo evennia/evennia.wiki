@@ -8,20 +8,20 @@ _OBS: This gives only a brief introduction to the access system. Locks and permi
 
 ==The super user ==
 
-There are strictly speaking two types of users in Evennia, the _super user_ and everyone else. The superuser is the first user you create, object #1. This is the all-powerful server-owner account. A superuser account has access to everything and no locks affect them. Technically the superuser not only has all access, it bypasses the permission checks entirely, and is as such not suitable to actually play-test the game with. Usually there is no need to have but one superuser. 
+There are strictly speaking two types of users in Evennia, the _super user_ and everyone else. The superuser is the first user you create, object #1. This is the all-powerful server-owner account. A superuser account has access to everything and no locks affect them. Technically the superuser not only has all access, it even bypasses the permission checks entirely. This makes the superuser impossible to lock out, but makes it unsuitable to actually play-test the game's locks and restrictions with. Usually there is no need to have but one superuser. 
 
 == Assigning permissions ==
 
-Whereas permissions can be used for anything, those put in settings.PERMISSION_HIERARCHY will have a ranking too. By default, 
-Evennia creates the following hierarchy:
- # _Immortals_ - these basically have all the same access as superusers (except that they operate through the normal Permission system). Assign only to really trusted server-admin staff. 
+Whereas permissions can be used for anything, those put in settings.PERMISSION_HIERARCHY will have a ranking relative each other as well. By default Evennia creates the following hierarchy:
+ # _Immortals_ - these basically have all the same access as superusers (except that they do not sidestep the Permission system). Assign only to really trusted server-admin staff. 
  # _Wizards_ can do everything except affecting the server functions itself. So a wizard couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive. 
  # _Builders_ has all the build commands, but cannot affect other players or mess with the server. 
  # _!PlayerHelpers_ are almost like a normal _Player_, but they can also add help files to the database. 
  # _Players_ is the default group that new players end up in. A new player have permission to use tells, to use and create new channels. 
 A user having a higher-level permission also automatically have access to locks requiring only lower-level access. 
 
-To assign a new permission from inside the game, you need to be able to use the `@perm` command. This is an _Immortal_-level command. To for example assign a new player "Tommy" to your core staff, give the command
+To assign a new permission from inside the game, you need to be able to use the `@perm` command. This is an _Immortal_-level command, but it could in principle be made lower-access since it only allows assignments equal or lower to your current level (so you cannot use it to escalate your own permission level). 
+So, assuming you yourself have _Immortal_ access (or is superuser), you  assign a new player "Tommy" to your core staff with the command
 {{{
 @perm/add Tommy = Immortals
 }}}
