@@ -105,7 +105,7 @@ it yet. To tell it we have to add it to a `CmdSet`.
 
 == Command Sets ==
 
-All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored on game [Objects objects] and on [Players] respectively. When a user issues a command, all the currently valid command sets are collected from these 
+All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored on game [Objects objects] and on [Players] respectively. When a user issues a command, all the currently valid command sets are collected from these sources:
  * The active cmdset on the character 
  * The cmdsets of objects carried by the character
  * The cmdset of the current location
@@ -119,7 +119,7 @@ new characters and contains commands such as `look`, `drop`, `@dig` etc.
 You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by `game/gamesrc/commands/basecmdset.py`. Players have an Out-of-character cmdset called `cmdset_ooc` that can also be found from the same place. There is finally an "unloggedin" cmdset that is used before the Player has authenticated to the game. The path to these three standard command sets are defined in settings, as `CMDSET_UNLOGGEDIN`, `CMDSET_DEFAULT` and `CMDSET_OOC`. You can create any number of command sets besides those to fit your needs. 
 
 A !CmdSet is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent. The !CmdSet class only needs to
+inheriting from the correct parent (`src.commands.cmdset.CmdSet`). The !CmdSet class only needs to
 define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [Commands#Merge_rules merge rules] section). 
 {{{
 from src.commands.cmdset import CmdSet
@@ -141,8 +141,9 @@ A simple way to add this (temporarily) to yourself for testing would be to use t
 {{{
  @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
-For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()` in e.g. `object.at_object_creation()`. 
+For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
+The !CmdSet's `add()` method can also take another !CmdSet as input. In this case all the commands from that !CmdSet will be appended to this one as if you added them line by line.
 
 ===Adding and merging command sets ===
 
