@@ -59,7 +59,7 @@ You can create new help entries in code by using `src.utils.create.create_help_e
 from src.utils import create 
 entry = create.create_help_entry("emote", 
                                  "Emoting is important because ...", 
-                                 category="Roleplaying", locks=None):
+                                 category="Roleplaying", locks="view:all()"):
 }}}
 From inside the game those with the right permissions can use the `@sethelp` command to add and modify help entries. 
 {{{
