@@ -20,7 +20,7 @@ When run, this will print `"before call ..."`, after which the `long_running_fun
 
 The main problem is that Evennia is a multi-user server. It swiftly switches between dealing with player input in the order it is sent to it. So if one user, say, run a command containing that `long_running_function`, _all_ other players are effectively forced to wait until it finishes ... hardly an ideal solution.
 
-Now, it should be said that on a modern computer system this is rarely an issue. Very few commands are so slow as to affect other other users. And as mentioned, most of the time you _want_ to enforce all commands to occur in strict sequence. 
+Now, it should be said that on a modern computer system this is rarely an issue. Very few commands run so long that other users notice it. And as mentioned, most of the time you _want_ to enforce all commands to occur in strict sequence. 
 
 When delays do become noticeable and you don't care which order the command actually completes, you can run it _asynchronously_. This makes use of the `run_async()` function in `src/utils/utils.py`.
 {{{
@@ -42,7 +42,7 @@ A complication with using asynchronous calls is what to do with the result from 
      print r    
 }}}
 
- * `at_err(e)` (the _errback_) is called if the asynchronous function fails and raises an exception. This exception is passed to this function wrapped in a _Failure_ object `e`. Usually all you want to do is to convey it to the user.    
+ * `at_err(e)` (the _errback_) is called if the asynchronous function fails and raises an exception. This exception is passed to the errback wrapped in a _Failure_ object `e`. If you do not supply an errback of your own, Evennia will automatically add one that silently writes errors to the evennia log. An example of an errback is found below: 
  {{{
 def at_err(e):   
     print "There was an error:", str(e)    
