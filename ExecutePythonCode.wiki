@@ -87,9 +87,13 @@ In doing so however, keep in mind the difference between [Typeclasses Typeclasse
 
 `@py` has the advantage of operating inside a running server, where you can test things in real time. Much of this _can_ be done from the outside too though. 
 
-Go to the `game` directory and run `python manage.py shell` in a new terminal - your default Python intrepeter will start up, configured to be able to work with and import all modules of your Evennia installation. From here you can explore the database and test-run individual modules as desired. Not only does a fully featured Python interpreter like [http://ipython.scipy.org/moin/ iPython] allow you to work over several lines, it also has lots of other editing features, usch as tab-completion and `__doc__`-string reading.  
+Go to the `game` directory and get into a new terminal.
 {{{
-> python manage.py shell
+python manage.py shell
+}}}
+Your default Python intrepeter will start up, configured to be able to work with and import all modules of your Evennia installation. From here you can explore the database and test-run individual modules as desired. Not only does a fully featured Python interpreter like [http://ipython.scipy.org/moin/ iPython] allow you to work over several lines, it also has lots of other editing features, usch as tab-completion and `__doc__`-string reading.  
+{{{
+$ python manage.py shell
 
 IPython 0.10 -- An enhanced Interactive Python
 ...
