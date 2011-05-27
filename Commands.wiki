@@ -329,11 +329,11 @@ To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set 
 
 You can replace an object's default command set with this command:
 {{{
-@py myobject.cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet')
+@py self.search("myobject").cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
 If you want to this to survive a reboot, use the `permanent` keyword:
 {{{
-@py myobject.cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet', permanent=True)
+@py self.search("myobject").cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet', permanent=True)
 }}}
 The default cmdset is never affected by `cmdset.add()` or `cmdset.delete()`, you have to use cmdset.add_default() to set it explicitly (give a cmdset of `None` to remove it). 
 Be careful to replace the default cmdset on yourself unless you really know what you are doing - you will loose all the default Evennia commands and might not be able to get them back ... 
