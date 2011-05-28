@@ -4,22 +4,21 @@
 
 If you cannot find what you are looking for in the [Index online documentation], here's what to do:
 
- * The best way to get help with Evennia is via our [http://evennia.com discussion group]. This is technically a 'mailing list', but you don't need to use e-mail; you can post and read all messages just as easily from your browser via the online interface. Simply post a message with a clear question. This way we can keep a record of discussions too. 
  * If you have trouble with a missing feature or a problem you think is a bug, go to the [http://code.google.com/p/evennia/issues/list issue tracker]. If you can't find the issue already reported, file a new one by filling in the handy form.  
- * If you want more direct discussions with developers and other users, consider dropping into our IRC chat channel [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network. Please note however that you have to be patient if you don't get any response immediately; we are all in very different time zones and many have busy personal lives. So you might have to lurk about for a while - but if you are patient you'll get noticed eventually! 
+ * If you need help, want to start a discussion or get input on something, make a post in our [http://evennia.com forum]. This is technically a 'mailing list', but you don't need to use e-mail; you can post and read all messages just as easily from your browser via the online interface. 
+ * If you want more direct discussions with developers and other users, consider dropping into our IRC chat channel [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network. Please note however that you have to be patient if you don't get any response immediately; we are all in very different time zones and many have busy personal lives. So you might have to lurk about for a while - you'll get noticed eventually! 
 
 
 = How to _give_ Help =
 
-Evennia is a completely un-funded project. It relies on the time donated by its users and developers in order to progress. 
+Evennia is a completely non-funded project. It relies on the time donated by its users and developers in order to progress. 
 
-The first and easiest way you as a user can help us out is by taking part in [http://groups.google.com/group/evennia/ community discussions] and by giving feedback on what is good or bad. Report errors you find to our [http://code.google.com/p/evennia/issues/list issue tracker]. Just the simple act of letting developers know you are out there using their program is worth a lot.
+The first and easiest way you as a user can help us out is by taking part in [http://groups.google.com/group/evennia/ community discussions] and by giving feedback on what is good or bad. Report bugs you find and features you lack to our [http://code.google.com/p/evennia/issues/list issue tracker]. Just the simple act of letting developers know you are out there using their program is worth a lot.
 
-If you'd like to help develop Evennia, there are four good ways to find something to do:
+If you'd like to help develop Evennia more hands-on, there are three good ways to find something to do:
 
- * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and find something you feel like handling.
- * Send a message to our [http://groups.google.com/group/evennia/ discussion group] asking about what needs doing, along with what your interests and skills are.
- * Go and become a regular in our IRC chatroom [http://webchat.freenode.net/?channels=evennia #evennia] on the _Freenode_ network.
- * Look through our [Index online documentation wiki] and see if you can help improve or expand the docs.
+ * Look through our [Index online documentation wiki] and see if you can help improve or expand the documentation (even small things like fixing typos!).
+ * Send a message to our [http://groups.google.com/group/evennia/ forum] and/or our [http://webchat.freenode.net/?channels=evennia IRC chat] asking about what needs doing, along with what your interests and skills are.
+ * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and see if there's something you feel like taking on. If you are new and have made some useful code, start a new issue with your patch attached.
 
 In either case, you may find documentation useful to developers in the [DeveloperCentral Developer Central]. 
