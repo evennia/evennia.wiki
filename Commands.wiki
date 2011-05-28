@@ -152,121 +152,6 @@ So, we have created a new command, added it to a command set. One final thing re
 }}}
 This will make sure that all the server's caches are made aware of your changes.
 
-===Adding and merging command sets ===
-
-_Note: This is a complex topic mostly interesting to advanced users._
-
-!CmdSets have the special ability that they can be merged together
-into a new, temporary set. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` to an object that already had a command set defined on it. The two sets will be evaluated and a temporary, _merged set_ will be created out of the commands in both sets. Only the commands in this merged set is from that point available to the player. 
-Which of the ingoing commands end up in the merged set is defined by the _merge rule_ and the relative _priorities_ of the two sets. Removing the new set again will non-destructively restore the previous set. 
-
-Cmdsets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. The very first cmdset in this stack is called the _Default cmdset_ and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
-
-!CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
-for example a player entering a dark room. You don't want the player
-to be able to find everything in the room at a glance - maybe you even
-want them to have a hard time to find stuff in their backpack! You can
-then define a different !CmdSet with commands that override the normal
-ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot
-see anything! Another example would be to offer special combat
-commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
-
-==== Merge rules ====
-
-To understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where *B* is already the active cmdset on `object` since earlier.
-
-We let the *A* set have higher priority than *B* (in this example we could actually also let both have the same priority, since in that case the new set (*A*) is given priority by default). A priority is simply an integer number. Default is 0. 
-
-Both sets contain a number of commands named by numbers, like `A1, A2` for set *A* and `B1, B2, B3, B4` for *B*. So both sets contain commands with the same keys 1 and 2, whereas commands 3 and 4 are unique to *B*. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type *A* has, and which relative priorities the two sets have. By convention, we read this statement as "New command set *A* is merged onto the old command set *B* to form *?*".
-
-Below are the available merge types and how they work. Names are partly borrowed from [http://en.wikipedia.org/wiki/Set_theory Set theory].
-
-*Union* (default) - The two cmdsets are merged so that as many commands as possible from each cmdset ends up in the merged cmdset. Same-key commands are merged by priority. 
-{{{
-# Union
-A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4
-}}} 
-*Intersect* - Only commands found in _both_ cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one.  
-{{{
-# Intersect 
-A1,A3 + B1,B2,B4,B5 = A1
-}}}
-*Replace* -   The commands of one cmdset completely replaces the lower-priority cmdset's commands, regardless of if same-key commands exst or not. 
-{{{
-# Replace
-A1,A3 + B1,B2,B4,B5 = A1,A3
-}}}
-*Remove* - The high-priority command sets removes same-key from the lower-priority cmdset. They are not replaced with anything, so this in effects uses the high-priority cmdset as a filter to affect the low-priority cmdset. 
-{{{
-# Remove
-A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
-}}}
-
-Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:         
-
- * _allow_duplicates_ (bool) - determines what happens when two sets of equal      priority merge. Default has the first of them in the                    merger (i.e. A above) automatically taking precedence. But if _allow_duplicates_ is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road,                      but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that                      more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to                     select which ball to kick ...  Allowing duplicates                      only makes sense for _Union_ and _Intersect_, the setting                     is ignored for the other mergetypes.   
- * _key_mergetype_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply.                 Example: `{'Myevilcmdset','Replace'}` which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what _mergetype_ is set to.
-
-More advanced cmdset example: 
-{{{
-class MyCmdSet(CmdSet):
-
-    key = "MyCmdSet"
-    priority = 4
-    mergetype = "Replace"
-    key_mergetype = {'MyOtherCmdSet':'Union'}  
-
-    def at_cmdset_creation(self):
-        """
-        The only thing this method should need
-        to do is to add commands to the set.                                        
-        """     
-        self.add(mycommands.MyCommand1())
-        self.add(mycommands.MyCommand2())
-        self.add(mycommands.MyCommand3())       
-}}}
-
-== System commands ==
-
-_This is a more complex topic. Skip it if you are just learning about commands._
-
-There are several command-situations that are exceptional in the eyes
-of the server. What happens if the player enters an empty string? What
-if the 'command' given is infact the name of a channel the user wants 
-to send a message to? Or maybe the name of an exit they want to traverse?
-
-Such 'special cases' are handled by what's called  _system commands_. A system
-command is defined in the same way as other commands, except that their
-name (key) must be set to one reserved by the engine (the names are defined at
-the top of `src/commands/cmdhandler.py`). You can find (unused)
-implementations of the system commands in 
-`src/commands/default/system_commands.py`. Since these are not 
-(by default) included in any `CmdSet` they are not actually used, they are 
-just there for show. When the special situation occurs, Evennia will look
-through all valid `CmdSet`s for your custom system command. Only if it 
-cannot find it will it resort to its own, hard-coded implementation. 
-
-Here are the exceptional situations that triggers system commands:
- * No input (`cmdhandler.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be
-useful for certain implementations such as line editors that interpret non-commands as text input.
- * Command not found (`cmdhandler.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
- * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
- * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display the "Huh?" error message.
- * Channel (`cmdhandler.CMD_CHANNEL`) - This is a [Communications Channel] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
-
-Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
-{{{
-from src.commands import cmdhandler
-from game.gamesrc.commands.basecommand import Command
-
-class MyNoInputCommand(Command):
-    "Usage: Just press return, I dare you"
-    key = cmdhandler.CMD_NOINPUT
-    def func(self):
-        self.caller.msg("Don't just press return like that, talk to me!")
-}}}
-
-
 == Adding a new command - a step by step guide ==
 
 You have just downloaded Evennia and wants to try to add a new command to use. This is the way to do it. 
@@ -383,7 +268,124 @@ This works the same way as in the previous section. Just set your new command cl
 
 If you want to expand/build on the original command, just copy&paste its command class from `src/commands/default`(the `look` class is for example found in `src/commands/default/general.py`) into `game/gamesrc/commands` and edit it there. 
 
+
+==Adding and merging command sets ==
+
+_Note: This is an advanced topic. It's useful to know about, but you might want to skip it if this is your first time learning about commands._
+
+!CmdSets have the special ability that they can be _merged_ together
+into new sets. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` on an object that already had a command set defined on it. The two sets will be evaluated and a temporary, _merged set_ will be created out of the commands in both sets. Only the commands in this merged set is from that point available to use.
+Which of the ingoing commands end up in the merged set is defined by the _merge rule_ and the relative _priorities_ of the two sets. Removing the latest added set will restore things back to the way it was before the addition.
+
+!CmdSets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. The very first cmdset in this stack is called the _Default cmdset_ and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
+
+!CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
+for example a player entering a dark room. You don't want the player
+to be able to find everything in the room at a glance - maybe you even
+want them to have a hard time to find stuff in their backpack! You can
+then define a different !CmdSet with commands that override the normal
+ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot
+see anything! Another example would be to offer special combat
+commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
+
+==== Merge rules ====
+
+To understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where we assume *B* was already the active cmdset on `object` since earlier.
+
+We let the *A* set have higher priority than *B* (in this example we could actually also let both have the same priority, since in that case the new set (*A*) is given priority by default). A priority is simply an integer number. Default is 0, Evennia's in-built high-prio commands (intended to overrule others) have values of 9 or 10.
+
+Both sets contain a number of commands named by numbers, like `A1, A2` for set *A* and `B1, B2, B3, B4` for *B*. So for that example both sets contain commands with the same keys 1 and 2, whereas commands 3 and 4 are unique to *B*. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type *A* has, and which relative priorities the two sets have. By convention, we read this statement as "New command set *A* is merged onto the old command set *B* to form *?*".
+
+Below are the available merge types and how they work. Names are partly borrowed from [http://en.wikipedia.org/wiki/Set_theory Set theory].
+
+*Union* (default) - The two cmdsets are merged so that as many commands as possible from each cmdset ends up in the merged cmdset. Same-key commands are merged by priority. 
+{{{
+# Union
+A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4
+}}} 
+*Intersect* - Only commands found in _both_ cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one's commands.  
+{{{
+# Intersect 
+A1,A3,A5 + B1,B2,B4,B5 = A1,A5
+}}}
+*Replace* -   The commands of the higher-prio cmdset completely replaces the lower-priority cmdset's commands, regardless of if same-key commands exist or not. 
+{{{
+# Replace
+A1,A3 + B1,B2,B4,B5 = A1,A3
+}}}
+*Remove* - The high-priority command sets removes same-key commands from the lower-priority cmdset. They are not replaced with anything, so this is a sort of filter that prunes the low-prio set using the high-prio one as a template. 
+{{{
+# Remove
+A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
+}}}
+
+Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:         
+
+ * _allow_duplicates_ (bool) - determines what happens when two sets of equal      priority merge. Default has the first of them in the                    merger (i.e. A above) automatically taking precedence. But if _allow_duplicates_ is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road,                      but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that                      more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to                     select which ball to kick ...  Allowing duplicates                      only makes sense for _Union_ and _Intersect_, the setting                     is ignored for the other mergetypes.   
+ * _key_mergetype_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply.                 Example: `{'Myevilcmdset','Replace'}` which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what _mergetype_ is set to.
+
+More advanced cmdset example: 
+{{{
+class MyCmdSet(CmdSet):
+
+    key = "MyCmdSet"
+    priority = 4
+    mergetype = "Replace"
+    key_mergetype = {'MyOtherCmdSet':'Union'}  
+
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.                                        
+        """     
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())       
+}}}
+
+== System commands ==
+
+_Note: This is an advanced topic. Skip it if this is your first time learning about commands._
+
+There are several command-situations that are exceptional in the eyes
+of the server. What happens if the player enters an empty string? What
+if the 'command' given is infact the name of a channel the user wants 
+to send a message to? Or maybe the name of an exit they want to traverse?
+
+Such 'special cases' are handled by what's called  _system commands_. A system
+command is defined in the same way as other commands, except that their
+name (key) must be set to one reserved by the engine (the names are defined at
+the top of `src/commands/cmdhandler.py`). You can find (unused)
+implementations of the system commands in 
+`src/commands/default/system_commands.py`. Since these are not 
+(by default) included in any `CmdSet` they are not actually used, they are 
+just there for show. When the special situation occurs, Evennia will look
+through all valid `CmdSet`s for your custom system command. Only if it 
+cannot find it will it resort to its own, hard-coded implementation. 
+
+Here are the exceptional situations that triggers system commands:
+ * No input (`cmdhandler.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be
+useful for certain implementations such as line editors that interpret non-commands as text input.
+ * Command not found (`cmdhandler.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
+ * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
+ * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display the "Huh?" error message.
+ * Channel (`cmdhandler.CMD_CHANNEL`) - This is a [Communications Channel] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
+
+Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
+{{{
+from src.commands import cmdhandler
+from game.gamesrc.commands.basecommand import Command
+
+class MyNoInputCommand(Command):
+    "Usage: Just press return, I dare you"
+    key = cmdhandler.CMD_NOINPUT
+    def func(self):
+        self.caller.msg("Don't just press return like that, talk to me!")
+}}}
+
 == How commands actually work ==
+
+_Note: This is an advanced topic mainly of interest to server developers._
 
 Any time the user sends text to Evennia, the server tries to figure out if the text entered corresponds to a known command. This is how the command handler sequence looks for a logged-in user: 
 
