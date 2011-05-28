@@ -101,7 +101,7 @@ commands. Almost none of the default commands thus need to implement
 the parent.
 
 So we have created our own first command! But Evennia doesn't know about
-it yet. To tell it we have to add it to a `CmdSet`.
+it yet. To tell it we have to add it to a _Command Set_.
 
 == Command Sets ==
 
@@ -139,11 +139,18 @@ class MyCmdSet(CmdSet):
 
 A simple way to add this (temporarily) to yourself for testing would be to use the `@py` command to execute a python snippet:
 {{{
- @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+@py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
 For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
 The !CmdSet's `add()` method can also take another !CmdSet as input. In this case all the commands from that !CmdSet will be appended to this one as if you added them line by line.
+
+
+So, we have created a new command, added it to a command set. One final thing remains - and that is to reload the server: 
+{{{
+@reload 
+}}}
+This will make sure that all the server's caches are made aware of your changes.
 
 ===Adding and merging command sets ===
 
@@ -337,6 +344,12 @@ If you want to this to survive a reboot, use the `permanent` keyword:
 }}}
 The default cmdset is never affected by `cmdset.add()` or `cmdset.delete()`, you have to use cmdset.add_default() to set it explicitly (give a cmdset of `None` to remove it). 
 Be careful to replace the default cmdset on yourself unless you really know what you are doing - you will loose all the default Evennia commands and might not be able to get them back ... 
+
+And finally, 
+{{{
+@reload 
+}}}
+to update the server to your changes. 
  
 === Appending a new command to the default command set ===
 
@@ -362,7 +375,7 @@ class DefaultSet(BaseDefaultSet):
         self.add(mycommand.MyCommand())
 }}}
 
-You need to run the `@reload` command to make these changes available. 
+Again, you need to run the `@reload` command to make these changes available. 
 
 === Editing/replacing an existing default command ===
 
