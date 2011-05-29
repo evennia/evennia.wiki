@@ -1,9 +1,8 @@
 = Developer Central =
-This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Evennia development is still in its early stages, but everyone is welcome to help out with a number of different tasks. If you have any questions, please feel free to ask them in the [http://www.evennia.com/discussions Forum/Discussion Group]. Bugs should be reported to the [http://code.google.com/p/evennia/issues/list Issue tracker]. You can find more links to Evennia resources from the [Links] page.
+This page serves as a central nexus for useful information regarding coding using the Evennia codebase, and also for development of the codebase itself. Everyone is welcome to help out! If you have any questions, please feel free to ask them in the [http://www.evennia.com/discussions Forum/Discussion Group]. Bugs should be reported to the [http://code.google.com/p/evennia/issues/list Issue tracker]. You can find more links to Evennia resources from the [Links] page.
 
-== Evennia development introduction and policies ==
+== General Evennia development information ==
  
- * [EvenniaIntroduction Evennia philosophy and policy] 
  * [Licensing Evennia Licensing FAQ]
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)

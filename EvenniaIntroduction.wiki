@@ -4,27 +4,35 @@
 
 =Evennia introduction=
 
-If you are reading this, it's quite likely you are dreaming of creating and running a [http://en.wikipedia.org/wiki/Mu* MUD/MUX/MU*] of your very own. You might just be 
+If you are reading this, it's quite likely you are dreaming of creating and running a text-based massively-multiplayer game ([http://en.wikipedia.org/wiki/Mu* MUD/MUX/MU*] etc) of your very own. You might just be 
 starting to think about it, or you might have lugged around that _perfect_
 game in your mind for years ... you know _just_ how good it would be, if you 
 could only make it come to reality. We know how you feel. That is, after all why
 Evennia came to be. 
 
-Evennia is a bare bones Python MU`*` server intended to be highly
-extendable for any style of game. Using the full power of Python throughout the server gives the game admin (that's you) the ability to potentially 
-create just the game they always dreamed of. The goal of the server is 
-to provide a solid foundation for all the boring database, networking, 
-and behind-the-scenes administration stuff and let you focus on building 
-the game world, your combat system or what have you. 
+Evennia is in principle a MUD-building system: a bare-bones Python codebase and server intended to be highly
+extendable for any style of game. "Bare-bones" in this context means that we try to impose
+as few game-specific things on you as possible. So whereas we for convenience offer basic building blocks like 
+objects, characters, rooms, default commands etc, we don't prescribe any combat rules, mob AI, races, skills, character classes or other
+things that will be different from game to game anyway. It is possible that we will offer some such systems as contributions
+in the future, but these will in that case all be optional. 
 
-The server ships with a default set of commands that are
-similar to the MUX command set, but it is easy to change the system to
-mimic virtually any style of command syntax as well as to create new
-and unique systems of your own design. We _don't_ aim specifically to be a MUX server,
-but we had to pick some default to go with (see [SoftCode this] for 
-more about our original motivations). 
+What we _do_ however, is to provide a solid foundation for all the boring database, networking, 
+and behind-the-scenes administration stuff that all online games need whether they like it or not. Evennia is by
+default _fully persistent_, that means things you drop on the ground somewhere will still be there a dozen server 
+reboots later. Through Django, we support a large variety of different database systems (the default of which is 
+created for you automatically). 
 
-There is already a default django website as well as an ajax web client shipping with Evennia. You can also edit the database from the browser using the admin interface. Apart from telnet and web connections, you can connect e.g. IRC and IMC2 channels to evennia's in-game channels so that your players can chat with people "outside" the game.
+Using the full power of Python throughout the server offers some distinct advantages. All your coding, from object 
+definitions and custom commands to AI scripts and economic systems are done in normal Python modules rather than some ad-hoc 
+scripting language. The fact that you script the game in the same high-level language that you code it in allows for very powerful 
+and custom game implementations indeed. 
+
+The server ships with a default set of player commands that are
+similar to the MUX command set. We _do not_ aim specifically to be a MUX server, but we had to pick some default to go with (see [SoftCode this] for more about our original motivations).  It's easy to remove or add commands, or to have the 
+command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
+
+There is already a default django website as well as an ajax web client shipping with Evennia. You can also edit the database from the browser using the admin interface. Apart from telnet, SSH, SSL and web connections, you can connect e.g. IRC and IMC2 channels to evennia's in-game channels so that your players can chat with people "outside" the game. If you didn't see it before, there is a [Screenshot screenshot] of Evennia running that shows some of the connections in action. 
 
 =What you need to know to work with Evennia=
 

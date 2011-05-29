@@ -352,11 +352,7 @@ how commands work can be found in the [Commands Command documentation].
       @debug/obj examples.red_button.RedButton
 
     This command helps when debugging the codes of objects and scripts.
-    It creates the given object and runs tests on its hooks. You can 
-    supply both full paths (starting from the evennia base directory),
-    otherwise the system will start from the defined root directory
-    for scripts and objects respectively (defined in settings file). 
-
+    It creates the given object and runs tests on its hooks. 
     }}}
 === @desc ===
  * `key` = `@desc`
@@ -376,7 +372,7 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @destroy ===
  * `key` = `@destroy`
- * `aliases` = `@delete` 
+ * `aliases` = `@delete, @del` 
  * [Locks locks] = `cmd:perm(destroy) or perm(Builders)` 
  * [HelpSystem help_category] = `Building` 
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
@@ -434,6 +430,7 @@ how commands work can be found in the [Commands Command documentation].
 
     Switch:
       player - examine a Player (same as adding *)
+      raw - don't parse escape codes for data. 
 
     The examine command shows detailed game info about an
     object and optionally a specific attribute on it. 
@@ -664,7 +661,10 @@ how commands work can be found in the [Commands Command documentation].
     Sets attributes on objects. The second form clears
     a previously set attribute while the last form
     inspects the current value of the attribute 
-    (if any).
+    (if any). You can also set lists [...] and dicts {...}
+    on attributes with @set (but not nested combinations). Also
+    note that such lists/dicts will always hold strings (never numbers).
+    Use @py if you need to set arbitrary lists and dicts.
     }}}
 === @tel ===
  * `key` = `@tel`

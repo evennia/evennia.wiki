@@ -1,12 +1,14 @@
 = Evennia Documentation =
 
-The Evennia documentation may be accessed by selecting any of the categories below or in the left sidebar. If you get lost, or want to help out, see the [HowToGetAndGiveHelp how to get and give help] page. 
+This is Evennia's "manual". You should hopefully find all you need to know about coding with, extending and using the codebase among these pages. 
+
+The documentation is divided into several main categories, selectable below or from the left sidebar. If you are new, it might be an idea to browse the sections in the order they are listed. For more help, see the [HowToGetAndGiveHelp how to get and give help] page. 
 
 == Sections ==
 
- * A [EvenniaIntroduction lengthier introduction] to what Evennia is or is planned to become.
- * A [Screenshot screenshot] of Evennia running (yes really!)
- * The [GettingStarted Getting Started] page is a good place to start. This guide helps you with installing and setting up the codebase. 
- * The [AdminDocs Administrative Documentation] is for current/prospective admins who want to know more about running and maintaining an Evennia game once it is in place.
- * The [BuilderDocs Builder Docs] section contains basic instructions for starting to build a game world using Evennia. 
+ * A [EvenniaIntroduction Lengthier introduction] to what Evennia is. 
+
+ * The [GettingStarted Getting Started] page helps with downloading, installing and setting up Evennia for the first time. 
+ * The [AdminDocs Administrative Documentation] covers the practicalities of running and maintaining an Evennia game once it is in place.
+ * The [BuilderDocs Builder Docs] section contains instructions for starting to build a game world using Evennia. 
  * The [DeveloperCentral Developer Central] covers implementation details and guides of interest for game-world coders as well as for current and prospective Evennia developers.
