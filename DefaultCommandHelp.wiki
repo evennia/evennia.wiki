@@ -7,7 +7,7 @@ _Note: This wiki page is auto-generated from the current status of the code base
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
-The default [Commands#Command_Sets command set] currently contains 84 commands in 6 categories. More information about 
+The default [Commands#Command_Sets command set] currently contains 85 commands in 6 categories. More information about 
 how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
@@ -404,7 +404,7 @@ how commands work can be found in the [Commands Command documentation].
                [, exit_to_here[;alias][:typeclass]] 
 
     Switches:
-       teleport - move yourself to the new room
+       tel or teleport - move yourself to the new room
 
     Examples:
        @dig kitchen = north;n, south;s
@@ -684,6 +684,37 @@ how commands work can be found in the [Commands Command documentation].
               
     Teleports an object somewhere. If no object is
     given we are teleporting ourselves. 
+    }}}
+=== @tunnel ===
+ * `key` = `@tunnel`
+ * `aliases` = `@tun` 
+ * [Locks locks] = `cmd: perm(tunnel) or perm(Builders)` 
+ * [HelpSystem help_category] = `Building` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    dig in often-used directions
+
+    Usage: 
+      @tunnel[/switch] <direction> [= roomname[;alias;alias;...][:typeclass]]
+
+    Switches:
+      oneway - do not create an exit back to the current location
+      tel - teleport to the newly created room 
+
+    Example:
+      @tunnel n
+      @tunnel n = house;mike's place;green building
+    
+    This is a simple way to build using pre-defined directions: 
+     {wn,ne,e,se,s,sw,w,nw{n (north, northeast etc)
+     {wu,d{n (up and down) 
+     {wi,o{n (in and out)
+    The full names (north, in, southwest, etc) will always be put as
+    main name for the exit, using the abbreviation as an alias (so an
+    exit will always be able to be used with both "north" as well as
+    "n" for example). Opposite directions will automatically be
+    created back from the new room unless the /oneway switch is given.
+    For more flexibility and power in creating rooms, use @dig.
     }}}
 === @typeclass ===
  * `key` = `@typeclass`
