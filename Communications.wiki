@@ -34,7 +34,7 @@ The following ise currently unimplemented in Evennia (stay tuned):
 
 You create new messages in code using `src.utils.create.create_message.` 
 
-===TempMsg=== 
+===!TempMsg=== 
 
 `src.objects.models` contains a class called `TempMsg`  that mimics a `Msg` but does not get saved to the database and do not require a sender object of a certain type. It's not used by default, but you could use it in code to send one-off messages to systems expecting a `Msg`.
 
