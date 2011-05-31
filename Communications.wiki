@@ -34,6 +34,10 @@ The following ise currently unimplemented in Evennia (stay tuned):
 
 You create new messages in code using `src.utils.create.create_message.` 
 
+===TempMsg=== 
+
+`src.objects.models` contains a class called `TempMsg`  that mimics a `Msg` but does not get saved to the database and do not require a sender object of a certain type. It's not used by default, but you could use it in code to send one-off messages to systems expecting a `Msg`.
+
 == Channels == 
 
 Channels act as generic distributors of messages. Players _subscribe_ to channels and can
@@ -46,24 +50,21 @@ chat on (all new players are automatically joined to it when logging in, useful 
 
 You create new channels with `src.utils.create.create_channel()`.
 
-In code, messages are sent to a channel using the `msg()` method.
-{{{
-from src.utils import create
+In code, messages are sent to a channel using the `msg(message, from_obj=None)` method. The argument `message` can either be a previously constructed `Msg` object or a message string. If you send a text string, you should usually also define `from_obj`; a `Msg` object will then be created for you behind the scenes. If you don't supply `from_obj`, just the string will be sent to the channel and nothing will be stored in the database (could be useful for certain spammy error messages). You can also use `channel.tempmsg()` to always send a non-persistent message, also if you send it a `Msg` object.
 
+{{{
 # assume we have a 'sender' object and a channel named 'mychan'
 
+# send and store in database 
+from src.utils import create
 mymsg = create.create_message(sender, "Hello!", channels=[mychan])
 mychan.msg(mymsg)
-}}}
-You _can_ also send data to a channel without storing it in a Msg first: 
-{{{
+
+# send a one-time message
 mychan.msg("Hello!")
-}}}
-Be aware that this will however not allow any logging of the message. If you
-instead supply the sender with the call, `msg()` will conveniently create the `Msg`
-object behind the scenes for you: 
-{{{
-mychan.msg("Hello!", from_obj=sender)
+
+# send a one-time message created from a Msg object
+mychan.tempmsg(mymsg)
 }}}
 
 As a more advanced note, sending text to channels is a "special exception" as far as commands are concerned, and you may
