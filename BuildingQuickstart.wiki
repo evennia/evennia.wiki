@@ -103,17 +103,23 @@ If you wait for a while (make sure you dropped it!) the button will blink inviti
 
 The main command for shaping the game world is `@dig`. If you for example are standing in Limbo, you can in one go dig a route 'north' to your new house location like this: 
 {{{
-> @dig house = north;n;no, south;s;so
+> @dig house = large red door;door;in, to the outside;out
 }}}
-This will create a new room named 'house'. It will also directly create an exit from your current location named 'north' and a corresponding exit named 'south' in the house room leading back to Limbo. We also define a few common aliases to those exits, so people don't have to write the full thing all the time. Exits can have any name and need not be named after compass directions - we could have used door, entrance, northern-path or whatever. 
+This will create a new room named 'house'. It will also directly create an exit from your current location named 'large red door' and a corresponding exit named 'to the outside' in the house room leading back to Limbo. We also define a few aliases to those exits, so people don't have to write the full thing all the time. 
 
-You do not _have_ to supply exits when digging rooms; you can create exits from anywhere at any time using the `@open` command: 
+If you wanted to use normal compass directions (north, west, southwest etc), you could do that with `@dig` too. But Evennia also has a limited version of `@dig` that helps for compass directions (and also up/down and in/out). It's called `@tunnel`:
 {{{
-> @open north = house
+> @tunnel sw = cliff
+}}}
+This will create a new room "cliff" with an exit "southwest" leading there and a path "northeast" leading back from the cliff to your current location. 
+
+You can create exits from anywhere at any time using the `@open` command: 
+{{{
+> @open north;n = house
 }}}
 This opens an exit `north` to the previously created room `house`.
 
-If you have many rooms named `house` you will get a list of matches and have to give the unique #dbref of the particular house you want to link to. These numbers are visible via the `examine` command. The latest constructions can also be listed with `@objects`.
+If you have many rooms named `house` you will get a list of matches and have to select which one you want to link to. You can also give its database ref number, which is unique to every object. This can be found with the `examine` command or by looking at the latest constructions with `@objects`.
 
 Follow the north exit to your 'house' or `@teleport` to it:
 {{{
@@ -121,7 +127,7 @@ Follow the north exit to your 'house' or `@teleport` to it:
 }}}
 or:
 {{{
-> @teleport <house dbref>
+> @teleport house
 }}}
 To manually open an exit back to Limbo (if you didn't do so with the `@dig` command):
 {{{
@@ -143,7 +149,7 @@ This will return a list of dbrefs that have a similar name.
 
 To teleport something somewhere, one uses 
 {{{
-> @teleport <object dbref> = <destination dbref>
+> @teleport <object> = <destination>
 }}}
 To destroy something existing, use 
 {{{
