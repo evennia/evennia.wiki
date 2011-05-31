@@ -27,7 +27,7 @@ the messages they want to keep.
  * `message` - the actual text being sent
  * `date_sent` - when message was sent.
  * `locks` - a [Locks lock definition]. 
-The following ise currently unimplemented in Evennia (stay tuned): 
+The following is currently unimplemented in Evennia (stay tuned): 
  * hide_from_sender - bool if message should be hidden from sender 
  * hide_from_receivers - list of receiver objects to hide message from
  * hide_from_channels - list of channels objects to hide message from
