@@ -1,4 +1,4 @@
-_A quick-start guide to in-game building in Evennia._
+#summary A quick-start guide to in-game building in Evennia.
 
 = Building Quick-start =
 
