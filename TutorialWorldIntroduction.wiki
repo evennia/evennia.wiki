@@ -1,0 +1,36 @@
+#summary One-sentence summary of this page.
+
+= TutorialWorld Introduction =
+
+The _Tutorial World_ is, quite simply, a small example of Evennia usage for you to learn from. It's also a functioning (if small) game - a small single-player quest area with some 20 rooms that you can explore on your quest to find a mythical weapon. 
+
+The source code is fully documented and you can find the whole thing in `contrib/tutorial_world`.
+
+Some features exemplified by the tutorial world: 
+
+ * Tutorial command, giving "behind-the-scenes" help for every room and some of the special objects
+ * Hidden exits
+ * Objects with multiple custom interactions
+ * Large-area rooms
+ * Outdoor weather rooms
+ * Dark room, needing light source
+ * Puzzle object
+ * Multi-room puzzle
+ * Aggressive mobile with roam, pursue and battle state-engine AI
+ * Weapons, also used by mobs
+ * Simple combat system with attack/defend commands
+ * Object spawn
+ * Teleporter trap rooms
+
+
+== Install ==
+
+The tutorial world consists of a a few modules in `contrib/tutorial_world/` containing custom [Typeclasses] for [Objects rooms and objects], associated [Commands commands] and a few custom [Scripts scripts] to make things tick. 
+
+These reusable bits and pieces are then put together into a functioning game area ("world" is maybe too big a word for such a small zone) using a [BatchProcessors batch script] called `build.ev`. To install, log into the server as the superuser (user #1) and run:
+{{{
+@batchcommand contrib.tutorial_world.build
+}}}
+The world will be built (there will be a lot of text output) and you will end up back in Limbo with a new exit called `tutorial`. You can also use the `/interactive` switch of `@batchcommand` to be able to slowly go through each step of building the world in detail. 
+
+Note that to play the tutorial "correctly", you should _not_ do so as superuser. The reason for this is that many game systems ignore the presence of a superuser and will thus not work as normal. Create a new, non-superuser character instead (as superuser you can of course examine things "under the hood" later if you want).
