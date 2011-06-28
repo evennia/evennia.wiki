@@ -1,4 +1,8 @@
 = SVN Commit Access Policy =
-Our SVN commit policy is very loose in that we're willing to add people who are willing to help and have demonstrated some understanding of our [http://evennia.googlecode.com/svn/trunk/CODING_STYLE code style] and the tools we use.
+Our SVN commit policy is very loose in that we're willing to add people who want to help and who have demonstrated some understanding of our [http://evennia.googlecode.com/svn/trunk/CODING_STYLE code style] and the tools we use.
 
-If you would like to obtain commit access, [mailto:griatch(replace_with_AT)gmail.com email Griatch] about it.
+If you would like to obtain commit access, [mailto:griatch(replace_with_AT)gmail.com email Griatch] about it. 
+
+= Patches = 
+
+You are also most welcome to submit your suggested Evennia fixes/addendums as [https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29 patches] if you like. Depending on what fits best, post your patch to the [https://code.google.com/p/evennia/issues/list issue tracker] or to the [https://groups.google.com/forum/#!forum/evennia discussion forum]. Please avoid pasting the full patch text directly in your post though, best is to use a site like [http://pastebin.com/ Pastebin] and just supply the link. 
