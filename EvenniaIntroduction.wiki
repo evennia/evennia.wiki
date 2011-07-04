@@ -54,10 +54,10 @@ curve if you are new to programming. You should probably sit down
 with a Python beginner's [http://docs.python.org/tutorial/tutorial tutorial] (there are plenty of them on the web if you look around) so you at least know know what you are seeing. To efficiently code your dream game in Evennia you don't need to be a Python guru, but you do need to be able to read example code containing at least these basic Python features:
  * Importing python modules
  * Using variables, [http://docs.python.org/tutorial/controlflow.html#if-statements conditional statements], [http://docs.python.org/tutorial/controlflow.html#for-statements loops] and [http://docs.python.org/tutorial/controlflow.html#defining-functions functions]
- * Using [http://docs.python.org/tutorial/datastructures.html lists and dictionaries]
+ * Using [http://docs.python.org/tutorial/datastructures.html lists, dictionaries and list comprehensions]
  * Doing [http://docs.python.org/tutorial/introduction.html#strings string handling and formatting]
  * Using [http://docs.python.org/tutorial/classes.html Classes], their methods and properties
- * (You might also want to look up _@decorators_ if you come across them, just so you know what they are when reading code.) 
+
 Obviously, the more things you feel comfortable with, the easier time you'll have to find your way. 
 With just basic knowledge you should be able to define your own [Commands], create custom [Objects] as well as make your world come alive with basic [Scripts]. You can definitely build a whole advanced and customized game from extending Evennia's examples only.
 
