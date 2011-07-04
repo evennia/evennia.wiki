@@ -29,7 +29,7 @@ Each of the typeclassed entities then extend this list with their own properties
  
 Typeclasses mostly behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
- * Evennia will look for and call especially named _hook methods_ on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in `game.gamesrc.objects.baseobjects.py`. 
+ * Evennia will look for and call especially named _hook methods_ on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the resepective base modules in `game/gamesrc/`. 
  * Don't use the normal `__init__()` to set up your typeclass. It is used by Evennia to set up the mechanics of the Typeclass system. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
  * Don't re-implement the python special class methods `__setattr__()`,  `__getattribute__()` and `__delattr__()`. These are used extensively by the Typeclass system.  
  * Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are _id_, _dbobj_, _db_, _ndb_, _objects_, _typeclass_, _attr_, _save_ and _delete_.
@@ -57,7 +57,7 @@ The related _Database model_ in turn communicates data in and out of the the dat
 The Database model holds the following (typeclass-related) features:  
  * It inherits from `src.typeclasses.models.TypedObject` (this actually implements a [http://github.com/dcramer/django-idmapper idmapper]-type model. If that doesn't mean anything to you, never mind).
  * It has a field `typelclass_path` that gives the python path to the _Typeclass_ associated with this particular model instance. 
- * It has a property _typeclass_ that dynamically imports nad loads the _Typeclass_ from `tupeclass_path`, and assigns itself to the Typeclass' `dbobj` property.  
+ * It has a property _typeclass_ that dynamically imports and loads the _Typeclass_ from `typeclass_path`, and assigns itself to the Typeclass' `dbobj` property.  
  * It redefines `__getattribute__()` to search its typeclass too, while avoiding loops. This means you can search either object and find also data stored on the other. 
 
 The _Attributes_ are not really part of the typeclass scheme, but are very important for saving data without
