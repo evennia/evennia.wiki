@@ -23,7 +23,7 @@ You can create the _autodocs_ of Evennia by following the instructions in
 
 == The `contrib/` ("contributions") directory ==
 
-This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them. The contrib folder also contains the TutorialWorld game example. See `contrib/README` for more information. 
+This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them. The contrib folder also contains the [TutorialWorldIntroduction Tutorial World] game example. See `contrib/README` for more information. 
 
 
 ==The `game/` directory==
