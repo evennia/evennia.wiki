@@ -11,7 +11,7 @@ _The latest updated install information can be found in the [http://evennia.goog
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
  # _Get the pre-requisites (mainly Python, Django, Twisted and subversion)_.
- # _Start a command terminal/dos prompt_.
+ # _Start a command terminal/dos prompt and change directory to where you want to have your 'evennia' folder appear_.
  # `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
  # _Change directory to evennia/game_.
  #  `python manage.py`
@@ -55,13 +55,20 @@ Optional packages:
  * *Apache2* (http://httpd.apache.org)
   * Optional. Most likely you'll not need to bother with this since Evennia runs its own threaded web server based on Twisted. Other equivalent web servers with a Python interpreter module can also be used.
 
-Linux package managers should usually handle all this for you. In the case of Debian-derived systems you might have to get some packages from the "testing" distribution. If the dependencies are not readily available (for example, running some flavors of !RedHat/CentOS) you can still retrieve them easily using "easy_install". See http://packages.python.org/distribute/easy_install.html for more information. 
+_Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from downloading/updating Evennia itself you don't even need to have an internet connection. Of course you'll probably want that as your game matures, but until then it works nicely to develop and play around completely in the sanctity and isolation of your local machine._ 
 
-Windows users may choose to install [http://www.activestate.com/activepython ActivePython]  instead of the [http://www.python.org usual Python].  If !ActivePython is installed, you can use "pypm" in the same manner as the "easy_install" method above.  This GREATLY simplifies getting started on Windows.  See: http://docs.activestate.com/activepython/2.6/pypm.html Example: `pypm install Django Twisted PIL South`
+===Installing pre-requisites ===
 
-Windows users not using !ActivePython will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts.
+*Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. If the other dependencies are not readily available (for example, running some flavors of !RedHat/CentOS or an older Debian version) you can still retrieve them easily by using Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip]:
+ `easy_install django twisted pil`
 
-_Note: You don't need to setup any web servers or make anything visible to the 'net in order to run and test out Evennia. Of course you'll probably want to do that as your game matures, but until then it works nicely to develop and play around completely in the sanctity of your local machine._ 
+ `pip install django twisted pil`
+
+*Windows* users may choose to install [http://www.activestate.com/activepython ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
+  `pypm install Django Twisted PIL` 
+Another simple alternative (for all platforms) is to set up a _virtual Python environment_ and install to that. This is covered [https://code.google.com/p/evennia/w/edit.do#Optional:_A_separate_installation_environment_with_virtualenvvirtual here].
+
+Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. 
  
 == Step 1: Getting Subversion ==
 
@@ -73,17 +80,17 @@ The only supported way to obtain Evennia is via our [http://code.google.com/p/ev
 == Step 2: Obtaining the Server ==
 Next you'll need to actually grab a copy of the source. 
 
-For command-line Subversion client users (Linux/Unix and Mac), something like this will do the trick:
+For command-line Subversion client users (Linux/Unix and Mac), something like this will do the trick (first place yourself in a directory where you want a new folder `evennia` to be created):
 
  `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
 
-Tortoise and other clients will need to enter the URL http://evennia.googlecode.com/svn/trunk/  and check out a copy.
+Tortoise and other clients will need to enter the URL `http://evennia.googlecode.com/svn/trunk/`  and check out a copy.
 
 In the future, you just need to do
 
  `svn update`
 
-from your evennia/ directory to obtain the latest updates (or the equivalent command from your graphical client). 
+from your `evennia/` directory to obtain the latest updates (or the equivalent command from your graphical client). 
 
 == Step 3: Setting up the Server ==
 
@@ -103,22 +110,24 @@ Finally, enter the following command in a terminal or shell to create the databa
 
 You should be asked for a superuser username, email, and password. Make *sure* you create a superuser here when asked, this becomes your login name for the superuser account `#1` in game. After this you will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
 
-If you installed South for DB schema migrations, you will then need to do this:
+If you installed `South` for database schema migrations, you will then need to do this:
 
  `python manage.py migrate`
+
+This will migrate the server to the latest version. If you don't use `South`, migrations will not be used and your server will already be at the latest version (but your existing database might have to be manually edited to match future server changes). 
 
 == Step 4: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` like this:
 
  `python evennia.py -i start`
 
-This should start the game up on port 4000 unless you changed it in `settings.py`. The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. To shut down the server, simply press `Ctrl-C`. 
+This starts the server. The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. To shut down the server, simply press `Ctrl-C`. 
 
 Running the server in interactive mode is very useful for development and debugging but is not recommended for production environments. For the latter you'll want to run it as a _daemon_ by skipping the `-i` flag:
 
  `python evennia.py start`
 
-This will start the server as a background process. Server messages will be logged to a file you specify in your configuration file (default is a file in `game/logs`. To stop the server daemon, run:
+This will start the server as a background process. Server messages will be logged to a file you specify in your configuration file (default is a file in `game/logs`). To stop the server daemon, do:
 
  `python evennia.py stop`
 
@@ -128,20 +137,10 @@ Stopping from the command line currently only works on Linux/Unix/Mac. In Window
 
 The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
 
+If the defaults are not changed, Evennia will also start its own Twisted-based web server on port 8000. Point  your web browser to `http://localhost:8000/`. The _admin interface_ allows you to edit the game database online and you can connect directly to the game by use of the ajax web client.
+
 Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
-
-= Web Interface =
-
-If the defaults are not changed, Evennia will start its own Twisted-based web server on port 8000. You will see it listed at startup. If all goes well, you may henceforth point  your web browser to `http://localhost:8000/` and find a webpage waiting. The _admin interface_ allows you to edit the game database online. You can get to it from a page link or at `http://localhost:8000/admin/`.
-
-The Evennia web server also offers a basic ajax web client intended to be modified for your specific needs. This allows users to connect to your game through their normal web browsers instead of relying on a custom MUD client. You can find it at `http://localhost:8000/webclient`. 
-
-You can turn off some or all web features through your settings file.
-
-== Optional: Web Interface (Via Apache) ==
-
-If you really, _really_ want a separate web server solution once your game has entered production, you can get that too, for example by using a third-party web server such as Apache. See our [ApacheConfig Apache Configuration] page for details on how to set it up. The default ajax client is not guaranteed to work out of the box with this solution.
 
 = Optional: Database migrations with South =
 
@@ -156,24 +155,20 @@ You should see migrations being applied, and should be left with an updated DB s
 = Optional: A separate installation environment with virtualenv =
 
 Apart from installing the packages and versions as above, you can also set up a very fast self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
-This is an example for setting up Evennia in an isolated new folder _mudfolder_:
+This is an example for setting up Evennia in an isolated new folder _mudenv_:
 {{{
-python virtualenv mudfolder --no-site-packages
-cd mudfolder
+python virtualenv mudenv --no-site-packages
+cd mudenv
 }}}
-Now we should be in our new directory _mudfolder_. Next we activate the virtual environment in here. 
+Now we should be in our new directory _mudenv_. Next we activate the virtual environment in here. 
 {{{
 # for Linux:
 source bin/activate
 # for Windows:
 <path_to_this_place>\bin\activate.bat
 }}}
-Next we get all the requirements with _pip_, which comes with virtualenv. This is the cool bit. 
+In here you can play around and install python packages of any version without affecting your normal system installation at all. Next we get all the requirements with _pip_, which comes with virtualenv. This is the cool bit. 
 {{{
-pip install django twisted pil south 
-}}}
-Next we get Evennia itself.
-{{{
-svn checkout http://evennia.googlecode.com/svn/trunk/ evennia
-}}}    
-A new folder _evennia_  was installed in our virtual environment. You can now refer to *Step 3* above and continue on from there. In the future, just go into the folder and activate it to make this separate virtual environment available to Evennia. 
+pip install django twisted pil
+}}} 
+You can now refer to *Step 1* above and continue on from there to install Evennia into _mudenv_ (you need to get `subversion` manually still, it's not a python program). In the future, just go into the folder and activate it to make this separate virtual environment available to Evennia. 
