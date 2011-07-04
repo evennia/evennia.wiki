@@ -25,9 +25,9 @@ it allow @delete to go on with its job.
 
 == Setting and checking a lock ==
 
-The in-game command for setting locks on objects is `@locks`:
+The in-game command for setting locks on objects is `@lock`:
 {{{
- > @locks obj = <lockstring>
+ > @lock obj = <lockstring>
 }}}
 The `<lockstring>` is a string on a certain form that defines the behaviour of the lock. We will go into more detail on how `<lockstring>` should look in the next section.
 
@@ -256,7 +256,7 @@ called`attr_gt`.
 So the lock string will look like this: "`get:attr_gt(strength, 50)`". We put this
 on the box now: 
 {{{
- @locks box = get:attr_gt(strength, 50)
+ @lock box = get:attr_gt(strength, 50)
 }}}
 
 Try to `get` the object and you should get the message that we are not strong enough. Increase your
