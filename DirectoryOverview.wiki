@@ -21,6 +21,11 @@ You may have noticed that `docs/` is pretty empty. This is because you are in fa
 You can create the _autodocs_ of Evennia by following the instructions in  
 `docs/README`. This will make use of the source code itself to create a nice browsable web-index of all the sources and comments. In the same way you could in theory also create nice `LaTeX`-formatted PDFs of the Evennia source (all 300+ pages of it ...). 
 
+== The `contrib/` ("contributions") directory ==
+
+This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them. The contrib folder also contains the TutorialWorld game example. See `contrib/README` for more information. 
+
+
 ==The `game/` directory==
 
 `game/` contains everything related to a particular game world. If you ever wanted to start over with a new game implementation you could replace the `game` directory and start from scratch. The root of this directory contains the all-important `manage.py` and `evennia.py` which you need in order to [GettingStarted get started] and run the server.
@@ -154,10 +159,6 @@ This directory is the heart of Evennia. It holds the server process itself (star
 === `src/web/`===
 
 This directory contains features related to running Evennia's [WebFeatures web site and ajax web client]. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
-
-== The `contrib/` ("contributions") directory ==
-
-This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them for your own game. See `contrib/README` for more information. 
 
 =Assorted notes=
 
