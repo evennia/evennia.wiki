@@ -9,7 +9,7 @@ You should read the full license file to know what it says exactly, but here are
 
 ===Q: I have created a game using Evennia, what does the license allow me to do with it?===
 
-*A:* It's your own world to do with what you please! In summary, a MU`*` world you create using Evennia (i.e. the files you create in `game`) falls under *§6* of the license (it's a sort of "library"). So your game world and all its content belongs to you (as it should be). Keep it to yourself or re-distribute it under any license of your choice - or sell it and become filthy rich for all we care.
+*A:* It's your own world to do with what you please! In summary, a MU`*` world you create using Evennia (i.e. the files you create in `game`) falls under *§6* of the license (it's a sort of "library"). So your game world and all its contents belongs to you (as it should be). Keep it to yourself or re-distribute it under any license of your choice - or sell it and become filthy rich for all we care.
 
 === Q: I have modified Evennia itself, what does the license say about that?===
 
