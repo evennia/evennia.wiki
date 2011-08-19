@@ -13,7 +13,7 @@ Evennia came to be.
 Evennia is in principle a MUD-building system: a bare-bones Python codebase and server intended to be highly
 extendable for any style of game. "Bare-bones" in this context means that we try to impose
 as few game-specific things on you as possible. So whereas we for convenience offer basic building blocks like 
-objects, characters, rooms, default commands etc, we don't prescribe any combat rules, mob AI, races, skills, character classes or other
+objects, characters, rooms, default commands for building and administration etc, we don't prescribe any combat rules, mob AI, races, skills, character classes or other
 things that will be different from game to game anyway. It is possible that we will offer some such systems as contributions
 in the future, but these will in that case all be optional. 
 
