@@ -33,4 +33,9 @@ These reusable bits and pieces are then put together into a functioning game are
 }}}
 The world will be built (there will be a lot of text output) and you will end up back in Limbo with a new exit called `tutorial`. You can also use the `/interactive` switch of `@batchcommand` to be able to slowly go through each step of building the world in detail. 
 
-Note that to play the tutorial "correctly", you should _not_ do so as superuser. The reason for this is that many game systems ignore the presence of a superuser and will thus not work as normal. Create a new, non-superuser character instead (as superuser you can of course examine things "under the hood" later if you want).
+To play the tutorial "correctly", you should _not_ do so as superuser. The reason for this is that many game systems ignore the presence of a superuser and will thus not work as normal. Create a new, non-superuser character instead (as superuser you can of course examine things "under the hood" later if you want).
+
+== Notes ==
+When reading and learning from the code, keep in mind that _Tutorial World_ was created with a very specific goal: to install easily and to not permanently modify the rest of the server. It therefore goes to some length to use only temporary solutions and to clean up after itself. None of the basic typeclasses are modified more than temporarily. This means the tutorial sometimes needs to solve things in a more complex fashion than really needed.
+
+When coding your own game you'd of course not have such considerations -  you'd just customize the base typeclasses to always work just the way you want and be done with it. 
