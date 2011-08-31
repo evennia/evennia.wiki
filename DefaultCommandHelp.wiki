@@ -232,7 +232,7 @@ how commands work can be found in the [Commands Command documentation].
     Build from batch-command file
 
     Usage:
-     @batchcommands[/interactive] <python path to file>
+     @batchcommands[/interactive] <python.path.to.file>
 
     Switch:
        interactive - this mode will offer more control when
@@ -318,6 +318,7 @@ how commands work can be found in the [Commands Command documentation].
 
     switch:
        drop - automatically drop the new object into your current location (this is not echoed)
+              this also sets the new object's home to the current location rather than to you.
 
     Creates one or more new objects. If typeclass is given, the object
     is created as a child of this typeclass. The typeclass script is
@@ -380,14 +381,17 @@ how commands work can be found in the [Commands Command documentation].
     @destroy - remove objects from the game
     
     Usage: 
-       @destroy[/<switches>] obj [,obj2, obj3, ...]
-       @delete             '' 
-
+       @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
+              
     switches:
        override - The @destroy command will usually avoid accidentally destroying
                   player objects. This switch overrides this safety.            
+    examples:
+       @destroy house, roof, door, 44-78
+       @destroy 5-10, flower, 45
 
-    Destroys one or many objects. 
+    Destroys one or many objects. If dbrefs are used, a range to delete can be
+    given, e.g. 4-10. Also the end points will be deleted. 
     }}}
 === @dig ===
  * `key` = `@dig`
@@ -613,7 +617,7 @@ how commands work can be found in the [Commands Command documentation].
     @open - create new exit
     
     Usage:
-      @open <new exit>[;alias;alias..][:typeclass] = <destination> [,<return exit>[;alias;..][:typeclass]]]  
+      @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination> 
 
     Handles the creation of exits. If a destination is given, the exit
     will point there. The <return exit> argument sets up an exit at the
@@ -632,17 +636,19 @@ how commands work can be found in the [Commands Command documentation].
     attach scripts
 
     Usage:
-      @script[/switch] <obj> = <script.path or scriptkey>
+      @script[/switch] <obj> [= <script.path or scriptkey>]
     
     Switches:
       start - start a previously added script
       stop - stop a previously added script
 
-    Attaches the given script to the object and starts it. Script path can be given
-    from the base location for scripts as given in settings. 
-    If stopping/starting an already existing script, the script's key
-    can be given instead (if giving a path, *all* scripts with this path 
-    on <obj> will be affected).
+    Attaches the given script to the object and starts it. Script path
+    can be given from the base location for scripts as given in
+    settings.  If stopping/starting an already existing script, the
+    script's key can be given instead (if giving a path, *all* scripts
+    with this path on <obj> will be affected). If no script name is given,
+    all scripts on the object is affected (or displayed if no start/stop
+    switch is set).
     }}}
 === @set ===
  * `key` = `@set`
@@ -1479,6 +1485,7 @@ how commands work can be found in the [Commands Command documentation].
       
     Switches:
       stop - stops an existing script
+      kill - kills a script - without running its cleanup hooks
       validate - run a validation on the script(s)
 
     If no switches are given, this command just views all active
