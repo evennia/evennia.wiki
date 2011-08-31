@@ -66,8 +66,8 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 
 *Windows* users may choose to install [http://www.activestate.com/activepython ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
   `pypm install Django Twisted PIL` 
-Another simple alternative (for all platforms) is to set up a _virtual Python environment_ and install to that. This is covered [https://code.google.com/p/evennia/#Optional:_A_separate_installation_environment_with_virtualenv here].
-Optional: A separate installation environment with virtualenv
+Another simple alternative (for all platforms) is to set up a _virtual Python environment_ and install to that. This is covered [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here].
+
 
 Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. 
  
