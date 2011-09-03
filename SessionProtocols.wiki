@@ -1,12 +1,12 @@
-#summary Describing the Session and Protocol system
+#summary Describing the Portal Session and Protocol system
 
-= Sessions and Protocols =
+= Portal Sessions and Protocols =
 
 _Note: This is considered an advanced topic and not relevant to most users._
 
 <wiki:toc max_depth="3" />
 
-A _PortalSession_ is the basic data object representing an external connection to the Evennia [PortalAndServer Portal], usually a human player running a web client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection _Protocol_. The most common such protocol for MUD:s is the _Telnet_ protocol. All Portal Sessions are stored and managed by the Portal's _sessionhandler_.
+A _Portal Session_ is the basic data object representing an external connection to the Evennia [PortalAndServer Portal] -- usually a human player running a mud client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection _Protocol_. The most common such protocol for MUD:s is the _Telnet_ protocol. All Portal Sessions are stored and managed by the Portal's _sessionhandler_.
 
 It's technically sometimes hard to separate the concept of _Session_ from the concept of _Protocol_ since both depend heavily on the other.
 
@@ -22,7 +22,7 @@ A straight-forward protocol (like Telnet) is assumed to at least have the follow
  * `connectionMade` - called when a new connection is made. This must call `self.init_session()` with three arguments: an identifier for the protocol type (e.g. the string 'telnet'), the IP address connecting, and a reference to the sessionhandler. 
  * `connectionLost` - called when connection is dropped for whatever reason. This must call 'self.sessionhandler.disconnect(self)' so the handler can make sure the disconnect is reported to the rest of the system.  
  * `getData` - data arriving from the player to Evennia. This should apply whatever custom formatting this protocol needs, then relay the data to `self.sessionhandler.data_in(self, msg, data)`.
- * ´sendLine´ - data from server to Player. This is called by hook `data_out()` below. 
+ * sendLine - data from server to Player. This is called by hook `data_out()` below. 
 
 See an example of this in [http://code.google.com/p/evennia/source/browse/trunk/src/server/telnet.py server/telnet.py].
 
