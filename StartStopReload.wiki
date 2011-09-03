@@ -38,7 +38,7 @@ Reloading is as close to a "warm reboot" you can get. It reinitializes all code 
 
 You can also reload the server from outside the game (not available in Windows):
 {{{
- python evennia.py restart
+ python evennia.py reload
 }}}
 
 ==Resetting==
