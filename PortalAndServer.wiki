@@ -14,7 +14,7 @@ _note: This is not really necessary to understand if you are new to Evennia._
 
 New Player connections are listened for and handled by the Portal using the [SessionProtocols protocols] it understands (such as telnet, ssh, webclient etc). When a new connection is established, a _Portal Session_ is created on the Portal side. This session looks differently depending on which protocol is used to connect, but all still have a minimum set of attributes that are generic to all sessions. 
 
-These common properties are piped to the AMP wire to the Server, who is now informed a new connection has been established. On the Server side, a _Server Session_ object is created to represent this. The Server Session looks the same regardless of how the Player connects, it leaves such details up to the Portal. 
+These common properties are piped through AMP to the Server, who is now informed a new connection has been established. On the Server side, a _Server Session_ object is created to represent this. The Server Session looks the same regardless of how the Player connects, it leaves such details up to the Portal. 
 
 From now on, there is a 1:1 match between the Server Session on one side and the Portal Session on the other. Data arriving to the Portal Session is send on to its mirror Server session and vice versa when the game need to return data to the Player. 
 
@@ -25,4 +25,4 @@ During certain situations, the portal- and server-side sessions are "synced" wit
 
 == Sessionhandlers ==
 
-Both the Portal and Server each has a _sessionhandler_ to manage the connections. These handlers contain all methods for relaying data across the AMP bridge. All types of Sessions all hold a reference to their respective Sessionhandler (the property is called `sessionhandler`) so they can relay data. See [SessionProtocols protocols] for more info on building new protocols.
+Both the Portal and Server each have a _sessionhandler_ to manage the connections. These handlers contain all methods for relaying data across the AMP bridge. All types of Sessions hold a reference to their respective Sessionhandler (the property is called `sessionhandler`) so they can relay data. See [SessionProtocols protocols] for more info on building new protocols.
