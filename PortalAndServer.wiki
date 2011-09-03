@@ -12,11 +12,11 @@ As seen above, the Server and Portal are glued together via an AMP (Asynchronous
 
 _note: This is not really necessary to understand if you are new to Evennia._
 
-New Player connections are listened for and handled by the Portal using the [SessionProtocols protocols] it understands (such as telnet, ssh, webclient etc). When a new connection is established, a _Portal Session_ is created on the Portal side. This session looks differently depending on which protocol is used to connect, but all still have a minimum set of attributes that are generic to all sessions. 
+New Player connections are listened for and handled by the Portal using the [SessionProtocols protocols] it understands (such as telnet, ssh, webclient etc). When a new connection is established, a _Portal Session_ is created on the Portal side. This session object looks different depending on which protocol is used to connect, but all still have a minimum set of attributes that are generic to all sessions. 
 
-These common properties are piped through AMP to the Server, who is now informed a new connection has been established. On the Server side, a _Server Session_ object is created to represent this. The Server Session looks the same regardless of how the Player connects, it leaves such details up to the Portal. 
+These common properties are piped through AMP to the Server, who is now informed a new connection has been established. On the Server side, a _Server Session_ object is created to represent this. There is only one type of Server Session. It looks the same regardless of how the Player connects, it leaves such details up to the Portal. 
 
-From now on, there is a 1:1 match between the Server Session on one side and the Portal Session on the other. Data arriving to the Portal Session is send on to its mirror Server session and vice versa when the game need to return data to the Player. 
+From now on, there is a one-to-one match between the Server Session on one side and the Portal Session on the other. Data arriving to the Portal Session is sent on to its mirror Server session and vice versa.
 
 During certain situations, the portal- and server-side sessions are "synced" with each other:
  * The Player closes their client, killing the Portal Session. The Portal syncs with the Server to make sure the corresponding Server Session is also deleted. 
