@@ -33,4 +33,4 @@ Finally, you need to compile your translation into a more efficient form.
 {{{
 django-admin.py compilemessages
 }}}
-This will go through all languages and create/update compiled files (`*.mo`) for them. 
+This will go through all languages and create/update compiled files (`*.mo`) for them. This needs to be done whenever a `*.po` file is updated. 
