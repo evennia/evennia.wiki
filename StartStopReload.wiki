@@ -1,6 +1,9 @@
 #summary Controlling Evennia processes
 
-You control Evennia from `game/` using the `evennia.py` program. Below are described the various management options. You can also start the program without any arguments to get a multiple-choice menu instead. 
+You control Evennia from `game/` using the `evennia.py` program. Below are described the various management options. You can also start the program without any arguments or using the _menu_ option to get a multiple-choice menu instead. 
+{{{
+ python evennia.py menu
+}}}
 
 =Starting Evennia=
 
