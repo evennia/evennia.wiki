@@ -12,6 +12,7 @@ This page serves as a central nexus for useful information regarding coding usin
 == Evennia Component Documentation ==
 
  * [DirectoryOverview Directory Overview]
+ * [PortalAndServer Portal and Server]
  * [Commands]
  * [Typeclasses Typeclass system]
   * [Objects]

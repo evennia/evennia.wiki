@@ -7,7 +7,7 @@ _Note: This wiki page is auto-generated from the current status of the code base
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
-The default [Commands#Command_Sets command set] currently contains 85 commands in 6 categories. More information about 
+The default [Commands#Command_Sets command set] currently contains 86 commands in 6 categories. More information about 
 how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
@@ -1468,8 +1468,26 @@ how commands work can be found in the [Commands Command documentation].
     Usage:
       @reload
 
-    This reloads the system modules and
-    re-validates all scripts. 
+    This restarts the server. The Portal is not
+    affected. Non-persistent scripts will survive a @reload (use
+    @reset to purge) and at_reload() hooks will be called.
+    }}}
+=== @reset ===
+ * `key` = `@reset`
+ * `aliases` = `@reboot` 
+ * [Locks locks] = `cmd:perm(reload) or perm(Immortals)` 
+ * [HelpSystem help_category] = `System` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    Reset and reboot the system
+
+    Usage:
+      @reset
+
+    A cold reboot. This works like a mixture of @reload and @shutdown,
+    - all shutdown hooks will be called and non-persistent scrips will
+    be purged. But the Portal will not be affected and the server will
+    automatically restart again.
     }}}
 === @scripts ===
  * `key` = `@scripts`
@@ -1541,7 +1559,7 @@ how commands work can be found in the [Commands Command documentation].
     Usage:
       @shutdown [announcement]
 
-    Shut the game server down gracefully. 
+    Gracefully shut down both Server and Portal.
     }}}
 === @time ===
  * `key` = `@time`

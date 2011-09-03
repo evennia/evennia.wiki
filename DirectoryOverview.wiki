@@ -2,7 +2,7 @@
 
 =Evennia directory overview=
 
-Evennia's main directory (`evennia`) is divided into four sub directories -  `src/`, `game/`, `contrib/` and `doc/`. The first two are the most important ones. `game/` is the
+Evennia's main directory (`evennia`) is divided into four sub directories -  `src/`, `game/`, `contrib/`, `locale` and `doc/`. The first two are the most important ones. `game/` is the
 place where you will create your own game, whereas `src/` is the home of the Evennia server itself. Your code should usually
 just import resources from `src/` and not change anything in there. 
 
@@ -20,6 +20,10 @@ You may have noticed that `docs/` is pretty empty. This is because you are in fa
 
 You can create the _autodocs_ of Evennia by following the instructions in  
 `docs/README`. This will make use of the source code itself to create a nice browsable web-index of all the sources and comments. In the same way you could in theory also create nice `LaTeX`-formatted PDFs of the Evennia source (all 300+ pages of it ...). 
+
+== The `locale` directory ==
+
+This contains internationalization strings for translating the Evennia core server to different languages. See [Internationalization] for more information. 
 
 == The `contrib/` ("contributions") directory ==
 
