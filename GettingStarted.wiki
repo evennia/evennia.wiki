@@ -122,17 +122,17 @@ To start the server, make sure you're in the `evennia/game` directory and execut
 
  `python evennia.py -i start`
 
-This starts the server. The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. To shut down the server, simply press `Ctrl-C`. 
+This starts the server and portal. The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. 
 
 Running the server in interactive mode is very useful for development and debugging but is not recommended for production environments. For the latter you'll want to run it as a _daemon_ by skipping the `-i` flag:
 
  `python evennia.py start`
 
-This will start the server as a background process. Server messages will be logged to a file you specify in your configuration file (default is a file in `game/logs`). To stop the server daemon, do:
+This will start the server as a background process. Server messages will be logged to a file you specify in your configuration file (default is a file in `game/logs`). 
+
+To stop Evennia, do:
 
  `python evennia.py stop`
-
-Stopping from the command line currently only works on Linux/Unix/Mac. In Windows you're better off connecting to the game and using `@shutdown`, or by killing the process manually. 
 
 == Step 5: Connecting to the server ==
 
