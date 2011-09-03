@@ -4,11 +4,11 @@ You control Evennia from `game/` using the `evennia.py` program. Below are descr
 
 =Starting Evennia=
 
+Evennia consists of two components, the Evennia [ServerAndPortal Server and Portal]. Briefly, the  _Server_ is what is running the mud. It handles all game-specific things but don't care exactly how players connect, only that they have. The _Portal_ is a gateway to which players connect. It knows everything about telnet, ssh, webclient protocols etc but very little about the game. Both are required for a functioning mud.
 {{{
  python evennia.py start
 }}}
-
-Evennia consists of two components, the Evennia _Server_ and the _Portal_. The  _Server_ is what is running the mud. It handles all game-specific things but don't care exactly how players connect, only that they have. The _Portal_ is a gateway to which players connect and knows everything about telnet, ssh, webclient protocols etc but very little about the game. Both are required for a functioning game. The above command automatically starts both Portal and Server at the same time, logging to the log files in `game/log`.
+The above command automatically starts both Portal and Server at the same time, logging to the log files in `game/log`.
 
 If you rather see error messages etc directly in the terminal (useful for quickly debugging your code), you use the -i (interactive) flag:
 {{{
