@@ -34,7 +34,7 @@ Adding -i to either of these explicit commands will start that component in inte
 
 The act of _reloading_ means the _Server_ program is shut down and then restarted again. In the default cmdset you initiate a reload by using the `@reload` command from inside the game. The game will be briefly paused for all players as the server comes back up (since they are all connected to the _Portal_, their connections are not lost).  
 
-Reloading is as close to a "warm reboot" you can get. It reinitializes all code of Evennia, but don't kill "persistent" scripts. It also calls `at_server_reload()` hooks on all objects so you can save eventual temporary properties you want. 
+Reloading is as close to a "warm reboot" you can get. It reinitializes all code of Evennia, but doesn't kill "persistent" scripts. It also calls `at_server_reload()` hooks on all objects so you can save eventual temporary properties you want. 
 
 You can also reload the server from outside the game (not available in Windows):
 {{{
@@ -43,7 +43,7 @@ You can also reload the server from outside the game (not available in Windows):
 
 ==Resetting==
  
-_Resetting_ is the equivalent of a "cold reboot" of the server - it will restart but will behave as it if was fully shut down. You initiate a reset using the `@reset` command from inside the game. As with a reload, no players will be disconnected during a shutdown. A rest will purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
+_Resetting_ is the equivalent of a "cold reboot" of the server - it will restart but will behave as it if was fully shut down. You initiate a reset using the `@reset` command from inside the game. As with a reload, no players will be disconnected during a shutdown. It will however purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
 
 A reset is equivalent to
 {{{
