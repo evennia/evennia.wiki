@@ -22,7 +22,7 @@ class MyCommand(Command):
 
     [...]
 
-    def at_post_command(self):
+    def at_post_cmd(self):
     
         # we assume health/stamina/magic are just stored
         # as simple attributes on the character. 
