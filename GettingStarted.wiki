@@ -10,9 +10,9 @@ _The latest updated install information can be found in the [http://evennia.goog
 == Quick start ==
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
- # _Get the pre-requisites (mainly Python, Django, Twisted and subversion)_.
+ # _Get the pre-requisites (mainly Python, Django, Twisted and Mercurial)_.
  # _Start a command terminal/dos prompt and change directory to where you want to have your 'evennia' folder appear_.
- # `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
+ # `hg clone https://code.google.com/p/evennia/ evennia`
  # _Change directory to evennia/game_.
  #  `python manage.py`
  #  `python manage.py syncdb`
@@ -45,9 +45,8 @@ You'll need the following packages and minimum versions in order to run Evennia:
   * PIL library (http://www.pythonware.com/products/pil)
 
 To download/update Evennia:
- * *Subversion* (http://subversion.apache.org) 
+ * *Mercurial* (http://mercurial.selenic.com/) 
   * This is needed to download and update Evennia itself. 
-  * Windows users can use TortoiseSVN (http://tortoisesvn.tigris.org).
 Optional packages:
  * *South* (http://south.aeracode.org/)
   * Version 0.7+
@@ -59,41 +58,44 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 
 ===Installing pre-requisites ===
 
-*Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. If the other dependencies are not readily available (for example, running some flavors of !RedHat/CentOS or an older Debian version) you can still retrieve them easily by using Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip]:
- `easy_install django twisted pil`
+*Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems you can do something like this (as root) to get all you need: 
 
- `pip install django twisted pil`
+ `apt-get install python python-django python-twisted mercurial`
+
+If some or all dependencies are not readily available (for example, running some flavors of !RedHat/CentOS or an older Debian version) you can still retrieve them easily by using Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip]:
+ `easy_install django twisted pil mercurial`
+
+ `pip install django twisted pil mercurial`
 
 *Windows* users may choose to install [http://www.activestate.com/activepython ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
-  `pypm install Django Twisted PIL` 
+
+  `pypm install Django Twisted PIL Mercurial` 
+
 Another simple alternative (for all platforms) is to set up a _virtual Python environment_ and install to that. This is covered [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here].
 
 
 Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. 
- 
-== Step 1: Getting Subversion ==
 
-The only supported way to obtain Evennia is via our [http://code.google.com/p/evennia/source Subversion repository]. Consequently, you'll need to obtain an appropriate Subversion client for your operating system. Fortunately, this is relatively simple, free, and well worth the effort (it'll allow you to stay up-to-date with the latest developments by periodically executing an update command).
- * Linux users should, in all likelihood, have a package available for Subversion via their distribution's repositories (via apt, yum, etc.).
- * MacOS X users have Subversion included as of 10.5, and there are a number of installable packages for earlier releases.
- * Windows users are probably best off with [http://tortoisesvn.tigris.org/ TortoiseSVN], which cleanly integrates with Windows Explorer's right-click context menu.
 
-== Step 2: Obtaining the Server ==
-Next you'll need to actually grab a copy of the source. 
+== Step 1: Obtaining the Server ==
 
-For command-line Subversion client users (Linux/Unix and Mac), something like this will do the trick (first place yourself in a directory where you want a new folder `evennia` to be created):
+To download Evennia you need the Mercurial client to grab a copy of the source.
 
- `svn checkout http://evennia.googlecode.com/svn/trunk/ evennia`
+For command-line Mercurial client users, something like this will do the trick (first place yourself in a directory where you want a new folder `evennia` to be created):
 
-Tortoise and other clients will need to enter the URL `http://evennia.googlecode.com/svn/trunk/`  and check out a copy.
+ `hg clone https://code.google.com/p/evennia/ evennia`
 
-In the future, you just need to do
+(`hg` is the chemical abbreviation of mercury, hence the use of `hg` for `mercurial`)
 
- `svn update`
+In the future, you just do  
 
-from your `evennia/` directory to obtain the latest updates (or the equivalent command from your graphical client). 
+ `hg pull`
 
-== Step 3: Setting up the Server ==
+from your `evennia/` directory to obtain the latest updates. 
+
+If you use a graphical Mercurial client, use the equivalent buttons to perform the above operations.
+
+== Step 2: Setting up the Server ==
 
 From within the Evennia `game` directory (`evennia/game/`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
 
@@ -117,7 +119,7 @@ If you installed `South` for database schema migrations, you will then need to d
 
 This will migrate the server to the latest version. If you don't use `South`, migrations will not be used and your server will already be at the latest version (but your existing database might have to be manually edited to match future server changes). 
 
-== Step 4: Starting and Stopping the Server ==
+== Step 3: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` like this:
 
  `python evennia.py -i start`
@@ -134,7 +136,7 @@ To stop Evennia, do:
 
  `python evennia.py stop`
 
-== Step 5: Connecting to the server ==
+== Step 4: Connecting to the server ==
 
 The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
 
