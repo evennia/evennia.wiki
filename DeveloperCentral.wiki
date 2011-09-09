@@ -7,8 +7,10 @@ This page serves as a central nexus for useful information regarding coding usin
  * [SVNCommitAccessPolicy SVN Commit Access Policy]
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
+<wiki:comment>
  * [BazaarDevel Setting up a Bazaar environment for coding]
- 
+</wiki:comment>
+
 == Evennia Component Documentation ==
 
  * [DirectoryOverview Directory Overview]
