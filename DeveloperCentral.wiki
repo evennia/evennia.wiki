@@ -4,7 +4,7 @@ This page serves as a central nexus for useful information regarding coding usin
 == General Evennia development information ==
  
  * [Licensing Evennia Licensing FAQ]
- * [SVNCommitAccessPolicy SVN Commit Access Policy]
+ * [Contributing Contributing code to Evennia]
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
 <wiki:comment>

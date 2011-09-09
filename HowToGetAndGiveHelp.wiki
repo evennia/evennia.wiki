@@ -15,10 +15,11 @@ Evennia is a completely non-funded project. It relies on the time donated by its
 
 The first and easiest way you as a user can help us out is by taking part in [http://groups.google.com/group/evennia/ community discussions] and by giving feedback on what is good or bad. Report bugs you find and features you lack to our [http://code.google.com/p/evennia/issues/list issue tracker]. Just the simple act of letting developers know you are out there using their program is worth a lot.
 
-If you'd like to help develop Evennia more hands-on, there are three good ways to find something to do:
+If you'd like to help develop Evennia more hands-on, here are some ways to get going:
 
  * Look through our [Index online documentation wiki] and see if you can help improve or expand the documentation (even small things like fixing typos!).
  * Send a message to our [http://groups.google.com/group/evennia/ forum] and/or our [http://webchat.freenode.net/?channels=evennia IRC chat] asking about what needs doing, along with what your interests and skills are.
- * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and see if there's something you feel like taking on. If you are new and have made some useful code, start a new issue with your patch attached.
+ * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and see if there's something you feel like taking on. 
+ * Check out the [Contributing] page on how to contribute with code in practice. 
 
 In either case, you may find documentation useful to developers in the [DeveloperCentral Developer Central]. 
