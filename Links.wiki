@@ -13,7 +13,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 == Third-party Evennia links ==
  
- * [http://evennia.readthedocs.org Read Evennia's manual on ReadTheDocs]
+ * [http://readthedocs.org/projects/evennia/ Evennia's manual on ReadTheDocs] (also convert to PDF)
  * [http://lotek.heavy.ch/evennia#Hosting Hosting Evennia on Webfaction]
  * [http://www.ohloh.net/projects/6906 Evennia on Ohloh]
  * [http://openhatch.org/+projects/Evennia Evennia on OpenHatch]
