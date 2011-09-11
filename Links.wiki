@@ -28,7 +28,9 @@ This is a list of resources that may be useful for Evennia users and developers.
   * [http://twistedmatrix.com/trac/browser Code]
 
 == Tools ==
- * [http://svnbook.red-bean.com/ Subversion Manual]
+ * [http://mercurial.selenic.com/wiki/Tutorial Mercurial tutorial]
+ * [http://hginit.com/ Another, pretty funny, Mercurial tutorial]
+ * [http://sphinx.pocoo.org/contents.html Sphinx manual] (compile documentation) 
  * [http://www.stack.nl/~dimitri/doxygen/ Doxygen] (build auto-docs)
 
 == Python Info ==
