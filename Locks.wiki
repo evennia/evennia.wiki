@@ -129,8 +129,8 @@ Some useful default lockfuncs (see lockfuncs.py for a full list):
  * `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id. 
  * `attr(attrname)` - checks if a certain [Attributes Attribute] exists on accessing_object.
  * `attr(attrname, value)` - checks so an attribute exists on accessing_object _and_ has the given value.
- * `attr_gt(attrname, value)` - checks so accessing_object has a value larger (>) than the given value.
- * `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for >=, <, <= and !=. 
+ * `attr_gt(attrname, value)` - checks so accessing_object has a value larger (`>`) than the given value.
+ * `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for `>=`, `<`, `<=` and `!=`. 
  * `holds(objid)` - checks so the accessing objects contains an object of given name or dbref. 
  * `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of _Players_, not on Characters. 
 
@@ -252,7 +252,7 @@ need to create a lock function that checks if attributes have a value greater th
 value. Luckily there is already such a one included in evennia (see `src/permissions/lockfuncs.py`), 
 called`attr_gt`. 
 
-So the lock string will look like this: "`get:attr_gt(strength, 50)`". We put this
+So the lock string will look like this: `get:attr_gt(strength, 50)`. We put this
 on the box now: 
 {{{
  @lock box = get:attr_gt(strength, 50)

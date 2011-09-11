@@ -50,7 +50,7 @@ You should also implement at least two methods, `parse()` and `func()` (You coul
 
 `func()` is called right after `parse()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
 
-Finally, you should always make an informative [http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring `__doc__` string] at the top of your class. This string is dynamically read by the [HelpSystem Help system] to create the help entry for this command. You should decide on a way to format your help and stick to that. 
+Finally, you should always make an informative [http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring doc string] (`__doc__`) at the top of your class. This string is dynamically read by the [HelpSystem Help system] to create the help entry for this command. You should decide on a way to format your help and stick to that. 
 
 Below is how you define a simple alternative "`look at`" command:
 {{{
