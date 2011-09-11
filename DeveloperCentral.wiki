@@ -4,19 +4,19 @@ This page serves as a central nexus for useful information regarding coding usin
 == General Evennia development information ==
  
  * [Licensing Evennia Licensing FAQ]
- * [Contributing Contributing code to Evennia]
+ * [Contributing Contributing to Evennia]
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
-<wiki:comment>
- * [BazaarDevel Setting up a Bazaar environment for coding]
-</wiki:comment>
+ * [BazaarDevel Setting up a Bazaar environment for coding] (not updated)
+
 
 == Evennia Component Documentation ==
+
 
  * [DirectoryOverview Directory Overview]
  * [PortalAndServer Portal and Server]
  * [Commands]
- * [Typeclasses Typeclass system]
+ * [Typeclasses Typeclass system]  
   * [Objects]
   * [Scripts]
   * [Players]

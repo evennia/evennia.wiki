@@ -18,7 +18,7 @@ HEADER = \
 
 = Commands in Evennia's default command set = 
 
-_Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually.__
+_Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually._
 
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.

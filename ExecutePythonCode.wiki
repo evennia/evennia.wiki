@@ -1,8 +1,8 @@
 #summary Running python code parsers for testing and debugging
 
-<wiki:toc max_depth="3" />
-
 = The `@py` command =
+
+<wiki:toc max_depth="3" />
 
 The `@py` command supplied with the default command set of Evennia allows you to execute Python commands directly from inside the game. An alias to `@py` is simply "`!`". _Access to the `@py` command should be severely restricted only to game admins._ Being able to execute arbitrary Python code on the server is not something you should entrust to just anybody. 
 {{{

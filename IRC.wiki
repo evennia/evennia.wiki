@@ -1,12 +1,12 @@
 #summary Configuring IRC connectivity
-
 = IRC =
 
 [http://en.wikipedia.org/wiki/Internet_Relay_Chat IRC (Internet Relay Chat)] is a long standing chat protocol used by many open-source projects for communicating in real time. By connecting one of Evennia's [Communications Channels] to an IRC channel you can communicate also with people not on an mud themselves. Note that you can use IRC also if you are only running your Evennia MUD locally on your computer (your game don't need to be open to the public)! All you need is an internet connection. For IRC operation you also need [http://twistedmatrix.com/trac/wiki/TwistedWords twisted.words]. This is available simply as a package _python-twisted-words_ in many Linux distros, or directly downloadable from the link. 
 
 <wiki:toc max_depth="3" />
 
-= Configuring IRC = 
+
+== Configuring IRC == 
 
 To configure IRC, you'll need to activate it in your settings file. You do this by copying the `IRC_ENABLED` flag from `evennia/src/config_defaults.py` into your `evennia/game/settings.py` and setting it to `True`. 
 
@@ -58,4 +58,5 @@ Write `Hello!` in your IRC client window and it will appear in your normal chann
 Your Evennia gamers can now chat with users on external IRC channels! 
 
 ==Talking between IRC and IMC ==
+
 You can easily connect IRC and IMC by simply connecting them to the same Evennia channel. IMC connections are described [IMC2 here]. 

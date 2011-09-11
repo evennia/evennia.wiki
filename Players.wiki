@@ -1,8 +1,9 @@
 #summary Player typeclass
 
-<wiki:toc max_depth="3" />
 
 =Players=
+
+<wiki:toc max_depth="3" />
 
 All users (in the sense of actual people) connecting to Evennia are doing so through an 
 object called _Player_. The Player object has no in-game representation; rather it is 

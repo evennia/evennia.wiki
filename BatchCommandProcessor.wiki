@@ -1,4 +1,4 @@
-#summary : Using the Evennia command batch processors
+#summary Using the Evennia command batch processors
 
 =The Batch-Command processor =
 

@@ -5,7 +5,6 @@ This will help you download, install and start Evennia for the first time.
 
 <wiki:toc max_depth="2" />
 
-_The latest updated install information can be found in the [http://evennia.googlecode.com/svn/trunk/INSTALL INSTALL] file._
 
 == Quick start ==
 

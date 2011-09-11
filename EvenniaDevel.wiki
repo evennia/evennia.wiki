@@ -1,8 +1,7 @@
 #summary Summary of changes in devel-branch
 
-<wiki:toc max_depth="3" />
 
-_Note: The devel branch merged with trunk as of r970. So if you are new to Evennia, this page is of no real interest to you._
+_Note: The devel branch merged with trunk as of r970 (aug2010). So if you are new to Evennia, this page is of no real interest to you._
 
 = Introduction =
 

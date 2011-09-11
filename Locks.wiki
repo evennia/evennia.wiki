@@ -1,8 +1,7 @@
 #summary Locks and Permissions
+= Locks =
 
 <wiki:toc max_depth="3" />
-
-= Locks =
 
 For most games it is a good idea to restrict what people can do. In Evennia
 such restrictions are applied and checked by something called _locks_. All Evennia entities ([Commands commands], [Objects objects], [Scripts scripts], [Players players], [HelpSystem help system], [Communications#Msg messages] and [Communications#Channels channels]) are accessed through locks. 

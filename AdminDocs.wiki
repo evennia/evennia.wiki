@@ -8,9 +8,7 @@ The following pages are aimed at game administrators. These are defined as the h
  * [StartStopReload Starting, stopping, restarting and resetting Evennia]
  * [UpdatingYourGame Keeping your game up to date]
  * [Internationalization Change Evennia's language]
-<wiki:comment>
- * [StaffVersionControl Collaborate with others using version control]
-</wiki:comment>
+ * [StaffVersionControl Collaborate with others using version control] (not updated)
  * [ApacheConfig Apache Configuration] (optional)
  * [TextEncodings Text encodings] used when connecting to Evennia 
  * [IRC How to connect Evennia to IRC channels]

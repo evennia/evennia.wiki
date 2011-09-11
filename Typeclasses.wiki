@@ -11,7 +11,7 @@ This basically means that they are almost normal Python classes that hide underl
 ... and that's basically all you _really_ need to know about how typeclasses work behind the scenes. 
 To work with them you should know that all the listed game entities inherit a common interface from the typeclass system, properties you can _always_ expect a typeclassed entity to have _beyond_ the more specialized properties unique to each sub-type. Typeclasses also do some special things with their in-built class methods that you shouldn't edit.
 
-=== Properties available to all typeclassed entities (Players, Objects, Scripts)===
+== Properties available to all typeclassed entities (Players, Objects, Scripts)==
 
  * `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'. `name` is an alias that can also be used.
  * `date_created` - time stamp when this object was created.
@@ -25,7 +25,7 @@ There are three further properties that warrant special mention:
 
 Each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects], [Scripts] and [Players] respectively for more info.  
 
-=== Things to remember when using !TypeClasses ===
+== Things to remember when using !TypeClasses ==
  
 Typeclasses mostly behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
@@ -63,7 +63,7 @@ The Database model holds the following (typeclass-related) features:
 The _Attributes_ are not really part of the typeclass scheme, but are very important for saving data without
 having to change the database object itself. They are covered in a separate entry [Attributes here].
 
-=== Why split it like this? ===
+== Why split it like this? ==
 
 The _Database model_ (Django model) allows for saving data to the database and is a great place for
 storing persistent data an object might need during and between sessions. But it is not suitable
@@ -105,7 +105,7 @@ Another example:
 http://b.imagehost.org/0023/typeclasses2.png
 
 
-=== Caveats of the typeclass system ===
+== Caveats of the typeclass system ==
 
 While there are many advantages to the typeclass system over working with Django models directly, there are also some caveats to remember. 
 

@@ -9,6 +9,7 @@ Evennia's IMC implementation is special in that it integrates Evennia's normal c
 <wiki:toc max_depth="3" />
 
 == Joining the IMC network ==
+
 To configure IMC, you first need to activate it by setting `IMC2_ENABLED=True` in your settings file. This will make several new IMC-related commands available to a privileged user. Since the IMC network will need to know your mud's name, make sure you have also set `settings.SERVERNAME` to the mud name you want. 
 
 Next you need to register your mud at a IMC2 network. We suggest the [http://www.mudbytes.net/intermud MudBytes IMC2 network]. You can join for free [http://www.mudbytes.net/imc2-intermud-join-network here]. On that page, follow the following steps: 
@@ -33,7 +34,7 @@ Let's create a dedicated Evennia channel to host imc communications (you could a
 }}}
 You should join the channel automatically. 
 
-== Setting up a Channel `<->` IMC2 binding ===
+== Setting up a Channel `<->` IMC2 binding ==
 
 Evennia developers have an open-access IMC channel called `ievennia` on `Server01` of the Mudbytes network. For Evennia development we recommend you connect to this for sharing evennia anecdotes!
 

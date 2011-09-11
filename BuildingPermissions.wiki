@@ -2,7 +2,7 @@
 
 = Giving permissions to your staff=
 
-_OBS: This gives only a brief introduction to the access system. Locks and permissions are fully detailed [Locks here]._
+_OBS: This gives only a brief introduction to the access system. Locks and permissions are fully detailed_ [Locks here].
 
 <wiki:toc max_depth="3" />
 
