@@ -2,7 +2,7 @@
 
 = Portal Sessions and Protocols =
 
-_Note: This is considered an advanced topic and isn't of much interest to most users unless they plan to implement their own custom protocol._
+_Note: This is considered an advanced topic and is mostly of interest to users planning to implement their own custom client protocol._
 
 <wiki:toc max_depth="3" />
 
