@@ -137,6 +137,8 @@ To stop Evennia, do:
  python evennia.py stop
 }}}
 
+See [https://code.google.com/p/evennia/wiki/StartStopReload Running Evennia] for more advanced options on controlling Evennia's processes. 
+
 == Step 4: Connecting to the server ==
 
 The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
