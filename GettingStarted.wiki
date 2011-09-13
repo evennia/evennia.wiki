@@ -152,7 +152,7 @@ Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
 Evennia supports database migrations using [http://south.aeracode.org/ South], a Django database schema migration tool. Installing South is optional, but if it is installed, Evennia _will_ use it automatically, meaning this section comes into play. You can install South from http://south.aeracode.org/. It is also available through the normal package distributions, easy_install, pip, or pypm (see above notes). 
 
-Whenever you see a commit or mailing list message instructing you to run migrations to update your DB schema, simply do the following from within the `evennia/game` directory:
+After your first run of `migrate.py syncdb` and whenever you see a commit or mailing list message telling you that "the Database Schema has changed", simply do the following from within the `evennia/game` directory:
 {{{ 
  python manage.py migrate
 }}}
