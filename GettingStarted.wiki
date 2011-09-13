@@ -60,7 +60,7 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 {{{
  apt-get install python python-django python-twisted mercurial
 }}}
-If some or all dependencies are not readily available (for example, running some flavors of !RedHat/CentOS or an older Debian version) you can still retrieve them easily by using Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip]:
+If some or all dependencies are not readily available (for example, running some flavors of !RedHat/CentOS or an older Debian version) you can still retrieve them easily by installing and using Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip]:
 {{{
  easy_install django twisted pil mercurial
 }}}
