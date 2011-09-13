@@ -1,7 +1,7 @@
 #labels Featured
 = Getting Started =
 
-This will help you download, install and start Evennia for the first time. 
+This will help you download, install and start Evennia for the first time.
 
 <wiki:toc max_depth="2" />
 
@@ -32,7 +32,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
  * *Python* (http://www.python.org)
   * Version 2.5+ strongly recommended, although 2.3 or 2.4 *may* work. Obs- Python3.x is not supported yet.
   * The default database system SQLite3 only comes as part of Python2.5 and later. 
-  * Windows users are recommended to use !ActivePython (http://www.activestate.com/activepython)
+  * Windows users are recommended to use !ActivePython (http://www.activestate.com/activepython/downloads)
  * *Twisted* (http://twistedmatrix.com) 
   * Version 10.0+
   * Twisted also requires: 
@@ -67,7 +67,7 @@ If some or all dependencies are not readily available (for example, running some
 {{{
  pip install django twisted pil mercurial
 }}}
-*Windows* users may choose to install [http://www.activestate.com/activepython ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
+*Windows* users may choose to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
 {{{
  pypm install Django Twisted PIL Mercurial
 }}}
