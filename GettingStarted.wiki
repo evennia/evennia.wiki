@@ -70,7 +70,7 @@ If some or all dependencies are not readily available (for example, running some
 *Windows* users may choose to install [http://www.activestate.com/activepython ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
 {{{
  pypm install Django Twisted PIL Mercurial`
-}}
+}}}
 Another simple alternative (for all platforms) is to set up a _virtual Python environment_ and install to that. This is covered [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here].
 
 
