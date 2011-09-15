@@ -19,7 +19,7 @@ You can also see the latest changes online [http://code.google.com/p/evennia/sou
 
 == Resetting your database ==
 
-Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in the [GettingStarted Getting Started guide]. 
+Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in step 2 of the [GettingStarted Getting Started guide]. 
 
 If you run the default `SQlite3` database (to change this you need to edit your `settings.py` file), the database is actually just a normal file in `game/` called `evennia.db3`. Simply delete that file - that's it.
 
