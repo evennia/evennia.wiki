@@ -7,7 +7,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Contributing Contributing to Evennia]
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
- * [BazaarDevel Setting up a Bazaar environment for coding] (not updated)
+ * [VersionControl Setting up a Mercurial environment for coding]
 
 
 == Evennia Component Documentation ==
