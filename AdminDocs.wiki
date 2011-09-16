@@ -16,5 +16,4 @@ The following pages are aimed at game administrators -- the higher-ups that poss
  * [IMC2 How to connect Evennia to an IMC2 network]
 
 == Working with Evennia ==
- * [SingleVersionControl Setting up your work environment with version control]
- * [StaffVersionControl Collaborate with others using version control] (not updated)
+ * [VersionControl Setting up your work environment with version control]
