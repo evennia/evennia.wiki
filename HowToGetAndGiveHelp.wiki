@@ -11,7 +11,7 @@ If you cannot find what you are looking for in the [Index online documentation],
 
 = How to _give_ Help =
 
-Evennia is a completely non-funded project. It relies on the time donated by its users and developers in order to progress. 
+Evennia is a completely un-funded project. It relies on the time donated by its users and developers in order to progress. 
 
 The first and easiest way you as a user can help us out is by taking part in [http://groups.google.com/group/evennia/ community discussions] and by giving feedback on what is good or bad. Report bugs you find and features you lack to our [http://code.google.com/p/evennia/issues/list issue tracker]. Just the simple act of letting developers know you are out there using their program is worth a lot.
 
@@ -22,4 +22,4 @@ If you'd like to help develop Evennia more hands-on, here are some ways to get g
  * Take a look at our [http://code.google.com/p/evennia/issues/list issue tracker] and see if there's something you feel like taking on. 
  * Check out the [Contributing] page on how to contribute with code in practice. 
 
-In either case, you may find documentation useful to developers in the [DeveloperCentral Developer Central]. 
+See [Contributing Contributing to Evennia] for more detailed information.
