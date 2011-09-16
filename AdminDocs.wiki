@@ -1,15 +1,20 @@
 = Administrative Documentation =
 
-The following pages are aimed at game administrators. These are defined as the higher-ups that possess shell access and/or are responsible for the game.
+The following pages are aimed at game administrators -- the higher-ups that possess shell access and/or are responsible for the game.
 
 == Installation and Early Life ==
  * [ChoosingAnSQLServer Choosing an SQL Server]
  * [GettingStarted Getting Started - Installing Evennia]
- * [StartStopReload Starting, stopping, restarting and resetting Evennia]
+ * [StartStopReload Starting, stopping, reloading and resetting Evennia]
  * [UpdatingYourGame Keeping your game up to date]
+
+== Customizing the server ==
  * [Internationalization Change Evennia's language]
- * [StaffVersionControl Collaborate with others using version control] (not updated)
- * [ApacheConfig Apache Configuration] (optional)
- * [TextEncodings Text encodings] used when connecting to Evennia 
+ * [ApacheConfig Apache webserver configuration] (optional)
+ * [TextEncodings Changing text encodings used by the server] 
  * [IRC How to connect Evennia to IRC channels]
  * [IMC2 How to connect Evennia to an IMC2 network]
+
+== Working with Evennia ==
+ * [SingleVersionControl Setting up your work environment with version control]
+ * [StaffVersionControl Collaborate with others using version control] (not updated)
