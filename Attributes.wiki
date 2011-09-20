@@ -67,7 +67,7 @@ With `FULL_PERSISTENCE` on, you can completely ignore `db` and assign properties
 
 With `FULL_PERSISTENCE` off, the inverse is true. You then have to specify `db` if you want to save, whereas normal assignment means non-persistence. 
 
-Regardless of the setting you can always use `db` and `ndb` explicitly to get the result you want. This means writing a little bit more, but has the advantage of clarity and portability: If you plan to distribute your code to others, it's recommended you use explicit assignment. This avoids weird errors when your users don't happen to use the save persistence setting as you. 
+Regardless of the setting you can always use `db` and `ndb` explicitly to get the result you want. This means writing a little bit more, but has the advantage of clarity and portability: If you plan to distribute your code to others, it's recommended you use explicit assignment. This avoids weird errors when your users don't happen to use the save persistence setting as you. The Evennia server distribution always use explicit assignment everywhere. 
 
 ==What types of data can I save?==
 
