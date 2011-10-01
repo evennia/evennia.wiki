@@ -13,7 +13,7 @@ how commands work can be found in the [Commands Command documentation].
 <wiki:toc max_depth="3" />
 
 == Admin == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/admin.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/admin.py Link to Python module]
 === @boot ===
  * `key` = `@boot`
  * `aliases` = `<None>` 
@@ -178,7 +178,7 @@ how commands work can be found in the [Commands Command documentation].
     Announces a message to all connected players.
     }}}
 == Building == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/building.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/building.py Link to Python module]
 === @alias ===
  * `key` = `@alias`
  * `aliases` = `@setobjalias` 
@@ -639,16 +639,15 @@ how commands work can be found in the [Commands Command documentation].
       @script[/switch] <obj> [= <script.path or scriptkey>]
     
     Switches:
-      start - start a previously added script
-      stop - stop a previously added script
+      start - start all non-running scripts on object, or a given script only
+      stop - stop all scripts on objects, or a given script only
 
-    Attaches the given script to the object and starts it. Script path
-    can be given from the base location for scripts as given in
-    settings.  If stopping/starting an already existing script, the
-    script's key can be given instead (if giving a path, *all* scripts
-    with this path on <obj> will be affected). If no script name is given,
-    all scripts on the object is affected (or displayed if no start/stop
-    switch is set).
+    If no script path/key is given, lists all scripts active on the given
+    object. 
+    Script path can be given from the base location for scripts as given in
+    settings. If adding a new script, it will be started automatically (no /start
+    switch is needed). Using the /start or /stop switches on an object without 
+    specifying a script key/path will start/stop ALL scripts on the object. 
     }}}
 === @set ===
  * `key` = `@set`
@@ -787,7 +786,7 @@ how commands work can be found in the [Commands Command documentation].
     matching the given attribute-wildcard search string. 
     }}}
 == Comms == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/comms.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/comms.py Link to Python module]
 === @cboot ===
  * `key` = `@cboot`
  * `aliases` = `<None>` 
@@ -1081,7 +1080,7 @@ how commands work can be found in the [Commands Command documentation].
     argument is given, you will get a list of your latest messages.
     }}}
 == General == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/general.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/general.py Link to Python module]
 === @encoding ===
  * `key` = `@encoding`
  * `aliases` = `@encode` 
@@ -1396,7 +1395,7 @@ how commands work can be found in the [Commands Command documentation].
     also for those with all permissions.
     }}}
 == System == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/system.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/system.py Link to Python module]
 === @objects ===
  * `key` = `@objects`
  * `aliases` = `@listobjects, @listobjs, @stats, @db` 
@@ -1439,22 +1438,24 @@ how commands work can be found in the [Commands Command documentation].
     Usage:
       @py <cmd>
 
-    In this limited python environment, there are a 
-    few variables made available to give access to 
-    the system. 
+    Separate multiple commands by ';'.  A few variables are made
+    available for convenience in order to offer access to the system
+    (you can import more at execution time).
 
-    available_vars: 'self','me'  : caller
-                    'here'  : caller.location
-                    'obj'   : dummy obj instance
-                    'script': dummy script instance
-                    'config': dummy conf instance
-                    'ObjectDB' : ObjectDB class
-                    'ScriptDB' : ScriptDB class
-                    'ServerConfig' ServerConfig class
-    only two
-    variables are defined: 'self'/'me' which refers to one's
-    own object, and 'here' which refers to self's current
-    location. 
+    Available variables in @py environment: 
+      self, me                   : caller
+      here                       : caller.location
+      obj                        : dummy obj instance
+      script                     : dummy script instance
+      config                     : dummy conf instance                    
+      ObjectDB                   : ObjectDB class
+      ScriptDB                   : ScriptDB class
+      ServerConfig               : ServerConfig class
+      inherits_from(obj, parent) : check object inheritance
+
+    {rNote: In the wrong hands this command is a severe security risk.
+    It should only be accessible by trusted server admins/superusers.{n
+
     }}}
 === @reload ===
  * `key` = `@reload`
@@ -1590,7 +1591,7 @@ how commands work can be found in the [Commands Command documentation].
     Display the game version info.
     }}}
 == Unloggedin == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/unloggedin.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/unloggedin.py Link to Python module]
 === connect ===
  * `key` = `connect`
  * `aliases` = `conn, con, co` 

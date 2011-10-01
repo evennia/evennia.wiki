@@ -31,7 +31,7 @@ how commands work can be found in the [Commands Command documentation].
 """
 CATEGORY = \
 """== %s == 
-[https://code.google.com/p/evennia/source/browse/trunk/src/commands/default/%s.py Link to Python module]
+[https://code.google.com/p/evennia/source/browse/src/commands/default/%s.py Link to Python module]
 """
 
 ENTRY = \
