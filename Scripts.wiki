@@ -69,7 +69,6 @@ you'll need to do in Scripts. You can find longer descriptions of these in `game
 {{{
 import random
 from game.gamesrc.scripts.basescript import Script
-
 class Weather(Script): 
     "Displays weather info. Meant to be attached to a room."
     def at_script_creation(self):
