@@ -39,7 +39,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
    * !ZopeInterface 3.0+ (http://www.zope.org/Products/ZopeInterface)
    * For Windows only: pywin32 (http://sourceforge.net/projects/pywin32)
  * *Django* (http://www.djangoproject.com)
-  * Version 1.2.5+ highly recommended. 
+  * Version 1.2.5+ or latest development versions highly recommended. 
   * PIL library (http://www.pythonware.com/products/pil)
 
 To download/update Evennia:
@@ -60,7 +60,7 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 {{{
  apt-get install python python-django python-twisted mercurial
 }}}
-If some or all dependencies are not readily available (for example, running some flavors of !RedHat/CentOS or an older Debian version) you can still retrieve them easily by installing and using Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip]:
+Few distros actually keep the latest updated versions of django and twisted though, so it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get these instead:
 {{{
  easy_install django twisted pil mercurial
 }}}
