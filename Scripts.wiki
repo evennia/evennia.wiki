@@ -37,7 +37,6 @@ This should cause some random messages. The `/stop` switch will kill the script 
 In code, you add scripts to [Objects] and the script can then manipulate the object as desired. The script is added to the object's _script handler_, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
 {{{
 # adding a script to an existing object 'myobj'
-
 myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
 }}}
 The `myobj.scripts.add()` method also takes an argument _key_ that allows you to name your script
