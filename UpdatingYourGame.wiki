@@ -43,7 +43,7 @@ If and when an Evennia update modifies the database _schema_ (that is, the under
 
 One way to handle this is to apply the changes manually to your database using the database's command line. This often means adding/removing new tables or fields as well as possibly convert existing data to match what the new Evennia version expects. It should be quite obvious that this quickly becomes cumbersome and error-prone. If your database doesn't contain anything critical yet iẗ́'s probably easiest to simply reset it and start over rather than to bother converting. 
 
-Enter [http://south.aeracode.org/ South]. South keeps track of changes in the database schema and applies them automatically for you. Basically, whenever the schema changes we also distribute small files called "migrations" with the source. Those tell South exactly how to repeat that change so you don't have to to so manually. 
+Enter [http://south.aeracode.org/ South]. South keeps track of changes in the database schema and applies them automatically for you. Basically, whenever the schema changes we also distribute small files called "migrations" with the source. Those tell South exactly how to repeat that change so you don't have to do so manually. 
 
 Using South is optional, but if you do install it, Evennia _will_ use South automatically. See the correct section of GettingStarted on how to install South and the slightly different way to start a clean database server when South is used (you have to give the `mange.py migrate` command as well as `manage.py syncdb`). 
 
