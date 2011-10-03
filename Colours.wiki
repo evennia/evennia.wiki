@@ -1,6 +1,6 @@
 #summary Adding colour
 
-=Putting Colour to your game= 
+=Adding Colour to your game= 
 
 _Note that the Docs does not display colour the way it would look on the screen._
 
