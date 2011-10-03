@@ -97,7 +97,7 @@ If you use a graphical Mercurial client, use the equivalent buttons to perform t
 
 == Step 2: Setting up the Server ==
 
-From within the Evennia `game` directory (`evennia/game/`, if you followed the Subversion instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
+From within the Evennia `game` directory (`evennia/game/`, if you followed the Mercurial instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
 {{{
  python manage.py
 }}}
@@ -107,7 +107,7 @@ If you would like to use something other than the default SQLite setup (which wo
 
 _Note that the settings.py file is in fact a normal python module which imports the default settings. This means that all variables have been set to default values by the time you get to change things. So to customize a particular variable you have to copy&paste it to your settings file - and you have to do so also for variables that depend on that variable (if any), or the dependent variables will remain at the default values._
 
-Finally, enter the following command in a terminal or shell to create the database file (in the case of SQLite) and populate the database with the standard tables and values:
+Finally, enter the following command in a terminal or shell to create the database file (in the case of SQLite3) and populate the database with the standard tables and values:
 {{{
  python manage.py syncdb
 }}}
@@ -141,7 +141,7 @@ See [https://code.google.com/p/evennia/wiki/StartStopReload Running Evennia] for
 
 == Step 4: Connecting to the server ==
 
-The Evennia server is now up and running. You should now be able to login with any mud client or telnet client using the email address and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
+The Evennia server is now up and running. You should be able to login with any mud client or telnet client using the email address and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
 
 If the defaults are not changed, Evennia will also start its own Twisted-based web server on port 8000. Point  your web browser to `http://localhost:8000/`. The _admin interface_ allows you to edit the game database online and you can connect directly to the game by use of the ajax web client.
 
