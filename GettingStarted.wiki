@@ -39,7 +39,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
    * !ZopeInterface 3.0+ (http://www.zope.org/Products/ZopeInterface)
    * For Windows only: pywin32 (http://sourceforge.net/projects/pywin32)
  * *Django* (http://www.djangoproject.com)
-  * Version 1.2.1+ or latest subversion trunk highly recommended. 
+  * Version 1.2.5+ highly recommended. 
   * PIL library (http://www.pythonware.com/products/pil)
 
 To download/update Evennia:
