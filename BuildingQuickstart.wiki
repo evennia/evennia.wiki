@@ -17,7 +17,7 @@ Below are some examples of commands. Use `help <command>` for learning more abou
 
 == Making a Builder ==
 
-If you just instealled Evennia, your very first player account is called user #1, also known as the _superuser_ or _god user_. This user is very powerful, so powerful that it will override many game restrictions such as locks. This can be useful, but it also hides some functionality that you might want to test. Let's create a more "normal" Builder player account  instead. 
+If you just installed Evennia, your very first player account is called user #1, also known as the _superuser_ or _god user_. This user is very powerful, so powerful that it will override many game restrictions such as locks. This can be useful, but it also hides some functionality that you might want to test. Let's create a more "normal" Builder player account  instead. 
 
 Log off and choose `create` from the login screen. Create a new account (don't log in). Let's say we call the new account "Anna". Next log in as you superuser account and give the recently created player build rights: 
 {{{
