@@ -60,7 +60,7 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 {{{
  apt-get install python python-django python-twisted mercurial
 }}}
-Few distros actually keep the latest updated versions of django and twisted though, so it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get these instead:
+Few distros actually keep the latest updated security updates (notably django and twisted) in their repos though. So it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get some or all of these instead:
 {{{
  easy_install django twisted pil mercurial
 }}}
