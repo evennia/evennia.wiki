@@ -171,3 +171,11 @@ An important part of building is keeping the help files updated. You can add, de
 {{{
 > @sethelp/add MyTopic = This help topic is about ... 
 }}}
+
+== Adding a World ==
+
+Evennia comes with a tutorial world for you to build. To build this you need to log back in as _superuser_. Place yourself in Limbo and do:
+{{{
+ @batchcommand contrib.tutorial_world.build
+}}}
+This will take a while, but you will see a lot of messages as the world is built for you. You will end up with a new exit from Limbo named _tutorial_. See more info about the tutorial world [TutorialWorldIntroduction here]. Read `contrib/tutorial/world/build.ev` to see exactly how it's built, step by step. 
