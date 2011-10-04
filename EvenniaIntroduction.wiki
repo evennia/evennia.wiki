@@ -32,7 +32,13 @@ The server ships with a default set of player commands that are
 similar to the MUX command set. We _do not_ aim specifically to be a MUX server, but we had to pick some default to go with (see [SoftCode this] for more about our original motivations).  It's easy to remove or add commands, or to have the 
 command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
 
-There is already a default django website as well as an ajax web client shipping with Evennia. You can also edit the database from the browser using the admin interface. Apart from telnet, SSH, SSL and web connections, you can connect e.g. IRC and IMC2 channels to evennia's in-game channels so that your players can chat with people "outside" the game. If you didn't see it before, there is a [Screenshot screenshot] of Evennia running that shows some of the connections in action. 
+There is already a default django website as well as an ajax web client shipping with Evennia. You can also edit the database from the browser using the admin interface. Apart from telnet, SSH, SSL and web connections, you can connect e.g. IRC and IMC2 channels to evennia's in-game channels so that your players can chat with people "outside" the game. 
+
+==Can I test it somewhere?==
+
+There are Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [TutorialWorldIntroduction here]. 
+
+If you didn't see it before, here is also a [Screenshot screenshot] of Evennia running.
 
 =What you need to know to work with Evennia=
 
