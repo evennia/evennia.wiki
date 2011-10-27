@@ -421,3 +421,6 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
  # Call `parse()` on the command instance. This is is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string int a form useful for the `func()` method.
  # Call `func()` on the command instance. This is the functional body of the command, actually doing useful things. 
  # Call `at_post_command()` on the command instance. 
+
+==Assorted notes==
+The return value of `Command.func()` _is_ safely passed on should one have some very specific use case in mind. So one could in principle do `value = obj.execute_cmd(cmdname)`. Evennia does not use this functionality at all by default (all default commands simply returns `None`) and it's probably not relevant to any but the most advanced/exotic designs (one might use it to create a "nested" command structure for example).
