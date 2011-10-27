@@ -394,6 +394,15 @@ class MyNoInputCommand(Command):
         self.caller.msg("Don't just press return like that, talk to me!")
 }}}
 
+== Exits ==
+
+_Note: This is an advanced topic._
+
+The functionality of [Objects Exit] objects in Evennia is not hard-coded in the engine. Instead Exits are normal typeclassed objects that auto-creates a `CmdSet` on themselves when they are loaded. This cmdset has a single command with the same name (and aliases) as the Exit object itself. So what happens when a Player enters the name of the Exit on the command line is simply that the command handler, in the process of searching all available commands, also picks up the command from the Exit object(s) in the same room. Having found the matching command, it executes it. The command then makes sure to do all checks and eventually move the Player across the exit as appropriate. This allows exits to be extremely flexible - the functionality can be customized just like one would edit any other command.
+
+Admittedly, you will usually be fine just using the appropriate `traverse_*` hooks. But if you are interested in really changing how things work under the hood, check out `src.objects.objects` for how the default `Exit` typeclass is set up.  
+
+
 == How commands actually work ==
 
 _Note: This is an advanced topic mainly of interest to server developers._
