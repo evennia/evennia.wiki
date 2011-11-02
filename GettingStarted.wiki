@@ -56,7 +56,7 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 
 ===Installing pre-requisites ===
 
-*Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems you can do something like this (as root) to get all you need: 
+*Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 {{{
  apt-get install python python-django python-twisted mercurial
 }}}
