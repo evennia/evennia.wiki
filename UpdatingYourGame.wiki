@@ -48,7 +48,7 @@ Enter [http://south.aeracode.org/ South]. South keeps track of changes in the da
 
 Using South is optional, but if you do install it, Evennia _will_ use South automatically. See the correct section of GettingStarted on how to install South and the slightly different way to start a clean database server when South is used (you have to give the `mange.py migrate` command as well as `manage.py syncdb`). 
 
-Once you have a database ready and using South, you work as normal. Whenever a new Evennia update tells you that the database schema has changed (check `hg log` or the online list), you go to `game/` and run this command:
+Once you have a database ready and using South, you work as normal. Whenever a new Evennia update tells you that the database schema has changed (check `hg log` after you pulled the latest stuff, or read the online list), you go to `game/` and run this command:
 {{{
  python manage.py migrate
 }}}
