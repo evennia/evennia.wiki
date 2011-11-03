@@ -31,7 +31,7 @@ The concept of translating is simple, it's just a matter of taking the english s
 
 Finally, you need to compile your translation into a more efficient form.
 {{{
-django-admin.py compilemessages
+django-admin compilemessages
 }}}
 This will go through all languages and create/update compiled files (`*.mo`) for them. This needs to be done whenever a `*.po` file is updated. 
 
