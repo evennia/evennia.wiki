@@ -90,6 +90,7 @@ For command-line Mercurial client users, something like this will do the trick (
 In the future, you just do  
 {{{
  hg pull
+ hg update
 }}}
 from your `evennia/` directory to obtain the latest updates. 
 
