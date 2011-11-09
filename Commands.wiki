@@ -395,6 +395,7 @@ useful for certain implementations such as line editors that interpret non-comma
  * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
  * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display the "Huh?" error message.
  * Channel (`cmdhandler.CMD_CHANNEL`) - This is a [Communications Channel] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
+ * New session connection ('cmdhandler.CMD_LOGINSTART'). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the the server (default is to show the login screen).
 
 Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
 {{{
