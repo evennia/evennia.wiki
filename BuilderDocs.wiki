@@ -15,6 +15,7 @@ This section contains information useful to world builders.
  * [BatchProcessors Overview of batch processors]
   * [BatchCommandProcessor Batch-command processor]
   * [BatchCodeProcessor Batch-code processor]
+ * [Zones Adding zones]
 
 == The Tutorial world ==
 
