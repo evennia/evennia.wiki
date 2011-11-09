@@ -169,7 +169,7 @@ If you created a new, fresh cmdset, this must be added to an object in order to 
 {{{
 @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
-This will stay with you until you shut down the server or run
+This will stay with you until you `@reset` or `@shutdown` the server, or you run
 {{{
 @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
