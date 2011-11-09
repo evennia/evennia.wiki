@@ -32,6 +32,9 @@ class MyCmd(Command):
    """
    This is the help-text for the command
    """
+   key = "mycommand" 
+   aliases = ["myc", "mycom"] 
+   locks = "cmd:all()" # this lock means cmd is available to all
    def parse(self):
        # parsing the command line here
    def func(self):
