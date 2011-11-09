@@ -12,7 +12,7 @@ Another issue is if you want to group rooms in geographic regions for example. L
 
 == Zones in Evennia ==
 
-_Zones_ try to solve the issue of multiple rooms having the same name by separating them by location.In our example we would separate the forest into two parts - the magical and the non-magical part. Each have a _Meadow_ and you can always go directly to the right one. 
+_Zones_ try to separate rooms by global location. In our example we would separate the forest into two parts - the magical and the non-magical part. Each have a _Meadow_ and rooms belonging to each part should be easy to retrieve.
 
 Many MUD codebases hardcode zones as part of the engine and database. Evennia does no such distinction due to the fact that rooms themselves are meant to be customized to any level anyway. Below is just _one_ example of how one could add zone-like functionality to a game. 
 
