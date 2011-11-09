@@ -69,3 +69,5 @@ The above alias scheme is basically a way to easily find and group objects toget
          self.aliases = "#normalforest|%s" % self.key
          ...
 }}}
+
+Of course, an alternative way to implement zones themselves is to have all rooms/objects in a zone inherit from a given typeclass parent - and then limit your searches to objects inheriting from that given parent. The effect would be the same and you wouldn't need to implement any ad-hoc aliasing scheme; but you'd need to expand the search functionality to properly search the inheritance tree. 
