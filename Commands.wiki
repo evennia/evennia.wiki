@@ -19,7 +19,7 @@ There are two components to having a command running - the _Command_ class and t
 
 A _Command_ is a python class containing all the functioning code for what a command does - for example, a _look_ command would contain code for describing other objects.
 
-A _Command Set_ (often referred to as a !CmdSet) is a python class holding any number of Command class instances, and one Command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands _climb_ and _shop down_. Or a "Clock" with a cmdset containing the single command _check time_.
+A _Command Set_ (often referred to as a !CmdSet) is a python class holding any number of Command class instances, and one Command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands _climb_ and _chop down_. Or a "Clock" with a cmdset containing the single command _check time_.
 
 == Defining a Command ==
 
