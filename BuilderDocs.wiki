@@ -10,7 +10,7 @@ This section contains information useful to world builders.
  * [Colours Adding colour]
  * [ConnectionScreen Customizing the connection screen]
 
-== World creation ==
+== Advanced building and World building ==
 
  * [BatchProcessors Overview of batch processors]
   * [BatchCommandProcessor Batch-command processor]
