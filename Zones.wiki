@@ -16,7 +16,7 @@ Many MUD codebases hardcode zones as part of the engine and database. Evennia do
 
 All objects have a _key_ property, stored in the database. This is the primary name of the object. But it can also have any number of _Aliases_ connected to itself. This allows Players to refer to the object using both key and alias - a "big red door" can also be referred to as the alias "door". Aliases are actually separate database entities and are as such very fast to search for in the database, about as fast as searching for the object's primary key in fact. 
 
-This makes them primary material for implementing zones. All you need to do is to come up with a consistent aliasing scheme. Here's one suggestion: 
+This makes Aliases prime candiates for implementing zones. All you need to do is to come up with a consistent aliasing scheme. Here's one suggestion: 
 {{{
  #zonename|name
 }}}
