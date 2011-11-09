@@ -25,6 +25,18 @@ A _Command Set_ (often referred to as a !CmdSet) is a python class holding any n
 
 All commands are implemented as normal Python classes inheriting from the base class `Command` (`game.gamesrc.commands.basecommand.Command`). You will find that this base class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
 
+{{{
+# basic Command definition
+from game.gamesrc.commands.basecommand import Command
+class MyCmd(Command):
+   """
+   This is the help-text for the command
+   """
+   def parse(self):
+       # parsing the command line here
+   def func(self):
+       # executing the command here 
+}}}
 You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class when you call that command, then assigns the new object a few useful properties that you can assume to always be available. 
 
 === Properties assigned to the command instance at run-time ===
