@@ -18,7 +18,7 @@ All objects have a _key_ property, stored in the database. This is the primary n
 
 This makes Aliases prime candiates for implementing zones. All you need to do is to come up with a consistent aliasing scheme. Here's one suggestion: 
 {{{
- #zonename|name
+ #zonename|key
 }}}
 So say we (arbitrarily) divide our forest example into the zones `magicforest` and `normalforest`. These are the added aliases we use for the respective _Meadow_ 's:
 {{{
