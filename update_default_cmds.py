@@ -6,8 +6,11 @@
 #
 #
 
-import os
+import os, sys
 import imp
+print 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
 
 from src.commands.default import cmdset_default
 from src.commands.default import cmdset_unloggedin
@@ -93,4 +96,7 @@ def run_update():
     print "... Sucessfully re-created %s" % fname
 
 if __name__ == "__main__": 
-    print "Import this module from a django-aware shell, then call run_update"
+    print "running update ..."
+    run_update()
+
+

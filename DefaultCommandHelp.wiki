@@ -453,7 +453,7 @@ how commands work can be found in the [Commands Command documentation].
     find objects
 
     Usage:
-      @find[/switches] <name or dbref or *player> [= dbrefmin[ dbrefmax]]
+      @find[/switches] <name or dbref or *player> [= dbrefmin[-dbrefmax]]
 
     Switches:
       room - only look for rooms (location=None)
@@ -462,7 +462,7 @@ how commands work can be found in the [Commands Command documentation].
 
     Searches the database for an object of a particular name or dbref.
     Use *playername to search for a player. The switches allows for
-    limiting matches to certain game entities. Dbrefmin and dbrefmax 
+    limiting object matches to certain game entities. Dbrefmin and dbrefmax 
     limits matches to within the given dbrefs, or above/below if only one is given. 
     }}}
 === @help ===
@@ -1592,6 +1592,18 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 == Unloggedin == 
 [https://code.google.com/p/evennia/source/browse/src/commands/default/unloggedin.py Link to Python module]
+=== __unloggedin_look_command ===
+ * `key` = `__unloggedin_look_command`
+ * `aliases` = `look, l` 
+ * [Locks locks] = `cmd:all()` 
+ * [HelpSystem help_category] = `Unloggedin` 
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+{{{
+    This is an unconnected version of the look command for simplicity. 
+
+    This is called by the server and kicks everything in gear. 
+    All it does is display the connect screen. 
+    }}}
 === connect ===
  * `key` = `connect`
  * `aliases` = `conn, con, co` 
@@ -1630,16 +1642,6 @@ how commands work can be found in the [Commands Command documentation].
 {{{
     This is an unconnected version of the help command,
     for simplicity. It shows a pane or info. 
-    }}}
-=== look ===
- * `key` = `look`
- * `aliases` = `l` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `Unloggedin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{
-    This is an unconnected version of the look command for simplicity. 
-    All it does is re-show the connect screen. 
     }}}
 === quit ===
  * `key` = `quit`
