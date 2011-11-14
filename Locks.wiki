@@ -106,7 +106,7 @@ So to take an example, whenever an exit is to be traversed, a lock of the type _
 ===Lock functions ===
 
 You are not allowed to use just any function in your lock definition; you are infact only allowed to use those functions
-defined in one of the modules given in `settings.LOCK_FUNC_MODULES`. All functions in any of those modules will automatically be considered a valid lock function. The default ones are found in src/locks/lockfuncs.py.
+defined in one of the modules given in `settings.LOCK_FUNC_MODULES`. All functions in any of those modules will automatically be considered a valid lock function. The default ones are found in `src/locks/lockfuncs.py`.
 
 A lock function must always accept at least two arguments - the _accessing object_ (this is the object wanting to get access) and the _accessed object_ (this is the object with the lock). Those two are fed automatically as the first two arguments the function when the lock is checked. Any arguments explicitly given in the lock definition will appear as extra arguments.
 {{{
@@ -121,7 +121,7 @@ def id(accessing_obj, accessed_obj, *args, **kwargs):
 (Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a 
 dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals).
 
-Some useful default lockfuncs (see lockfuncs.py for a full list):
+Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
  * `true()/all()` - give access to everyone
  * `false()/none()/superuser()` - give access to noone. Superusers bypass the check entirely.
  * `perm(perm)` - this tries to match a given `permission` property. See [Locks#Permissions below].
