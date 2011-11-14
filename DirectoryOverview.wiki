@@ -2,7 +2,7 @@
 
 =Evennia directory overview=
 
-Evennia's main directory (`evennia`) is divided into four sub directories -  `src/`, `game/`, `contrib/`, `locale` and `doc/`. The first two are the most important ones. `game/` is the
+Evennia's main directory (`evennia`) is divided into five sub directories -  `src/`, `game/`, `contrib/`, `locale` and `doc/`. The first two are the most important ones. `game/` is the
 place where you will create your own game, whereas `src/` is the home of the Evennia server itself. Your code should usually
 just import resources from `src/` and not change anything in there. 
 
