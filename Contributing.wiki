@@ -26,4 +26,8 @@ From your online repo, Evennia devs can then, assuming the change is deemed good
 
 == Contributing with Patches ==
 
-To help with Evennia development it's recommended to do so using a clone repository as described above. But for small, well isolated fixes you are also welcome to submit your suggested Evennia fixes/addendums as [https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29 patches] if you like. Depending on what fits best, post your patch to the [https://code.google.com/p/evennia/issues/list issue tracker] or to the [https://groups.google.com/forum/#!forum/evennia discussion forum]. Please avoid pasting the full patch text directly in your post though, best is to use a site like [http://pastebin.com/ Pastebin] and just supply the link. 
+To help with Evennia development it's recommended to do so using a clone repository as described above. But for small, well isolated fixes you are also welcome to submit your suggested Evennia fixes/addendums as _patches_. You can use normal [https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29 patches], but it might be easier to use mercurial's own patch mechanism. Make sure you have committed your latest fixes first, then
+{{{
+ hg export tip > mypatch.patch
+}}}
+This will create a patch file `mypatch.patch` that can be imported by others with `hg import mypatch.patch`. Depending on what fits best, post your patch to the [https://code.google.com/p/evennia/issues/list issue tracker] or to the [https://groups.google.com/forum/#!forum/evennia discussion forum]. Please avoid pasting the full patch text directly in your post though, best is to use a site like [http://pastebin.com/ Pastebin] and just supply the link. 
