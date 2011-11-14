@@ -118,7 +118,7 @@ def id(accessing_obj, accessed_obj, *args, **kwargs):
         return accessing_obj.id == wanted_id
     return False 
 }}}
-(Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args`and all keyword arguments into a 
+(Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a 
 dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals).
 
 Some useful default lockfuncs (see lockfuncs.py for a full list):
