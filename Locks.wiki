@@ -138,7 +138,7 @@ Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
 
 Evennia sets up a few basic locks on all new objects and players (if we didn't, noone would 
 have any access to anything from the start). This is all defined in the root [Typeclass Typeclasses] of
-the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `@create` changes the locks of objects you create - for example it sets the `control` lock_type allow youm, its creator to control and delete the object. 
+the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `@create` changes the locks of objects you create - for example it sets the `control` lock_type so as to allow you, its creator, to control and delete the object. 
 
 = Permissions =
 
