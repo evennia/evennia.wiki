@@ -38,7 +38,7 @@ This page serves as a central nexus for useful information regarding coding usin
 
 == Game implementation hints ==
  
- * [Zones Creating a Zoning system
+ * [Zones Creating a Zoning system]
  * [CommandCooldown Implementing cooldowns for commands] 
 
 ==  Work in Progress - Developer brainstorms and whitepages == 
