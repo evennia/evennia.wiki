@@ -1,4 +1,4 @@
-#Tips and tricks for implementing cooldowns.
+#summary Tips and tricks for implementing cooldowns.
 
 =Cooldowns=
 
