@@ -56,4 +56,4 @@ This is essentially the same mechanism as the simple one above, except we use th
         # if the spell was successfully cast, store the casting time
         self.caller.db.firestorm_lastcast = time.time()
 }}}
-Since we are storing as an [Attributes Attribute], we need to identify the variable as `firestorm_lastcast` so we are sure we get the right one (we'll likely have other skills with cooldowns after all). But this method of using cooldowns also has the advantage of working _between_ commands - you can for example let all fire-related spells check the same cooldown so as to limit all fire-related commands, if you want to.
+Since we are storing as an [Attributes Attribute], we need to identify the variable as `firestorm_lastcast` so we are sure we get the right one (we'll likely have other skills with cooldowns after all). But this method of using cooldowns also has the advantage of working _between_ commands - you can for example let all fire-related spells check the same cooldown to make sure the casting of _FireStorm_ blocks all fire-related spells for a while. 
