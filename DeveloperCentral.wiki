@@ -36,6 +36,10 @@ This page serves as a central nexus for useful information regarding coding usin
  * [CommandPrompt Adding a Command prompt]
  * [AsyncProcess Running processes asynchronously]
 
+== Game implementation hints ==
+ 
+ * [CommandCooldown Implementing cooldowns for commands] 
+
 ==  Work in Progress - Developer brainstorms and whitepages == 
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
  * [WorkshopDefaultGame Basic game system implementation]
