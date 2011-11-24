@@ -51,7 +51,7 @@ is_ouch = rose.has_thorns
 
 This looks like any normal Python assignment, but calls `db` behind the scenes for you.
 
-Note however that this form stands the chance of overloading already existing properties on typeclasses and their database objects. `rose.msg()` is for example an already defined method for sending messages. Doing `rose.msg = "Ouch"` will overload the method with a string and will create all sorts of trouble. Using `rose.db.msg = "Ouch"` will always do what you expect and is usually the safer bet. And it also makes it visually clear at all times when you are saving to the database and not.  
+Note however that this form stands the chance of overloading already existing properties on typeclasses and their database objects. `rose.msg()` is for example an already defined method for sending messages. Doing `rose.msg = "Ouch"` will overload the method with a string and will create all sorts of trouble down the road (the engine uses `msg()` a lot to send text to you). Using `rose.db.msg = "Ouch"` will always do what you expect and is usually the safer bet. And it also makes it visually clear at all times when you are saving to the database and not.  
 
 == Persistent vs non-persistent ==
 
