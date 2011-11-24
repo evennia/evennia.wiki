@@ -11,7 +11,8 @@ Evennia instead uses very generic and simple database models and "decorates" the
 There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. As said, this basically means that they are (almost) normal Python classes that hide underlying database models ... 
 
 ... and that's basically all you _really_ need to know about how typeclasses work behind the scenes. 
-To work with them you should know that all the listed game entities inherit a common interface from the typeclass system, properties you can _always_ expect a typeclassed entity to have _beyond_ the more specialized properties unique to each sub-type. Typeclasses also do some special things with their in-built class methods that you shouldn't edit.
+
+To work with them you should however know that all the listed game entities inherit a common interface from the typeclass system, properties you can _always_ expect a typeclassed entity to have _beyond_ the more specialized properties unique to each sub-type. Typeclasses also do some special things with their in-built class methods that you shouldn't edit.
 
 == Properties available to all typeclassed entities (Players, Objects, Scripts)==
 
