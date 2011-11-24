@@ -74,6 +74,8 @@ Running methods (usually called automatically by the engine, but possible to als
  * `unpause()` - resumes a previously paused script. Timers etc are restored to what they were before pause. The server unpauses all paused scripts after a server reload. No hooks are called - as far as the script is concerned, it never stopped running.
  * `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns None if not a timed script. 
 
+== Example script ==
+
 {{{
 import random
 from game.gamesrc.scripts.basescript import Script
