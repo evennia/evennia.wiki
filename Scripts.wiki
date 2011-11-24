@@ -119,4 +119,4 @@ You can create scripts that are not attached to a given object - _Global_ script
   from src.utils.create import create_script
   create_script(globals.MyGlobalEconomy, key="economy", obj=None)
 }}}
-Assuming the script typeclass can be found, this will create the global script and start it. 
+Assuming `game.gamesrc.scripts.global.MyGlobalEconomy` can be found, this will create and start it as a global script. 
