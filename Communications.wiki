@@ -25,12 +25,8 @@ the messages they want to keep.
  * `receivers` - a list of target [Players] to send to.
  * `channels` - a list of target Channels to send to.
  * `message` - the actual text being sent
- * `date_sent` - when message was sent.
+ * `date_sent` - when message was sent (auto-created).
  * `locks` - a [Locks lock definition]. 
-The following is currently unimplemented in Evennia (stay tuned): 
- * hide_from_sender - bool if message should be hidden from sender 
- * hide_from_receivers - list of receiver objects to hide message from
- * hide_from_channels - list of channels objects to hide message from
 
 You create new messages in code using `src.utils.create.create_message.` 
 
