@@ -46,6 +46,7 @@ We just check the `lastcast` flag, and update it if everything works out. Simple
 This is essentially the same mechanism as the simple one above, except we use the database to store the information which means the cooldown will survive a server reload/reboot. Since commands themselves have no representation in the database, you need to use the caster for the storage.
 {{{
         #[...]
+        # check cooldown (5 minute cooldown)
         lastcall = self.caller.db.firestorm_lastcast # returns None if not exist yet
         if lastcast and time.time() - lastcast < 5*60:
             self.caller.msg("You need to wait before casting this spell again.")
