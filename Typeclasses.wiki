@@ -39,7 +39,7 @@ Typeclasses mostly behave like normal Python classes - you can add/overload cust
  * Even if they are not explicitly protected, you should not redefine the "type" of the default typeclass properties listed above and on each typeclassed entity (such as trying to store an integer in the `key` property). These properties are often called by the engine expecting a certain type of return, and some are even tied directly to the database and will thus return errors if given a value of the wrong type. 
  * _Advanced note_: If you are doing advanced coding you might (very rarely) find that overloading  `__init__`, `_setattr__` etc allows for some functionality not possible with hooks alone. You _can_ do it if you know what you are doing, but you _must_ then remember to use Python's built-in function `super()` to call the parent method too, or you _will_  crash the server! You have been warned. 
 
-== How typeclasses actually work ==
+= How typeclasses actually work =
 
 _You don't need to read this section to use typeclassed entities, but it might be useful if you want to do advanced things or 
 are interested in knowing how Evennia actually does things behind the scenes._
