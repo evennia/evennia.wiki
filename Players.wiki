@@ -74,7 +74,7 @@ and Player, so we have tried to completely hide the `User` interface throughout 
 only have to deal with `Player`.
 
 So for all purposes, `Player` represents the OOC existence of a person logged into Evennia. You e.g. 
-connect to [Communications Channels] using your Player identity. The Player object may store configurations and follows you wherever you go. You will  however never see the Player object in-game. This is handled by a _Character_, a type of 
+connect to [Communications Channels] using your Player identity. The Player object may store configurations and follows you wherever you go. You will however never see the Player object in-game. This is handled by a _Character_, a type of 
 [Objects Object] connected to the `character` property in the list above. 
 
 So why don't we just use `Player` to walk around with too? The main reason for
