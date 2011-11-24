@@ -51,16 +51,7 @@ is_ouch = rose.has_thorns
 
 This looks like any normal Python assignment, but calls `db` behind the scenes for you.
 
-=== Caveats with Fast assignment ===
-
-Assigning attributes this way is intuitive and makes for slightly less to write. There is a drawback to using this short-form though: Database objects and typeclasses _already_ have a number of Python methods and properties defined on themselves. If you use one of those already-used names with this short form you will not be setting a new Attribute but will infact be editing an existing engine property. There are not a huge amount of core properties that you need to worry about, but they often define critical gameplay features. 
-
-For example, the property `obj.location` on [Objects objects] is tied directly to a database field and will not accept anything but an `ObjectDB` object without raising an traceback. So for this particular case, doing `obj.db.location=myroom` is _not_ the same as doing `obj.location=myroom`. The former creates an Attribute, the second stores a database field on the object itself. `obj.delete()` is another example: this method handles the deletion of objects, and so on. You may of course _want_ to overload these functions with your own implementations - this is one of the main powers of Evennia. But if you blindly do e.g. `obj.msg = "Hello"` you will happily be overloading the very important `obj.msg()` method with a string - and be in a world of pain. 
-
-Using `db` will always work like you expect. `obj.db.msg = 'Hello'` will create a new Attribute called `msg` and store a string in it. It will never risk affecting the core method named `msg()`. So in principle, whereas you _can_ use the short-form for simple testing, it's best to use `db` when you want Attributes and skip it only when you explicitly know that you want to set a core property or overload a method in the base class. 
-
-How do you know which properties (like `location`, `msg` etc) a particular entity (object, script, player) has defined? You need to peek at the Evennia source. They are always found in a file `models.py` in an appropriate folder. `ObjectDB` (the database representation of objects) are for example defined in `src/objects/models.py`. 
-
+Note however that this form stands the chance of overloading already existing properties on typeclasses and their database objects. `rose.msg()` is for example an already defined method for sending messages. Doing `rose.msg = "Ouch"` will overload the method with a string and will create all sorts of trouble. Using `rose.db.msg = "Ouch"` will always do what you expect and is usually the safer bet. And it also makes it visually clear at all times when you are saving to the database and not.  
 
 == Persistent vs non-persistent ==
 
