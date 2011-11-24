@@ -51,11 +51,15 @@ is_ouch = rose.has_thorns
 
 This looks like any normal Python assignment, but calls `db` behind the scenes for you.
 
-Assigning attributes this way is intuitive and makes for slightly less to write. There is a drawback to using this short-form though: Database objects and typeclasses _already_ have a number of Python methods and properties defined on themselves. If you use one of those already-used names with this short form you will not be setting a new Attribute but will infact be editing an existing engine property. 
+=== Caveats with Fast assignment ===
 
-For example, the property `self.location` on yourself is tied directly to the `db_location` database field and will not accept anything but an `ObjectDB` object or it will raise a traceback. `self.delete` is a method handling the deletion of objects, and so on. The reason these are available is of course that you may _want_ to overload these functions with your own implementations - this is one of the main powers of Evennia. But if you blindly do e.g. `self.msg = "Hello"` you will happily be overloading the core `msg()` method and be in a world of pain. 
+Assigning attributes this way is intuitive and makes for slightly less to write. There is a drawback to using this short-form though: Database objects and typeclasses _already_ have a number of Python methods and properties defined on themselves. If you use one of those already-used names with this short form you will not be setting a new Attribute but will infact be editing an existing engine property. There are not a huge amount of core properties that you need to worry about, but they often define critical gameplay features. 
 
-Using `db` will always work like you expect. `self.db.msg = 'Hello'` will create a new Attribute `msg` without affecting the core method named `msg()` at all. So in principle, whereas you can use the short-form for simple testing, it's best to use `db` when you want Attributes and skip it only when you explicitly want to edit/overload something in the base classes.
+For example, the property `obj.location` on [Objects objects] is tied directly to a database field and will not accept anything but an `ObjectDB` object without raising an traceback. So for this particular case, doing `obj.db.location=myroom` is _not_ the same as doing `obj.location=myroom`. The former creates an Attribute, the second stores a database field on the object itself. `obj.delete()` is another example: this method handles the deletion of objects, and so on. You may of course _want_ to overload these functions with your own implementations - this is one of the main powers of Evennia. But if you blindly do e.g. `obj.msg = "Hello"` you will happily be overloading the very important `obj.msg()` method with a string - and be in a world of pain. 
+
+Using `db` will always work like you expect. `obj.db.msg = 'Hello'` will create a new Attribute called `msg` and store a string in it. It will never risk affecting the core method named `msg()`. So in principle, whereas you _can_ use the short-form for simple testing, it's best to use `db` when you want Attributes and skip it only when you explicitly know that you want to set a core property or overload a method in the base class. 
+
+How do you know which properties (like `location`, `msg` etc) a particular entity (object, script, player) has defined? You need to peek at the Evennia source. They are always found in a file `models.py` in an appropriate folder. `ObjectDB` (the database representation of objects) are for example defined in `src/objects/models.py`. 
 
 
 == Persistent vs non-persistent ==
