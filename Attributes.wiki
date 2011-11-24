@@ -108,27 +108,29 @@ obj.db.test8 = bad # this will likely lead to a traceback
 Evennia needs to do a lot of work behind the scenes in order to save and retrieve data from the database. Most of the time, things work just like normal Python, but there is one further exception except the one about storing database objects above. It is related to updating already existing attributes in-place. Normally this works just as it should. For example, you can do
 {{{
 # saving data
+obj.db.mydict = {"key":"test0"}
 obj.db.mydict["key"] = "test1"
-obj.db.mylist[34] = "test2"
+obj.db.mylist = [0,1,2,3]
+obj.db.mylist[3] = "test2"
 obj.db.mylist.append("test3")
 # retrieving data
 obj.db.mydict["key"] # returns "test1"
-obj.db.mylist[34] # returns "test2
+obj.db.mylist[3] # returns "test2
 obj.db.mylist[-1] # returns "test3"
 }}}  
-and it will work fine, thanks to a lot of magic happening behind the scenes. What will _not_ work however is editing _nested_ lists/dictionaries in-place. This is due to the way Python referencing works. Consider the following: 
+and it will work fine, thanks to a lot of magic happening behind the scenes. What will _not_ work however is _assigning nested lists/dictionaries in-place_. This is due to the way Python referencing works, no way around it alas. Consider the following: 
 {{{
 obj.db.mydict = {1:{2:3}}
 }}}
-This is a perfectly valid nested dictionary and Evennia will store it just fine. 
+This is a perfectly valid nested dictionary and Evennia will store it just fine. Retrieving this data will also work normally: 
 {{{
-obj.db.mydict[1][2] # correctly returns 3
+val = obj.db.mydict[1][2] # correctly returns 3
 }}}
 However:
 {{{
 obj.db.mydict[1][2] = "test" # fails!
 }}}
-will not work - trying to edit the nested structure will fail silently and nothing will have changed. No, this is not consistent with normal Python operation, it's where the database magic fails. All is not lost however. In order to change a nested structure, you simply need to use a temporary variable: 
+will not work - trying to edit the nested structure will fail silently and nothing will have changed. No, this is not consistent with normal Python operation, it's where the database magic fails. Sorry, but there does not seem to be a way around this (if you know one, let us know!) All is not lost however. In order to change a nested structure, you simply need to use a temporary variable: 
 {{{
 # retrieve old db data into temporary variable
 mydict = obj.db.mydict
@@ -137,7 +139,7 @@ mydict[1][2] = "test"
 # save back to database
 obj.db.mydict = mydict
 # test
-obj.db.mydict[1][2] # now correctly returns "test"
+val = obj.db.mydict[1][2] # now correctly returns "test"
 }}}
 mydict was updated and recreated in the database.
 
