@@ -112,6 +112,11 @@ Or, from in-game, use the `@script` command:
  @script here = weather.Weather 
 }}}
 
-== Further notes ==
+== Global scripts ==
 
-Should you _really_ need to create a script unrelated to a particular Object (this is called a _Global_ script), you can create it with `src.utils.create.create_script()` and refrain from supplying an object to store it on. See that module for more info. 
+You can create scripts that are not attached to a given object - _Global_ scripts. You can create such a script with `src.utils.create.create_script()` by refrainnig from supplying an object to store it on. 
+{{{
+  from src.utils.create import create_script
+  create_script(globals.MyGlobalEconomy, key="economy", obj=None)
+}}}
+Assuming the script typeclass can be found, this will create the global script and start it. 
