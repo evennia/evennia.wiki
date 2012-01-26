@@ -25,7 +25,7 @@ class Rose(Object):
     """
     This creates a simple rose object        
     """    
-    at_object_creation(self):
+    def at_object_creation(self):
         "this is called only once, when object is first created"
         # add a persistent attribute 'desc' to object.
         self.db.desc = "This is a pretty rose with thorns."        
