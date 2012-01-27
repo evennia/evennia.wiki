@@ -15,5 +15,9 @@ The following pages are aimed at game administrators -- the higher-ups that poss
  * [IRC How to connect Evennia to IRC channels]
  * [IMC2 How to connect Evennia to an IMC2 network]
 
+== Administrating the running game == 
+
+ * [Banning] Banning and deleting users
+
 == Working with Evennia ==
  * [VersionControl Setting up your work environment with version control]
