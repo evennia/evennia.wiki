@@ -14,6 +14,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
  * [TextEncodings Changing text encodings used by the server] 
  * [IRC How to connect Evennia to IRC channels]
  * [IMC2 How to connect Evennia to an IMC2 network]
+ * [RSS How to connect Evennia to RSS feeds]
 
 == Administrating the running game == 
 
