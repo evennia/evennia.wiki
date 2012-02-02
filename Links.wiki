@@ -18,7 +18,7 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://openhatch.org/+projects/Evennia Evennia on OpenHatch]
  * [http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha Evennia on PyPi]
 
- * [http://code.google.com/p/avaloria/ Avaloria MUD project development page] (uses Evennia)
+ * [http://code.google.com/p/avaloria/ Avaloria] (MUD under development, using Evennia)
 
 == General mud/game development ideas and discussions ==
 
