@@ -138,6 +138,7 @@ temp[1][2] = "test"
 obj.db.mydict = temp
 val = obj.db.mydict[1][2] # now correctly returns "test"
 }}}
+This is cumbersome, but always works as expected.
 
 ==Notes==
 
