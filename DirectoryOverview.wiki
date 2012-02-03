@@ -22,7 +22,7 @@ Read `sphinx/README` for instructions on building the ReST documentation, based 
 
 You can create the Evennia _autodocs_ by following the instructions in `doxygen/README`. This will make use of the source code itself to create a nice browsable web-index of all the sources and comments. In the same way you could in theory also create nice `LaTeX`-formatted PDFs of the Evennia source (all 400+ pages of it ...). 
 
-== The `locale` directory ==
+== The `locale/` directory ==
 
 This contains internationalization strings for translating the Evennia core server to different languages. See [Internationalization] for more information. 
 
@@ -122,7 +122,7 @@ This directory contains the [Commands command system] of Evennia. It defines bas
 
 === `src/comms/` ===
 
-`src/comms/` defines all aspects of OOC [Communications communication], notably _channels_ and the basic operations for storing listeners to channels. 
+`src/comms/` defines all aspects of OOC [Communications communication], notably _channels_, _messages_ and the basic operators for connecting external listeners to channels. 
 
 === `src/help/` ===
 
@@ -139,7 +139,7 @@ The default lock functions are found here.
 
 === `src/players/` ===
 
-The [Players Player] is the OOC-represention of the person behind the game character. This directory defines the database handling and methods acting on the Player object. 
+The [Players Player] is the OOC-represention of the person connected to the game. This directory defines the database handling and methods acting on the Player object. 
 
 === `src/scripts/` ===
 
@@ -147,7 +147,7 @@ The [Players Player] is the OOC-represention of the person behind the game chara
 
 === `src/server/` ===
 
-This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`) and all [SessionProtocols sessions and protocols] that allow users to connect to it. It also knows how to store dynamic server info in the database. 
+This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`), the portal and all [SessionProtocols sessions and protocols] that allow users to connect to the game. It also knows how to store dynamic server info in the database. 
 
 === `src/typeclasses/`===
 
@@ -163,5 +163,5 @@ This directory contains features related to running Evennia's [WebFeatures web s
 
 =Assorted notes=
 
-Whereas `game/gamesrc/` contains a set of directories already, you might find that another structure suits your development better. For example, it could sometimes easier to put all the commands and scripts a certain object needs in the same module as that object, rather than slavishly split them out into their respective directories and import. Don't be shy to define your own directory structure as needed. 
-A basic rule of thumb should nevertheless be to avoid code-duplication. So if a certain script or command could be useful for other objects, break it out into its own module and import from it.
+Whereas `game/gamesrc/` contains a set of directories already, you might find that another structure suits your development better. For example, it could sometimes be easier to put all the commands and scripts a certain object needs in the same module as that object, rather than slavishly split them out into their respective directories and import. Don't be shy to define your own directory structure as needed. 
+A basic rule of thumb should nevertheless be to avoid code-duplication. So if a certain script or command could be useful for other objects, break it out into its own module and import from it. Don't forget that if you add a new directory, it must contain an  `__init__.py` file (it can be empty) in order for Python to recognize it as a place it can import modules from.
