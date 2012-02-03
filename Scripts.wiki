@@ -23,7 +23,7 @@ of how typeclasses work, this is a typeclass linked to the
 cannot define them with any default commands. They have to be created
 in python code modules and imported from there into the game. 
 
-The vast majority of scripts are always run 'on' [Objects Objects] affecting that object and maybe its surroundings or contents. Scripts unrelated to objects are called _Global_ scripts and could handle things like game-time, weather and other tickers. 
+Scripts may run directly 'on' [Objects Objects], affecting that object and maybe its surroundings or contents. An alternative way to affect many objects (rather than one script per object) is to create one Script and have it call all objects that "subscribe" to it at regular intervals (a _ticker_). Scripts not defined directly 'on' objects are called _Global_ scripts. 
 
 Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can 
 inherit all scripts from `game.gamesrc.scripts.basescript.Script`.
@@ -34,13 +34,23 @@ You can try out scripts an add them to objects by use of the `@script` command (
 }}}
 This should cause some random messages. The `/stop` switch will kill the script again. 
 
-In code, you add scripts to [Objects] and the script can then manipulate the object as desired. The script is added to the object's _script handler_, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
+In code, if you add scripts to [Objects] the script can then manipulate the object as desired. The script is added to the object's _script handler_, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
 {{{
-# adding a script to an existing object 'myobj'
-myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
+ # adding a script to an existing object 'myobj'
+ myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
+ # alternative way
+ from src.utils.create import create_script
+ create_script("game.gamesrc.scripts.myscripts.CoolScript", obj=myobj)
 }}}
-The `myobj.scripts.add()` method also takes an argument _key_ that allows you to name your script
-uniquely before adding it. This is not necessary, but is useful if you add many scripts of the same class and later plan to use `myobj.scripts.delete` to remove individual scripts.
+The creation method(s) takes an optional argument _key_ that allows you to name your script uniquely before adding it. This can be useful if you add many scripts of the same type and later plan to use `myobj.scripts.delete` to remove individual scripts.
+
+You can create global scripts with `src.utils.create.create_script()`. Just don't supply an object to store it on.
+{{{
+ # adding a global script
+ from src.utils.create import create_script
+ create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", key="economy", obj=None)
+}}}
+Assuming the Script `game.gamesrc.scripts.globals.MyGlobalEconomy` exists, this will create and start it as a global script.
 
 == Properties and functions defined on Scripts ==
 
@@ -111,12 +121,3 @@ Or, from in-game, use the `@script` command:
 {{{
  @script here = weather.Weather 
 }}}
-
-== Global scripts ==
-
-You can create scripts that are not attached to a given object - _Global_ scripts. You can create such a script with `src.utils.create.create_script()` by refrainnig from supplying an object to store it on. 
-{{{
-  from src.utils.create import create_script
-  create_script(globals.MyGlobalEconomy, key="economy", obj=None)
-}}}
-Assuming `game.gamesrc.scripts.global.MyGlobalEconomy` can be found, this will create and start it as a global script. 
