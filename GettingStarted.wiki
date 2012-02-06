@@ -176,7 +176,7 @@ source bin/activate
 }}}
 Next we get all the requirements with _pip_, which is included with virtualenv:
 {{{
-pip install django twisted pil mercurial
+pip install django twisted pil mercurial south
 }}} 
 (The difference from the normal install described earlier is that these installed packages are _only_ localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.)
 
