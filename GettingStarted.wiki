@@ -48,7 +48,7 @@ To download/update Evennia:
 Optional packages:
  * *South* (http://south.aeracode.org/)
   * Version 0.7+
-  * Optional. Used for database migrations. 
+  * Optional but recommended. Used for database migrations. 
  * *Apache2* (http://httpd.apache.org)
   * Optional. Most likely you'll not need to bother with this since Evennia runs its own threaded web server based on Twisted. Other equivalent web servers with a Python interpreter module can also be used.
 
