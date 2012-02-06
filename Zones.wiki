@@ -27,7 +27,7 @@ So say we (arbitrarily) divide our forest example into the zones `magicforest` a
  #magicforest|meadow
  #normalforest|meadow
 }}}
-The primary key of each will still be _Meadow_, and players will still see that name. We can also add any number of other Aliases to each meadow if we want. But we will also henceforth always be able to uniquely identify the right meadow by prepending its primary key name with `#zonename`.
+The primary key of each will still be _Meadow_, and players will still see that name. We can also add any number of other Aliases to each meadow if we want. But we will also henceforth always be able to uniquely identify the right meadow by prepending its primary key name with `#zonename|`.
 
 == Enforcing zones ==
 
