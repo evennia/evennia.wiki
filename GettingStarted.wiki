@@ -20,7 +20,7 @@ Evennia should now be running and you can connect to it by pointing a web browse
 
 Read on for more detailed instructions and configurations. 
 
-== Pre-Requesites ==
+== Prerequisites ==
 
 As far as operating systems go, any system with Python support should work.
  * Linux/Unix 
