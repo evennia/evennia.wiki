@@ -3,6 +3,8 @@
 
 This will help you download, install and start Evennia for the first time.
 
+_Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from downloading and updating Evennia itself you don't even need to have an internet connection. Of course you'll probably want to put your game online once it matures enough, but until then it works fine to develop and play around completely in the sanctity and isolation of your local machine._ 
+
 <wiki:toc max_depth="2" />
 
 
@@ -52,7 +54,6 @@ Optional packages:
  * *Apache2* (http://httpd.apache.org)
   * Optional. Most likely you'll not need to bother with this since Evennia runs its own threaded web server based on Twisted. Other equivalent web servers with a Python interpreter module can also be used.
 
-_Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from downloading/updating Evennia itself you don't even need to have an internet connection. Of course you'll probably want that as your game matures, but until then it works nicely to develop and play around completely in the sanctity and isolation of your local machine._ 
 
 ===Installing pre-requisites ===
 
