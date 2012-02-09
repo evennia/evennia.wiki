@@ -30,8 +30,8 @@ This page serves as a central nexus for useful information regarding coding usin
 
 == Programming Evennia ==
 
- * [CodingUtils Useful coding utilities]
  * [ExecutePythonCode Running and Testing Python code from inside the game]  
+ * [CodingUtils Useful coding utilities]
  * [UnitTesting Running and writing unit tests for Evennia]
  * [RemovingColour Removing Colour from your game - tutorial on redefining typeclass methods]
  * [CommandPrompt Adding a Command prompt]
