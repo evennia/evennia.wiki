@@ -50,7 +50,7 @@ To download/update Evennia:
 Optional packages:
  * *South* (http://south.aeracode.org/)
   * Version 0.7+
-  * Optional but highly recommended. Used for database migrations. 
+  * Optional, but highly recommended. Used for database migrations. 
  * *Apache2* (http://httpd.apache.org)
   * Optional. Most likely you'll not need to bother with this since Evennia runs its own threaded web server based on Twisted. Other equivalent web servers with a Python interpreter module can also be used.
 
@@ -61,7 +61,7 @@ Optional packages:
 
 *Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 {{{
- apt-get install python python-django python-twisted mercurial
+ apt-get install python python-django python-twisted mercurial python-django-south
 }}}
 Few distros actually keep the latest updated security updates (notably django and twisted) in their repos though. So it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get some or all of these instead:
 {{{
