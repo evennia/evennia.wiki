@@ -50,12 +50,14 @@ To download/update Evennia:
 Optional packages:
  * *South* (http://south.aeracode.org/)
   * Version 0.7+
-  * Optional but recommended. Used for database migrations. 
+  * Optional but highly recommended. Used for database migrations. 
  * *Apache2* (http://httpd.apache.org)
   * Optional. Most likely you'll not need to bother with this since Evennia runs its own threaded web server based on Twisted. Other equivalent web servers with a Python interpreter module can also be used.
 
 
 ===Installing pre-requisites ===
+
+*All platforms* can set up an easy _virtual Python environment_ and install Evennia to that. All you need pre-installed is Python. Using a virtual environment has no performance drawbacks and might also help if you have trouble getting all dependencies through the "normal" means for your system. Setup is described in detail [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here].
 
 *Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 {{{
@@ -63,18 +65,15 @@ Optional packages:
 }}}
 Few distros actually keep the latest updated security updates (notably django and twisted) in their repos though. So it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get some or all of these instead:
 {{{
- easy_install django twisted pil mercurial
+ easy_install django twisted pil mercurial south
 }}}
 {{{
- pip install django twisted pil mercurial
+ pip install django twisted pil mercurial south
 }}}
 *Windows* users may choose to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
 {{{
- pypm install Django Twisted PIL Mercurial
+ pypm install Django Twisted PIL Mercurial South
 }}}
-Another simple alternative (for all platforms) is to set up a _virtual Python environment_ and install to that - in that case you can even experiment with different library versions without affecting your main system configuration. This is covered [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here].
-
-
 Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. 
 
 
@@ -156,23 +155,33 @@ You should see migrations being applied, and should be left with an updated DB s
 
 = Optional: A separate installation environment with virtualenv =
 
-Apart from installing the packages and versions as above, you can also set up a very fast self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
+Apart from installing the packages and versions as above, you can also set up a very easy self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. If you are unsure how to get it, just grab the `virtualenv.py` file from that page and run it directly in the terminal with `python virtualenv.py`.   
+
+Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux/Unix and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
 This is an example for setting up Evennia in an isolated new folder _mudenv_:
 {{{
 python virtualenv mudenv --no-site-packages
+}}}
+Or, if you grabbed `virtualenv.py` and is running it directly:
+{{{
+python virtualenv.py mudenv --no-site-packages
+}}} 
+Followed by 
+{{{
 cd mudenv
 }}}
 Now we should be in our new directory _mudenv_. Next we activate the virtual environment in here. 
 {{{
-# for Linux:
+# for Linux/Unix:
 source bin/activate
 # for Windows:
 <path_to_this_place>\bin\activate.bat
 }}}
+The virtual environment within our _mudenv_ folder is now active. 
 Next we get all the requirements with _pip_, which is included with virtualenv:
 {{{
 pip install django twisted pil mercurial south
 }}} 
-(The difference from the normal install described earlier is that these installed packages are _only_ localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.)
+The difference from the normal install described earlier is that these installed packages are _only_ localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
 
-You can now refer to *Step 1* above and continue on from there to install Evennia into _mudenv_. In the future, just go into the folder and activate it to make this separate virtual environment available to Evennia. 
+You can now refer to *Step 1* above and continue on from there to install Evennia into _mudenv_. In the future, just go into the folder and activate it before starting or working with Evennia.
