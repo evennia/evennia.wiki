@@ -57,7 +57,7 @@ Beyond the properties Evennia always assigns to the command at runtime (listed a
  * `aliases` (optional) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
  * `locks`  - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone. 
  * `help_category` (optional) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
- * `save_next` (optional). This defaults to `False`. If `True`, this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command called by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage. 
+ * `save_for_next` (optional). This defaults to `False`. If `True`, this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command called by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage. 
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
 
