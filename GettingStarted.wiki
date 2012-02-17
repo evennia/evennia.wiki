@@ -70,10 +70,12 @@ Few distros actually keep the latest updated security updates (notably django an
 {{{
  pip install django twisted pil mercurial south
 }}}
-*Windows* users may choose to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows: 
+*Windows* users may choose to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows since that platform is otherwise missing many of the background developer systems that Linux users take for granted. After installing !ActivePython you may need to open a new DOS window to make this new command available on the command line: 
 {{{
  pypm install Django Twisted PIL Mercurial South
 }}}
+This installs everything you need in one go. 
+
 Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. 
 
 
