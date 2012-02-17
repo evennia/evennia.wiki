@@ -76,8 +76,7 @@ Few distros actually keep the latest updated security updates (notably django an
 }}}
 This installs everything you need in one go. 
 
-Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn - most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute some python install scripts. 
-
+Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (usually it's not harder than running `python setup.py install` from the downloaded package's folder). 
 
 == Step 1: Obtaining the Server ==
 
