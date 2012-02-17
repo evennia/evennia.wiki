@@ -177,7 +177,7 @@ Now we should be in our new directory _mudenv_. Next we activate the virtual env
 # for Linux/Unix:
 source bin/activate
 # for Windows:
-<path_to_this_place>\bin\activate.bat
+<path_to_this_place>\Scripts\activate.bat
 }}}
 The virtual environment within our _mudenv_ folder is now active. 
 Next we get all the requirements with _pip_, which is included with virtualenv:
