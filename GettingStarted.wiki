@@ -70,6 +70,9 @@ Few distros actually keep the latest updated security updates (notably django an
 {{{
  pip install django twisted pil mercurial south
 }}}
+
+*Mac* users should be able to get most dependencies through `easy_install` or `pip` like Linux users do. There are however reports that you might need to get the [https://developer.apple.com/xcode/ Xcode] development system to install the packages that requites extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups. 
+
 *Windows* users may choose to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows since that platform is otherwise missing many of the background developer systems that Linux users take for granted. After installing !ActivePython you may need to open a new DOS window to make this new command available on the command line: 
 {{{
  pypm install Django Twisted PIL Mercurial South
