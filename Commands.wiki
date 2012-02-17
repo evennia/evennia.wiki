@@ -450,4 +450,4 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 
 The return value of `Command.func()` _is_ safely passed on should one have some very specific use case in mind. So one could in principle do `value = obj.execute_cmd(cmdname)`. Evennia does not use this functionality at all by default (all default commands simply returns `None`) and it's probably not relevant to any but the most advanced/exotic designs (one might use it to create a "nested" command structure for example).
 
-The `save_next` class variable can be used to implement state-persistent commands since it allows commands to be "remembered" by the following command. 
+The `save_for_next` class variable can be used to implement state-persistent commands. For example it can make a command operate on "it", where it is determined by what the previous command operated on.
