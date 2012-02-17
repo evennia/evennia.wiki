@@ -33,8 +33,7 @@ If you run into problems, or have success running Evennia on another platform, p
 
 You'll need the following packages and minimum versions in order to run Evennia:
  * *Python* (http://www.python.org)
-  * Version 2.5+. Obs- Python3.x is not supported yet.
-  * The default database system SQLite3 only comes as part of Python2.5 and later. 
+  * Version 2.5+. Obs- Python3.x is not supported.
   * Windows users are recommended to use !ActivePython (http://www.activestate.com/activepython/downloads)
  * *Twisted* (http://twistedmatrix.com) 
   * Version 10.0+
