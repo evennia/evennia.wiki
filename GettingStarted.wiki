@@ -120,7 +120,7 @@ If you installed `South` for database schema migrations, you will then need to d
 {{{
  python manage.py migrate
 }}}
-This will migrate the server to the latest version. If you don't use `South`, migrations will not be used and your server will already be at the latest version (but your existing database might have to be manually edited to match future server changes). 
+This will migrate the server to the latest version. If you don't use `South`, migrations will not be used and your server will already be at the latest version (but your existing database might have to be manually edited to match eventual future schema changes that we do). 
 
 == Step 3: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` like this:
