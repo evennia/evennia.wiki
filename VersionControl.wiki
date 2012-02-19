@@ -115,7 +115,9 @@ The same procedure works also if you are sharing code with other devs using Even
 
 Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
-The easiest way to share your work with a limited number of people is to use mercurial's own simple webserver:
+An online hosting provider offering private repositories is probably your best bet. For example, if all your contributors are registered on [https://bitbucket.org/ BitBucket], that service offers free "private" repositories that you could use for this.
+
+An alternative simple way to share your work with a limited number of people is to use mercurial's own simple webserver and let them connect directly to your machine:
 {{{
  cd evennia-mygame
  hg serve -p 8500
@@ -130,5 +132,4 @@ and pull if they like what they see:
 }}}
 See [http://mercurial.selenic.com/wiki/hgserve here] for more information on using `hg serve`. 
 
-Mercurial's in-built webserver is _very_ simplistic and not particularly robust. It only allows one connection at a time, lacks authorization and doesn't even allow your collaborators to `push` data to you (there is nothing stopping them to set up a server of their own so you can pull from them though). An online hosting provider offering private repositories is probably your best bet. For example, if all your contributors are registered on [https://bitbucket.org/ BitBucket], that service offers one free "private" repository per account that you could use for this. 
- 
+Mercurial's in-built webserver is _very_ simplistic and not particularly robust. It only allows one connection at a time, lacks authorization and doesn't even allow your collaborators to `push` data to you (there is nothing stopping them to set up a server of their own so you can pull from them though). 
