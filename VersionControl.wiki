@@ -97,11 +97,13 @@ You will now have a new folder `my-evennia-clone`. This works like any other mer
 You can create any number of online repos to use for various purposes. For example, say you want to contribute to Evennia by fixing bugs. You'd first create an online clone named (say) `my-evennia-fixes`. You pull that into a local repo named the same. When working with this, you first make sure to update it to the latest official Evennia version: 
 {{{
  cd evennia-main
- hg pull    
+ hg pull 
+ hg update    
  cd ../my-evennia-fixes
  hg pull ../evennia-main
+ hg update 
 }}}
-Now you fix things in `my-evennia-fixes`. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. Finally you push all the committed changes to your online clone so everyone can see: 
+Now you fix things in `my-evennia-fixes` before committing your changes. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. Finally you push all the committed changes to your online clone so everyone can see: 
 {{{
  hg push
 }}}
