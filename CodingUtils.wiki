@@ -8,11 +8,13 @@ Evennia comes with many utilities to help with common coding tasks. Some of thes
 
 == Search ==
 
-A common thing to do is to search for objects. The most common time one needs to do this is inside a command body. There it's easiest to use the `search` method defined on all objects: 
+A common thing to do is to search for objects. The most common time one needs to do this is inside a command body. There it's easiest to use the `search` method defined on all objects. This will search for objects in the same location and inside the caller: 
 {{{
  obj = self.caller.search(objname)
 }}}
-You will find multiple examples of this in the default command set. If you need to search for objects in a code module you can use the `utils.search` module instead: 
+Give the keyword `global_search=True` to extend search to encompass entire database. Also aliases with be matched by this search. You will find multiple examples of this functionality in the default command set. 
+
+If you need to search for objects in a code module you can use the `utils.search` module instead: 
 {{{
  from src.utils import search
  obj = search.object(objname)
