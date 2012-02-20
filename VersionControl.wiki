@@ -15,7 +15,7 @@ Note: This is only one suggested way to use Mercurial by using separate local cl
 First, identify to mercurial by creating a new file `.hgrc` in your home directory and put the following content in it: 
 {{{
 [ui]
-username = Myaname <myemail@mail.com>
+username = MyName <myemail@mail.com>
 }}}
 You can put a nickname here too if you want. This is just so the system knows how to credit new revisions.
 
