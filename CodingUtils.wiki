@@ -104,8 +104,8 @@ Normally you do the dedent in the display code (this is the way the help system 
 
 === time_format() ==
 
-This function takes a number of seconds as input and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something i. It converts to four different styles of output using the _style_ keyword: 
- * style 0 - `5d:45m:12s` (standard colon output
+This function takes a number of seconds as input and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something is. It converts to four different styles of output using the _style_ keyword: 
+ * style 0 - `5d:45m:12s` (standard colon output)
  * style 1 - `5d` (shows only the longest time unit)
  * style 2 - `5 days, 45 minutes` (full format, ignores seconds)
  * style 3 - `5 days, 45 minutes, 12 seconds` (full format, with seconds)
@@ -127,13 +127,20 @@ for i in range(3):
     cols[0].append(i)
     cols[1].append(i+1)
     cols[2].append(i+2)
-# format the table (this is a list of strings, one per line)
-ftable = format_table(cols, extra_space=1)
-for i, line in enumerate(ftable):
-    if i == 0: # make header bright white
-        print "{w" + line + "{x"
+# format the table (returns list with rows)
+ftable = format_table(cols, extra_space=3)
+# print the rows, making header bright white
+for irow, row in enumerate(ftable):
+    if irow == 0: # header
+        print "{w%s{x" % row
     else:
-        print line 
+        print row
+# Output (no colors shown):
+#
+# num   x   y
+#   1   2   3
+#   2   3   4
+#   3   4   5 
+#
 }}}
 Note that you cannot add colour codes to the input to `format_table` - these would mess up the width of each column. Instead you can add this to the output when printing. 
-
