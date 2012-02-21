@@ -21,7 +21,7 @@ The most elegant way to contribute code to Evennia is to use Mercurial to create
  # Choose your repo and you will find it has its own Checkout page. Use the command shown there to get a local copy of your clone to your computer. 
 
 Once you have an online clone and a local copy of it:
- # Code away on your computer, fixing bugs or whatnot (you can be offline for this). Commit your code to your local clone as you work, as often as you like.
+ # Code away on your computer, fixing bugs or whatnot (you can be offline for this). Commit your code to your local clone as you work, as often as you like. There are some suggestions for setting up a sane local work environment with Mercurial [http://code.google.com/p/evennia/wiki/VersionControl here].
  # When you have something you feel is worthwhile (or just want to ask people's opinions or make an online backup), _push_ your local code up to your online repository with Mercurial. 
  # Let people know what you did - talk and discuss. If you think your changes should be merged into main Evennia (maybe you have made bugfixes, added new features etc), make a new [http://code.google.com/p/evennia/issues/list Issue] using the "Merge Request" template. Try to separate features with different commits, so it's possible to pick individual features.  
  
