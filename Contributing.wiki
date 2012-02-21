@@ -6,7 +6,7 @@ Wanna help out? Great! Here's how.
 
 == Contributing with Documentation ==
 
-Evennia depends heavily on good documentation and we are always looking for extra eyes and hands to improve it. Even small things such as fixing typos is a great help. To edit the wiki yourself you need contributor access. Otherwise, it goes a long way just pointing out wiki errors so devs can fix them.
+Evennia depends heavily on good documentation and we are always looking for extra eyes and hands to improve it. Even small things such as fixing typos is a great help. To edit the wiki yourself you need contributor access. Otherwise, it goes a long way just pointing out wiki errors so devs can fix them. You can also commit wiki changes over Mercurial, as described [Contributing#Contibuting_to_wiki_through_clone below].
 
 == Contributing with Code through a clone repository ==
 
@@ -26,6 +26,10 @@ Once you have an online clone and a local copy of it:
  # Let people know what you did - talk and discuss. If you think your changes should be merged into main Evennia (maybe you have made bugfixes, added new features etc), make a new [http://code.google.com/p/evennia/issues/list Issue] using the "Merge Request" template. Try to separate features with different commits, so it's possible to pick individual features.  
  
 From your online repo, Evennia devs can then, assuming the change is deemed good, pick and merge your work into Evennia proper.
+
+== Contributing to wiki through clone ==
+
+If you plan to do a lot of documentation additions, it's probably easiest to ask for contributor status so you can edit from the web interface. The wiki is however also a mercurial repository in its own right, consisting of text files using wiki formatting. Go to the wiki-repo's checkout [http://code.google.com/p/evennia/source/checkout?repo=wiki here]. From this page, choose to create your own clone repository of the wiki and continue as you did in the previous section). 
 
 == Contributing with Patches ==
 
