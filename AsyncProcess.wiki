@@ -76,7 +76,9 @@ That's it - from here on we can forget about `long_running_function` and go on w
 
 == Assorted notes ==
 
-Be careful with choosing when to use asynchronous calls. It is mainly useful for large administration operations that has no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to potentially invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
+Note that the `run_async` will try to launch a separate thread behind the scenes. Some databases, notably our default database SQLite3, does _not_ allow concurrent read/writes. So if you do a lot of database access (like saving to an Attribute) in your function, your code might actually run _slower_ using this functionality if you are not careful. Extensive real-world testing is your friend here.  
+
+Overall, be careful with choosing when to use asynchronous calls. It is mainly useful for large administration operations that has no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to potentially invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
 
 The very first synchronous example above is not _really_ correct in the case of Twisted, which is inherently an asynchronous server. Notably you might find that you will _not_ see the first `before call ...` text being printed out right away. Instead all texts could end up being delayed until after the long-running process finishes. So all commands will retain their relative order as expected, but they may appear with delays or in groups. 
 
