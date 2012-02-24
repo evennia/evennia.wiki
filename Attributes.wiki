@@ -53,6 +53,8 @@ This looks like any normal Python assignment, but calls `db` behind the scenes f
 
 Note however that this form stands the chance of overloading already existing properties on typeclasses and their database objects. `rose.msg()` is for example an already defined method for sending messages. Doing `rose.msg = "Ouch"` will overload the method with a string and will create all sorts of trouble down the road (the engine uses `msg()` a lot to send text to you). Using `rose.db.msg = "Ouch"` will always do what you expect and is usually the safer bet. And it also makes it visually clear at all times when you are saving to the database and not.  
 
+Another drawback of this shorter form is that it will handle a non-found Attribute as it would any non-found property on the object. The `db` operator will instead return `None` if no matching Attribute is found. So if an object has no attribute (or property) named `test`, doing `obj.test` will raise an `AttributeException` error, whereas `obj.db.test` will return `None`.
+
 == Persistent vs non-persistent ==
 
 So _persistent_ data means that your data will survive a server reboot, whereas with _non-persistent_ data it will not ...
