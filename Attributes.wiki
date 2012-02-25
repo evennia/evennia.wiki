@@ -105,6 +105,12 @@ bad.dbobj = myobj
 obj.db.test8 = bad # this will likely lead to a traceback
 }}}
 
+==Retrieving Mutable objects ==
+
+A side effect of the way Evennia stores Attributes is that Python Lists and Dictionaries (only )are handled by custom objects called !PackedLists and !PackedDicts. These have the special property that they save to the database whenever new data gets assigned to them. This allows you to do things like self.db.mylist[4] = val without having to extract the mylist Attribute into a temporary variable first.
+
+There is however an important thing to remember. If you retrieve this data into another variable, e.g. `mylist2 = obj.db.mylist`, your new variable will _still_ be a PackedList, and if you assign things to it, it will save to the database! To "disconnect" it from the database system, you need to convert it to a normal list with mylist2 = list(mylist2). 
+ 
 ==Notes==
 
 There are several other ways to assign Attributes to be found on the typeclassed objects, all being more 'low-level' underpinnings to `db`/`ndb`. Read their descriptions in the respective modules.
