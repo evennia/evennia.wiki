@@ -37,11 +37,11 @@ Even if you won't code anything yourself, as a designer you need to at least und
 
 During Coding you look back at the things you wanted during the *Planning* phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix.
 
-== Test-Building ==
+== "Tech Demo" Building ==
 
-This means building singular in-game examples to test out that your code works as it should. It should be done gradually together with the *Coding* step until you have a fully functioning (if not guaranteed bug-free) miniature tech demo that shows all the features you want in the first release of your game. There does not need to be any game play or even a theme to your tests. The more testing you do on a small scale, the less headaches you will have in the next phase. 
+This means building singular in-game examples to test out that your code works as it should. It should be done gradually together with the *Coding* step until you have a fully functioning (if not guaranteed bug-free) miniature tech demo that shows all the features you want in the first release of your game. There does not need to be any game play or even a theme to your tests, but the more testing you do on a small scale, the less headaches you will have in the next phase. 
 
-== Building == 
+== World Building == 
 
 This is the act of populating the database with a larger, thematic world. At this point the "game" bit (Coding + Testing) should be more or less complete, at least to the level of your initial game. Building defines the game to a very large extent and often involves non-coders. You don't have to complete your entire world in one go here - just enough to make the game less of a tech demo and more of an actual game where the intended game play can be tested. 
 
