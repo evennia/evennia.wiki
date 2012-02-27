@@ -44,6 +44,6 @@ This page serves as a central nexus for useful information regarding coding usin
 
 ==  Work in Progress - Developer brainstorms and whitepages == 
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
- * [WorkshopDefaultGame Basic game system implementation]
- * [Workshop Rtclient protocol]
- * [EvenniaDevel Summary of changes] of latest version vs old Evennia (pre aug2010)
+ * [WorkshopDefaultGame Basic game system implementation] (inactive)
+ * [Workshop Rtclient protocol] (deprecated)
+ * [EvenniaDevel Summary of changes] of latest version vs old Evennia (implemented in aug2010)
