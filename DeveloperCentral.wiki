@@ -38,7 +38,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [AsyncProcess Running processes asynchronously]
 
 == Game implementation hints ==
- 
+ * [GamePlanning Planning your game]
  * [Zones Creating a Zoning system]
  * [CommandCooldown Implementing cooldowns for commands] 
 
