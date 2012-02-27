@@ -25,23 +25,24 @@ A good start is to begin by planning out the basic primitives of the game and wh
  * *Systems* - These are features that just exist in your game, sometimes without being represented by an in-game object. For a role playing game, you need to define chances of success ("rolls") for example. Will weather that be random in every room or should it follow some sort of realistic pattern over all rooms? Do you have an economy - if so, how is that supposed to work? If magic is dependent on the position of the planets, the planets must change with time. What about spreading rumors? Mail boxes? Bulletin boards? It's easy to go overboard here. Remember to stick with just the minimum Systems necessary for your first release. 
  * *Characters* - to do all those things with the rooms, objects and systems in the game, what will the Characters need to have? What skill will decide if they can "hide" in a room? Wield a chair as a weapon? How to tell how much they can carry or which objects they can smash? Can they gain experience and how? How about skills, classes, attributes? 
 
-A MUD's a lot more involved than you would think and these things hang together in a complex web. It can easily become overwhelming and it's tempting to want _all_ functionality right out of the door. Try to identify the basic things that "make" your game and focus on them for the first release. Keep future expansions in mind but limit yourself. 
+A MUD's a lot more involved than you would think and these things hang together in a complex web. It can easily become overwhelming and it's tempting to want _all_ functionality right out of the door. Try to identify the basic things that "make" your game and focus on them for the first release. Make a list. Keep future expansions in mind but limit yourself. 
 
 ==Coding ==
 
 This is the actual work of creating the "game" part of your game. Many "game-designer" types tend to gloss over this bit and jump directly to *Building*. Vice-versa, many "game-coder" types tend to jump directly to this part without doing the *Planning* first. Neither is good and _will_ lead to you having to redo all your work at least once, probably more.
 
-Evennia's [DeveloperCentral Developer Central] is focused on how to code your game. Evennia tries hard to make this part easy for you, but there is no way around the fact that if you want anything but a very basic Talker-type game you _will_ have to bite the bullet and code it (or find a coder willing to do it for you). You need to at least understand the basic paradigms if Evennia, such as objects, commands and scripts. 
+Evennia's [DeveloperCentral Developer Central] is focused on how to code your game. Evennia tries hard to make this part easy for you, but there is no way around the fact that if you want anything but a very basic Talker-type game you _will_ have to bite the bullet and code it (or find a coder willing to do it for you). 
+Even if you won't code anything yourself, as a designer you need to at least understand the basic paradigms of Evennia, such as objects, commands and scripts and how they hang together. We recommend you go through the [TutorialWorldIntroduction Tutorial World] in detail (as well as skimming its code) to get at least a feel for what is involved behind the scenes.
 
-During Coding you look back at the things you wanted during the *Planning* phase. Consider how to implement them and possibly update your plans if you find things easier/harder than you thought. The two phases can very well be closely related.
+During Coding you look back at the things you wanted during the *Planning* phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix.
 
 == Test-Building ==
 
-This means building some small in-game examples to test out that your Code works as it should. It should be done iterably together with *Coding* until you have a fully functioning miniature world that shows all the features you want the first release of your game to have. See the [TutorialWorldIntroduction Tutorial World] for an example. The more testing you do on a small scale, the less headaches you will have in the next phase. 
+This means building singular in-game examples to test out that your code works as it should. It should be done gradually together with the *Coding* step until you have a fully functioning (if not guaranteed bug-free) miniature tech demo that shows all the features you want in the first release of your game. There does not need to be game play or even theme to your test. The more testing you do on a small scale, the less headaches you will have in the next phase. 
 
 == Building == 
 
-This is the act of populating the database with a larger world. At this point the "game" bit (Coding + Testing) should be more or less complete, at least to the level of your initial game. Building defines the game to a very large extent and often involves non-coders. You don't have to complete your entire world in one go here - just enough to make the game less of a demo and more of an actual game. 
+This is the act of populating the database with a larger, thematic world. At this point the "game" bit (Coding + Testing) should be more or less complete, at least to the level of your initial game. Building defines the game to a very large extent and often involves non-coders. You don't have to complete your entire world in one go here - just enough to make the game less of a tech demo and more of an actual game where the intended game play can be tested. 
 
 ==Alpha Release==
 
