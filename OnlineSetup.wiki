@@ -70,4 +70,4 @@ If you don't have root access in a virtual machine (but just a normal user-shell
 
 To find commercial solutions, just scour the web for shell access/VPS in your region. One user has for example reported some success with [http://www.webfaction.com/ Webfaction]. 
 
-There is also a free hosting offer especially aimed at MUDs [http://zeno.biyg.org/portal.php here]. An account and some activity at http:www.mudbytes.net is required (that's a good place to join anyway if you are interested in MUDs). On this mud-specific server you can reserve ports to use as well. From that page it's however unclear which resources are available (only gcc is listed), so one probably needs to use a virtualenv setup. 
+There is also a free hosting offer especially aimed at MUDs [http://zeno.biyg.org/portal.php here]. An account and some activity at [http://www.mudbytes.net MUDbytes] is required (that's a good forum to join anyway if you are interested in MUDs). On this mud-specific server you can reserve ports to use as well. From that page it's however unclear which resources are available (only gcc is listed), so one probably needs to use a virtualenv setup. 
