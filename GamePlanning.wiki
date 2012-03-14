@@ -50,7 +50,7 @@ So, at this point the "game" bit (Coding + Testing) should be more or less compl
 
 ==Alpha Release==
 
-As mentioned, don't hold onto your world more than necessary. Get it out there (with a huge _Alpha_ flag) and let people try it. [OnlineSetup Here] are quick instructions for making your game visible online. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there _will_ be bugs, there is no way around it). 
+As mentioned, don't hold onto your world more than necessary. Get it out there (with a huge _Alpha_ flag) and let people try it. Call upon people to try everything - they are likely to find ways to break your code that you never could have imagined on your own. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there _will_ be bugs, there is no way around it). [OnlineSetup Here] are quick instructions for making your game visible online. 
 
 ==Beta Release/Perpetual Beta==
 
