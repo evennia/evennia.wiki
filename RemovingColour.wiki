@@ -58,7 +58,10 @@ Above we create a custom version of the `msg()` method that cleans all ansi char
 
 Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
 
-There we go! Just flip the attribute `config_colour` to False and your users will not see any colour.
+There we go! Just flip the attribute `config_colour` to False and your users will not see any colour. As superuser (assuming you use the Typeclass `ColourableCharacter`) you can test this with the `@py` command: 
+{{{
+ @py self.db.config_colour = False
+}}}
 
 ==Custom colour config command ==
 
