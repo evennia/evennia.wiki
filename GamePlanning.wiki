@@ -3,27 +3,26 @@
 = Introduction =
 
 So you have Evennia up and running. You have a great game idea in mind. Now it's time to start cracking! 
-But where to start? Here are some ideas for a workflow. Note that the suggestions on this page are just that - suggestions. Also, they are primarily aimed at a lone hobby designer or a small team developing a game on their free time. 
+But where to start? Here are some ideas for a workflow. Note that the suggestions on this page are just that - suggestions. Also, they are primarily aimed at a lone hobby designer or a small team developing a game on their free time.
 
 <wiki:toc max_depth="3" />
 
 =Phases of Evennia game development=
 
-Below are some minimal steps for getting the first version of a new game world going with players. In practice they will most often mix together in various ways. 
+Below are some minimal steps for getting the first version of a new game world going with players. In practice the steps will most often mix together in various ways, but it makes sense to try to think of them as separate. 
 
-Remember that _99.99% of all great game ideas never leads to a game_. So your first, all overshadowing, goal is to beat those statistics and get _something_ out the door! Even if it's a scaled-down version of your dream game, lacking many "must-have" features! It's better to get it out there and expand on it later than to code in isolation forever until you burn out, loose interest or your hard drive crashes. 
+Remember that _99.99% of all great game ideas never leads to a game_. So your first, all overshadowing, goal is to beat those statistics and get _something_ out the door! _Even_ if it's a scaled-down version of your dream game, lacking many "must-have" features! It's better to get it out there and expand on it later than to code in isolation forever until you burn out, loose interest or your hard drive crashes. 
 
 Like is common with online games, getting a game out the door does not mean you are going to be "finished" with the game - most MUDs add features gradually over the course of years - it's often part of the fun!
 
 ==Planning==
 
-This is what you do before having coded a single line or built a single room. Many prospective game developers are very good at _parts_ of this process, namely in defining what their world is "about": The theme, the world concept, cool monsters and so on. This is important and something critical to the appeal of your game. 
-It's however not enough in order to actually make the game a reality. To do that you must have an idea of how to map those great ideas onto Evennia.
+This is what you do before having coded a single line or built a single room. Many prospective game developers are very good at _parts_ of this process, namely in defining what their world is "about": The theme, the world concept, cool monsters and so on. This is by all means important - yes critical to the appeal of your game. But it's unfortunately not enough to make your game a reality. To do that you must have an idea of how to actually map those great ideas onto Evennia.
 
 A good start is to begin by planning out the basic primitives of the game and what they need to be able to do. 
- * *Rooms* - consider the most basic room in your game. What should Players be able to do with it? Is a simple description enough? Can it be dark (description changed/hidden)? Should it have smells, sounds? Weather? Different terrain? How are those to be conveyed? Are there special "magic" rooms that does things to people entering? Can a person hide in the room? Should all rooms have the ability to be this complex or should there be different types of rooms? 
- * *Objects* - consider the most basic object (non-character) in your game. What should a Player be able to do with it? Smash it? If so, will it need some measure of its health? Does it have weight or volume (so you cannot carry an infinite amount of them)? How do you handle multiple identical objects? Try to give rough classifications. Is a weapon a different type of object or are you supposed to be able to fight with a chair as well? What about NPCs/mobs? 
- * *Systems* - These are features that just exist in your game, sometimes without being represented by an in-game object. For a role playing game, you need to define chances of success ("rolls") for example. Will weather that be random in every room or should it follow some sort of realistic pattern over all rooms? Do you have an economy - if so, how is that supposed to work? If magic is dependent on the position of the planets, the planets must change with time. What about spreading rumors? Mail boxes? Bulletin boards? It's easy to go overboard here. Remember to stick with just the minimum Systems necessary for your first release. 
+ * *Rooms* - consider the most basic room in your game. How big is it What should Players be able to do with it? Is a simple description enough? Can it be dark (description changed/hidden)? Should it have smells, sounds? Weather? Different terrain? How are those to be conveyed? Are there special "magic" rooms that does things to people entering? Can a person hide in the room? Should all rooms have the ability to be this complex or should there be different types of rooms? Evennia allows you to change the very concept of rooms should you be very ambitious, but is that a road you really want to go down for your project?
+ * *Objects* - consider the most basic (non-player-controlled) object in your game. What should a Player be able to do with it? Smash it? If so, will it need some measure of its health? Does it have weight or volume (so you cannot carry an infinite amount of them)? How do you handle multiple identical objects? Try to give rough classifications. Is a weapon a different type of object or are you supposed to be able to fight with a chair as well? What about NPCs/mobs, should they have some sort of AI? 
+ * *Systems* - These are the behind-the-scenes features that exist in your game, often without being represented by a specific in-game object. For a role playing game, you need to define chances of success ("rolls") for example. Will weather that be random in every room or should it follow some sort of realistic pattern over all rooms? Do you have an game-wide economy - if so, how is that supposed to work? If magic is dependent on the position of the planets, the planets must change with time. What about spreading rumors? Mail boxes? Bulletin boards? It's easy to go overboard here. Remember to stick with just the minimum Systems necessary for your first release. 
  * *Characters* - to do all those things with the rooms, objects and systems in the game, what will the Characters need to have? What skill will decide if they can "hide" in a room? Wield a chair as a weapon? How to tell how much they can carry or which objects they can smash? Can they gain experience and how? How about skills, classes, attributes? 
 
 A MUD's a lot more involved than you would think and these things hang together in a complex web. It can easily become overwhelming and it's tempting to want _all_ functionality right out of the door. Try to identify the basic things that "make" your game and focus on them for the first release. Make a list. Keep future expansions in mind but limit yourself. 
@@ -35,19 +34,23 @@ This is the actual work of creating the "game" part of your game. Many "game-des
 Evennia's [DeveloperCentral Developer Central] is focused on how to perform this bit of the development. Evennia tries hard to make this part easier for you, but there is no way around the fact that if you want anything but a very basic Talker-type game you _will_ have to bite the bullet and code your game (or find a coder willing to do it for you). 
 Even if you won't code anything yourself, as a designer you need to at least understand the basic paradigms of Evennia, such as objects, commands and scripts and how they hang together. We recommend you go through the [TutorialWorldIntroduction Tutorial World] in detail (as well as skimming its code) to get at least a feel for what is involved behind the scenes.
 
-During Coding you look back at the things you wanted during the *Planning* phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix.
+During Coding you look back at the things you wanted during the *Planning* phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix. [VersionControl Here] are some hints for setting up a sane coding environment. 
 
 == "Tech Demo" Building ==
 
-This means building singular in-game examples to test out that your code works as it should. It should be done gradually together with the *Coding* step until you have a fully functioning (if not guaranteed bug-free) miniature tech demo that shows all the features you want in the first release of your game. There does not need to be any game play or even a theme to your tests, but the more testing you do on a small scale, the less headaches you will have in the next phase. 
+This step might seem obvious to experienced coders, but it cannot be emphasized enough that you should test things on a smaller scale before jumping into putting your untested code into a large game-world. The earlier you test, the easier and cheaper will it be to fix bugs and ever rework things that didn't work the way you thought they would.
+
+This means building singular in-game examples. It could be one room and object of each type, a small series of rooms for testing how mobs move around and so on. In short, a test-bed for your growing code. It should be done gradually together with the *Coding* step until you have a fully functioning (if not guaranteed bug-free) miniature tech demo that shows all the features you want in the first release of your game. There does not need to be any game play or even a theme to your tests, but the more testing you do on this small scale, the less headaches you will have in the next phase. 
 
 == World Building == 
 
-This is the act of populating the database with a larger, thematic world. At this point the "game" bit (Coding + Testing) should be more or less complete, at least to the level of your initial game. Building defines the game to a very large extent and often involves non-coders. You don't have to complete your entire world in one go here - just enough to make the game less of a tech demo and more of an actual game where the intended game play can be tested. 
+This is the act of populating the database with a larger, thematic world. Too many would-be developers jump to this stage too soon and then have to go back and rework things on already existing objects. Evennia's typeclass system does allow you to edit the properties of existing objects, but some hooks are only called at object creation, and you are in for a lot of unnecessary work if you build a lot of stuff without having the underlying systems in place. 
+
+So, at this point the "game" bit (Coding + Testing) should be more or less complete, at least to the level of your initial game. Building defines the game to a very large extent and often involves non-coders. You don't have to complete your entire world in one go here - just enough to make the game less of a tech demo and more of an actual game where the intended game play can be tested. 
 
 ==Alpha Release==
 
-As mentioned, don't hold onto your world more than necessary. Get it out there (with a huge _Alpha_ flag) and let people try it. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there _will_ be bugs, there is no way around it). 
+As mentioned, don't hold onto your world more than necessary. Get it out there (with a huge _Alpha_ flag) and let people try it. [OnlineSetup Here] are quick instructions for making your game visible online. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there _will_ be bugs, there is no way around it). 
 
 ==Beta Release/Perpetual Beta==
 
