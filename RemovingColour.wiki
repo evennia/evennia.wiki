@@ -33,7 +33,7 @@ Above we set a simple config value as an [Attributes attribute].
 
 Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect _new_ characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (try on a secondary character first though, to test that everything works - you don't want to render your root user unusable!).
 {{{
- @typeclass/reset/force mycharacter.ColourableCharacter
+ @typeclass/reset/force Bob = mycharacter.ColourableCharacter
 }}}
 The `/reset` switch clears all attributes and properties back to the default for the new typeclass and forces the object to re-run all its creation hooks (important in this case). `/force` might be needed if you edit the typeclass and want to update the object despite the actual typeclass name not having changed. 
 
