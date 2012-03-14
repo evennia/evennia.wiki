@@ -32,7 +32,7 @@ With this example, substitutions will only be done specifically for commands exp
 }}}
 becomes equivalent to "`look The red sports car`".
 {{{
- nick/players tom = TommyBoy
+ nick/players tom = Thomas Johnsson
 }}}
 This is useful for commands searching for players explicitly:
 {{{
