@@ -12,7 +12,7 @@ There are three main game 'entities' in Evennia that are what we call _typeclass
 
 ... and that's basically all you _really_ need to know about how typeclasses work behind the scenes. 
 
-To work with them you should however know that Objects, Scripts and Players all inherit a lot of helper methods from the typeclass system, properties you can _always_ expect a typeclassed entity to have. In addition to these, each of the three sub types also offer a host of help methods and properties you can use. The database handling is hidden, but it means that typeclasses do some special things with their in-built class methods that you shouldn't edit.
+To _work_ with them you should however know that Objects, Scripts and Players all inherit a lot of helper methods from the typeclass system, properties you can _always_ expect a typeclassed entity to have. In addition to these, each of the three sub types also offer a host of additional, subtype-specific helper methods and properties for your use. 
 
 == Properties available to all typeclassed entities (Players, Objects, Scripts)==
 
@@ -30,7 +30,7 @@ Each of the typeclassed entities then extend this list with their own properties
 
 == Things to remember when using !TypeClasses ==
  
-Typeclasses mostly behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
+Typeclasses _mostly_ behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
  * Evennia will look for and call especially named _hook methods_ on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the resepective base modules in `game/gamesrc/`. 
  * Don't use the normal `__init__()` to set up your typeclass. It is used by Evennia to set up the mechanics of the Typeclass system. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
