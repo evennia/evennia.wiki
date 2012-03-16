@@ -21,13 +21,17 @@ You can put a nickname here too if you want. This is just so the system knows ho
 
 == Setting up ==
 
-We will here assume you are downloading Evennia for the first time. We will set up a simple environment for hacking your game in. 
-
+We will here assume you are downloading Evennia for the first time. We will set up a simple environment for hacking your game in. In the end it will look like this: 
+{{{
+ evennia/
+     evennia-main
+     evennia-mygame     
+}}}
 Create a new folder `evennia` and clone Evennia into it as `evennia-main`:
 {{{
  hg clone https://code.google.com/p/evennia/ evennia-main
 }}}
-A new folder `evennia-main` has appeared in your repository. In it you will find the entire Evennia source repository, including all its commit history - it's really a full copy of what's available on the web. 
+A new folder `evennia-main` has appeared. In it you will find the entire Evennia source repository, including all its commit history - it's really a full copy of what's available on the web. 
 
 We'll let `evennia-main` only contain the "clean" Evennia install - it's a good debugging tool to tell you if a bug you find is due to your changes or also visible in the core server. We'll develop our game in another repository instead: 
 {{{
@@ -49,7 +53,7 @@ Mercurial goes online and gets the latest Evennia revision from the central repo
 So `evennia-main` is now up-to-date. If you want, you can review the changes and make sure things work as they should. Finally go to `evennia-mygame` and pull the changes into that as well.
 {{{ 
  cd ../evennia-mygame 
- hg commit                 # (if you had any changes)
+ hg commit                 # (only if you had any changes)
  hg pull ../evennia-main
  hg update 
 }}}
@@ -63,7 +67,7 @@ Check the current status of the version control with
 }}}
 If you don't get any return value, you haven't made any changes since last commit. Otherwise you will get a list of modified files.
 
-It's usually a good idea to commit your changes often - it's fast and are only local, you will never commit anything online. This gives you a "save" snapshot of your work that you can get back to. 
+It's usually a good idea to commit your changes often - it's fast and only local - you will never commit anything online. This gives you a "save" snapshot of your work that you can get back to. 
 {{{
  hg commit
 }}}
@@ -90,20 +94,20 @@ The most common case of this is when you have fixed an Evennia bug and want to m
 
 Go online and create an "online clone" of Evennia as described [Contributing here]. Pull this repo to your local machine -- so if your clone is named `my-evennia-clone`, you do something like this: 
 {{{
-hg clone https://<yourname>@code.google.com/r/my-evennia-clone 
+hg clone https://<yourname>@code.google.com/r/my-evennia-clone evennia-myclone
 }}}
-You will now have a new folder `my-evennia-clone`. This works like any other mercurial repository except you also have push-rights to your online clone from it. Either code directly in this repository or pull your changes into it from one of your other repos before pushing. 
+You will now have a new folder `evennia-myclone`. This works like any other mercurial repository except you also have push-rights to your online clone from it. Either code directly in this repository or pull your changes into it from one of your other repos before pushing. 
 
-You can create any number of online repos to use for various purposes. For example, say you want to contribute to Evennia by fixing bugs. You'd first create an online clone named (say) `my-evennia-fixes`. You pull that into a local repo named the same. When working with this, you first make sure to update it to the latest official Evennia version: 
+You can create any number of online repos to use for various purposes. For example, say you want to contribute to Evennia by fixing bugs. You'd first create an online clone named (say) `evennia-myfixes`. You pull that into a local repo named the same. When working with this, you first make sure to update it to the latest official Evennia version: 
 {{{
  cd evennia-main
  hg pull 
  hg update    
- cd ../my-evennia-fixes
+ cd ../evennia-myfixes
  hg pull ../evennia-main
  hg update 
 }}}
-Now you fix things in `my-evennia-fixes` before committing your changes. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. Finally you push all the committed changes to your online clone so everyone can see: 
+Now you fix things in `evennia-myfixes` before committing your changes. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. Finally you push all the committed changes to your online clone so everyone can see: 
 {{{
  hg push
 }}}
