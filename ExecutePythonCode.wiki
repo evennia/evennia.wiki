@@ -20,7 +20,7 @@ A few local variables are made available when running `@py`. These offer entry i
  * *config* - a dummy !ServerConfig instance
  * *ObjectDB* - direct reference to the ObjectDB database class
  * *ScriptDB* - direct reference to the ScriptDB database class
- * *!ConfigValue* - direct reference to the !ConfigValue database class
+ * *!ServerConfig* - direct reference to the !ServerConfig database class
 
 == Returning output ==
 
