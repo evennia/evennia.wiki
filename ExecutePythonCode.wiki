@@ -17,7 +17,7 @@ A few local variables are made available when running `@py`. These offer entry i
  * *here* - the current caller's location
  * *obj* - a dummy [Objects Object] instance
  * *script* - a dummy [Scripts Script] instance
- * *config* - a dummy !ConfigValue instance
+ * *config* - a dummy !ServerConfig instance
  * *ObjectDB* - direct reference to the ObjectDB database class
  * *ScriptDB* - direct reference to the ScriptDB database class
  * *!ConfigValue* - direct reference to the !ConfigValue database class
