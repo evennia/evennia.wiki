@@ -43,7 +43,7 @@ You can also reload the server from outside the game (not available in Windows):
 
 ==Resetting==
  
-_Resetting_ is the equivalent of a "cold reboot" of the server - it will restart but will behave as it if was fully shut down. You initiate a reset using the `@reset` command from inside the game. As with a reload, no players will be disconnected during a shutdown. It will however purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
+_Resetting_ is the equivalent of a "cold reboot" of the server - it will restart but will behave as if it was fully shut down. You initiate a reset using the `@reset` command from inside the game. As with a reload, no players will be disconnected during a shutdown. It will however purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
 
 A reset is equivalent to
 {{{
