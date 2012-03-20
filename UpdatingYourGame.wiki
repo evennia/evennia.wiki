@@ -26,7 +26,7 @@ If you run the default `SQlite3` database (to change this you need to edit your 
 
 Regardless of which database system you use, you can reset your database via `game/manage.py`. Since Evennia consists of many separate components you need to clear the data from all of them: 
 {{{
- python manage.py reset objects players scripts comms help web auth 
+ python manage.py reset server objects players scripts comms help web auth 
 }}}
 Django also offers an easy way to start the database's own management should we want more direct control:
 {{{
@@ -42,7 +42,7 @@ mysql> exit
 
 If and when an Evennia update modifies the database _schema_ (that is, the under-the-hood details as to how data is stored in the database), you must update your existing database correspondingly to match the change. If you don't, the updated Evennia will complain that it cannot read the database properly. Whereas schema changes should become more and more rare as Evennia matures, it may still happen from time to time. 
 
-One way to handle this is to apply the changes manually to your database using the database's command line. This often means adding/removing new tables or fields as well as possibly convert existing data to match what the new Evennia version expects. It should be quite obvious that this quickly becomes cumbersome and error-prone. If your database doesn't contain anything critical yet iẗ́'s probably easiest to simply reset it and start over rather than to bother converting. 
+One way to handle this is to apply the changes manually to your database using the database's command line. This often means adding/removing new tables or fields as well as possibly convert existing data to match what the new Evennia version expects. It should be quite obvious that this quickly becomes cumbersome and error-prone. If your database doesn't contain anything critical yet iẗ́'s probably easiest to simply reset it and start over rather than to bother converting. 
 
 Enter [http://south.aeracode.org/ South]. South keeps track of changes in the database schema and applies them automatically for you. Basically, whenever the schema changes we also distribute small files called "migrations" with the source. Those tell South exactly how to repeat that change so you don't have to do so manually. 
 
