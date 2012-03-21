@@ -53,7 +53,7 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command `look at sw
 === Defining your own command classes ===
 
 Beyond the properties Evennia always assigns to the command at runtime (listed above), your job is to define the following class properties: 
- * `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button". Maximum number of space-separated words that can be part of a command name is given by `settings.CMD_MAXLEN`.  
+ * `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button" or "pull lever left".  
  * `aliases` (optional list) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
  * `locks` (string) - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone. 
  * `help_category` (optional string) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
