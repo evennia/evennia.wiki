@@ -26,9 +26,11 @@ Here are the rules of syntax of an `*.ev` file. You'll find it's really, really 
 
  * All lines having the `#` (hash)-symbol _as the first one on the line_ are considered _comments_. All non-comment lines are treated as a command and/or their arguments.
  * Comment lines have an actual function -- they mark the _end of the previous command definition_. So never put two commands directly after one another in the file - separate them with a comment, or the second of the two will be considered an argument to the first one. Besides, using plenty of comments is good practice anyway.
+ * A line that starts with the word `#INSERT` is a comment line but also signifies a special instruction. The syntax is `#INSERT <path.batchfile>` and tries to import a given batch-cmd file into this one. The inserted batch file (file ending `.ev`) will run normally from the point of the `#INSERT` instruction.
  * Extra whitespace in a command definition is _ignored_. 
  * A completely empty line translates in to a line break in texts. Two empty lines thus means a new paragraph (this is obviously only relevant for commands accepting such formatting, such as the `@desc` command). 
  * The very last command in the file is not required to end with a comment. 
+ * You _cannot_ nest another `@batchcommand` statement into your batch file. If you want to link many batch-files together, use the `#INSERT` batch instruction instead. You also cannot launch the `@batchcode` command from your batch file, the two batch processors are not compatible. 
 
 Below is a version of the example file found in `game/gamesrc/commands/examples/batch_cmds.ev`. 
 {{{
@@ -56,6 +58,11 @@ Below is a version of the example file found in `game/gamesrc/commands/examples/
 
   ... It really begs to be pressed! You 
 know you want to! 
+
+# This inserts the commands from another batch-cmd file named
+# batch_insert_file.ev.
+#INSERT examples.batch_insert_file
+
   
 # (This ends the @set command). Note that single line breaks 
 # and extra whitespace in the argument are ignored. Empty lines 
