@@ -90,7 +90,7 @@ This function will crop a very long line, adding a suffix to show the line actua
 }}}
 
 === dedent() ===
-This solves what may seems to be a trivial problem with text - removing indentations. It is used to shift entire paragraphs to the left, without disturbing any further formatting they may have. A common case for this is when using Python triple-quoted strings in code - they will retain whichever indentation they have in the code, and shifting it to the edge looks very ugly in the code. 
+This solves what may at first glance appear to be a trivial problem with text - removing indentations. It is used to shift entire paragraphs to the left, without disturbing any further formatting they may have. A common case for this is when using Python triple-quoted strings in code - they will retain whichever indentation they have in the code, and to make easily-readable source code one usually don't want to shift the string to the left edge.
 {{{
       #python code is at this indentation 
       intxt = """
