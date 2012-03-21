@@ -27,8 +27,9 @@ Here are the rules of syntax of the batch-command `*.py` file.
  * `#HEADER` as the first on a line marks the start of a _header_ block. This is intended to hold imports and variables that might be of use for  other blocks. All python code defined in a header block will always be inserted at the top of all `#CODE` blocks in the file. You may have more than one `#HEADER` block, but that is equivalent to having one big one. Comments in `#HEADER` blocks are stripped out before merging. 
  * `#CODE` as the first on a line marks the start of a _code_ block. Code blocks contain functional python code. `#HEADER` blocks are added to the top of code blocks at runtime. 
  * `#CODE (info) obj1, obj2, ...` is an optional form of the code block header. The `(info)` field gives extra info about what's going on in the block and is displayed by the batch processor. The `obj1, obj2, ...` parts are optional object labels used by the processor's _debug_ mode in order to auto-delete objects after a test run.
- * A new `#HEADER` or `#CODE` (or the end of the file) ends the previous block. Text before the first block are ignored.
- * A `#` that is not starting a `#HEADER` or `#CODE` block is considered a comment. 
+ * `#INSERT path.filename` as the first on a line loads the contents of another batch-code file into this one. Its `#CODE` blocks will be executed as if they were defined in this file, but they will not share `#HEADER`s with the current file, but only use its own, if any.
+ * A new `#HEADER`, `#CODE` or `#INSERT` (or the end of the file) ends a previous block. Text before the first block are ignored.
+ * A `#` that is not starting a `#HEADER`, `#CODE` or `#INSERT` instruction is considered a comment. 
  * Inside a block, normal Python syntax rules apply. For the sake of indentation, each block acts as a separate python module. 
  * The variable `caller` is always made available to the script, pointing to the object executing the batchcommand.  
   
@@ -57,6 +58,8 @@ red_button = create.create_object(red_button.RedButton, key="Red button",
 # caller points to the one running the script
 caller.msg("A red button was created.")
 
+# importing more code from another batch-code file
+#INSERT examples.batch_code_insert
 
 #CODE (create table and chair) table, chair
 
