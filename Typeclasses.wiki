@@ -99,7 +99,7 @@ Let's see how object creation looks like in an example.
  # As _Rose_ is instantiated, its `__init__()` method is called. What this does it to make sure to store the back-reference to the Django model on our new _Rose_ instance. This back-reference is called `dbobj`.
  # The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`. 
 
-Storing properties on the typeclass-instance will in fact transparently save to the database object. So `RedRose.thorns = True` is the same as `RedRose.dbobj.thorns = True` (note also that depending on your `FULL_PERSISTENCE` setting, this may or may not save `thorns` as an [Attributes Attribute] behind the scenes). 
+Storing properties on the typeclass-instance will in fact transparently save to the database object. So `RedRose.thorns = True` is the same as `RedRose.dbobj.thorns = True` (this will in fact be saved in the database as an attribute "thorns"). 
 
 Doing `ouch = RedRose.thorns` is however not really as symmetric. The system will in this case _first_ check the Typeclass instance and only if no property _thorns_ was found will go on to examine the database object. So `ouch = RedRose.thorns` is not necessarily the same as `ouch = RedRose.dbobj.thorns` in this case. The reason we don't assume everything to be on the database object is that you are likely to customize your _Rose_ typeclass with custom parameters and methods that are intended to _overload_ the default methods on the database object. These are thus searched and run first, and you can then safely use `self.dbobj` from the typeclass to call the original function if you want. An example of Typeclass overloading is found [CommandPrompt#Prompt_on_the_same_line here].
 
