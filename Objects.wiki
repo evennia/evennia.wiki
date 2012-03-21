@@ -66,15 +66,15 @@ The last two properties are special:
  * `cmdset` - this is a handler that stores all [Commands#Command_Sets command sets] defined on the object (if any).
  * `scripts` - this is a handler that manages [Scripts scripts] attached to the object (if any).
 
-The Object also has a host of useful utility functions. See the function headers in `src/objects/models.py` for arguments and more details. 
- * `msg` - this function is used to send messages from the server to a player connected to this object. 
- * `msg_contents` - calls `msg` on all objects inside this object.
- * `search` - this is a convenient shorthand to search for a specific object, at a given location or globally. It's mainly useful when defining commands (in which case the object executing the command is named `caller` and one can do `caller.search()` to find objects in the room to operate on).
- * `execute_cmd` - Lets the object execute the given string as if it was given on the command line.
+The Object also has a host of useful utility functions. See the function headers in `src/objects/models.py` for their arguments and more details. 
+ * `msg()` - this function is used to send messages from the server to a player connected to this object. 
+ * `msg_contents()` - calls `msg` on all objects inside this object.
+ * `search()` - this is a convenient shorthand to search for a specific object, at a given location or globally. It's mainly useful when defining commands (in which case the object executing the command is named `caller` and one can do `caller.search()` to find objects in the room to operate on).
+ * `execute_cmd()` - Lets the object execute the given string as if it was given on the command line.
  * `move_to` - perform a full move of this object to a new location. This is the main move method and will call all relevant hooks, do all checks etc. 
- * `clear_exits` - will delete all [Objects#Exits Exits] to _and_ from this object. 
- * `clear_contents` - this will not delete anything, but rather move all contents (except Exits) to their designated `Home` locations.
- * `delete` - deletes this object, first calling `clear_exits()` and `clear_contents()`.
+ * `clear_exits()` - will delete all [Objects#Exits Exits] to _and_ from this object. 
+ * `clear_contents()` - this will not delete anything, but rather move all contents (except Exits) to their designated `Home` locations.
+ * `delete()` - deletes this object, first calling `clear_exits()` and `clear_contents()`.
 
 The Object Typeclass defines many more _hook methods_ beyond `at_object_creation`. Evennia calls these hooks at various points. When implementing your custom objects, you will inherit from the base parent and overload these hooks with your own custom code. See `game.gamesrc.baseobjects` for an updated list of all the available hooks. 
  
