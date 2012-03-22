@@ -70,6 +70,10 @@ Few distros actually keep the latest updated security updates (notably django an
 {{{
  pip install django twisted pil mercurial south
 }}}
+If you already have Python and mercurial, and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies (possibly useful for automated build systems):
+{{{
+ pip install -r requirements.txt
+}}} 
 
 *Mac* users should be able to get most dependencies through `easy_install` or `pip` like Linux users do. There are however reports that you might need to get the [https://developer.apple.com/xcode/ Xcode] development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups. Some users have reported problems compiling the `PIL` library on Mac, it's however not strictly required to use Django.
 
