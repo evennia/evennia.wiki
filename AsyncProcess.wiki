@@ -24,7 +24,7 @@ Now, it should be said that on a modern computer system this is rarely an issue.
 
 When delays do become noticeable and you don't care which order the command actually completes, you can run it _asynchronously_. This makes use of the `run_async()` function in `src/utils/utils.py`.
 {{{
-from src.utils import utils
+from ev import utils
 print "before call ..."
 utils.run_async(long_running_function)
 print "after call ..."
@@ -50,7 +50,7 @@ def at_err(e):
 
 An example of making an asynchronous call from inside a [Commands Command] definition:
 {{{
-from src.utils import utils
+from ev import utils
 from game.gamesrc.commands.basecommand import Command
     
 class CmdAsync(Command):
