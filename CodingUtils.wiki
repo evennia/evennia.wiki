@@ -14,10 +14,10 @@ A common thing to do is to search for objects. The most common time one needs to
 }}}
 Give the keyword `global_search=True` to extend search to encompass entire database. Also aliases with be matched by this search. You will find multiple examples of this functionality in the default command set. 
 
-If you need to search for objects in a code module you can use the `utils.search` module instead: 
+If you need to search for objects in a code module you can use the functions in `src.utils.search`. You can access these as shortcuts `ev.search_*`. 
 {{{
- from src.utils import search
- obj = search.object(objname)
+ from ev import search_object
+ obj = search_object(objname)
 }}}
 `utils.search` contains properties to the relevant database search method. They are really just shortcuts to the django-database search methods, like `ObjectDB.objects.search()`. 
 
@@ -25,17 +25,17 @@ If you need to search for objects in a code module you can use the `utils.search
 
 == Create ==
 
-Apart from the in-game build commands (`@create` etc), you can also build all of Evennia's game entities directly in code (for example when defining new create commands). This _must_ be done using `src.utils.create` - these functions are responsible for setting up all the background intricacies of the typeclass system and other things. Creating database instances using raw Django will _not_ work. 
+Apart from the in-game build commands (`@create` etc), you can also build all of Evennia's game entities directly in code (for example when defining new create commands). This _must_ be done using `src.utils.create` or their shortcuts `ev.create_*`- these functions are responsible for setting up all the background intricacies of the typeclass system and other things. Creating database instances using raw Django will _not_ work. 
 Examples: 
 {{{
- from src.utils import create
+ import ev
  # 
- myobj = create.create_objects("game.gamesrc.objects.myobj.MyObj",  key="MyObj")
- myscr = create.create_script("game.gamesrc.scripts.myscripts.MyScript", obj=myobj)
- help = create.create_help_entry("Emoting", "Emoting means that ...")
- msg = create.create_message(senderobj, [receiverobj], "Hello ...")
- chan = create.create_channel("news")
- player = create.create_player("Henry", "henry@test.com", "H@passwd")
+ myobj = ev.create_objects("game.gamesrc.objects.myobj.MyObj",  key="MyObj")
+ myscr = ev.create_script("game.gamesrc.scripts.myscripts.MyScript", obj=myobj)
+ help = ev.create_help_entry("Emoting", "Emoting means that ...")
+ msg = ev.create_message(senderobj, [receiverobj], "Hello ...")
+ chan = ev.create_channel("news")
+ player = ev.create_player("Henry", "henry@test.com", "H@passwd")
 }}}
 Each of these create functions have a host of arguments to further customize the created entity. See `src/utils/create.py` for more information. 
 
@@ -43,7 +43,7 @@ Each of these create functions have a host of arguments to further customize the
 
 Normally you can use Python `print` statements to see output to the terminal (if you started Evennia in _interactive mode_ with the -i switch). This should only be used for debugging though, for real output, use the logger - it will log to the terminal in interactive mode, to the log file otherwise. 
 {{{
- from src.utils import logger
+ from ev import logger
  #
  logger.log_errmsg("This is an Error!")
  logger.log_warnmsg("This is a Warning!")
@@ -65,15 +65,15 @@ This useful function takes two arguments - an object to check and a parent. It r
 
 Note that Python code should usually work with [http://en.wikipedia.org/wiki/Duck_typing duck typing]. But in Evennia's case it can sometimes be useful to check if an object inherits from a given [Typelasses Typeclass] as a way of identification. Say for example that we have a typeclass _Animal_. This has a subclass _Felines_ which in turns is a parent to _!HouseCat_. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:   
 {{{
- from src.utils.utils import inherits_from
- if (inherits_from(obj, "game.gamesrc.objects.animals.Animal"):
+ from ev import utils
+ if (utils.inherits_from(obj, "game.gamesrc.objects.animals.Animal"):
     obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
 }}}
 
 
 == Some text utilities == 
 
-In a text game, you are naturally doing a lot of work shuffling text back and forth. Here is a _non-complete_ selection of text utilities found in `src/utils/utils.py`. If nothing else it can be good to look here before starting to develop a solution of your own. 
+In a text game, you are naturally doing a lot of work shuffling text back and forth. Here is a _non-complete_ selection of text utilities found in `src/utils/utils.py` (shortcut `ev.utils`). If nothing else it can be good to look here before starting to develop a solution of your own. 
 
 === fill() ===
 This flood-fills a text to a given width (shuffles the words to make each line evenly wide). It also indents as needed. 
