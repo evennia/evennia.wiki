@@ -23,11 +23,11 @@ A _Command Set_ (often referred to as a !CmdSet) is a python class holding any n
 
 == Defining a Command ==
 
-All commands are implemented as normal Python classes inheriting from the base class `Command` (`game.gamesrc.commands.basecommand.Command`). You will find that this base class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
+All commands are implemented as normal Python classes inheriting from the base class `Command` (`ev.Command`). You will find that this base class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
 
 {{{
 # basic Command definition
-from game.gamesrc.commands.basecommand import Command
+from ev import Command
 class MyCmd(Command):
    """
    This is the help-text for the command
@@ -71,7 +71,7 @@ Finally, you should always make an informative [http://www.python.org/dev/peps/p
 
 Below is how you define a simple alternative "`look at`" command:
 {{{
-from game.gamesrc.commands.basecommand import Command
+from ev import Command
 
 class CmdLookAt(Command):
     """
@@ -133,17 +133,15 @@ When a user issues a command, it is matched against the contents of all cmdsets 
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
-You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by `game/gamesrc/commands/basecmdset.py`. Players have an Out-of-character cmdset called `cmdset_ooc` that can also be found from the same place. There is finally an "unloggedin" cmdset that is used before the Player has authenticated to the game. The path to these three standard command sets are defined in settings, as `CMDSET_UNLOGGEDIN`, `CMDSET_DEFAULT` and `CMDSET_OOC`. You can create any number of command sets besides those to fit your needs. 
+You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by importing `ev.default_cmds` and accessing its  property `DefaultCmdset`. Players have an Out-of-character cmdset called `cmdset_ooc` that can also be found from the same place. There is finally an "unloggedin" cmdset that is used before the Player has authenticated to the game. The path to these three standard command sets are defined in settings, as `CMDSET_UNLOGGEDIN`, `CMDSET_DEFAULT` and `CMDSET_OOC`. You can create any number of command sets besides those to fit your needs. 
 
 A !CmdSet is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent (`src.commands.cmdset.CmdSet`). The !CmdSet class only needs to
+inheriting from the correct parent (`ev.CmdSet` or `src.commands.cmdset.CmdSet`). The !CmdSet class only needs to
 define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [Commands#Merge_rules merge rules] section). 
 {{{
-from src.commands.cmdset import CmdSet
+from ev import CmdSet
 from game.gamesrc.commands import mycommands
-
-class MyCmdSet(CmdSet):
-    
+class MyCmdSet(CmdSet):    
     def at_cmdset_creation(self):
         """
         The only thing this method should need
@@ -185,8 +183,8 @@ For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by
 
 This is a summary of the information from the previous sections. Let's assume you have just downloaded Evennia and wants to try to add a new command to use. This is the way to do it. 
 
- # In `game/gamesrc/commands`, create a new module. Name it, say, `mycommand.py`.
- # Import `game.gamesrc.commands.basecommands.MuxCommand` (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
+ # In `game/gamesrc/commands`, create a new module. Name it, say, `mycommand.py`. Copy from the templates in `examples/` if you like.
+ # Import `ev.default_cmds` and access `MuxCommand` from that (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
  # Create a new class in `mycommand` that inherits from `MuxCommand`.
  # Set the class variable `key` to the name to call your command with, say `mycommand`.
  # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring]. If you are unsure, use "cmd:all()".
@@ -194,9 +192,9 @@ This is a summary of the information from the previous sections. Let's assume yo
  # Give your class a useful __doc__ string, this acts as the help entry for the command.
 Your command definition is now ready. Here's an example of how it could look: 
 {{{
-from game.gamesrc.commands.basecommand import MuxCommand
+from ev import default_cmds
 
-class MyCommand(MuxCommand):
+class MyCommand(default_cmds.MuxCommand):
     """
     Simple command example
 
@@ -221,12 +219,12 @@ class MyCommand(MuxCommand):
 
 Next we want to make this command available to us. There are many ways to do this, but all of them involves putting this command in a _Command Set_. First, let's try the more involved way. 
 
- # Create a class that inherits from `game.gamesrc.commands.basecmdset.CmdSet`. 
+ # Create a class that inherits from `ev.CmdSet`. 
  # (Optionally) set a key to name your command set.
  # Add a method `at_cmdset_creation()` and use the `self.add()` method to add your command to the command set. 
 This is what we have now:
 {{{
-from game.gamesrc.commands.basecmdset import CmdSet
+from ev import CmdSet
 from game.gamesrc.commands import mycommand
 
 class MyCmdSet(CmdSet):
@@ -268,9 +266,9 @@ to update the server to your changes.
 
 Instead of manually appending your custom cmdset you can choose to extend Evennia's  default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
 
-The default command set is found in `src/commands/default/cmdset_default.py` but there is already a shortcut to it in `gamesrc/commands/basecmdset.py` called `DefaultCmdSet`. Add your command to the end of the `DefaultSet` class and you will in fact append it to the existing command set. 
+The default command set is found in `src/commands/default/cmdset_default.py` but the template in `gamesrc/commands/examples/` already shows how to extend it. Copy that file to `game/gamesrc/` and edit `settings.CMDSET_DEFAULT` to point to this class instead. Next you add your new commands to the end of the Default Cmdset in that file and you will in fact append it to the existing command set. 
 {{{
-# file gamesrc/commands/basecmdset.py
+# file gamesrc/commands/examples/cmdset.py
 ...
 from game.gamesrc.commands import mycommand
 
@@ -391,22 +389,21 @@ implementations of the system commands in
 just there for show. When the special situation occurs, Evennia will look
 through all valid `CmdSet`s for your custom system command. Only after that will it resort to its own, hard-coded implementation. 
 
-Here are the exceptional situations that triggers system commands:
- * No input (`cmdhandler.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be useful to do something here for certain implementations such as line editors that interpret non-commands as text input (an empty line in the editing buffer).
- * Command not found (`cmdhandler.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
- * Several matching commands where found (`cmdhandler.CMD_MULTIMATCH`) - Default is to show a list of matches.
- * User is not allowed to execute the command (`cmdhandler.CMD_NOPERM`) - Default is to display the "Huh?" error message.
- * Channel (`cmdhandler.CMD_CHANNEL`) - This is a [Communications Channel] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
- * New session connection ('cmdhandler.CMD_LOGINSTART'). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the server (default is to show the login screen).
+Here are the exceptional situations that triggers system commands. You can find the command keys they use as properties on `ev.syscmdkeys`
+ * No input (`syscmdkeys.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be useful to do something here for certain implementations such as line editors that interpret non-commands as text input (an empty line in the editing buffer).
+ * Command not found (`syscmdkeys.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
+ * Several matching commands where found (`syscmdkeys.CMD_MULTIMATCH`) - Default is to show a list of matches.
+ * User is not allowed to execute the command (`syscmdkeys.CMD_NOPERM`) - Default is to display the "Huh?" error message.
+ * Channel (`syscmdkeys.CMD_CHANNEL`) - This is a [Communications Channel] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
+ * New session connection ('syscmdkeys.CMD_LOGINSTART'). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the server (default is to show the login screen).
 
 Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
 {{{
-from src.commands import cmdhandler
-from game.gamesrc.commands.basecommand import Command
+from ev import syscmdkeys, Command
 
 class MyNoInputCommand(Command):
     "Usage: Just press return, I dare you"
-    key = cmdhandler.CMD_NOINPUT
+    key = syscmdkeys.CMD_NOINPUT
     def func(self):
         self.caller.msg("Don't just press return like that, talk to me!")
 }}}
