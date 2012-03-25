@@ -23,12 +23,11 @@ You will usually not want more than one Player typeclass for all new players (bu
 An Evennia Player is, per definition, a Python class that includes 
 `src.players.player.Player` among its parents (if you are aware 
 of how [Typeclasses] work, this is a typeclass linked to the 
-`PlayerDB` database model). There is no equivalence to this in the `game/gamesrc` folder, 
-you need to inherit from the base object directly. 
+`PlayerDB` database model). You can also inherit from `ev.Player` which is a shortcut.
 
 Here's how to define a new Player typeclass in code: 
 {{{
-from src.players.player import Player
+from ev import Player
 class ConfigPlayer(Player):
     """
     This creates a Player with some configuration options
@@ -42,7 +41,7 @@ class ConfigPlayer(Player):
         self.db.config_3 = 1          #       "
         # ... whatever else our game needs to know
 }}}
-There is no pre-made folder in `game/gamesrc` to store custom player typeclasses. Either make your own folder or store it in `gamesrc/objects` (remember that if you make your own folder you need to add an empty `__init__.py` file so that you can import the file later). To change which object becomes the Player object for new players, set the variable `BASE_PLAYER_TYPECLASS` in your `settings.py` file. 
+There is no pre-made folder in `game/gamesrc` to store custom player typeclasses. Make your own folder or store it in `gamesrc/objects` (remember that if you make your own folder you need to add an empty `__init__.py` file so that you can import the file later). To change which object becomes the Player object for new players, set the variable `BASE_PLAYER_TYPECLASS` in your `settings.py` file. 
 
 == Properties on Players == 
 
