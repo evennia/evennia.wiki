@@ -11,9 +11,9 @@ Evennia allows for many ways to implement cooldowns. Here are some ideas.
 This little recipe will limit how often a particular command can be run. Since Commands are class instances, and those are cached in memory, a command instance will remember things you store on it. So just store the current time of execution! Next time the command is run, it just needs to check if it has that time stored, and compare it with the current time to see if a desired delay has passed. 
 {{{
 import time 
-from game.gamesrc.commands.basecommand import MuxCommand
+from ev import default_cmds
 
-class CmdSpellFirestorm(MuxCommand):
+class CmdSpellFirestorm(default_cmds.MuxCommand):
     """
     Spell - Firestorm
 
