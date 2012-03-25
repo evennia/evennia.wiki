@@ -15,11 +15,11 @@ An Evennia Object is, per definition, a Python class that includes
 `src.objects.objects.Object` among its parents (if you are aware 
 of how typeclasses work, this is a typeclass linked to the 
 `ObjectDB` database model). In your code you can however conveniently 
-refer to `game.gamesrc.objects.baseobjects.Object` instead. 
+refer to `ev.Object` instead.
 
 Here's how to define a new Object typeclass in code: 
 {{{
-from game.gamesrc.objects.baseobjects import Object
+from ev import Object
 
 class Rose(Object):
     """
@@ -34,12 +34,12 @@ Save your class to a module under `game/gamesrc/objects`, say `flowers.py`. Now 
 {{{
  > @create/drop MyRose:flowers.Rose
 }}}
-To create a new object in code, use the method `src.utils.create.create_object()`:
+To create a new object in code, use the method `ev.create_object` (a shortcut to src.utils.create.create_object()`):
 {{{
-from src.utils import create
-new_rose = create.create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
+from ev import create_object
+new_rose = create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
 }}}
-(You have to give the full path to the class in this case - `create.create_object` is a powerful function that should be used for all coded creating, for example if you create your own command that creates some objects as it runs. Check out the `src.utils.create` module for more info on which arguments you can give the function.)
+(You have to give the full path to the class in this case - `create.create_object` is a powerful function that should be used for all coded creating, for example if you create your own command that creates some objects as it runs. Check out the `ev.create_*` functions. 
 
 This particular Rose class doesn't really do much, all it does it make sure the attribute `desc`(which is what the `look` command looks for) is pre-set, which is pretty pointless since you will usually want to change this at build time (using the `@describe` command). The `Object` typeclass offers many more hooks that is available to use though - see next section. 
 
@@ -66,7 +66,7 @@ The last two properties are special:
  * `cmdset` - this is a handler that stores all [Commands#Command_Sets command sets] defined on the object (if any).
  * `scripts` - this is a handler that manages [Scripts scripts] attached to the object (if any).
 
-The Object also has a host of useful utility functions. See the function headers in `src/objects/models.py` for their arguments and more details. 
+The Object also has a host of useful utility functions. See the function headers in `src/objects/objects.py` for their arguments and more details. 
  * `msg()` - this function is used to send messages from the server to a player connected to this object. 
  * `msg_contents()` - calls `msg` on all objects inside this object.
  * `search()` - this is a convenient shorthand to search for a specific object, at a given location or globally. It's mainly useful when defining commands (in which case the object executing the command is named `caller` and one can do `caller.search()` to find objects in the room to operate on).
@@ -76,27 +76,27 @@ The Object also has a host of useful utility functions. See the function headers
  * `clear_contents()` - this will not delete anything, but rather move all contents (except Exits) to their designated `Home` locations.
  * `delete()` - deletes this object, first calling `clear_exits()` and `clear_contents()`.
 
-The Object Typeclass defines many more _hook methods_ beyond `at_object_creation`. Evennia calls these hooks at various points. When implementing your custom objects, you will inherit from the base parent and overload these hooks with your own custom code. See `game.gamesrc.baseobjects` for an updated list of all the available hooks. 
+The Object Typeclass defines many more _hook methods_ beyond `at_object_creation`. Evennia calls these hooks at various points. When implementing your custom objects, you will inherit from the base parent and overload these hooks with your own custom code. See `src.objects.objects` for an updated list of all the available hooks. 
  
 == Subclasses of _Object_ ==
 
 There are three special subclasses of _Object_ in default Evennia - 
 _Characters_, _Rooms_ and _Exits_. The reason they
-are separated is because these particular object types are fundamental, something you will always need and in some cases requires some extra attention in order to be recognized by the game engine (there is nothing stopping you from redefining them though). In practice they are all pretty similar to the base Object. You will import them all from  `game.gamesrc.objects.baseobjects`. 
+are separated is because these particular object types are fundamental, something you will always need and in some cases requires some extra attention in order to be recognized by the game engine (there is nothing stopping you from redefining them though). In practice they are all pretty similar to the base Object.  
 
 === Characters ===
 
-Characters are objects controlled by [Players]. When a new Player logs in to Evennia for the first time, a new `Character` object is created and the Player object is assigned to the `player` attribute. A `Character` object must have a [Commands#Command_Sets Default Commandset] set on itself at creation, or the player will not be able to issue any commands! If you just inherit your own class from `baseobjects.Character` and make sure the parent methods are not stopped from running you should not have to worry about this. You can change the default typeclass assigned to new Players in your settings with `BASE_CHARACTER_TYPECLASS`.
+Characters are objects controlled by [Players]. When a new Player logs in to Evennia for the first time, a new `Character` object is created and the Player object is assigned to the `player` attribute. A `Character` object must have a [Commands#Command_Sets Default Commandset] set on itself at creation, or the player will not be able to issue any commands! If you just inherit your own class from `ev.Character` and make sure the parent methods are not stopped from running you should not have to worry about this. You can change the default typeclass assigned to new Players in your settings with `BASE_CHARACTER_TYPECLASS`.
 
 === Rooms === 
 
-_Rooms_ are the root containers of all other objects. The only thing really separating a room from any other object is that they have no `location` of their own and that default commands like `@dig` creates objects of this class - so if you want to expand your rooms with more functionality, just inherit from `baseobjects.Room`. Change the default used by `@dig` with `BASE_ROOM_TYPECLASS`.
+_Rooms_ are the root containers of all other objects. The only thing really separating a room from any other object is that they have no `location` of their own and that default commands like `@dig` creates objects of this class - so if you want to expand your rooms with more functionality, just inherit from `ev.Room`. Change the default used by `@dig` with `BASE_ROOM_TYPECLASS`.
 
 === Exits ===
 
 _Exits_ are objects connecting other objects (usually _Rooms_) together. An object named _North_ or _in_ might be an exit, as well as _door_, _portal_ or _jump out the window_. An exit has two things that separate them from other objects. Firstly, their _destination_ property is set and points to a valid object. This fact makes it easy and fast to locate exits in the database. Secondly, exits define a special [Commands Transit Command] on themselves when they are created. This command is named the same as the exit object and will, when called, handle the practicalities of moving the character to the Exits's _destination_ - this allows you to just enter the name of the exit on its own to move around, just as you would expect. 
 
-The exit functionality is all defined on the Exit typeclass, so you could in principle completely change how exits work in your game (it's not recommended though, unless you really know what you are doing). Exits are [Locks locked] using an access_type called _traverse_ and also make use of a few hook methods for giving feedback if the traversal fails.  See `baseobjects.Exit` for more info, that is also what you should inherit from to make custom exit types. Change the default class used by e.g. `@dig` and `@open` by editing `BASE_EXIT_TYPECLASS` in your settings. 
+The exit functionality is all defined on the Exit typeclass, so you could in principle completely change how exits work in your game (it's not recommended though, unless you really know what you are doing). Exits are [Locks locked] using an access_type called _traverse_ and also make use of a few hook methods for giving feedback if the traversal fails.  See `ev.Exit` for more info, that is also what you should inherit from to make custom exit types. Change the default class used by e.g. `@dig` and `@open` by editing `BASE_EXIT_TYPECLASS` in your settings. 
 
 == Further notes ==
 
