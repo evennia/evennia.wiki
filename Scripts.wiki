@@ -25,8 +25,7 @@ in python code modules and imported from there into the game.
 
 Scripts may run directly 'on' [Objects Objects], affecting that object and maybe its surroundings or contents. An alternative way to affect many objects (rather than one script per object) is to create one Script and have it call all objects that "subscribe" to it at regular intervals (a _ticker_). Scripts not defined directly 'on' objects are called _Global_ scripts. 
 
-Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can 
-inherit all scripts from `game.gamesrc.scripts.basescript.Script`.
+Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`.
 
 You can try out scripts an add them to objects by use of the `@script` command (not to the confused with `@scripts` which lists scripts). You can try it out with an example script: 
 {{{
@@ -44,10 +43,10 @@ In code, if you add scripts to [Objects] the script can then manipulate the obje
 }}}
 The creation method(s) takes an optional argument _key_ that allows you to name your script uniquely before adding it. This can be useful if you add many scripts of the same type and later plan to use `myobj.scripts.delete` to remove individual scripts.
 
-You can create global scripts with `src.utils.create.create_script()`. Just don't supply an object to store it on.
+You can create global scripts with `ev.create_script (a shortcut to `src.utils.create.create_script()`). Just don't supply an object to store it on.
 {{{
  # adding a global script
- from src.utils.create import create_script
+ from ev import create_script
  create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", key="economy", obj=None)
 }}}
 Assuming the Script `game.gamesrc.scripts.globals.MyGlobalEconomy` exists, this will create and start it as a global script.
@@ -68,7 +67,7 @@ There is one special property:
  * `obj` - the [Objects Object] this script is attached to (if any). You should not need to set this manually. If you add the script to the Object with `myobj.scripts.add(myscriptpath)` or give `myobj` as an argument to the `utils.create.create_script` function, the `obj` property will be set to `myobj` for you.
 
 It's also imperative to know the hook functions. Normally, overriding these are all the customization
-you'll need to do in Scripts. You can find longer descriptions of these in `gamesrc/scripts/basescript.py`.
+you'll need to do in Scripts. You can find longer descriptions of these in `src/scripts/scripts.py`.
 
  * `at_script_creation()` - this is usually where the script class sets things like `interval` and `repeats`; things that control how the script runs. It is only called once - when the script is first created. 
  * `is_valid()` - determines if the script should still be running or not. This is called when running `obj.scripts.validate()`, which you can run manually, but which also Evennia calls during certain situations such as reloads. This is also useful for using scripts as state managers. If the method returns `False`, the script is stopped and cleanly removed. 
@@ -81,7 +80,7 @@ you'll need to do in Scripts. You can find longer descriptions of these in `game
 Running methods (usually called automatically by the engine, but possible to also invoke manually)
 
  * `start()` - this will start the script. This is called automatically whenever you add a new script to a handler. `at_start()` will be called.
- * `stop()` - this will stop the script and delete it. Removing a script from a handler will stop it auomatically. `at_stop()` will be called.
+ * `stop()` - this will stop the script and delete it. Removing a script from a handler will stop it automatically. `at_stop()` will be called.
  * `pause()` - this pauses a running script, rendering it inactive, but not deleting it. All properties are saved and timers can be resumed. This is called automatically when the server reloads. No hooks are called - as far as the script knows, it never stopped - this is a suspension of the script, not a change of state.
  * `unpause()` - resumes a previously paused script. Timers etc are restored to what they were before pause. The server unpauses all paused scripts after a server reload. No hooks are called - as far as the script is concerned, it never stopped running.
  * `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`. 
@@ -90,7 +89,7 @@ Running methods (usually called automatically by the engine, but possible to als
 
 {{{
 import random
-from game.gamesrc.scripts.basescript import Script
+from ev import Script
 class Weather(Script): 
     "Displays weather info. Meant to be attached to a room."
     def at_script_creation(self):
@@ -121,7 +120,7 @@ myroom.scripts.add(weather.Weather)
 In code you can also use the create function directly
 if you know how to locate the room you want:
 {{{
-from src.utils.create import create_script
+from ev import create_script
 create_script('game.gamesrc.scripts.weather.Weather', obj=myroom)
 }}}
 Or, from in-game, use the `@script` command:
