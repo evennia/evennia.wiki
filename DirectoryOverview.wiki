@@ -23,7 +23,7 @@ have run Evennia at least once you will find that there will also be
 `.pyc` files appearing, these are pre-compiled binary versions of the `.py`
 files to speed up execution. 
 
-The file `ev.py` is important to remember. This is the home of Evennia's flat API, essentially a set of shortcuts to various important places in `src/?. By importing `ev` from your code in `game/` you have access to most important Evennia systems without _having_ to know where everything is located, as described in the following sections. 
+The file `ev.py` is important to remember. This is the home of Evennia's flat API, essentially a set of shortcuts to various important places in `src/`. By importing `ev` from your code in `game/` you have access to most important Evennia systems without _having_ to know where everything is located, as described in the following sections. 
 
 
 == The `docs/` directory ==
