@@ -1,0 +1,13 @@
+#summary introducting some basic concepts of coding with Evennia
+
+= Evennia coding introduction =
+
+Evennia allows for a lot of freedom to design your game. But you still need to know some best practices when using the system. You can find a lot more specific information about systems as well as tutorials in the [DeveloperCentral Developer Central].
+
+Here are some pointers to get you started: 
+
+ * You will create and code your game by adding Python modules in `game/gamesrc/`. This is your home. You should _never_ need to modify anything under `src/` (anything you download from us, really). Treat `src/` as a kind of library. You import useful functionality from here. If you see code you like, copy&paste it out into `game/gamesrc` and edit it there.
+ * If you find that `src/` _doesn't_ support some functionality you need, make a [https://code.google.com/p/evennia/issues/list Feature Request] about it. Same goes for [https://code.google.com/p/evennia/issues/list bugs]. If you do add features or fixes bugs yourself, do consider [Contributing contributing] your changes upstream. Not only will it help Evennia improve, it will also help you avoid mercurial conflicts if we later happen to update that same place in the code.
+ * Learn the [evAPI ev interface]. This is a great way to explore what Evennia has to offer. For example, start an interactive python session (use `game/manage.py shell` to you make sure to load all dependencies), import `ev` and just look around. 
+ * Before you start coding away at your your dream game, take a look at our [GamePlanning game planning] hints and tips. 
+ * Evennia's documentation is pretty thorough. But if you can't find the answer in the docs, don't be shy to ask questions. The [https://sites.google.com/site/evenniaserver/discussions discussion group] and the [http://webchat.freenode.net/?channels=evennia irc chat] are there for you.
