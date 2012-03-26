@@ -52,8 +52,8 @@ or import one level down
 }}}
 but you _cannot_ import two levels down
 {{{
- from ev.default_cmds import CmdLook
+ from ev.default_cmds import CmdLook # error!
 }}}
 This will give you an `ImportError` telling you that the module `default_cmds` cannot be found. This is not so strange - `default_cmds` is just a variable name in the `ev.py` module, it does not exist outside of it.
 
-Once you keep this in mind, you should be fine. If you really want full control over which level of package you import you can always bypass `ev` and import directly `src/`. If so, look at `ev.py` to see where it imports from. 
+As long as you keep this in mind, you should be fine. If you really want full control over which level of package you import you can always bypass `ev` and import directly `src/`. If so, look at `ev.py` to see where it imports from. 
