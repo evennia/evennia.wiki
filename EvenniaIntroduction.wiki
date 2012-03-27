@@ -89,7 +89,7 @@ Evennia comes with a default set of commands for the Python newbies and for thos
 ==I know basic Python, or am willing to learn ==
 
 Evennia's source code is extensively 
-documented and [http://code.google.com/p/evennia/source/browse/trunk viewable online]. We also have a comprehensive [http://code.google.com/p/evennia/wiki/Index online manual] with lots of examples. But while Python is a
+documented and [http://code.google.com/p/evennia/source/browse/ viewable online]. We also have a comprehensive [http://code.google.com/p/evennia/wiki/Index online manual] with lots of examples. But while Python is a
 relatively easy programming language, it still represents a learning
 curve if you are new to programming. You should probably sit down
 with a Python beginner's [http://docs.python.org/tutorial/ tutorial] (there are plenty of them on the web if you look around) so you at least know what you are seeing. To efficiently code your dream game in Evennia you don't need to be a Python guru, but you do need to be able to read example code containing at least these basic Python features:
