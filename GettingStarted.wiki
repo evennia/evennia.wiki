@@ -152,7 +152,7 @@ Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
 = Optional: A separate installation environment with virtualenv =
 
-Apart from installing the packages and versions as above, you can also set up a very easy self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. If you are unsure how to get it, just grab the `virtualenv.py` file from that page and run it directly in the terminal with `python virtualenv.py`.   
+Apart from installing the packages and versions as above, you can also set up a very easy self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. If you are unsure how to get it, just grab the [https://raw.github.com/pypa/virtualenv/master/virtualenv.py virtualenv.py] file from that page and run it directly in the terminal with `python virtualenv.py`.   
 
 Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux/Unix and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
 This is an example for setting up Evennia in an isolated new folder _mudenv_:
