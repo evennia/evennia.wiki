@@ -11,15 +11,15 @@ Evennia development can be made also without any internet connection (except to 
 By far the simplest and probably cheapest option. Evennia will run on your own, home computer. Moreover, since Evennia is its own web server, you don't need to install anything extra to also run its website.
 
 *Advantages*
- * Free (except internet costs)
+ * Free (except for internet cost and electrical bill)
  * Full control over the server/hardware (it sits right there!)
  * Easy to set up.
  * Also suitable for quick setups - e.g. to briefly show off results to your collaborators.
 *Disadvantages*
  * You need a good internet connection, ideally without any upload/download limits/costs.
- * If you want to run a full game this way, your computer needs to always be on. It could be noisy (also don't forget the electrical bill).
+ * If you want to run a full game this way, your computer needs to always be on. It could be noisy, and as mentioned, the electrical bill is worth considering.
  * No support or safety - if your house burns down, so will your game. Also, you are yourself responsible for backups etc (some would consider this an advantage). 
- * Home IP numbers are often dynamically allocated, so for permanent online time you need to set up a DNS to always re-point to the right place. 
+ * Home IP numbers are often dynamically allocated, so for permanent online time you need to set up a DNS to always re-point to the right place (see below). 
 
 ===Set up your own machine as a server ===
 
