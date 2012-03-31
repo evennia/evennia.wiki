@@ -27,7 +27,7 @@ In ipython we can now do for example `ev?` to read the API's help text. Using eg
  * `Object, Player, Script, Room, Character, Exit` - direct links to the most common base classes in Evennia. 
  * `search_*` - shortcuts to the search functions in `src.utils.search`, such as `search_object()` or `search_script()`
  * `create_*` - are convenient links to all object-creation functions. Note that all Typeclassed objects _must_ be created with methods such as these (or their parents in `src.utils.create`) to make Typeclasses work. 
- * `db_*` - these are shortcuts to initiated versions Evennia's django _managers_. So `db_objects` is infact equivalent to `ObjectDB.objects` and you can do `db_objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. 
+ * `managers` - this is a property on `ev` that groups shortcuts to initiated versions Evennia's django _managers_. So `managers.objects` is in fact equivalent to `ObjectDB.objects` and you can do `managers.objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. To use, do `from ev import manager` and access the desired manager on the imported `managers` object.
  * default_cmds - this is a property on `ev` that groups all default commands and command sets under itself. So you can do
    {{{
      from ev import default_cmds
@@ -36,7 +36,7 @@ In ipython we can now do for example `ev?` to read the API's help text. Using eg
    }}}
  for example.
  * `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described [CodingUtils here]. 
- * `syscmdkeys` is a container that holds all the system-command keys needed to define system commands. 
+ * `syscmdkeys` is a container that holds all the system-command keys needed to define system commands. Similar to the `managers` container, you import this and can the access the keys on the imported `syscmdkeys` object.
 
 == To remember when importing from `ev`==
 
