@@ -47,13 +47,13 @@ inadyn --dyndns_system default@freedns.afraid.org -a <my.domain>,<hash> &
 
 == Remote hosting ==
 
-Your normal "web hotel" will probably not be enough to run Evennia. Evennia is a Twisted server and a web hotel is often aimed at a very specific usage - delivering web pages. The "Python scripts" they refer to on their home pages are often only intended to be CGI-like scripts launched by their webserver. If they allow you shell access (so you can install the Evennia dependencies in the first place), resource usage might be very restricted and running a full-fledge MUD server will probably be shunned upon, as is opening custom ports. 
+Your normal "web hotel" will probably not be enough to run Evennia. A web hotel is normally aimed at a very specific usage - delivering web pages, at the most with some dynamic content. The "Python scripts" they refer to on their home pages are usually only intended to be CGI-like scripts launched by their webserver. Even if they allow you shell access (so you can install the Evennia dependencies in the first place), resource usage will likely be very restricted. Running a full-fledged game server like Evennia will probably be shunned upon or be outright impossible.
 If you are unsure, contact your web hotel and ask about their policy on you running third-party servers that will want to open custom ports.
 
-A "Shell account" service means that you, literally gets a shell account on a server, like any normal user. A _VPS_ (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine.
+The options you probably need to look for are _shell account services_ or _VPS:es_. A "Shell account" service means that you get a shell account on a server and can log in like any normal user. By contrast, a _VPS_ (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine.
 
 *Advantages*
- * More flexibility than your average web hotel - it's a shared computer away from home.
+ * Shell accounts/VPS offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
  * Usually runs a Linux flavor, making it easy to install Evennia.
  * Support. You don't need to maintain the server hardware. If your house burns down, at least your game stays online. Many services guarantee a certain level of up-time and might also do regular backups for you (this varies). 
  * Gives a fixed domain name, so no need to mess with IP addresses. 
@@ -70,4 +70,4 @@ If you don't have root access in a virtual machine (but just a normal user-shell
 
 To find commercial solutions, just scour the web for shell access/VPS in your region. One user has for example reported some success with [http://www.webfaction.com/ Webfaction]. 
 
-There is also a free hosting offer especially aimed at MUDs [http://zeno.biyg.org/portal.php here]. An account and some activity at [http://www.mudbytes.net MUDbytes] is required (that's a good forum to join anyway if you are interested in MUDs). On this mud-specific server you can reserve ports to use as well. From that page it's however unclear which resources are available (only gcc is listed), so one probably needs to use a virtualenv setup. 
+Worth checking out is a free hosting offer especially aimed at MUDs [http://zeno.biyg.org/portal.php here]. An account and some activity at [http://www.mudbytes.net MUDbytes] is required (that's a good forum to join anyway if you are interested in MUDs). On this mud-specific server you can reserve ports to use as well. From their page it's however unclear which resources are available (only gcc is listed), so one probably needs to use a virtualenv setup to get all dependencies. 
