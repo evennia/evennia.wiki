@@ -77,13 +77,13 @@ If you already have Python and mercurial, and have downloaded Evennia, the packa
 
 *Mac* users should be able to get most dependencies through `easy_install` or `pip` like Linux users do. There are however reports that you might need to get the [https://developer.apple.com/xcode/ Xcode] development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups. Some users have reported problems compiling the `PIL` library on Mac, it's however not strictly required to use Django.
 
-*Windows* users may choose to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python.  If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows since that platform is by default missing many of the sane developer systems that Linux users take for granted. After installing !ActivePython you may need to open a new DOS window to make this new command available on the command line: 
+*Windows* users may want to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python. Get the 32-bit version, the 64-bit one won't let you download any packages without paying for a "Business" license. If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows since that platform is by default missing many of the sane developer systems that Linux users take for granted. After installing !ActivePython you may need to open a new DOS window to make this new command available on the command line: 
 {{{
  pypm install Django Twisted PIL Mercurial South
 }}}
 This installs everything you need in one go. 
 
-Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (usually it's not harder than running `python setup.py install` from the downloaded package's folder). 
+Windows users not using !ActivePython or virtual environments will have to manually download and install the packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (it's usually not harder than running `python setup.py install` from the downloaded package's folder). 
 
 == Step 1: Obtaining the Server ==
 
