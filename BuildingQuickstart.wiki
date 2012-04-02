@@ -67,7 +67,7 @@ so noone can lift it. The exception is superusers, they override all locks and w
 You can't get that. 
 }}}
 Think the default error message looks dull? The `get` command looks for an [Attributes Attribute] 
-named `get_err_msg` for returning a nicer error message (we just happen to know this, you would currently need to peek into the code for the `get` command to find out. You set attributes using the `@set` command:
+named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the code for the `get` command to find out). You set attributes using the `@set` command:
 {{{
 > @set box/get_err_msg = The box is way too heavy for you to lift. 
 }}}
