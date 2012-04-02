@@ -95,7 +95,7 @@ When you are tired of your character's "insights", kill the script with
 If we get back to the box we made, there is only so much fun you can do with it at this point. It's just a dumb generic object. If you renamed it `carpet` and changed its description noone would be the wiser. 
 However, with the combined use of custom [Typeclasses], [Scripts] and object-based [Commands], you could expand it and other items to be as unique, complex and interactive as you want. 
 
-Let's take an example. So far we have only created objects that use the default object typeclass found in `game/gamesrc/objects/baseobjects.py`. It is called simply _Object_. Let's create an object that is a little more interesting. Under `game/gamesrc/objects/` there is a directory `examples` with a module `red_button.py`. It contains the enigmatic !RedButton typeclass.
+Let's take an example. So far we have only created objects that use the default object typeclass named simply `Object`. Let's create an object that is a little more interesting. Under `game/gamesrc/objects/` there is a directory `examples` with a module `red_button.py`. It contains the enigmatic !RedButton typeclass.
 
 Let's make us one of _those_!
 {{{
