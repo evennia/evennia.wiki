@@ -12,11 +12,7 @@ Evennia's `ev` API (Application Programming Interface) tries to help with this. 
 
 To check out evennia interactively, it's recommended you use a more advanced Python interpreter, like [http://ipython.org/ ipython]. With ipython you can easily read module headers and help texts as well as list possible completions. 
 
-First, we start a Python shell that is aware of django (if you have ipython installed, it should be used automatically):
-{{{
- python manage.py shell
-}}}
-We get `ev`
+Start a python interactive shell, then get `ev`:
 {{{
  import ev
 }}}
@@ -27,14 +23,14 @@ In ipython we can now do for example `ev?` to read the API's help text. Using eg
  * `Object, Player, Script, Room, Character, Exit` - direct links to the most common base classes in Evennia. 
  * `search_*` - shortcuts to the search functions in `src.utils.search`, such as `search_object()` or `search_script()`
  * `create_*` - are convenient links to all object-creation functions. Note that all Typeclassed objects _must_ be created with methods such as these (or their parents in `src.utils.create`) to make Typeclasses work. 
- * `managers` - this is a container object that groups shortcuts to initiated versions Evennia's django _managers_. So `managers.objects` is in fact equivalent to `ObjectDB.objects` and you can do `managers.objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. To use, do `from ev import manager` and access the desired manager on the imported `managers` object.
+ * `managers` - this is a container object that groups shortcuts to initiated versions of Evennia's django _managers_. So `managers.objects` is in fact equivalent to `ObjectDB.objects` and you can do `managers.objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. To use, do `from ev import manager` and access the desired manager on the imported `managers` object.
  * default_cmds - this is a container on `ev` that groups all default commands and command sets under itself. Do `from ev import default_cmds` and you can then access any default command from the imported `default_cmds` object.
  * `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described [CodingUtils here]. 
  * `syscmdkeys` is a container that holds all the system-command keys needed to define system commands. Similar to the `managers` container, you import this and can then access the keys on the imported `syscmdkeys` object.
 
 == To remember when importing from `ev`==
 
-Properties on `ev` are _not_ modules in their own right. They are just properties stored in the `ev.py` module. That means that you cannot use dot-notation to `import` nested module-names over `ev`. The rule of thumb is that you cannot use `import` for more than one level down. Hence you can do 
+Properties on `ev` are _not_ modules in their own right. They are just  shortcut properties stored in the `ev.py` module. That means that you cannot use dot-notation to `import` nested module-names over `ev`. The rule of thumb is that you cannot use `import` for more than one level down. Hence you can do 
 {{{
  import ev
  print ev.default_cmds.CmdLook
@@ -50,4 +46,4 @@ but you _cannot_ import two levels down
 }}}
 This will give you an `ImportError` telling you that the module `default_cmds` cannot be found. This is not so strange - `default_cmds` is just a variable name in the `ev.py` module, it does not exist outside of it.
 
-As long as you keep this in mind, you should be fine. If you really want full control over which level of package you import you can always bypass `ev` and import directly `src/`. If so, look at `ev.py` to see where it imports from. 
+As long as you keep this in mind, you should be fine. If you really want full control over which level of package you import you can always bypass `ev` and import directly from `src/`. If so, look at `ev.py` to see where it imports from. 
