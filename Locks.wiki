@@ -36,7 +36,7 @@ handler that allows you to add, delete and check locks.
  myobj.locks.add(<lockstring>)
 }}}
 One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used.
-In the example below, `accessing_obj` is the object requesting the 'delete' access. This is how it would (and do) look from inside the `@delete` command:
+In the example below, `accessing_obj` is the object requesting the 'delete' access whereas `obj` is the object that might get deleted. This is how it would (and do) look from inside the `@delete` command:
 {{{
  if not obj.access(accessing_obj, 'delete'):
      accessing_obj.msg("Sorry, you may not delete that.")
@@ -48,7 +48,7 @@ In the example below, `accessing_obj` is the object requesting the 'delete' acce
 Defining a lock (i.e. an access restriction) in Evennia is done by adding simple 
 strings of lock definitions to the object's `locks` property using `obj.locks.add()`. 
 
-Here are some examples of lock strings: 
+Here are some examples of lock strings (not including the quotes): 
 {{{
  delete:id(34)   # only allow obj #34 to delete
  edit:all()      # let everyone edit 
@@ -60,7 +60,7 @@ Formally, a lockstring has the following syntax:
 }}}
 where `[..]` marks optional parts. AND, OR and NOT are not case sensitive and excess spaces are ignored. `func1, func2` etc are special _lock functions_ available to the lock system. 
 
-So, a lockstrings consists of the type of restriction (the `access_type`), a colon (`:`) and then a list of function calls that determine
+So, a lockstring consists of the type of restriction (the `access_type`), a colon (`:`) and then a list of function calls that determine
 what is needed to pass the lock. Each function returns either `True` or `False`. AND/OR and NOT works like normal Python to combine several function checks. If the total result is True, the lock is passed. 
 
 You can create several lock types one after the other by separating them with a semicolon (`;`) in the lockstring. The string below is identical to the first two rows of the previous example: 
@@ -175,7 +175,7 @@ obj2.access(obj1, "enter") # this returns True!
 
 == Superusers ==
 
-There is normally only one _superuser_ account and that is the the one
+There is normally only one _superuser_ account and that is the one
 first created when starting Evennia (User #1). This is sometimes known
 as the "Owner" or "God" user.  A superuser has more than full access -
 it completely _bypasses_ all locks so no checks are even run. This
@@ -252,7 +252,7 @@ Next we need to craft a Lock of type _get_ on our box. We want it to only be pas
 the accessing object has the attribute _strength_ of the right value. For this we would
 need to create a lock function that checks if attributes have a value greater than a given
 value. Luckily there is already such a one included in evennia (see `src/permissions/lockfuncs.py`), 
-called`attr_gt`. 
+called `attr_gt`. 
 
 So the lock string will look like this: `get:attr_gt(strength, 50)`. We put this
 on the box now: 
@@ -265,15 +265,15 @@ strength above 50 however and you'll pick it up no problem. Done! A very heavy b
 
 If you wanted to set this up in python code, it would look something like this:
 {{{
-from src.utils import create
-box = create.create_object(None, key="box", locks="get:attr_gt(strength, 50)")
+from ev import create_object
 
-# or, if we don't set the locks right away
-
+box = create_object(None, key="box")
 box.locks.add("get:attr_gt(strength, 50)")
 
-# set the attributes
+# or we can assign locks right away
+box = create_object(None, key="box", locks="get:attr_gt(strength, 50)")
 
+# set the attributes
 box.db.desc = "This is a very big and heavy box."
 box.db.get_err_msg = "You are not strong enough to lift this box."
 
@@ -283,7 +283,7 @@ box.db.get_err_msg = "You are not strong enough to lift this box."
 
 = On Django's permission system =
 
-Django also implements a comprehensive permission/security system out of the box. 
+Django also implements a comprehensive permission/security system of its own. 
 The reason we don't use that is because it is app-centric (app in the Django sense). 
 Its permission strings are of the form `appname.permstring` and it automatically adds three of them
 for each database model in the app - for the app src/object this would be for example 'object.create', 'object.admin' and 'object.edit'. This makes a lot of sense for a web
