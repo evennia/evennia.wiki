@@ -32,11 +32,16 @@ is_ouch = rose.ndb.has_thorns
 
 Strictly speaking, `ndb` has nothing to do with `Attributes`, despite how similar they look. No `Attribute` object is created behind the scenes when using `ndb`. In fact the database is not invoked at all since we are not interested in persistence. 
 
-
 You can also `del` properties on `db` and `ndb` as normal. This will for example delete an `Attribute`:
 {{{
 del rose.db.has_thorns
 }}} 
+Both `db` and `ndb` defaults to offering an `all` method on themselves . This returns all associated attributes or non-persistent properties.
+{{{
+ list_of_attributes = rose.db.all()
+ list_of_ndb_attrs = rose.ndb.all()
+}}}
+If you use `all` as the name of an attribute, this will be used instead. Later deleting your custom `all` will return the default behaviour.
 
 == Fast assignment ==
 
