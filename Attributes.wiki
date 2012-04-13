@@ -15,7 +15,6 @@ To save persistent data on a Typeclassed object you normally use the `db` (!Data
 {{{
 # saving 
 rose.db.has_thorns = True 
-
 # getting it back
 is_ouch = rose.db.has_thorns
 }}}
@@ -25,7 +24,6 @@ To be sure to save *non-persistently*, i.e. to make sure NOT to create a databas
 {{{
 # saving 
 rose.ndb.has_thorns = True 
-
 # getting it back
 is_ouch = rose.ndb.has_thorns
 }}}
@@ -45,18 +43,28 @@ If you use `all` as the name of an attribute, this will be used instead. Later d
 
 == Fast assignment ==
 
-For quick testing you can most often skip the `db` operator and assign Attributes like you would any normal Python property:
+For quick testing you can in principle skip the `db` operator and assign Attributes like you would any normal Python property:
 {{{
 # saving
 rose.has_thorns = True
-
-# getting it back
+# getting it back 
 is_ouch = rose.has_thorns
 }}}
 
 This looks like any normal Python assignment, but calls `db` behind the scenes for you.
 
-Note however that this form stands the chance of overloading already existing properties on typeclasses and their database objects. `rose.msg()` is for example an already defined method for sending messages. Doing `rose.msg = "Ouch"` will overload the method with a string and will create all sorts of trouble down the road (the engine uses `msg()` a lot to send text to you). Using `rose.db.msg = "Ouch"` will always do what you expect and is usually the safer bet. And it also makes it visually clear at all times when you are saving to the database and not.  
+Note however that this form stands the chance of overloading already existing properties on typeclasses and their database objects. Unless you know what you are doing, this can cause lots of trouble. 
+{{{
+ rose.msg("hello") # this uses the in-built msg() method
+ rose.msg = "Ouch!" # this OVERLOADS the msg() method with a string
+ rose.msg("hello") # this now a gives traceback!
+}}}
+Overloading `msg()` with a string is a very bad idea since Evennia uses this method all the time to send text to you. There are of course situations when you _want_ to overload default methods with your own implementations - but then you'll hopefully do so intentionally and with something that works.
+{{{
+ rose.db.msg = "Ouch" # this stands no risk of overloading msg()
+ rose.msg("hello") # this works as it should
+}}}
+So using `db`/`ndb` will always do what you expect and is usually the safer bet. It also makes it visually clear at all times when you are saving to the database and not.
 
 Another drawback of this shorter form is that it will handle a non-found Attribute as it would any non-found property on the object. The `db` operator will instead return `None` if no matching Attribute is found. So if an object has no attribute (or property) named `test`, doing `obj.test` will raise an `AttributeException` error, whereas `obj.db.test` will return `None`.
 
@@ -119,22 +127,26 @@ obj.db.test8 = bad # this will likely lead to a traceback
 
 A side effect of the way Evennia stores Attributes is that Python Lists and Dictionaries (only) are handled by custom objects called !PackedLists and !PackedDicts. These behave just like normal lists and dicts except they have the special property that they save to the database whenever new data gets assigned to them. This allows you to do things like `self.db.mylist[4]` = val without having to extract the mylist Attribute into a temporary variable first.
 
-There is however an important thing to remember. If you retrieve this data into another variable, e.g. `mylist2 = obj.db.mylist`, your new variable (`mylist2`) will _still_ be a !PackedList! This means it will continue to save itself to the database Attribute whenever it is updated! This might be useful sometimes, but if you are shuffling lots of data around you might not want every step to be saved like this. 
-
-To "disconnect" your extracted mutable variable from the database system is simple - you convert the !PackedList or !PackedDict to a normal list/dict using the normal Python functions `list()` or `dict()`. In the case of "nested" lists and dicts, you only have to convert the "outermost"  list/dict in order to cut the structure's connection to the database. 
+There is however an important thing to remember. If you retrieve this data into another variable, e.g. `mylist2 = obj.db.mylist`, your new variable (`mylist2`) will _still_ be a !PackedList! This means it will continue to save itself to the database whenever it is updated! This is important to keep in mind so you are not confused by the results.
 {{{
- obj.db.mylist = [1,2,{3:3,4:4},5]
- obj.db.mydict = {1:[2,3,4],5:{6:6},[7,8]} 
- mylist2 = list(obj.db.mylist)
- mydict2 = dict(obj.db.mydict)
- # mylist2 and mydict2 can now be manipulated freely
- # without the database changing. 
+ obj.db.mylist = [1,2,3,4]
+ mylist = obj.db.mylist
+ mylist[3] = 5 # this will also update database
+ print mylist # this is now [1,2,3,5]
+ print mylist.db.mylist # this is also [1,2,3,5]
 }}}
-
-Remember, this is only valid for mutable iterables - lists and dicts and combinations of the two. Non-mutable objects (strings, numbers, tuples etc) will not need to be disconnected from the database this way since they already are. So making the outermost iterable into a tuple will cause the structure to not update the database at all.
+To "disconnect" your extracted mutable variable from the database you simply need to convert the !PackedList or !PackedDict to a normal Python list or dictionary. This is done with the builtin `list()` and `dict()` functions. In the case of "nested" lists and dicts, you only have to convert the "outermost"  list/dict in order to cut the entire structure's connection to the database. 
+{{{
+ obj.db.mylist = [1,2,3,4]
+ mylist = list(obj.db.mylist) # convert to normal list
+ mylist[3] = 5
+ print mylist # this is now [1,2,3,5]
+ print obj.db.mylist # this remains [1,2,3,4]
+}}}
+Remember, this is only valid for mutable iterables - lists and dicts and combinations of the two. [http://en.wikipedia.org/wiki/Immutable Immutable] objects (strings, numbers, tuples etc) are already disconnected from the database from the onset. So making the outermost iterable into a tuple is also a way to stop any changes to the structure from updating the database.
 {{{
  obj.db.mytup = (1,2,[3,4])
- obj.db.mytup[0] = 5 # this fails since tuples are non-mutable
+ obj.db.mytup[0] = 5 # this fails since tuples are immutable
  obj.db.mytup[2][1] = 5 # this works but will NOT update database since outermost iterable is a tuple
  print obj.db.mytup[2][1] # this still returns 4, not 5
  mytup1 = obj.db.mytup
