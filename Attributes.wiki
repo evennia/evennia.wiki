@@ -11,7 +11,7 @@ Attributes are used to store any type of data 'on' such entities. This is differ
 
 == Saving and Retrieving data == 
 
-To save persistent data on a Typeclassed object you normally use the `db` operator. Let's try to save some data to a _Rose_ (an [Objects Object]):
+To save persistent data on a Typeclassed object you normally use the `db` (!DataBase) operator. Let's try to save some data to a _Rose_ (an [Objects Object]):
 {{{
 # saving 
 rose.db.has_thorns = True 
@@ -21,7 +21,7 @@ is_ouch = rose.db.has_thorns
 }}}
 This looks like any normal Python assignment, but that `db` makes sure that an _Attribute_ is created behind the scenes and is stored in the database. Your rose will continue to have thorns throughout the life of the server now, until you deliberately remove them. 
 
-To be sure to save *non-persistently*, i.e. to make sure NOT create a database entry, you use `ndb` (!NonDataBase). It works in the same way:
+To be sure to save *non-persistently*, i.e. to make sure NOT to create a database entry, you use `ndb` (!NonDataBase). It works in the same way:
 {{{
 # saving 
 rose.ndb.has_thorns = True 
