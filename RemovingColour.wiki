@@ -35,7 +35,7 @@ Let's make sure that new characters are created of this type. Edit your `game/se
 {{{
  @typeclass/reset/force Bob = mycharacter.ColourableCharacter
 }}}
-The `/reset` switch clears all attributes and properties back to the default for the new typeclass and forces the object to re-run all its creation hooks (important in this case). `/force` might be needed if you edit the typeclass and want to update the object despite the actual typeclass name not having changed. 
+`@typeclass` changes Bob's typeclass and runs all its creation hooks all over again. The `/reset` switch clears all attributes and properties back to the default for the new typeclass - this is useful in this case to avoid ending up with an object having a "mixture" of properties from the old typeclass and the new one. `/force` might be needed if you edit the typeclass and want to update the object despite the actual typeclass name not having changed. 
 
 == Overload the `msg()` method ==
 
