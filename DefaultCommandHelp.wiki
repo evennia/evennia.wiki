@@ -1,67 +1,73 @@
 #summary Auto-generated list of default Evennia commands
 
-= Commands in Evennia's default command set = 
+= Commands in Evennia's default command set =
 
 _Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually._
 
 The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
 
-The default [Commands#Command_Sets command set] currently contains 89 commands in 6 categories. More information about 
+The commands that make up the default [Commands#Command_Sets command set] are divided into three sub-sets after which
+objects they are defined on.
+ * An _OOC Command_ is a command in the OOCCmdset, available only on Players, not on Objects/Characters. Since Players control Characters, the OOC and default cmdset are normally merged together and the difference is not noticeable. Use e.g. the `@ooc` command to disconnect from the current character and see only the OOC cmdset. Same-keyed command on the Character has higher priority than its OOC equivalent, allowing to overload the OOC commands on a per-Character basis.
+ * An _Unloggedin Command_ sits in !UnloggedinCmdset. They are specific to the login screen, before the session (User) has authenticated.
+ * All other commands are _On-Character_ commands, commands defined in !DefaultCmdset and available in the game.
+
+The full set of available commands (all three sub-sets above) currently contains 85 commands in 6 categories. More information about
 how commands work can be found in the [Commands Command documentation].
 
 <wiki:toc max_depth="3" />
 
-== Admin == 
+== Admin ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/admin.py Link to Python module]
 === @ban ===
  * `key` = `@ban`
- * `aliases` = `@bans` 
- * [Locks locks] = `cmd:perm(ban) or perm(Immortals)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@bans`
+ * [Locks locks] = `cmd:perm(ban) or perm(Immortals)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     ban a player from the server
 
     Usage:
       @ban [<name or ip> [: reason]]
-      
-    Without any arguments, shows numbered list of active bans. 
-      
+
+    Without any arguments, shows numbered list of active bans.
+
     This command bans a user from accessing the game. Supply an
     optional reason to be able to later remember why the ban was put in
     place
-    
+
     It is often to
     prefer over deleting a player with @delplayer. If banned by name,
     that player account can no longer be logged into.
 
     IP (Internet Protocol) address banning allows to block all access
     from a specific address or subnet. Use the asterisk (*) as a
-    wildcard. 
+    wildcard.
 
-    Examples: 
+    Examples:
       @ban thomas             - ban account 'thomas'
       @ban/ip 134.233.2.111   - ban specific ip address
-      @ban/ip 134.233.2.*     - ban all in a subnet 
-      @ban/ip 134.233.*.*     - even wider ban 
- 
+      @ban/ip 134.233.2.*     - ban all in a subnet
+      @ban/ip 134.233.*.*     - even wider ban
+
     A single IP filter is easy to circumvent by changing the computer
     (also, some ISPs assign only temporary IPs to their users in the
     first placer. Widening the IP block filter with wildcards might be
     tempting, but remember that blocking too much may accidentally
     also block innocent users connecting from the same country and
     region.
-     
+
     }}}
 === @boot ===
  * `key` = `@boot`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(boot) or perm(Wizards)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(boot) or perm(Wizards)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    @boot 
+    @boot
 
     Usage
       @boot[/switches] <player obj> [: reason]
@@ -69,122 +75,84 @@ how commands work can be found in the [Commands Command documentation].
     Switches:
       quiet - Silently boot without informing player
       port - boot by port number instead of name or dbref
-      
-    Boot a player object from the server. If a reason is
-    supplied it will be echoed to the user unless /quiet is set. 
-    }}}
-=== @boot ===
- * `key` = `@boot`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(boot) or perm(Wizards)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{
-    @boot 
 
-    Usage
-      @boot[/switches] <player obj> [: reason]
-
-    Switches:
-      quiet - Silently boot without informing player
-      port - boot by port number instead of name or dbref
-      
     Boot a player object from the server. If a reason is
-    supplied it will be echoed to the user unless /quiet is set. 
+    supplied it will be echoed to the user unless /quiet is set.
     }}}
-=== @delplayer ===
+=== @delplayer (OOC command) ===
  * `key` = `@delplayer`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(delplayer) or perm(Immortals)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(delplayer) or perm(Immortals)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     delplayer - delete player from server
 
     Usage:
       @delplayer[/switch] <name> [: reason]
-      
+
     Switch:
       delobj - also delete the player's currently
-               assigned in-game object.   
+               assigned in-game object.
 
     Completely deletes a user from the server database,
-    making their nick and e-mail again available.    
-    }}}
-=== @delplayer ===
- * `key` = `@delplayer`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(delplayer) or perm(Immortals)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{
-    delplayer - delete player from server
-
-    Usage:
-      @delplayer[/switch] <name> [: reason]
-      
-    Switch:
-      delobj - also delete the player's currently
-               assigned in-game object.   
-
-    Completely deletes a user from the server database,
-    making their nick and e-mail again available.    
+    making their nick and e-mail again available.
     }}}
 === @emit ===
  * `key` = `@emit`
- * `aliases` = `@pemit, @remit` 
- * [Locks locks] = `cmd:perm(emit) or perm(Builders)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@pemit, @remit`
+ * [Locks locks] = `cmd:perm(emit) or perm(Builders)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @emit
 
     Usage:
       @emit[/switches] [<obj>, <obj>, ... =] <message>
-      @remit           [<obj>, <obj>, ... =] <message> 
-      @pemit           [<obj>, <obj>, ... =] <message> 
+      @remit           [<obj>, <obj>, ... =] <message>
+      @pemit           [<obj>, <obj>, ... =] <message>
 
     Switches:
       room : limit emits to rooms only (default)
-      players : limit emits to players only 
+      players : limit emits to players only
       contents : send to the contents of matched objects too
-      
+
     Emits a message to the selected objects or to
     your immediate surroundings. If the object is a room,
-    send to its contents. @remit and @pemit are just 
-    limited forms of @emit, for sending to rooms and 
+    send to its contents. @remit and @pemit are just
+    limited forms of @emit, for sending to rooms and
     to players respectively.
     }}}
 === @perm ===
  * `key` = `@perm`
- * `aliases` = `@setperm` 
- * [Locks locks] = `cmd:perm(perm) or perm(Immortals)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@setperm`
+ * [Locks locks] = `cmd:perm(perm) or perm(Immortals)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @perm - set permissions
 
     Usage:
       @perm[/switch] <object> [= <permission>[,<permission>,...]]
       @perm[/switch] *<player> [= <permission>[,<permission>,...]]
-      
+
     Switches:
       del : delete the given permission from <object> or <player>.
       player : set permission on a player (same as adding * to name)
 
-    This command sets/clears individual permission strings on an object 
+    This command sets/clears individual permission strings on an object
     or player. If no permission is given, list all permissions on <object>.
     }}}
 === @unban ===
  * `key` = `@unban`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(unban) or perm(Immortals)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(unban) or perm(Immortals)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     remove a ban
 
-    Usage: 
+    Usage:
       @unban <banid>
 
     This will clear a player name/ip ban previously set with the @ban
@@ -193,26 +161,12 @@ how commands work can be found in the [Commands Command documentation].
     unban.
 
     }}}
-=== @userpassword ===
+=== @userpassword (OOC command) ===
  * `key` = `@userpassword`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(newpassword) or perm(Wizards)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{
-    @setpassword
-
-    Usage:
-      @userpassword <user obj> = <new password>
-
-    Set a player's password.
-    }}}
-=== @userpassword ===
- * `key` = `@userpassword`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(newpassword) or perm(Wizards)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(newpassword) or perm(Wizards)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @setpassword
 
@@ -223,46 +177,46 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @wall ===
  * `key` = `@wall`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(wall) or perm(Wizards)` 
- * [HelpSystem help_category] = `Admin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(wall) or perm(Wizards)`
+ * [HelpSystem help_category] = `Admin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @wall
 
     Usage:
       @wall <message>
-      
+
     Announces a message to all connected players.
     }}}
-== Building == 
+== Building ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/building.py Link to Python module]
 === @alias ===
  * `key` = `@alias`
- * `aliases` = `@setobjalias` 
- * [Locks locks] = `cmd:perm(setobjalias) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@setobjalias`
+ * [Locks locks] = `cmd:perm(setobjalias) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Adding permanent aliases
 
     Usage:
       @alias <obj> [= [alias[,alias,alias,...]]]
 
-    Assigns aliases to an object so it can be referenced by more 
+    Assigns aliases to an object so it can be referenced by more
     than one name. Assign empty to remove all aliases from object.
-    Observe that this is not the same thing as aliases 
-    created with the 'alias' command! Aliases set with @alias are 
-    changing the object in question, making those aliases usable 
-    by everyone. 
+    Observe that this is not the same thing as aliases
+    created with the 'alias' command! Aliases set with @alias are
+    changing the object in question, making those aliases usable
+    by everyone.
     }}}
 === @batchcode ===
  * `key` = `@batchcode`
- * `aliases` = `@batchcodes` 
- * [Locks locks] = `cmd:perm(batchcommands) or superuser()` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{    
+ * `aliases` = `@batchcodes`
+ * [Locks locks] = `cmd:superuser()`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
     Build from batch-code file
 
     Usage:
@@ -271,22 +225,22 @@ how commands work can be found in the [Commands Command documentation].
     Switch:
        interactive - this mode will offer more control when
                      executing the batch file, like stepping,
-                     skipping, reloading etc. 
+                     skipping, reloading etc.
        debug - auto-delete all objects that has been marked as
                deletable in the script file (see example files for
                syntax). This is useful so as to to not leave multiple
                object copies behind when testing out the script.
 
-    Runs batches of commands from a batch-code text file (*.py). 
+    Runs batches of commands from a batch-code text file (*.py).
 
     }}}
 === @batchcommands ===
  * `key` = `@batchcommands`
- * `aliases` = `@batchcommand, @batchcmd` 
- * [Locks locks] = `cmd:perm(batchcommands) or superuser()` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{    
+ * `aliases` = `@batchcommand, @batchcmd`
+ * [Locks locks] = `cmd:perm(batchcommands) or superuser()`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
     Build from batch-command file
 
     Usage:
@@ -295,17 +249,17 @@ how commands work can be found in the [Commands Command documentation].
     Switch:
        interactive - this mode will offer more control when
                      executing the batch file, like stepping,
-                     skipping, reloading etc. 
+                     skipping, reloading etc.
 
-    Runs batches of commands from a batch-cmd text file (*.ev). 
+    Runs batches of commands from a batch-cmd text file (*.ev).
 
     }}}
 === @cmdsets ===
  * `key` = `@cmdsets`
- * `aliases` = `@listcmsets` 
- * [Locks locks] = `cmd:perm(listcmdsets) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@listcmsets`
+ * [Locks locks] = `cmd:perm(listcmdsets) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     list command sets on an object
 
@@ -317,57 +271,57 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @copy ===
  * `key` = `@copy`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(copy) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(copy) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @copy - copy objects
-    
+
     Usage:
-      @copy[/reset] <original obj> [= new_name][;alias;alias..][:new_location] [,new_name2 ...] 
+      @copy[/reset] <original obj> [= new_name][;alias;alias..][:new_location] [,new_name2 ...]
 
     switch:
       reset - make a 'clean' copy off the object, thus
               removing any changes that might have been made to the original
-              since it was first created. 
+              since it was first created.
 
     Create one or more copies of an object. If you don't supply any targets, one exact copy
-    of the original object will be created with the name *_copy. 
+    of the original object will be created with the name *_copy.
     }}}
 === @cpattr ===
  * `key` = `@cpattr`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(cpattr) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(cpattr) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cpattr - copy attributes
 
-    Usage:    
+    Usage:
       @cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
       @cpattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
       @cpattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
       @cpattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
     Switches:
-      move - delete the attribute from the source object after copying. 
+      move - delete the attribute from the source object after copying.
 
     Example:
       @cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
       ->
       copies the coolness attribute (defined on yourself), to attributes
-      on Anna and Tom. 
+      on Anna and Tom.
 
     Copy the attribute one object to one or more attributes on another object. If
-    you don't supply a source object, yourself is used. 
+    you don't supply a source object, yourself is used.
     }}}
 === @create ===
  * `key` = `@create`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(create) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(create) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @create - create new objects
 
@@ -384,17 +338,17 @@ how commands work can be found in the [Commands Command documentation].
     directory structure is given in Python notation. So if you have a
     correct typeclass object defined in
     game/gamesrc/types/examples/red_button.py, you could create a new
-    object of this type like this: 
+    object of this type like this:
 
-       @create button;red : examples.red_button.RedButton       
+       @create button;red : examples.red_button.RedButton
 
     }}}
 === @debug ===
  * `key` = `@debug`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(debug) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(debug) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Debug game entities
 
@@ -411,59 +365,59 @@ how commands work can be found in the [Commands Command documentation].
       @debug/obj examples.red_button.RedButton
 
     This command helps when debugging the codes of objects and scripts.
-    It creates the given object and runs tests on its hooks. 
+    It creates the given object and runs tests on its hooks.
     }}}
 === @desc ===
  * `key` = `@desc`
- * `aliases` = `@describe` 
- * [Locks locks] = `cmd:perm(desc) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@describe`
+ * [Locks locks] = `cmd:perm(desc) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @desc - describe an object or room
 
     Usage:
       @desc [<obj> =] >description>
 
-    Setts the "desc" attribute on an 
+    Setts the "desc" attribute on an
     object. If an object is not given,
-    describe the current room. 
+    describe the current room.
     }}}
 === @destroy ===
  * `key` = `@destroy`
- * `aliases` = `@delete, @del` 
- * [Locks locks] = `cmd:perm(destroy) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@delete, @del`
+ * [Locks locks] = `cmd:perm(destroy) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @destroy - remove objects from the game
-    
-    Usage: 
+
+    Usage:
        @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
-              
+
     switches:
        override - The @destroy command will usually avoid accidentally destroying
-                  player objects. This switch overrides this safety.            
+                  player objects. This switch overrides this safety.
     examples:
        @destroy house, roof, door, 44-78
        @destroy 5-10, flower, 45
 
     Destroys one or many objects. If dbrefs are used, a range to delete can be
-    given, e.g. 4-10. Also the end points will be deleted. 
+    given, e.g. 4-10. Also the end points will be deleted.
     }}}
 === @dig ===
  * `key` = `@dig`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(dig) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(dig) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @dig - build and connect new rooms to the current one
 
-    Usage: 
-      @dig[/switches] roomname[;alias;alias...][:typeclass] 
-            [= exit_to_there[;alias][:typeclass]] 
-               [, exit_to_here[;alias][:typeclass]] 
+    Usage:
+      @dig[/switches] roomname[;alias;alias...][:typeclass]
+            [= exit_to_there[;alias][:typeclass]]
+               [, exit_to_here[;alias][:typeclass]]
 
     Switches:
        tel or teleport - move yourself to the new room
@@ -479,34 +433,34 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @examine ===
  * `key` = `@examine`
- * `aliases` = `@ex, ex, exam, examine` 
- * [Locks locks] = `cmd:perm(examine) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{    
+ * `aliases` = `@ex, ex, exam, examine`
+ * [Locks locks] = `cmd:perm(examine) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
     examine - detailed info on objects
 
-    Usage: 
+    Usage:
       examine [<object>[/attrname]]
       examine [*<player>[/attrname]]
 
     Switch:
       player - examine a Player (same as adding *)
-      raw - don't parse escape codes for data. 
+      raw - don't parse escape codes for data.
 
     The examine command shows detailed game info about an
-    object and optionally a specific attribute on it. 
-    If object is not specified, the current location is examined. 
+    object and optionally a specific attribute on it.
+    If object is not specified, the current location is examined.
 
-    Append a * before the search string to examine a player. 
+    Append a * before the search string to examine a player.
 
     }}}
 === @find ===
  * `key` = `@find`
- * `aliases` = `find, @search, search, @locate, locate` 
- * [Locks locks] = `cmd:perm(find) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `find, @search, search, @locate, locate`
+ * [Locks locks] = `cmd:perm(find) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     find objects
 
@@ -520,15 +474,15 @@ how commands work can be found in the [Commands Command documentation].
 
     Searches the database for an object of a particular name or dbref.
     Use *playername to search for a player. The switches allows for
-    limiting object matches to certain game entities. Dbrefmin and dbrefmax 
-    limits matches to within the given dbrefs, or above/below if only one is given. 
+    limiting object matches to certain game entities. Dbrefmin and dbrefmax
+    limits matches to within the given dbrefs, or above/below if only one is given.
     }}}
 === @help ===
  * `key` = `@help`
- * `aliases` = `@sethelp` 
- * [Locks locks] = `cmd:perm(PlayerHelpers)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@sethelp`
+ * [Locks locks] = `cmd:perm(PlayerHelpers)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @help - edit the help database
 
@@ -539,23 +493,23 @@ how commands work can be found in the [Commands Command documentation].
       add    - add or replace a new topic with text.
       append - add text to the end of topic with a newline between.
       merge  - As append, but don't add a newline between the old
-               text and the appended text. 
+               text and the appended text.
       delete - remove help topic.
       force  - (used with add) create help topic also if the topic
-               already exists. 
+               already exists.
 
     Examples:
       @sethelp/add throw = This throws something at ...
       @sethelp/append pickpocketing,Thievery,is_thief, is_staff) = This steals ...
       @sethelp/append pickpocketing, ,is_thief, is_staff) = This steals ...
-      
+
     }}}
 === @home ===
  * `key` = `@home`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(@home) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(@home) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @home - control an object's home location
 
@@ -564,177 +518,186 @@ how commands work can be found in the [Commands Command documentation].
 
     The "home" location is a "safety" location for objects; they
     will be moved there if their current location ceases to exist. All
-    objects should always have a home location for this reason. 
-    It is also a convenient target of the "home" command. 
+    objects should always have a home location for this reason.
+    It is also a convenient target of the "home" command.
 
-    If no location is given, just view the object's home location. 
+    If no location is given, just view the object's home location.
     }}}
 === @link ===
  * `key` = `@link`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(link) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(link) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @link - connect objects
 
     Usage:
       @link[/switches] <object> = <target>
-      @link[/switches] <object> = 
-      @link[/switches] <object> 
-     
+      @link[/switches] <object> =
+      @link[/switches] <object>
+
     Switch:
       twoway - connect two exits. For this to work, BOTH <object>
-               and <target> must be exit objects. 
+               and <target> must be exit objects.
 
     If <object> is an exit, set its destination to <target>. Two-way operation
     instead sets the destination to the *locations* of the respective given
-    arguments. 
+    arguments.
     The second form (a lone =) sets the destination to None (same as the @unlink command)
     and the third form (without =) just shows the currently set destination.
     }}}
 === @lock ===
  * `key` = `@lock`
- * `aliases` = `@locks, lock, locks` 
- * [Locks locks] = `cmd: perm(@locks) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@locks, lock, locks`
+ * [Locks locks] = `cmd: perm(@locks) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     lock - assign a lock definition to an object
 
     Usage:
       @lock <object>[ = <lockstring>]
-      or 
+      or
       @lock[/switch] object/<access_type>
-      
+
     Switch:
       del - delete given access type
       view - view lock associated with given access type (default)
-    
+
     If no lockstring is given, shows all locks on
-    object. 
+    object.
 
     Lockstring is on the form
        'access_type:[NOT] func1(args)[ AND|OR][ NOT] func2(args) ...]
-    Where func1, func2 ... valid lockfuncs with or without arguments. 
+    Where func1, func2 ... valid lockfuncs with or without arguments.
     Separator expressions need not be capitalized.
 
-    For example: 
+    For example:
        'get: id(25) or perm(Wizards)'
     The 'get' access_type is checked by the get command and will
-    an object locked with this string will only be possible to 
+    an object locked with this string will only be possible to
     pick up by Wizards or by object with id 25.
-    
+
     You can add several access_types after oneanother by separating
     them by ';', i.e:
        'get:id(25);delete:perm(Builders)'
     }}}
 === @mvattr ===
  * `key` = `@mvattr`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(mvattr) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(mvattr) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @mvattr - move attributes
 
-    Usage:    
+    Usage:
       @mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
       @mvattr[/switch] <obj>/<attr> = <obj1> [,<obj2>,<obj3>,...]
       @mvattr[/switch] <attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
       @mvattr[/switch] <attr> = <obj1>[,<obj2>,<obj3>,...]
 
     Switches:
-      copy - Don't delete the original after moving. 
+      copy - Don't delete the original after moving.
 
     Move an attribute from one object to one or more attributes on another object. If
-    you don't supply a source object, yourself is used. 
+    you don't supply a source object, yourself is used.
     }}}
 === @name ===
  * `key` = `@name`
- * `aliases` = `@rename` 
- * [Locks locks] = `cmd:perm(rename) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@rename`
+ * [Locks locks] = `cmd:perm(rename) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     cname - change the name and/or aliases of an object
-    
-    Usage: 
-      @name obj = name;alias1;alias2     
-    
+
+    Usage:
+      @name obj = name;alias1;alias2
+
     Rename an object to something new.
 
     }}}
 === @open ===
  * `key` = `@open`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(open) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{    
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(open) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
     @open - create new exit
-    
+
     Usage:
-      @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination> 
+      @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
 
     Handles the creation of exits. If a destination is given, the exit
     will point there. The <return exit> argument sets up an exit at the
     destination leading back to the current room. Destination name
     can be given both as a #dbref and a name, if that name is globally
-    unique. 
+    unique.
 
     }}}
 === @script ===
  * `key` = `@script`
- * `aliases` = `@addscript` 
- * [Locks locks] = `cmd:perm(script) or perm(Wizards)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@addscript`
+ * [Locks locks] = `cmd:perm(script) or perm(Wizards)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     attach scripts
 
     Usage:
       @script[/switch] <obj> [= <script.path or scriptkey>]
-    
+
     Switches:
       start - start all non-running scripts on object, or a given script only
       stop - stop all scripts on objects, or a given script only
 
     If no script path/key is given, lists all scripts active on the given
-    object. 
+    object.
     Script path can be given from the base location for scripts as given in
     settings. If adding a new script, it will be started automatically (no /start
-    switch is needed). Using the /start or /stop switches on an object without 
-    specifying a script key/path will start/stop ALL scripts on the object. 
+    switch is needed). Using the /start or /stop switches on an object without
+    specifying a script key/path will start/stop ALL scripts on the object.
     }}}
 === @set ===
  * `key` = `@set`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(set) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(set) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @set - set attributes
 
     Usage:
       @set <obj>/<attr> = <value>
-      @set <obj>/<attr> =  
+      @set <obj>/<attr> =
       @set <obj>/<attr>
-   
+
     Sets attributes on objects. The second form clears
     a previously set attribute while the last form
-    inspects the current value of the attribute 
-    (if any). You can also set lists [...] and dicts {...}
-    on attributes with @set (but not nested combinations). Also
-    note that such lists/dicts will always hold strings (never numbers).
-    Use @py if you need to set arbitrary lists and dicts.
+    inspects the current value of the attribute
+    (if any).
+
+    The most common data to save with this command are strings and
+    numbers. You can however also set Python primities such as lists,
+    dictionaries and tuples on objects (this might be important for
+    the functionality of certain custom objects).  This is indicated
+    by you starting your value with one of {c'{n, {c"{n, {c({n, {c[{n  or {c{ {n.
+    Note that you should leave a space after starting a dictionary ('{ ')
+    so as to not confuse the dictionary start with a colour code like \{g.
+    Remember that if you use Python primitives like this, you must
+    write proper Python syntax too - notably you must include quotes
+    around your strings or you will get an error.
+
     }}}
 === @tel ===
  * `key` = `@tel`
- * `aliases` = `@teleport` 
- * [Locks locks] = `cmd:perm(teleport) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@teleport`
+ * [Locks locks] = `cmd:perm(teleport) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     teleport
 
@@ -742,35 +705,36 @@ how commands work can be found in the [Commands Command documentation].
       @tel/switch [<object> =] <location>
 
     Switches:
-      quiet  - don't inform the source and target
-               locations about the move. 
-              
-    Teleports an object somewhere. If no object is
-    given we are teleporting ourselves. 
+      quiet  - don't echo leave/arrive messages to the source/target
+               locations for the move.
+      intoexit - if target is an exit, teleport INTO
+                 the exit object instead of to its destination
+
+    Teleports an object or yourself somewhere.
     }}}
 === @tunnel ===
  * `key` = `@tunnel`
- * `aliases` = `@tun` 
- * [Locks locks] = `cmd: perm(tunnel) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@tun`
+ * [Locks locks] = `cmd: perm(tunnel) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     dig in often-used directions
 
-    Usage: 
+    Usage:
       @tunnel[/switch] <direction> [= roomname[;alias;alias;...][:typeclass]]
 
     Switches:
       oneway - do not create an exit back to the current location
-      tel - teleport to the newly created room 
+      tel - teleport to the newly created room
 
     Example:
       @tunnel n
       @tunnel n = house;mike's place;green building
-    
-    This is a simple way to build using pre-defined directions: 
+
+    This is a simple way to build using pre-defined directions:
      {wn,ne,e,se,s,sw,w,nw{n (north, northeast etc)
-     {wu,d{n (up and down) 
+     {wu,d{n (up and down)
      {wi,o{n (in and out)
     The full names (north, in, southwest, etc) will always be put as
     main name for the exit, using the abbreviation as an alias (so an
@@ -781,40 +745,46 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @typeclass ===
  * `key` = `@typeclass`
- * `aliases` = `@type, @parent` 
- * [Locks locks] = `cmd:perm(typeclass) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@type, @parent`
+ * [Locks locks] = `cmd:perm(typeclass) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    @typeclass - set object typeclass 
+    @typeclass - set object typeclass
 
-    Usage:     
-      @typclass[/switch] <object> [= <typeclass path>]
-      @type           ''
-      @parent         ''
+    Usage:
+      @typclass[/switch] <object> [= <typeclass.path>]
+      @type                     ''
+      @parent                   ''
 
     Switch:
-      reset - clean out *all* the attributes on the object - 
-              basically making this a new clean object. 
+      reset - clean out *all* the attributes on the object -
+              basically making this a new clean object.
       force - change to the typeclass also if the object
-              already has a typeclass of the same name.      
+              already has a typeclass of the same name.
     Example:
       @type button = examples.red_button.RedButton
-      
-    Sets an object's typeclass. The typeclass must be identified
-    by its location using python dot-notation pointing to the correct
-    module and class. If no typeclass is given (or a wrong typeclass
-    is given), the object will be set to the default typeclass.
-    The location of the typeclass module is searched from
-    the default typeclass directory, as defined in the server settings.
+
+    View or set an object's typeclass. If setting, the creation hooks
+    of the new typeclass will be run on the object. If you have
+    clashing properties on the old class, use /reset. By default you
+    are protected from changing to a typeclass of the same name as the
+    one you already have, use /force to override this protection.
+
+    The given typeclass must be identified by its location using
+    python dot-notation pointing to the correct module and class. If
+    no typeclass is given (or a wrong typeclass is given). Errors in
+    the path or new typeclass will lead to the old typeclass being
+    kept. The location of the typeclass module is searched from the
+    default typeclass directory, as defined in the server settings.
 
     }}}
 === @unlink ===
  * `key` = `@unlink`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(unlink) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(unlink) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @unlink - unconnect objects
 
@@ -826,10 +796,10 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @wipe ===
  * `key` = `@wipe`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(wipe) or perm(Builders)` 
- * [HelpSystem help_category] = `Building` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(wipe) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @wipe - clears attributes
 
@@ -837,20 +807,20 @@ how commands work can be found in the [Commands Command documentation].
       @wipe <object>[/attribute[/attribute...]]
 
     Example:
-      @wipe box 
+      @wipe box
       @wipe box/colour
 
     Wipes all of an object's attributes, or optionally only those
-    matching the given attribute-wildcard search string. 
+    matching the given attribute-wildcard search string.
     }}}
-== Comms == 
+== Comms ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/comms.py Link to Python module]
-=== @cboot ===
+=== @cboot (OOC command) ===
  * `key` = `@cboot`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd: not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd: not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cboot
 
@@ -863,26 +833,26 @@ how commands work can be found in the [Commands Command documentation].
     Kicks a player or object from a channel you control.
 
     }}}
-=== @ccreate ===
+=== @ccreate (OOC command) ===
  * `key` = `@ccreate`
- * `aliases` = `channelcreate` 
- * [Locks locks] = `cmd:not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `channelcreate`
+ * [Locks locks] = `cmd:not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @ccreate
-    channelcreate 
+    channelcreate
     Usage:
      @ccreate <new channel>[;alias;alias...] = description
 
     Creates a new channel owned by you.
     }}}
-=== @cdesc ===
+=== @cdesc (OOC command) ===
  * `key` = `@cdesc`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cdesc - set channel description
 
@@ -890,14 +860,14 @@ how commands work can be found in the [Commands Command documentation].
       @cdesc <channel> = <description>
 
     Changes the description of the channel as shown in
-    channel lists. 
+    channel lists.
     }}}
-=== @cdestroy ===
+=== @cdestroy (OOC command) ===
  * `key` = `@cdestroy`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd: not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd: not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cdestroy
 
@@ -906,12 +876,12 @@ how commands work can be found in the [Commands Command documentation].
 
     Destroys a channel that you control.
     }}}
-=== @cemit ===
+=== @cemit (OOC command) ===
  * `key` = `@cemit`
- * `aliases` = `@cmsg` 
- * [Locks locks] = `cmd: not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@cmsg`
+ * [Locks locks] = `cmd: not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cemit - send a message to channel
 
@@ -926,14 +896,14 @@ how commands work can be found in the [Commands Command documentation].
     Allows the user to broadcast a message over a channel as long as
     they control it. It does not show the user's name unless they
     provide the /sendername switch.
-    
+
     }}}
-=== @channels ===
+=== @channels (OOC command) ===
  * `key` = `@channels`
- * `aliases` = `@clist, channels, comlist, chanlist, channellist, all channels` 
- * [Locks locks] = `cmd: not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@clist, channels, comlist, chanlist, channellist, all channels`
+ * [Locks locks] = `cmd: not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @clist
 
@@ -942,44 +912,44 @@ how commands work can be found in the [Commands Command documentation].
       @clist
       comlist
 
-    Lists all channels available to you, wether you listen to them or not. 
+    Lists all channels available to you, wether you listen to them or not.
     Use 'comlist" to only view your current channel subscriptions.
     }}}
-=== @cset ===
+=== @cset (OOC command) ===
  * `key` = `@cset`
- * `aliases` = `@cclock` 
- * [Locks locks] = `cmd:not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@cclock`
+ * [Locks locks] = `cmd:not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cset - changes channel access restrictions
-    
+
     Usage:
       @cset <channel> [= <lockstring>]
 
     Changes the lock access restrictions of a channel. If no
     lockstring was given, view the current lock definitions.
     }}}
-=== @cwho ===
+=== @cwho (OOC command) ===
  * `key` = `@cwho`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd: not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd: not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @cwho
-    
-    Usage: 
+
+    Usage:
       @cwho <channel>
 
     List who is connected to a given channel you have access to.
     }}}
-=== @imc2chan ===
+=== @imc2chan (OOC command) ===
  * `key` = `@imc2chan`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:serversetting(IMC2_ENABLED) and pperm(Immortals)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:serversetting(IMC2_ENABLED) and pperm(Immortals)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     imc2chan - link an evennia channel to imc2
 
@@ -988,47 +958,47 @@ how commands work can be found in the [Commands Command documentation].
 
     Switches:
       /disconnect - this clear the imc2 connection to the channel.
-      /remove     -                " 
+      /remove     -                "
       /list       - show all imc2<->evennia mappings
 
     Example:
       @imc2chan myimcchan = ievennia
-      
+
     Connect an existing evennia channel to a channel on an IMC2
     network. The network contact information is defined in settings and
     should already be accessed at this point. Use @imcchanlist to see
     available IMC channels.
 
     }}}
-=== @imcinfo ===
+=== @imcinfo (OOC command) ===
  * `key` = `@imcinfo`
- * `aliases` = `@imcchanlist, @imclist, @imcwhois` 
- * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) and pperm(Wizards)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@imcchanlist, @imclist, @imcwhois`
+ * [Locks locks] = `cmd: serversetting(IMC2_ENABLED) and pperm(Wizards)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     imcinfo - package of imc info commands
 
     Usage:
       @imcinfo[/switches]
       @imcchanlist - list imc2 channels
-      @imclist -     list connected muds 
+      @imclist -     list connected muds
       @imcwhois <playername> - whois info about a remote player
 
     Switches for @imcinfo:
       channels - as @imcchanlist (default)
-      games or muds - as @imclist 
+      games or muds - as @imclist
       whois - as @imcwhois (requires an additional argument)
       update - force an update of all lists
-     
+
     Shows lists of games or channels on the IMC2 network.
     }}}
-=== @irc2chan ===
+=== @irc2chan (OOC command) ===
  * `key` = `@irc2chan`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:serversetting(IRC_ENABLED) and pperm(Immortals)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:serversetting(IRC_ENABLED) and pperm(Immortals)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @irc2chan - link evennia channel to an IRC channel
 
@@ -1037,24 +1007,24 @@ how commands work can be found in the [Commands Command documentation].
 
     Switches:
       /disconnect - this will delete the bot and remove the irc connection to the channel.
-      /remove     -                                 " 
+      /remove     -                                 "
       /list       - show all irc<->evennia mappings
 
     Example:
       @irc2chan myircchan = irc.dalnet.net 6667 myevennia-channel evennia-bot
 
-    This creates an IRC bot that connects to a given IRC network and channel. It will 
-    relay everything said in the evennia channel to the IRC channel and vice versa. The 
-    bot will automatically connect at server start, so this comman need only be given once. 
-    The /disconnect switch will permanently delete the bot. To only temporarily deactivate it, 
-    use the @services command instead.      
+    This creates an IRC bot that connects to a given IRC network and channel. It will
+    relay everything said in the evennia channel to the IRC channel and vice versa. The
+    bot will automatically connect at server start, so this comman need only be given once.
+    The /disconnect switch will permanently delete the bot. To only temporarily deactivate it,
+    use the @services command instead.
     }}}
-=== @rss2chan ===
+=== @rss2chan (OOC command) ===
  * `key` = `@rss2chan`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:serversetting(RSS_ENABLED) and pperm(Immortals)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:serversetting(RSS_ENABLED) and pperm(Immortals)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @rss2chan - link evennia channel to an RSS feed
 
@@ -1063,47 +1033,47 @@ how commands work can be found in the [Commands Command documentation].
 
     Switches:
       /disconnect - this will stop the feed and remove the connection to the channel.
-      /remove     -                                 " 
+      /remove     -                                 "
       /list       - show all rss->evennia mappings
 
     Example:
       @rss2chan rsschan = http://code.google.com/feeds/p/evennia/updates/basic
 
-    This creates an RSS reader  that connects to a given RSS feed url. Updates will be 
+    This creates an RSS reader  that connects to a given RSS feed url. Updates will be
     echoed as a title and news link to the given channel. The rate of updating is set
-    with the RSS_UPDATE_INTERVAL variable in settings (default is every 10 minutes). 
-    
+    with the RSS_UPDATE_INTERVAL variable in settings (default is every 10 minutes).
+
     When disconnecting you need to supply both the channel and url again so as to identify
-    the connection uniquely. 
+    the connection uniquely.
     }}}
-=== addcom ===
+=== addcom (OOC command) ===
  * `key` = `addcom`
- * `aliases` = `aliaschan, chanalias` 
- * [Locks locks] = `cmd:not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `aliaschan, chanalias`
+ * [Locks locks] = `cmd:not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     addcom - subscribe to a channel with optional alias
 
     Usage:
        addcom [alias=] <channel>
-       
+
     Joins a given channel. If alias is given, this will allow you to
     refer to the channel by this alias rather than the full channel
     name. Subsequent calls of this command can be used to add multiple
     aliases to an already joined channel.
     }}}
-=== allcom ===
+=== allcom (OOC command) ===
  * `key` = `allcom`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd: not pperm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd: not pperm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     allcom - operate on all channels
 
-    Usage:    
-      allcom [on | off | who | destroy]      
+    Usage:
+      allcom [on | off | who | destroy]
 
     Allows the user to universally turn off or on all channels they are on,
     as well as perform a 'who' for all channels they are on. Destroy deletes
@@ -1111,12 +1081,12 @@ how commands work can be found in the [Commands Command documentation].
 
     Without argument, works like comlist.
     }}}
-=== delcom ===
+=== delcom (OOC command) ===
  * `key` = `delcom`
- * `aliases` = `delaliaschan, delchanalias` 
- * [Locks locks] = `cmd:not perm(channel_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `delaliaschan, delchanalias`
+ * [Locks locks] = `cmd:not perm(channel_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     delcom - unsubscribe from channel or remove channel alias
 
@@ -1127,28 +1097,28 @@ how commands work can be found in the [Commands Command documentation].
     channel. If an alias is given, remove the alias but don't
     unsubscribe.
     }}}
-=== imctell ===
+=== imctell (OOC command) ===
  * `key` = `imctell`
- * `aliases` = `imcpage, imc2tell, imc2page` 
- * [Locks locks] = `cmd: serversetting(IMC2_ENABLED)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `imcpage, imc2tell, imc2page`
+ * [Locks locks] = `cmd: serversetting(IMC2_ENABLED)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     imctell - send a page to a remote IMC player
 
-    Usage: 
-      imctell User@MUD = <msg> 
-      imcpage      " 
+    Usage:
+      imctell User@MUD = <msg>
+      imcpage      "
 
     Sends a page to a user on a remote MUD, connected
-    over IMC2. 
+    over IMC2.
     }}}
-=== page ===
+=== page (OOC command) ===
  * `key` = `page`
- * `aliases` = `tell` 
- * [Locks locks] = `cmd:not pperm(page_banned)` 
- * [HelpSystem help_category] = `Comms` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `tell`
+ * [Locks locks] = `cmd:not pperm(page_banned)`
+ * [HelpSystem help_category] = `Comms`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     page - send private message
 
@@ -1160,78 +1130,78 @@ how commands work can be found in the [Commands Command documentation].
     Switch:
       last - shows who you last messaged
       list - show your last <number> of tells/pages (default)
-      
+
     Send a message to target user (if online). If no
     argument is given, you will get a list of your latest messages.
     }}}
-== General == 
+== General ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/general.py Link to Python module]
-=== @encoding ===
+=== @encoding (OOC command) ===
  * `key` = `@encoding`
- * `aliases` = `@encode` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@encode`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     encoding - set a custom text encoding
 
-    Usage: 
+    Usage:
       @encoding/switches [<encoding>]
 
     Switches:
       clear - clear your custom encoding
 
-           
-    This sets the text encoding for communicating with Evennia. This is mostly an issue only if 
+
+    This sets the text encoding for communicating with Evennia. This is mostly an issue only if
     you want to use non-ASCII characters (i.e. letters/symbols not found in English). If you see
     that your characters look strange (or you get encoding errors), you should use this command
-    to set the server encoding to be the same used in your client program. 
-    
+    to set the server encoding to be the same used in your client program.
+
     Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
-    
-    If you don't submit an encoding, the current encoding will be displayed instead. 
+
+    If you don't submit an encoding, the current encoding will be displayed instead.
     }}}
-=== @ic ===
+=== @ic (OOC command) ===
  * `key` = `@ic`
- * `aliases` = `@puppet` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@puppet`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Switch control to an object
-    
+
     Usage:
       @ic <character>
-      
-    Go in-character (IC) as a given Character. 
+
+    Go in-character (IC) as a given Character.
 
     This will attempt to "become" a different object assuming you have
     the right to do so.  You cannot become an object that is already
     controlled by another player. In principle <character> can be
-    any in-game object as long as you have access right to puppet it. 
+    any in-game object as long as you have access right to puppet it.
     }}}
-=== @ooc ===
+=== @ooc (OOC command) ===
  * `key` = `@ooc`
- * `aliases` = `@unpuppet` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@unpuppet`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @ooc - go ooc
-    
+
     Usage:
       @ooc
-      
+
     Go out-of-character (OOC).
 
     This will leave your current character and put you in a incorporeal OOC state.
     }}}
-=== @password ===
+=== @password (OOC command) ===
  * `key` = `@password`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @password - set your password
 
@@ -1240,71 +1210,71 @@ how commands work can be found in the [Commands Command documentation].
 
     Changes your password. Make sure to pick a safe one.
     }}}
-=== @quit ===
+=== @quit (OOC command) ===
  * `key` = `@quit`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     quit
 
     Usage:
-      @quit 
+      @quit
 
     Gracefully disconnect from the game.
     }}}
 === access ===
  * `key` = `access`
- * `aliases` = `groups, hierarchy` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `groups, hierarchy`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     access - show access groups
 
     Usage:
       access
 
-    This command shows you the permission hierarchy and 
+    This command shows you the permission hierarchy and
     which permission groups you are a member of.
     }}}
 === drop ===
  * `key` = `drop`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     drop
 
     Usage:
       drop <obj>
-      
-    Lets you drop an object from your inventory into the 
+
+    Lets you drop an object from your inventory into the
     location you are currently in.
     }}}
 === get ===
  * `key` = `get`
- * `aliases` = `grab` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `grab`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     get
 
     Usage:
       get <obj>
-      
+
     Picks up an object from your location and puts it in
     your inventory.
     }}}
 === help ===
  * `key` = `help`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     The main help command
 
@@ -1314,14 +1284,14 @@ how commands work can be found in the [Commands Command documentation].
       help all
 
     This will search for help on commands and other
-    topics related to the game. 
+    topics related to the game.
     }}}
-=== help ===
+=== help (OOC command) ===
  * `key` = `help`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     The main help command
 
@@ -1331,59 +1301,59 @@ how commands work can be found in the [Commands Command documentation].
       help all
 
     This will search for help on commands and other
-    topics related to the game. 
+    topics related to the game.
     }}}
 === home ===
  * `key` = `home`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(home) or perm(Builders)` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(home) or perm(Builders)`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     home
 
     Usage:
-      home 
+      home
 
     Teleports the player to their home.
     }}}
 === inventory ===
  * `key` = `inventory`
- * `aliases` = `inv, i` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `inv, i`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     inventory
 
     Usage:
       inventory
       inv
-      
+
     Shows a player's inventory.
     }}}
 === look ===
  * `key` = `look`
- * `aliases` = `l, ls` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `l, ls`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     look
 
     Usage:
       look
-      look <obj> 
+      look <obj>
       look *<player>
 
     Observes your location or objects in your vicinity.
     }}}
-=== look ===
+=== look (OOC command) ===
  * `key` = `look`
- * `aliases` = `l, ls` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `l, ls`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     ooc look
 
@@ -1392,16 +1362,16 @@ how commands work can be found in the [Commands Command documentation].
 
     This is an OOC version of the look command. Since a
     Player doesn't have an in-game existence, there is no
-    concept of location or "self". If we are controlling 
-    a character, pass control over to normal look. 
+    concept of location or "self". If we are controlling
+    a character, pass control over to normal look.
 
     }}}
 === nick ===
  * `key` = `nick`
- * `aliases` = `nickname, nicks, @nick, alias` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `nickname, nicks, @nick, alias`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Define a personal alias/nick
 
@@ -1409,16 +1379,16 @@ how commands work can be found in the [Commands Command documentation].
       nick[/switches] <nickname> = [<string>]
       alias             ''
 
-    Switches:      
+    Switches:
       object   - alias an object
-      player   - alias a player 
+      player   - alias a player
       clearall - clear all your aliases
-      list     - show all defined aliases 
-      
+      list     - show all defined aliases
+
     If no switch is given, a command alias is created, used
     to replace strings before sending the command. Give an empty
     right-hand side to clear the nick
-      
+
     Creates a personal nick for some in-game object or
     string. When you enter that string, it will be replaced
     with the alternate string. The switches dictate in what
@@ -1426,14 +1396,14 @@ how commands work can be found in the [Commands Command documentation].
     is None, the alias (if it exists) will be cleared.
     Obs - no objects are actually changed with this command,
     if you want to change the inherent aliases of an object,
-    use the @alias command instead. 
+    use the @alias command instead.
     }}}
 === pose ===
  * `key` = `pose`
- * `aliases` = `:, emote` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `:, emote`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     pose - strike a pose
 
@@ -1444,81 +1414,67 @@ how commands work can be found in the [Commands Command documentation].
     Example:
       pose is standing by the wall, smiling.
        -> others will see:
-     Tom is standing by the wall, smiling.    
+     Tom is standing by the wall, smiling.
 
     Describe an script being taken. The pose text will
-    automatically begin with your name. 
+    automatically begin with your name.
     }}}
 === say ===
  * `key` = `say`
- * `aliases` = `", '` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `", '`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     say
 
     Usage:
       say <message>
-      
-    Talk to those in your current location. 
+
+    Talk to those in your current location.
     }}}
 === who ===
  * `key` = `who`
- * `aliases` = `doing` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `General` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `doing`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `General`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     who
 
     Usage:
-      who 
-      doing 
+      who
+      doing
 
     Shows who is currently online. Doing is an alias that limits info
     also for those with all permissions.
     }}}
-== System == 
+== System ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/system.py Link to Python module]
 === @objects ===
  * `key` = `@objects`
- * `aliases` = `@listobjects, @listobjs, @stats, @db` 
- * [Locks locks] = `cmd:perm(listobjects) or perm(Builders)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@listobjects, @listobjs, @stats, @db`
+ * [Locks locks] = `cmd:perm(listobjects) or perm(Builders)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Give a summary of object types in database
 
     Usage:
       @objects [<nr>]
 
-    Gives statictics on objects in database as well as 
-    a list of <nr> latest objects in database. If not 
+    Gives statictics on objects in database as well as
+    a list of <nr> latest objects in database. If not
     given, <nr> defaults to 10.
-    }}}
-=== @ps ===
- * `key` = `@ps`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(ps) or perm(Builders)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{
-    list processes
-    
-    Usage
-      @ps 
-
-    Shows the process/event table.
     }}}
 === @py ===
  * `key` = `@py`
- * `aliases` = `!` 
- * [Locks locks] = `cmd:perm(py) or perm(Immortals)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `!`
+ * [Locks locks] = `cmd:perm(py) or perm(Immortals)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    Execute a snippet of python code 
+    Execute a snippet of python code
 
     Usage:
       @py <cmd>
@@ -1527,27 +1483,22 @@ how commands work can be found in the [Commands Command documentation].
     available for convenience in order to offer access to the system
     (you can import more at execution time).
 
-    Available variables in @py environment: 
+    Available variables in @py environment:
       self, me                   : caller
       here                       : caller.location
-      obj                        : dummy obj instance
-      script                     : dummy script instance
-      config                     : dummy conf instance                    
-      ObjectDB                   : ObjectDB class
-      ScriptDB                   : ScriptDB class
-      ServerConfig               : ServerConfig class
+      ev                         : the evennia API
       inherits_from(obj, parent) : check object inheritance
 
     {rNote: In the wrong hands this command is a severe security risk.
     It should only be accessible by trusted server admins/superusers.{n
 
     }}}
-=== @reload ===
+=== @reload (OOC command) ===
  * `key` = `@reload`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(reload) or perm(Immortals)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(reload) or perm(Immortals)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Reload the system
 
@@ -1558,12 +1509,12 @@ how commands work can be found in the [Commands Command documentation].
     affected. Non-persistent scripts will survive a @reload (use
     @reset to purge) and at_reload() hooks will be called.
     }}}
-=== @reset ===
+=== @reset (OOC command) ===
  * `key` = `@reset`
- * `aliases` = `@reboot` 
- * [Locks locks] = `cmd:perm(reload) or perm(Immortals)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@reboot`
+ * [Locks locks] = `cmd:perm(reload) or perm(Immortals)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Reset and reboot the system
 
@@ -1577,16 +1528,16 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @scripts ===
  * `key` = `@scripts`
- * `aliases` = `@listscripts` 
- * [Locks locks] = `cmd:perm(listscripts) or perm(Wizards)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@listscripts`
+ * [Locks locks] = `cmd:perm(listscripts) or perm(Wizards)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Operate on scripts.
 
     Usage:
       @scripts[/switches] [<obj or scriptid>]
-      
+
     Switches:
       stop - stops an existing script
       kill - kills a script - without running its cleanup hooks
@@ -1600,24 +1551,24 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @serverload ===
  * `key` = `@serverload`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(list) or perm(Immortals)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
-{{{ 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(list) or perm(Immortals)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
     server load statistics
 
     Usage:
        @serverload
 
-    Show server load statistics in a table. 
+    Show server load statistics in a table.
     }}}
 === @service ===
  * `key` = `@service`
- * `aliases` = `@services` 
- * [Locks locks] = `cmd:perm(service) or perm(Immortals)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@services`
+ * [Locks locks] = `cmd:perm(service) or perm(Immortals)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @service - manage services
 
@@ -1628,17 +1579,17 @@ how commands work can be found in the [Commands Command documentation].
       list   - shows all available services (default)
       start  - activates a service
       stop   - stops a service
-      
+
     Service management system. Allows for the listing,
     starting, and stopping of services. If no switches
     are given, services will be listed.
     }}}
-=== @shutdown ===
+=== @shutdown (OOC command) ===
  * `key` = `@shutdown`
- * `aliases` = `<None>` 
- * [Locks locks] = `cmd:perm(shutdown) or perm(Immortals)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(shutdown) or perm(Immortals)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @shutdown
 
@@ -1649,24 +1600,24 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @time ===
  * `key` = `@time`
- * `aliases` = `@uptime` 
- * [Locks locks] = `cmd:perm(time) or perm(Players)` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `@uptime`
+ * [Locks locks] = `cmd:perm(time) or perm(Players)`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @time
 
     Usage:
-      @time 
-    
+      @time
+
     Server local time.
     }}}
 === @version ===
  * `key` = `@version`
- * `aliases` = `<None>` 
- * [Locks locks] = `<No access>` 
- * [HelpSystem help_category] = `System` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `<None>`
+ * [Locks locks] = `<No access>`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     @version - game version
 
@@ -1675,40 +1626,40 @@ how commands work can be found in the [Commands Command documentation].
 
     Display the game version info.
     }}}
-== Unloggedin == 
+== Unloggedin ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/unloggedin.py Link to Python module]
-=== __unloggedin_look_command ===
+=== __unloggedin_look_command (Unloggedin command) ===
  * `key` = `__unloggedin_look_command`
- * `aliases` = `look, l` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `Unloggedin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `look, l`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `Unloggedin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    This is an unconnected version of the look command for simplicity. 
+    This is an unconnected version of the look command for simplicity.
 
-    This is called by the server and kicks everything in gear. 
-    All it does is display the connect screen. 
+    This is called by the server and kicks everything in gear.
+    All it does is display the connect screen.
     }}}
-=== connect ===
+=== connect (Unloggedin command) ===
  * `key` = `connect`
- * `aliases` = `conn, con, co` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `Unloggedin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `conn, con, co`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `Unloggedin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Connect to the game.
 
-    Usage (at login screen): 
+    Usage (at login screen):
       connect <email> <password>
-      
+
     Use the create command to first create an account before logging in.
     }}}
-=== create ===
+=== create (Unloggedin command) ===
  * `key` = `create`
- * `aliases` = `cre, cr` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `Unloggedin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `cre, cr`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `Unloggedin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     Create a new account.
 
@@ -1718,22 +1669,22 @@ how commands work can be found in the [Commands Command documentation].
     This creates a new player account.
 
     }}}
-=== help ===
+=== help (Unloggedin command) ===
  * `key` = `help`
- * `aliases` = `h, ?` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `Unloggedin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `h, ?`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `Unloggedin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     This is an unconnected version of the help command,
-    for simplicity. It shows a pane of info. 
+    for simplicity. It shows a pane of info.
     }}}
-=== quit ===
+=== quit (Unloggedin command) ===
  * `key` = `quit`
- * `aliases` = `q, qu` 
- * [Locks locks] = `cmd:all()` 
- * [HelpSystem help_category] = `Unloggedin` 
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) = 
+ * `aliases` = `q, qu`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `Unloggedin`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
     We maintain a different version of the quit command
     here for unconnected players for the sake of simplicity. The logged in
