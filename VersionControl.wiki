@@ -92,28 +92,26 @@ See the Mercurial manuals for learning more about useful day-to-day commands, an
 
 The most common case of this is when you have fixed an Evennia bug and want to make the fix available to Evennia maintainers. But you can also share your work with other people on your game-development team if you don't worry about the changes being publicly visible. 
 
-Go online and create an "online clone" of Evennia as described [Contributing here]. Pull this repo to your local machine -- so if your clone is named `my-evennia-clone`, you do something like this: 
+Let's take the example of debugging Evennia. Go online and create an "online clone" of Evennia as described [Contributing here]. Pull this repo to your local machine -- so if your clone is named `my-evennia-fixes`, you do something like this: 
 {{{
-hg clone https://<yourname>@code.google.com/r/my-evennia-clone evennia-myclone
+hg clone https://<yourname>@code.google.com/r/my-evennia-fixes evennia-fixes
 }}}
-You will now have a new folder `evennia-myclone`. This works like any other mercurial repository except you also have push-rights to your online clone from it. Either code directly in this repository or pull your changes into it from one of your other repos before pushing. 
-
-You can create any number of online repos to use for various purposes. For example, say you want to contribute to Evennia by fixing bugs. You'd first create an online clone named (say) `evennia-myfixes`. You pull that into a local repo named the same. When working with this, you first make sure to update it to the latest official Evennia version: 
+You will now have a new folder `evennia-fixes`. Let's assume we want to use this to push bug fixes to Evennia. It works like any other mercurial repository except you also have push-rights to your online clone from it. When working, you'd first update it to the latest upstream Evennia version: 
 {{{
  cd evennia-main
  hg pull 
  hg update    
- cd ../evennia-myfixes
+ cd ../evennia-fixes
  hg pull ../evennia-main
  hg update 
 }}}
-Now you fix things in `evennia-myfixes` before committing your changes. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. Finally you push all the committed changes to your online clone so everyone can see: 
+Now you fix things in `evennia-fixes`. Commit your changes as described above. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. You can do any number of commits as you work. Once you are at a stage where you want to show what you did to the world, you push all the so-far committed changes to your online clone:
 {{{
  hg push
 }}}
 (You'd next need to tell Evennia devs that they should merge your brilliant changes into Evennia proper. Create a new [https://code.google.com/p/evennia/issues/list Issue] of type _Merge Request_, informing them of this.)
 
-The same procedure works also if you are sharing code with other devs using Evennia, just pull stuff from the relevant local repository (like `evennia-mygame`) and push them to a suitably named online clone so they can get at it. 
+Apart from supporting Evennia itself you can have any number of online clones for different purposes, such as sharing game code or collaborate on solutions. Just pull stuff from whichever relevant local repository you have (like `evennia-mygame`) and push to a suitably named online clone so people can get to it. 
 
 = Sharing your code only with a small coding team =
 
