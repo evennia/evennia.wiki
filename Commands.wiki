@@ -15,11 +15,11 @@ there is nothing that prevents you from implementing a completely
 different command scheme for your game. You can find the default
 commands in `src/commands/default`. You should not edit these directly - they will be updated by the Evennia team as new features are added. Rather you should look to them for inspiration and inherit your own designs from them. 
 
-There are two components to having a command running - the _Command_ class and the _Command Set_ you want to store that command in. 
+There are two components to having a command running - the _Command_ class and the _Command Set_. 
 
-A _Command_ is a python class containing all the functioning code for what a command does - for example, a _look_ command would contain code for describing other objects.
+A _Command_ is a python class containing all the functioning code for what a command does - for example, a _get_ command would contain code for picking up objects.
 
-A _Command Set_ (often referred to as a !CmdSet) is a python class holding any number of Command class instances, and one Command can go into many different command sets. By storing the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands _climb_ and _chop down_. Or a "Clock" with a cmdset containing the single command _check time_.
+A _Command Set_ (often referred to as a !CmdSet) is like a container for one or more Commands. A given Command can go into any number of different command sets. By putting the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands _climb_ and _chop down_. Or a "Clock" with a cmdset containing the single command _check time_.
 
 == Defining a Command ==
 
@@ -33,81 +33,88 @@ class MyCmd(Command):
    This is the help-text for the command
    """
    key = "mycommand" 
-   locks = "cmd:all()" # this lock means cmd is available to all
    def parse(self):
        # parsing the command line here
    def func(self):
        # executing the command here 
 }}}
-You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class when you call that command, then assigns the new object a few useful properties that you can assume to always be available. 
+You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class and uses that instance whenever you use this command - it also dynamically assigns the new command instance a few useful properties that you can assume to always be available. 
 
 === Properties assigned to the command instance at run-time ===
 
-Let's say player _Bob_ with a character _!BigGuy_ enters the command `look at sword`. After the system having successfully identified this a the "look" command and determined that _!BigGuy_ really has access to a command named `look`, it chugs the `look` command class out of storage and creates a new instance of it. After some more checks it then assigns it the following properties:
- * `caller` - a reference to the object executing the command - this is normally _!BigGuy_, not _Bob_! The command system usually deals with things on the character level. If you want to do something to the player in your command, do so through `caller.player`. The only exception to this is if you stored your cmdset directly on the _Player_ object (usually used only when a Player has no character assigned to them, like when creating a new one). 
- * `cmdstring` - the matched key for the command. This would be "`look`" in our example.
- * `args` - this is the rest of the string, except the command name. So if the string entered was `look at sword`, `args` would simply be "`at sword`".  
- * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_ - so `obj` will point to !BigGuy.  Otherwise `obj` could be any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object or a [https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py red button] that you can "`push`".
+Let's say player _Bob_ with a character _!BigGuy_ enters the command _look at sword_. After the system having successfully identified this a the "look" command and determined that _!BigGuy_ really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
+ * `caller` - a reference to the object executing the command - this is normally the Character_!BigGuy_, not his Player _Bob_ ! If you want to do something to the player (_Bob_) in your command, do so through `caller.player`. (Since cmdsets can be put directly on Players, caller _can_ be a Player object as well, such commands are usually quite specific though). 
+ * `cmdstring` - the matched key for the command. This would be _look_ in our example.
+ * `args` - this is the rest of the string, except the command name. So if the string entered was _look at sword_, `args` would be "_at sword_".  
+ * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_ - so `obj` will point to !BigGuy.  Otherwise `obj` could be a Player or any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object or a [https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py red button] that you can "`push`".
  * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system] (_Advanced note: the merged cmdset need NOT be the same as !BigGuy.cmdset. The merged set can be a combination of the cmdsets from other objects in the room, for example_). 
  
 === Defining your own command classes ===
 
 Beyond the properties Evennia always assigns to the command at runtime (listed above), your job is to define the following class properties: 
- * `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique.  it can be more than one word long in a string, like "press button" or "pull lever left".  
+ * `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique. A key can consist of more than one word, like "press button" or "pull left lever".  
  * `aliases` (optional list) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
- * `locks` (string) - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone. 
+ * `locks` (string) - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't put a lock string, this will be assigned for you). 
  * `help_category` (optional string) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
- * `save_for_next` (optional boolean). This defaults to `False`. If `True`, this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command called by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage. 
- * 'arg_regex' (optional raw string): This should be given as a [http://docs.python.org/library/re.html raw regular expression string]. This will be compiled by the system at runtime. This allows you to customize how the part _immediately following_ the command name (or alias) must look in order for the parser to match for this command. Normally the parser is highly efficient in picking out the command name, also as the beginning of a longer word (as long as the longer word is not a command name in it self). So `"lookme"` will be parsed as the command `"look"` followed by the argument `"me"`. By using `arg_regex` you could for example force the parser to require an optional space following the command name (regex string for this would be `r"\s.*?|$"`). In that case, `"lookme"` will lead to an "command not found" error while `"look me"` will work as expected. 
+ * `save_for_next` (optional boolean). This defaults to `False`. If `True`, a copy of this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage. 
+ * 'arg_regex' (optional raw string): This should be given as a [http://docs.python.org/library/re.html raw regular expression string]. The regex will be compiled by the system at runtime. This allows you to customize how the part _immediately following_ the command name (or alias) must look in order for the parser to match for this command. Normally the parser is highly efficient in picking out the command name, also as the beginning of a longer word (as long as the longer word is not a command name in it self). So `"lookme"` will be parsed as the command `"look"` followed by the argument `"me"`. By using `arg_regex` you could for example force the parser to require a space to follow the command name (regex string for this would be `r"\s.*?|$"`). In that case, only `"look me"` will work whereas `"lookme"` will lead to an "command not found" error. 
  * auto_help (optional boolean). Defaults to `True`. This allows for turning off the [HelpSystem#Command_Auto-help_system auto-help system] on a per-command basis. This could be useful if you either want to write your help entries manually or hide the existence of a command from `help`'s generated list. 
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
 
-`parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). The default mux-like system uses this method to detect "command switches", to take one example. 
+`parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). To take an example, the default mux-like system uses this method to detect "command switches" and store them as a list in `self.switches`. Since the parsing is usually quite similar inside a command scheme you should make `parse()` as generic as possible and then inherit from it rather than re-implementing it over and over. In this way, the default `MuxCommand` class implements a `parse()` for all child commands to use. 
 
 `func()` is called right after `parse()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
 
 Finally, you should always make an informative [http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring doc string] (`__doc__`) at the top of your class. This string is dynamically read by the [HelpSystem Help system] to create the help entry for this command. You should decide on a way to format your help and stick to that. 
 
-Below is how you define a simple alternative "`look at`" command:
+Below is how you define a simple alternative "`smile`" command:
 {{{
 from ev import Command
 
-class CmdLookAt(Command):
+class CmdSmile(Command):
     """
-    An alternative (and silly) look command
+    A smile command
 
     Usage: 
-      look at <what>
+      smile [at] [<someone>]
+      grin [at] [<someone>] 
 
-    Where <what> may only be 'here' in this example.
+    Smiles to someone in your vicinity or to the room
+    in general.
 
-    This initial string (the __doc__ string)
+    (This initial string (the __doc__ string)
     is also used to auto-generate the help 
-    for this command ...
+    for this command)
     """ 
-    
-    key = "look at" # this is the command name to use
-    aliases = ["la", "look a"] # aliases to the command name
+  
+    key = "smile"
+    aliases = ["smile at", "grin", "grin at"] 
     locks = "cmd:all()"
     help_category = "General"
-
+  
     def parse(self):
         "Very trivial parser" 
-        self.what = self.args.strip() 
+        self.target = self.args.strip() 
 
     def func(self):
         "This actually does things"
         caller = self.caller
-        if not self.what:
-            caller.msg("Look at what?")
-        elif self.what == 'here':
-            # look at the current location
-            description = caller.location.db.desc  
-            caller.msg(description)
+        if not self.target or self.target == "here":
+            string = "%s smiles." % caller.name
+            caller.location.msg_contents(string, exclude=caller)
+            caller.msg("You smile.")
         else:
-            # we don't add any more functionality in this example
-            caller.msg("Sorry, you can only look 'here'...")
+            target = self.search(self.target)
+            if not target: 
+                # self.search handles error messages
+                return
+            string = "%s smiles to you." % caller.name
+            target.msg(string)
+            string = "You smile to %s." % target.name
+            caller.msg(string)
+            string = "%s smiles to %s." % (caller.name, target.name)           
+            caller.location.msg_contents(string, exclude=[caller,target])
 }}}
 The power of having commands as classes and to separate `parse()` and
 `func()` lies in the ability to inherit functionality without having
@@ -121,13 +128,13 @@ it yet. To tell it we have to add it to a _Command Set_.
 
 == Command Sets ==
 
-All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored on game [Objects objects] and on [Players] respectively. 
+All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored either on game [Objects Objects] or on [Players]. 
 
-When a user issues a command, it is matched against the contents of all cmdsets available at the time, [Commands#Adding_and_merging_command_sets merged together]. The currently valid command sets are collected from the following sources, in this order:
+When a user issues a command, it is matched against the contents of all cmdsets available to the user at the moment, [Commands#Adding_and_merging_command_sets merged together]. The currently valid command sets are collected from the following sources, in this order:
  * The active cmdset on the character object 
  * The cmdsets of objects carried by the character
  * The cmdset of the current location
- * The cmdset of objects in the currrent location (this includes exits)
+ * The cmdset(s) of objects in the current location (this includes exits)
  * The channel commandset
  * The cmdset defined on the Player object controlling the character (OOC cmdset)
 
@@ -184,7 +191,7 @@ For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by
 This is a summary of the information from the previous sections. Let's assume you have just downloaded Evennia and wants to try to add a new command to use. This is the way to do it. 
 
  # In `game/gamesrc/commands`, create a new module. Name it, say, `mycommand.py`. Copy from the templates in `examples/` if you like.
- # Import `ev.default_cmds` and access `MuxCommand` from that (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
+ # In this file, import `ev.default_cmds` and access `MuxCommand` from that (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
  # Create a new class in `mycommand` that inherits from `MuxCommand`.
  # Set the class variable `key` to the name to call your command with, say `mycommand`.
  # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring]. If you are unsure, use "cmd:all()".
@@ -219,9 +226,10 @@ class MyCommand(default_cmds.MuxCommand):
 
 Next we want to make this command available to us. There are many ways to do this, but all of them involves putting this command in a _Command Set_. First, let's try the more involved way. 
 
- # Create a class that inherits from `ev.CmdSet`. 
+ # Create a new file in `game/gamesrc/commands` named, say, `mycmdset.py`. Copy from the relevant template in `examples` if you want. Note: In this simple example you could of course also have put the cmdset together with your command in `mycommand.py` if you wanted). 
+ # In this file, create a class that inherits from `ev.CmdSet`. 
  # (Optionally) set a key to name your command set.
- # Add a method `at_cmdset_creation()` and use the `self.add()` method to add your command to the command set. 
+ # Add a method `at_cmdset_creation()` and use the `self.add()` method to add your command(s) to the command set. 
 This is what we have now:
 {{{
 from ev import CmdSet
@@ -235,7 +243,7 @@ class MyCmdSet(CmdSet):
         self.add(mycommand.MyCommand()) 
 }}}
 
-This new command set could of course contain any number of commands. We will now temporarily _merge_ this command set to your current set. This is a convenient way to test cmdsets without messing with your default setup - if you reset those extra comands will be gone again. 
+This new command set could of course contain any number of commands. We will now temporarily _merge_ this command set to your current set. This is a convenient way to test cmdsets without messing with your default setup - if you reset the server those extra comands will be gone again. 
 
 Log into your game (as user #1) and add the cmdset to yourself like this: 
 {{{
@@ -245,7 +253,7 @@ There, you should now be able to run the `mycommand` command.
 
 To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set (you can also name the set to remove, this where the cmdset's key comes in handy). 
 
-You can replace an object's default command set with this command:
+You can replace an object's default command set with this command (don't do it, you don't really want to replace the default set with a single command!):
 {{{
 @py self.search("myobject").cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
@@ -266,7 +274,7 @@ to update the server to your changes.
 
 Instead of manually appending your custom cmdset you can choose to extend Evennia's  default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
 
-The default command set is found in `src/commands/default/cmdset_default.py` but the template in `gamesrc/commands/examples/` already shows how to extend it. Copy that file to `game/gamesrc/` and edit `settings.CMDSET_DEFAULT` to point to this class instead. Next you add your new commands to the end of the Default Cmdset in that file and you will in fact append it to the existing command set. 
+The default command set is found in `src/commands/default/cmdset_default.py` but the template in `gamesrc/commands/examples/` already shows how to extend it. Copy the template up one level to `game/gamesrc/` and edit `settings.CMDSET_DEFAULT` to point to this class instead of the one in `src/`. Next you add your new commands to the end of the Default Cmdset in that file and you will in fact append it to the existing command set. 
 {{{
 # file gamesrc/commands/examples/cmdset.py
 ...
