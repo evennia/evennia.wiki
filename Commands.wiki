@@ -385,7 +385,7 @@ _Note: This is an advanced topic. Skip it if this is your first time learning ab
 There are several command-situations that are exceptional in the eyes
 of the server. What happens if the player enters an empty string? What
 if the 'command' given is infact the name of a channel the user wants 
-to send a message to? Or maybe the name of an exit they want to traverse?
+to send a message to? Or if there are multiple command possibilities?
 
 Such 'special cases' are handled by what's called  _system commands_. A system
 command is defined in the same way as other commands, except that their
