@@ -10,7 +10,7 @@ import os, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
 os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
 
-from src.commands import default
+from src.commands.default import cmdset_default, cmdset_ooc, cmdset_unloggedin
 
 HEADER = \
 """#summary Auto-generated list of default Evennia commands
@@ -89,7 +89,9 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
 
 def run_update():
     fname = "DefaultCommandHelp.wiki"
-    sets = [default.DefaultCmdSet(), default.UnloggedinCmdSet(), default.OOCCmdSet()]
+    sets = [cmdset_default.DefaultCmdSet(),
+            cmdset_unloggedin.UnloggedinCmdSet(),
+            cmdset_ooc.OOCCmdSet()]
     print "... obtained default cmdsets"
     cmd_dict = get_command_docs(sets)
     ncmd = sum([len(clist) for clist in cmd_dict.values()])

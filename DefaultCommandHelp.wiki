@@ -14,7 +14,7 @@ objects they are defined on.
  * All other commands are _On-Character_ commands, commands defined in !DefaultCmdset and available in the game.
 
 The full set of available commands (all three sub-sets above) currently contains 85 commands in 6 categories. More information about
-how commands work can be found in the [Commands Command documentation].
+how commands work can be found in the [Commands Command] documentation.
 
 <wiki:toc max_depth="3" />
 
@@ -500,8 +500,13 @@ how commands work can be found in the [Commands Command documentation].
 
     Examples:
       @sethelp/add throw = This throws something at ...
-      @sethelp/append pickpocketing,Thievery,is_thief, is_staff) = This steals ...
-      @sethelp/append pickpocketing, ,is_thief, is_staff) = This steals ...
+      @sethelp/append pickpocketing,Thievery = This steals ...
+      @sethelp/append pickpocketing, ,attr(is_thief) = This steals ...
+
+    This command manipulates the help database. A help entry can be created,
+    appended/merged to and deleted. If you don't assign a category, the "General"
+    category will be used. If no lockstring is specified, default is to let everyone read
+    the help file.
 
     }}}
 === @home ===
@@ -641,7 +646,7 @@ how commands work can be found in the [Commands Command documentation].
 === @script ===
  * `key` = `@script`
  * `aliases` = `@addscript`
- * [Locks locks] = `cmd:perm(script) or perm(Wizards)`
+ * [Locks locks] = `cmd:perm(script) or perm(Builders)`
  * [HelpSystem help_category] = `Building`
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
@@ -1315,7 +1320,7 @@ how commands work can be found in the [Commands Command documentation].
     Usage:
       home
 
-    Teleports the player to their home.
+    Teleports you to your home location.
     }}}
 === inventory ===
  * `key` = `inventory`
@@ -1330,7 +1335,7 @@ how commands work can be found in the [Commands Command documentation].
       inventory
       inv
 
-    Shows a player's inventory.
+    Shows your inventory.
     }}}
 === look ===
  * `key` = `look`
@@ -1383,20 +1388,24 @@ how commands work can be found in the [Commands Command documentation].
       object   - alias an object
       player   - alias a player
       clearall - clear all your aliases
-      list     - show all defined aliases
+      list     - show all defined aliases (also "nicks" works)
 
-    If no switch is given, a command alias is created, used
-    to replace strings before sending the command. Give an empty
-    right-hand side to clear the nick
+    Examples:
+      nick hi = say Hello, I'm Sarah!
+      nick/object tom = the tall man
 
-    Creates a personal nick for some in-game object or
-    string. When you enter that string, it will be replaced
-    with the alternate string. The switches dictate in what
-    situations the nick is checked and substituted. If string
-    is None, the alias (if it exists) will be cleared.
-    Obs - no objects are actually changed with this command,
-    if you want to change the inherent aliases of an object,
-    use the @alias command instead.
+    A 'nick' is a personal shortcut you create for your own use. When
+    you enter the nick, the alternative string will be sent instead.
+    The switches control in which situations the substitution will
+    happen. The default is that it will happen when you enter a
+    command. The 'object' and 'player' nick-types kick in only when
+    you use commands that requires an object or player as a target -
+    you can then use the nick to refer to them.
+
+    Note that no objects are actually renamed or changed by this
+    command - the nick is only available to you. If you want to
+    permanently add keywords to an object for everyone to use, you
+    need build privileges and to use the @alias command.
     }}}
 === pose ===
  * `key` = `pose`
@@ -1414,9 +1423,9 @@ how commands work can be found in the [Commands Command documentation].
     Example:
       pose is standing by the wall, smiling.
        -> others will see:
-     Tom is standing by the wall, smiling.
+      Tom is standing by the wall, smiling.
 
-    Describe an script being taken. The pose text will
+    Describe an action being taken. The pose text will
     automatically begin with your name.
     }}}
 === say ===
@@ -1451,6 +1460,20 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 == System ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/system.py Link to Python module]
+=== @about ===
+ * `key` = `@about`
+ * `aliases` = `@version`
+ * [Locks locks] = `cmd:all()`
+ * [HelpSystem help_category] = `System`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
+    @about - game engine info
+
+    Usage:
+      @about
+
+    Display info about the game engine.
+    }}}
 === @objects ===
  * `key` = `@objects`
  * `aliases` = `@listobjects, @listobjs, @stats, @db`
@@ -1528,17 +1551,18 @@ how commands work can be found in the [Commands Command documentation].
     }}}
 === @scripts ===
  * `key` = `@scripts`
- * `aliases` = `@listscripts`
+ * `aliases` = `@globalscript, @listscripts`
  * [Locks locks] = `cmd:perm(listscripts) or perm(Wizards)`
  * [HelpSystem help_category] = `System`
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    Operate on scripts.
+    Operate and list global scripts, list all scrips.
 
     Usage:
-      @scripts[/switches] [<obj or scriptid>]
+      @scripts[/switches] [<obj or scriptid or script.path>]
 
     Switches:
+      start - start a script (must supply a script path)
       stop - stops an existing script
       kill - kills a script - without running its cleanup hooks
       validate - run a validation on the script(s)
@@ -1548,20 +1572,41 @@ how commands work can be found in the [Commands Command documentation].
     will be searched for all scripts defined on it, or an script name
     or dbref. For using the /stop switch, a unique script dbref is
     required since whole classes of scripts often have the same name.
+
+    Use @script for managing commands on objects.
     }}}
-=== @serverload ===
- * `key` = `@serverload`
- * `aliases` = `<None>`
+=== @server ===
+ * `key` = `@server`
+ * `aliases` = `@serverload, @serverprocess`
  * [Locks locks] = `cmd:perm(list) or perm(Immortals)`
  * [HelpSystem help_category] = `System`
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    server load statistics
+    server load and memory statistics
 
     Usage:
        @serverload
 
-    Show server load statistics in a table.
+    This command shows server load statistics and dynamic memory
+    usage.
+
+    Some Important statistics in the table:
+
+    {wServer load{n is an average of processor usage. It's usually
+    between 0 (no usage) and 1 (100% usage), but may also be
+    temporarily higher if your computer has multiple CPU cores.
+
+    The {wResident/Virtual memory{n displays the total memory used by
+    the server process.
+
+    Evennia {wcaches{n all retrieved database entities when they are
+    loaded by use of the idmapper functionality. This allows Evennia
+    to maintain the same instances of an entity and allowing
+    non-persistent storage schemes. The total amount of cached objects
+    are displayed plus a breakdown of database object types. Finally,
+    {wAttributes{n are cached on-demand for speed. The total amount of
+    memory used for this type of cache is also displayed.
+
     }}}
 === @service ===
  * `key` = `@service`
@@ -1611,20 +1656,6 @@ how commands work can be found in the [Commands Command documentation].
       @time
 
     Server local time.
-    }}}
-=== @version ===
- * `key` = `@version`
- * `aliases` = `<None>`
- * [Locks locks] = `<No access>`
- * [HelpSystem help_category] = `System`
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
-{{{
-    @version - game version
-
-    Usage:
-      @version
-
-    Display the game version info.
     }}}
 == Unloggedin ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/unloggedin.py Link to Python module]
