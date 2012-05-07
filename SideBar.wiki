@@ -4,6 +4,7 @@
  * [EvenniaIntroduction Introduction to Evennia]
  * [GettingStarted Getting Started]
  * [HowToGetAndGiveHelp Get and Give Help] 
+ * [Quirks]
  * [Links]
 
 *Sections*
