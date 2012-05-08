@@ -22,7 +22,7 @@ These are common stumbling blocks, non-intuitive behaviour and common newbie mis
 
 === Editing code directly in `src/` ===
 
-Don't do this. Doing local changes to `src` will eventually conflict with changes done by the Evennia developers. Rather you should import `src`-modules into your own custom modules in `game/gamesrc` (or copy&paste them over if you want to expand on the defaults). Next you re-point the links in your `settings` to point on your custom modules instead of the default ones. 
+Don't do this. Doing local changes to `src` will eventually conflict with changes done by the Evennia developers. Rather you should import `src`-modules into your own custom modules in `game/gamesrc` (or copy&paste them over if you want to expand on the defaults). Next you re-point the relevant links in your `settings` file to point to your custom modules instead of the default ones. 
 
 If you want to expand the web interface, copy the entire `src/web` folder over to `game/gamesrc` and change the media links in your `settings` file.
 
@@ -48,12 +48,12 @@ When storing a mutable object (usually a list or a dictionary) in an Attribute
 {{{
  object.db.mylist = [1,2,3]
 }}} 
-you should know that the connection to the database is retained also if you later extract that Attribute into another variable. So if you do 
+you should know that the connection to the database is retained also if you later extract that Attribute into another variable (what is stored and retrieved is actually a `PackedList` or a `PackedDict` that works just like their namesakes except they save themselves to the database when changed). So if you do 
 {{{
  alist = object.db.mylist
  alist.append(4)
 }}}
-this updates the database behind the scenes, so both `alist` and `object.db.mylist` are now both `[1,2,3,4]`. If you don't want this, convert the mutable object to its normal Python form. 
+this updates the database behind the scenes, so both `alist` and `object.db.mylist` are now `[1,2,3,4]`. If you don't want this, convert the mutable object to its normal Python form. 
 {{{
  blist = list(object.db.mylist)
  blist.append(4)
