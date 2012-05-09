@@ -59,3 +59,6 @@ this updates the database behind the scenes, so both `alist` and `object.db.myli
  blist.append(4)
 }}} 
 The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. You'd need to explicitly re-assign to the `mylist` Attribute in order to update the database. If you store nested mutables you only need to convert the "outermost" one in order to "break" the connection to the database like this. 
+
+=== General shakiness of the web admin ===
+Since focus has been on getting the underlying python core to work efficiently, the web admin is not quite as stable nor easy to use as we'd like at this point. Also, the web-based html code is, while working, not very pretty or clean. These are areas where we'd much appreciate getting more input and help. 
