@@ -184,24 +184,20 @@ This will stay with you until you `@reset` or `@shutdown` the server, or you run
 
 For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
-
-
 == Adding a new command - a step by step guide ==
 
-This is a summary of the information from the previous sections. Let's assume you have just downloaded Evennia and wants to try to add a new command to use. This is the way to do it. 
+This is a quick first-time tutorial based on the information from the previous sections. Let's assume you have just downloaded Evennia and wants to try to add a new command. This is the fastest way to do it. 
 
- # In `game/gamesrc/commands`, create a new module. Name it, say, `mycommand.py`. Copy from the templates in `examples/` if you like.
- # In this file, import `ev.default_cmds` and access `MuxCommand` from that (this is a convenient shortcut so you don't have to import from src/ directly). The `MuxCommand` class handles command line parsing for you, giving you stuff like /switches, the syntax using '=' etc). In other words, you don't have to implement `parse()` on your own. 
- # Create a new class in `mycommand` that inherits from `MuxCommand`.
- # Set the class variable `key` to the name to call your command with, say `mycommand`.
+ # Copy `game/gamesrc/commands/example/command.py` up one level to  `game/gamesrc/commands`. Rename it to, say, `mycommand.py`. The template you just copied already imports all you need. 
+ # Create a new class in `mycommand.py` that inherits from `MuxCommand`. Let's call it `MyCommand` here. 
+ # Set the class variable `key` to a good command name, like  `mycommand`.
  # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring]. If you are unsure, use "cmd:all()".
- # Define a class method `func()` that does stuff. See below.
  # Give your class a useful __doc__ string, this acts as the help entry for the command.
-Your command definition is now ready. Here's an example of how it could look: 
+ # Define a class method `func()` that does stuff. Below is an example how it all could look.
 {{{
-from ev import default_cmds
-
-class MyCommand(default_cmds.MuxCommand):
+# file game/gamesrc/commands/mycommand.py
+#[...]
+class MyCommand(MuxCommand):
     """
     Simple command example
 
@@ -209,78 +205,30 @@ class MyCommand(default_cmds.MuxCommand):
       mycommand <text>
 
     This command simply echoes text back to the caller.
-    (this string is also the help text for the command)
     """
 
     key = "mycommand"
     locks = "cmd:all()"
 
     def func(self):
-        "This actually does things"
- 
+        "This actually does things" 
         if not self.args:
             self.caller.msg("You didn't enter anything!")           
         else:
             self.caller.msg("You gave the string: '%s'" % self.args)        
 }}}
 
-Next we want to make this command available to us. There are many ways to do this, but all of them involves putting this command in a _Command Set_. First, let's try the more involved way. 
+Next we want to make this command available to us. There are many ways to do this, but all of them involve putting this command in a _Command Set_. Here we will go the easiest route, adding it to the default command set.
 
- # Create a new file in `game/gamesrc/commands` named, say, `mycmdset.py`. Copy from the relevant template in `examples` if you want. Note: In this simple example you could of course also have put the cmdset together with your command in `mycommand.py` if you wanted). 
- # In this file, create a class that inherits from `ev.CmdSet`. 
- # (Optionally) set a key to name your command set.
- # Add a method `at_cmdset_creation()` and use the `self.add()` method to add your command(s) to the command set. 
-This is what we have now:
+ # Copy `game/gamesrc/commands/examples/cmdset.py` up one level to `game/gamesrc/commands/`. Rename it to, say, `mycmdset.py`.
+ # In this copied module you will find the `DefaultCmdSet` class already imported and prepared for you. Import your new command module here with  `from game.gamesrc.commands import mycommand`.
+ # Add a line `self.add(mycommand.MyCommand())` to `DefaultCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point: 
 {{{
-from ev import CmdSet
+# file gamesrc/commands/examples/mycmdset.py
+#[...]
 from game.gamesrc.commands import mycommand
-
-class MyCmdSet(CmdSet):
-    
-    key = "MyCmdSet"
-
-    def at_cmdset_creation(self):        
-        self.add(mycommand.MyCommand()) 
-}}}
-
-This new command set could of course contain any number of commands. We will now temporarily _merge_ this command set to your current set. This is a convenient way to test cmdsets without messing with your default setup - if you reset the server those extra comands will be gone again. 
-
-Log into your game (as user #1) and add the cmdset to yourself like this: 
-{{{
-@py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
-}}}
-There, you should now be able to run the `mycommand` command. 
-
-To remove a cmdset, use `self.cmdset.delete()`. This will remove the latest set (you can also name the set to remove, this where the cmdset's key comes in handy). 
-
-You can replace an object's default command set with this command (don't do it, you don't really want to replace the default set with a single command!):
-{{{
-@py self.search("myobject").cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet')
-}}}
-If you want to this to survive a server shutdown, use the `permanent` keyword:
-{{{
-@py self.search("myobject").cmdset.add_default('game.gamesrc.commands.mycmdset.MyCmdSet', permanent=True)
-}}}
-The default cmdset is never affected by `cmdset.add()` or `cmdset.delete()`, you have to use `cmdset.add_default()` to set it explicitly (use `remove_default()` to remove it). 
-Be careful to replace or remove the default cmdset on yourself unless you really know what you are doing - you will loose all the default Evennia commands and might not be able to get them back ... 
-
-And finally, 
-{{{
-@reload 
-}}}
-to update the server to your changes. 
- 
-=== Appending a new command to the default command set ===
-
-Instead of manually appending your custom cmdset you can choose to extend Evennia's  default command set directly. That way your new command will be loaded every server start along with all the other default commands. 
-
-The default command set is found in `src/commands/default/cmdset_default.py` but the template in `gamesrc/commands/examples/` already shows how to extend it. Copy the template up one level to `game/gamesrc/` and edit `settings.CMDSET_DEFAULT` to point to this class instead of the one in `src/`. Next you add your new commands to the end of the Default Cmdset in that file and you will in fact append it to the existing command set. 
-{{{
-# file gamesrc/commands/examples/cmdset.py
-...
-from game.gamesrc.commands import mycommand
-
-class DefaultSet(BaseDefaultSet):
+#[...]
+class DefaultCmdSet(default_cmds.DefaultCmdSet):
     
     key = DefaultMUX
 
@@ -290,19 +238,13 @@ class DefaultSet(BaseDefaultSet):
         super(DefaultSet, self).at_cmdset_creation()
 
         # all commands added after this point will extend or 
-        # overwrite the default commands.
-       
+        # overwrite the default commands.       
         self.add(mycommand.MyCommand())
 }}}
+ # Next open up `game/settings.py` and add the line `CMDSET_DEFAULT=game.gamesrc.commands.mycmdset` to it. 
+ # Reboot/restart Evennia. You should now be able to use your now command. If you have trouble, make sure to check the log for error messages (probably due to syntax errors in your command definition).
 
-Again, you need to run the `@reload` command to make these changes available. 
-
-=== Editing/replacing an existing default command ===
-
-This works the same way as in the previous section. Just set your new command class' `key` variable to be the same as that of the command to replace. So if you want to replace the default `look` command, just make sure to set your new command's `key` variable to `look` as well. 
-
-If you want to expand/build on the original command, just copy&paste its command class from `src/commands/default`(the `look` class is for example found in `src/commands/default/general.py`) into `game/gamesrc/commands` and edit it there. 
-
+Adding new commands to the default cmdset in the future now only involves creating the function class and adding it to the same place. If you want to overload existing default commands (such as `look` or `get`), just add your new command with the same key as the old one - it will overload the default one. Just remember that you must `@reload` the server before you see any changes. 
 
 ==Adding and merging command sets ==
 
@@ -455,6 +397,14 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 
 ==Assorted notes==
 
-The return value of `Command.func()` _is_ safely passed on should one have some very specific use case in mind. So one could in principle do `value = obj.execute_cmd(cmdname)`. Evennia does not use this functionality at all by default (all default commands simply returns `None`) and it's probably not relevant to any but the most advanced/exotic designs (one might use it to create a "nested" command structure for example).
+The return value of `Command.func()` is a Twisted [http://twistedmatrix.com/documents/current/core/howto/defer.html deferred]. Evennia does not use this return value at all by default. If you do, you must thus do so asychronously, using callbacks. 
+{{{
+ # in command class func()
+ def callback(ret, caller):
+    caller.msg("Returned is %s" % ret)
+ deferred = self.execute_command("longrunning")
+ deferred.addCallback(callback, self.caller)
+}}}
+This is probably not relevant to any but the most advanced/exotic designs (one might use it to create a "nested" command structure for example).
 
 The `save_for_next` class variable can be used to implement state-persistent commands. For example it can make a command operate on "it", where it is determined by what the previous command operated on.
