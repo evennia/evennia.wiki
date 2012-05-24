@@ -8,11 +8,11 @@ How do you represent different objects in a game? What makes a bear different fr
 
 Evennia instead uses very generic and simple database models and "decorates" these with normal Python classes that specify their functionality. Using Python classes means you get all the flexibility of Python object management for free. 
 
-There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes except that for storing data they hide underlying database models. 
+There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
 
-... and that's basically all you _really_ need to know about how typeclasses work behind the scenes. 
+All typeclassed entities share a few very useful properties and methods. These are described in the next section. 
 
-To _work_ with them you should however know that Objects, Scripts and Players all inherit a lot of helper methods from the typeclass system, properties you can _always_ expect a typeclassed entity to have. In addition to these, each of the three sub types also offer a host of additional, subtype-specific helper methods and properties for your use. 
+See the pages for [Players], [Objects] and [Scripts] for more specific usage examples. 
 
 == Properties available to all typeclassed entities (Players, Objects, Scripts)==
 
@@ -41,8 +41,7 @@ Typeclasses _mostly_ behave like normal Python classes - you can add/overload cu
 
 = How typeclasses actually work =
 
-_You don't need to read this section to use typeclassed entities, but it might be useful if you want to do advanced things or 
-are interested in knowing how Evennia actually does things behind the scenes._
+_This is considered an advanced section. Skip it on your first read-through unless you are really interested in what's going on under the hood._
 
 All typeclassed entities actually consist of two (three) parts: 
  # The _Typeclass_ (a normal Python class with customized get/set behaviour)
