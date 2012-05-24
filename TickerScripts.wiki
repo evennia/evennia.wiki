@@ -4,7 +4,7 @@
 
 A common way to implement a dynamic MUD is by using "tickers" or a "heartbeat". Evennia does not have a heartbeat ticker out of the box, simply because you are free to implement any number of global [Scripts] to act as tickers or any other counters. 
 
-First of all, heartbeats are very common or even critical in other mud code bases. But before deciding to run a heartbeat checkinf all changes and update everything every second, stop and think about if you really need it.
+First of all, heartbeats are very common or even critical in other mud code bases. But before deciding to run a heartbeat checking all changes and update everything every second, stop and think about if you really need it.
 
 It's almost always much cheaper if you can do things "on demand" rather than having to repeatedly check if a value has changed even though it didn't. So if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can do that check some other way. 
 
