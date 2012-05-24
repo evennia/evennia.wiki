@@ -1,14 +1,14 @@
 #summary Descibing how Objects and Typeclasses work
 
-= Typeclassed objects = 
+= Typeclassed entities = 
 
 <wiki:toc max_depth="3" />
 
-How do you represent different objects in a game? What makes a bear different from a stone, or a character different from a house? How do you store such differences in the database? One way would be to create new database tables for each type. So a bear would have a database field "claws" and the stone would have fields specifying its weight and colour ... and you'd soon go crazy with making custom database manipulations for all infinite combinations. 
+How do you represent different objects in a game? What makes a bear different from a stone, a character different from a house or a AI script different from a script handling light and darkness? How do you store such differences in the database? One way would be to create new database tables for each type. So a bear would have a database field "claws" and the stone would have fields specifying its weight and colour ... and you'd soon go crazy with making custom database manipulations for all infinite combinations. 
 
 Evennia instead uses very generic and simple database models and "decorates" these with normal Python classes that specify their functionality. Using Python classes means you get all the flexibility of Python object management for free. 
 
-There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes except that for storing data they hide underlying database models ... 
+There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes except that for storing data they hide underlying database models. 
 
 ... and that's basically all you _really_ need to know about how typeclasses work behind the scenes. 
 
@@ -26,7 +26,7 @@ There are three further properties that warrant special mention:
  * `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store _non-peristent_ data (i.e. data that will be lost on server restart).
  * `dbobj` - this is a reference to the _Database object_ connected to this typeclass (reversely, `dbobj.typeclass` is a reference back to this very typeclass).
 
-Each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects], [Scripts] and [Players] respectively for more info.  
+As said, each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects], [Scripts] and [Players] respectively for more info.  
 
 == Things to remember when using !TypeClasses ==
  
