@@ -41,7 +41,8 @@ This page serves as a central nexus for useful information regarding coding usin
 == Game implementation hints ==
  * [GamePlanning Planning your own Evennia game]
  * [Zones Creating a Zoning system]
- * [CommandCooldown Implementing cooldowns for commands] 
+ * [CommandCooldown Implementing cooldowns for commands]
+ * [TickerScripts Ticker Scripts]
 
 ==  Work in Progress - Developer brainstorms and whitepages == 
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
