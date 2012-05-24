@@ -1,0 +1,75 @@
+#summary Tickers and Heartbeats
+
+= When to use Ticker Scripts ("Heartbeats") =
+
+A common way to implement a dynamic MUD is by using "tickers" or a "heartbeat". Evennia does not have a heartbeat ticker out of the box, simply because you are free to implement any number of global [Scripts] to act as tickers or any other counters. 
+
+First of all, heartbeats are very common or even critical in other mud code bases. But before deciding to run a heartbeat checkinf all changes and update everything every second, stop and think about if you really need it.
+
+It's almost always much cheaper if you can do things "on demand" rather than having to repeatedly check if a value has changed even though it didn't. So if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can do that check some other way. 
+
+= Ticker example - weather system =
+
+Let's take the example of a night/day system. The way we want to use this is to have all outdoor rooms echo time-related messages to the room. Things like "The sun sets", "The church bells strike midnight" and so on. 
+
+One could imagine every [Objects Room] in the game having a script running on themselves that fire regularly. It's however much better to use a global ticker script.
+
+How we do this is to use a _subscription model_. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
+{{{
+from ev import Script
+class WeatherTicker(Script):
+    """
+    This implements a subscription model
+    """
+    def at_script_creation(self):
+        "Called when script is created"
+        self.key = "weatherscript"
+        self.interval = 60 * 60 * 2 # every two hours
+        self.persistent = True 
+        # storage of subscriptions
+        self.db.subscriptions = []
+    def subscribe(self, obj):
+        "add object to subscription"
+        if obj not in self.db.subscriptions:
+            self.db.subscriptions.append(obj)
+    def unsubscribe(self, obj):
+        "remove object from subscription"
+        try:
+            del_ind = self.db.subscriptions.index()
+            del self.db.subscriptions[del_ind]
+        except ValueError:
+            pass        
+    def at_repeat(self):
+        "called every self.interval seconds"
+        for obj in self.db.subscriptions:
+            obj.echo_weather()
+}}}
+
+This depends on your subscribing weather rooms defining the `echo_weather()` method (presumably outputting some sort of message). 
+
+It's worth noting that this simple recipe can be used for all sorts of tickers objects. Rooms are maybe not likely to unsubscribe very often, but consider a mob that "deactivates" when Characters are not around for example.
+
+The above Weather-example could be further optimized, especially since all rooms are likely to echo the same text. Assuming each room should always receive the same text, the echo texts could be pre-set already at the Script level and echoed to each room directly. 
+
+Here's the more efficient example (only showing the new stuff). 
+{{{
+...
+ECHOS = ["The sun rises in the east.", "It's mid-morning", 
+         "It's mid-day",  ...]
+class WeatherTicker(Script):
+    ...
+    def at_script_creation(self):
+        ...    
+        self.db.timeindex = 0
+        ...
+    def at_repeat(self):
+        "called every self.repeat seconds"
+        echo = ECHOS[self.db.timeindex]
+        for obj in self.db.subscriptions: 
+            obj.msg_contents(echo)
+        # resetting/stepping the counter
+        if self.db.timeindex == len(ECHOS) - 1:
+            self.db.timeindex = 0
+        else:
+            self.db.timeindex += 1
+}}}
