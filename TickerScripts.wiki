@@ -41,7 +41,7 @@ class TimeTicker(Script):
     def unsubscribe(self, obj):
         "remove object from subscription"
         try:
-            del_ind = self.db.subscriptions.index()
+            del_ind = self.db.subscriptions.index(obj)
             del self.db.subscriptions[del_ind]
         except ValueError:
             pass
