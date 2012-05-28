@@ -95,6 +95,7 @@ There is no way to create a global script using non-superuser commands, and even
 
 With `@py` this would be something like this: 
  {{{
+ @py ev.create_script(TimeTicker) # if persistent=True, this only needs to be done once 
  @py ev.search_script("daynight_ticker").subscribe(self.location)
  }}}
 If you think you will use these kind of ticker scripts a lot, you might want to create your own command for adding/removing subscriptions to them. Here is a complete example: 
@@ -124,8 +125,9 @@ class CmdTicker(ev.default_cmds.MuxCommand):
         if not self.args:
             self.caller.msg("Usage: @ticker[/switches] tickerkey [= object]")
             return
+        tickerkey = self.lhs
         # find script
-        script = ev.search_scripts(self.lhs)
+        script = ev.search_scripts(tickerkey)      
         if not script:
             self.caller.msg("Ticker %s could not be found." % tickerkey)        
             return 
@@ -135,7 +137,7 @@ class CmdTicker(ev.default_cmds.MuxCommand):
         if not (hasattr(script, "subscribe") 
                 and hasattr(script, "unsubscribe")
                 and hasattr(script, "list_subscriptions"):
-            self.caller.msg("Not a Ticker script.")
+            self.caller.msg("%s can not be subscribed to." % tickerkey)
             return
         if not self.rhs: 
             # no '=' found, just show the subs               
@@ -150,11 +152,11 @@ class CmdTicker(ev.default_cmds.MuxCommand):
         elif 'del' in self.switches: 
             # remove a sub
             script.unsubscribe(obj)
-            self.caller.msg("Unsubscribed %s (if it was subscribed)" % obj.key)
+            self.caller.msg("Unsubscribed %s from %s." % (obj.key, tickerkey)
         else:
             # default - add subscription
             script.subscribe(obj)
-            self.caller.msg("Subscribed %s to ticker." % obj.key)
+            self.caller.msg("Subscribed %s to ticker %s." % (obj.key, tickerkey))
 }}}  
 
 This looks longer than it is, most of the length comes from comments and the doc string.
