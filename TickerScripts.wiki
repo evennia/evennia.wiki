@@ -8,7 +8,7 @@ First of all, heartbeats are very common or even critical in other mud code base
 
 It's almost always much cheaper if you can do things "on demand" rather than having to repeatedly check if a value has changed even though it didn't. So if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can do that check some other way. 
 
-= Ticker example - weather system =
+= Ticker example - night/day system =
 
 Let's take the example of a night/day system. The way we want to use this is to have all outdoor rooms echo time-related messages to the room. Things like "The sun sets", "The church bells strike midnight" and so on. 
 
@@ -17,7 +17,7 @@ One could imagine every [Objects Room] in the game having a script running on th
 How we do this is to use a _subscription model_. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
 {{{
 from ev import Script
-class WeatherTicker(Script):
+class TimeTicker(Script):
     """
     This implements a subscription model
     """
