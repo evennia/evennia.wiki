@@ -2,23 +2,9 @@
 
 = Evennia Quirks = 
 
-This is a list of various problems or stumbling blocks that people often ask about or report when using (or trying to use) Evennia. Actual Evennia bugs are found in [https://code.google.com/p/evennia/issues/list Issues].
+This is a list of various problems or stumbling blocks that people often ask about or report when using (or trying to use) Evennia. These are common stumbling blocks, non-intuitive behaviour and common newbie mistakes when working with Evennia. They are not bugs.
 
-== Known upstream bugs == 
-
-These are known bugs in in the libraries Evennia uses, i.e. things out of our control. 
-
-=== Error during manage.py syncdb ===
-
-This error can be seen using Django 1.4 without a _locale_ set. It causes a traceback during the `manage.py syncdb` phase, just when trying to create the superuser.
-{{{
-TypeError: decode() argument 1 must be string, not None
-}}}
-This opaque error means no locale could be found. Not properly handling this is a bug in Django 1.4 reported [https://code.djangoproject.com/ticket/16017 here]. You resolve it by setting your locale (this is a good thing to have in any case). See the comments to that bug report for how to do this.
-
-== Quirks == 
-
-These are common stumbling blocks, non-intuitive behaviour and common newbie mistakes when working with Evennia.
+Actual Evennia bugs should be reported in [https://code.google.com/p/evennia/issues/list Issues].
 
 === Editing code directly in `src/` ===
 
@@ -62,3 +48,15 @@ The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains uncha
 
 === General shakiness of the web admin ===
 Since focus has been on getting the underlying python core to work efficiently, the web admin is not quite as stable nor easy to use as we'd like at this point. Also, the web-based html code is, while working, not very pretty or clean. These are areas where we'd much appreciate getting more input and help. 
+
+= Known upstream bugs = 
+
+These are known bugs in in the libraries Evennia uses, i.e. things out of our control. 
+
+== Error during manage.py syncdb ==
+
+This error can be seen using Django 1.4 without a _locale_ set. It causes a traceback during the `manage.py syncdb` phase, just when trying to create the superuser.
+{{{
+TypeError: decode() argument 1 must be string, not None
+}}}
+This opaque error means no locale could be found. Not properly handling this is a bug in Django 1.4 reported [https://code.djangoproject.com/ticket/16017 here]. You resolve it by setting your locale (this is a good thing to have in any case). See the comments to that bug report for how to do this.
