@@ -1,14 +1,16 @@
 #summary Tickers and Heartbeats
 
-= When to use Ticker Scripts ("Heartbeats") =
+= Ticker Scripts ("Heartbeats") =
 
-A common way to implement a dynamic MUD is by using "tickers" or a "heartbeat". Evennia does not have a heartbeat ticker out of the box, simply because you are free to implement any number of global [Scripts] to act as tickers or any other counters. 
+<wiki:toc max_depth="3" />
 
-Tickers, or "heartbeats" are very common or even unavoidable in other mud code bases. They are not needed in Evennia though, this very much on how you plan your game and which requirements you have. 
+A common way to implement a dynamic MUD is by using "tickers", also known as "heartbeats". Tickers are very common or even unavoidable in other mud code bases, where many systems are hard coded to rely on the concept of the global 'tick'. In Evennia this is very much up to your game and which requirements you have. [Scripts] are powerful enough to act as any type of counter you want. 
 
-A warning: You should think very, very  hard before implementing a ticker to _check something that changes rarely_. Think about it - you might have to run the ticker every second to react fast enough. This means that most of the time nothing will have changed. Even if the check itself is cheap, doing this with a host of attributes or systems could quickly ramp up to something quite expensive - every second. Just maintaining status quo. 
+==When _not_ to use tickers ==
 
-Rather than pointlessly check over and over and over, can you maybe implement your rarely changing system to _itself_ report its change _whenever_ it happens? It's almost always much cheaper/efficient if you can do things "on demand". Evennia itself uses hook methods all over for this very reason. The only real "ticker"-like thing in the default set is the one that saves the uptime (which of course _always_ change every call). 
+Even if you are used to habitually relying on tickers in other code bases, stop and think about what you really need them for. Notably you should think very, _very_ hard before implementing a ticker to _catch changes in something that rarely changes_. Think about it - you might have to run the ticker every second to react to changes fast enough. This means that most of the time _nothing_ will have changed. You are doing pointless calls (since skipping the call gives the same result as doing it). Making sure nothing's changed might even be a tad expensive depending on the complexity of your system. Not to mention that you might need to run the check on every object in the database. Every second. Just to maintain status quo. 
+
+Rather than checking over and over on the off-chance that something changed, consider a more proactive approach. Can you maybe implement your rarely changing system to _itself_ report its change _whenever_ it happens? It's almost always much cheaper/efficient if you can do things "on demand". Evennia itself uses hook methods all over for this very reason. The only real "ticker"-like thing in the default set is the one that saves the uptime (which of course _always_ changes every call). 
 
 So, in summary, if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can handle things some other way. 
 
@@ -18,7 +20,7 @@ Let's take the example of a night/day system. The way we want to use this is to 
 
 One could imagine every [Objects Room] in the game having a script running on themselves that fire regularly. It's however much better (easier to handle and using a lot less computing resources) to use a single, global, ticker script. You create a "global" Script the way you would any Script except you don't assign it to any particular object. 
 
-To let objects use this global ticker, we wil utilize a _subscription model_. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
+To let objects use this global ticker, we will utilize a _subscription model_. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
 {{{
 from ev import Script
 class TimeTicker(Script):
@@ -52,16 +54,16 @@ class TimeTicker(Script):
             obj.echo_daynight()
 }}}
 
-This depends on your subscribing weather rooms defining the `echo_weather()` method (presumably outputting some sort of message). 
+This depends on your subscribing weather rooms defining the `echo_daynight()` method (presumably outputting some sort of message). 
 
 It's worth noting that this simple recipe can be used for all sorts of tickers objects. Rooms are maybe not likely to unsubscribe very often, but consider a mob that "deactivates" when Characters are not around for example.
 
-The above TimeTicker-example could be further optimized. The above version requires a custom type of room that implements the `echo_daynight()` method. But all subscribed rooms are likely to echo the same time related text. So this text can be pre-set already at the Script level and echoed to each room directly without any custom methods. 
+The above TimeTicker-example could be further optimized. All subscribed rooms are after all likely to echo the same time related text. So this text can be pre-set already at the Script level and echoed to each room directly. This way the subscribed objects won't need a custom `echo_daynight()` method at all.
 
 Here's the more efficient example (only showing the new stuff). 
 {{{
 ...
-ECHOS = ["The sun rises in the east.", "It's mid-morning", 
+ECHOES = ["The sun rises in the east.", "It's mid-morning", 
          "It's mid-day",  ...]
 class TimerTicker(Script):
     ...
@@ -71,17 +73,19 @@ class TimerTicker(Script):
         ...
     def at_repeat(self):
         "called every self.repeat seconds"
-        echo = ECHOS[self.db.timeindex]
+        echo = ECHOES[self.db.timeindex]
         # msg_contents() is a standard method, so this
         # ticker works with any object.
         for obj in self.db.subscriptions: 
             obj.msg_contents(echo)
         # resetting/stepping the counter
-        if self.db.timeindex == len(ECHOS) - 1:
+        if self.db.timeindex == len(ECHOES) - 1:
             self.db.timeindex = 0
         else:
             self.db.timeindex += 1
 }}}
+
+Note that this ticker is unconnected to Evennia's default global in-game time script, and will thus be out of sync with that. A more advanced example would entail this script checking the current game time (in `at_script_creation()` or in `at_start()`) so it can pick a matching starting point in its cycle. 
 
 ==Testing the night/day ticker ==
 
