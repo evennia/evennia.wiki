@@ -4,17 +4,21 @@
 
 A common way to implement a dynamic MUD is by using "tickers" or a "heartbeat". Evennia does not have a heartbeat ticker out of the box, simply because you are free to implement any number of global [Scripts] to act as tickers or any other counters. 
 
-First of all, heartbeats are very common or even critical in other mud code bases. But before deciding to run a heartbeat checking all changes and update everything every second, stop and think about if you really need it.
+Tickers, or "heartbeats" are very common or even unavoidable in other mud code bases. They are not needed in Evennia though, this very much on how you plan your game and which requirements you have. 
 
-It's almost always much cheaper if you can do things "on demand" rather than having to repeatedly check if a value has changed even though it didn't. So if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can do that check some other way. 
+A warning: You should think very, very  hard before implementing a ticker to _check something that changes rarely_. Think about it - you might have to run the ticker every second to react fast enough. This means that most of the time nothing will have changed. Even if the check itself is cheap, doing this with a host of attributes or systems could quickly ramp up to something quite expensive - every second. Just maintaining status quo. 
+
+Rather than pointlessly check over and over and over, can you maybe implement your rarely changing system to _itself_ report its change _whenever_ it happens? It's almost always much cheaper/efficient if you can do things "on demand". Evennia itself uses hook methods all over for this very reason. The only real "ticker"-like thing in the default set is the one that saves the uptime (which of course _always_ change every call). 
+
+So, in summary, if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can handle things some other way. 
 
 = Ticker example - night/day system =
 
 Let's take the example of a night/day system. The way we want to use this is to have all outdoor rooms echo time-related messages to the room. Things like "The sun sets", "The church bells strike midnight" and so on. 
 
-One could imagine every [Objects Room] in the game having a script running on themselves that fire regularly. It's however much better to use a global ticker script.
+One could imagine every [Objects Room] in the game having a script running on themselves that fire regularly. It's however much better (easier to handle and using a lot less computing resources) to use a single, global, ticker script. You create a "global" Script the way you would any Script except you don't assign it to any particular object. 
 
-How we do this is to use a _subscription model_. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
+To let objects use this global ticker, we wil utilize a _subscription model_. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
 {{{
 from ev import Script
 class TimeTicker(Script):
@@ -23,7 +27,7 @@ class TimeTicker(Script):
     """
     def at_script_creation(self):
         "Called when script is created"
-        self.key = "weatherscript"
+        self.key = "daynight_ticker"
         self.interval = 60 * 60 * 2 # every two hours
         self.persistent = True 
         # storage of subscriptions
@@ -38,25 +42,28 @@ class TimeTicker(Script):
             del_ind = self.db.subscriptions.index()
             del self.db.subscriptions[del_ind]
         except ValueError:
-            pass        
+            pass
+    def list_subscriptions(self):
+        "echo all subscriptions"
+        return self.db.subscriptions        
     def at_repeat(self):
         "called every self.interval seconds"
         for obj in self.db.subscriptions:
-            obj.echo_weather()
+            obj.echo_daynight()
 }}}
 
 This depends on your subscribing weather rooms defining the `echo_weather()` method (presumably outputting some sort of message). 
 
 It's worth noting that this simple recipe can be used for all sorts of tickers objects. Rooms are maybe not likely to unsubscribe very often, but consider a mob that "deactivates" when Characters are not around for example.
 
-The above Weather-example could be further optimized, especially since all rooms are likely to echo the same text. Assuming each room should always receive the same text, the echo texts could be pre-set already at the Script level and echoed to each room directly. 
+The above TimeTicker-example could be further optimized. The above version requires a custom type of room that implements the `echo_daynight()` method. But all subscribed rooms are likely to echo the same time related text. So this text can be pre-set already at the Script level and echoed to each room directly without any custom methods. 
 
 Here's the more efficient example (only showing the new stuff). 
 {{{
 ...
 ECHOS = ["The sun rises in the east.", "It's mid-morning", 
          "It's mid-day",  ...]
-class WeatherTicker(Script):
+class TimerTicker(Script):
     ...
     def at_script_creation(self):
         ...    
@@ -65,6 +72,8 @@ class WeatherTicker(Script):
     def at_repeat(self):
         "called every self.repeat seconds"
         echo = ECHOS[self.db.timeindex]
+        # msg_contents() is a standard method, so this
+        # ticker works with any object.
         for obj in self.db.subscriptions: 
             obj.msg_contents(echo)
         # resetting/stepping the counter
@@ -73,3 +82,75 @@ class WeatherTicker(Script):
         else:
             self.db.timeindex += 1
 }}}
+
+==Testing the night/day ticker ==
+
+Tickers are really intended to be created and handled from your custom commands or in other coded systems. An "outdoor" room typeclass would probably subscribe to the ticker itself from its `at_object_creation()` hook. Same would be true for mobs and other objects that could respond to outside stimuli (such as the presence of a player) in order to subscribe/unsubscribe. 
+
+There is no way to create a global script using non-superuser commands, and even if you could use `@script` to put it on an object just to test things out, you also need a way to subscribe objects to it. 
+
+With `@py` this would be something like this: 
+ {{{
+ @py ev.search_script("daynight_ticker").subscribe(self.location)
+ }}}
+If you think you will use these kind of ticker scripts a lot, you might want to create your own command for adding/removing subscriptions to them. Here is a complete example: 
+{{{
+import ev
+class CmdTicker(ev.default_cmds.MuxCommand):
+    """
+    adds/remove an object to a given ticker
+
+    Usage: 
+      @ticker[/switches] tickerkey [= object]
+    Switches:
+      add (default) - subscribe object to ticker
+      del           - unsubscribe object from ticker
+
+    This adds an object to a named ticker Script, 
+    if such a script exists. Such a script must have
+    subsribe/unsubscripe functionality. If no object is 
+    supplied, a list of subscribed objects for this ticker
+    will be returned instead. 
+    """
+    key = "@ticker"
+    locks = "cmd:all()"
+    help_category = "Building"
+
+    def func(self):
+        if not self.args:
+            self.caller.msg("Usage: @ticker[/switches] tickerkey [= object]")
+            return
+        # find script
+        script = ev.search_scripts(self.lhs)
+        if not script:
+            self.caller.msg("Ticker %s could not be found." % tickerkey)        
+            return 
+        # all ev.search_* methods always return lists
+        script = script[0]
+        # check so the API is correct 
+        if not (hasattr(script, "subscribe") 
+                and hasattr(script, "unsubscribe")
+                and hasattr(script, "list_subscriptions"):
+            self.caller.msg("Not a Ticker script.")
+            return
+        if not self.rhs: 
+            # no '=' found, just show the subs               
+            subs = [o.key for o in script.list_subscripionts()]
+            self.caller.msg(", ".join(subs))
+            return 
+        # get the object to add
+        obj = self.caller.search(self.rhs)        
+        if not obj:
+            # caller.search handles error messages
+            return
+        elif 'del' in self.switches: 
+            # remove a sub
+            script.unsubscribe(obj)
+            self.caller.msg("Unsubscribed %s (if it was subscribed)" % obj.key)
+        else:
+            # default - add subscription
+            script.subscribe(obj)
+            self.caller.msg("Subscribed %s to ticker." % obj.key)
+}}}  
+
+This looks longer than it is, most of the length comes from comments and the doc string.
