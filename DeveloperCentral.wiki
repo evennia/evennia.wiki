@@ -28,6 +28,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Nicks]
  * [SessionProtocols Sessions and Protocols]
  * [WebFeatures Web features]
+ * [ServerConf Configuration and module plugins]
 
 == Programming Evennia ==
 
