@@ -8,7 +8,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
  * [VersionControl Setting up a Mercurial environment for coding]
-
+ * [GamePlanning Planning your own Evennia game]
 
 == Evennia Component Documentation ==
 
@@ -31,19 +31,10 @@ This page serves as a central nexus for useful information regarding coding usin
  * [ServerConf Configuration and module plugins]
 
 == Programming Evennia ==
-
  * [ExecutePythonCode Running and Testing Python code from inside the game]  
  * [CodingUtils Useful coding utilities]
  * [UnitTesting Running and writing unit tests for Evennia]
- * [RemovingColour Removing Colour from your game - tutorial on redefining typeclass methods]
- * [CommandPrompt Adding a Command prompt]
  * [AsyncProcess Running processes asynchronously]
-
-== Game implementation hints ==
- * [GamePlanning Planning your own Evennia game]
- * [Zones Creating a Zoning system]
- * [CommandCooldown Implementing cooldowns for commands]
- * [TickerScripts Ticker Scripts]
 
 ==  Work in Progress - Developer brainstorms and whitepages == 
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
