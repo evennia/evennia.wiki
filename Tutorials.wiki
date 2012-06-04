@@ -1,0 +1,18 @@
+#summary Various tutorials
+
+=Evennia Tutorials=
+
+This is a summary of Evennia documentation on a step-by-step or tutorial-like format. 
+
+== Building ==
+ * [BuildingQuickstart Building Quick-start]
+
+== Game coding / implementation ==
+ * [RemovingColour Removing Colour from your game - tutorial on redefining typeclass methods]
+ * [CommandPrompt Adding a Command prompt]
+ * [Zones Creating a Zoning system]
+ * [CommandCooldown Implementing cooldowns for commands]
+ * [TickerScripts Ticker Scripts]
+
+== Examples ==
+[http://code.google.com/p/evennia/wiki/TutorialWorldIntroduction Tutorial World installation]
