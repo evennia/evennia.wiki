@@ -12,3 +12,4 @@ The documentation is divided into several main categories. If you are new, it mi
  * The [AdminDocs Administrative Documentation] covers the practicalities of running and maintaining an Evennia game once it is in place.
  * The [BuilderDocs Builder Docs] section contains instructions for starting to build a game world using Evennia. 
  * The [DeveloperCentral Developer Central] covers implementation details and guides of interest for game-world coders as well as for current and prospective Evennia developers.
+ * The [Tutorials Tutorials & Examples] section summarizes help pages on a step-by-step or tutorial format. Some of these are reachable from their respective sections as well. 
