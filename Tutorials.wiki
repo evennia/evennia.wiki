@@ -2,7 +2,7 @@
 
 =Evennia Tutorials=
 
-This is a summary of Evennia documentation on a step-by-step or tutorial-like format. 
+This is a summary of Evennia documentation available on a step-by-step or tutorial-like format. 
 
 == Building ==
  * [BuildingQuickstart Building Quick-start]
