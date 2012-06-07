@@ -1,4 +1,4 @@
-_How to use Evennia's help system_
+#summary Evennia's help system
 
 = Help system =
 
