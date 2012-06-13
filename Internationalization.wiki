@@ -27,7 +27,7 @@ where `<language-code>` is the two-letter locale code for the language you want,
 
 Next head to `locale/<language-code>/LC_MESSAGES` and edit the `*.po` file you find there. There is no need to edit this file using a normal text editor -- best is to use a po-file editor from the web (search the web for "po editor" for many free alternatives).
 
-The concept of translating is simple, it's just a matter of taking the english strings you find in the `*.po` file and add your language's translation best you can. The *.po format (and many supporting editors) allow you to mark translations as "fuzzy". This tells the system (and future translators) that you are unsure about the translation, or that you couldn't find a translation that exactly matched the intention of the original text. 
+The concept of translating is simple, it's just a matter of taking the english strings you find in the `*.po` file and add your language's translation best you can. The `*.po` format (and many supporting editors) allow you to mark translations as "fuzzy". This tells the system (and future translators) that you are unsure about the translation, or that you couldn't find a translation that exactly matched the intention of the original text. 
 
 Finally, you need to compile your translation into a more efficient form.
 {{{
