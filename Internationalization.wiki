@@ -4,7 +4,7 @@
 
 _Internationalization_ (often abbreviated _i18n_ since there are 18 characters between the first "i" and the last "n" in that word) allows Evennia's core server to return texts in other languages than English - without anyone having to go in and add it manually. Take a look at the `locale` directory of the Evennia installation, there you will find which languages are currently supported. 
 
-Note, what is translated in this way are hard-coded strings from the server, things like "Connection closed" or "Server restarted". Basically, the things users are not supposed to change on their own. This means that the default command set is _not_ translated. The reason for this is that commands are _intended_ to be modified by users. Adding _i18n_ code to commands tend to add complexity to code that will be changed anyway. One of the goals of Evennia is to keep the user-changeable code as clean and easy-to-read as possible. 
+Note, what is translated in this way are hard-coded strings from the server, things like "Connection closed" or "Server restarted" - things that Players will see and which game devs are not supposed to change on their own. So stuff seen in the log file or on stdout will not be translated. It also means that the default command set is _not_ translated. The reason for this is that commands are _intended_ to be modified by users. Adding _i18n_ code to commands tend to add complexity to code that will be changed anyway. One of the goals of Evennia is to keep the user-changeable code as clean and easy-to-read as possible. 
 
 ==Changing server language== 
 
