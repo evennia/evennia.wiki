@@ -8,7 +8,7 @@ Note, what is translated in this way are hard-coded strings from the server, thi
 
 ==Changing server language== 
 
-Change language by copy&pasting the following from the default file to your `game/settings.py` file:
+Change language by adding the following to your `game/settings.py` file:
 {{{
 USE_I18N = True
 LANGUAGE_CODE = 'en'
