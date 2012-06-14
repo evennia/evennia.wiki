@@ -50,11 +50,13 @@ Softcode is great in that it allows a mid to large sized staff all work on the s
 
 For the hobbyist who would like the option to use a full-featured language, we created Evennia. We are no longer bound to single lines of softcode. Game developers now have access to the entire library of Python modules out there in the wild. Our complex systems may be organized neatly into modules, sub-modules, or even broken out into entire Python packages.
 
-So what is _not_ included in Evennia is a MUX/MOO-like online player building system. 
+So what is _not_ included in Evennia proper is a MUX/MOO-like online player building system. 
 Advanced coding and building in Evennia is primarily intended to be done outside the game, in
 full-fledged Python modules. We feel that with a small development team you are better off using 
 a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
-There is of course nothing stopping you from adding very advanced online building commands 
-to Evennia (or even re-implement MUX' softcode in Python should you be very ambitious), 
-but at this time this is not something planned to come with he core distribution.
+= Your Solution ==
+
+Adding very advanced and flexible building commands to your game will probably often be enough to satisfy most creative builders. However, if you really, _really_ want to offer online coding there is of course nothing stopping you from adding that to Evennia, no matter our recommendations. You could even re-implement MUX' softcode in Python should you be very ambitious. 
+
+There is an experimental restricted python environment named _Evlang_ to be found in our _contrib_ folder. Being in this folder means it's not a part of the core server and is completely optional to use. Evlang could serve as a starting point if you want to go down the route of simple online player coding.
