@@ -21,11 +21,11 @@ Evennia will now look for default commands in the `DefaultCmdSet` class of your 
  # Edit your newly copied `game/gamesrc/commands/command.py`. This template already imports everything you need. 
  # Create a new class in `command.py` that inherits from `MuxCommand`. Let's call it `CmdEcho` in this example. 
  # Set the class variable `key` to a good command name, like  `echo`.
- # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring]. If you are unsure, use "cmd:all()".
+ # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring]. If you are unsure, use `"cmd:all()"`.
  # Give your class a useful __doc__ string, this acts as the help entry for the command.
  # Define a class method `func()` that does stuff. Below is an example how it all could look.
 {{{
-# file game/gamesrc/commands/mycommand.py
+# file game/gamesrc/commands/command.py
 #[...]
 class CmdEcho(MuxCommand):
     """
@@ -56,7 +56,7 @@ The command is not available to use until it is part of a Command Set. In this e
  # In this copied module you will find the `DefaultCmdSet` class already imported and prepared for you. Import your new command module here with  `from game.gamesrc.commands import echo`.
  # Add a line `self.add(echo.CmdEcho())` to `DefaultCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point: 
 {{{
-# file gamesrc/commands/examples/mycmdset.py
+# file gamesrc/commands/examples/cmdset.py
 #[...]
 from game.gamesrc.commands import echo
 #[...]
