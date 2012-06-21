@@ -18,4 +18,4 @@ This is a summary of Evennia documentation available on a step-by-step or tutori
  * [TickerScripts Hints: Ticker Scripts]
 
 == Examples ==
-[http://code.google.com/p/evennia/wiki/TutorialWorldIntroduction The Tutorial World]
+ * [http://code.google.com/p/evennia/wiki/TutorialWorldIntroduction The Tutorial World]
