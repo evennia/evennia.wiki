@@ -1,4 +1,4 @@
-#summary One-sentence summary of this page.
+#summary adding a new command - tutorial
 
 = Adding a new command - a step by step guide =
 
