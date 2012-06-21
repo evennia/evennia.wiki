@@ -28,7 +28,7 @@ the messages they want to keep.
  * `date_sent` - when message was sent (auto-created).
  * `locks` - a [Locks lock definition]. 
 
-You create new messages in code using `src.utils.create.create_message.` 
+You create new messages in code using `ev.create_message` (or `src.utils.create.create_message.`) 
 
 ===!TempMsg=== 
 
@@ -44,7 +44,7 @@ There are three default channels created in stock Evennia - `MUDinfo`, `MUDconne
 Two first ones are server-related messages meant for Admins, the last one is open to everyone to 
 chat on (all new players are automatically joined to it when logging in, useful for asking questions). The default channels created are defined by `settings.CHANNEL_PUBLIC`, `settings.CHANNEL_MUDINFO` and `settings.CHANNEL_CONNECTINFO`. 
 
-You create new channels with `src.utils.create.create_channel()`.
+You create new channels with `ev.create_message` (or `src.utils.create.create_channel`).
 
 In code, messages are sent to a channel using the `msg(message, from_obj=None)` method. The argument `message` can either be a previously constructed `Msg` object or a message string. If you send a text string, you should usually also define `from_obj`; a `Msg` object will then be created for you behind the scenes. If you don't supply `from_obj`, just the string will be sent to the channel and nothing will be stored in the database (could be useful for certain spammy error messages). You can also use `channel.tempmsg()` to always send a non-persistent message, also if you send it a `Msg` object.
 
