@@ -21,6 +21,8 @@ A _Command_ is a python class containing all the functioning code for what a com
 
 A _Command Set_ (often referred to as a !CmdSet) is like a container for one or more Commands. A given Command can go into any number of different command sets. By putting the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands _climb_ and _chop down_. Or a "Clock" with a cmdset containing the single command _check time_.
 
+This page goes into full detail about how to use Commands. There is also a step-by-step [AddingCommandTutorial beginner's tutorial] that will get you started quickly without the explanations.
+
 == Defining a Command ==
 
 All commands are implemented as normal Python classes inheriting from the base class `Command` (`ev.Command`). You will find that this base class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
@@ -123,8 +125,6 @@ to parse every command individually. For example, as mentioned the default comma
 commands. Almost none of the default commands thus need to implement
 `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
 
-So we have created our own first command! But Evennia doesn't know about
-it yet. To tell it we have to add it to a _Command Set_.
 
 == Command Sets ==
 
@@ -183,68 +183,6 @@ This will stay with you until you `@reset` or `@shutdown` the server, or you run
 }}}
 
 For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
-
-== Adding a new command - a step by step guide ==
-
-This is a quick first-time tutorial based on the information from the previous sections. Let's assume you have just downloaded Evennia and wants to try to add a new command. This is the fastest way to do it. 
-
- # Copy `game/gamesrc/commands/example/command.py` up one level to  `game/gamesrc/commands`. Rename it to, say, `mycommand.py`. The template you just copied already imports all you need. 
- # Create a new class in `mycommand.py` that inherits from `MuxCommand`. Let's call it `MyCommand` here. 
- # Set the class variable `key` to a good command name, like  `mycommand`.
- # Set the `locks` property on the command to a suitable [Locks#Defining_locks lockstring]. If you are unsure, use "cmd:all()".
- # Give your class a useful __doc__ string, this acts as the help entry for the command.
- # Define a class method `func()` that does stuff. Below is an example how it all could look.
-{{{
-# file game/gamesrc/commands/mycommand.py
-#[...]
-class MyCommand(MuxCommand):
-    """
-    Simple command example
-
-    Usage: 
-      mycommand <text>
-
-    This command simply echoes text back to the caller.
-    """
-
-    key = "mycommand"
-    locks = "cmd:all()"
-
-    def func(self):
-        "This actually does things" 
-        if not self.args:
-            self.caller.msg("You didn't enter anything!")           
-        else:
-            self.caller.msg("You gave the string: '%s'" % self.args)        
-}}}
-
-Next we want to make this command available to us. There are many ways to do this, but all of them involve putting this command in a _Command Set_. Here we will go the easiest route, adding it to the default command set.
-
- # Copy `game/gamesrc/commands/examples/cmdset.py` up one level to `game/gamesrc/commands/`. Rename it to, say, `mycmdset.py`.
- # In this copied module you will find the `DefaultCmdSet` class already imported and prepared for you. Import your new command module here with  `from game.gamesrc.commands import mycommand`.
- # Add a line `self.add(mycommand.MyCommand())` to `DefaultCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point: 
-{{{
-# file gamesrc/commands/examples/mycmdset.py
-#[...]
-from game.gamesrc.commands import mycommand
-#[...]
-class DefaultCmdSet(default_cmds.DefaultCmdSet):
-    
-    key = DefaultMUX
-
-    def at_cmdset_creation(self):
-
-        # this first adds all default commands
-        super(DefaultSet, self).at_cmdset_creation()
-
-        # all commands added after this point will extend or 
-        # overwrite the default commands.       
-        self.add(mycommand.MyCommand())
-}}}
- # Next open up `game/settings.py` and add the line `CMDSET_DEFAULT=game.gamesrc.commands.mycmdset` to it. 
- # Reboot/restart Evennia. You should now be able to use your now command. If you have trouble, make sure to check the log for error messages (probably due to syntax errors in your command definition).
-
-Adding new commands to the default cmdset in the future now only involves creating the function class and adding it to the same place. If you want to overload existing default commands (such as `look` or `get`), just add your new command with the same key as the old one - it will overload the default one. Just remember that you must `@reload` the server before you see any changes. 
 
 ==Adding and merging command sets ==
 
