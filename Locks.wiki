@@ -85,7 +85,8 @@ Below are the access_types checked by the default commandset.
   * `delete` - who may delete the object.
   * `edit` - who may edit properties and attributes of the object.
   * `get`- who may pick up the object and carry it around. 
-  * `puppet` - who may "become" this object and control it as their "character". 
+  * `puppet` - who may "become" this object and control it as their "character".
+  * `attrcreate` - allows to create new objects on object (default True)
  * [Objects#Characters Characters]: `<Same as Objects>`
  * [Objects#Exits Exits]: `<Same as Objects>` + `traverse` - who may pass the exit.
  * [Players]: 
@@ -94,7 +95,9 @@ Below are the access_types checked by the default commandset.
   * `edit` - who may edit the player's attributes and properties.
   * `msg` - who may send messages to the player.
   * `boot` - who may boot the player. 
- * [Attributes]: `<None>`
+ * [Attributes]: (_only checked by `obj.secure_attr`_)
+  * `attrread` - see/access attribute
+  * `attredit` - change/delete attribute
  * [Communications#Channels Channels]: 
   * `control` - who is administrating the channel. This means the ability to delete the channel, boot listeners etc.
   * `send` - who may send to the channel.
