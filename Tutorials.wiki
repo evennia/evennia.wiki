@@ -5,15 +5,17 @@
 This is a summary of Evennia documentation available on a step-by-step or tutorial-like format. 
 
 == Building ==
- * [BuildingQuickstart Building Quick-start]
+ * [BuildingQuickstart Tutorial: Building Quick-start]
 
-== Game coding / implementation ==
- * [RemovingColour Removing Colour from your game - tutorial on redefining typeclass methods]
- * [AddingCommandTutorial Step by step to adding a new command]
- * [CommandPrompt Adding a Command prompt]
- * [Zones Creating a Zoning system]
- * [CommandCooldown Implementing cooldowns for commands]
- * [TickerScripts Ticker Scripts]
+== Coding basics == 
+ * [AddingCommandTutorial Tutorial: Adding a new default command] 
+
+== Implementation ideas ==
+ * [RemovingColour Tutorial: Removing Colour from your game (typeclass method overloading)]
+ * [CommandPrompt Tutorial: Adding a Command prompt]
+ * [Zones Tutorial: Creating a Zoning system]
+ * [CommandCooldown Hints: Implementing cooldowns for commands]
+ * [TickerScripts Hints: Ticker Scripts]
 
 == Examples ==
-[http://code.google.com/p/evennia/wiki/TutorialWorldIntroduction Tutorial World installation]
+[http://code.google.com/p/evennia/wiki/TutorialWorldIntroduction The Tutorial World]
