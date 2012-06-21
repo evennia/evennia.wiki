@@ -6,7 +6,7 @@ When you first connect to your game you are greeted by Evennia's default connect
 
 {{{
 ==============================================================
- Welcome to Evennia, version HG-Alpha!
+ Welcome to Evennia, version HG-Beta!
 
  If you have an existing account, connect to it by typing:
       connect <email> <password>
