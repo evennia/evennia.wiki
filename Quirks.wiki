@@ -6,7 +6,7 @@ This is a list of various problems or stumbling blocks that people often ask abo
 
 Actual Evennia bugs should be reported in [https://code.google.com/p/evennia/issues/list Issues].
 
-=== Editing code directly in `src/` ===
+== Editing code directly in `src/` ==
 
 Don't do this. Doing local changes to `src` will eventually conflict with changes done by the Evennia developers. Rather you should import `src`-modules into your own custom modules in `game/gamesrc` (or copy&paste them over if you want to expand on the defaults). Next you re-point the relevant links in your `settings` file to point to your custom modules instead of the default ones. 
 
@@ -14,13 +14,13 @@ If you want to expand the web interface, copy the entire `src/web` folder over t
 
 If you find that `src` lacks some functionality you need, make an [https://code.google.com/p/evennia/issues/list Issue] of the type _Feature Request_. Or become a part of the Evennia development and submit your own additions to the core. 
 
-=== Create typeclassed object by calling the typeclass ===
+== Create typeclassed object by calling the typeclass ==
 
 Alas, you cannot create a new Typeclass by just initializing the classname. So `obj = Object()` won't do what you want. Whereas Evennia's Typeclasses behave _pretty much_ like normal Python classes, this is one of the situations where they don't. You need to use Evennia's create functions to add new objects. So use e.g. `ev.create_object()`, `ev.create_script()` etc. (these are defined in `src/utils/create.py`). This will set up the Typeclass database connection behind the scenes. 
 
 In the same vein, you cannot overload `__init__()`, `__setattr__` or `__getattribute__` on Typeclasses. Use the hook methods (`at_object_creation()` etc) instead. 
 
-=== Web admin to create new Player ===
+== Web admin to create new Player ==
 
 If you use the default login system and is trying to use the Web admin to create a new Player account, you need to thread carefully. The default login system _requires_ the Player object to already have a connected Character object - there is no character creation screen by default. If using the normal mud login screen, a Character with the same name is automatically created and connected to your Player. From the web interface you must do this manually. 
 
@@ -28,7 +28,7 @@ So, when creating the Player, make sure to also create the Character _from the s
 
 The default login system is very simple and intended for you to easily get into the game. The more advanced login system in `contrib/` along with the example character-creation system does not require such an initial coupling (i.e. you can create the coupling in-game). For your initial experiments, it's easist to create your characters from the normal MUD connection screen instead. 
 
-=== Mutable attributes and their connection to the database ===
+== Mutable attributes and their connection to the database ==
 
 When storing a mutable object (usually a list or a dictionary) in an Attribute
 {{{
@@ -46,7 +46,7 @@ this updates the database behind the scenes, so both `alist` and `object.db.myli
 }}} 
 The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. You'd need to explicitly re-assign to the `mylist` Attribute in order to update the database. If you store nested mutables you only need to convert the "outermost" one in order to "break" the connection to the database like this. 
 
-=== General shakiness of the web admin ===
+== General shakiness of the web admin ==
 Since focus has been on getting the underlying python core to work efficiently, the web admin is not quite as stable nor easy to use as we'd like at this point. Also, the web-based html code is, while working, not very pretty or clean. These are areas where we'd much appreciate getting more input and help. 
 
 = Known upstream bugs = 
