@@ -204,7 +204,7 @@ ones. While they are in the dark room, maybe the `look` and `inv` commands now j
 see anything! Another example would be to offer special combat
 commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
 
-==== Merge rules ====
+=== Merge rules ===
 
 To understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where we assume *B* was already the active cmdset on `object` since earlier.
 
