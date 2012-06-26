@@ -34,7 +34,7 @@ The server ships with a default set of player commands that are
 similar to the MUX command set. We _do not_ aim specifically to be a MUX server, but we had to pick some default to go with (see [SoftCode this] for more about our original motivations).  It's easy to remove or add commands, or to have the 
 command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
 
-===Can I test it somewhere?===
+==Can I test it somewhere?==
 
 There are Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [TutorialWorldIntroduction here]. 
 
@@ -42,7 +42,7 @@ If you didn't see it before, here is also a [Screenshot screenshot] of Evennia r
 
 = Brief summary of features =
 
-=== Technical ===
+== Technical ==
  * Game development is done by the server importing your normal Python modules. Specific server features are implemented by overloading hooks that the engine calls appropriately.
  * All game entities are simply Python classes that handles database negotiations behind the scenes without you needing to worry.
  * Command sets are stored on individual objects (including characters) to offer unique functionality and object-specific commands. Sets can be updated and modified on the fly to expand/limit player input options during play.
@@ -53,7 +53,7 @@ If you didn't see it before, here is also a [Screenshot screenshot] of Evennia r
  * All source code is extensively documented.
  * Unit-testing suite, including tests of default commands and plugins
 
-=== Default content ===
+== Default content ==
 
  * Basic classes for Objects, Characers, Rooms and Exits
  * Basic login system, using the Player's login name as their in-game Character's name for simplicity
@@ -61,7 +61,7 @@ If you didn't see it before, here is also a [Screenshot screenshot] of Evennia r
  * In-game Tutorial
  * Contributions folder with working, but optional, code such as alternative login, menus, character generation and more
 
-=== Standards/Protocols supported ===
+== Standards/Protocols supported ==
 
  * Telnet with mud-specific extensions (MCCP, MSSP, TTYPE)
  * SSH
