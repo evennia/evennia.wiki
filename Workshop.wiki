@@ -10,15 +10,15 @@ rtclient is implemented by the Teltola client, a web-based html/js telnet client
 
 There are two principle aspects to the rtclient protocol, mode control and buffering.
 
-== modes ==
-=== Unencoded Mode ===
+= Modes =
+== Unencoded Mode ==
 All output is buffered until ascii char 10, 13, or 255 is encountered or the mode changes or no output has been added to the buffer in the last 1/10th second and the buffer is not blank. When this occurs, the client interprets the entire buffer as plain text and flushes the buffer.
-=== HTML Mode ===
+== HTML Mode ==
 All output is buffered. When the mode changes, the client then parses the entire buffer as HTML.
-=== Javascript Mode ===
+== Javascript Mode ==
 All output is buffered. When the mode changes, the client then parses the entire buffer as Javascript.
 
-== Sample Sessions ==
+= Sample Sessions =
 
 # start html mode, send html, force buffer flush
 {{{
@@ -50,7 +50,7 @@ session.msg(chr(244))
 }}}
 
 
-== Values of Tokens ==
+= Values of Tokens =
 || chr() value | name | function ||
 || 240 | HTML_TOKEN | lets client know it is about to receive HTML ||
 || 241 | JAVASCRIPT_TOKEN | lets client know it is about to receive javascript ||
