@@ -116,6 +116,6 @@ As seen, `oob_data` takes the values and formats into a form the protocol unders
 
 To have the Server update the client regularly, simply create a global [Scripts Script] that upon each repeat creates the request dictionary (basically faking a request from the portal) and sends it directly to `src.server.sessionhandler.oob_data_in(session.sessid, datadict)`. Loop over all relevant sessions. The Server will treat this like a Portal call and data will be sent back to be handled by the portal as normal.
 
-== Assorted notes ==
+= Assorted notes =
 
 To take two examples, Evennia supports the _telnet_ protocol as well as _webclient_, a custom ajax protocol. You'll find that whereas telnet is a textbook example of a Twisted protocol as seen above, the ajax client protocol looks quite different due to how it interacts with the webserver through long-polling (comet) style requests. All the necessary parts mentioned above are still there, but implemented in very different ways. 
