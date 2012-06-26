@@ -147,4 +147,5 @@ The first stage serves to establish a prototype implementation - something that 
 ||51||do_slice||
 ||51||spell_polymorph||
 ||51||do_berserk||
-+ the affects they apply float, sneak, hide, detect invisibility, detect magic, detect evil, invisibility
+
+( + the affects they apply float, sneak, hide, detect invisibility, detect magic, detect evil, invisibility)
