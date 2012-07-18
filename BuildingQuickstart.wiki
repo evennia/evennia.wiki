@@ -109,7 +109,7 @@ If you wait for a while (make sure you dropped it!) the button will blink inviti
 
 == Creating a room called 'house' ==
 
-The main command for shaping the game world is `@dig`. If you for example are standing in Limbo, you can in one go dig a route 'north' to your new house location like this: 
+The main command for shaping the game world is `@dig`. For example, if you are standing in Limbo you can dig a route to your new house location like this: 
 {{{
 > @dig house = large red door;door;in, to the outside;out
 }}}
