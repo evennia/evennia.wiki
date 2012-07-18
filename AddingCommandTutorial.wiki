@@ -11,7 +11,7 @@ Let's assume you have just downloaded Evennia and want to try to add a new comma
 We will tell Evennia that you want to override the default cmdset with new additional commands of your own. 
 
  # Go to `game/gamesrc/commands`.
- # There is a subfolder here named `examples`. _Copy_ the files `examples/command.py` and `examples/cmdset.py` to where you are. You can rename them as you please, but in this example we assume you don't. 
+ # There is a subfolder here named `examples`. _Copy_ the files `examples/command.py` and `examples/cmdset.py` to your current directory (game/gamesrc/commands). You can rename them as you please, but in this example we assume you don't. 
  # Edit `game/settings.py`, adding the following line:
    `CMDSET_DEFAULT="game.gamesrc.commands.cmdset.DefaultCmdSet"`
 Evennia will now look for default commands in the `DefaultCmdSet` class of your newly copied module. You only need to do this once. 
@@ -58,7 +58,7 @@ The command is not available to use until it is part of a Command Set. In this e
 {{{
 # file gamesrc/commands/examples/cmdset.py
 #[...]
-from game.gamesrc.commands import echo
+from game.gamesrc.commands import CmdEcho
 #[...]
 class DefaultCmdSet(default_cmds.DefaultCmdSet):
     
@@ -71,7 +71,7 @@ class DefaultCmdSet(default_cmds.DefaultCmdSet):
 
         # all commands added after this point will extend or 
         # overwrite the default commands.       
-        self.add(echo.CmdEcho())
+        self.add(CmdEcho())
 }}}
  # Reboot/restart Evennia (`@reload` from inside the game). You should now be able to use your new `echo` command from inside the game. Use `help echo` to see the documentation for the command. 
 
