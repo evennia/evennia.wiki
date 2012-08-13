@@ -42,7 +42,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
    * For Windows only: pywin32 (http://sourceforge.net/projects/pywin32)
  * *Django* (http://www.djangoproject.com)
   * Version 1.3+ or latest development versions highly recommended. 
-  * PIL (Python Imaging Library) (http://www.pythonware.com/products/pil) - not strictly required unless you use images in Django.
+  * PIL (Python Imaging Library) (http://www.pythonware.com/products/pil) - normally installed along with Django in package managers.
 
 To download/update Evennia:
  * *Mercurial* (http://mercurial.selenic.com/) 
