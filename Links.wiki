@@ -36,6 +36,7 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://whatgamesare.com/ What Games Are] is a blog about general game design (not MUD-specific)
  * [http://thealexandrian.net/ The Alexandrian] is a blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
 
+ * [http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959 Nick Gammon's hints thread] holds a very useful list of things to think about when starting your new game.
 
 == Frameworks ==
  * [http://www.djangoproject.com/ Django's homepage]
