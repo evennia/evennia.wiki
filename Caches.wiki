@@ -2,6 +2,8 @@
 
 = Caches =
 
+_Note: This is an advanced topic. You might want to skip it on a first read-through._
+
 Evennia is a fully persistent system, which means that it will store things in the database whenever its state changes. Since accessing the database i comparably expensive, Evennia uses an extensive _caching_ scheme. Caching normally means that once data is read from the database, it is stored in memory for quick retrieval henceforth. Only when data changes will the database be accessed again (and the cache updated). 
 
 With a few exceptions, caching are primarily motivated by speed and to minimize bottlenecks found by profiling the server. Some systems must access certain pieces of data often, and going through the django API over and over builds up. Depending on operation, individual speedups of hundreds of times can be achieved by clever caching. 
