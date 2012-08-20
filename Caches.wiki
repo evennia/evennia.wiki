@@ -1,4 +1,4 @@
-#summary the various caches set in Evennia
+#summary the various caches used in Evennia
 
 = Caches =
 
@@ -45,11 +45,11 @@ obj.permissions = perms  # overwrites with new list
 
 === Content cache ===
 
-A special case of on-object caching is the _content_ cache. Finding the "contents" of a particular location turns out to be a very common and pretty expensive operation. Whenever a person says something, or moves or does other things, "everyone else" in a given location must be informed. This means a database search for which objects share the location. 
+A special case of on-object caching is the _content_ cache. Finding the "contents" of a particular location turns out to be a very common and pretty expensive operation. Whenever a person moves, says something or does other things, "everyone else" in a given location must be informed. This means a database search for which objects share the location. 
 
-`obj.contents` is a convenient container that at every moment contains a cached list of all objects "inside" that particular object. It is updated by the `location` property. So `obj1.location = obj2` will update `obj2.contents` on the fly to contain `obj1`. It will also remove `obj1` from the `contents` list of its previous location. Testing shows that when moving from one room to another, finding and messaging everyone in the room took up as much as _25%_ of the total computer time needed for the operation. After caching contents, messaging now takes up _0.25%_ instead ...
+`obj.contents` is a convenient container that at every moment contains a cached list of all objects "inside" that particular object. It is updated by the `location` property. So `obj1.location = obj2` will update `obj2.contents` on the fly to contain `obj1`. It will also remove `obj1` from the `contents` list of its previous location. Testing shows that when moving from one room to another, finding and messaging everyone in the room took up as much as _25%_ of the total computer time needed for the operation. After caching `contents`, messaging now takes up _0.25%_ instead ...
 
-The contents cache should normally be used. The main thing to remember is that if you were to somehow bypass the `location` handler (such as by setting the `db_location` field manually), you will bring the cache and database out of sync until you reload the server. 
+The contents cache should be used at all times. The main thing to remember is that if you were to somehow bypass the `location` handler (such as by setting the `db_location` field manually), you will bring the cache and database out of sync until you reload the server. 
 
 === Typeclass cache ===
 
@@ -60,18 +60,8 @@ The only exception to the caching is if the typeclass module had some sort of sy
 
 == On-object Attribute cache ==
 
-[Attributes Attribute] lookups are cached by use of hidden dictionaries on all Typeclassed objects - this removes the necessity for subsequent database lookups in order to retrieve attribues. Both `db` and `ndn` work the same way in this regard. 
+[Attributes Attribute] lookups are cached by use of hidden dictionaries on all [Typeclasses Typeclassed] objects - this removes the necessity for subsequent database look-ups in order to retrieve attributes. Both `db` and `ndn` work the same way in this regard. 
 
 == Attribute value cache ==
 
-Each Attribute object also caches the values stored in it. Whenever retrieving an attribute value, it is also cached for next access. In effect this means that (after the first time) accessing an attribute is equivalent to accessing any normal property. 
-
-== Memory usage ==
-
-As mentioned, the cost of caching is memory. Below is data acquired during a test run with 1000 simultaneous players. These players are run by the "dummyrunner" system - they log in, walk around and perform common commands (such as looking, reading help files etc). Each player has a few attributes and objects associated with them. The system is set up so all objects get cached immediately. 
-
-http://4.bp.blogspot.com/-ZNiU4qTi8XE/T8aMHbBck7I/AAAAAAAABRc/vn6EUwkJjJQ/s400/2012-05-01-Evennia_1000_dummies.png
-
-As seen in the graph, the computer's memory consumption increases more or less linearly with increasing number of players. _Resident_ and _Virtual_ are the types of computer memory the system tracks. It consists of the memory used by the program itself, plus memory used by caches. 
-
-The idmapper cache dominates the memory consumption; it is directly linked to the number of objects in the database. The attribute cache (this is the _On-object attribute cache_ above) increases more slowly but it is not surprising that it is also steadily increasing as number of objects increase. 
+Each Attribute object also caches the values stored in it. Whenever retrieving an attribute value, it is also cached for future accesses. In effect this means that (after the first time) accessing an attribute is equivalent to accessing any normal property. 
