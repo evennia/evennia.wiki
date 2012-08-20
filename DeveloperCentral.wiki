@@ -27,6 +27,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [HelpSystem Help System]
  * [Nicks]
  * [SessionProtocols Sessions and Protocols]
+ * [Caches]
  * [WebFeatures Web features]
  * [ServerConf Configuration and module plugins]
 
