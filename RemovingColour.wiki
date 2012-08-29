@@ -20,7 +20,7 @@ So here's how to allow those users to remove colour. It basically means you impl
 
 Create a new module in `game/gamesrc/objects` named, for example, `mycharacter.py`. 
 
-In your new module, create a new [Typeclasses typeclass] inheriting from `game.gamesrc.objects.baseobjecs.Character`.
+In your new module, create a new [Typeclasses typeclass] inheriting from `ev.Character`.
 {{{
 from ev import Character
 
@@ -31,7 +31,7 @@ class ColourableCharacter(Character):
 }}}
 Above we set a simple config value as an [Attributes attribute]. 
 
-Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect _new_ characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (try on a secondary character first though, to test that everything works - you don't want to render your root user unusable!).
+Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and add/change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect _new_ characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (try on a secondary character first though, to test that everything works - you don't want to render your root user unusable!).
 {{{
  @typeclass/reset/force Bob = mycharacter.ColourableCharacter
 }}}
@@ -40,7 +40,7 @@ Let's make sure that new characters are created of this type. Edit your `game/se
 == Overload the `msg()` method ==
 
 Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function. 
-The original `msg` method is found on `src.objects.models.ObjectDB` and is called like this: 
+The `msg` method call is found in `src/objects/objects.py' and is called like this: 
 {{{
 msg(message, from_obj=None, data=None)
 }}}
@@ -51,10 +51,11 @@ from ev import ansi
 msg(self, message, from_obj=None, data=None):
     "our custom msg()"
     if not self.db.config_colour:
+        # if config_colour is False, strip ansi colour
         message = ansi.parse_ansi(message, strip_ansi=True)
     self.dbobj.msg(message, from_obj, data)
 }}}
-Above we create a custom version of the `msg()` method that cleans all ansi characters if the config value is not set to True. Once that's done, we pass it all on to the normal `msg()` on the database object (`ObjectDB`) to do its thing. 
+Above we create a custom version of the `msg()` method that cleans all ansi characters if the config value is not set to True. Once that's done, we pass it all on to the normal `msg()` on the database object (`ObjectDB`) to do its thing. The colour strip is done by the ansi module itself by giving the `strip_ansi` keyword to `ansi.parse_ansi`.
 
 Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
 
@@ -63,11 +64,12 @@ There we go! Just flip the attribute `config_colour` to False and your users wil
  @py self.db.config_colour = False
 }}}
 
+
 ==Custom colour config command ==
 
 For completeness, let's add a custom command so users can turn off their colour display themselves if they want.
 
-In game/gamesrc/commands, create a new file, call it for example  `configcmds.py` (it's likely that you'll want to add other commands for configuration down the line). 
+In `game/gamesrc/commands`, reate a new file, call it for example  `configcmds.py` (it's likely that you'll want to add other commands for configuration down the line). You can also copy/rename the command template from `game/gamesrc/commands/examples`.
 
 {{{
 from ev import default_cmds
