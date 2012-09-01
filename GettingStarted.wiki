@@ -63,6 +63,8 @@ Optional packages:
 {{{
  apt-get install python python-django python-twisted mercurial python-django-south
 }}}
+_(Gentoo note: Gentoo (and maybe other distros?) seems to distribute Twisted in multiple packages. Beyond the main twisted package you will also need to get at least twisted-conch and twisted-internet too)._ 
+
 Few distros actually keep the latest updated security updates (notably django and twisted) in their repos though. So it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get some or all of these instead:
 {{{
  easy_install django twisted pil mercurial south
