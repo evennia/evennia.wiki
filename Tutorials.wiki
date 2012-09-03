@@ -5,12 +5,15 @@
 This is a summary of Evennia documentation available on a step-by-step or tutorial-like format. 
 
 == Building ==
+More building details are found in the [BuilderDocs Builder Docs].
  * [BuildingQuickstart Tutorial: Building Quick-start]
 
 == Coding basics == 
+More details about coding with Evennia is found in the [DeveloperCentral Developer Central].
  * [AddingCommandTutorial Tutorial: Adding a new default command] 
 
 == Implementation ideas ==
+Before starting to code your own game we recommend you read the [GamePlanning Planning Your own game] page for some ideas of organizing your workflow. There is also plenty of more information in the [DeveloperCentral Developer Central].
  * [RemovingColour Tutorial: Removing Colour from your game (typeclass method overloading)]
  * [CommandPrompt Tutorial: Adding a Command prompt]
  * [Zones Tutorial: Creating a Zoning system]
@@ -18,4 +21,5 @@ This is a summary of Evennia documentation available on a step-by-step or tutori
  * [TickerScripts Hints: Ticker Scripts]
 
 == Examples ==
+See also `evennia/contrib/` and the example directories under `game/gamesrc/`.
  * [http://code.google.com/p/evennia/wiki/TutorialWorldIntroduction The Tutorial World]
