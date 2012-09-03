@@ -5,7 +5,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [CodingIntroduction Introduction to coding with Evennia]
  * [Licensing Evennia Licensing FAQ]
  * [Contributing Contributing to Evennia]
- * [http://evennia.googlecode.com/svn/trunk/CODING_STYLE Evennia Code Style Guide] (Important!)
+ * [http://code.google.com/p/evennia/source/browse/CODING_STYLE.txt Code Style Guide] (Important!)
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
  * [VersionControl Setting up a Mercurial environment for coding]
  * [GamePlanning Planning your own Evennia game]
