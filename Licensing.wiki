@@ -2,7 +2,7 @@
 
 = Evennia Licence FAQ =
 
-Evennia is licensed under the very friendly _Modified Clarified Artistic License_. You can find the license as `LICENCE` in the Evennia root directory. You can also read the full license file [http://code.google.com/p/evennia/source/browse/trunk/LICENSE.txt here].
+Evennia is licensed under the very friendly _Modified Clarified Artistic License_. You can find the license as `LICENCE` in the Evennia root directory. You can also read the full license file [http://code.google.com/p/evennia/source/browse/LICENSE.txt here].
 
 
 You should read the full license text to know what it says exactly, but here are some answers to common questions.
