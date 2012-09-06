@@ -53,8 +53,8 @@ class CmdEcho(MuxCommand):
 The command is not available to use until it is part of a Command Set. In this example we will go the easiest route and add it to the default command set we already prepared. 
 
  # Edit your recently copied `game/gamesrc/commands/cmdset.py`
- # In this copied module you will find the `DefaultCmdSet` class already imported and prepared for you. Import your new command module here with  `from game.gamesrc.commands import echo`.
- # Add a line `self.add(echo.CmdEcho())` to `DefaultCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point: 
+ # In this copied module you will find the `DefaultCmdSet` class already imported and prepared for you. Import your new command module here with  `from game.gamesrc.commands.command import CmdEcho`.
+ # Add a line `self.add(CmdEcho())` to `DefaultCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point: 
 {{{
 # file gamesrc/commands/examples/cmdset.py
 #[...]
