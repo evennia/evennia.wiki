@@ -55,7 +55,7 @@ Locating an object is best done using `self.search()`:
 }}}
 (Note that since this becomes a simple statement, we don't have to wrap it in `self.msg()` to get the output). You can also use the database model managers directly (accessible through the `objects` properties of database models or as `ev.managers.*`). This is a bit more flexible since it gives you access to the full range of database search methods defined in each manager.
 {{{
-@py ev.db_scripts.script_search("sys_game_time")
+@py ev.managers.scripts.script_search("sys_game_time")
 <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 }}}
 The managers are useful for all sorts of database studies.
