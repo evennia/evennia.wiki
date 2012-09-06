@@ -183,7 +183,7 @@ This will stay with you until you `@reset` or `@shutdown` the server, or you run
 @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
 }}}
 
-For more permanent addition, read the [Commands#Adding_a_new_command_-_a_step_by_step_guide step-by-step guide] below. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
+For a quick tutorial on setting up things more permanently  read the [http://code.google.com/p/evennia/wiki/AddingCommandTutorial Step by step tutorial] for a different way of approaching it. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
 ==Adding and merging command sets ==
 
