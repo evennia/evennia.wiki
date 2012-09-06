@@ -27,7 +27,7 @@ Evennia will now look for default commands in the `DefaultCmdSet` class of your 
 {{{
 # file game/gamesrc/commands/command.py
 #[...]
-class CmdEcho(MuxCommand):
+class CmdEcho(default_cmds.MuxCommand):
     """
     Simple command example
 
