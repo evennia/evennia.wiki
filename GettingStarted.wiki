@@ -32,27 +32,22 @@ As far as operating systems go, any system with Python support should work.
 If you run into problems, or have success running Evennia on another platform, please let us know. 
 
 You'll need the following packages and minimum versions in order to run Evennia:
- * *Python* (http://www.python.org)
-  * Version 2.6+. Obs- Python3.x is not supported.
-  * Windows users are recommended to use !ActivePython (http://www.activestate.com/activepython/downloads)
- * *Twisted* (http://twistedmatrix.com) 
-  * Version 10.0+
-  * Twisted also requires: 
-   * !ZopeInterface 3.0+ (http://www.zope.org/Products/ZopeInterface)
-   * For Windows only: pywin32 (http://sourceforge.net/projects/pywin32)
- * *Django* (http://www.djangoproject.com)
-  * Version 1.3+ or latest development versions highly recommended. 
-  * PIL (Python Imaging Library) (http://www.pythonware.com/products/pil) - normally installed along with Django in package managers.
+ * *[http://www.python.org Python]* (v2.6+, not supporting v3.x)
+  * Windows users are recommended to use [http://www.activestate.com/activepython/downloads ActivePython] instead. 
+ * *[http://twistedmatrix.com Twisted]* (v10.0+)
+  * [http://www.zope.org/Products/ZopeInterface ZopeInterface] (v3.0+)  - usually included in Twisted packages
+  * Windows users might also need [http://sourceforge.net/projects/pywin32 pywin32].
+ * *[http://www.djangoproject.com Django]* (v1.3+ or latest dev build recommended)
+  * [http://www.pythonware.com/products/pil PIL] (Python Image Library) - often distributed with Django.
 
 To download/update Evennia:
- * *Mercurial* (http://mercurial.selenic.com/) 
-  * This is needed to download and update Evennia itself. 
+ * *[http://mercurial.selenic.com/ Mercurial]* 
+
 Optional packages:
- * *South* (http://south.aeracode.org/)
-  * Version 0.7+
-  * Optional, but highly recommended. Used for database migrations. 
- * *Apache2* (http://httpd.apache.org)
-  * Optional. Most likely you'll not need to bother with this since Evennia runs its own threaded web server based on Twisted. Other equivalent web servers with a Python interpreter module can also be used.
+ * *[http://south.aeracode.org/ South]* (v0.7+)
+  * Optional, but highly recommended. Makes it easy to keep up with Evennia updates to the database schema.
+ * *[http://httpd.apache.org Apache2]* 
+  * Optional. Only use if you don't want to use Evennia's own threaded webserver. Other equivalent web servers with a Python interpreter module can also be used.
 
 
 ===Installing pre-requisites ===
@@ -81,7 +76,7 @@ If you already have Python and mercurial, and have downloaded Evennia, the packa
 
 _Note (June 2012): Some versions of MacOSX does not seem to have a locale setting out of the box, and this causes a traceback during database creation. This is a known upstream bug in Django 1.4, described [http://code.google.com/p/evennia/wiki/Quirks#Known_upstream_bugs here]. In the bug comments is also described how to add the locale and circumvent this bug for now. This affects also Unix/Linux systems, but those usually have the locale set out of the box._
 
-*Windows* users should first and foremost recognize that the Evennia server is run from the command line, something which they might not be familiar with. In the Windows launch menu, just start _All Programs -> Accessories -> command prompt_ and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/ here].
+*Windows* users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start _All Programs -> Accessories -> command prompt_ and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/ here].
 
 Windows users may want to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows since that platform is by default missing many of the sane developer systems that Linux users take for granted. 
 
