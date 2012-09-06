@@ -10,11 +10,17 @@ Evennia instead uses very generic and simple database models and "decorates" the
 
 There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
 
-All typeclassed entities share a few very useful properties and methods. These are described in the next section. 
+It's easy to work with Typeclasses - just create a new class inheriting from one of the base Typeclasses:
+{{{
+from ev import Object
 
-See the pages for [Players], [Objects] and [Scripts] for more specific usage examples. 
+class Furniture(Object):
+    # this defines what 'furniture' is
+}}}
 
 == Properties available to all typeclassed entities (Players, Objects, Scripts)==
+
+All typeclassed entities share a few very useful properties and methods. 
 
  * `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'. `name` is an alias that can also be used.
  * `date_created` - time stamp when this object was created.
@@ -32,6 +38,7 @@ As said, each of the typeclassed entities then extend this list with their own p
  
 Typeclasses _mostly_ behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
+ * Create new instances of typeclasses using `ev.create_*` instead of just initializing the typeclass. So use `ev.create_object(MyTypeclass, ...)` to create a new object of the type `MyTypeclass`. Doing obj = MyTypeclass()` will not work.
  * Evennia will look for and call especially named _hook methods_ on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the resepective base modules in `game/gamesrc/`. 
  * Don't use the normal `__init__()` to set up your typeclass. It is used by Evennia to set up the mechanics of the Typeclass system. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
  * Don't re-implement the python special class methods `__setattr__()`,  `__getattribute__()` and `__delattr__()`. These are used extensively by the Typeclass system.  
