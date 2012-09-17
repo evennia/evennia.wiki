@@ -43,6 +43,8 @@ If you use `all` as the name of an attribute, this will be used instead. Later d
 
 == Fast assignment ==
 
+_Depracation Warning: Fast assigment is deprecated and should not be used. Use the `db` operator explicitly when saving to the database._
+
 For quick testing you can in principle skip the `db` operator and assign Attributes like you would any normal Python property:
 {{{
 # saving
