@@ -157,6 +157,48 @@ Remember, this is only valid for mutable iterables - lists and dicts and combina
  # without affecting the database. 
 }}}
 
-==Notes==
+== Locking and checking Attributes ==
 
-There are several other ways to assign Attributes to be found on the typeclassed objects, all being more 'low-level' underpinnings to `db`/`ndb`. Read their descriptions in the respective modules.
+Attributes are normally not locked down by default, but you can easily change that for individual Attributes (like those that may be game-sensitive in games with user-level building). 
+
+First you need to set a _lock string_ on your Attribute. Lock strings are specified [Locks here]. The relevant lock types are 
+ * _attrread_ - limits who may read the value of the Attribute
+ * _attredit_ - limits who may set/change this Attribute
+You cannot use e.g. `obj.db.attrname` handler to modify Attribute objects (such as setting a lock on them - you will only get the Attribute _value_ that way, not the actual Attribute _object_. You get the latter with `get_attribute_obj` (see next section) which allows you to set the lock something like this: 
+{{{
+ obj.get_attribute_obj.locks.add("attread:all();attredit:perm(Wizards)")
+}}}
+
+A lock is no good if nothing checks it -- and by default Evennia does not check locks on Attributes. You have to add a check to your commands/code wherever it fits (such as before setting an Attribute).
+{{{
+# in some command code where we want to limit
+# setting of a given attribute name on an object
+attr = obj.get_attribute_obj(attrname, default=None)
+if not (attr and attr.locks.check(caller, 'attredit', default=True)):
+    caller.msg("You cannot edit that Attribute!")
+    return
+# edit the Attribute here
+}}}
+Note that in this example this lock check will default to `True` if no lock was defined on the Attribute (which is the case by default). You can set this to False if you know all your Attributes always check access in all situations. If you want some special control over what the default Attribute access is (such as allowing everyone to view, but never allowing anyone to edit unless explicitly allowing it with a lock), you can use the `secure_attr` method on Typeclassed objects like this: 
+{{{
+obj.secure_attr(caller, attrname, value=None, 
+                        delete=False,
+                        default_access_read=True,  
+                        default_access_edit=False,
+                        default_access_create=True)
+}}}
+The secure_attr will try to retrieve the attribute value of an existing Attribute if the `value` keyword is not set and create/set/delete it otherwise. The _default_access_ keywords specify what should be the default policy for each operation if no appropriate lock string is set on the Attribute.
+
+==Other ways to access Attributes ==
+
+Normally `db` is all you need. But there there are also several other ways to access information about Attributes, some of which cannot be replicated by `db`. These are available on all Typeclassed objects: 
+ * `has_attribute(attrname)` - checks if the object has an attribute with the given name. This is equivalent to doing `obj.db.attrname`.
+ * `set_attribute(attrname, value)` - equivalent to `obj.db.attrname = value`.
+ * `get_attribute(attrname)` - returns the attribute value. Equivalent to `obj.db.attrname`.
+ * `get_attribute_raise(attrname)` - returns the attribute value, but instead of returning `None` if no such attribute is found, this method raises `AttributeError`.
+ * `get_attribute_obj(attrname)` - returns the attribute _object_ itself rather than the value stored in it. 
+ * `del_attribute(attrname)` - equivalent to `del obj.db.attrname`. Quietly fails if `attrname` is not found.
+ * `del_attribute_raise(attrname)` - deletes attribute, raising `AttributeError` if no matching Attribute is found. 
+ * `get_all_attributes` - equivalent to `obj.db.all`
+ * `attr(attrname, value=None, delete=False)` - this is a convenience function for getting, setting and deleting Attributes. It's recommended to use `db` instead.
+ * `secure_attr(...)` - lock-checking version of `attr`. See example in previous section.
