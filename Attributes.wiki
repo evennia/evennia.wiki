@@ -82,13 +82,13 @@ So _persistent_ data means that your data will survive a server reboot, whereas 
 
 ==What types of data can I save in an Attribute?==
 
-If you store a single object (that is, not an iterable list of objects), you can practically store any Python object that can be [http://docs.python.org/library/pickle.html pickled]. Evennia uses the `pickle` module to serialize Attribute data into the database. 
+Evennia uses the `pickle` module to serialize Attribute data into the database. So if you store a single object (that is, not an iterable list of objects), you can practically store any Python object that can be [http://docs.python.org/library/pickle.html pickled]. 
+
+If you store many objects however, you can only store them using normal Python structures (i.e. in either a _tuple_, _list_, _dictionary_ or _set_). All other iterables (such as custom containers) are converted to _lists_ by the Attribute (see next section for the reason for this). Since you can nest dictionaries, sets, lists and tuples together in any combination, this is usually not much of a limitation.
 
 There is one notable type of object that cannot be pickled - and that is a Django database object. These will instead be stored as a wrapper object containing the ID and its database model. It will be read back to a new instantiated [Typeclasses typeclass] when the Attribute is accessed. Since erroneously trying to save database objects in an Attribute will lead to errors, Evennia will try to detect database objects by analyzing the data being stored. This means that Evennia must recursively traverse all iterables to make sure all database objects in them are stored safely. So for efficiency, it can be a good idea to avoid deeply nested lists with objects if you can. 
 
-To store several objects, you may only use python _lists_, _dictionaries_ or _tuples_ to store them. If you try to save any other form of iterable (like a `set` or a home-made class), the Attribute will convert, store  and retrieve it as a list instead. Since you can nest dictionaries, lists and tuples together in any combination, this is usually not a limitation you need to worry about. 
-
-_Note that you could fool the safety check if you for example created custom, non-iterable classes and stored database objects in them. So to make this clear - saving such an object is *not supported* and will probably make your game unstable. Store your database objects using lists, tuples, dictionaries or a combination of the three and you should be fine._ 
+_Note that you could fool the safety check if you for example created custom, non-iterable classes and stored database objects in them. So to make this clear - saving such an object is *not supported* and will probably make your game unstable. Store your database objects using lists, tuples, dictionaries, sets or a combination of the four and you should be fine._ 
 
 Examples of valid attribute data:
 {{{
@@ -127,7 +127,7 @@ obj.db.test8 = bad # this will likely lead to a traceback
 
 ==Retrieving Mutable objects ==
 
-A side effect of the way Evennia stores Attributes is that Python Lists and Dictionaries (only) are handled by custom objects called !PackedLists and !PackedDicts. These behave just like normal lists and dicts except they have the special property that they save to the database whenever new data gets assigned to them. This allows you to do things like `self.db.mylist[4]` = val without having to extract the mylist Attribute into a temporary variable first.
+A side effect of the way Evennia stores Attributes is that Python Lists, Dictionaries and Sets are handled by custom objects called !PackedLists, !PackedDicts and !PackedSets. These behave just like normal lists and dicts except they have the special property that they save to the database whenever new data gets assigned to them. This allows you to do things like `self.db.mylist[4]` = val without having to extract the mylist Attribute into a temporary variable first.
 
 There is however an important thing to remember. If you retrieve this data into another variable, e.g. `mylist2 = obj.db.mylist`, your new variable (`mylist2`) will _still_ be a !PackedList! This means it will continue to save itself to the database whenever it is updated! This is important to keep in mind so you are not confused by the results.
 {{{
