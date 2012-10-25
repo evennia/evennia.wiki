@@ -19,6 +19,8 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha Evennia on PyPi]
 
  * [http://code.google.com/p/avaloria/ Avaloria] (MUD under development, using Evennia)
+ * [http://blog.wintersoasis.com/ Winter's Oasis] (MUCK under development, using Evennia)
+ * [https://github.com/dbenoy/latitude Latitude] (MUCK under development, using Evennia)
 
 == General mud/game development ideas and discussions ==
 
