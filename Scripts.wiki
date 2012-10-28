@@ -70,7 +70,7 @@ Beyond those properties assigned to all typeclassed objects (see [Typeclasses]),
  * `interval` - how often the script should run. If `interval == 0` (default), it runs forever, without any repeating (it will not accept a negative value).
  * `start_delay` - (bool), if we should wait `interval` seconds before firing for the first time or not.
  * `repeats` - How many times we should repeat, assuming `interval > 0`. If repeats is set to `<= 0`, the script will repeat indefinitely.
- * `persistent`- if this script should survive a server reboot.
+ * `persistent`- if this script should survive a server _reset_ or server _shutdown_. (You don't need to set this for it to survive a normal reload - the script will be paused and seamlessly restart after the reload is complete). 
 
 There is one special property:
 
@@ -85,7 +85,7 @@ you'll need to do in Scripts. You can find longer descriptions of these in `src/
  * `at_repeat()` - this is called every `interval` seconds, or not at all. It is called right away at startup, unless `start_delay` is `True`, in which case the system will wait `interval` seconds before calling. 
  * `at_stop()` - this is called when the script stops for whatever reason. It's a good place to do custom cleanup. 
  * `at_server_reload()` - this is called whenever the server is warm-rebooted (e.g. with the `@reload` command). It's a good place to save non-persistent data you might want to survive a reload. 
- * `at_server_shutdown()` - this is called on a full systems shutdown. 
+ * `at_server_shutdown()` - this is called when a system reset or systems shutdown is invoked. 
 
 Running methods (usually called automatically by the engine, but possible to also invoke manually)
 
