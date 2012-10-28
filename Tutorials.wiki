@@ -11,7 +11,7 @@ More building details are found in the [BuilderDocs Builder Docs].
 == Coding basics == 
 More details about coding with Evennia is found in the [DeveloperCentral Developer Central].
  * [AddingCommandTutorial Tutorial: Adding a new default command] 
- * [AddingObjectTypeclassTutorial Tutorial: Adding new typeclasses and defaults]
+ * [AddingObjectTypeclassTutorial Tutorial: Adding new Object typeclasses and defaults]
 
 == Implementation ideas ==
 Before starting to code your own game we recommend you read the [GamePlanning Planning Your own game] page for some ideas of organizing your workflow. There is also plenty of more information in the [DeveloperCentral Developer Central].
