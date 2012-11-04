@@ -21,8 +21,8 @@ the messages they want to keep.
 
 === Properties defined on `Msg` ===
 
- * `senders` - this is a reference to one or many [Players Player] or [Objects Characters] sending the message. This could also be an _External Connection_ such as a message coming in over IRC/IMC2 (see below). There is usually only one sender, but the types can also be mixed in any combination. 
- * `receivers` - a list of target [Players], [Objects Characters] or _Channel_ to send the message to. The types of receivers can be mixed in any combination. 
+ * `senders` - this is a reference to one or many [Players Player] or [Objects] (normally _Characters_) sending the message. This could also be an _External Connection_ such as a message coming in over IRC/IMC2 (see below). There is usually only one sender, but the types can also be mixed in any combination. 
+ * `receivers` - a list of target [Players], [Objects Objects] (usually _Characters_) or _Channels_ to send the message to. The types of receivers can be mixed in any combination. 
  * `title` - this has a max-length of 512 characters. It could hold both the literal subject line of an email or some other type of header. It could be used for quick look-up in the database as well.  
  * `message` - the actual text being sent
  * `date_sent` - when message was sent (auto-created).
