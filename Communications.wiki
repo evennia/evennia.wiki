@@ -30,9 +30,9 @@ the messages they want to keep.
 
 You create new messages in code using `ev.create_message` (or `src.utils.create.create_message.`) 
 
-===!TempMsg=== 
+==!TempMsg == 
 
-`src.comms.models` contains a class called `TempMsg` which mimics the API of `Msg` but does not get saved to the database. It's not used by default, but you could use it in code to send one-off messages to systems expecting a `Msg`.
+`src.comms.models` contains a class called `TempMsg` which mimics the API of `Msg` but is not connected to the database. It's not used by default but you could use it in code to send non-persistent messages to systems expecting a `Msg` (like _Channels_, see the example in the next section).
 
 == Channels == 
 
