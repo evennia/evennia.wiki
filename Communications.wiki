@@ -46,7 +46,7 @@ You create new channels with `ev.create_channel` (or `src.utils.create.create_ch
 
 In code, messages are sent to a channel using the `msg` or `tempmsg` methods of channels: 
 {{{
- channel.msg(msgobj, title=None, senders=None, persistent=True)
+ channel.msg(msgobj, header=None, senders=None, persistent=True)
 }}}
 The argument `msgobj` can be a previously constructed `Msg` or `TempMsg` - in that case all the following keywords are ignored. If `msgobj` is a string, the other keywords are used for creating a new `Msg` or `TempMsg` on the fly, depending on if `persistent` is set or not. 
 {{{
