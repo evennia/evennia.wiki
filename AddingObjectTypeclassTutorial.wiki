@@ -95,17 +95,16 @@ Typeclassed objects have a useful method called `swap_typeclass`. All you need t
 from django.conf import settings
 import ev
 
-# this is Evennia's default 
 old_default = "src.objects.objects.Object"
-# we assume your new default path is already stored in settings.
-# Note - Make sure this is correct before continuing!
-new_default = settings.BASE_OBJECT_TYPECLASS
+new_default = "game.gamesrc.objects.myobj.MyObject"
 
 # use Django to query the database for all objects with the
-# old typeclass (this is stored in a database field db_typeclass_path)
-objects = ev.managers.objects.filter(db_typeclass_path=old_default)
-for obj in objects:
+# old typeclass path (typeclass path is stored in a database 
+# field 'db_typeclass_path)'
+
+for obj in ev.managers.objects.filter(db_typeclass_path=old_default):
     obj.swap_typeclass(new_default)
+
 }}}
 
 Above we use one of the Django database managers to query the database. We are looking for the main thing typeclasses store in the database, namely the full python path to the typeclass. We find all objects still using the old typeclass and swap them to the new on. For more on Django database access, see the Django manual and/or peruse `ev.managers`.
