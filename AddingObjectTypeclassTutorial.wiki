@@ -63,7 +63,7 @@ For example the `@dig` and `@tunnel` commands will henceforth use this new defau
 
 ==Change the default Object Typeclass ==
 
-Changing the root `Object` class works identically to changing the `Character`, `Room` or `Exit` typeclass. After having created your new typeclass, set `settings.BASE_EXIT_TYPECLASS` to point to your new class. Let's say you call your new default `Object` class `MyObject`. 
+Changing the root `Object` class works identically to changing the `Character`, `Room` or `Exit` typeclass. After having created your new typeclass, set `settings.BASE_OBJECT_TYPECLASS` to point to your new class. Let's say you call your new default `Object` class `MyObject`. 
 
 There however one important further thing to remember: `Characters`, `Rooms` and `Exits` will still inherit from the _old_ `Object` at this point (not `MyObject`). 
 This is by design - depending on your type of game, you may not need some or all of these subclasses to inherit any of the new stuff you put in `MyObject`. 
@@ -85,6 +85,30 @@ class MyRoom(MyObject, Object):
     "My own expandable room class"
     pass
 }}}
+
+= Updating existing objects = 
+
+Let's say you have already created a slew of objects (Characters, Rooms, what have you). Now you change the default typeclass for that type of object (as described above). Unfortunately those old objects will not know about this yet. If you want to update them you have to do this manually. Luckily you only have to do this once, but it's a good case for planning your game and its base typeclasses _before_ starting to build stuff.
+
+Typeclassed objects have a useful method called `swap_typeclass`. All you need to do is to flip through all existing objects, calling this. Here is an example of how to do it using some Django magic: 
+{{{
+from django.conf import settings
+import ev
+
+# this is Evennia's default 
+old_default = "src.objects.objects.Object"
+# we assume your new default path is already stored in settings.
+# Note - Make sure this is correct before continuing!
+new_default = settings.BASE_OBJECT_TYPECLASS
+
+# use Django to query the database for all objects with the
+# old typeclass (this is stored in a database field db_typeclass_path)
+objects = ev.managers.objects.filter(db_typeclass_path=old_default)
+for obj in objects:
+    obj.swap_typeclass(new_default)
+}}}
+
+Above we use one of the Django database managers to query the database. We are looking for the main thing typeclasses store in the database, namely the full python path to the typeclass. We find all objects still using the old typeclass and swap them to the new on. For more on Django database access, see the Django manual and/or peruse `ev.managers`.
 
 = Notes =
 
