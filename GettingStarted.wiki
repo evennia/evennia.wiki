@@ -43,12 +43,9 @@ You'll need the following packages and minimum versions in order to run Evennia:
 To download/update Evennia:
  * *[http://mercurial.selenic.com/ Mercurial]* 
 
-Optional packages:
+Optional:
  * *[http://south.aeracode.org/ South]* (v0.7+)
   * Optional, but highly recommended. Makes it easy to keep up with Evennia updates to the database schema.
- * *[http://httpd.apache.org Apache2]* 
-  * Optional. Only use if you don't want to use Evennia's own threaded webserver. Other equivalent web servers with a Python interpreter module can also be used.
-
 
 ===Installing pre-requisites ===
 
