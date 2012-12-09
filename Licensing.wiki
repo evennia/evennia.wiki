@@ -12,8 +12,12 @@ Evennia is licensed under the very friendly BSD License. You can find the licens
 
 *A:* The License allows you to do whatever you want with your modified Evennia, including re-distributing or selling it, as long as you include our license and copyright info in the `LICENSE.txt` file along with your distribution.
 
-... Of course, if you add bug fixes or add some new snazzy features we still _softly nudge_ you to make those changes available upstream so they could be added to the core Evennia package. The license don't require you to do it, but that doesn't mean we can't still greatly appreciate it if you do!
+... Of course, if you do bug fixes or add some new snazzy features we still _softly nudge_ you to make those changes available upstream so they could be added to the core Evennia package. The license don't require you to do it, but that doesn't mean we can't still greatly appreciate it if you do!
 
 == Q: Can I re-distribute the Evennia server package along with my custom game implementation? ==
 
 *A:* Sure. As long as the text in LICENSE.txt is included. 
+
+== Q: What about Contributions? ==
+
+The contribution in `evennia/contrib` are considered to be released under the same license as Evennia itself unless the individual contributor has specifically defined otherwise.
