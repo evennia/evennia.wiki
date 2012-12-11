@@ -11,8 +11,8 @@ Scripts can be used for many different things in Evennia:
  * They can attach to Objects to influence them in various ways - or exist independently of any one in-game entity.
  * They can work as timers and tickers - anything that may change with Time. But they can also have no time dependence at all. 
  * They can describe State changes.
- * They can act as data stores for storing game data persistently in the database
- * They can be used to shared data between groups of objects
+ * They can act as data stores for storing game data persistently in the database.
+ * They can be used as OOC stores for sharing data between groups of objects.
 
 The most obvious use of Scripts may be to use them as _timers_ or _Events_. Consider a script running on the object `Grandfather Clock`. The script has a timer that tells it to fire every hour. This allows the clock to chime regularly. The script might even regulate how often the clock must be rewound so it won't stop. 
 
@@ -24,36 +24,25 @@ Scripts are also excellent places to store game data in an OOC way. A groupd of 
 
 In short, Scripts can be used for a lot of things.
 
-==How to create your own Script types==
+==How to create and test your own Script types==
 
-An Evennia Script is, per definition, a Python class that includes 
-`src.scripts.scripts.Script` among its parents (if you are aware 
-of how typeclasses work, this is a typeclass linked to the 
-`ScriptDB` database model). Scripts have no in-game representation and you
-cannot define them with any default commands. They have to be created
-in python code modules and imported from there into the game. 
-
-Scripts may run directly 'on' [Objects Objects], affecting that object and maybe its surroundings or contents. An alternative way to affect many objects (rather than one script per object) is to create one Script and have it call all objects that "subscribe" to it at regular intervals (a _ticker_). Scripts not defined directly 'on' objects are called _Global_ scripts. 
-
-Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`.
-
-You can try out scripts an add them to objects by use of the `@script` command (not to the confused with `@scripts` which lists scripts). You can try it out with an example script: 
+In-game you can try out scripts using the `@script` command. Try the following:  
 {{{
  > @script self = examples.bodyfunctions.BodyFunctions
 }}}
-This should cause some random messages. The `/stop` switch will kill the script again. 
+This should cause some random messages. Add the `/stop` switch to the above command to kill the script again. You can use the `@scripts` command to list all active scripts in the game. Evennia creates a few default ones. 
 
-In code, if you add scripts to [Objects] the script can then manipulate the object as desired. The script is added to the object's _script handler_, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
+Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`. 
+
+If you add scripts to [Objects] the script can then manipulate the object as desired. The script is added to the object's _script handler_, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
 {{{
- # adding a script to an existing object 'myobj'
+ # add script to myobj's scripthandler
  myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
  # alternative way
- from src.utils.create import create_script
+ from ev import create_script
  create_script("game.gamesrc.scripts.myscripts.CoolScript", obj=myobj)
 }}}
-The creation method(s) takes an optional argument _key_ that allows you to name your script uniquely before adding it. This can be useful if you add many scripts of the same type and later plan to use `myobj.scripts.delete` to remove individual scripts.
-
-You can create global scripts with `ev.create_script (a shortcut to `src.utils.create.create_script()`). Just don't supply an object to store it on.
+A script does not have to be connected to an in-game object. Such scripts are called _Global scripts_. You can create global scripts by simply not supplying an object to store it on:
 {{{
  # adding a global script
  from ev import create_script
@@ -63,8 +52,7 @@ Assuming the Script `game.gamesrc.scripts.globals.MyGlobalEconomy` exists, this 
 
 == Properties and functions defined on Scripts ==
 
-It's important to know the variables controlling the script before one can create one. 
-Beyond those properties assigned to all typeclassed objects (see [Typeclasses]), such as `key`, `db`, `ndb` etc, all Scripts also have the following properties: 
+A Script has all the properties of a typeclassed object, such as `db` and `ndb`(see [Typeclasses]). Setting `key` is useful in order to manage scripts (delete them by name etc). These are usually set up in the Script's typeclass, but can also be assigned on the fly as keyword arguments to `ev.create_script`.
 
  * `desc` - an optional description of the script's function. Seen in script listings. 
  * `interval` - how often the script should run. If `interval == 0` (default), it runs forever, without any repeating (it will not accept a negative value).
