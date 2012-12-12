@@ -15,8 +15,8 @@ You can access the website during development by going to `http://localhost:8000
 Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. This is not really finalized at the current time (it will be easier to share media directories in Django 1.3) so for now, your easiest course of action is as follows:
 
  # Copy the entire `src/web` directory into `game/gamesrc/` and modify the copy. Make sure to retain permissions so the server can access the directory (in linux you can do this with something like `cp -ra src/web game/gamesrc/`)
- # Set `settings.ROOT_URLCONF = game.gamesrc.web.urls`
- # Add an entry to the `settings.TEMPLATE_DIRS` tuple: `TEMPLATE_DIRS += (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE,))`
+ # Set `settings.ROOT_URLCONF = "game.gamesrc.web.urls"`
+ # Add an entry to the `settings.TEMPLATE_DIRS` tuple: `TEMPLATE_DIRS += (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE),)`
  # Set `settings.MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media"`). 
 
 You should now have a separate website setup you can edit as you like. Be aware that updates we do to `src/web` will not transfer automatically to your copy, so you'll need to apply updates manually.
