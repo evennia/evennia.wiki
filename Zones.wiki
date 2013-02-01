@@ -56,7 +56,7 @@ Evennia's open solution to zones means that you have much more power than in mos
 
 == Using typeclasses and inheritance for zoning ==
 
-The  aliasing system above doesn't instill any sort of functional difference between a magical forest room and a normal one - it's just an abitrary way to attack tags to objects for quick retrieval later. To enforce differences you will need to use [Typeclasses]. If you know that a certain typeclass of room will always be in a certain zone you could even hard-code the zone in the typeclass rather than enforce the `@dig` command to do it:
+The  aliasing system above doesn't instill any sort of functional difference between a magical forest room and a normal one - it's just an abitrary way to attach tags to objects for quick retrieval later. To enforce differences you will need to use [Typeclasses]. If you know that a certain typeclass of room will always be in a certain zone you could even hard-code the zone in the typeclass rather than enforce the `@dig` command to do it:
 {{{
  class MagicalForestRoom(Room)
      def at_object_creation(self):
