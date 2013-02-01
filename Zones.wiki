@@ -31,7 +31,7 @@ The primary key of each will still be _Meadow_, and players will still see that 
 
 == Enforcing zones ==
 
-Maybe you feel that this usage of aliases for zones is somehow loose and ad-hoc. It is, and there is no guarantee that a builder would follow the naming convention - unless you force them. And you can do that easily by changing for example the `@dig` [Commands Command] to require the zone to be given:
+Maybe you feel that this usage of aliases for zones is loose and ad-hoc. It is indeed, and there is no guarantee that a builder would follow the naming convention - unless you force them. And you can do that easily by changing for example the `@dig` [Commands Command] to require the zone to be given:
 {{{
  @dig zone|roomname:typeclass = north;n, south;s
 }}}
@@ -52,11 +52,11 @@ and be sure you are getting the magical meadow, not the normal one.
 
 You could also easily build search queries searching only for rooms with aliases starting with `#magicforest|`. This would allow for easy grouping and retrieving of all rooms in a zone for whatever need to have. 
 
-Evennia's open solution to zones means that you have much more power than in most MUD systems. There is for example no reason why you have to group and organize only rooms with this scheme. 
+Evennia's open solution to zones means that you have much more power than in most MUD systems. There is for example no reason why you have to group and organize only rooms with this scheme.
 
 == Using typeclasses and inheritance for zoning ==
 
-The above alias scheme is basically a way to easily find and group objects together at run-time - a way to label, if you will. It doesn't instill any sort of functional difference between a magical forest room and a normal one. For this you will need to use Typeclasses. If you know that a certain typeclass of room will always be in a certain zone you could even hard-code the zone in the typeclass rather than enforce the `@dig` command to do it:
+The  aliasing system above doesn't instill any sort of functional difference between a magical forest room and a normal one - it's just an abitrary way to attack tags to objects for quick retrieval later. To enforce differences you will need to use [Typeclasses]. If you know that a certain typeclass of room will always be in a certain zone you could even hard-code the zone in the typeclass rather than enforce the `@dig` command to do it:
 {{{
  class MagicalForestRoom(Room)
      def at_object_creation(self):
