@@ -28,8 +28,8 @@ This is the simplest case. Say you want to create a new "Heavy" object that char
 
  # Go to `game/gamesrc/objects/`. It should already contain a directory `examples/`.  
  # Create a new module here, named `heavy.py`. Alternatively you can copy  `examples/object.py` up one level and rename that file to `heavy.py` instead - you will then have a template to start from. 
- # Code away in the `heavy.py` module, implementing the chair functionality. See [Objects] for more details and the example class below. Let's call the typeclass simply `Heavy`.
- # Once you are done, log into the game with a build-capable account and do `@create/drop rock:heavy.Heavy` to drop a new heavy "rock" object in your location. Note that you have to log in as a non-superuser (i.e. not as User #1) when trying to get the rock in order to see its heavy effects.  
+ # Code away in the `heavy.py` module, implementing the heavy functionality. See [Objects] for more details and the example class below. Let's call the typeclass simply "`Heavy`".
+ # Once you are done, log into the game with a build-capable account and do `@create/drop rock:heavy.Heavy` to drop a new heavy "rock" object in your location. Next try to pick it up. _Note - the superuser (User #1) will ignore all locks. Always test functionality like this with a non-superuser character._ 
 
 That's it. Below is a `Heavy` Typeclass that you could try. Note that the [Locks lock] and [Attribute] here set in the typeclass could just as well have been set using commands in-game, so this is a _very_ simple example.
 {{{
@@ -43,7 +43,7 @@ class Heavy(Object):
        # lock the object down by default
        self.locks.add("get:false()")
        # the default "get" command looks for this Attribute in order
-       # return a customized error message (we just happen to know
+       # to return a customized error message (we just happen to know
        # this, you'd have to look at the code of the 'get' command to
        # find out).
        self.db.get_err_msg = "This is too heavy for you to pick up."
