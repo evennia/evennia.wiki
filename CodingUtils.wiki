@@ -61,9 +61,9 @@ to be called from inside a traceback - this can be very useful for relaying the 
 
 ==inherits_from()==
 
-This useful function takes two arguments - an object to check and a parent. It returns `True` if object inherits from parent _at any distance_ (as opposed to Python's `is_instance()` that will only catch immediate dependence. This function also accepts any combination of classes, instances or python paths to classes as inputs. 
+This useful function takes two arguments - an object to check and a parent. It returns `True` if object inherits from parent _at any distance_ (as opposed to Python's in-built `is_instance()` that will only catch immediate dependence). This function also accepts as input any combination of classes, instances or python-paths-to-classes.
 
-Note that Python code should usually work with [http://en.wikipedia.org/wiki/Duck_typing duck typing]. But in Evennia's case it can sometimes be useful to check if an object inherits from a given [Typelasses Typeclass] as a way of identification. Say for example that we have a typeclass _Animal_. This has a subclass _Felines_ which in turns is a parent to _!HouseCat_. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:   
+Note that Python code should usually work with [http://en.wikipedia.org/wiki/Duck_typing duck typing]. But in Evennia's case it can sometimes be useful to check if an object inherits from a given [Typeclasses Typeclass] as a way of identification. Say for example that we have a typeclass _Animal_. This has a subclass _Felines_ which in turns is a parent to _!HouseCat_. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:   
 {{{
  from ev import utils
  if (utils.inherits_from(obj, "game.gamesrc.objects.animals.Animal"):
@@ -92,7 +92,7 @@ This function will crop a very long line, adding a suffix to show the line actua
 === dedent() ===
 This solves what may at first glance appear to be a trivial problem with text - removing indentations. It is used to shift entire paragraphs to the left, without disturbing any further formatting they may have. A common case for this is when using Python triple-quoted strings in code - they will retain whichever indentation they have in the code, and to make easily-readable source code one usually don't want to shift the string to the left edge.
 {{{
-      #python code is at this indentation 
+#python code is entered at a given indentation 
       intxt = """
       This is an example text that will end
       up with a lot of whitespace on the left.
@@ -102,7 +102,7 @@ This solves what may at first glance appear to be a trivial problem with text - 
       # outtxt will now retain all internal indentation
       # but be shifted all the way to the left. 
 }}}
-Normally you do the dedent in the display code (this is the way the help system homogenizes help entries). 
+Normally you do the dedent in the display code (this is for example how the help system homogenizes help entries). 
 
 === time_format() ==
 
