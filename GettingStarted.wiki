@@ -32,7 +32,7 @@ As far as operating systems go, any system with Python support should work.
 If you run into problems, or have success running Evennia on another platform, please let us know. 
 
 You'll need the following packages and minimum versions in order to run Evennia:
- * *[http://www.python.org Python]* (v2.6+, not supporting v3.x)
+ * *[http://www.python.org Python]* (v2.6+, not supporting v3.x). 
   * Windows users are recommended to use [http://www.activestate.com/activepython/downloads ActivePython] instead. 
  * *[http://twistedmatrix.com Twisted]* (v10.0+)
   * [http://www.zope.org/Products/ZopeInterface ZopeInterface] (v3.0+)  - usually included in Twisted packages
@@ -46,8 +46,10 @@ To download/update Evennia:
 Optional:
  * *[http://south.aeracode.org/ South]* (v0.7+)
   * Optional, but highly recommended. Makes it easy to keep up with Evennia updates to the database schema.
+ * *[http://pypy.org PyPy]* (2.6+) 
+  * Optional faster implementation of Python. See [GettingStarted#Optional:_Running_under_!PyPy here] for how to run Evennia under !PyPy.
 
-===Installing pre-requisites ===
+==Installing pre-requisites ==
 
 *All platforms* can set up an _virtual Python environment_ and install Evennia to that. All you need pre-installed is Python. Setup is described in detail [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here]. Windows users will probably want to go the !ActivePython way instead though (see below), there are issues with installing certain extensions in Windows. 
 
@@ -182,3 +184,27 @@ pip install django twisted pil mercurial south
 The difference from the normal install described earlier is that these installed packages are _only_ localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
 
 You can now refer to *Step 1* above and continue on from there to install Evennia into _mudenv_. In the future, just go into the folder and activate it before starting or working with Evennia.
+
+=Optional: Running under !PyPy=
+
+Evennia can also be run under [http://pypy.org PyPy], a fast alternative implementation of standard Python. Evennia under !PyPy generally takes longer to start but may run faster (just how much is currently untested so feel free to report your findings). 
+
+You first need to download and install !PyPy. See the [http://pypy.org PyPy] homepage for instructions. This may be the most tricky step depending on your operating system. 
+
+The easiest way to set up Evennia for running under pypy is to do so in a separate _virtualenv_. First get the virtualenv program as described in the previous section and create your virtual environment like this: 
+{{{
+python virtualenv.py mudenv --python=/usr/bin/pypy
+}}}
+Replace `/usr/bin/pypy` with the full path to your !PyPy binary.
+
+Next you activate and set up the virtual environment as normal. Make sure to install all dependencies to the virtual environment. If `pip` aborts with a message about "dependence is already satisfied", use the --upgrade option. This way, !PyPy-enhanced versions of the dependencies will be installed where applicable. 
+
+Download and configure Evennia as usual. Then just start it like this: 
+{{{
+ pypy evennia.py -i start
+}}}
+Inside the game you can do the following to test if !PyPy is working: 
+{{{
+ @py import __pypy__
+}}}
+If this works Evennia is running under pypy. If you get an !ImportError there was some problem and normal cPython is still being used.  
