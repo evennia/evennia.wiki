@@ -46,7 +46,7 @@ To download/update Evennia:
 Optional:
  * *[http://south.aeracode.org/ South]* (v0.7+)
   * Optional, but highly recommended. Makes it easy to keep up with Evennia updates to the database schema.
- * *[http://pypy.org PyPy]* (1.7+) 
+ * *[http://pypy.org PyPy]* (v1.7+) 
   * Optional faster implementation of Python. See [GettingStarted#Optional:_Running_under_PyPy here] for how to run Evennia under !PyPy.
 
 ==Installing pre-requisites ==
