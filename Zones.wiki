@@ -22,6 +22,8 @@ This makes Aliases prime candiates for implementing zones. All you need to do is
 {{{
  #zonename|key
 }}}
+(There is nothing magical about this format; it's just a string we store - a way to clump the zone-name and the room-key together in a "tag" we can easily find later. We could have used a format like `"zonename.key"` or `"ZONE:zonename,ROOMNAME:key"` if we liked that better.)
+ 
 So say we (arbitrarily) divide our forest example into the zones `magicforest` and `normalforest`. These are the added aliases we use for the respective _Meadow_ 's:
 {{{
  #magicforest|meadow
