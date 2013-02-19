@@ -265,3 +265,7 @@ class CmdAttack(default_cmds.MuxCommand):
 }}}
 
 The above code creates a delayed crafting command that will gradually create the armour. If the `attack` command is issued, a flag will be set on the caller and whenever it's time for the crafting command to update next it will instead quietly abort.
+
+== Assorted Notes ==
+
+In these examples we only used `utils.delay()`, which is a very simple wrapper around Twisted's `reactor.callLater()`. If you know your Twisted one might imagine using more advanced features such as callback/errback chains to more efficiently handle various command states and conditions. The command handler runs under the `inlineCallbacks` scheme, meaning it will respect and yield while waiting for any deferreds you return to fire. 
