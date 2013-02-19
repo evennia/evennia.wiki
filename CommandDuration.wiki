@@ -2,6 +2,8 @@
 
 = Commands with a time duration =
 
+<wiki:toc max_depth="3" />
+
 In some types of games a command should not start and finish immediately. Loading a crossbow might take a bit of time to do - time you don't have when the enemy comes rushing at you. Crafting that armour will not be immediate either. For some types of games the very act of moving or changing pose all comes with a certain time associated with it. 
 
 Below is a simple command example for adding a duration for a command to finish.
