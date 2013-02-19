@@ -206,7 +206,9 @@ class CmdCraftArmour(default_cmds.MuxCommand):
         # [Crafting code, checking of components, skills etc]
 
         self.func_parts = [self.step1, self.step2, self.step3]
-        
+        if self.caller.ndb.crafting_aborted:
+            del self.caller.ndb.crafting_aborted        
+
         self.caller.msg("You start crafting ..."
         return utils.delay(60)
    
