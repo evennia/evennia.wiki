@@ -20,7 +20,7 @@ class CmdEcho(default_cmds.MuxCommand):
     key = "echo"
     locks = "cmd:all()"
 
-    at_pre_cmd(self):
+    def at_pre_cmd(self):
         """
         This is called before self.func. If we return
         a deferred from this, the process will not continue
@@ -41,7 +41,7 @@ Import this new echo command into the default command set reload. You will find 
 
 ==About utils.delay() ==
 
-_Warning: This more advanced._
+To understand how to use this functionality properly, a bit of theory is needed. 
 
 You might think that `utils.delay(10)` in the code above is just a fancy alternative to some more familiar thing like `time.sleep(10)`. This is not the case. If you do `time.sleep(10)` you will in fact freeze the _entire server_ for ten seconds!
 
