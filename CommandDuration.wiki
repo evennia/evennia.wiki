@@ -39,7 +39,7 @@ class CmdEcho(default_cmds.MuxCommand):
         string = string % (shout.upper(), shout.capitalize(), shout.lower())
         self.caller.msg(string)
 }}}
-Import this new echo command into the default command set and reload the server. You will find that it will take 10 seconds before you see your shout coming back. You will also find that this is a _non-blocking- effect; you can issue other commands in the interim and the game will go on as usual. The echo will come back to you in its own time. 
+Import this new echo command into the default command set and reload the server. You will find that it will take 10 seconds before you see your shout coming back. You will also find that this is a _non-blocking_ effect; you can issue other commands in the interim and the game will go on as usual. The echo will come back to you in its own time. 
 
 ==About utils.delay() ==
 
