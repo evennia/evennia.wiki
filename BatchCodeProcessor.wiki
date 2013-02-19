@@ -33,7 +33,7 @@ Here are the rules of syntax of the batch-command `*.py` file.
  * Inside a block, normal Python syntax rules apply. For the sake of indentation, each block acts as a separate python module. 
  * The variable `caller` is always made available to the script, pointing to the object executing the batchcommand.  
   
-Below is a version of the example file found in `game/gamesrc/commands/examples/batch_code.py`. 
+Below is a version of the example file found in `game/gamesrc/world/examples/batch_code.py`. 
 {{{
 #
 # This is an example batch-code build file for Evennia. 
