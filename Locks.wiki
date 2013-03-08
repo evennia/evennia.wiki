@@ -80,13 +80,13 @@ Below are the access_types checked by the default commandset.
  * [Commands]: `cmd` - this defines who may call this command at all.  
  * [Objects]: 
   * `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object. 
-  * `call` - who may call object-commands  on this object.
+  * `call` - who may call object-commands on this object.
   * `examine` - who may examine this object's properties. 
   * `delete` - who may delete the object.
   * `edit` - who may edit properties and attributes of the object.
   * `get`- who may pick up the object and carry it around. 
   * `puppet` - who may "become" this object and control it as their "character".
-  * `attrcreate` - allows to create new objects on object (default True)
+  * `attrcreate` - who may create new attributes on the object (default True)
  * [Objects#Characters Characters]: `<Same as Objects>`
  * [Objects#Exits Exits]: `<Same as Objects>` + `traverse` - who may pass the exit.
  * [Players]: 
