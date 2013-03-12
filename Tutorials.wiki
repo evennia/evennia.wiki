@@ -19,7 +19,7 @@ Before starting to code your own game we recommend you read the [GamePlanning Pl
  * [CommandPrompt Tutorial: Adding a Command prompt]
  * [Zones Tutorial: Creating a Zoning system]
  * [CommandCooldown Hints: Implementing cooldowns for commands]
- * [CommandDuration Hints: Designing commands that takes time to finish]
+ * [CommandDuration Hints: Designing commands that take time to finish]
  * [TickerScripts Hints: Ticker Scripts]
 
 == Examples ==
