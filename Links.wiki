@@ -10,6 +10,7 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://groups.google.com/group/evennia-commits Evennia Commit Log] (hg commit notification)
  * [http://code.google.com/p/evennia/source/list Sequential source update list] (easily see what was changed in each update) 
  * [http://groups.google.com/group/evennia Evennia mailing list] (better web interface can be found from the portal)
+ * [http://evennia.blogspot.se/ Evennia development blog]
 
 == Third-party Evennia links == 
  * [http://readthedocs.org/projects/evennia/ Evennia's manual on ReadTheDocs] (also convert to PDF)
