@@ -27,7 +27,7 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://mudlab.org/ MudLab] mud design discussion forum
  * [http://www.mudconnect.com/ MudConnector] mud listing and forums
  * [http://www.mudbytes.net/ MudBytes] mud listing and forums
- * [http://www.topmudsites.com/ Top Mud bytes] mud listing and forums
+ * [http://www.topmudsites.com/ Top Mud Sites] mud listing and forums
  * [http://www.mudstandards.org/MudStandards_Wiki MudStandards wiki] is an attempt at gathering protocol standards for MUD servers.
 
  * [http://planet-muddev.disinterest.org/ Planet Mud-Dev] is a blog aggregator following blogs of current MUD development around the 'net.
