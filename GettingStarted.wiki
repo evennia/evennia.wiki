@@ -51,7 +51,7 @@ Optional:
 
 ==Installing pre-requisites ==
 
-*All platforms* can set up an _virtual Python environment_ and install Evennia to that. All you need pre-installed is Python. Setup is described in detail [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here]. Windows users will probably want to go the !ActivePython way instead though (see below), there are issues with installing certain extensions in Windows. 
+*All platforms* can set up an _virtual Python environment_ and install Evennia to that. All you need pre-installed is Python. Setup is described in detail [GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv here]. Windows users will probably want to go the !ActivePython route instead (see below) since there are issues with installing certain extensions under Windows. 
 
 *Linux* package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 {{{
@@ -59,14 +59,14 @@ Optional:
 }}}
 _(Gentoo note: Gentoo (and maybe other distros?) seems to distribute Twisted in multiple packages. Beyond the main twisted package you will also need to get at least twisted-conch and twisted-web too)._ 
 
-Few distros actually keep the latest updated security updates (notably django and twisted) in their repos though. So it might be worth to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the alternative [http://www.pip-installer.org/en/latest/index.html pip] to get some or all of these instead:
+Distributions can usually not keep fully up-to-date with the latest security fixes. So for an online server it is highly recommended to use Python's [http://packages.python.org/distribute/easy_install.html easy_install] or the newer [http://www.pip-installer.org/en/latest/index.html pip] to get some or all of the dependencies instead:
 {{{
  easy_install django twisted pil mercurial south
 }}}
 {{{
  pip install django twisted pil mercurial south
 }}}
-If you already have Python and mercurial, and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies (possibly useful for automated build systems):
+If you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies. This is useful for automated build systems:
 {{{
  pip install -r requirements.txt
 }}} 
@@ -77,7 +77,7 @@ _Note (June 2012): Some versions of MacOSX does not seem to have a locale settin
 
 *Windows* users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start _All Programs -> Accessories -> command prompt_ and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/ here].
 
-Windows users may want to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows since that platform is by default missing many of the sane developer systems that Linux users take for granted. 
+Windows users may want to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows - that platform defaults to missing many of the sane developer tools that Linux users take for granted. 
 
 After installing !ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line: 
 {{{
@@ -154,16 +154,16 @@ Welcome to Evennia! Why not try [BuildingQuickstart building something] next?
 
 = Optional: A separate installation environment with virtualenv =
 
-Apart from installing the packages and versions as above, you can also set up a very easy self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. If you are unsure how to get it, just grab the [https://raw.github.com/pypa/virtualenv/master/virtualenv.py virtualenv.py] file from that page and run it directly in the terminal with `python virtualenv.py`.   
+Apart from installing the packages and versions as above, you can also set up a very easy self-contained Evennia install using the [http://pypi.python.org/pypi/virtualenv virtualenv] program. If you are unsure how to get it, just grab the [https://raw.github.com/pypa/virtualenv/master/virtualenv.py virtualenv.py] file and run it directly in the terminal with `python virtualenv.py`.   
 
 Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux/Unix and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
 This is an example for setting up Evennia in an isolated new folder _mudenv_:
 {{{
-python virtualenv mudenv --no-site-packages
+virtualenv mudenv
 }}}
 Or, if you grabbed `virtualenv.py` and is running it directly:
 {{{
-python virtualenv.py mudenv --no-site-packages
+python virtualenv.py mudenv
 }}} 
 Followed by 
 {{{
@@ -176,12 +176,13 @@ source bin/activate
 # for Windows:
 <path_to_this_place>\Scripts\activate.bat
 }}}
-The virtual environment within our _mudenv_ folder is now active. 
+The virtual environment within our _mudenv_ folder is now active. Things will not seem to have changed very much, and indeed they haven't - the only difference is that python programs will now look to the python installation in this folder instead of the system-centric ones. 
+
 Next we get all the requirements with _pip_, which is included with virtualenv:
 {{{
 pip install django twisted pil mercurial south
 }}} 
-The difference from the normal install described earlier is that these installed packages are _only_ localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
+These newly installed packages are _only_ localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
 
 You can now refer to *Step 1* above and continue on from there to install Evennia into _mudenv_. In the future, just go into the folder and activate it before starting or working with Evennia.
 
@@ -193,18 +194,18 @@ You first need to download and install !PyPy. See the [http://pypy.org PyPy] hom
 
 The easiest way to set up Evennia for running under pypy is to do so in a separate _virtualenv_. First get the virtualenv program as described in the previous section and create your virtual environment like this: 
 {{{
-python virtualenv.py mudenv --python=/usr/bin/pypy
+virtualenv mudenv --python=/usr/bin/pypy
 }}}
-Replace `/usr/bin/pypy` with the full path to your !PyPy binary.
+Replace `/usr/bin/pypy` with the full path to your !PyPy binary on your system.
 
-Next you activate and set up the virtual environment as normal. Make sure to install all dependencies to the virtual environment. If `pip` aborts with a message about "dependence is already satisfied", use the --upgrade option. This way, !PyPy-enhanced versions of the dependencies will be installed where applicable. 
+Next you activate and set up the virtual environment as normal. Make sure to install all dependencies to the virtual environment. If `pip` aborts with a message about "dependence is already satisfied", use the --upgrade option. This way !PyPy-enhanced versions of the dependencies will be installed wherever applicable. 
 
 Download and configure Evennia as usual. Then just start it like this: 
 {{{
  pypy evennia.py -i start
 }}}
-Inside the game you can do the following to test if !PyPy is working: 
+Inside the game you can do the following (as superuser) to test that !PyPy is working: 
 {{{
  @py import __pypy__
 }}}
-If this works Evennia is running under pypy. If you get an !ImportError there was some problem and normal cPython is still being used.  
+If this works Evennia is running under pypy. If you get an !ImportError there was some problem and normal Python is still being used.  
