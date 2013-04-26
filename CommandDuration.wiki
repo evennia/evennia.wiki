@@ -22,18 +22,21 @@ class CmdEcho(default_cmds.MuxCommand):
     key = "echo"
     locks = "cmd:all()"
 
-    def at_pre_cmd(self):
+    def func(self):
         """
-        This is called before self.func. If we return
-        a deferred from this, the process will not continue
-        until the deferred fires
+         This is called at the initial shout
+         If we return a deferred from this the execution of the command
+         handler process will not happen until the deferred has fired.
         """
-        self.caller.msg("You call %s and wait for an echo ..." % self.args
+        self.caller.msg("You shout '%s' and wait for an echo ..." % self.args
         # this wraps a deferred that waits non-blocking for 10 seconds
         return utils.delay(10) # delay 10 seconds
 
-    def func(self):
-        "This is called after delay has passed"
+    def at_post_cmd(self):
+        """
+        This is normally called directly after func(), but will now be 
+        delayed until the deferred has fired, i.e. for 10 seconds.
+        """
         shout = self.args
         string = "You hear an echo: %s ... %s ... %s"
         string = string % (shout.upper(), shout.capitalize(), shout.lower())
