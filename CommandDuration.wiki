@@ -93,15 +93,15 @@ class CmdEcho(default_cmds.MuxCommand):
 
     def func(self):
         "This sets off the chain of delayed calls"
-        # set cmdparts
-        self.cmdparts = (self.echo1, self.echo2, self.echo3)
+        # set the echoes 
+        self.func_parts = (self.echo1, self.echo2, self.echo3)
 
         self.caller.msg("You shout '%s', waiting for an echo ..." % self.args        
 
-        # wait 6 seconds before first return
-        return utils.delay(6)
+        # wait 4 seconds before first return
+        return utils.delay(4)
 
-    # chained methods, as listed in self.cmdparts
+    # chained methods, will be stored in self.func_parts
     def echo1(self):
         "First echo"
         self.caller.msg("... %s" % self.args.upper())
@@ -121,7 +121,7 @@ The above version will have the echoes arrive one after another, each separated 
 
 == Blocking commands ==
 
-A great thing about the delay introduced by `utils.delay()` is that it does not block. It just goes on in the background and you are free to play normally in the interim. In some cases this is not what you want however. Some commands should simply "block" other commands while they are running - if you are in the process of crafting a helmet you shouldn't be able to also start crafting a boot. 
+A great thing about the delay introduced by `utils.delay()` is that it does not block. It just goes on in the background and you are free to play normally in the interim. In some cases this is not what you want however. Some commands should simply "block" other commands while they are running - if you are in the process of crafting a helmet you shouldn't be able to also start crafting a shield at the same time, or if you just completed a wide swing with your weapon you should not be able to do it again immediately. 
 
 The simplest way of implementing blocking is to use a technique similar to that covered on the CommandCooldown page, most of those techniques work here too. 
 
@@ -144,8 +144,7 @@ class CmdBigSwing(default_cmds.MuxCommand):
 
     def func(self):
         "Makes the swing" 
-    
-       
+           
         if self.caller.ndb.off_balance:
             # we are still off-balance.
             self.caller.msg("You are off balance and cannot swing again yet!")
@@ -200,42 +199,45 @@ class CmdCraftArmour(default_cmds.MuxCommand):
         "starts crafting"
 
         if self.caller.ndb.is_already_crafting:
-            self.caller.msg("You are already crafting!"
+            self.caller.msg("You are already crafting!")
             return 
         
         # [Crafting code, checking of components, skills etc]
 
+        # set up the steps
         self.func_parts = [self.step1, self.step2, self.step3]
-        if self.caller.ndb.crafting_aborted:
-            del self.caller.ndb.crafting_aborted        
+        if self.check_abort(): return True
 
-        self.caller.msg("You start crafting ..."
+        self.caller.ndb.is_already_crafting = True
+        self.caller.msg("You start crafting ...")
         return utils.delay(60)
-   
+
+    def check_abort(self):
+        "checks abort condition and returns True if aborting."
+        if self.caller.ndb.crafting_aborted:
+            del self.caller.ndb.crafting_aborted
+            if self.caller.ndb.is_already_crafting:
+                del self.caller.ndb.is_already_crafting 
+            return True
+  
     def step1(self):
         "first step of armour construction"
-        if self.caller.ndb.crafting_aborted:
-            # returning anything but None will kill the chain of calls.
-            return "Aborted"
-        self.msg("You create the first part of the armour."
+        if self.check_abort(): return True
+        self.msg("You create the first part of the armour.")
         return utils.delay(60)
     def step2(self):
         "second step of armour construction"
-        if self.caller.ndb.crafting_aborted:
-            # returning anything but None will kill the chain of calls.
-            return "Aborted"
-        self.msg("You create the second part of the armour."
+        if self.check_abort(): return True
+        self.msg("You create the second part of the armour.")
         return utils.delay(60)
     def step3(self):
-        "first step of armour construction"
-        if self.caller.ndb.crafting_aborted:
-            # returning anything but None will kill the chain of calls.
-            return "Aborted"
-  
+        "last step of armour construction"
+        if self.check_abort(): return True          
+
         # [code for creating the armour object etc]
         
         del self.caller.ndb.is_already_crafting
-        self.msg("You finalize your armour."
+        self.msg("You finalize your armour.")
 
 
 # example of a command that aborts crafting
