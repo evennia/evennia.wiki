@@ -72,9 +72,9 @@ You can see the full handler in `src.commands.cmdhandler.py`.
 
 Every row it says `yield` in the code above, the cmdhandler is ready to delay execution if the command being called by the yield returns a deferred (such as `utils.delay()` does). 
 
-Notice that nested loop? It looks for a list `func_parts` on your command and will loop over its contents, potentially yielding after every call. This is a great place to implement your delayed mechanism. Not that you can also break out of the loop by returning any true value. 
+Notice that nested loop? It looks for a list `func_parts` on your command and will loop over its contents, potentially yielding after every call. This is a great place to implement your delayed mechanism. Note that you can also break out of the loop by returning any true value. 
 
-Here's a version of our echo command that makes uses of `func_parts`:
+Here's a version of our echo command making use of `func_parts`:
 
 {{{
 from ev import default_cmds, utils
