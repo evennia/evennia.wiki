@@ -70,6 +70,10 @@ Note that Python code should usually work with [http://en.wikipedia.org/wiki/Duc
     obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
 }}}
 
+== delay()==
+
+This is a thin wrapper around a Twisted construct called a _deferred_. It simply won't return until a given number of seconds have passed, at which time it will trigger a given callback with whatever argument. This is a small and lightweight (non-persistent) alternative to a full [Scripts Script]. Contrary to a Script it can also handle sub-second timing precision (although this is not something you should normally need to worry about). 
+
 
 == Some text utilities == 
 
