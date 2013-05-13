@@ -200,6 +200,10 @@ in your lock definitions. So when trying out game systems you should
 use a secondary character rather than #1 so your locks get tested
 correctly.
 
+== Quelling ==
+
+The `@quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Player and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `@unquell`. 
+Note that quelling will use the smallest of any hierarchical permission on the Player or Character, so one cannot escalate one's Player permission by quelling to a high-permission Character. Also, the superuser cannot be quelled. 
 
 = More Lock definition examples =
 
