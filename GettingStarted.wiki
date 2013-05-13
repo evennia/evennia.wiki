@@ -39,13 +39,13 @@ You'll need the following packages and minimum versions in order to run Evennia:
   * Windows users might also need [http://sourceforge.net/projects/pywin32 pywin32].
  * *[http://www.djangoproject.com Django]* (v1.4+)
   * [http://www.pythonware.com/products/pil PIL] (Python Image Library) - often distributed with Django.
+ * *[http://south.aeracode.org/ South]* (v0.7+)
+  * South is used to track and apply changes to the database's structure.
 
 To download/update Evennia:
  * *[http://mercurial.selenic.com/ Mercurial]* 
 
 Optional:
- * *[http://south.aeracode.org/ South]* (v0.7+)
-  * Optional, but highly recommended. Makes it easy to keep up with Evennia updates to the database schema.
  * *[http://pypy.org PyPy]* (v1.7+) 
   * Optional faster implementation of Python. See [GettingStarted#Optional:_Running_under_PyPy here] for how to run Evennia under !PyPy.
 
