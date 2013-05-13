@@ -51,7 +51,8 @@ Here is also a [Screenshot screenshot] of Evennia.
  * Scripts are used to offer asynchronous/timed execution abilities. Scripts can also be persistent. There are easy mechanisms to thread particularly long-running processes. 
  * In-game communication channels are modular and can be modified to any functionality, including mailing systems and full logging of all messages.
  * Server can be fully rebooted/reloaded without users disconnecting.
- * A session (player) can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
+ * A Player can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
+ * Each Player can optionally control multiple Characters/Obkects at the same time using the same login information.
  * All source code is extensively documented.
  * Unit-testing suite, including tests of default commands and plugins
 
