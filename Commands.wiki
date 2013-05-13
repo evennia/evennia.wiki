@@ -50,6 +50,7 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command _look at sw
  * `args` - this is the rest of the string, except the command name. So if the string entered was _look at sword_, `args` would be "_at sword_".  
  * `obj` - the game [Objects Object] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on _!BigGuy_ - so `obj` will point to !BigGuy.  Otherwise `obj` could be a Player or any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object or a [https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py red button] that you can "`push`".
  * `cmdset` - this is a reference to the merged !CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [HelpSystem auto-help system] (_Advanced note: the merged cmdset need NOT be the same as !BigGuy.cmdset. The merged set can be a combination of the cmdsets from other objects in the room, for example_).
+ * `sessid` - this is an integer identifier for the Session triggering this command, if any. This is seldomly needed directly.
  * `raw_string` - this is the raw input coming from the user, without stripping any surrounding whitespace. The only thing that is stripped is the ending newline marker.  
  
 === Defining your own command classes ===
@@ -109,9 +110,9 @@ class CmdSmile(Command):
             caller.location.msg_contents(string, exclude=caller)
             caller.msg("You smile.")
         else:
-            target = self.search(self.target)
+            target = caller.search(self.target)
             if not target: 
-                # self.search handles error messages
+                # caller.search handles error messages
                 return
             string = "%s smiles to you." % caller.name
             target.msg(string)
