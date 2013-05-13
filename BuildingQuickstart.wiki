@@ -23,7 +23,7 @@ Get to Evennia's login screen (log off with `@quit` if you are already connected
 {{{
  @perm *Anna = Builders
 }}}
-The `*` before the name means you want the Player object to get the permission rather than any Character object also happening to be named Anna. This is usually what you want. 
+The `*` before the name means you want the _Player_ object to get the permission rather than any _Character_ object also happening to be named "Anna". This is usually what you want for the big hierarchical permissions like `Builders` , `Wizards` and the like. 
 
 You could give the permission "Immortals" instead, if you want to assign full admin privileges. Log out of your superuser account (`@quit`) and finally log back in again as your new builder account.
 
