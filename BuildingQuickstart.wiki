@@ -21,8 +21,10 @@ If you just installed Evennia, your very first player account is called user #1,
 
 Get to Evennia's login screen (log off with `@quit` if you are already connected) and choose `create` from the login screen. Create a new account (don't log in yet). You can use any e-mail address, it doesn't have to be an existing one. Let's say we call the new account "Anna". Next log in _on your superuser account_ and give the recently created player build rights: 
 {{{
- @perm Anna = Builders
+ @perm *Anna = Builders
 }}}
+The `*` before the name means you want the Player object to get the permission rather than any Character object also happening to be named Anna. This is usually what you want. 
+
 You could give the permission "Immortals" instead, if you want to assign full admin privileges. Log out of your superuser account (`@quit`) and finally log back in again as your new builder account.
 
 == Creating an object == 
