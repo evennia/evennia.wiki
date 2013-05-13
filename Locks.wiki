@@ -129,8 +129,8 @@ dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**
 Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
  * `true()/all()` - give access to everyone
  * `false()/none()/superuser()` - give access to noone. Superusers bypass the check entirely.
- * `perm(perm)` - this tries to match a given `permission` property. See [Locks#Permissions below].
- * `perm_above(perm)` - requres a "higher" permission level than the one given.
+ * `perm(perm)` - this tries to match a given `permission` property, on a Player firsthand, on a Character second. See [Locks#Permissions below].
+ * `perm_above(perm)` - like `perm` but requires a "higher" permission level than the one given.
  * `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id. 
  * `attr(attrname)` - checks if a certain [Attributes Attribute] exists on accessing_object.
  * `attr(attrname, value)` - checks so an attribute exists on accessing_object _and_ has the given value.
@@ -150,10 +150,12 @@ the respective entity, in the hook method `basetype_setup()` (which you usually 
 A _permission_ is simply a list of text strings stored  on the property `permissions` on `Objects` and `Players`. Permissions can be used as a convenient way to structure access levels and hierarchies. It
 is set by the `@perm` command. 
 {{{
- @perm Tommy = Builders
+ @perm *Tommy = Builders
 }}}
 
-All new players/character are given a default set of permissions defined by `settings.PERMISSION_PLAYER_DEFAULT`.
+Note the use of the asterisk `*` above. For the `@perm` command it means assigning to the [Players Player] Tommy instead of any [Objects Character] that also happens to be named Tommy. Putting permissions on the Player guarantees that they are kept regardless of which Character they are currently puppeting.
+
+All new players are given a default set of permissions defined by `settings.PERMISSION_PLAYER_DEFAULT`.
 
 Selected permission strings can be organized in a _permission hierarchy_ by editing the tuple `settings.PERMISSION_HIERARCHY`. 
 Evennia's default permission hierarchy is as follows:
@@ -165,15 +167,25 @@ Evennia's default permission hierarchy is as follows:
  Players # this is what all new Players start with by default
 }}}
 The main use of this is that if you use the lock function `perm()` mentioned above, a lock check for a particular 
-permission in the hierarchy will _also_ grant access to those with _higher_ hierarchy acces. So if you have 
+permission in the hierarchy will _also_ grant access to those with _higher_ hierarchy access. So if you have 
 the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below
-"Wizards". The lock function `perm_above(Players)` require you to have a permission level higher than `Players` 
-and so on. If the permission looked for is not in the hierarchy, an exact match is required. 
+"Wizards". 
+When doing an access check from an [Objects Object] or Character, the `perm()` lock function will always first use the permissions of any Player connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Player permission will always be used (this stops a Player from escalating their permission by puppeting a high-level Character). If the permission looked for is not in the hierarchy, an exact match is required, first on the Player and if not found there (or if no Player is connected), then on the Object itself. 
+
+Below is an example of an object without any connected player
 {{{
 obj1.permissions = ["Builders", "cool_guy"]
 obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
 
 obj2.access(obj1, "enter") # this returns True!
+}}}
+And one example of a puppet with a connected player:
+{{{
+player.permissions = ["Players"]
+puppet.permissions = ["Builders", "cool_guy"]
+obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
+
+obj2.access(puppet, "enter") # this returns False!
 }}}
 
 == Superusers ==
