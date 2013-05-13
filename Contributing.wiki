@@ -4,6 +4,10 @@
 
 Wanna help out? Great! Here's how. 
 
+== Contributing by spreading the word ==
+
+Even if you are not keen on working on the server code yourself, just spreading the word is a big help - it will help attract more people which leads to more feedback, motivation and interest. Rating and writing a review on places like [http://www.ohloh.net/p/evennia ohloh], talk about what you do in a blog post or in mud forums, that kind of thing.
+
 == Contributing with Documentation ==
 
 Evennia depends heavily on good documentation and we are always looking for extra eyes and hands to improve it. Even small things such as fixing typos are a great help!
