@@ -10,6 +10,12 @@ Evennia instead uses very generic and simple database models and "decorates" the
 
 There are three main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects] and [Scripts]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
 
+https://lh4.googleusercontent.com/-jMrRjLRQiHA/UZIKiDgGECI/AAAAAAAAB3Y/YUzHZlgVFTY/w480-h282-no/typeclasses_overview.png
+
+In the above diagram, each of the Typeclassed entities are connected to a _database model_. This handles all database interaction for you without you needing to worry. The database model class is not changing. But the Typeclass connected to it _can_. The typeclass roots (Object, Script and Player) can have any number of subclasses to describe various objects - above are some examples from the default distribution. 
+
+The good news is that you should only need to worry about the typeclass level, not about what happens behind the scenes with the database. 
+
 It's easy to work with Typeclasses - just create a new class inheriting from one of the base Typeclasses:
 {{{
 from ev import Object
@@ -93,7 +99,7 @@ infact hiding a full persistent database representation. So you can now create a
 
 Below is a schematic of the database/typeclass structure. 
 
-http://d.imagehost.org/0784/typeclasses1.png
+https://lh4.googleusercontent.com/-HNUhh6xCYpY/UZISHoSucxI/AAAAAAAAB4I/2ThUbuAbosg/w865-h634-no/typeclasses2a.png
 
 Let's see how object creation looks like in an example. 
 
@@ -105,14 +111,17 @@ Let's see how object creation looks like in an example.
  # As _Rose_ is instantiated, its `__init__()` method is called. What this does it to make sure to store the back-reference to the Django model on our new _Rose_ instance. This back-reference is called `dbobj`.
  # The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`. 
 
-Storing properties on the typeclass-instance will in fact transparently save to the database object. So `RedRose.thorns = True` is the same as `RedRose.dbobj.thorns = True` (this will in fact be saved in the database as an attribute "thorns"). 
+Using the `.db` operator of Typeclasses will store Attributes of the right type in the database. So `RedRose.db.thorns = True` will create a new Attribute named "thorns" where the boolean value `True` will be stored.
 
-Doing `ouch = RedRose.thorns` is however not really as symmetric. The system will in this case _first_ check the Typeclass instance and only if no property _thorns_ was found will go on to examine the database object. So `ouch = RedRose.thorns` is not necessarily the same as `ouch = RedRose.dbobj.thorns` in this case. The reason we don't assume everything to be on the database object is that you are likely to customize your _Rose_ typeclass with custom parameters and methods that are intended to _overload_ the default methods on the database object. These are thus searched and run first, and you can then safely use `self.dbobj` from the typeclass to call the original function if you want. An example of Typeclass overloading is found [CommandPrompt#Prompt_on_the_same_line here].
+On the other hand, storing RedRose.thorns will just store the data as a normal property (the Typeclass will actually transparently relay this so it's always stored on the database model). Due to caching reasons but also for the sake of clarity and readability, it's strongly recommended that you store temporary variables using the `ndb` operator, such as `RedRose.ndb.newly_planted=True`. 
 
-Another example: 
+In the opposite direction, reading properties can also mean accessing methods that you want to overload. For example, the `ObjectDB` database model holds a method `msg` that you might want to overload with your own version. 
 
-http://b.imagehost.org/0023/typeclasses2.png
+So accessing `RedRose.msg` will _first_ search the RedRose typeclass to see if it holds a custom `msg` and only if it fails it will continue on to search the properties on the database object. An example of a Typeclass overloading `msg` is found [CommandPrompt#Prompt_on_the_same_line here]. This is another good reason for using `db/ndb` handlers - they make it clear if you are creating/reading an Attribute and is not trying to access a method on the class. 
 
+Here is a diagram exemplifying Attribute access: 
+
+https://lh5.googleusercontent.com/-oCqy1f1ZFRA/UZIWeg0ll8I/AAAAAAAAB4g/-ewUvQ439y4/w681-h634-no/typeclasses2.png
 
 == Caveats of the typeclass system ==
 
