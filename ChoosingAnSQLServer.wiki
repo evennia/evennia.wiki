@@ -20,3 +20,13 @@ MySQL _may_ be slightly faster than Postgres depending on your setup and softwar
 == Others ==
 
 No testing has been performed with Oracle, but it is also supported. There are community maintained drivers for [http://code.google.com/p/django-mssql/ MS SQL] and possibly a few others (found via our friend, Google).
+
+=Inspecting database data=
+
+If you know SQL you can easily get command line access to your database like this:
+{{{
+ python game/gamesrc.py dbshell
+}}}
+This will drop you into the command line interface for your respective database.
+
+There are also a host of easier graphical interfaces for the various databases. For SQLite3 we recommend [https://addons.mozilla.org/En-us/firefox/addon/sqlite-manager/ SQLite manager]. This is a plugin for the [http://www.mozilla.org/en-US/firefox/new/ Firefox] web browser making it usable across all operating systems. Just use it to open the game/evennia.db3 file. 
