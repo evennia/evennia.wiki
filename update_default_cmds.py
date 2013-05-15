@@ -7,10 +7,15 @@
 #
 
 import os, sys, collections
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+from os.path import dirname, abspath, sep
+
+EVROOT = dirname(dirname(dirname(dirname(dirname(abspath(__file__))))))
+EVGAME = "%s%s%s" % (EVROOT, sep, "game")
+sys.path.insert(0, EVROOT)
+sys.path.insert(1, EVGAME)
 os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
 
-from src.commands.default import cmdset_default, cmdset_ooc, cmdset_unloggedin
+from src.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin
 
 HEADER = \
 """#summary Auto-generated list of default Evennia commands
@@ -24,9 +29,9 @@ for example, the code for a command in the "General" category is most likely to 
 
 The commands that make up the default [Commands#Command_Sets command set] are divided into three sub-sets after which
 objects they are defined on.
- * An _OOC Command_ is a command in the OOCCmdset, available only on Players, not on Objects/Characters. Since Players control Characters, the OOC and default cmdset are normally merged together and the difference is not noticeable. Use e.g. the `@ooc` command to disconnect from the current character and see only the OOC cmdset. Same-keyed command on the Character has higher priority than its OOC equivalent, allowing to overload the OOC commands on a per-Character basis.
+ * A _Player Command_ is a command in the PlayerCmdset, available only on Players, not on Objects/Characters. Since Players control Characters, the Player and Character cmdsets are normally merged together and the difference is not noticeable. Use e.g. the `@ooc` command to disconnect from the current character and see only the Player cmdset. Same-keyed command on the Character has higher priority than its Player equivalent, allowing to overload the OOC commands on a per-Character basis.
  * An _Unloggedin Command_ sits in !UnloggedinCmdset. They are specific to the login screen, before the session (User) has authenticated.
- * All other commands are _On-Character_ commands, commands defined in !DefaultCmdset and available in the game.
+ * All other commands are _On-Character_ commands, commands defined in !CharacterCmdset and available in the game.
 
 The full set of available commands (all three sub-sets above) currently contains %i commands in %i categories. More information about
 how commands work can be found in the [Commands Command] documentation.
@@ -68,8 +73,8 @@ def get_command_docs(sets):
                 help_category = "Unloggedin"
                 extra = " (Unloggedin command)"
             elif iset == 2:
-                # we are in the OOC cmdset.
-                extra = " (OOC command)"
+                # we are in the Player cmdset.
+                extra = " (Player command)"
             cmddict[help_category].append((key, aliases, locks, help_category, command.__doc__, extra))
     return cmddict
 
@@ -89,9 +94,9 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
 
 def run_update():
     fname = "DefaultCommandHelp.wiki"
-    sets = [cmdset_default.DefaultCmdSet(),
+    sets = [cmdset_character.CharacterCmdSet(),
             cmdset_unloggedin.UnloggedinCmdSet(),
-            cmdset_ooc.OOCCmdSet()]
+            cmdset_player.PlayerCmdSet()]
     print "... obtained default cmdsets"
     cmd_dict = get_command_docs(sets)
     ncmd = sum([len(clist) for clist in cmd_dict.values()])
