@@ -51,7 +51,9 @@ ENTRY = \
  * [Locks locks] = `%s`
  * [HelpSystem help_category] = `%s`
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
-{{{%s}}}
+{{{
+%s
+}}}
 """
 
 def get_command_docs(sets):
@@ -87,7 +89,7 @@ def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
         string += CATEGORY % (help_category, help_category.lower())
         for cmdtup in sorted(cmdlist, key=lambda tup: tup[0]):
             string += ENTRY % (cmdtup[0], cmdtup[5], cmdtup[0], ", ".join(list(cmdtup[1])), cmdtup[2],
-                               cmdtup[3], cmdtup[4])
+                               cmdtup[3], cmdtup[4].strip('\n'))
     wfile = open(filename, 'w')
     wfile.write(string)
     wfile.close()

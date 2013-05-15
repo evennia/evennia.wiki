@@ -59,7 +59,8 @@ how commands work can be found in the [Commands Command] documentation.
     also block innocent users connecting from the same country and
     region.
 
-    }}}
+    
+}}}
 === @boot ===
  * `key` = `@boot`
  * `aliases` = `<None>`
@@ -78,7 +79,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Boot a player object from the server. If a reason is
     supplied it will be echoed to the user unless /quiet is set.
-    }}}
+    
+}}}
 === @delplayer (Player command) ===
  * `key` = `@delplayer`
  * `aliases` = `<None>`
@@ -97,7 +99,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Completely deletes a user from the server database,
     making their nick and e-mail again available.
-    }}}
+    
+}}}
 === @emit ===
  * `key` = `@emit`
  * `aliases` = `@remit, @pemit`
@@ -122,7 +125,8 @@ how commands work can be found in the [Commands Command] documentation.
     send to its contents. @remit and @pemit are just
     limited forms of @emit, for sending to rooms and
     to players respectively.
-    }}}
+    
+}}}
 === @perm ===
  * `key` = `@perm`
  * `aliases` = `@setperm`
@@ -142,7 +146,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     This command sets/clears individual permission strings on an object
     or player. If no permission is given, list all permissions on <object>.
-    }}}
+    
+}}}
 === @unban ===
  * `key` = `@unban`
  * `aliases` = `<None>`
@@ -160,7 +165,8 @@ how commands work can be found in the [Commands Command] documentation.
     list of bans. Use the numbers in this list to select which one to
     unban.
 
-    }}}
+    
+}}}
 === @userpassword (Player command) ===
  * `key` = `@userpassword`
  * `aliases` = `<None>`
@@ -174,7 +180,8 @@ how commands work can be found in the [Commands Command] documentation.
       @userpassword <user obj> = <new password>
 
     Set a player's password.
-    }}}
+    
+}}}
 === @wall ===
  * `key` = `@wall`
  * `aliases` = `<None>`
@@ -188,7 +195,8 @@ how commands work can be found in the [Commands Command] documentation.
       @wall <message>
 
     Announces a message to all connected players.
-    }}}
+    
+}}}
 == Building ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/building.py Link to Python module]
 === @alias ===
@@ -209,7 +217,8 @@ how commands work can be found in the [Commands Command] documentation.
     created with the 'alias' command! Aliases set with @alias are
     changing the object in question, making those aliases usable
     by everyone.
-    }}}
+    
+}}}
 === @batchcode ===
  * `key` = `@batchcode`
  * `aliases` = `@batchcodes`
@@ -233,7 +242,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Runs batches of commands from a batch-code text file (*.py).
 
-    }}}
+    
+}}}
 === @batchcommands ===
  * `key` = `@batchcommands`
  * `aliases` = `@batchcmd, @batchcommand`
@@ -253,7 +263,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Runs batches of commands from a batch-cmd text file (*.ev).
 
-    }}}
+    
+}}}
 === @cmdsets ===
  * `key` = `@cmdsets`
  * `aliases` = `@listcmsets`
@@ -268,7 +279,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     This displays all cmdsets assigned
     to a user. Defaults to yourself.
-    }}}
+    
+}}}
 === @copy ===
  * `key` = `@copy`
  * `aliases` = `<None>`
@@ -288,7 +300,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Create one or more copies of an object. If you don't supply any targets, one exact copy
     of the original object will be created with the name *_copy.
-    }}}
+    
+}}}
 === @cpattr ===
  * `key` = `@cpattr`
  * `aliases` = `<None>`
@@ -315,7 +328,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Copy the attribute one object to one or more attributes on another object. If
     you don't supply a source object, yourself is used.
-    }}}
+    
+}}}
 === @create ===
  * `key` = `@create`
  * `aliases` = `<None>`
@@ -342,7 +356,8 @@ how commands work can be found in the [Commands Command] documentation.
 
        @create button;red : examples.red_button.RedButton
 
-    }}}
+    
+}}}
 === @desc ===
  * `key` = `@desc`
  * `aliases` = `@describe`
@@ -358,7 +373,8 @@ how commands work can be found in the [Commands Command] documentation.
     Setts the "desc" attribute on an
     object. If an object is not given,
     describe the current room.
-    }}}
+    
+}}}
 === @destroy ===
  * `key` = `@destroy`
  * `aliases` = `@del, @delete`
@@ -380,7 +396,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Destroys one or many objects. If dbrefs are used, a range to delete can be
     given, e.g. 4-10. Also the end points will be deleted.
-    }}}
+    
+}}}
 === @dig ===
  * `key` = `@dig`
  * `aliases` = `<None>`
@@ -406,7 +423,8 @@ how commands work can be found in the [Commands Command] documentation.
     This command is a convenient way to build rooms quickly; it creates the new room and you can optionally
     set up exits back and forth between your current room and the new one. You can add as many aliases as you
     like to the name of the room and the exits in question; an example would be 'north;no;n'.
-    }}}
+    
+}}}
 === @examine ===
  * `key` = `@examine`
  * `aliases` = `examine, @ex, ex, exam`
@@ -429,7 +447,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Append a * before the search string to examine a player.
 
-    }}}
+    
+}}}
 === @examine (Player command) ===
  * `key` = `@examine`
  * `aliases` = `examine, @ex, ex, exam`
@@ -452,7 +471,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Append a * before the search string to examine a player.
 
-    }}}
+    
+}}}
 === @find ===
  * `key` = `@find`
  * `aliases` = `locate, @locate, search, @search, find`
@@ -474,7 +494,8 @@ how commands work can be found in the [Commands Command] documentation.
     Use *playername to search for a player. The switches allows for
     limiting object matches to certain game entities. Dbrefmin and dbrefmax
     limits matches to within the given dbrefs, or above/below if only one is given.
-    }}}
+    
+}}}
 === @help ===
  * `key` = `@help`
  * `aliases` = `@sethelp`
@@ -506,7 +527,8 @@ how commands work can be found in the [Commands Command] documentation.
     category will be used. If no lockstring is specified, default is to let everyone read
     the help file.
 
-    }}}
+    
+}}}
 === @home ===
  * `key` = `@home`
  * `aliases` = `@sethome`
@@ -525,7 +547,8 @@ how commands work can be found in the [Commands Command] documentation.
     It is also a convenient target of the "home" command.
 
     If no location is given, just view the object's home location.
-    }}}
+    
+}}}
 === @link ===
  * `key` = `@link`
  * `aliases` = `<None>`
@@ -549,7 +572,8 @@ how commands work can be found in the [Commands Command] documentation.
     arguments.
     The second form (a lone =) sets the destination to None (same as the @unlink command)
     and the third form (without =) just shows the currently set destination.
-    }}}
+    
+}}}
 === @lock ===
  * `key` = `@lock`
  * `aliases` = `lock, @locks, locks`
@@ -585,7 +609,8 @@ how commands work can be found in the [Commands Command] documentation.
     You can add several access_types after oneanother by separating
     them by ';', i.e:
        'get:id(25);delete:perm(Builders)'
-    }}}
+    
+}}}
 === @mvattr ===
  * `key` = `@mvattr`
  * `aliases` = `<None>`
@@ -606,7 +631,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Move an attribute from one object to one or more attributes on another object. If
     you don't supply a source object, yourself is used.
-    }}}
+    
+}}}
 === @name ===
  * `key` = `@name`
  * `aliases` = `@rename`
@@ -621,7 +647,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Rename an object to something new.
 
-    }}}
+    
+}}}
 === @open ===
  * `key` = `@open`
  * `aliases` = `<None>`
@@ -640,7 +667,8 @@ how commands work can be found in the [Commands Command] documentation.
     can be given both as a #dbref and a name, if that name is globally
     unique.
 
-    }}}
+    
+}}}
 === @script ===
  * `key` = `@script`
  * `aliases` = `@addscript`
@@ -663,7 +691,8 @@ how commands work can be found in the [Commands Command] documentation.
     settings. If adding a new script, it will be started automatically (no /start
     switch is needed). Using the /start or /stop switches on an object without
     specifying a script key/path will start/stop ALL scripts on the object.
-    }}}
+    
+}}}
 === @set ===
  * `key` = `@set`
  * `aliases` = `<None>`
@@ -695,7 +724,8 @@ how commands work can be found in the [Commands Command] documentation.
     write proper Python syntax too - notably you must include quotes
     around your strings or you will get an error.
 
-    }}}
+    
+}}}
 === @tel ===
  * `key` = `@tel`
  * `aliases` = `@teleport`
@@ -725,7 +755,8 @@ how commands work can be found in the [Commands Command] documentation.
                reference.
 
     Teleports an object somewhere. If no object is given, you yourself
-    is teleported to the target location.     }}}
+    is teleported to the target location.     
+}}}
 === @tunnel ===
  * `key` = `@tunnel`
  * `aliases` = `@tun`
@@ -756,7 +787,8 @@ how commands work can be found in the [Commands Command] documentation.
     "n" for example). Opposite directions will automatically be
     created back from the new room unless the /oneway switch is given.
     For more flexibility and power in creating rooms, use @dig.
-    }}}
+    
+}}}
 === @typeclass ===
  * `key` = `@typeclass`
  * `aliases` = `@type, @parent`
@@ -792,7 +824,8 @@ how commands work can be found in the [Commands Command] documentation.
     kept. The location of the typeclass module is searched from the
     default typeclass directory, as defined in the server settings.
 
-    }}}
+    
+}}}
 === @unlink ===
  * `key` = `@unlink`
  * `aliases` = `<None>`
@@ -807,7 +840,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Unlinks an object, for example an exit, disconnecting
     it from whatever it was connected to.
-    }}}
+    
+}}}
 === @wipe ===
  * `key` = `@wipe`
  * `aliases` = `<None>`
@@ -826,7 +860,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Wipes all of an object's attributes, or optionally only those
     matching the given attribute-wildcard search string.
-    }}}
+    
+}}}
 == Comms ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/comms.py Link to Python module]
 === @cboot (Player command) ===
@@ -846,7 +881,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Kicks a player or object from a channel you control.
 
-    }}}
+    
+}}}
 === @ccreate (Player command) ===
  * `key` = `@ccreate`
  * `aliases` = `channelcreate`
@@ -860,7 +896,8 @@ how commands work can be found in the [Commands Command] documentation.
      @ccreate <new channel>[;alias;alias...] = description
 
     Creates a new channel owned by you.
-    }}}
+    
+}}}
 === @cdesc (Player command) ===
  * `key` = `@cdesc`
  * `aliases` = `<None>`
@@ -875,7 +912,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Changes the description of the channel as shown in
     channel lists.
-    }}}
+    
+}}}
 === @cdestroy (Player command) ===
  * `key` = `@cdestroy`
  * `aliases` = `<None>`
@@ -889,7 +927,8 @@ how commands work can be found in the [Commands Command] documentation.
       @cdestroy <channel>
 
     Destroys a channel that you control.
-    }}}
+    
+}}}
 === @cemit (Player command) ===
  * `key` = `@cemit`
  * `aliases` = `@cmsg`
@@ -911,7 +950,8 @@ how commands work can be found in the [Commands Command] documentation.
     they control it. It does not show the user's name unless they
     provide the /sendername switch.
 
-    }}}
+    
+}}}
 === @channels (Player command) ===
  * `key` = `@channels`
  * `aliases` = `comlist, channellist, all channels, channels, @clist, chanlist`
@@ -929,7 +969,8 @@ how commands work can be found in the [Commands Command] documentation.
     Lists all channels available to you, wether you listen to them or not.
     Use 'comlist" to only view your current channel subscriptions.
     Use addcom/delcom to join and leave channels
-    }}}
+    
+}}}
 === @cset (Player command) ===
  * `key` = `@cset`
  * `aliases` = `@cclock`
@@ -944,7 +985,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Changes the lock access restrictions of a channel. If no
     lockstring was given, view the current lock definitions.
-    }}}
+    
+}}}
 === @cwho (Player command) ===
  * `key` = `@cwho`
  * `aliases` = `<None>`
@@ -958,7 +1000,8 @@ how commands work can be found in the [Commands Command] documentation.
       @cwho <channel>
 
     List who is connected to a given channel you have access to.
-    }}}
+    
+}}}
 === @imc2chan (Player command) ===
  * `key` = `@imc2chan`
  * `aliases` = `<None>`
@@ -984,7 +1027,8 @@ how commands work can be found in the [Commands Command] documentation.
     should already be accessed at this point. Use @imcchanlist to see
     available IMC channels.
 
-    }}}
+    
+}}}
 === @imcinfo (Player command) ===
  * `key` = `@imcinfo`
  * `aliases` = `@imcchanlist, @imcwhois, @imclist`
@@ -1007,7 +1051,8 @@ how commands work can be found in the [Commands Command] documentation.
       update - force an update of all lists
 
     Shows lists of games or channels on the IMC2 network.
-    }}}
+    
+}}}
 === @irc2chan (Player command) ===
  * `key` = `@irc2chan`
  * `aliases` = `<None>`
@@ -1033,7 +1078,8 @@ how commands work can be found in the [Commands Command] documentation.
     bot will automatically connect at server start, so this comman need only be given once.
     The /disconnect switch will permanently delete the bot. To only temporarily deactivate it,
     use the @services command instead.
-    }}}
+    
+}}}
 === @rss2chan (Player command) ===
  * `key` = `@rss2chan`
  * `aliases` = `<None>`
@@ -1060,7 +1106,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     When disconnecting you need to supply both the channel and url again so as to identify
     the connection uniquely.
-    }}}
+    
+}}}
 === addcom (Player command) ===
  * `key` = `addcom`
  * `aliases` = `aliaschan, chanalias`
@@ -1077,7 +1124,8 @@ how commands work can be found in the [Commands Command] documentation.
     refer to the channel by this alias rather than the full channel
     name. Subsequent calls of this command can be used to add multiple
     aliases to an already joined channel.
-    }}}
+    
+}}}
 === allcom (Player command) ===
  * `key` = `allcom`
  * `aliases` = `<None>`
@@ -1095,7 +1143,8 @@ how commands work can be found in the [Commands Command] documentation.
     all channels that you control.
 
     Without argument, works like comlist.
-    }}}
+    
+}}}
 === delcom (Player command) ===
  * `key` = `delcom`
  * `aliases` = `delaliaschan, delchanalias`
@@ -1111,7 +1160,8 @@ how commands work can be found in the [Commands Command] documentation.
     If the full channel name is given, unsubscribe from the
     channel. If an alias is given, remove the alias but don't
     unsubscribe.
-    }}}
+    
+}}}
 === imctell (Player command) ===
  * `key` = `imctell`
  * `aliases` = `imc2tell, imc2page, imcpage`
@@ -1127,7 +1177,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Sends a page to a user on a remote MUD, connected
     over IMC2.
-    }}}
+    
+}}}
 === page (Player command) ===
  * `key` = `page`
  * `aliases` = `tell`
@@ -1148,7 +1199,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Send a message to target user (if online). If no
     argument is given, you will get a list of your latest messages.
-    }}}
+    
+}}}
 == General ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/general.py Link to Python module]
 === @charcreate (Player command) ===
@@ -1167,7 +1219,8 @@ how commands work can be found in the [Commands Command] documentation.
     may use upper-case letters in the name - you will nevertheless
     always be able to access your character using lower-case letters
     if you want.
-    }}}
+    
+}}}
 === @color (Player command) ===
  * `key` = `@color`
  * `aliases` = `<None>`
@@ -1184,7 +1237,8 @@ how commands work can be found in the [Commands Command] documentation.
     Choices are 16-color ansi (supported in most muds) or the 256-color xterm256 standard.
     No checking is done to determine your client supports color - if not you will
     see rubbish appear.
-    }}}
+    
+}}}
 === @encoding (Player command) ===
  * `key` = `@encoding`
  * `aliases` = `@encode`
@@ -1209,7 +1263,8 @@ how commands work can be found in the [Commands Command] documentation.
     Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
 
     If you don't submit an encoding, the current encoding will be displayed instead.
-  }}}
+  
+}}}
 === @ic (Player command) ===
  * `key` = `@ic`
  * `aliases` = `@puppet`
@@ -1231,7 +1286,8 @@ how commands work can be found in the [Commands Command] documentation.
     You cannot become an object that is already controlled by another
     player. In principle <character> can be any in-game object as long
     as you the player have access right to puppet it.
-    }}}
+    
+}}}
 === @ooc (Player command) ===
  * `key` = `@ooc`
  * `aliases` = `@unpuppet`
@@ -1247,7 +1303,8 @@ how commands work can be found in the [Commands Command] documentation.
     Go out-of-character (OOC).
 
     This will leave your current character and put you in a incorporeal OOC state.
-    }}}
+    
+}}}
 === @password (Player command) ===
  * `key` = `@password`
  * `aliases` = `<None>`
@@ -1261,7 +1318,8 @@ how commands work can be found in the [Commands Command] documentation.
       @password <old password> = <new password>
 
     Changes your password. Make sure to pick a safe one.
-    }}}
+    
+}}}
 === @players ===
  * `key` = `@players`
  * `aliases` = `@listplayers`
@@ -1277,7 +1335,8 @@ how commands work can be found in the [Commands Command] documentation.
     Lists statistics about the Players registered with the game.
     It will list the <nr> amount of latest registered players
     If not given, <nr> defaults to 10.
-    }}}
+    
+}}}
 === @quell (Player command) ===
  * `key` = `@quell`
  * `aliases` = `@unquell`
@@ -1301,7 +1360,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Note that the superuser character cannot be quelled. Use a separate
     admin account for testing.
-    }}}
+    
+}}}
 === @quit (Player command) ===
  * `key` = `@quit`
  * `aliases` = `<None>`
@@ -1319,7 +1379,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Gracefully disconnect your current session from the
     game. Use the /all switch to disconnect from all sessions.
-    }}}
+    
+}}}
 === @sessions (Player command) ===
  * `key` = `@sessions`
  * `aliases` = `<None>`
@@ -1334,7 +1395,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Lists the sessions currently connected to your account.
 
-    }}}
+    
+}}}
 === access ===
  * `key` = `access`
  * `aliases` = `hierarchy, groups`
@@ -1349,7 +1411,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     This command shows you the permission hierarchy and
     which permission groups you are a member of.
-    }}}
+    
+}}}
 === drop ===
  * `key` = `drop`
  * `aliases` = `<None>`
@@ -1364,7 +1427,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Lets you drop an object from your inventory into the
     location you are currently in.
-    }}}
+    
+}}}
 === get ===
  * `key` = `get`
  * `aliases` = `grab`
@@ -1379,7 +1443,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Picks up an object from your location and puts it in
     your inventory.
-    }}}
+    
+}}}
 === give ===
  * `key` = `give`
  * `aliases` = `<None>`
@@ -1394,7 +1459,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Gives an items from your inventory to another character,
     placing it in their inventory.
-    }}}
+    
+}}}
 === help ===
  * `key` = `help`
  * `aliases` = `<None>`
@@ -1411,7 +1477,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     This will search for help on commands and other
     topics related to the game.
-    }}}
+    
+}}}
 === help (Player command) ===
  * `key` = `help`
  * `aliases` = `<None>`
@@ -1428,7 +1495,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     This will search for help on commands and other
     topics related to the game.
-    }}}
+    
+}}}
 === home ===
  * `key` = `home`
  * `aliases` = `<None>`
@@ -1442,7 +1510,8 @@ how commands work can be found in the [Commands Command] documentation.
       home
 
     Teleports you to your home location.
-    }}}
+    
+}}}
 === inventory ===
  * `key` = `inventory`
  * `aliases` = `i, inv`
@@ -1457,7 +1526,8 @@ how commands work can be found in the [Commands Command] documentation.
       inv
 
     Shows your inventory.
-    }}}
+    
+}}}
 === look ===
  * `key` = `look`
  * `aliases` = `l, ls`
@@ -1473,7 +1543,8 @@ how commands work can be found in the [Commands Command] documentation.
       look *<player>
 
     Observes your location or objects in your vicinity.
-    }}}
+    
+}}}
 === look (Player command) ===
  * `key` = `look`
  * `aliases` = `l, ls`
@@ -1487,7 +1558,8 @@ how commands work can be found in the [Commands Command] documentation.
       look
 
     Look in the ooc state.
-    }}}
+    
+}}}
 === nick ===
  * `key` = `nick`
  * `aliases` = `@nick, nicks, nickname, alias`
@@ -1523,7 +1595,8 @@ how commands work can be found in the [Commands Command] documentation.
     command - the nick is only available to you. If you want to
     permanently add keywords to an object for everyone to use, you
     need build privileges and to use the @alias command.
-    }}}
+    
+}}}
 === pose ===
  * `key` = `pose`
  * `aliases` = `:, emote`
@@ -1544,7 +1617,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Describe an action being taken. The pose text will
     automatically begin with your name.
-    }}}
+    
+}}}
 === say ===
  * `key` = `say`
  * `aliases` = `", '`
@@ -1558,7 +1632,8 @@ how commands work can be found in the [Commands Command] documentation.
       say <message>
 
     Talk to those in your current location.
-    }}}
+    
+}}}
 === who (Player command) ===
  * `key` = `who`
  * `aliases` = `doing`
@@ -1574,7 +1649,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     Shows who is currently online. Doing is an alias that limits info
     also for those with all permissions.
-    }}}
+    
+}}}
 == System ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/system.py Link to Python module]
 === @about ===
@@ -1590,7 +1666,8 @@ how commands work can be found in the [Commands Command] documentation.
       @about
 
     Display info about the game engine.
-    }}}
+    
+}}}
 === @objects ===
  * `key` = `@objects`
  * `aliases` = `@listobjects, @stats, @db, @listobjs`
@@ -1606,7 +1683,8 @@ how commands work can be found in the [Commands Command] documentation.
     Gives statictics on objects in database as well as
     a list of <nr> latest objects in database. If not
     given, <nr> defaults to 10.
-    }}}
+    
+}}}
 === @py ===
  * `key` = `@py`
  * `aliases` = `!`
@@ -1638,7 +1716,8 @@ how commands work can be found in the [Commands Command] documentation.
     {rNote: In the wrong hands this command is a severe security risk.
     It should only be accessible by trusted server admins/superusers.{n
 
-    }}}
+    
+}}}
 === @py (Player command) ===
  * `key` = `@py`
  * `aliases` = `!`
@@ -1670,7 +1749,8 @@ how commands work can be found in the [Commands Command] documentation.
     {rNote: In the wrong hands this command is a severe security risk.
     It should only be accessible by trusted server admins/superusers.{n
 
-    }}}
+    
+}}}
 === @reload (Player command) ===
  * `key` = `@reload`
  * `aliases` = `<None>`
@@ -1686,7 +1766,8 @@ how commands work can be found in the [Commands Command] documentation.
     This restarts the server. The Portal is not
     affected. Non-persistent scripts will survive a @reload (use
     @reset to purge) and at_reload() hooks will be called.
-    }}}
+    
+}}}
 === @reset (Player command) ===
  * `key` = `@reset`
  * `aliases` = `@reboot`
@@ -1703,7 +1784,8 @@ how commands work can be found in the [Commands Command] documentation.
     - all shutdown hooks will be called and non-persistent scrips will
     be purged. But the Portal will not be affected and the server will
     automatically restart again.
-    }}}
+    
+}}}
 === @scripts ===
  * `key` = `@scripts`
  * `aliases` = `@listscripts, @globalscript`
@@ -1729,7 +1811,8 @@ how commands work can be found in the [Commands Command] documentation.
     required since whole classes of scripts often have the same name.
 
     Use @script for managing commands on objects.
-    }}}
+    
+}}}
 === @server ===
  * `key` = `@server`
  * `aliases` = `@serverload, @serverprocess`
@@ -1762,7 +1845,8 @@ how commands work can be found in the [Commands Command] documentation.
     {wAttributes{n are cached on-demand for speed. The total amount of
     memory used for this type of cache is also displayed.
 
-    }}}
+    
+}}}
 === @service ===
  * `key` = `@service`
  * `aliases` = `@services`
@@ -1785,7 +1869,8 @@ how commands work can be found in the [Commands Command] documentation.
     starting, and stopping of services. If no switches
     are given, services will be listed. Note that to operate on the
     service you have to supply the full (green or red) name as given in the list.
-    }}}
+    
+}}}
 === @shutdown (Player command) ===
  * `key` = `@shutdown`
  * `aliases` = `<None>`
@@ -1799,7 +1884,8 @@ how commands work can be found in the [Commands Command] documentation.
       @shutdown [announcement]
 
     Gracefully shut down both Server and Portal.
-    }}}
+    
+}}}
 === @time ===
  * `key` = `@time`
  * `aliases` = `@uptime`
@@ -1813,7 +1899,8 @@ how commands work can be found in the [Commands Command] documentation.
       @time
 
     Server time statistics.
-    }}}
+    
+}}}
 == Unloggedin ==
 [https://code.google.com/p/evennia/source/browse/src/commands/default/unloggedin.py Link to Python module]
 === __unloggedin_look_command (Unloggedin command) ===
@@ -1827,7 +1914,8 @@ how commands work can be found in the [Commands Command] documentation.
 
     This is called by the server and kicks everything in gear.
     All it does is display the connect screen.
-    }}}
+    
+}}}
 === connect (Unloggedin command) ===
  * `key` = `connect`
  * `aliases` = `co, conn, con`
@@ -1844,7 +1932,8 @@ how commands work can be found in the [Commands Command] documentation.
     Use the create command to first create an account before logging in.
 
     If you have spaces in your name, enclose it in quotes.
-    }}}
+    
+}}}
 === create (Unloggedin command) ===
  * `key` = `create`
  * `aliases` = `cr, cre`
@@ -1861,7 +1950,8 @@ how commands work can be found in the [Commands Command] documentation.
     This creates a new player account.
 
     If you have spaces in your name, enclose it in quotes.
-    }}}
+    
+}}}
 === help (Unloggedin command) ===
  * `key` = `help`
  * `aliases` = `h, ?`
@@ -1871,7 +1961,8 @@ how commands work can be found in the [Commands Command] documentation.
 {{{
     This is an unconnected version of the help command,
     for simplicity. It shows a pane of info.
-    }}}
+    
+}}}
 === quit (Unloggedin command) ===
  * `key` = `quit`
  * `aliases` = `q, qu`
@@ -1882,4 +1973,5 @@ how commands work can be found in the [Commands Command] documentation.
     We maintain a different version of the quit command
     here for unconnected players for the sake of simplicity. The logged in
     version is a bit more complicated.
-    }}}
+    
+}}}
