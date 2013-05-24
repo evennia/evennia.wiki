@@ -21,7 +21,7 @@ If you just installed Evennia, your very first player account is called user #1,
 
 To temporarily step down from your superuser position you can use the `@quell` command:
 {{{
- @quell
+> @quell
 }}}
 This will make you start using the permission of your current [Objects Character] instead of your superuser level. If you didn't change any settings your game Character should have an _Immortal_ level permission - high as can be without bypassing locks like the superuser does. This will work fine for the examples on this page. Use `@unquell` to get back to superuser status again afterwards. 
 
@@ -183,7 +183,7 @@ After this brief introduction to building you may be ready to see a more fleshed
 
 First you need to switch back to _superuser_ by using the `@unquell` command. Next, place yourself in `Limbo` and run the following command:
 {{{
- @batchcommand contrib.tutorial_world.build
+> @batchcommand contrib.tutorial_world.build
 }}}
 This will take a while (be patient and don't re-run the command). You will see all the commands used to build the world scroll by as the world is built for you. 
 
