@@ -41,7 +41,12 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://whatgamesare.com/ What Games Are] is a blog about general game design (not MUD-specific)
  * [http://thealexandrian.net/ The Alexandrian] is a blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
 
-x
+== Litterature ==
+
+ * Richard Bartle _Designing Virtual Worlds_  ([http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167 amazon page]) - Essential reading for the design of any persistent game world, written by the co-creator of the original game _MUD_. Discusses basically everything you need to think about and more. 
+ * Richard Cantillon _An Essay on Economic Theory_ ([http://mises.org/books/essay_on_economic_theory_cantillon.pdf free pdf]) - A very good English translation of _Essai sur la Nature du Commerce en Général_, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and is very easy to follow for a modern reader. Required reading if you think of implementing a sane game economic system.
+ * David M. Beazley _Python Essential Reference (4th ed)_ ([http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/ amazon page]) - Our recommended book on Python; it not only efficiently summarizes the language but is also an excellent reference to the standard library for more experienced Python coders. 
+
 == Frameworks ==
  * [http://www.djangoproject.com/ Django's homepage]
   * [http://docs.djangoproject.com/en Documentation]
