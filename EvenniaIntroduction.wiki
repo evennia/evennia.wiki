@@ -52,7 +52,7 @@ Here is also a [Screenshot screenshot] of Evennia.
  * In-game communication channels are modular and can be modified to any functionality, including mailing systems and full logging of all messages.
  * Server can be fully rebooted/reloaded without users disconnecting.
  * A Player can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
- * Each Player can optionally control multiple Characters/Obkects at the same time using the same login information.
+ * Each Player can optionally control multiple Characters/Objects at the same time using the same login information.
  * All source code is extensively documented.
  * Unit-testing suite, including tests of default commands and plugins
 
