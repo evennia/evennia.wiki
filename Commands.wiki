@@ -314,13 +314,29 @@ class MyNoInputCommand(Command):
         self.caller.msg("Don't just press return like that, talk to me!")
 }}}
 
+== Dynamic Commands ==
+
+_Note: This is an advanced topic._
+
+Normally Commands are created as fixed classes and used without modification. There are however situations when the exact key, alias or other properties is not possible (or impractical) to pre-code ([Commands#Exits Exits] is an example of this). 
+
+To create a dynamic command use the following call:
+{{{
+ cmd = MyCommand(key="newname", aliases=["test", "test2"], locks="cmd:all()", ...)
+}}}
+_All_ keyword arguments you give to the Command constructor will be stored as a property on the command object. This will overload eventual existing properties defined on the parent class.
+
+Normally you would define your class as normal and only overload things like `key` and `aliases` at run-time. But you could in principle also send method objects as keyword arguments in order to make your command completely customized at run-time. 
+
 == Exits ==
 
 _Note: This is an advanced topic._
 
-The functionality of [Objects Exit] objects in Evennia is not hard-coded in the engine. Instead Exits are normal typeclassed objects that auto-creates a `CmdSet` on themselves when they are loaded. This cmdset has a single command with the same name (and aliases) as the Exit object itself. So what happens when a Player enters the name of the Exit on the command line is simply that the command handler, in the process of searching all available commands, also picks up the command from the Exit object(s) in the same room. Having found the matching command, it executes it. The command then makes sure to do all checks and eventually move the Player across the exit as appropriate. This allows exits to be extremely flexible - the functionality can be customized just like one would edit any other command.
+Exits are examples of the use of a [Commands#Dynamic_Commands Dynamic Command].
 
-Admittedly, you will usually be fine just using the appropriate `traverse_*` hooks. But if you are interested in really changing how things work under the hood, check out `src.objects.objects` for how the default `Exit` typeclass is set up.  
+The functionality of [Objects Exit] objects in Evennia is not hard-coded in the engine. Instead Exits are normal [Typeclasses typeclassed] objects that auto-creates a [Commands#CmdSets CmdSet] on themselves when they load. This cmdset has a single dynamically created Command with the same properties (key, aliases and locks) as the Exit object itself. When entering the name of the exit, this dynamic exit-command is triggered and (after access checks) moves the Character to the exit's destination.
+
+Whereas you could customize the Exit object and its command to achieve completely different behaviour, you will usually be fine just using the appropriate `traverse_*` hooks on the Exit object. But if you are interested in really changing how things work under the hood, check out `src.objects.objects` for how the `Exit` typeclass is set up.  
 
 
 == How commands actually work ==
@@ -337,7 +353,8 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
   * The active !CmdSets of eventual objects in the same location (if any). This includes commands on [Objects#Exits Exits]. 
   * Sets of dynamically created _System commands_ representing available [Communications Channels].
   * !CmdSet defined on the _caller.player_ (OOC cmdset).
- # All the !CmdSets are _merged_ into one combined !CmdSet according to each set's merge rules. 
+ # All !CmdSets _of the same priority_ are merged together in groups. Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
+ # All the grouped !CmdSets are _merged_ in reverse priority into one combined !CmdSet according to each set's merge rules. 
  # Evennia's _command parser_ takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by _caller_. This produces a set of candidates. 
  # The _cmd parser_ next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches. 
   * If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
