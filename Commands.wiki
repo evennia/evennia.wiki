@@ -139,11 +139,11 @@ When a user issues a command, it is matched against the contents of all cmdsets 
  * The cmdset of the current location
  * The cmdset(s) of objects in the current location (this includes exits)
  * The channel commandset
- * The cmdset defined on the Player object controlling the character (OOC cmdset)
+ * The cmdset defined on the Player object controlling the character
 
 The default `CmdSet` shipping with Evennia is automatically added to all 
 new characters and contains commands such as `look`, `drop`, `@dig` etc.
-You can find it defined in `src/commands/default/cmdset_default.py`, but it is also referenced by importing `ev.default_cmds` and accessing its  property `DefaultCmdset`. Players have an Out-of-character cmdset called `cmdset_ooc` that can also be found from the same place. There is finally an "unloggedin" cmdset that is used before the Player has authenticated to the game. The path to these three standard command sets are defined in settings, as `CMDSET_UNLOGGEDIN`, `CMDSET_DEFAULT` and `CMDSET_OOC`. You can create any number of command sets besides those to fit your needs. 
+You can find it defined in `src/commands/default/cmdset_character.py`, but it is also referenced by importing `ev.default_cmds` and accessing its  property `CharacterCmdset`. Players have a cmdset called `PlayerCmdSet` that can also be found from the same place. There is finally an "unloggedin" cmdset, "UnloggedinCmdSet", that is used before the Player has authenticated to the game. The path to these three standard command sets are defined in settings, as `CMDSET_UNLOGGEDIN`, `CMDSET_CHARACTER` and `CMDSET_PLAYER`. You can create any number of command sets besides those to fit your needs. 
 
 A !CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent (`ev.CmdSet` or `src.commands.cmdset.CmdSet`). The !CmdSet class only needs to
@@ -370,7 +370,7 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 
 ==Assorted notes==
 
-The return value of `Command.func()` is a Twisted [http://twistedmatrix.com/documents/current/core/howto/defer.html deferred]. Evennia does not use this return value at all by default. If you do, you must thus do so asychronously, using callbacks. 
+The return value of `Command.func()` is a Twisted [http://twistedmatrix.com/documents/current/core/howto/defer.html deferred]. Evennia does not use this return value at all by default. If you do, you must thus do so asynchronously, using callbacks. 
 {{{
  # in command class func()
  def callback(ret, caller):
