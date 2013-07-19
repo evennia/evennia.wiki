@@ -13,7 +13,7 @@ We will tell Evennia that you want to override the default cmdset with new addit
  # Go to `game/gamesrc/commands`.
  # There is a subfolder here named `examples`. _Copy_ the files `examples/command.py` and `examples/cmdset.py` to your current directory (game/gamesrc/commands). You can rename them as you please, but in this example we assume you don't. 
  # Edit `game/settings.py`, adding the following line:
-   `CMDSET_DEFAULT="game.gamesrc.commands.cmdset.CharacterCmdSet"`
+   `CMDSET_CHARACTER="game.gamesrc.commands.cmdset.CharacterCmdSet"`
 Evennia will now look for default commands in the `CharacterCmdSet` class of your newly copied module. You only need to do this once. 
 
 == Creating a custom command ==
