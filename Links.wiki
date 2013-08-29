@@ -23,6 +23,8 @@ This is a list of resources that may be useful for Evennia users and developers.
  * [http://blog.wintersoasis.com/ Winter's Oasis] (MUCK under development, using Evennia)
  * [https://github.com/dbenoy/latitude Latitude] (MUCK under development, using Evennia)
 
+ * [http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/ notimetoplay post] about Evennia
+
 == General mud/game development ideas and discussions ==
 
  * [http://mudlab.org/ MudLab] mud design discussion forum
