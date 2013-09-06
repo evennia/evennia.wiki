@@ -10,6 +10,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
  * [OnlineSetup Making your game available online]
 
 == Customizing the server ==
+ * [SettingsDefault Changing the Settings]
  * [Internationalization Change Evennia's language]
  * [ApacheConfig Apache webserver configuration] (optional)
  * [TextEncodings Changing text encodings used by the server] 
