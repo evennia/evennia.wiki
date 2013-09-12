@@ -2,7 +2,7 @@
 
 = Commands with a time duration =
 
-_Note: This is an advanced tutorial, don't try it until you well understand how commands work._
+_Note: This is an advanced tutorial, don't try it until you well understand how [Commands] work._
 
 <wiki:toc max_depth="3" />
 
