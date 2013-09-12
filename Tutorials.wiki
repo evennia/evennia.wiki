@@ -10,7 +10,7 @@ More building details are found in the [BuilderDocs Builder Docs].
 
 == Coding basics == 
 More details about coding with Evennia is found in the [DeveloperCentral Developer Central].
- * [FirstStepCoding First Steps Coding with Evennia] - this is partly duplicated in the following two tutorials using different words.
+ * [FirstStepsCoding First Steps Coding with Evennia] - this is partly duplicated in the following two tutorials using different words.
  * [AddingCommandTutorial Tutorial: Adding a new default command] 
  * [AddingObjectTypeclassTutorial Tutorial: Adding new Object typeclasses and defaults]
 
