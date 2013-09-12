@@ -1,18 +1,20 @@
 #summary First steps coding Evennia
 
-This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. 
+= First Steps to Code with Evennia = 
 
-First of all, make sure you have Evennia installed and running by following the GettingStarted instructions.
+This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. It also walks through you making your first few tweaks.
+
+Before continuing, make sure you have Evennia installed and running by following the GettingStarted instructions.
 
 <wiki:toc max_depth="3" />
 
-= Initial setups - change defaults = 
+== Initial setups - change defaults ==
 
 *You only need to do the steps in this section _once_*.
 
 Note that when you are told to modify your settings, you modify `game/settings.py` (see [SettingsDefault this] page for more info). 
 
-== Prepare for modifying default objects ==
+=== Prepare for modifying default objects ===
 Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Evennia away from its default to the place where you will make your changes. 
 
  # Go to `game/gamesrc/objects/examples/`
@@ -35,7 +37,7 @@ If you know that you won't want to change some of those default typeclasses in y
 
 If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [Scripts]. You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder). 
 
-== Prepare for modifying default commands == 
+=== Prepare for modifying default commands ===
 If you want to modify the default [Commands command set], you must first re-point Evennia to use your new custom one. 
 
  # Go to `game/gamesrc/commands/examples/`.
@@ -51,7 +53,7 @@ If you want to modify the default [Commands command set], you must first re-poin
 
 Objects with default cmdsets will now be using these new modules (you shouldn't see any difference unless you changed something). 
 
-== Preparing to change the login screen (and other plugins) ==
+=== Prepare to change the login screen (and other plugins) ===
 Evennia allows changing which modules are loaded for a range of different functions. Here we use the example of the login screen.  
   # Go to `game/gamesrc/conf/examples/`.
   # _Copy_ `connection_screen.py` up one level to `game/gamesrc/conf/`. You can rename it as you please, but for now we assume you don't. 
@@ -66,7 +68,7 @@ The connection screen is now taken from this new module (you shouldn't see any d
 The _pluggable modules_ section of `src/settings_default.py` lists all the pluggable modules Evennia looks for. Most (not all) have templates in `game/gamesrc/conf/examples/` and installing them follows the same principle. 
 
 
-= Caveat on changing already created objects = 
+== Caveat on changing already created objects == 
 
 If you do the above changes -after- you have added data to your database, you may not see the effects on already created objects. This is due to the object storing the path it needs at creation and not knowing it has been updated. 
 
