@@ -9,6 +9,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [UsingMUXAsAStandard Policy for 'MUX-like' default commands]
  * [VersionControl Setting up a Mercurial environment for coding]
  * [GamePlanning Planning your own Evennia game]
+ * [FirstStepsCoding First steps coding Evennia]
 
 == Evennia Component Documentation ==
 
