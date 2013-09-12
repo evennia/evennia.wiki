@@ -24,3 +24,4 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 == Working with Evennia ==
  * [VersionControl Setting up your work environment with version control]
+ * [FirstStepsCoding First steps coding with Evennia]
