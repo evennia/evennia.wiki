@@ -139,6 +139,15 @@ Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
  * `holds(objid)` - checks so the accessing objects contains an object of given name or dbref. 
  * `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of _Players_, not on Characters. 
 
+==Checking simple strings==
+
+Sometimes you don't really need to look up a certain lock, you just want to check a lockstring. A common use is inside Commands, in order to check if a user has a certain permission. The lockhandler has a method `check_lockstring(accessing_obj, lockstring, bypass_superuser=False)` that allows this.
+{{{
+ # inside command definition
+ if self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)")
+}}}
+Note here that the `access_type` can be left to a dummy value since this method does not actually do a Lock lookup.
+
 ==Default locks==
 
 Evennia sets up a few basic locks on all new objects and players (if we didn't, noone would 
