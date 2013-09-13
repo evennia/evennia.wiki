@@ -40,7 +40,7 @@ Softcode is excellent at what it was intended for: simple things. It is an incre
 
 Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they were even seven or eight years ago, they can still stutter under the weight of the more complex systems if not designed properly.
 
-To further illustrate the lack of readability for building larger systems in softcode, here is another example, PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
+To further illustrate the lack of readability for building larger systems in softcode, here is another example, !PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
 {{{
 &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
 u(ifo)/INC`FILENAME;@assert strlen(%q<filename>)=@nspemit \
