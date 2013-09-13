@@ -1,4 +1,5 @@
 #summary Tips and tricks for implementing cooldowns.
+_This tutorial requires that you first well understand how [Commands] work._
 
 =Cooldowns=
 
