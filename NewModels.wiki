@@ -27,8 +27,8 @@ You will drop into the database shell. While there, try:
  sqlite> .tables     # view all tables
    # show the table field names for objects_objectdb
  sqlite> .schema objects_objectdb    
-   # show the first row from the object_objectdb table
- sqlite> select * from object_objectdb limit 1;  
+   # show the first row from the objects_objectdb table
+ sqlite> select * from objects_objectdb limit 1;  
  sqlite> .exit         
 }}}
 Evennia uses [https://docs.djangoproject.com Django], which abstracts away the database SQL manipulation and allows you to search and manipulate your database in Python. Evennia hides much of this for you but you can also use it directly.  
