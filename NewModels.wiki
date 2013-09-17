@@ -102,13 +102,13 @@ See the [https://docs.djangoproject.com/en/1.5/topics/db/queries/ Django query d
 == Caveats with database models ==
 If you were to store any extra, non-field data on your model, be warned that this will most likely not remain next time you retrieve the model - even if you are loading the same database instance. Django can at any time throw away the old instance and load a new one. So if you do
  {{{
-   matches = MyMediaStore.objects.filter(db_key="SmallShield")
+   matches = MyDataStore.objects.filter(db_key="SmallShield")
    shield = matches[0] # assuming anything was found
    shield.cracked = True
  }}}
 And then later do
  {{{
-   matches = MyMediaStore.objects.filter(db_key="SmallShield")
+   matches = MyDataStore.objects.filter(db_key="SmallShield")
    shield = matches[0] # assuming anything was found
    print shield.cracked
  }}}
