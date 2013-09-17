@@ -68,7 +68,7 @@ We create three fields, two character fields of limited length and one text fiel
 
 == Creating a new model instance == 
 
-To create a new row in your table, you instantiate the model: 
+To create a new row in your table, you instantiate the model and then call its `save()' method: 
 {{{
  from game.gamesrc.myapp import MyDataStore
 
