@@ -37,6 +37,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [CodingUtils Useful coding utilities]
  * [UnitTesting Running and writing unit tests for Evennia]
  * [AsyncProcess Running processes asynchronously]
+ * [NewModels Expanding Evennia with new database models]
 
 ==  Work in Progress - Developer brainstorms and whitepages == 
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
