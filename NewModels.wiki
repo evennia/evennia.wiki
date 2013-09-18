@@ -12,10 +12,10 @@ Evennia offers many convenient ways to store object data, such as via Attributes
 
 SQL-type databases (which is what Evennia supports) are basically highly optimized systems for retrieving text stored in tables. A table may look like this
 {{{
- id | db_key    | db_typeclass_path               db_permissions  ...
----------------------------------------------------------------
- 1  |  Griatch  | src.objects.objects.Character | Immortals
- 2  |  Rock     | src.objects.objects.Object    | None      
+ id | db_key    | db_typeclass_path             | db_permissions  ...
+---------------------------------------------------------------------
+ 1  |  Griatch  | src.objects.objects.Character | Immortals       ...
+ 2  |  Rock     | src.objects.objects.Object    | None            ...
 }}}
 Each line is considerably longer in your database. Each column is referred to as a "field" and every row is a separate object. You can check this out for yourself. If you use the default sqlite3 database, go to `game/` and run
 {{{
