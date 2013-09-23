@@ -27,21 +27,21 @@ class Rose(Object):
     """    
     def at_object_creation(self):
         "this is called only once, when object is first created"
-        # add a persistent attribute 'desc' to object.
+        # add a persistent attribute 'desc' to object (this is pretty silly).
         self.db.desc = "This is a pretty rose with thorns."        
 }}}
 Save your class to a module under `game/gamesrc/objects`, say `flowers.py`. Now you just need to point to the class _Rose_ with the `@create` command to make a new rose:
 {{{
  > @create/drop MyRose:flowers.Rose
 }}}
-To create a new object in code, use the method `ev.create_object` (a shortcut to src.utils.create.create_object()`):
+What the `@create` command actually _does_ is to use `ev.create_object` (a shortcut to src.utils.create.create_object()`):
 {{{
 from ev import create_object
 new_rose = create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
 }}}
-(You have to give the full path to the class in this case - `create.create_object` is a powerful function that should be used for all coded creating, for example if you create your own command that creates some objects as it runs. Check out the `ev.create_*` functions. 
+(The `@create` command will auto-append the most likely path to your typeclass, if you enter the call manually you have to give the full path to the class. The `create.create_object` function is powerful and should be used for all coded object creating (so this is what you use when definig your own building commands). Check out the `ev.create_*` functions for how to build other entities like [Scripts]). 
 
-This particular Rose class doesn't really do much, all it does it make sure the attribute `desc`(which is what the `look` command looks for) is pre-set, which is pretty pointless since you will usually want to change this at build time (using the `@describe` command). The `Object` typeclass offers many more hooks that is available to use though - see next section. 
+This particular Rose class doesn't really do much, all it does it make sure the attribute `desc`(which is what the `look` command looks for) is pre-set, which is pretty pointless since you will usually want to change this at build time (using the `@desc` command). The `Object` typeclass offers many more hooks that is available to use though - see next section. 
 
 If you define a new Object class (inheriting from the base one), and wants the default create command (`@create`) to default to that instead, set `BASE_OBJECT_TYPECLASS` in `settings.py` to point to your new class. 
 
