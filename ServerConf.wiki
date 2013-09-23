@@ -26,7 +26,7 @@ It should be pointed out that when importing `settings` into your code like this
 
 == `game/gamesrc/conf` directory ==
 
-The `game/gamesrc/conf/` directory contains module templates for customizing Evennia. Common for all these is that you should _copy_ the template up one level (to `game/gamesrc/conf/`) and edit the copy, not the original. You then need to change your settings file to point the right variable at your new module. Each template header describes exactly how to use it and which settings variable needs to be changed for Evennia to be able to locate it. 
+The `game/gamesrc/conf/examples/` directory contains module templates for customizing Evennia. Common for all these is that you should _copy_ the template up one level (to `game/gamesrc/conf/`) and edit the copy, not the original. You then need to change your settings file to point the right variable at your new module. Each template header describes exactly how to use it and which settings variable needs to be changed for Evennia to be able to locate it. 
 
  * `at_initial_setup.py` - this allows you to add a custom startup method to be called (only) the very first time Evennia starts (at the same time as user #1 and Limbo is created). It can be made to start your own global scripts or set up other system/world-related things your game needs to have running from the start. 
  * `at_server_startstop.py` - this module contains two functions that Evennia will call every time the Server starts and stops respectively - this includes stopping due to reloading and resetting as well as shutting down completely. It's a useful place to put custom startup code for handlers and other things that must run in your game but which has no database persistence. 
