@@ -135,9 +135,9 @@ Attributes are normally not locked down by default, but you can easily change th
 First you need to set a _lock string_ on your Attribute. Lock strings are specified [Locks here]. The relevant lock types are 
  * _attrread_ - limits who may read the value of the Attribute
  * _attredit_ - limits who may set/change this Attribute
-You cannot use e.g. `obj.db.attrname` handler to modify Attribute objects (such as setting a lock on them - you will only get the Attribute _value_ that way, not the actual Attribute _object_. You get the latter with `get_attribute_obj` (see next section) which allows you to set the lock something like this: 
+You cannot use the `db` handler to modify Attribute object (such as setting a lock on them) - The `db` handler will return the Attribute's  _value_, not the Attribute object itself. Instead you use `get_attribute_obj` (see next section) which allows you to set the lock something like this: 
 {{{
- obj.get_attribute_obj.locks.add("attread:all();attredit:perm(Wizards)")
+ obj.get_attribute_obj("myattr").locks.add("attread:all();attredit:perm(Wizards)")
 }}}
 
 A lock is no good if nothing checks it -- and by default Evennia does not check locks on Attributes. You have to add a check to your commands/code wherever it fits (such as before setting an Attribute).
