@@ -16,9 +16,6 @@ The documentation is a wiki and to edit it you need wiki-contributor access. We 
 
 == Contributing with Code through a clone repository ==
 
-_*Note*: As of September 2013, Google Code has a bug (reported [http://code.google.com/p/support/issues/detail?id=30989 here]) that causes the "Clones" and "Create a Clone" links to not appear. You can still find the list of clones [https://code.google.com/p/evennia/source/clones here] but at this time it does not seem possible to create new (online) clones. We hope Google Code will soon fix this or Evennia will have to change hosting providers. If you didn't already have a clone before the bug, you currently need to either set up a temporary clone on something like [http://bitbucket.org] or supply us patches as described in the next section. Sorry for the inconvenience._
-
-
 We always need more eyes and hands on the code. Even if you don't feel confident with tackling any major bugs or features, just correcting typos, adjusting formatting or simply using the thing helps us a lot in improving things.
 
 The most elegant way to contribute code to Evennia is to use Mercurial to create an online _clone_ of the Evennia repository and make your changes to that. Here's how to create your own clone (you only need to do this once): 
