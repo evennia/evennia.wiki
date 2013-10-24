@@ -43,4 +43,4 @@ This page serves as a central nexus for useful information regarding coding usin
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
  * [WorkshopDefaultGame Basic game system implementation] (inactive)
  * [Workshop Rtclient protocol] (deprecated)
- * [EvenniaDevel Summary of changes] of latest version vs old Evennia (implemented in aug2010)
+ * [EvenniaDevel Change log] of big Evennia updates over time
