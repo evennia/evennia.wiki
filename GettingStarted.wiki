@@ -37,7 +37,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
  * *[http://twistedmatrix.com Twisted]* (v10.0+)
   * [http://www.zope.org/Products/ZopeInterface ZopeInterface] (v3.0+)  - usually included in Twisted packages
   * Windows users might also need [http://sourceforge.net/projects/pywin32 pywin32].
- * *[http://www.djangoproject.com Django]* (v1.4+)
+ * *[http://www.djangoproject.com Django]* (v1.4+, latest dev version usually untested)
   * [http://www.pythonware.com/products/pil PIL] (Python Image Library) - often distributed with Django.
  * *[http://south.aeracode.org/ South]* (v0.7+)
   * South is used to track and apply changes to the database's structure.
