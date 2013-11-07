@@ -80,8 +80,10 @@ If you don't want to reset the database, you need to manually loop over your obj
 
 Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [Tutorials] for more step-by-step help and special cases. 
 
+
 == Tweak default Character == 
 
+We will add some simple rpg attributes to our default Character. In the next section we will follow up with a new command to view those attributes.
  # Edit `game/gamesrc/objects/character.py` and add to the end:
    {{{
    def at_object_creation(self):
@@ -101,9 +103,9 @@ Below are some first things to try with your new custom modules. You can test th
    }}}
  # [StartStopReload Reload] the server. 
 
-Note that this will _only_ apply to _newly_ created characters (`at_object_creation` is only called when the object is first created). See the previous section. 
+Note that the new attributes will only be stored on _newly_ created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point, it will just return `None, None, None` since the Attributes are not set. See the previous section. 
 
-For testing, you can change the values on yourself using either the `@set` command (as Builder): 
+For testing (for next section), you can create a new one with `@charcreate <charname>` (and then change to it with `@ic <charname>`) or simply add the Attributes on yourself using either the `@set` command (as Builder): 
  {{{
  @set self/strength = 2
  }}}
@@ -111,10 +113,10 @@ Or directly in Python code using `@py` (as superuser/Immortal):
  {{{
  @py self.db.strength = 2
  }}}
-See the [ObjectTypeclassTutorial Object Typeclass tutorial] for more help and the [Typeclasses] and [Attributes] page for detailed documentation about Typeclasses and Attributes. 
+See the [AddingObjectTypeclassTutorial Object Typeclass tutorial] for more help and the [Typeclasses] and [Attributes] page for detailed documentation about Typeclasses and Attributes. 
 
 == Add a new default command == 
-Let's add a new [Commands command] to list our abilities. 
+Let's add a new [Commands command] to list the abilities we added in the previous section. 
 
  # Go to `game/gamesrc/commands/examples`.
  # Copy `command.py` up one level, to `game/gamesrc/commands/`. You can rename it whatever you like, but for now we assume you don't. 
@@ -153,3 +155,32 @@ Let's add a new [Commands command] to list our abilities.
     self.add(CmdAbilities())
     }}}
 [StartStopReload Reload] the server and you should be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [AddingCommandTutorial Adding a Command tutorial] for more examples and the [Commands] section for detailed documentation about the Command system.
+
+== Make an object of a new Typeclass ==
+
+Let's test to make a new type of object. This example is an object that returns some random comment when you look at it. 
+
+ # Create a new module in `game/gamesrc/objects`. Name it `wiseobject.py` for this example.
+ # In the module import the base `Object` typeclass. This is either the module you copied containing the `Object` base typeclass or the default `ev.Object`. Here we will assume the latter. 
+ # Make a new class inheriting from `Object`. Overload hooks on it to add new functionality. Here is an example of how the file could look: 
+ {{{
+ from random import choice
+ from ev import Object
+  
+ class WiseObject(Object):
+     "An object speaking when someone looks at it"
+     def at_object_creation(self):
+         "Called when object is first created"
+         self.db.wise_texts = ["I see you too!",
+                               "I see all things you do.",
+                               "The world is like a box of chocolate."]
+     def return_appearance(self, looker):
+         "Called by the look command"
+         string = super(WiseObject, self).return_appearance(looker)
+         wisewords = "\n\n%s looks back at you and says: '%s'" 
+         wisewords = wisewords % (self.key, choice(self.db.wise_texts))
+         return string + wisewords
+ }}}
+ # Check your code for bugs.
+ # Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path. 
+ # Use `look stone` to test.  
