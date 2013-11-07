@@ -103,9 +103,9 @@ We will add some simple rpg attributes to our default Character. In the next sec
    }}}
  # [StartStopReload Reload] the server. 
 
-Note that the new attributes will only be stored on _newly_ created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point, it will just return `None, None, None` since the Attributes are not set. See the previous section. 
+Note that the new attributes will only be stored on _newly_ created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point, it will just return `(None, None, None)` since the Attributes are not set. See the previous section. 
 
-For testing (for next section), you can create a new one with `@charcreate <charname>` (and then change to it with `@ic <charname>`) or simply add the Attributes on yourself using either the `@set` command (as Builder): 
+To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). Or you can add the needed Attributes on yourself using either the `@set` command (as Builder): 
  {{{
  @set self/strength = 2
  }}}
@@ -154,7 +154,9 @@ Let's add a new [Commands command] to list the abilities we added in the previou
     {{{
     self.add(CmdAbilities())
     }}}
-[StartStopReload Reload] the server and you should be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [AddingCommandTutorial Adding a Command tutorial] for more examples and the [Commands] section for detailed documentation about the Command system.
+ # [StartStopReload Reload] the server.
+
+You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [AddingCommandTutorial Adding a Command tutorial] for more examples and the [Commands] section for detailed documentation about the Command system.
 
 == Make an object of a new Typeclass ==
 
