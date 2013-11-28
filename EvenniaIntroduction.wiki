@@ -53,6 +53,7 @@ Here is also a [Screenshot screenshot] of Evennia.
  * Server can be fully rebooted/reloaded without users disconnecting.
  * A Player can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
  * Each Player can optionally control multiple Characters/Objects at the same time using the same login information.
+ * Tagging can be used to implement zones and object groupings
  * All source code is extensively documented.
  * Unit-testing suite, including tests of default commands and plugins
 
@@ -66,7 +67,7 @@ Here is also a [Screenshot screenshot] of Evennia.
 
 == Standards/Protocols supported ==
 
- * Telnet with mud-specific extensions (MCCP, MSSP, TTYPE)
+ * Telnet with mud-specific extensions ([http://tintin.sourceforge.net/mccp/ MCCP], [http://tintin.sourceforge.net/mssp/ MSSP], [http://tintin.sourceforge.net/mtts/ TTYPE], [http://tintin.sourceforge.net/msdp/ MSDP])
  * SSH
  * SSL
  * TCP/Comet, !JavaScript browser webclient included
