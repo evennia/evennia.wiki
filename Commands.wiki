@@ -131,7 +131,7 @@ commands. Almost none of the default commands thus need to implement
 
 == Command Sets ==
 
-All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored either on game [Objects Objects] or on [Players]. 
+All commands in Evennia are always grouped together into _Command Sets_ (!CmdSets). A particular `Command` class definition can be part of any number of different !CmdSets. !CmdSets can be stored either on game [Sessions], [Objects Objects] or on [Players]. 
 
 When a user issues a command, it is matched against the contents of all cmdsets available to the user at the moment, [Commands#Adding_and_merging_command_sets merged together]. The currently valid command sets are collected from the following sources, in this order:
  * The active cmdset on the character object 
@@ -201,6 +201,17 @@ There are a few extra flags one can set on !CmdSets in order to modify how they 
  * `is_exit` (bool) - this marks the cmdset as being used for an in-game exit. This allows the cmdhandler to easily disregard this cmdset when other cmdsets have their `no_exits` flag set. It is set directly by the Exit object as part of initializing its cmdset.
  * `no_channels` (bool) - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from available in-game channels.
  * `is_channel` (bool)- this marks the cmdset as being used for an in-game exit. It allows the cmdhandler to easily disregard this cmdset when other cmdsets have their `no_channels` flag set. It is set directly by the Channel object as part of initializing its cmdset.
+
+== Default command sets == 
+
+Evennia comes with four default cmdsets, used at different parts of the game. You can freely add more and/or expand on these as you see fit. 
+
+ * _DefaultUnloggedin_ (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this cmdset holds the commands used before you have authenticated to the server, such as the login screen, connect, create character and so on. 
+ * _DefaultSession_ (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [Session] once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. 
+ * _DefaultPlayer_ (`src.commands.default.cmdset_player.PlayerCmdSet`) - this is stored on the [Player] and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. 
+ * _DefaultCharacter_ (`src.commands.default.cmdset_character.CharacterCmdSet`) - this is finally stored on Character objects and holds all IC commands available to that Character. This is the biggest cmdset. For it to be available to the player, the Character must be puppeted. 
+
+Except for the unloggedin cmdset, cmdsets stored on these various levels dre merged "downward" in the connection hierarchy. So when merging (with the same priority), Session cmdsets are merged first, followed by Player and finally Character (so Character command overrule Player commands which overrule Session commands as it were). See the next section for details about merge rules. 
 
 ==Adding and merging command sets ==
 
