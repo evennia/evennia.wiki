@@ -4,7 +4,7 @@
 
 <wiki:toc max_depth="3" />
 
-All gamers (real people) that opens a game _Session_ on Evennia are doing so through an object called _Player_. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must _puppet_ an [Objects Object] (normally a Character). 
+All _gamers_ (real people) that opens a game [Session] on Evennia are doing so through an object called _Player_. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must _puppet_ an [Objects Object] (normally a Character). 
 
 Just how this works depends on the configuration option `MULTISESSION_MODE`. There are three multisession modes, described in the diagram below:
 
