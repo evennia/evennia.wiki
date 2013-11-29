@@ -111,6 +111,7 @@ src/
   players/
   scripts/
   server/
+    portal/
   typeclasses/
   utils/
   web/
@@ -158,7 +159,7 @@ The [Players Player] is the OOC-represention of the person connected to the game
 
 === `src/server/` ===
 
-This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`), the portal and all [SessionProtocols sessions and protocols] that allow users to connect to the game. It also knows how to store dynamic server info in the database. 
+This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`). Its subfolder `portal/` holds the portal and all [SessionProtocols sessions and protocols] that allow users to connect to the game. 
 
 === `src/typeclasses/`===
 
