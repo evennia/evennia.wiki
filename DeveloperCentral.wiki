@@ -33,6 +33,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [SessionProtocols Sessions and Protocols]
  * [Caches]
  * [WebFeatures Web features]
+ * [OOB Out-of-band communication]
  * [ServerConf Configuration and module plugins]
 
 == Programming Evennia ==
