@@ -17,8 +17,8 @@ This page serves as a central nexus for useful information regarding coding usin
 
  * [DirectoryOverview Directory Overview]
  * [PortalAndServer Portal and Server]
- * [Commands]
  * [Session]
+ * [Commands]
  * [Typeclasses Typeclass system]  
   * [Objects]
   * [Scripts]
@@ -29,6 +29,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [Communications] 
  * [HelpSystem Help System]
  * [Nicks]
+ * [Tags]
  * [SessionProtocols Sessions and Protocols]
  * [Caches]
  * [WebFeatures Web features]
