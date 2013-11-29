@@ -8,7 +8,7 @@ How do you represent different objects in a game? What makes a bear different fr
 
 Evennia instead uses very generic and simple database models and "decorates" these with normal Python classes that specify their functionality. Using Python classes means you get all the flexibility of Python object management for free. 
 
-There are four main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects], [Scripts] and [Comms#Channels Channels]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
+There are four main game 'entities' in Evennia that are what we call _typeclassed_. They are [Players], [Objects], [Scripts] and [Communications#Channels Channels]. This means that they are _almost_ normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
 
 https://lh4.googleusercontent.com/-jMrRjLRQiHA/UZIKiDgGECI/AAAAAAAAB3Y/YUzHZlgVFTY/w480-h282-no/typeclasses_overview.png
 
