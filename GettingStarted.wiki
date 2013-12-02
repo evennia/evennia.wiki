@@ -120,20 +120,24 @@ Finally, enter the following command in a terminal or shell to create the databa
 {{{
  python manage.py syncdb
 }}}
-You should be asked for a superuser username, email, and password. Make *sure* you create a superuser here when asked, this becomes your login name for the superuser account `#1` in game. After this you will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
+You will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
 
 Next you migrate the database to the current revision:
 {{{
  python manage.py migrate
 }}}
-This can take a while. When we make changes to the database schema in the future (we announce this on the hopepage) you just need to re-run this command to have your existing database converted for you.
+This can take a while. When we make changes to the database schema in the future (we announce this on the homepage) you just need to re-run this command to have your existing database converted for you.
 
 == Step 3: Starting and Stopping the Server ==
 To start the server, make sure you're in the `evennia/game` directory and execute `evennia.py` like this:
 {{{
  python evennia.py -i start
 }}}
-This starts the server and portal. The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. 
+(The `-i` flag means that the server starts in _interactive mode_, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file.)
+
+You should be asked to create a superuser. Make *sure* you create a superuser here when asked, this becomes your login name for the superuser (owner) account in game. It will ask for email address and password. The email address does not have to be an existing one.
+
+After entering the superuser information, the server and portal will start for the first time. Evennia will quickly run some first-time configurations, restart once and then be running.   
 
 To stop Evennia, do:
 {{{
