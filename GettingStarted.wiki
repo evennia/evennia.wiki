@@ -11,7 +11,7 @@ _Note: You don't need to make anything visible to the 'net in order to run and t
 == Quick start ==
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
- # _Get the pre-requisites (Python, Django, Twisted and Mercurial)_.
+ # _Get the pre-requisites (Python, Django, Twisted, South and Mercurial)_.
  # _Start a command terminal/dos prompt and change directory to where you want to have your 'evennia' folder appear_.
  # `hg clone https://code.google.com/p/evennia/ evennia`
  # _Change directory to evennia/game_.
