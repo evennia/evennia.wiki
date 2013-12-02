@@ -2,7 +2,7 @@
 
 = Evennia Quirks = 
 
-This is a list of various problems or stumbling blocks that people often ask about or report when using (or trying to use) Evennia. These are common stumbling blocks, non-intuitive behaviour and common newbie mistakes when working with Evennia. They are not bugs.
+This is a list of various problems or stumbling blocks that people often ask about or report when using (or trying to use) Evennia. These are common stumbling blocks, non-intuitive behaviour and common newbie mistakes when working with Evennia. They are not Evennia bugs.
 
 Actual Evennia bugs should be reported in [https://code.google.com/p/evennia/issues/list Issues].
 
@@ -49,12 +49,4 @@ Since focus has been on getting the underlying python core to work efficiently, 
 
 = Known upstream bugs = 
 
-These are known bugs in in the libraries Evennia uses, i.e. things out of our control. 
-
-== Error during manage.py syncdb ==
-
-This error can be seen using Django 1.4 without a _locale_ set. It causes a traceback during the `manage.py syncdb` phase, just when trying to create the superuser.
-{{{
-TypeError: decode() argument 1 must be string, not None
-}}}
-This opaque error means no locale could be found. Not properly handling this is a bug in Django 1.4 reported [https://code.djangoproject.com/ticket/16017 here]. You resolve it by setting your locale (this is a good thing to have in any case). See the comments to that bug report for how to do this.
+There are no known upstream bugs at this time.
