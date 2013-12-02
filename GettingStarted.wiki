@@ -75,9 +75,9 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 *Windows* users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start _All Programs -> Accessories -> command prompt_ and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/ here].
 
-Windows users may want to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows - that platform defaults to missing many of the sane developer tools that Linux users take for granted. 
+Windows users may want to install [http://www.activestate.com/activepython/downloads ActivePython]  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [http://docs.activestate.com/activepython/2.6/pypm.html pypm] in the same manner as `easy_install`/`pip` above.  This _greatly_ simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
-After installing !ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line: 
+After installing !ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line. Then write: 
 {{{
  pypm install Django Twisted PIL Mercurial South
 }}}
