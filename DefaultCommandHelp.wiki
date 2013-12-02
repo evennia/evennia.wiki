@@ -298,8 +298,8 @@ how commands work can be found in the [Commands Command] documentation.
               removing any changes that might have been made to the original
               since it was first created.
 
-    Create one or more copies of an object. If you don't supply any targets, one exact copy
-    of the original object will be created with the name *_copy.
+    Create one or more copies of an object. If you don't supply any targets,
+    one exact copt of the original object will be created with the name *_copy.
     
 }}}
 === @cpattr ===
@@ -326,8 +326,8 @@ how commands work can be found in the [Commands Command] documentation.
       copies the coolness attribute (defined on yourself), to attributes
       on Anna and Tom.
 
-    Copy the attribute one object to one or more attributes on another object. If
-    you don't supply a source object, yourself is used.
+    Copy the attribute one object to one or more attributes on another object.
+    If you don't supply a source object, yourself is used.
     
 }}}
 === @create ===
@@ -343,8 +343,9 @@ how commands work can be found in the [Commands Command] documentation.
       @create[/drop] objname[;alias;alias...][:typeclass], objname...
 
     switch:
-       drop - automatically drop the new object into your current location (this is not echoed)
-              this also sets the new object's home to the current location rather than to you.
+       drop - automatically drop the new object into your current
+              location (this is not echoed). This also sets the new
+              object's home to the current location rather than to you.
 
     Creates one or more new objects. If typeclass is given, the object
     is created as a child of this typeclass. The typeclass script is
@@ -388,8 +389,8 @@ how commands work can be found in the [Commands Command] documentation.
        @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
 
     switches:
-       override - The @destroy command will usually avoid accidentally destroying
-                  player objects. This switch overrides this safety.
+       override - The @destroy command will usually avoid accidentally
+                  destroying player objects. This switch overrides this safety.
     examples:
        @destroy house, roof, door, 44-78
        @destroy 5-10, flower, 45
@@ -420,9 +421,11 @@ how commands work can be found in the [Commands Command] documentation.
        @dig house:myrooms.MyHouseTypeclass
        @dig sheer cliff;cliff;sheer = climb up, climb down
 
-    This command is a convenient way to build rooms quickly; it creates the new room and you can optionally
-    set up exits back and forth between your current room and the new one. You can add as many aliases as you
-    like to the name of the room and the exits in question; an example would be 'north;no;n'.
+    This command is a convenient way to build rooms quickly; it creates the
+    new room and you can optionally set up exits back and forth between your
+    current room and the new one. You can add as many aliases as you
+    like to the name of the room and the exits in question; an example
+    would be 'north;no;n'.
     
 }}}
 === @examine ===
@@ -493,7 +496,8 @@ how commands work can be found in the [Commands Command] documentation.
     Searches the database for an object of a particular name or dbref.
     Use *playername to search for a player. The switches allows for
     limiting object matches to certain game entities. Dbrefmin and dbrefmax
-    limits matches to within the given dbrefs, or above/below if only one is given.
+    limits matches to within the given dbrefs, or above/below if only
+    one is given.
     
 }}}
 === @help ===
@@ -523,9 +527,9 @@ how commands work can be found in the [Commands Command] documentation.
       @sethelp/append pickpocketing, ,attr(is_thief) = This steals ...
 
     This command manipulates the help database. A help entry can be created,
-    appended/merged to and deleted. If you don't assign a category, the "General"
-    category will be used. If no lockstring is specified, default is to let everyone read
-    the help file.
+    appended/merged to and deleted. If you don't assign a category, the
+    "General" category will be used. If no lockstring is specified, default
+    is to let everyone read the help file.
 
     
 }}}
@@ -570,8 +574,9 @@ how commands work can be found in the [Commands Command] documentation.
     If <object> is an exit, set its destination to <target>. Two-way operation
     instead sets the destination to the *locations* of the respective given
     arguments.
-    The second form (a lone =) sets the destination to None (same as the @unlink command)
-    and the third form (without =) just shows the currently set destination.
+    The second form (a lone =) sets the destination to None (same as
+    the @unlink command) and the third form (without =) just shows the
+    currently set destination.
     
 }}}
 === @lock ===
@@ -629,8 +634,8 @@ how commands work can be found in the [Commands Command] documentation.
     Switches:
       copy - Don't delete the original after moving.
 
-    Move an attribute from one object to one or more attributes on another object. If
-    you don't supply a source object, yourself is used.
+    Move an attribute from one object to one or more attributes on another
+    object. If you don't supply a source object, yourself is used.
     
 }}}
 === @name ===
@@ -688,9 +693,10 @@ how commands work can be found in the [Commands Command] documentation.
     If no script path/key is given, lists all scripts active on the given
     object.
     Script path can be given from the base location for scripts as given in
-    settings. If adding a new script, it will be started automatically (no /start
-    switch is needed). Using the /start or /stop switches on an object without
-    specifying a script key/path will start/stop ALL scripts on the object.
+    settings. If adding a new script, it will be started automatically
+    (no /start switch is needed). Using the /start or /stop switches on an
+    object without specifying a script key/path will start/stop ALL scripts on
+    the object.
     
 }}}
 === @set ===
@@ -717,13 +723,39 @@ how commands work can be found in the [Commands Command] documentation.
     numbers. You can however also set Python primities such as lists,
     dictionaries and tuples on objects (this might be important for
     the functionality of certain custom objects).  This is indicated
-    by you starting your value with one of {c'{n, {c"{n, {c({n, {c[{n  or {c{ {n.
+    by you starting your value with one of {c'{n, {c"{n, {c({n, {c[{n
+    or {c{ {n.
     Note that you should leave a space after starting a dictionary ('{ ')
     so as to not confuse the dictionary start with a colour code like \{g.
     Remember that if you use Python primitives like this, you must
     write proper Python syntax too - notably you must include quotes
     around your strings or you will get an error.
 
+    
+}}}
+=== @tag ===
+ * `key` = `@tag`
+ * `aliases` = `<None>`
+ * [Locks locks] = `cmd:perm(tag) or perm(Builders)`
+ * [HelpSystem help_category] = `Building`
+ * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
+{{{
+    handles tagging
+
+    Usage:
+      @tag[/del] <obj> [= <tag>[:<category>]]
+      @tag/search <tag>
+
+    Switches:
+      search - return all objects
+      del - remove the given tag. If no tag is specified,
+            clear all tags.
+
+    Manipulates and lists tags on objects. Tags allow for quick
+    grouping of and searching for objects.  If only <obj> is given,
+    list all tags on the object.  If /search is used, list objects
+    with the given tag.
+    The category can be used for grouping tags themselves.
     
 }}}
 === @tel ===
@@ -966,22 +998,22 @@ how commands work can be found in the [Commands Command] documentation.
       @clist
       comlist
 
-    Lists all channels available to you, wether you listen to them or not.
-    Use 'comlist" to only view your current channel subscriptions.
+    Lists all channels available to you, whether you listen to them or not.
+    Use 'comlist' to only view your current channel subscriptions.
     Use addcom/delcom to join and leave channels
     
 }}}
-=== @cset (Player command) ===
- * `key` = `@cset`
- * `aliases` = `@cclock`
+=== @clock (Player command) ===
+ * `key` = `@clock`
+ * `aliases` = `<None>`
  * [Locks locks] = `cmd:not pperm(channel_banned)`
  * [HelpSystem help_category] = `Comms`
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
-    @cset - changes channel access restrictions
+    @clock - changes channel access restrictions
 
     Usage:
-      @cset <channel> [= <lockstring>]
+      @clock <channel> [= <lockstring>]
 
     Changes the lock access restrictions of a channel. If no
     lockstring was given, view the current lock definitions.
@@ -1066,18 +1098,20 @@ how commands work can be found in the [Commands Command] documentation.
       @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
 
     Switches:
-      /disconnect - this will delete the bot and remove the irc connection to the channel.
+      /disconnect - this will delete the bot and remove the irc connection
+                    to the channel.
       /remove     -                                 "
       /list       - show all irc<->evennia mappings
 
     Example:
       @irc2chan myircchan = irc.dalnet.net 6667 myevennia-channel evennia-bot
 
-    This creates an IRC bot that connects to a given IRC network and channel. It will
-    relay everything said in the evennia channel to the IRC channel and vice versa. The
-    bot will automatically connect at server start, so this comman need only be given once.
-    The /disconnect switch will permanently delete the bot. To only temporarily deactivate it,
-    use the @services command instead.
+    This creates an IRC bot that connects to a given IRC network and channel.
+    It will relay everything said in the evennia channel to the IRC channel and
+    vice versa. The bot will automatically connect at server start, so this
+    comman need only be given once. The /disconnect switch will permanently
+    delete the bot. To only temporarily deactivate it, use the  {w@services{n
+    command instead.
     
 }}}
 === @rss2chan (Player command) ===
@@ -1093,19 +1127,21 @@ how commands work can be found in the [Commands Command] documentation.
       @rss2chan[/switches] <evennia_channel> = <rss_url>
 
     Switches:
-      /disconnect - this will stop the feed and remove the connection to the channel.
+      /disconnect - this will stop the feed and remove the connection to the
+                    channel.
       /remove     -                                 "
       /list       - show all rss->evennia mappings
 
     Example:
       @rss2chan rsschan = http://code.google.com/feeds/p/evennia/updates/basic
 
-    This creates an RSS reader  that connects to a given RSS feed url. Updates will be
-    echoed as a title and news link to the given channel. The rate of updating is set
-    with the RSS_UPDATE_INTERVAL variable in settings (default is every 10 minutes).
+    This creates an RSS reader  that connects to a given RSS feed url. Updates
+    will be echoed as a title and news link to the given channel. The rate of
+    updating is set with the RSS_UPDATE_INTERVAL variable in settings (default
+    is every 10 minutes).
 
-    When disconnecting you need to supply both the channel and url again so as to identify
-    the connection uniquely.
+    When disconnecting you need to supply both the channel and url again so as
+    to identify the connection uniquely.
     
 }}}
 === addcom (Player command) ===
@@ -1233,10 +1269,10 @@ how commands work can be found in the [Commands Command] documentation.
     Usage:
       @color ansi|xterm256
 
-    Print a color map along with in-mud color codes, while testing what is supported in your client.
-    Choices are 16-color ansi (supported in most muds) or the 256-color xterm256 standard.
-    No checking is done to determine your client supports color - if not you will
-    see rubbish appear.
+    Print a color map along with in-mud color codes, while testing what is
+    supported in your client. Choices are 16-color ansi (supported in most
+    muds) or the 256-color xterm256 standard. No checking is done to determine
+    your client supports color - if not you will see rubbish appear.
     
 }}}
 === @encoding (Player command) ===
@@ -1255,14 +1291,16 @@ how commands work can be found in the [Commands Command] documentation.
       clear - clear your custom encoding
 
 
-    This sets the text encoding for communicating with Evennia. This is mostly an issue only if
-    you want to use non-ASCII characters (i.e. letters/symbols not found in English). If you see
-    that your characters look strange (or you get encoding errors), you should use this command
-    to set the server encoding to be the same used in your client program.
+    This sets the text encoding for communicating with Evennia. This is mostly
+    an issue only if you want to use non-ASCII characters (i.e. letters/symbols
+    not found in English). If you see that your characters look strange (or you
+    get encoding errors), you should use this command to set the server
+    encoding to be the same used in your client program.
 
     Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
 
-    If you don't submit an encoding, the current encoding will be displayed instead.
+    If you don't submit an encoding, the current encoding will be displayed
+    instead.
   
 }}}
 === @ic (Player command) ===
@@ -1323,7 +1361,7 @@ how commands work can be found in the [Commands Command] documentation.
 === @players ===
  * `key` = `@players`
  * `aliases` = `@listplayers`
- * [Locks locks] = `cmd:perm(listplayers) or perm(Admins)`
+ * [Locks locks] = `cmd:perm(listplayers) or perm(Wizards)`
  * [HelpSystem help_category] = `General`
  * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
 {{{
@@ -1376,22 +1414,6 @@ how commands work can be found in the [Commands Command] documentation.
 
     Gracefully disconnect your current session from the
     game. Use the /all switch to disconnect from all sessions.
-    
-}}}
-=== @sessions (Player command) ===
- * `key` = `@sessions`
- * `aliases` = `<None>`
- * [Locks locks] = `cmd:all()`
- * [HelpSystem help_category] = `General`
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
-{{{
-    check connected session(s)
-
-    Usage:
-      @sessions
-
-    Lists the sessions currently connected to your account.
-
     
 }}}
 === access ===
@@ -1865,7 +1887,8 @@ how commands work can be found in the [Commands Command] documentation.
     Service management system. Allows for the listing,
     starting, and stopping of services. If no switches
     are given, services will be listed. Note that to operate on the
-    service you have to supply the full (green or red) name as given in the list.
+    service you have to supply the full (green or red) name as given
+    in the list.
     
 }}}
 === @shutdown (Player command) ===
