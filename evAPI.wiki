@@ -12,11 +12,15 @@ Evennia's `ev` API (Application Programming Interface) tries to help with this. 
 
 To check out evennia interactively, it's recommended you use a more advanced Python interpreter, like [http://ipython.org/ ipython]. With ipython you can easily read module headers and help texts as well as list possible completions. 
 
-Start a python interactive shell, then get `ev`:
+A good way to directly get an Evennia-configured shell (it will use ipython if you have it properly installed) is to start it from `game/` like so:
+{{{
+ python manage.py shell
+}}}
+This will set up all environment variables etc needed by Evennia and Django (see also [http://code.google.com/p/evennia/wiki/ExecutePythonCode#Running_a_Python_Parser_outside_the_game this page]). From inside this python shell, get the `ev` module:
 {{{
  import ev
 }}}
-In ipython we can now do for example `ev?` to read the API's help text. Using eg. `ev.Object?` will read the documentation for the `Object` typeclass. Use `??` to see source code. Tab on `ev.` to see what `ev` contains. 
+If you use ipython we can now enter for example `ev?` to read the API's help text. Using e.g. `ev.Object?` will read the documentation for the `Object` typeclass. Try `ev.default_cmds.CmdLook??` to see the source code for the default `look` command. You can also just start writing `ev.` and hit `<tab>` to see what `ev` contains. Tab completion is very useful to explore the codebase. 
 
 == Some highlights ==
 
