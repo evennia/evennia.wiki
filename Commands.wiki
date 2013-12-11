@@ -56,7 +56,7 @@ Let's say player _Bob_ with a character _!BigGuy_ enters the command _look at sw
 === Defining your own command classes ===
 
 Beyond the properties Evennia always assigns to the command at runtime (listed above), your job is to define the following class properties: 
- * `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique. A key can consist of more than one word, like "press button" or "pull left lever".  
+ * `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique. A key can consist of more than one word, like "press button" or "pull left lever". Note that _both_ `key` and `aliases` below determine the identity of a command. So two commands are considered if either matches. This is important for merging cmdsets described below.
  * `aliases` (optional list) - a list of alternate names for the command (`["l", "glance", "see"]`). Same name rules as for `key` applies. 
  * `locks` (string) - a [Locks lock definition], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't put a lock string, this will be assigned for you). 
  * `help_category` (optional string) - setting this helps to structure the auto-help into categories. If none is set, this will be set to _General_. 
@@ -238,7 +238,7 @@ To understand how sets merge, we need to define a little lingo. Let's call the f
 
 We let the *A* set have higher priority than *B*. A priority is simply an integer number. Default is 0, Evennia's in-built high-prio commands (intended to overrule others) have values of 9 or 10.
 
-Both sets contain a number of commands named by numbers, like `A1, A2` for set *A* and `B1, B2, B3, B4` for *B*. So for that example both sets contain commands with the same keys 1 and 2, whereas commands 3 and 4 are unique to *B*. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type *A* has, and which relative priorities the two sets have. By convention, we read this statement as "New command set *A* is merged onto the old command set *B* to form *?*".
+Both sets contain a number of commands identified by numbers, like `A1, A2` for set *A* and `B1, B2, B3, B4` for *B*. So for that example both sets contain commands with the same keys (or aliases) 1 and 2, whereas commands 3 and 4 are unique to *B*. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type *A* has, and which relative priorities the two sets have. By convention, we read this statement as "New command set *A* is merged onto the old command set *B* to form *?*".
 
 Below are the available merge types and how they work. Names are partly borrowed from [http://en.wikipedia.org/wiki/Set_theory Set theory].
 
@@ -286,6 +286,8 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand2())
         self.add(mycommands.MyCommand3())       
 }}}
+
+It is very important to remember that two commands are compared _both_ by their `key` properties _and_ by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the same. This can be confusing if you are not aware of it. 
 
 == System commands ==
 
