@@ -158,13 +158,12 @@ the respective entity, in the hook method `basetype_setup()` (which you usually 
 
 = Permissions =
 
-A _permission_ is simply a list of text strings stored  on the property `permissions` on `Objects` and `Players`. Permissions can be used as a convenient way to structure access levels and hierarchies. It
+A _permission_ is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Players`. Permissions can be used as a convenient way to structure access levels and hierarchies. It
 is set by the `@perm` command. 
 {{{
- @perm *Tommy = Builders
+ @perm red_key = unlocks_red_doors
 }}}
-
-Note the use of the asterisk `*` above. For the `@perm` command it means assigning to the [Players Player] Tommy instead of any [Objects Character] that also happens to be named Tommy. Putting permissions on the Player guarantees that they are kept regardless of which Character they are currently puppeting.
+Assuming you have a lock elsewhere, which checks for a permission of "unlocks_red_doors", this key object will open it. 
 
 All new players are given a default set of permissions defined by `settings.PERMISSION_PLAYER_DEFAULT`.
 
@@ -182,6 +181,15 @@ permission in the hierarchy will _also_ grant access to those with _higher_ hier
 the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below
 "Wizards". 
 When doing an access check from an [Objects Object] or Character, the `perm()` lock function will always first use the permissions of any Player connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Player permission will always be used (this stops a Player from escalating their permission by puppeting a high-level Character). If the permission looked for is not in the hierarchy, an exact match is required, first on the Player and if not found there (or if no Player is connected), then on the Object itself. 
+
+Here is how you use `@perm` to give a player more permissions: 
+{{{
+ @perm/player Tommy = Builders
+ @perm/player/del Tommy = Builders # remove it again
+}}}
+Note the use of the `/player` switch. It means you assign the permission to the [Players Player] Tommy instead of any [Objects Character] that also happens to be named "Tommy". 
+
+Putting permissions on the Player guarantees that they are kept regardless of which Character they are currently puppeting. But is especially important when assigning permissions from the _hierarchy tree_ - as mentioned above, a Player's permissions will overrule that of its character. So to be sure to avoid confusion you should generally put hierarchy permissions on the Player, not on their Characters (but see also [Locks#Quelling quelling]).
 
 Below is an example of an object without any connected player
 {{{
