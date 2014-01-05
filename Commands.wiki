@@ -2,6 +2,8 @@
 
 =Commands=
 
+Commands are intimately linked to [CmdSets] and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 
+
 <wiki:toc max_depth="3" />
 
 The basic way for users to communicate with the game is through
