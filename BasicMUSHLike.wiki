@@ -6,14 +6,14 @@ _OBS: This tutorial is work in progress._
 
 <wiki:toc max_depth="3" />
 
-This is a short tutorial on how to accomplish the basics for building something MUSH-like in Evennia. It is not a complete step-by-step tutorial but rather points to the concepts you need to know. It will hopefully give an idea as to where to start. 
+This is a not-so short tutorial on how to accomplish the basics for building something MUSH-like in Evennia. It will step-by-step go through how to accomplish various basic game functionality. It will hopefully give an idea as to how to start. 
 
-The result will be a minimalistic  MUSH-like (semi-freeform) game with the following cut-down features (this was taken from a feature request of a new MUSH user). A Character (or an NPC) in that system should:  
+The result will be a minimalistic  MUSH-like (semi-freeform) game with the following cut-down features (this was taken from a feature request from a new MUSH user). A Character (or an NPC) in this system should:  
  * Have a “Power” score from 1 to 10 that measures how strong they are. (stand-in for the stat system)
  * Have a command (e.g. +setpower 4) that sets their power. (stand-in for character generation code)
  * Have a command (e.g. +attack) that lets them roll their power and produce a Combat Score between 1 and 10*Power, displaying the result and editing their object to record this number. (stand-in for +actions in the command code) 
  * Have a command that displays everyone in the room and what their most recent Combat Score roll was. (stand-in for the combat code)
-  * Have a command (e.g. +createNPC Jenkins) that creates an NPC that has the +setpower and related abilities, and can also be commanded with +npc/cmd (name)=(command) (stand-in for the NPC code)
+ * Have a command (e.g. +createNPC Jenkins) that creates an NPC that has the +setpower and related abilities, and can also be commanded with +npc/cmd (name)=(command) (stand-in for the NPC code)
 
 In this tutorial we will assume you are starting from an empty database without any previous modifications. 
 
@@ -298,3 +298,129 @@ There are a few ways to define the NPC class. We could in theory create a custom
 
 At the end of `mushcommands.py`, create our new command:
 {{{
+import ev
+
+class CmdCreateNPC(Command)
+    """
+    create a new npc
+
+    Usage:
+      +createNPC <name>
+
+    Creates a new, named NPC. The NPC will start with a Power of 1.
+    """ 
+    key = "+createnpc"
+    aliases = ["+createNPC"]
+    locks = "call:not perm(nonpcs)"
+
+    def func(self):
+        "creates the object and names it"
+        caller = self.caller
+        if not self.args:
+            caller.msg("Usage: +createNPC <name>")
+            return
+        if not caller.location:
+            # may not create npc when OOC
+            caller.msg("You must have a location to create an npc.")
+            return
+        # make name always start with capital letter
+        name = self.args.capitalize()
+        # create npc in caller's location
+        npc = ev.create_object("game.gamesrc.objects.character.Character", 
+                               key=name, 
+                               location=caller.location,
+                               locks="edit:id(%i) and perm(Builders)" % caller.id)
+        # announce 
+        message = "%s created the NPC '%s'."
+        caller.msg(message % (You, name)) 
+        caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
+}}}
+Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone _not_ having the `nonpcs` "[Locks#Permissions permission]" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
+
+We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher).
+
+Note that we just give the object default permissions (by not specifying the `permissions` keyword to the `create_object()` call). In some games one might want to give the NPC the same permissions as the Character creating them, this might be a security risk though.
+
+Add this command to your default cmdset the same way you did the `+attack` command earlier. `@reload` and it will be available to test. 
+
+=== Editing the NPC with +editNPC === 
+
+Since we re-used our custom character typeclass, our new NPC already has a _Power_ value - it defaults to 1. How do we change this? 
+
+There are a few ways we can do this. The easiest is to remember that the `power` attribute is just as simple [Attributes Attribute] stored on the NPC object. So as a Builder or Admin we could set this right away with the default `@set` command: 
+{{{
+ @set mynpc/power = 6
+}}}
+The `@set` command is too general though, and only available to staff. We will add a custom command for this. We could in principle re-work our old `+setpower` command, but let's try something more useful - a `+editNPC` command. 
+
+Again, in your `mushcommands.py` file, add the following to the end: 
+{{{
+class CmdEditNPC(Command):
+    """
+    edit an existing NPC
+
+    Usage: 
+      +editnpc <name>[/<property> [= value]]
+     
+    Examples:
+      +editnpc mynpc/power = 5
+      +editnpc mynpc/name = Conan
+      +editnpc mynpc/power    - displays power value
+      +editnpc mynpc          - shows all editable properties and values
+
+    This command edits an existing NPC. You must have permission to edit the NPC to use this.
+    """
+    key = "+editnpc"
+    aliases = ["+editNPC"]
+    locks = "cmd:not perm(nonpcs)"
+
+    def parse(self):
+        "We need to do some parsing here"
+        args = self.args
+        propname, propval = None, None
+        if "=" in args: 
+            args, propval = [part.strip() for part in args.rsplit("=", 1)]     
+        if "/" in args:
+            args, propname = [part.strip() for part in args.rsplit("/", 1)]
+        # store, so we can access it below in func()
+        self.name = args
+        self.propname = propname
+        # a propval without a propname is meaningless
+        self.propval = propval if propname else None
+
+    def func(self):
+        "do the editing"
+
+        allowed_propnames = ("name", "power")
+ 
+        caller = self.caller
+        if not self.args or not self.name:
+            caller.msg("Usage: +editnpc name[/propname][=propval]")            
+            return
+        npc = caller.search(self.name)
+        if not npc:
+            return 
+        if not npc.access(caller, "edit"):
+            caller.msg("You cannot change this NPC.")
+            return         
+        if not self.propname:
+            # this means we just list the values
+            output = "Properties of %s:" % npc.key
+            for propname in allowed_propnames: 
+                propvalue = npc.attributes.get(propname, default="N/A")
+                output += "\n %s = %s" % (propname, propvalue)
+            caller.msg(output)
+        elif self.propname not in allowed_propnames: 
+            caller.msg("You may only change %s." % ", ".join(allowed_propnames))
+        elif self.propval:
+            # assigning a new propvalue
+            npc.attributes.add(self.propname, self.propval) 
+            caller.msg("Set %s's property '%s' to %s" % (npc.key, self.propname, self.propval)
+        else:
+            # propname set, but not propval - show current value
+            caller.msg("%s has property %s = %s" % (npc.key, self.propname, 
+                                                    npc.attributes.get(propname, default="N/A"))
+}}}
+This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
+
+Add this to the default command set like before and you should be able to try it out. 
