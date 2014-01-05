@@ -23,6 +23,7 @@ Before starting to code your own game we recommend you read the [GamePlanning Pl
  * [CommandCooldown Hints: Implementing cooldowns for commands]
  * [CommandDuration Hints: Designing commands that take time to finish]
  * [TickerScripts Hints: Ticker Scripts]
+ * [BasicMUSHLike A starter for a simple MUSH-like system]
 
 == Examples ==
 See also `evennia/contrib/` and the example directories under `game/gamesrc/`.
