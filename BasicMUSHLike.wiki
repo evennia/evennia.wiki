@@ -6,7 +6,7 @@ _OBS: This tutorial is work in progress._
 
 <wiki:toc max_depth="3" />
 
-This is a not-so short tutorial on how to accomplish the basics for building something MUSH-like in Evennia. It will step-by-step go through how to accomplish various basic game functionality. It will hopefully give an idea as to how to start. 
+This is a not-so short tutorial on how to accomplish the basics for building something MUSH-like in Evennia. It will step-by-step go through how to accomplish various basic game functionality and you will end up with a small but functioning game. It will hopefully give an idea as to how to start. 
 
 The result will be a minimalistic  MUSH-like (semi-freeform) game with the following cut-down features (this was taken from a feature request from a new MUSH user). A Character (or an NPC) in this system should:  
  * Have a “Power” score from 1 to 10 that measures how strong they are. (stand-in for the stat system)
@@ -424,3 +424,63 @@ class CmdEditNPC(Command):
 This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
 
 Add this to the default command set like before and you should be able to try it out. 
+
+=== Making the NPC do stuff - the +npc command ===
+
+Finally, we will make a command to order our NPC around. For now, we will limit this command to only be usable by those having the "edit" permission on the NPC. This can be changed if it's possible for anyone to use the NPC. 
+
+The NPC, through the use of the Character class has access to the full-fledged Character CmdSet. What it doesn't have access to are Session and Player-based cmdsets (which means, among other things that they cannot chat on channels, but they could do that if you just added those commands). 
+
+This makes the `+npc` command simple. Again, add to the end of your `mushcommands.py` module:  
+{{{
+class CmdNPC(Command):
+    """
+    controls an NPC
+
+    Usage: 
+        +npc <name> = <command>
+
+    This causes the npc to perform a command as itself. It will do so with its
+    own permissions and accesses. 
+    """
+    key = "+npc"
+    locks = "call:not perm(nonpcs)"
+
+    def parse(self):
+        "Simple split of the = sign"
+        name, cmdname = None, None
+        if "=" in self.args:
+            name, cmdname = [part.strip() for part in self.args.rsplit("=", 1)]
+        self.name, self.cmdname = name, cmdname
+
+    def func(self):
+        "Run the command"
+        caller = self.caller
+        if not self.cmdname:
+            caller.msg("Usage: +npc <name> = <command>")
+            return
+        npc = caller.search(self.name)   
+        if not npc:
+            return
+        if not npc.access(caller, "edit"):
+            caller.msg("You may not order this NPC to do anything.")
+            return
+        # send the command order
+        npc.execute_cmd(self.cmdname)
+        caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname)
+}}}
+Note that if you give an erroneous command, you will not see any error message, since that error will be returned to the npc object, not to you. If you want players to see this, you can give the caller's session ID to the `execute_cmd` call, like this:
+{{{
+ npc.execute_cmd(self.cmdname, sessid=self.caller.sessid)
+}}}
+Another thing to remember is however that this is a very simplistic way to control NPCs. Evennia supports full puppeting very easily. A Player (assuming the "puppet" permission was set correctly) could simply do `@ic mynpc` and be able to play the game "as" that NPC. This is in fact just what happens when a Player takes control of their normal Character as well. 
+
+== Concluding remarks ==
+
+This concludes this tutorial. You should have a basic skeleton of a game after finishing it. 
+
+From here on you could build a few more !ChargenRooms and link that to a bigger grid. The concept of room-based commands is useful to know. The `+setpower` command can either be built upon or accompanied by many more to get a more elaborate character generation.
+
+The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack´ could be made to target a specific player (or npc) and automatically compare the two's relevant attributes to determine a result.  
+
+If you got this far, congrats, hope it was useful. 
