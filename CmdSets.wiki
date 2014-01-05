@@ -119,7 +119,9 @@ commands only when the player is in combat. Or when being on a boat. Or when hav
 
 === Merge rules ===
 
-To understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where we assume *B* was already the active cmdset on `object` since earlier.
+Basic rule is that command sets are merged in _reverse priority order_. That is, lower-prio sets are merged first and higher prio set sare merged "on top" of them. Think of it like a layered cake with the highest priority on top. 
+
+To further understand how sets merge, we need to define a little lingo. Let's call the first command set *A* and the second *B*. We will merge *A* onto *B*, so in code terms the command would be `object.cdmset.add(A)`, where we assume *B* was already the active cmdset on `object` since earlier.
 
 We let the *A* set have higher priority than *B*. A priority is simply an integer number. Default is 0, Evennia's in-built high-prio commands (intended to overrule others) have values of 9 or 10.
 
@@ -151,7 +153,7 @@ A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
 Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:         
 
  * _duplicates_ (bool) - determines what happens when two sets of equal      priority merge. Default is that the new set in the merger  (i.e. *A* above) automatically takes precedence. But if _duplicates_ is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road,                      but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that                      more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to                     select which ball to kick ...  Allowing duplicates                      only makes sense for _Union_ and _Intersect_, the setting                     is ignored for the other mergetypes.   
- * _key_mergetypes_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply. Example: `{'Myevilcmdset','Replace'}` which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what _mergetype_ is set to.
+ * _key_mergetypes_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply. Example: `{'Myevilcmdset','Replace'}` which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what _mergetype_ is set to. It is however easy to be confused here. The `key_mergetypes` dictionary _can only work on the cmdset we merge onto_. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set at the time it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"} or similar. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B. Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately (but not affect other cmdsets with a prio like B).  
 
 More advanced cmdset example: 
 {{{
@@ -172,4 +174,4 @@ class MyCmdSet(CmdSet):
         self.add(mycommands.MyCommand3())       
 }}}
 
-It is very important to remember that two commands are compared _both_ by their `key` properties _and_ by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the same. This can be confusing if you are not aware of it. 
+It is very important to remember that two commands are compared _both_ by their `key` properties _and_ by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the same.
