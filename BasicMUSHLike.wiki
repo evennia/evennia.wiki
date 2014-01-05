@@ -1,6 +1,8 @@
 #summary A quick tutorial for former mush users
 
-= Evennia starter for MUSH people =
+= Simple MUSH-like game in Evennia =
+
+_OBS: This tutorial is work in progress._
 
 <wiki:toc max_depth="3" />
 
@@ -295,3 +297,4 @@ There are a few ways to define the NPC class. We could in theory create a custom
 === Creating an NPC with +createNPC ===
 
 At the end of `mushcommands.py`, create our new command:
+{{{
