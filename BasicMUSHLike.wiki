@@ -2,7 +2,7 @@
 
 = Simple MUSH-like game in Evennia =
 
-_OBS: This tutorial is still a work in progres.__
+_OBS: This tutorial is still a work in progress.__
 
 <wiki:toc max_depth="3" />
 
