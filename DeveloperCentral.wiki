@@ -18,7 +18,7 @@ This page serves as a central nexus for useful information regarding coding usin
  * [DirectoryOverview Directory Overview]
  * [PortalAndServer Portal and Server]
  * [Session]
- * [Commands Commands and Command Sets]
+ * [Commands] and [CmdSets Command Sets]
  * [Typeclasses Typeclass system]  
   * [Objects]
   * [Scripts]
