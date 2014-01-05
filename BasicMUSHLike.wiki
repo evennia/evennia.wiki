@@ -2,7 +2,7 @@
 
 = Simple MUSH-like game in Evennia =
 
-_OBS: This tutorial is work in progress._
+_OBS: This tutorial is still a work in progres.__
 
 <wiki:toc max_depth="3" />
 
@@ -19,7 +19,7 @@ In this tutorial we will assume you are starting from an empty database without 
 
 == Server Settings ==
 
-To emulate a MUSH, the default `MULTISESSION_MODE=0` is enough (one unique session per player/character). This is the default so you don't need to change anything. You will still be able to puppet/unpuppet that you have permission to, but there is no character selection out of the box in this mode.
+To emulate a MUSH, the default `MULTISESSION_MODE=0` is enough (one unique session per player/character). This is the default so you don't need to change anything. You will still be able to puppet/unpuppet objects you have permission to, but there is no character selection out of the box in this mode.
 
 You should be fine with the default SQLite3 database. 
 
@@ -27,7 +27,7 @@ You should be fine with the default SQLite3 database.
 
 First thing is to choose how our Character class works. We don't need to define a special NPC object -- an NPC is after all just a Character without a Player currently controlling them. 
 
-For the sake of this simple example, the default Character of Evennia is actually enough out of the box. We could just add that `Power` [Attribute] using a command later. Also the "combat score" could be added on the fly when needed. 
+For the first few commands in this simple example, the default Character of Evennia is actually enough out of the box. We could just add that `Power` [Attribute] using a command later. Also the "combat score" could be added on the fly when needed. 
 
 We will however go one step further here and introduce the concept of [Typeclasses] just to open the possibility for more advanced changes down the line (we will use it to modify `look` later). Using a Typeclass will also mean the Character will start with a default Power Attribute and Combat score from the start. A more advanced character generation system might want to adjust the default up/down rather than to set it as a single call. 
 
