@@ -61,7 +61,7 @@ Note that only _new_ characters will see your new Power attribute (since it's de
 
 == New Default Commands ==
 
-Essentially all other code will be in the form of [Commands]. 
+The bulk of code we'll create will be in the form of [Commands]. 
 
 First we need to tell Evennia that we want to use a custom default command set. This is outlined in detail in our [AddingCommandTutorial adding a new command tutorial]. The gist of it for our case is just this first section (you only need to do this once):  
  # Go to `game/gamesrc/commands`.
