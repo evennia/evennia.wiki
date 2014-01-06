@@ -479,8 +479,10 @@ Another thing to remember is however that this is a very simplistic way to contr
 
 == Concluding remarks ==
 
-This ends this tutorial. You should have a basic skeleton of a game after finishing it. 
+This ends this tutorial. It looks like a lot of text but the amount of code you have to write is actually relatively minor. You should have a basic skeleton of a game at this point. 
 
-From here on you could build a few more !ChargenRooms and link that to a bigger grid. The concept of room-based commands is useful to know. The `+setpower` command can either be built upon or accompanied by many more to get a more elaborate character generation.
+From here on you could build a few more !ChargenRooms and link that to a bigger grid. The `+setpower` command can either be built upon or accompanied by many more to get a more elaborate character generation.
 
 The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack´ could be made to target a specific player (or npc) and automatically compare the two's relevant attributes to determine a result.  
+
+To continue from here, see the [Tutorials other tutorials] as well as the [DeveloperCentral Developer Central].
