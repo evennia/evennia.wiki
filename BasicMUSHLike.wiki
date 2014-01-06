@@ -330,8 +330,6 @@ class CmdCreateNPC(Command)
                                key=name, 
                                location=caller.location,
                                locks="edit:id(%i) and perm(Builders)" % caller.id)
-        # add the character cmdset as the default set for the object
-        npc.cmdset.add_default("game.gamesrc.commands.cmdset.CharacterCmdSet")
         # announce 
         message = "%s created the NPC '%s'."
         caller.msg(message % (You, name)) 
@@ -431,7 +429,7 @@ Add this to the default command set like before and you should be able to try it
 
 Finally, we will make a command to order our NPC around. For now, we will limit this command to only be usable by those having the "edit" permission on the NPC. This can be changed if it's possible for anyone to use the NPC. 
 
-The NPC, since we added the default !CharacterCmdSet to it, has access to most commands a player does. What it doesn't have access to are Session and Player-based cmdsets (which means, among other things that they cannot chat on channels, but they could do that if you just added those commands). 
+The NPC, since it inherited our Character typeclass has access to most commands a player does. What it doesn't have access to are Session and Player-based cmdsets (which means, among other things that they cannot chat on channels, but they could do that if you just added those commands). 
 
 This makes the `+npc` command simple. Again, add to the end of your `mushcommands.py` module:  
 {{{
