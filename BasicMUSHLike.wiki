@@ -114,6 +114,7 @@ class CmdSetPower(Command)
     """
     
     key = "+setpower"
+    help_category = "mush"
 
     def func(self):
         "This performs the actual command"
@@ -133,6 +134,7 @@ class CmdSetPower(Command)
         self.caller.msg(power)
         self.caller.msg("Your Power was set to %i." % power)
 }}}
+This is a pretty straightforward command. We do some error checking, then set the power on ourself. We use a `help_category` of "mush" for all our commands, just so they are easy to find and separate in the help list.  
 
 Save the file. We will now add it to a new [CmdSets CmdSet] so it can be accessed (in a full chargen system you would of course have more than one command here).
 
@@ -213,6 +215,7 @@ class CmdAttack(Command):
 
     """
     key = "+attack"
+    help_category = "mush"
 
     def func(self):
         "Calculate the random score between 1-10*Power"
@@ -316,6 +319,7 @@ class CmdCreateNPC(Command)
     key = "+createnpc"
     aliases = ["+createNPC"]
     locks = "call:not perm(nonpcs)"
+    help_category = "mush" 
 
     def func(self):
         "creates the object and names it"
@@ -377,6 +381,7 @@ class CmdEditNPC(Command):
     key = "+editnpc"
     aliases = ["+editNPC"]
     locks = "cmd:not perm(nonpcs)"
+    help_category = "mush" 
 
     def parse(self):
         "We need to do some parsing here"
@@ -449,6 +454,7 @@ class CmdNPC(Command):
     """
     key = "+npc"
     locks = "call:not perm(nonpcs)"
+    help_category = "mush"
 
     def parse(self):
         "Simple split of the = sign"
