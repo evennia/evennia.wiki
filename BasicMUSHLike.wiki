@@ -341,7 +341,7 @@ class CmdCreateNPC(Command)
 }}}
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone _not_ having the `nonpcs` "[Locks#Permissions permission]" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
 
-We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher).
+We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher). See [Locks] for more information about the lock system.
 
 Note that we just give the object default permissions (by not specifying the `permissions` keyword to the `create_object()` call). In some games one might want to give the NPC the same permissions as the Character creating them, this might be a security risk though.
 
