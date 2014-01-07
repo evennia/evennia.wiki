@@ -10,7 +10,6 @@ More building details are found in the [BuilderDocs Builder Docs].
 
 == Coding basics == 
 More details about coding with Evennia is found in the [DeveloperCentral Developer Central]. You should in particular browse the [CodingIntroduction Evennia coding introduction] before continuing. 
- * [FirstStepsCoding First Steps Coding with Evennia] - this is partly duplicated in the following two tutorials using different words.
  * [AddingCommandTutorial Tutorial: Adding a new default command] 
  * [AddingObjectTypeclassTutorial Tutorial: Adding new Object typeclasses and defaults]
  * Some prefer to start from seeing a full-fledged example of a small game, to get a feel for how it all hangs together. If so, you could dive into [BasicMUSHLike making a simple MUSH-like game from scratch]. Note that this is a long tutorial that expects you to yourself read up on new concepts and features along the way.
