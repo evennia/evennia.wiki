@@ -129,7 +129,7 @@ class CmdTicker(ev.default_cmds.MuxCommand):
             return
         tickerkey = self.lhs
         # find script
-        script = ev.search_scripts(tickerkey)      
+        script = ev.search_script(tickerkey)      
         if not script:
             self.caller.msg("Ticker %s could not be found." % tickerkey)        
             return 
