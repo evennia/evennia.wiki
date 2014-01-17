@@ -17,7 +17,7 @@ First, identify to mercurial by creating a new file `.hgrc` in your home directo
 [ui]
 username = MyName <myemail@mail.com>
 }}}
-You can put a nickname here too if you want. This is just so the system knows how to credit new revisions.
+You can put a nickname here too if you want, but do use the format given, since it helps for maintaining consistency. This is just so the system knows how to credit new revisions.
 
 == Setting up ==
 
