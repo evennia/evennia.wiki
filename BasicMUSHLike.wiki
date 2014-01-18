@@ -307,7 +307,7 @@ At the end of `mushcommands.py`, create our new command:
 {{{
 import ev
 
-class CmdCreateNPC(Command)
+class CmdCreateNPC(Command):
     """
     create a new npc
 
