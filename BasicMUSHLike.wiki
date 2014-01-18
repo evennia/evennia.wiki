@@ -289,7 +289,7 @@ The line
 {{{
  users.append("{c%s{n" % key)
 }}} 
-line is what we want, it's responsible for showing character names speficifally (The `{c` and `{n` are just [Colours ANSI color markers] to make character names cyan). Change this line to
+is what we want, it's responsible for showing character names (The `{c` and `{n` are just [Colours ANSI color markers] to make the character names bright cyan). Change this line to
 {{{
  users.append("{c%s{n (cs:%i)" % (key, con.db.combat_score))
 }}}
