@@ -102,7 +102,7 @@ Add the following to the end of the `mushcommands.py` file:
 {{{
 # end of mushcommands.py
 
-class CmdSetPower(Command)
+class CmdSetPower(Command):
     """
     set the power of a character
 
