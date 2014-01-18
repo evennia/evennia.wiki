@@ -14,6 +14,10 @@ If you want to expand the web interface, copy the entire `src/web` folder over t
 
 If you find that `src` lacks some functionality you need, make an [https://code.google.com/p/evennia/issues/list Issue] of the type _Feature Request_. Or become a part of the Evennia development and submit your own additions to the core. 
 
+== Use @reload to see changes to your typeclasses == 
+
+New users tend to forget this step. When they edit source code (such as when tweaking typeclasses and commands or adding new commands to command sets) you need to either use the in-game `@reload` command or, from the command line do `python evennia.py reload` before you see your changes. Reloading the server is a safe and usually quick operation which will not disconnect any players.
+
 == Create typeclassed object by calling the typeclass ==
 
 Alas, you cannot create a new Typeclass by just initializing the classname. So `obj = Object()` won't do what you want. Whereas Evennia's Typeclasses behave _pretty much_ like normal Python classes, this is one of the situations where they don't. You need to use Evennia's create functions to add new objects. So use e.g. `ev.create_object()`, `ev.create_script()` etc. (these are defined in `src/utils/create.py`). This will set up the Typeclass database connection behind the scenes. 
