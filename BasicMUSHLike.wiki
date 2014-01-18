@@ -171,7 +171,7 @@ class ChargenRoom(Room):
     """
     def at_object_creation(self):
         "this is called only at first creation"
-        self.cmdset.add(ChargenCmdset)
+        self.cmdset.add(ChargenCmdset, permanent=True)
 }}}
 Note how new rooms created with this typeclass will always start with the !ChargenCmdset on themselves. For more information about [CmdSets] and [Commands], see the respective links. 
 
