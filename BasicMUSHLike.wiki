@@ -424,7 +424,7 @@ class CmdEditNPC(Command):
         elif self.propval:
             # assigning a new propvalue
             npc.attributes.add(self.propname, self.propval) 
-            caller.msg("Set %s's property '%s' to %s" % (npc.key, self.propname, self.propval)
+            caller.msg("Set %s's property '%s' to %s" % (npc.key, self.propname, self.propval))
         else:
             # propname set, but not propval - show current value
             caller.msg("%s has property %s = %s" % (npc.key, self.propname, 
