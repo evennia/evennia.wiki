@@ -79,7 +79,7 @@ Evennia will henceforth look to this module's `CharacterCmdSet` class for is cha
 
 We assume in this example that Players first connect into a "character generation area". Evennia also supports full OOC menu-driven character generation, but for this example, a simple start room is enough. When in this room (or rooms) we allow character generation commands. In fact - character generation commands will _only_ be available in such rooms. 
 
-Note that this again is made so as to be easy to expand to a full-fledged game. With our simple example, we could simply set an `is_in_chargen` flag on the player and have the `+setpower` command check it. Using this method will make it easy to add more functionality later. 
+Note that this again is made so as to be easy to expand to a full-fledged game. With our simple example, we could simply set an `is_in_chargen` flag on the player and have the `+setpower` command check it. Using this method however will make it easy to add more functionality later. 
 
 What we need are the following:
  * One character generation [Commands Command] to set the "Power" on the Character
@@ -173,7 +173,7 @@ class ChargenRoom(Room):
         "this is called only at first creation"
         self.cmdset.add(ChargenCmdset, permanent=True)
 }}}
-Note how new rooms created with this typeclass will always start with the !ChargenCmdset on themselves. For more information about [CmdSets] and [Commands], see the respective links. 
+Note how new rooms created with this typeclass will always start with the !ChargenCmdset on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [CmdSets] and [Commands], see the respective links. 
 
 === Testing chargen ===
 
@@ -181,7 +181,7 @@ We can't test things unless we have some chargen areas to test. Log into the gam
 {{{
  @dig chargen:room.ChargenRoom = chargen,finish
 }}}
-This will create a new room of type !ChargenRoom and open an exit `chargen` to it and an exit back here named `finish`. If you see errors here, you must fix them in your code. `@reload` between fixes. Don't continue until the creation seems to have worked okay. 
+This will create a new room of type !ChargenRoom and open an exit `chargen` to it and an exit back here named `finish`. If you see errors at this stage, you must fix them in your code. `@reload` between fixes. Don't continue until the creation seems to have worked okay. 
 {{{
  chargen
 }}}
@@ -246,7 +246,7 @@ Scroll down to the `CharacterCmdSet` class and at the correct place add this lin
 }}}
 `@reload` Evennia and the `+attack` command should be available to you. Run it and use e.g. `@ex` to make sure the `combat_score` attribute is saved correctly. 
 
-=== Have look show combat scores ===
+=== Have "look" show combat scores ===
 
 Next we want to display all `combat_score`s in the current room. To do this we want our normal `look` to show them, like this: 
 {{{
