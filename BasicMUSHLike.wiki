@@ -477,7 +477,7 @@ class CmdNPC(Command):
             return
         # send the command order
         npc.execute_cmd(self.cmdname)
-        caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname)
+        caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname))
 }}}
 Note that if you give an erroneous command, you will not see any error message, since that error will be returned to the npc object, not to you. If you want players to see this, you can give the caller's session ID to the `execute_cmd` call, like this:
 {{{
