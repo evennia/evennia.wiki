@@ -59,7 +59,7 @@ class Character(DefaultCharacter):
 
 Note that only _new_ characters will see your new Power attribute (since it's defined only when the object is first created, existing Characters won't have it). To update yourself, run 
 {{{
- @typeclass/force/reset self:game.gamesrc.objects.character.Character`
+ @typeclass/force/reset self:game.gamesrc.objects.character.Character
 }}}
 
 == New Default Commands ==
