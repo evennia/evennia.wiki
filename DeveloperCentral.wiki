@@ -1,3 +1,4 @@
+
 = Developer Central =
 This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself. Everyone is welcome to [http://code.google.com/p/evennia/wiki/Contributing help out]! If you have any questions, please feel free to ask them in the [http://www.evennia.com/discussions Forum/Discussion Group]. If you want more docs on a particular issue, consider filling out our [https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0 online form] and tell us! Bugs should be reported to the [http://code.google.com/p/evennia/issues/list Issue tracker]. You can find more links to Evennia resources from the [Links] page.
 
@@ -19,14 +20,14 @@ This page serves as a central nexus for useful information regarding coding usin
  * [PortalAndServer Portal and Server]
  * [Session]
  * [Commands] and [CmdSets Command Sets]
- * [Typeclasses Typeclass system]  
+ * [Typeclasses Typeclass system]
   * [Objects]
   * [Scripts]
   * [Players]
   * [Communications#Channels Channels]
-  * [Attributes] 
+  * [Attributes]
  * [Locks Locks and Permissions]
- * [Communications] 
+ * [Communications]
  * [HelpSystem Help System]
  * [Nicks]
  * [Tags]
@@ -37,13 +38,13 @@ This page serves as a central nexus for useful information regarding coding usin
  * [ServerConf Configuration and module plugins]
 
 == Programming Evennia ==
- * [ExecutePythonCode Running and Testing Python code from inside the game]  
+ * [ExecutePythonCode Running and Testing Python code from inside the game]
  * [CodingUtils Useful coding utilities]
  * [UnitTesting Running and writing unit tests for Evennia]
  * [AsyncProcess Running processes asynchronously]
  * [NewModels Expanding Evennia with new database models]
 
-==  Work in Progress - Developer brainstorms and whitepages == 
+==  Work in Progress - Developer brainstorms and whitepages ==
 _In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road._
  * [WorkshopDefaultGame Basic game system implementation] (inactive)
  * [Workshop Rtclient protocol] (deprecated)
