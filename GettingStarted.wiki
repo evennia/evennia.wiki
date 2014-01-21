@@ -66,6 +66,10 @@ Distributions can usually not keep fully up-to-date with the latest security fix
 {{{
  pip install django twisted pil mercurial south
 }}}
+_Note: Newer versions of pip will give an error when installing PIL (the Python Image Library), since this package is not hosted and verified on the main pypy server. If so, use the following to install PIL: 
+{{{
+ pip install pil --allow-external pil --allow-unverified pil
+}}}
 If you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies. This is useful for automated build systems:
 {{{
  pip install -r requirements.txt
