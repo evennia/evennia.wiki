@@ -17,7 +17,7 @@ or the equivalent in the graphical client. You can also see the latest changes o
 
 ## Resetting your database
 
-Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in step 2 of the [[Getting Started|Getting Started guide]].
+Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in step 2 of the [[Getting Started guide|Getting Started]].
 
 First stop a running server with
 
