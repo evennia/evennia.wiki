@@ -1,7 +1,3 @@
-# Using attributes to store data
-
-# Attributes
-
 <wiki:toc max_depth="3" />
 
 When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. Your characters will probably need to store roleplaying-attributes like strength and agility. And so on.
