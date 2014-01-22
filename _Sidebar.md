@@ -1,6 +1,6 @@
 **Navigation**
 
-- [[Index]]
+- [[Home]]
 - [[Evennia Introduction]]
 - [[Getting Started]]
 - [[Get and Give Help|How To Get And Give Help]]
