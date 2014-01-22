@@ -1,17 +1,17 @@
-# Using the Evennia command batch processors
-
-# The Batch-Command processor
-
 <wiki:toc max_depth="3" />
 
-For an introduction and motivation to using batch processors, see [[Batch Processors|here]]. This page describes the Batch-*command* processor. The Batch-*code* one is covered [[Batch Code Processor|here]].
+For an introduction and motivation to using batch processors, see [[here|Batch Processors]]. This page describes the Batch-*command* processor. The Batch-*code* one is covered [[here|Batch Code Processor]].
 
 ## Basic Usage
 
 The batch-command processor is a superuser-only function, invoked by 
+
      > @batchcommand path.to.batchcmdfile
+
 Where `path.to.batchcmdfile` is the path to a *batch-command file* with the "`.ev`" file ending. This path is given like a python path relative to a folder you define to hold your batch files, set with `BATCH_IMPORT_PATH` in your settings. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_cmds.ev`, you could use
+
      > @batchcommand examples.batch_cmds
+
 A batch-command file contains a list of Evennia in-game commands separated by comments. The processor will run the batch file from beginning to end. Note that *it will not stop if commands in it fail* (there is no universal way for the processor to know what a failure looks like for all different commands). So keep a close watch on the output, or use *Interactive mode* (see below) to run the file in a more controlled, gradual manner. 
 
 ## The batch file
@@ -29,6 +29,7 @@ Here are the rules of syntax of an `*.ev` file. You'll find it's really, really 
 - You *cannot* nest another `@batchcommand` statement into your batch file. If you want to link many batch-files together, use the `#INSERT` batch instruction instead. You also cannot launch the `@batchcode` command from your batch file, the two batch processors are not compatible.
 
 Below is a version of the example file found in `game/gamesrc/commands/examples/batch_cmds.ev`. 
+
     #
     # This is an example batch build file for Evennia. 
     #
@@ -69,14 +70,19 @@ Below is a version of the example file found in `game/gamesrc/commands/examples/
     # Now we drop it so others can see it. 
     # The very last command in the file needs not be ended with #.
     drop button
+
 To test this, run `@batchcommand` on the file. A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. *Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works.*
 
 ## Interactive mode
 
 Interactive mode allows you to more step-wise control over how the batch file is executed. This is useful for debugging and also if you have a large batch file and is only updating a small part of it -- running the entire file again would be a waste of time (and in the case of `@create`-ing objects you would to end up with multiple copies of same-named objects, for example). Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
+
      > @batchcommand/interactive examples.batch_cmds
+
 You will see this:
+
     01/04: @create button:examples.red_button.RedButton  (hh for help) 
+
 This shows that you are on the `@create` command, the first out of only four commands in this batch file. Observe that the command `@create` has *not* been actually processed at this point!
 
 To take a look at the full command you are about to run, use `ll` (a batch-processor version of `look`). Use `pp` to actually process the current command (this will actually `@create` the button) -- and make sure it worked as planned. Use `nn` (next) to go to the next command. Use `hh` for a list of commands.  
@@ -92,7 +98,8 @@ The batch-command processor is great for automating smaller builds or for testin
 The main issue is that when you run a batch-command script you (*you*, as in your superuser character) are actually moving around in the game creating and building rooms in sequence, just as if you had been entering those commands manually, one by one. You have to take this into account when creating the file, so that you can 'walk' (or teleport) to the right places in order. 
 
 This also means there are several pitfalls when designing and adding certain types of objects. Here are some examples: 
-- *Rooms that changes your [[Commands|cmdset]]*: Imagine that you build a 'dark' room, which severely limits the cmdsets of those entering it (maybe you have to find the light switch to proceed). In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ...
+
+- *Rooms that changes your [[Command Set|Command Sets]]*: Imagine that you build a 'dark' room, which severely limits the cmdsets of those entering it (maybe you have to find the light switch to proceed). In your batch script you would create this room, then teleport to it - and promptly be shifted into the dark state where none of your normal build commands work ...
 - *Auto-teleportation*: Rooms that automatically teleport those that enter them to another place (like a trap room, for example). You would be teleported away too.
 - *Mobiles*: If you add aggressive mobs, they might attack you, drawing you into combat. If they have AI they might even follow you around when building - or they might move away from you before you've had time to finish describing and equipping them!
 
