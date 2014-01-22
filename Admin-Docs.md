@@ -4,7 +4,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ## Installation and Early Life
 
-- [Choosing an SQL Server](ChoosingAnSQLServer)
+- [[Choosing an SQL Server|Choosing An SQL Server]]
 - [[Getting Started - Installing Evennia|Getting Started]]
 - [[Starting, stopping, reloading and resetting Evennia|Start Stop Reload]]
 - [[Keeping your game up to date|Updating Your Game]]
