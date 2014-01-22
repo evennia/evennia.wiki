@@ -19,34 +19,34 @@ This page serves as a central nexus for useful information regarding coding usin
 - [[Portal And Server|Portal and Server]]
 - [[Session]]
 - [[Commands]] and [[Command Sets]]
-- [[Typeclasses|Typeclass system]]
+- [[Typeclass system|Typeclasses]]
 - [[Objects]]
 - [[Scripts]]
 - [[Players]]
 - [Channels](Communications#Channels)
 - [[Attributes]]
-- [[Locks|Locks and Permissions]]
+- [[Locks and Permissions|Locks]]
 - [[Communications]]
 - [[Help System|Help System]]
 - [[Nicks]]
 - [[Tags]]
-- [[Session Protocols|Sessions and Protocols]]
+- [[Sessions and Protocols|Session Protocols]]
 - [[Caches]]
 - [[Web Features|Web features]]
 - [Out-of-band communication](OOB)
-- [[Server Conf|Configuration and module plugins]]
+- [[Configuration and module plugins|Server Conf]]
 
 ## Programming Evennia
 
-- [[Execute Python Code|Running and Testing Python code from inside the game]]
-- [[Coding Utils|Useful coding utilities]]
-- [[Unit Testing|Running and writing unit tests for Evennia]]
-- [[Async Process|Running processes asynchronously]]
-- [[New Models|Expanding Evennia with new database models]]
+- [[Running and Testing Python code from inside the game|Execute Python Code]]
+- [[Useful coding utilities|Coding Utils]]
+- [[Running and writing unit tests for Evennia|Unit Testing]]
+- [[Running processes asynchronously|Async Process]]
+- [[Expanding Evennia with new database models|New Models]]
 
 ## Work in Progress - Developer brainstorms and whitepages
 
 *In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road.*
-- [[Workshop Default Game|Basic game system implementation]] (inactive)
-- [[Workshop|Rtclient protocol]] (deprecated)
-- [[Evennia Devel|Change log]] of big Evennia updates over time
+- [[Basic game system implementation|Workshop Default Game]] (inactive)
+- [[Rtclient protocol|Workshop]] (deprecated)
+- [[Change log|Evennia Devel]] of big Evennia updates over time
