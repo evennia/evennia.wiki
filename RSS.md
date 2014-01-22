@@ -15,14 +15,21 @@ To use RSS, you first need to install the [feedparser](http://code.google.com/p/
 Next you activate RSS support in your config file by settting `RSS_ENABLED=True`. 
 
 Start/reload Evennia as a privileged user. You should now have a new command available, `@rss2chan`: 
+
      @rss2chan <evennia_channel> = <rss_url>
 
 ## Setting up RSS, step by step
 
 You can connect RSS to any Evennia channel, but for testing, let's set up a new channel "rss".
+
      @ccreate rss = RSS feeds are echoed to this channel!
+
 Let's connect Evennia's code-update feed to this channel. Its full url is `http://code.google.com/feeds/p/evennia/updates/basic`.
+
      @rss2chan rss = http://code.google.com/feeds/p/evennia/updates/basic
+
 That's it, really. New Evennia updates will now show up as a one-line title and link in the channel. Give the `@rss2chan` command on its own to show all connections. To remove a feed from a channel, you specify the connection again (see the list) but add the `/delete` switch: 
+
      @rss2chan/delete rss = http://code.google.com/feeds/p/evennia/updates/basic
+
 You can connect any number of RSS feeds to a channel this way. You could also connect them to the same channels as [and/or [IMC2](IRC]) to have the feed echo to external chat channels as well. 
