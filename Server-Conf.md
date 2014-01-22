@@ -1,7 +1,3 @@
-# Server Configuration
-
-# Evennia Server Configurations
-
 Evennia runs out of the box without any changes to its settings. But there are several important ways to customize the server and expand it with your own plugins. 
 
 <wiki:toc max_depth="3" />
@@ -13,11 +9,13 @@ The "Settings" file referenced throughout the documentation is the file `game/se
 You should never edit `src/settings_default.py`. Rather you should copy&paste the variables you want to change into `settings.py` and edit them there. This will overload the previously imported defaults.
 
 In code, the settings is accessed through 
+
     from django.conf import settings
      # or (shorter):
     from ev import settings
      # example:
     servername = settings.SERVER_NAME
+
 Each setting appears as a property on the imported `settings` object. You can also explore all possible options with `ev.settings_full` (this also includes advanced Django defaults that are not not touched in default Evennia). 
 
 It should be pointed out that when importing `settings` into your code like this, it will be *read only*. You cannot edit your settings in code. The only way to change an Evennia setting is to edit `game/settings.py` directly. You most often need to restart the server (possibly also the Portal) before a changed setting becomes available. 
@@ -35,11 +33,12 @@ The `game/gamesrc/conf/examples/` directory contains module templates for custom
 - `server_services_plugin.py` - this is equivalent to the previous one, but used for adding new services to the Server instead. More info can be found [here](http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols).
 
 Some other Evennia systems can be customized by plugin modules but has no explicit template in `conf/examples`:
+
 - *command parser* - a custom module can be used to totally replace Evennia's default command parser. All this does is to split the incoming string into "command name" and "the rest". It also handles things like error messages for no-matches and multiple-matches among other things that makes this more complex than it sounds. The default parser is *very* generic, so you are most often best served by modifying things further down the line (on the command parse level) than here.
 - *search-return handler* - this can be used to replace how Evennia handles search results from most of Evennia's in-game searches (most importantly `self.caller.search` in commands). It handles the echoing of errors.
 - *multimatch handler* - this plugin replaces the handling of multiple match errors in searching. By default it allows for separating between same-named matches by use of numbers. Like understanding that "2-ball" should match the second "ball" object if there are two of them.
 
 
-## !ServerConf
+## ServerConf
 
 There is a special database model called !ServerConf that stores server internal data and settings such as current player count (for interfacing with the webserver), startup status and many other things. It's rarely of use outside the server core itself but may be good to know about if you are an Evennia developer. 
