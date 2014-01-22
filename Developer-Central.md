@@ -20,11 +20,11 @@ This page serves as a central nexus for useful information regarding coding usin
 - [[Session]]
 - [[Commands]] and [[Command Sets]]
 - [[Typeclass system|Typeclasses]]
-- [[Objects]]
-- [[Scripts]]
-- [[Players]]
-- [Channels](Communications#Channels)
-- [[Attributes]]
+ - [[Objects]]
+ - [[Scripts]]
+ - [[Players]]
+ - [Channels](Communications#Channels)
+ - [[Attributes]]
 - [[Locks and Permissions|Locks]]
 - [[Communications]]
 - [[Help System|Help System]]
