@@ -8,11 +8,11 @@ The main settings file for your game is `game/settings.py`. It is created automa
 
 There are two things to note about this file. First is that it's a normal Python module file. The second is that it is pretty much empty. 
 
-All the default settings for Evennia is found in [src/settings_default.py](http://code.google.com/p/evennia/source/browse/src/settings_default.py). You should inspect this file carefully (it is heavily documented) to see what you might want to change.
+All the default settings for Evennia is found in [src/settings_default.py](https://github.com/evennia/evennia/blob/master/src/settings_default.py). You should inspect this file carefully (it is heavily documented) to see what you might want to change.
 
-Do not modify `settings_default.py` directly; rather copy & paste the sections you want to your `game/settings.py` file and change them there. Also, do not copy over more than you need - this way you you can track exactly which changes you made. Also it means that unchanged defaults can be transparently updated if we change things upstream. 
+Do not modify `settings_default.py` directly; rather copy & paste the sections you want to your `game/settings.py` file and change them there. Also, do not copy over more than you need - this way you you can track exactly which changes you made. It also means that unchanged defaults can be transparently updated if we change things upstream. 
 
-Once you have changed settings you need to restart/`@reload` the server. If you changed things specific to the Portal (such as activating/deactivating certain protocols and their settings), you will need to perform a full shutdown before your changes come into play. See StartStopReload for more information.
+Once you have changed settings you need to restart or `@reload` the server. If you changed things specific to the Portal (such as activating/deactivating certain protocols and their settings), you will need to perform a full shutdown before your changes come into play. See StartStopReload for more information.
 
 ## Caveats
 
