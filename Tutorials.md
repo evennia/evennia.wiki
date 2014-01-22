@@ -10,7 +10,7 @@ The main resource for coders is the [[Developer Central|Developer Central]] - re
 ## Code Examples
 
 Some prefer to start from reading full-fledged examples to get a feel for how things all hangs together.
-- [[Making a simple MUSH-like game from scratch|Tutorial for Basic MUSH-like game]] starts from a new Evennia install and builds a small but functioning MUSH. Note that his is a long tutorial that expects you to yourself read up on new concepts and features as they are presented.
+- [[Making a simple MUSH-like game from scratch|Tutorial for basic MUSH like game]] starts from a new Evennia install and builds a small but functioning MUSH. Note that his is a long tutorial that expects you to yourself read up on new concepts and features as they are presented.
 - [[The Tutorial World|Tutorial World Introduction]] is a full (if small) solo-adventure game that comes with the Evennia distribution.
 - See also the `contrib/` folder and the `example/` subdirectories inside the various folders of `game/gamesrc/`.
 
