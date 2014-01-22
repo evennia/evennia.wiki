@@ -1,17 +1,17 @@
-# Using the Evennia batch code processor
-
-# The Batch-Code processor
-
 <wiki:toc max_depth="3" />
 
-For an introduction and motivation to using batch processors, see [[Batch Processors|here]]. This page describes the Batch-*code* processor. The Batch-*command* one is covered [[Batch Command Processor|here]]. 
+For an introduction and motivation to using batch processors, see [[here|Batch Processors]]. This page describes the Batch-*code* processor. The Batch-*command* one is covered [[here|Batch Command Processor]]. 
 
 ## Basic Usage
 
 The batch-command processor is a superuser-only function, invoked by 
+
      > @batchcode path.to.batchcodefile
+
 Where `path.to.batchcodefile` is the path to a *batch-code file*. Such a file should have a name ending in "`.py`" (but you shouldn't include that when you batch-run the file from the game below). The path is given like a python path relative to a folder you define to hold your batch files, set by `BATCH_IMPORT_PATH` in your settings. Default folder is `game/gamesrc/world`. So if you want to run the example batch file in `game/gamesrc/world/examples/batch_code.py`, you could simply use
+
      > @batchcommand examples.batch_code
+
 This will try to run through the entire batch file in one go. For more gradual, *interactive* control you can use the `/interactive` switch. The switch `/debug` will put the processor in *debug* mode. Read below for more info. 
 
 ## The batch file
@@ -30,6 +30,7 @@ Here are the rules of syntax of the batch-command `*.py` file.
 - The variable `caller` is always made available to the script, pointing to the object executing the batchcommand.
   
 Below is a version of the example file found in `game/gamesrc/world/examples/batch_code.py`. 
+
     #
     # This is an example batch-code build file for Evennia. 
     #
@@ -63,12 +64,15 @@ Below is a version of the example file found in `game/gamesrc/world/examples/bat
     
     string = "A %s and %s were created. If debug was active, they were deleted again." 
     caller.msg(string % (table, chair))
+
 This uses Evennia's Python API to create three objects in sequence. 
 
 ## Debug mode
 
 Try to run the example script with 
+
      > @batchcode/debug examples.batch_code
+
 The batch script will run to the end and tell you it completed. You will also 
 get messages that the button and the two pieces of furniture where created.
 Look around and you should see the button there. But you won't see any chair nor a table! This
@@ -86,13 +90,18 @@ any such variables the processor can't help us there - meaning the button stays 
 
 ## Interactive mode
 
-Interactive mode works very similar to the [[Batch Command Processor|batch-command processor counterpart]]. It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run. Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
+Interactive mode works very similar to the [[batch-command processor counterpart|Batch Command Processor]]. It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run. Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
+
      > @batchcode/interactive examples.batch_code
+
 You should see the following:
+
     01/02: #CODE (create red button) [...]         (hh for help) 
+
 This shows that you are on the first `#CODE` block, the first of only two commands in this batch file. Observe that the block has *not* actually been executed at this point!
 
 To take a look at the full code snippet you are about to run, use `ll` (a batch-processor version of `look`). 
+
     from src.utils import create, search
     from game.gamesrc.objects.examples import red_button
     from game.gamesrc.objects import baseobjects
@@ -104,6 +113,7 @@ To take a look at the full code snippet you are about to run, use `ll` (a batch-
     
     # caller points to the one running the script
     caller.msg("A red button was created.")
+
 Compare with the example code given earlier. Notice how the content of `#HEADER` has been pasted at the top of the `#CODE` block. Use `pp` to actually execute this block (this will create the button and give you a message). Use `nn` (next) to go to the next command. Use `hh` for a list of commands.  
 
 If there are tracebacks, fix them in the batch file, then use `rr` to reload the file. You will still be at the same code block and can rerun it easily with `pp` as needed. This makes for a simple debug cycle. It also allows you to rerun individual troublesome blocks - as mentioned, in a large batch file this can be very useful (don't forget the `/debug` mode either). 
