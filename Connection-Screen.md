@@ -1,7 +1,3 @@
-# Customizing the connection screen
-
-# The Connection Screen
-
 When you first connect to your game you are greeted by Evennia's default connection screen. It welcomes you, gives you the server version and tells you how to connect. 
 
     
@@ -16,6 +12,7 @@ When you first connect to your game you are greeted by Evennia's default connect
      If you have spaces in your username, enclose it in quotes.
      Enter help for more info. look will re-show this screen.
     ==============================================================
+
 Effective, but not very exciting. You will most likely want to change this to be more unique for your game. 
 
 You can customize the connection screen easily. If you look in `game/gamesrc/conf/examples/` you will find a module named `connection_screens.py`. Copy this module up one level (to `game/gamesrc/conf/`) and set `settings.CONNECTION_SCREEN_MODULE` to point to your new module. 
