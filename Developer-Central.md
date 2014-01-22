@@ -1,4 +1,3 @@
-
 This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself. Everyone is welcome to [[help out|Contributing]]! If you have any questions, please feel free to ask them in the [Forum/Discussion Group](http://www.evennia.com). If you want more docs on a particular issue, consider filling out our [online form](https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0) and tell us! Bugs should be reported to the [Issue tracker](https://github.com/evennia/evennia/issues). You can find more links to Evennia resources from the [[Links]] page.
 
 ## General Evennia development information
@@ -19,7 +18,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [[Directory Overview|Directory Overview]]
 - [[Portal And Server|Portal and Server]]
 - [[Session]]
-- [[Commands]] and [[Cmd Sets|Command Sets]]
+- [[Commands]] and [[Command Sets]]
 - [[Typeclasses|Typeclass system]]
 - [[Objects]]
 - [[Scripts]]
