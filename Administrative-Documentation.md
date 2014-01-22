@@ -1,5 +1,3 @@
-# Administrative Documentation
-
 The following pages are aimed at game administrators -- the higher-ups that possess shell access and/or are responsible for the game.
 
 ## Installation and Early Life
