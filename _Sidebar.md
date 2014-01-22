@@ -1,17 +1,17 @@
 **Navigation**
 
 - [[Index]]
-- [[Evennia Introduction|Introduction to Evennia]]
-- [[Getting Started|Getting Started]]
-- [[How To Get And Give Help|Get and Give Help]]
+- [[Evennia Introduction]]
+- [[Getting Started]]
+- [[Get and Give Help|How To Get And Give Help]]
 - [[Quirks]]
 - [[Links]]
 
 **Sections**
 
-- [[Admin Docs|Administrative Docs]]
-- [[Builder Docs|Builder Docs]]
+- [[Administrative Docs|Admin Docs]]
+- [[Builder Docs|Builder D]]
 - [[Developer Central|Developer Central]]
-- [[Tutorials|Tutorials & Examples]]
+- [[Tutorials & Examples|Tutorials]]
 
  
