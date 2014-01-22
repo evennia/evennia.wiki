@@ -10,9 +10,9 @@ Before continuing, make sure you have Evennia installed and running by following
 
 ## Initial setups - change defaults
 
-**You only need to do the steps in this section *once***.
+*You only need to do the steps in this section once*.
 
-Note that when you are told to modify your settings, you modify `game/settings.py` (see [[Settings Default|this]] page for more info). 
+Note that when you are told to modify your settings, you modify `game/settings.py` (see [[this|Settings Default]] page for more info). 
 
 ### Prepare for modifying default objects
 
@@ -22,13 +22,13 @@ Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Eve
 1. *Copy* the files `character.py`, `room.py`, `exit.py` and `player.py` up one level to `game/gamesrc/objects/`. You can rename them to whatever you want, but for now we assume you don't.
 1. Open the files you copied and familiarize yourself with them. They each contain a Typeclass inheriting from the respective default original (so they will behave like the defaults until you overload them).
 1. Modify your settings file by adding
-  {{{
-     BASE_CHARACTER_TYPECLASS = "game.gamesrc.objects.character.Character"
-     BASE_ROOM_TYPECLASS = "game.gamesrc.objects.room.Room"
-     BASE_EXIT_TYPECLASS = "game.gamesrc.objects.exit.Exit"
-     BASE_PLAYER_TYPECLASS = "game.gamesrc.objects.player.Player"
-   }}}
-1. [[Start Stop Reload|Reload]] the server.
+  
+        BASE_CHARACTER_TYPECLASS = "game.gamesrc.objects.character.Character"
+        BASE_ROOM_TYPECLASS = "game.gamesrc.objects.room.Room"
+        BASE_EXIT_TYPECLASS = "game.gamesrc.objects.exit.Exit"
+        BASE_PLAYER_TYPECLASS = "game.gamesrc.objects.player.Player"
+   
+1. [[Reload|Start Stop Reload]] the server.
 
 New objects will now be created based on these new modules (you shouldn't see any difference unless you changed something).
 
@@ -40,92 +40,91 @@ If you look at `src/settings_default.py` you will find that there is also a line
 
 ### Prepare for modifying default commands
 
-If you want to modify the default [[Commands|command set]], you must first re-point Evennia to use your new custom one. 
+If you want to modify the default [[command set|Commands]], you must first re-point Evennia to use your new custom one. 
 
 1. Go to `game/gamesrc/commands/examples/`.
 1. *Copy* `cmdset.py` up one level, to `game/gamesrc/commands`. You can rename it to anything you like but for now we assume you don't.
 1. Open the file you copied and look at it. `cmdset.py` contains three cmdsets inheriting from the default ones (so you will keep using the defaults until you change things).
 1. Modify your settings file by adding
-   {{{
-    CMDSET_UNLOGGEDIN = "game.gamesrc.commands.cmdset.UnloggedinCmdSet"
-    CMDSET_CHARACTER = "game.gamesrsc.commands.cmdset.CharacterCmdSet"
-    CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
-   }}}
-1. [[Start Stop Reload|Reload]] the server.
+
+        CMDSET_UNLOGGEDIN = "game.gamesrc.commands.cmdset.UnloggedinCmdSet"
+        CMDSET_CHARACTER = "game.gamesrsc.commands.cmdset.CharacterCmdSet"
+        CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
+
+1. [[Reload|Start Stop Reload]] the server.
 
 Objects with default cmdsets will now be using these new modules (you shouldn't see any difference unless you changed something). 
 
 ### Prepare to change the login screen (and other plugins)
 
 Evennia allows changing which modules are loaded for a range of different functions. Here we use the example of the login screen.  
+
 1. Go to `game/gamesrc/conf/examples/`.
 1. *Copy* `connection_screen.py` up one level to `game/gamesrc/conf/`. You can rename it as you please, but for now we assume you don't.
 1. Modify your settings file by adding
-    {{{
-     CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"
-    }}}
-1. [[Start Stop Reload|Reload]] the server.
+    
+        CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"
+    
+1. [[Reload|Start Stop Reload]] the server.
 
 The connection screen is now taken from this new module (you shouldn't see any difference unless you changed it).
 
 The *pluggable modules* section of `src/settings_default.py` lists all the pluggable modules Evennia looks for. Most (not all) have templates in `game/gamesrc/conf/examples/` and installing them follows the same principle. 
 
-
 ## Caveat on changing already created objects
 
 If you do the above changes -after- you have added data to your database, you may not see the effects on already created objects. This is due to the object storing the path it needs at creation and not knowing it has been updated. 
 
-Evennia actually tries to convert existing objects once the default changes, but in some situations it may not know what to do and will fail on the side of safety. If you do find this to be an issue (and don't yet have anything valuable in your database), the fastest fix is to simply [[Updating Your Game|reset your database]] and restart. The new database will start with your new settings. 
+Evennia actually tries to convert existing objects once the default changes, but in some situations it may not know what to do and will fail on the side of safety. If you do find this to be an issue (and don't yet have anything valuable in your database), the fastest fix is to simply [[reset your database|Updating Your Game]] and restart. The new database will start with your new settings. 
 
-If you don't want to reset the database, you need to manually loop over your objects (for example using the @py command] and update things. It is not difficult (and only needs to be done once) but it requires some Django knowledge. Ask on the mailing list or on IRC if you have trouble. 
+If you don't want to reset the database, you need to manually loop over your objects (for example using the `@py` command] and update things. It is not difficult (and only needs to be done once) but it requires some Django knowledge. Ask on the mailing list or on IRC if you have trouble. 
 
 # Your first changes
 
 Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [[Tutorials]] for more step-by-step help and special cases. 
 
-
 ## Tweak default Character
 
 We will add some simple rpg attributes to our default Character. In the next section we will follow up with a new command to view those attributes.
+
 1. Edit `game/gamesrc/objects/character.py` and add to the end:
-   {{{
-   def at_object_creation(self):
-       """
-       Called only at initial creation. This is a rather silly
-       example since ability scores should vary from Character to
-       Character and is usually set during some character generation
-       step instead.
-       """
-1. set persistent attributes
-       self.db.strength = 5
-       self.db.agility = 4
-       self.db.magic = 2
-   def get_abilities(self):
-       "simple hook to return ability scores as a tuple (str,agi,mag)"       
-       return self.db.strength, self.db.agility, self.db.magic
-   }}}
-1. [[Start Stop Reload|Reload]] the server.
+   
+        def at_object_creation(self):
+            """
+            Called only at initial creation. This is a rather silly
+            example since ability scores should vary from Character to
+            Character and is usually set during some character generation
+            step instead.
+            """
+            set persistent attributes
+            self.db.strength = 5
+            self.db.agility = 4
+            self.db.magic = 2
+        def get_abilities(self):
+            "simple hook to return ability scores as a tuple (str,agi,mag)"       
+            return self.db.strength, self.db.agility, self.db.magic
+1. [[Reload|Start Stop Reload]] the server.
 
 Note that the new attributes will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point, it will just return `(None, None, None)` since the Attributes are not set. See the previous section. 
 
 To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). Or you can add the needed Attributes on yourself using either the `@set` command (as Builder): 
- {{{
- @set self/strength = 2
- }}}
+ 
+    @set self/strength = 2
+
 Or directly in Python code using `@py` (as superuser/Immortal):
- {{{
- @py self.db.strength = 2
- }}}
-See the [[Adding Object Typeclass Tutorial|Object Typeclass tutorial]] for more help and the [[Typeclasses]] and [[Attributes]] page for detailed documentation about Typeclasses and Attributes. 
+
+    @py self.db.strength = 2
+
+See the [Object Typeclass tutorial] for more help and the [[Typeclasses]] and [[Attributes]] page for detailed documentation about Typeclasses and Attributes. 
 
 ## Add a new default command
 
-Let's add a new [[Commands|command]] to list the abilities we added in the previous section. 
+Let's add a new [[command|Commands]] to list the abilities we added in the previous section. 
 
 1. Go to `game/gamesrc/commands/examples`.
 1. Copy `command.py` up one level, to `game/gamesrc/commands/`. You can rename it whatever you like, but for now we assume you don't.
 1. Edit your newly copied `command.py` file:
-   {{{
+
     from ev import default_cmds
 
     CmdAbilities(default_cmds.MuxCommand):
@@ -147,19 +146,19 @@ Let's add a new [[Commands|command]] to list the abilities we added in the previ
              str, agi, mag = self.caller.get_abilities() 
              string = "STR: %s, AGI: %s, MAG: %s" % (str, agi, mag)
              self.caller.msg(string)
-    }}}
+ 
 1. Edit `game/gamesrc/commands/cmdset.py`
 1. To the imports, add
-    {{{
+  
     from game.gamesrc.commands.command import CmdAbilities
-    }}}
+   
 1. To the `CharacterCmdSet` class, add the following near the bottom (it says where):
-    {{{
+   
     self.add(CmdAbilities())
-    }}}
-1. [[Start Stop Reload|Reload]] the server.
+    
+1. [[Reload|Start Stop Reload]] the server.
 
-You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [[Adding Command Tutorial|Adding a Command tutorial]] for more examples and the c0da9ee49a91ebbed1d6f12f1bc80aef section for detailed documentation about the Command system.
+You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [[Adding a Command tutorial|Adding Command Tutorial]] for more examples and the [Commands] section for detailed documentation about the Command system.
 
 ## Make an object of a new Typeclass
 
