@@ -9,8 +9,8 @@
 
 **Sections**
 
-- [[Administrative Docs|Admin Docs]]
-- [[Builder Docs|Builder D]]
+- [[Admin Docs|Administrative Docs]]
+- [[Builder Docs|Builder Docs]]
 - [[Developer Central|Developer Central]]
 - [[Tutorials & Examples|Tutorials]]
 
