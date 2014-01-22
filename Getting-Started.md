@@ -1,4 +1,3 @@
-# Getting Started
 
 This will help you download, install and start Evennia for the first time.
 
