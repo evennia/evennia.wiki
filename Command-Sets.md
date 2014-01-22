@@ -101,20 +101,16 @@ There are a few extra flags one can set on !CmdSets in order to modify how they 
 
 *Note: This is an advanced topic. It's useful to know about, but you might want to skip it if this is your first time learning about commands.*
 
-!CmdSets have the special ability that they can be *merged* together
+CmdSets have the special ability that they can be *merged* together
 into new sets. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` on an object that already had a command set defined on it. The two sets will be evaluated and a temporary, *merged set* will be created out of the commands in both sets. Only the commands in this merged set is from that point available to use.
+
 Which of the ingoing commands end up in the merged set is defined by the *merge rule* and the relative *priorities* of the two sets. Removing the latest added set will restore things back to the way it was before the addition.
 
-!CmdSets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. The very first cmdset in this stack is called the *Default cmdset* and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
+CmdSets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. The very first cmdset in this stack is called the *Default cmdset* and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
 
 !CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
-for example a player entering a dark room. You don't want the player
-to be able to find everything in the room at a glance - maybe you even
-want them to have a hard time to find stuff in their backpack! You can
-then define a different !CmdSet with commands that override the normal
-ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot
-see anything! Another example would be to offer special combat
-commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
+for example a player entering a dark room. You don't want the player to be able to find everything in the room at a glance - maybe you even want them to have a hard time to find stuff in their backpack! You can
+then define a different CmdSet with commands that override the normal ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot see anything! Another example would be to offer special combat commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
 
 ### Merge rules
 
@@ -128,25 +124,30 @@ Both sets contain a number of commands identified by numbers, like `A1, A2` for 
 
 Below are the available merge types and how they work. Names are partly borrowed from [Set theory](http://en.wikipedia.org/wiki/Set_theory).
 
-**Union** (default) - The two cmdsets are merged so that as many commands as possible from each cmdset ends up in the merged cmdset. Same-key commands are merged by priority. 
-    # Union
-    A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4 
-**Intersect** - Only commands found in *both* cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one's commands.  
-    # Intersect 
-    A1,A3,A5 + B1,B2,B4,B5 = A1,A5
-**Replace** -   The commands of the higher-prio cmdset completely replaces the lower-priority cmdset's commands, regardless of if same-key commands exist or not. 
-    # Replace
-    A1,A3 + B1,B2,B4,B5 = A1,A3
-**Remove** - The high-priority command sets removes same-key commands from the lower-priority cmdset. They are not replaced with anything, so this is a sort of filter that prunes the low-prio set using the high-prio one as a template. 
-    # Remove
-    A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
+- **Union** (default) - The two cmdsets are merged so that as many commands as possible from each cmdset ends up in the merged cmdset. Same-key commands are merged by priority. 
+
+         # Union
+         A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4 
+- **Intersect** - Only commands found in *both* cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one's commands.  
+
+         # Intersect 
+         A1,A3,A5 + B1,B2,B4,B5 = A1,A5
+- **Replace** -   The commands of the higher-prio cmdset completely replaces the lower-priority cmdset's commands, regardless of if same-key commands exist or not. 
+
+         # Replace
+         A1,A3 + B1,B2,B4,B5 = A1,A3
+- **Remove** - The high-priority command sets removes same-key commands from the lower-priority cmdset. They are not replaced with anything, so this is a sort of filter that prunes the low-prio set using the high-prio one as a template. 
+
+         # Remove
+         A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
 
 Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:         
 
-- *duplicates* (bool) - determines what happens when two sets of equal      priority merge. Default is that the new set in the merger  (i.e. **A** above) automatically takes precedence. But if *duplicates* is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road,                      but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that                      more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to                     select which ball to kick ...  Allowing duplicates                      only makes sense for *Union* and *Intersect*, the setting                     is ignored for the other mergetypes.
-- _key_mergetypes_ (dict) - allows the cmdset to define a unique                  mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply. Example: `{'Myevilcmdset','Replace'}` which would make                  sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what *mergetype* is set to. It is however easy to be confused here. The `key_mergetypes` dictionary *can only work on the cmdset we merge onto*. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set at the time it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"} or similar. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B. Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately (but not affect other cmdsets with a prio like B).
+- *duplicates* (bool) - determines what happens when two sets of equal      priority merge. Default is that the new set in the merger  (i.e. **A** above) automatically takes precedence. But if *duplicates* is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road, but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to  select which ball to kick ...  Allowing duplicates                      only makes sense for *Union* and *Intersect*, the setting is ignored for the other mergetypes.
+- _key_mergetypes_ (dict) - allows the cmdset to define a unique mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply. Example: `{'Myevilcmdset','Replace'}` which would make sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what *mergetype* is set to. It is however easy to be confused here. The `key_mergetypes` dictionary *can only work on the cmdset we merge onto*. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set at the time it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"}` or similar. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B. Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately (but not affect other cmdsets with a prio like B).
 
 More advanced cmdset example: 
+
     class MyCmdSet(CmdSet):
     
         key = "MyCmdSet"
