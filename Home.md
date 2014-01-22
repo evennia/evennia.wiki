@@ -7,9 +7,8 @@ The documentation is divided into several main categories. If you are new, it mi
 ## Sections
 
 - A [[Lengthier Introduction|Evennia-Introduction]] to what Evennia is.
-
-- The [[Getting Started|Getting Started]] page helps with downloading, installing and setting up Evennia for the first time.
+- [[Getting Started|Getting Started]] with downloading, installing and setting up Evennia.
 - The [[Admin Docs|Administrative Docs]] covers the practicalities of running and maintaining an Evennia game once it is in place.
 - The [[Builder Docs|Builder Docs]] section contains instructions for starting to build a game world using Evennia.
-- The [[Developer Central|Developer Central]] covers implementation details and guides of interest for game-world coders as well as for current and prospective Evennia developers.
-- The [[Tutorials & Examples|Tutorials]] section summarizes help pages on a step-by-step or tutorial format. Some of these are reachable from their respective sections as well.
+- The [[Developer Central|Developer Central]] covers implementation details current and prospective Evennia developers.
+- The [[Tutorials & Examples|Tutorials]] section summarizes help pages on a step-by-step or tutorial format. 
