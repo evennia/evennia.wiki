@@ -1,7 +1,3 @@
-# Object typeclass
-
-# Objects
-
 <wiki:toc max_depth="3" />
 
 All in-game objects in Evennia, be it characters, chairs, monsters,
