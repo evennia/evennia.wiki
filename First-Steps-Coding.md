@@ -125,36 +125,36 @@ Let's add a new [[command|Commands]] to list the abilities we added in the previ
 1. Copy `command.py` up one level, to `game/gamesrc/commands/`. You can rename it whatever you like, but for now we assume you don't.
 1. Edit your newly copied `command.py` file:
 
-    from ev import default_cmds
-
-    CmdAbilities(default_cmds.MuxCommand):
-        """
-        List abilities
-
-        Usage:
-          abilities
-        
-        Displays a list of your current ability values.
-        """
-        key = "abilities"
-        aliases = [lock = "cmd:all()"
-        help_category = "General"
-
-        def func(self):
-            "implements the actual functionality"
-
-             str, agi, mag = self.caller.get_abilities() 
-             string = "STR: %s, AGI: %s, MAG: %s" % (str, agi, mag)
-             self.caller.msg(string)
+        from ev import default_cmds
+    
+        CmdAbilities(default_cmds.MuxCommand):
+            """
+            List abilities
+    
+            Usage:
+              abilities
+            
+            Displays a list of your current ability values.
+            """
+            key = "abilities"
+            aliases = [lock = "cmd:all()"
+            help_category = "General"
+    
+            def func(self):
+                "implements the actual functionality"
+    
+                 str, agi, mag = self.caller.get_abilities() 
+                 string = "STR: %s, AGI: %s, MAG: %s" % (str, agi, mag)
+                 self.caller.msg(string)
  
 1. Edit `game/gamesrc/commands/cmdset.py`
 1. To the imports, add
   
-    from game.gamesrc.commands.command import CmdAbilities
+        from game.gamesrc.commands.command import CmdAbilities
    
 1. To the `CharacterCmdSet` class, add the following near the bottom (it says where):
    
-    self.add(CmdAbilities())
+        self.add(CmdAbilities())
     
 1. [[Reload|Start Stop Reload]] the server.
 
@@ -167,24 +167,24 @@ Let's test to make a new type of object. This example is an object that returns 
 1. Create a new module in `game/gamesrc/objects`. Name it `wiseobject.py` for this example.
 1. In the module import the base `Object` typeclass. This is either the module you copied containing the `Object` base typeclass or the default `ev.Object`. Here we will assume the latter.
 1. Make a new class inheriting from `Object`. Overload hooks on it to add new functionality. Here is an example of how the file could look:
- {{{
- from random import choice
- from ev import Object
-  
- class WiseObject(Object):
-     "An object speaking when someone looks at it"
-     def at_object_creation(self):
-         "Called when object is first created"
-         self.db.wise_texts = ["I see you too!",
-                               "I see all things you do.",
-                               "The world is like a box of chocolate."]("abi"])
-     def return_appearance(self, looker):
-         "Called by the look command"
-         string = super(WiseObject, self).return_appearance(looker)
-         wisewords = "\n\n%s looks back at you and says: '%s'" 
-         wisewords = wisewords % (self.key, choice(self.db.wise_texts))
-         return string + wisewords
- }}}
+ 
+       from random import choice
+       from ev import Object
+        
+       class WiseObject(Object):
+           "An object speaking when someone looks at it"
+           def at_object_creation(self):
+               "Called when object is first created"
+               self.db.wise_texts = ["I see you too!",
+                                     "I see all things you do.",
+                                     "The world is like a box of chocolate."]("abi"])
+           def return_appearance(self, looker):
+               "Called by the look command"
+               string = super(WiseObject, self).return_appearance(looker)
+               wisewords = "\n\n%s looks back at you and says: '%s'" 
+               wisewords = wisewords % (self.key, choice(self.db.wise_texts))
+               return string + wisewords
+       
 1. Check your code for bugs.
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path.
 1. Use `look stone` to test.
