@@ -1,5 +1,3 @@
-# changing and creating new translations
-
 # Internationalization
 
 *Internationalization* (often abbreviated *i18n* since there are 18 characters between the first "i" and the last "n" in that word) allows Evennia's core server to return texts in other languages than English - without anyone having to go in and add it manually. Take a look at the `locale` directory of the Evennia installation, there you will find which languages are currently supported. 
