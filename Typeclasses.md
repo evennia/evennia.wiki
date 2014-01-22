@@ -10,7 +10,7 @@ Evennia instead uses very generic and simple database models and "decorates" the
 
 There are four main game 'entities' in Evennia that are what we call *typeclassed*. They are [[Players]], [[Objects]], [[Scripts]] and [Channels](Communications#Channels). This means that they are *almost* normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
 
-https://lh4.googleusercontent.com/-jMrRjLRQiHA/UZIKiDgGECI/AAAAAAAAB3Y/YUzHZlgVFTY/w480-h282-no/typeclasses_overview.png
+![Typeclasses illustrated](https://lh4.googleusercontent.com/-jMrRjLRQiHA/UZIKiDgGECI/AAAAAAAAB3Y/YUzHZlgVFTY/w480-h282-no/typeclasses_overview.png)
 
 In the above diagram, each of the Typeclassed entities are connected to a *database model*. This handles all database interaction for you without you needing to worry. The database model class is not changing. But the Typeclass connected to it *can*. The typeclass roots (Object, Script and Player) can have any number of subclasses to describe various objects - above are some examples from the default distribution. 
 
@@ -28,14 +28,14 @@ All typeclassed entities share a few very useful properties and methods.
 
 - `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'. `name` is an alias that can also be used.
 - `date_created` - time stamp when this object was created.
-- `locks` - the [[Locks|lockhandler]] that manages access restrictsions. Use locks.add(), locks.get() etc.
+- `locks` - the [[lockhandler|Locks]] that manages access restrictsions. Use locks.add(), locks.get() etc.
 - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
 - `is_typeclass(typeclass, exact=False)` - Checks if this object has a typeclass mathing the one given. If exact is False, it will accept parents matching as well.
 - `delete()` - Deletes the object
 - `swap_typeclass(new_typeclass, clean_attributes=False, no_default=True)` - this will swap the object to another typeclass. You may choose to clean out all attributes (this may be necessary if the new typeclass is very different from the old one). The `no_default` dictates what happens if the swap fails - if set it will revert back to the pre-swap typeclass, otherwise it will fall back to the default class as defined in your settings file.
  
 There are three further properties that warrant special mention: 
-- `db` (!DataBase) - this is the interface to the [[Attributes|Attribute system]], allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
+- `db` (!DataBase) - this is the interface to the [[Attribute system|Attributes]], allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
 - `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-peristent* data (i.e. data that will be lost on server restart).
 - `dbobj` - this is a reference to the *Database object* connected to this typeclass (reversely, `dbobj.typeclass` is a reference back to this very typeclass).
 
@@ -58,9 +58,10 @@ Typeclasses *mostly* behave like normal Python classes - you can add/overload cu
 *This is considered an advanced section. Skip it on your first read-through unless you are really interested in what's going on under the hood.*
 
 All typeclassed entities actually consist of two (three) parts: 
-1. The *Typeclass* (a normal Python class with customized get/set behaviour)
-1. The *Database model* (Django model)
-1. ([[Attributes]])
+
+- The *Typeclass* (a normal Python class with customized get/set behaviour)
+- The *Database model* (Django model)
+- ([[Attributes]])
 
 The *Typeclass* is an almost normal Python class, and holds all the flexibility of such a class.
 This is what makes the class special, some of which was already mentioned above:
@@ -76,8 +77,7 @@ The Database model holds the following (typeclass-related) features:
 - It has a property *typeclass* that dynamically imports and loads the *Typeclass* from `typeclass_path`, and assigns itself to the Typeclass' `dbobj` property.
 - It redefines `__getattribute__()` to search its typeclass too, while avoiding loops. This means you can search either object and find also data stored on the other.
 
-The *Attributes* are not really part of the typeclass scheme, but are very important for saving data without
-having to change the database object itself. They are covered in a separate entry [[Attributes|here]].
+The *Attributes* are not really part of the typeclass scheme per se, but are very important for saving data without having to change the database object itself. They are covered in a separate entry [[here|Attributes]].
 
 ## Why split it like this?
 
@@ -100,7 +100,7 @@ infact hiding a full persistent database representation. So you can now create a
 
 Below is a schematic of the database/typeclass structure. 
 
-https://lh4.googleusercontent.com/-HNUhh6xCYpY/UZISHoSucxI/AAAAAAAAB4I/2ThUbuAbosg/w865-h634-no/typeclasses2a.png
+![Detail of typeclass structure](https://lh4.googleusercontent.com/-HNUhh6xCYpY/UZISHoSucxI/AAAAAAAAB4I/2ThUbuAbosg/w865-h634-no/typeclasses2a.png)
 
 Let's see how object creation looks like in an example. 
 
@@ -122,7 +122,7 @@ So accessing `RedRose.msg` will *first* search the RedRose typeclass to see if i
 
 Here is a diagram exemplifying Attribute access: 
 
-https://lh5.googleusercontent.com/-oCqy1f1ZFRA/UZIWeg0ll8I/AAAAAAAAB4g/-ewUvQ439y4/w681-h634-no/typeclasses2.png
+![Attribute access](https://lh5.googleusercontent.com/-oCqy1f1ZFRA/UZIWeg0ll8I/AAAAAAAAB4g/-ewUvQ439y4/w681-h634-no/typeclasses2.png)
 
 ## Caveats of the typeclass system
 
