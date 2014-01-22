@@ -1,7 +1,3 @@
-# Adding zone-like functionality to Evennia
-
-# Zones
-
 <wiki:toc max_depth="3" />
 
 ## Problem
@@ -17,11 +13,15 @@ Another issue is if you want to group rooms in geographic regions for example. L
 Many MUD codebases hardcode zones as part of the engine and database. Evennia does no such distinction due to the fact that rooms themselves are meant to be customized to any level anyway. Below is a suggestion for how to implement zones in Evennia.
 
 All objects in Evennia can hold any number of [[Tag|tags]]. Tags are short labels that you attach to objects. They make it very easy to retrieve groups of objects. An object can have any number of different tags. So let's attach the relevant tag to our forest:
+
      forestobj.tags.add("magicalforest", category="zone")
+
 You could add this manually, or automatically during creation somehow (you'd need to modify your @dig command for this, most likely). You can also use the default `@tag` command during building:
-     @tag forestobj =
+
+     @tag forestobj = magicalforest
 
 Henceforth you can then easily retrieve only objects with a given tag:
+
      import ev
      # the category needs to be prepended with the type of entity searched for
      rooms = ev.search_tag("magicalforest", category="object_zone")
