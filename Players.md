@@ -4,22 +4,22 @@
 
 <wiki:toc max_depth="3" />
 
-All *gamers* (real people) that opens a game [[Session]] on Evennia are doing so through an object called *Player*. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must *puppet* an [[Objects|Object]] (normally a Character). 
+All *gamers* (real people) that opens a game [[Session]] on Evennia are doing so through an object called *Player*. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must *puppet* an [[Object|Objects]] (normally a Character). 
 
 Just how this works depends on the configuration option `MULTISESSION_MODE`. There are three multisession modes, described in the diagram below:
 
-https://lh5.googleusercontent.com/-9XuiTr2UAbo/UZDxNLFUobI/AAAAAAAAB3I/1wArg9P-KnQ/w898-h293-no/evennia_player_sessions2.png
+![Session-Player-Object structure](https://lh5.googleusercontent.com/-9XuiTr2UAbo/UZDxNLFUobI/AAAAAAAAB3I/1wArg9P-KnQ/w898-h293-no/evennia_player_sessions2.png)
 
-From left to right, these show `MULTISESSION_MODE` 0, 1 and 2. In all cases the gamer connects to the [[Portal And Server|Portal]] with one or more sessions - this could be a telnet connection, webclient, ssh or some of the other protocols Evennia supports. 
+From left to right, these show `MULTISESSION_MODE` 0, 1 and 2. In all cases the gamer connects to the [[Portal|Portal And Server]] with one or more sessions - this could be a telnet connection, webclient, ssh or some of the other protocols Evennia supports. 
 
 - In mode 0 (leftmost), each Player can only hold one session at a time. This is the normal mode for many legacy muds.
-- In mode 1 (middle), each Player can hold any number of sessions but they are all treated equal. This means all giving a command in one client is doing exactly the same thing as doing so in any other connected client. All sessions will see the same output and e.g. giving the @quit command will kill all sessions.
+- In mode 1 (middle), each Player can hold any number of sessions but they are all treated equal. This means all giving a command in one client is doing exactly the same thing as doing so in any other connected client. All sessions will see the same output and e.g. giving the `@quit` command will kill all sessions.
 - In mode 2 (right) each Player can hold any number of sessions and they are kept separate from one another. This allows a single player to puppet any number of Characters and Objects.
 
-Apart from storing login information and other account-specific data, the Player object is what is chatting on [[Communications|Channels]]. It is also a good place to store [[Locks|Permissions]] to be consistent 
-between different in-game characters as well as configuration options. Players are [[Typeclasses|TypeClassed]] entities defaulting to use `settings.BASE_PLAYER_TYPECLASS`. They also hold a [[Commands|CmdSet]] defaulting to the set defined by `settings.CMDSET_PLAYER`.
+Apart from storing login information and other account-specific data, the Player object is what is chatting on [[Channels|Communications]]. It is also a good place to store [[Permissions|Locks]] to be consistent 
+between different in-game characters as well as configuration options. Players are [[Typeclassed|Typeclasses]] entities defaulting to use `settings.BASE_PLAYER_TYPECLASS`. They also hold a [[Command Set|Command Sets]] defaulting to the set defined by `settings.CMDSET_PLAYER`.
 
-Logged into default Evennia, you can use the `@ooc` command to leave your current [[Objects|Character]] and go into OOC mode. You are quite limited in this mode, basically it works like a simple chat program. It acts as a staging area for switching between Characters (if your game supports that) or as a safety mode if your Character gets deleted. Use `@ic` to attempt to puppet a Character. 
+Logged into default Evennia, you can use the `@ooc` command to leave your current [[Character|Objects]] and go into OOC mode. You are quite limited in this mode, basically it works like a simple chat program. It acts as a staging area for switching between Characters (if your game supports that) or as a safety mode if your Character gets deleted. Use `@ic` to attempt to puppet a Character. 
 
 Note that the Player object can and often do have a different set of [Permissions](Locks#Permissions) from the Character they control. Normally you should put your permissions on the Player level - this will overrule permissions set on the Character level (unless `@quell`-ing is used).
 
