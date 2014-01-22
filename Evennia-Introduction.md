@@ -31,16 +31,16 @@ scripting language. The fact that you script the game in the same high-level lan
 and custom game implementations indeed. 
 
 The server ships with a default set of player commands that are
-similar to the MUX command set. We *do not* aim specifically to be a MUX server, but we had to pick some default to go with (see [[Soft Code|this]] for more about our original motivations).  It's easy to remove or add commands, or to have the 
+similar to the MUX command set. We *do not* aim specifically to be a MUX server, but we had to pick some default to go with (see [[this|Soft Code]] for more about our original motivations).  It's easy to remove or add commands, or to have the 
 command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
 
 ## Can I test it somewhere?
 
-There is a demo install of Evennia available. You can test it directly in your browser by going to [If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
+There is a demo install of Evennia available. You can test it directly in your browser by going to http://demo.evennia.com. If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
 
-There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained 01d51fe0312f8235b55cb0e8a098f68e. 
+There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [[here|TutorialWorldIntroduction]]
 
-Here is also a 1bb3675fcdcd3f34220eb41ec467e91b of Evennia.
+Here is also a [[screenshot|Screenshot]] of Evennia.
 
 # Brief summary of features
 
@@ -68,7 +68,7 @@ Here is also a 1bb3675fcdcd3f34220eb41ec467e91b of Evennia.
 
 ## Standards/Protocols supported
 
-- Telnet with mud-specific extensions ([http://tintin.sourceforge.net/mccp/ MCCP](http://demo.evennia.com].), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/))
+- Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/))
 - SSH
 - SSL
 - TCP/Comet, !JavaScript browser webclient included
@@ -82,7 +82,7 @@ For more extensive feature information, see [here](http://code.google.com/p/even
 
 # What you need to know to work with Evennia
 
-Assuming you have Evennia working (see the [[Getting Started|quick start instructions]])
+Assuming you have Evennia working (see the [[quick start instructions|Getting Started]])
 and have gotten as far as to start the server and connect to it with
 the client of your choice, here's what you need to know depending on
 your skills and needs. 
@@ -94,7 +94,7 @@ Evennia comes with a default set of commands for the Python newbies and for thos
 ## I know basic Python, or am willing to learn
 
 Evennia's source code is extensively 
-documented and [viewable online](http://code.google.com/p/evennia/source/browse/). We also have a comprehensive [online manual](http://code.google.com/p/evennia/wiki/Index) with lots of examples. But while Python is a
+documented and [viewable online](https://github.com/evennia/evennia). We also have a comprehensive [online manual](https://github.com/evennia/evennia/wiki) with lots of examples. But while Python is a
 relatively easy programming language, it still represents a learning
 curve if you are new to programming. You should probably sit down
 with a Python beginner's [tutorial](http://docs.python.org/tutorial/) (there are plenty of them on the web if you look around) so you at least know what you are seeing. To efficiently code your dream game in Evennia you don't need to be a Python guru, but you do need to be able to read example code containing at least these basic Python features:
