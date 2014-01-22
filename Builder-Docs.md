@@ -4,19 +4,19 @@ This section contains information useful to world builders.
 
 ## Building basics
 
-- [[Default Command Help|Default in-game commands]]
-- [[Building Quickstart|Building Quick-start]]
-- [[Building Permissions|Giving build permissions to others]]
-- [[Colours|Adding colour]]
-- [[Connection Screen|Customizing the connection screen]]
+- [[Default in-game commands|Default Command Help]]
+- [[Building Quick-start|Building Quickstart]]
+- [[Giving build permissions to others|Building Permissions]]
+- [[Adding colour|Colours]]
+- [[Customizing the connection screen|Connection Screen]]
 
 ## Advanced building and World building
 
-- [[Batch Processors|Overview of batch processors]]
-- [[Batch Command Processor|Batch-command processor]]
-- [[Batch Code Processor|Batch-code processor]]
-- [[Zones|Adding zones]]
+- [[Overview of batch processors|Batch Processors]]
+ - [[Batch-command processor|Batch Command Processor]]
+ - [[Batch-code processor|Batch Code Processor]]
+- [[Adding Zones|Zones]]
 
 ## The Tutorial world
 
-- [[Tutorial World Introduction|Introduction and setup]]
+- [[Introduction and setup|Tutorial World Introduction]]
