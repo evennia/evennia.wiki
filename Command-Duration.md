@@ -1,7 +1,3 @@
-# Designing commands with a time duration
-
-# Commands with a time duration
-
 *Note: This is an advanced tutorial, don't try it until you well understand how [[Commands]] work.*
 
 <wiki:toc max_depth="3" />
@@ -9,6 +5,7 @@
 In some types of games a command should not start and finish immediately. Loading a crossbow might take a bit of time to do - time you don't have when the enemy comes rushing at you. Crafting that armour will not be immediate either. For some types of games the very act of moving or changing pose all comes with a certain time associated with it. 
 
 Below is a simple command example for adding a duration for a command to finish.
+
     from ev import default_cmds, utils
     
     class CmdEcho(default_cmds.MuxCommand):
@@ -42,6 +39,7 @@ Below is a simple command example for adding a duration for a command to finish.
             string = "You hear an echo: %s ... %s ... %s"
             string = string % (shout.upper(), shout.capitalize(), shout.lower())
             self.caller.msg(string)
+
 Import this new echo command into the default command set and reload the server. You will find that it will take 10 seconds before you see your shout coming back. You will also find that this is a *non-blocking* effect; you can issue other commands in the interim and the game will go on as usual. The echo will come back to you in its own time. 
 
 ## About utils.delay()
@@ -55,6 +53,7 @@ The call to `utils.delay(10)` is the secret. This is a thin wrapper around a Twi
 A tricky thing to remember however is that you may *not* use utils.delay() everywhere in your command body. In fact you can only use it in *returns* from one of the hook methods. The reason for this is a bit technical, but it has to do with the command handler yielding execution time until the deferred returned by each function fires ... And if that sentence didn't make sense to you, just skip it for now (you can always read up on deferreds later). Just remember that you must *return* the value from utils.delay(), and that the code will pause at that point. 
 
 You may think that this makes things overly limited. If you can only delay on a return, it means you have a limited ability to handle more advanced commands, such as commands wanting to return multiple messages with a delay between each. All is not lost however. This is how the command handler calls the command hooks on the command object (if you know your Twisted, this is technically part of a Twisted mechanism called `inlineCallbacks`): 
+
      # [...]
      # 'cmd' is the instantiated command object
     
@@ -69,6 +68,7 @@ You may think that this makes things overly limited. If you can only delay on a 
              if err: break
     
      yield cmd.at_post_cmd()
+
 You can see the full handler in `src.commands.cmdhandler.py`. 
 
 Every row it says `yield` in the code above, the cmdhandler is ready to delay execution if the command being called by the yield returns a deferred (such as `utils.delay()` does). 
@@ -125,6 +125,7 @@ A great thing about the delay introduced by `utils.delay()` is that it does not 
 The simplest way of implementing blocking is to use a technique similar to that covered on the CommandCooldown page, most of those techniques work here too. 
 
 Here is an example using an attribute on the calling character: 
+
     from ev import utils, default_cmds
     
     class CmdBigSwing(default_cmds.MuxCommand):
