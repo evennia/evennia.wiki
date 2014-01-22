@@ -1,21 +1,20 @@
-# Developer Central
 
-This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself. Everyone is welcome to [help out](http://code.google.com/p/evennia/wiki/Contributing)! If you have any questions, please feel free to ask them in the [Forum/Discussion Group](http://www.evennia.com/discussions). If you want more docs on a particular issue, consider filling out our [online form](https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0) and tell us! Bugs should be reported to the [Issue tracker](http://code.google.com/p/evennia/issues/list). You can find more links to Evennia resources from the [[Links]] page.
+This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself. Everyone is welcome to [[help out|Contributing]]! If you have any questions, please feel free to ask them in the [Forum/Discussion Group](http://www.evennia.com). If you want more docs on a particular issue, consider filling out our [online form](https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0) and tell us! Bugs should be reported to the [Issue tracker](https://github.com/evennia/evennia/issues). You can find more links to Evennia resources from the [[Links]] page.
 
 ## General Evennia development information
 
-- [[Coding Introduction|Introduction to coding with Evennia]]
-- [[Licensing|Evennia Licensing FAQ]]
-- [[Contributing|Contributing to Evennia]]
-- [Code Style Guide](http://code.google.com/p/evennia/source/browse/CODING_STYLE.txt) (Important!)
-- [Policy for 'MUX-like' default commands](UsingMUXAsAStandard)
-- [[Version Control|Setting up a Mercurial environment for coding]]
-- [[Game Planning|Planning your own Evennia game]]
-- [[First Steps Coding|First steps coding Evennia]]
+- [[Introduction to coding with Evennia|Coding Introduction]]
+- [[Evennia Licensing FAQ|Licensing]]
+- [[Contributing to Evennia|Contributing]]
+- [Code Style Guide](https://github.com/evennia/evennia/blob/master/CODING_STYLE.txt) (Important!)
+- [[Policy for 'MUX-like' default commands|Using MUX As a Standard]]
+- [[Setting up a Mercurial environment for coding|Version Control]]
+- [[Planning your own Evennia game|Game Planning]]
+- [[First steps coding Evennia|First Steps Coding]]
 
 ## Evennia Component Documentation
 
-- [ev - the flat API](evAPI)
+- [[ev - the flat API|ev API]]
 
 - [[Directory Overview|Directory Overview]]
 - [[Portal And Server|Portal and Server]]
