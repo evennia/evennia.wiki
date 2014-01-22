@@ -1,8 +1,4 @@
-# A quick tutorial for former mush users
-
-# Simple MUSH-like game in Evennia
-
-_OBS: This tutorial is still a work in progress.__
+_OBS: This tutorial is still a work in progress._
 
 <wiki:toc max_depth="3" />
 
@@ -11,6 +7,7 @@ This is a not-so short tutorial on building a simple MUSH-like game in Evennia. 
 The tutorial will step-by-step go through how to practically build necessary game systems and you will end up with a small but functioning game.
 
 The following are the (very simplistic and cut-down) features we will implement (this was taken from a feature request from a MUSH user new to Evennia). A Character in this system should:  
+
 - Have a “Power” score from 1 to 10 that measures how strong they are. (stand-in for the stat system)
 - Have a command (e.g. +setpower 4) that sets their power. (stand-in for character generation code)
 - Have a command (e.g. +attack) that lets them roll their power and produce a Combat Score between 1 and 10*Power, displaying the result and editing their object to record this number. (stand-in for +actions in the command code)
@@ -35,6 +32,7 @@ For the first few commands in this simple example, the default Character of Even
 We will however go one step further here and introduce the concept of [[Typeclasses]] just to open the possibility for more advanced changes down the line (we will use it to modify `look` later). Using a Typeclass will also mean the Character will start with a default Power Attribute and Combat score from the start. A more advanced character generation system might want to adjust the default up/down rather than to set it as a single call. 
 
 How to change the default typeclass is defined in the [Object Typeclass Tutorial](https://code.google.com/p/evennia/wiki/AddingObjectTypeclassTutorial), so refer to that for details. Here is a summary (you only need to do this once). 
+
 1. Go to `game/gamesrc/objects/examples`
 1. There should be a template file `character.py` here. *Copy* this file up one level (so it is in `game/gamesrc/objects/`)
 1. Edit your copied `character.py` file to add the "Power" attribute. See below.
@@ -44,6 +42,7 @@ How to change the default typeclass is defined in the [Object Typeclass Tutorial
 1. `@reload` Evennia.
  
 Here is the simple change to the `character.py` file: 
+
     from ev import Character as DefaultCharacter
     
     class Character(DefaultCharacter):
@@ -56,6 +55,7 @@ Here is the simple change to the `character.py` file:
             self.db.combat_score = 1
 
 Note that only *new* characters will see your new Power attribute (since it's defined only when the object is first created, existing Characters won't have it). To update yourself, run 
+
      @typeclass/force/reset self=game.gamesrc.objects.character.Character
 
 ## New Default Commands
@@ -63,6 +63,7 @@ Note that only *new* characters will see your new Power attribute (since it's de
 The bulk of code we'll create will be in the form of [[Commands]]. 
 
 First we need to tell Evennia that we want to use a custom default command set. This is outlined in detail in our [[Adding Command Tutorial|adding a new command tutorial]]. The gist of it for our case is just this first section (you only need to do this once):  
+
 1. Go to `game/gamesrc/commands`.
 1. There is a subfolder here named `examples`. *Copy* `examples/cmdset.py` to your current directory (game/gamesrc/commands).
 1. Edit `game/settings.py`, adding the following line:
@@ -78,21 +79,24 @@ We assume in this example that Players first connect into a "character generatio
 Note that this again is made so as to be easy to expand to a full-fledged game. With our simple example, we could simply set an `is_in_chargen` flag on the player and have the `+setpower` command check it. Using this method however will make it easy to add more functionality later. 
 
 What we need are the following:
-- One character generation [[Commands|Command]] to set the "Power" on the Character
-- A chargen [[Cmd Sets|CmdSet]] to hold those two commands. Lets call it !ChargenCmdset.
-- A custom !ChargenRoom type that makes this set of commands available to players in such rooms.
+
+- One character generation [[Command|Commands]] to set the "Power" on the Character
+- A chargen [[CmdSet|Command Sets]] to hold those two commands. Lets call it ChargenCmdset.
+- A custom ChargenRoom type that makes this set of commands available to players in such rooms.
 - One such room to test things in.
  
 ### The +setpower command
 
 In `game/gamesrc/commands/examples/` there is a template file named `commands.py`. Copy this up one level (to `game/gamesrc/commands`. Rename it `mushcommands.py` for clarity. We will add all our commands to the end of this file. 
 
-For this tutorial character generation will only consist of one [[Commands|Command]] on the following MUSH-like form: 
+For this tutorial character generation will only consist of one [[Command|Commands]] on the following MUSH-like form: 
+
      +setpower 4
 
-Open your new `mushcommands.py` file. It contains documented empty templates for the base command and the "!MuxCommand" type used in default Evennia. For these simple MUSH-like commands we only need the basic type. 
+Open your new `mushcommands.py` file. It contains documented empty templates for the base command and the "MuxCommand" type used in default Evennia. For these simple MUSH-like commands we only need the basic type. 
 
 Add the following to the end of the `mushcommands.py` file: 
+
     # end of mushcommands.py
     
     class CmdSetPower(Command):
@@ -126,13 +130,17 @@ Add the following to the end of the `mushcommands.py` file:
             # at this point the argument is tested as valid. Let's set it.
             self.caller.msg(power)
             self.caller.msg("Your Power was set to %i." % power)
+
 This is a pretty straightforward command. We do some error checking, then set the power on ourself. We use a `help_category` of "mush" for all our commands, just so they are easy to find and separate in the help list.  
 
-Save the file. We will now add it to a new [[Cmd Sets|CmdSet]] so it can be accessed (in a full chargen system you would of course have more than one command here).
+Save the file. We will now add it to a new [[CmdSet|Command Sets]] so it can be accessed (in a full chargen system you would of course have more than one command here).
 
 Go back to `game/gamesrc/commands/cmdset.py` and import your new `mushcommands` module at the top: 
+
      from game.gamesrc.commands import mushcommands
+
 Next scroll down and define a new command set at the end of this file, to hold only our chargen-specific command(s): 
+
     # end of cmdset.py
     
     class ChargenCmdset(CmdSet):
@@ -143,33 +151,38 @@ Next scroll down and define a new command set at the end of this file, to hold o
         def at_cmdset_creation(self):
             "This is called at initialization"
             self.add(mushcommands.CmdSetPower) 
+
 In the future you can add any number of commands to this cmdset, to expand your character generation system as you desire. Now we need to actually put that cmdset on something so it's made available to users. We could put it directly on the Character, but that would make it available all the time. It's cleaner to put it on a room, so it's only available when players are in the room. 
 
 ### Chargen areas
 
-We will create a simple Room typeclass to act as a template for all our Chargen areas. Go to `game/gamesrc/objects/examples`. There should be a template file `room.py` here. *Copy* it up one level (to `game/gamesrc/objects`). You can rename it as you will, but for now we will assume you don't. Edit this file and add a new !ChargenRoom [[Typeclasses|Typeclass]] to the end: 
-{{{ 
-# end of room.py
+We will create a simple Room typeclass to act as a template for all our Chargen areas. Go to `game/gamesrc/objects/examples`. There should be a template file `room.py` here. *Copy* it up one level (to `game/gamesrc/objects`). You can rename it as you will, but for now we will assume you don't. Edit this file and add a new ChargenRoom [[Typeclass|Typeclasses]] to the end: 
+ 
+    # end of room.py
 
-from game.gamesrc.commands.cmdset import ChargenCmdset
-class ChargenRoom(Room):
-    """
-    This room class is used by character-generation rooms. It makes
-    the ChargenCmdset available.
-    """
-    def at_object_creation(self):
-        "this is called only at first creation"
-        self.cmdset.add(ChargenCmdset, permanent=True)
-}}}
-Note how new rooms created with this typeclass will always start with the !ChargenCmdset on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [[Cmd Sets]] and [[Commands]], see the respective links. 
+    from game.gamesrc.commands.cmdset import ChargenCmdset
+    class ChargenRoom(Room):
+        """
+        This room class is used by character-generation rooms. It makes
+        the ChargenCmdset available.
+        """
+        def at_object_creation(self):
+            "this is called only at first creation"
+            self.cmdset.add(ChargenCmdset, permanent=True)
+
+Note how new rooms created with this typeclass will always start with the ChargenCmdset on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [[Command Sets]] and [[Commands]], see the respective links. 
 
 ### Testing chargen
 
 We can't test things unless we have some chargen areas to test. Log into the game (you should at this point be using the new, custom Character class). Let's dig a chargen area to test. 
+
      @dig chargen:room.ChargenRoom = chargen,finish
+
 This will create a new room of type !ChargenRoom and open an exit `chargen` to it and an exit back here named `finish`. If you see errors at this stage, you must fix them in your code. `@reload` between fixes. Don't continue until the creation seems to have worked okay. 
+
      chargen
-Being in the chargen room you should now have the `+setpower` command available, so test it out. When you leave (via the `finish` exit), the command will go away. Use `ex me` (as a privileged user) to check so the `Power` [[Attributes|Attribute]] has been set correctly.
+
+Being in the chargen room you should now have the `+setpower` command available, so test it out. When you leave (via the `finish` exit), the command will go away. Use `ex me` (as a privileged user) to check so the `Power` [[Attribute|Attributes]] has been set correctly.
 
 If things are not working, make sure your typeclasses and commands are free of bugs and that you have entered the paths to the various command sets and commands correctly. Check the logs or command line for tracebacks and errors. 
 
@@ -177,8 +190,7 @@ If things are not working, make sure your typeclasses and commands are free of b
 
 We will add our combat command  to the default command set, meaning it will be available to everyone at all times. 
 
-The combat system consists of a way to roll a random result (`+attack`). This should store the generated value to produce a "combat score". 
-Others should then be able to list all current combat scores in the room. We could do this by simply adding a second command named something like `+combatscores`, but we will instead let the default `look` command do the heavy lifting for us and display our scores as part of its normal output. 
+The combat system consists of a way to roll a random result (`+attack`). This should store the generated value to produce a "combat score". Others should then be able to list all current combat scores in the room. We could do this by simply adding a second command named something like `+combatscores`, but we will instead let the default `look` command do the heavy lifting for us and display our scores as part of its normal output. 
 
 ### Attacking with the +attack command
 
@@ -223,20 +235,25 @@ involved.
 To make the `+attack` command available to you in game, go back to `game/gamesrc/commands/cmdset.py`. You should already be importing `mushcommands` at the top from when you added your `+setpower` command.
 
 Scroll down to the `CharacterCmdSet` class and at the correct place add this line: 
+
      self.add(mushcommands.CmdAttack)
+
 `@reload` Evennia and the `+attack` command should be available to you. Run it and use e.g. `@ex` to make sure the `combat_score` attribute is saved correctly. 
 
 ### Have "look" show combat scores
 
 Next we want to display all `combat_score`s in the current room. To do this we want our normal `look` to show them, like this: 
+
      >  look
     You are in a combat arena.
     You see: Tom (cs:45), Eve (cs:3), Conan (cs:78)
+
 (where "cs" supposedly means combat score). 
 
-We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](http://code.google.com/p/evennia/source/browse/src/commands/default/general.py#43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
+We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
-Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. Next we will simply copy the default implementation of `return appearance` in there and add the tiny modification we want. You can find the default in `src/objects/objects.py` (or online [here](http://code.google.com/p/evennia/source/browse/src/objects/objects.py#760)). Copy & paste it into your own custom class, like this: 
+Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. Next we will simply copy the default implementation of `return appearance` in there and add the tiny modification we want. You can find the default in `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L784)). Copy & paste it into your own custom class, like this: 
+
     class Character(DefaultCharacter):
         """
          [...]
@@ -248,9 +265,11 @@ Go back to your custom Character typeclass in `game/gamesrc/objects/character.py
     
         def return_appearance(self):
            # [...]
+
 The default `return_appearance` method displays the current room's `desc` attribute, then gathers all characters, objects and exits in the room and displays those as a list at the end. We want to keep all this, we just want to modify how the characters are displayed. 
 
 Find the lines:
+
     for con in visible:
         key = con.key
         if con.destination:
@@ -260,9 +279,13 @@ Find the lines:
         else:
             things.append(key)
 The line
+
      users.append("{c%s{n" % key) 
-is what we want, it's responsible for showing character names (The `{c` and `{n` are just [[Colours|ANSI color markers]] to make the character names bright cyan). Change this line to
+
+is what we want, it's responsible for showing character names (The `{c` and `{n` are just [[ANSI color markers|Colours]] to make the character names bright cyan). Change this line to
+
      users.append("{c%s{n (cs:%i)" % (key, con.db.combat_score))
+
 `@reload` the server and you should be able to see other characters with their latest combat scores displayed for all to see. 
 
 ## NPC system
@@ -274,6 +297,7 @@ There are a few ways to define the NPC class. We could in theory create a custom
 ### Creating an NPC with +createNPC
 
 At the end of `mushcommands.py`, create our new command:
+
     import ev
     
     class CmdCreateNPC(Command):
@@ -311,6 +335,7 @@ At the end of `mushcommands.py`, create our new command:
             message = "%s created the NPC '%s'."
             caller.msg(message % (You, name)) 
             caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
+
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone *not* having the `nonpcs` "[permission](Locks#Permissions)" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
 
 We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher). See [[Locks]] for more information about the lock system.
@@ -323,11 +348,14 @@ Add this command to your default cmdset the same way you did the `+attack` comma
 
 Since we re-used our custom character typeclass, our new NPC already has a *Power* value - it defaults to 1. How do we change this? 
 
-There are a few ways we can do this. The easiest is to remember that the `power` attribute is just a simple [[Attributes|Attribute]] stored on the NPC object. So as a Builder or Admin we could set this right away with the default `@set` command: 
+There are a few ways we can do this. The easiest is to remember that the `power` attribute is just a simple [[Attribute|Attributes]] stored on the NPC object. So as a Builder or Admin we could set this right away with the default `@set` command: 
+
      @set mynpc/power = 6
+
 The `@set` command is too generally powerful though, and thus only available to staff. We will add a custom command that only changes the things we want players to be allowed to change. We could in principle re-work our old `+setpower` command, but let's try something more useful. Let's make a `+editNPC` command. 
 
 This is a slightly more complex command. It goes at the end of your `mushcommands.py` file as before. 
+
     class CmdEditNPC(Command):
         """
         edit an existing NPC
@@ -394,6 +422,7 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
                 # propname set, but not propval - show current value
                 caller.msg("%s has property %s = %s" % (npc.key, self.propname, 
                                                         npc.attributes.get(propname, default="N/A"))
+
 This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
 
 Add this to the default command set like before and you should be able to try it out. 
@@ -405,6 +434,7 @@ Finally, we will make a command to order our NPC around. For now, we will limit 
 The NPC, since it inherited our Character typeclass has access to most commands a player does. What it doesn't have access to are Session and Player-based cmdsets (which means, among other things that they cannot chat on channels, but they could do that if you just added those commands). 
 
 This makes the `+npc` command simple. Again, add to the end of your `mushcommands.py` module:  
+
     class CmdNPC(Command):
         """
         controls an NPC
@@ -441,16 +471,19 @@ This makes the `+npc` command simple. Again, add to the end of your `mushcommand
             # send the command order
             npc.execute_cmd(self.cmdname)
             caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname))
+
 Note that if you give an erroneous command, you will not see any error message, since that error will be returned to the npc object, not to you. If you want players to see this, you can give the caller's session ID to the `execute_cmd` call, like this:
+
      npc.execute_cmd(self.cmdname, sessid=self.caller.sessid)
+
 Another thing to remember is however that this is a very simplistic way to control NPCs. Evennia supports full puppeting very easily. A Player (assuming the "puppet" permission was set correctly) could simply do `@ic mynpc` and be able to play the game "as" that NPC. This is in fact just what happens when a Player takes control of their normal Character as well. 
 
 ## Concluding remarks
 
 This ends the tutorial. It looks like a lot of text but the amount of code you have to write is actually relatively minor. You should have a basic skeleton of a game at this point and a feel for what is involved in coding your game. 
 
-From here on you could build a few more !ChargenRooms and link that to a bigger grid. The `+setpower` command can either be built upon or accompanied by many more to get a more elaborate character generation.
+From here on you could build a few more ChargenRooms and link that to a bigger grid. The `+setpower` command can either be built upon or accompanied by many more to get a more elaborate character generation.
 
 The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack´ could be made to target a specific player (or npc) and automatically compare the two's relevant attributes to determine a result.  
 
-To continue from here, see the [[Tutorials|other tutorials]] as well as the [[Developer Central|Developer Central]].
+To continue from here, see the [[other tutorials|Tutorials]] as well as the [[Developer Central]].
