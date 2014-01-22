@@ -2,7 +2,7 @@
 
 # How to *get* Help
 
-If you cannot find what you are looking for in the [[Index|online documentation]], here's what to do:
+If you cannot find what you are looking for in the [[online documentation|Home]], here's what to do:
  
 - If you think the documentation is not clear enough, fill in our quick little [online form](https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0) and say so (no login required). Maybe the docs need to be improved or a new tutorial added! Note that this form will help you by helping us improve documentation, but you cannot get direct, specific answers back from it.
 - If you have trouble with a missing feature or a problem you think is a bug, go to the [issue tracker](http://code.google.com/p/evennia/issues/list). If you can't find the issue already reported, file a new one by filling in the handy form.
@@ -18,9 +18,9 @@ The first and easiest way you as a user can help us out is by taking part in [co
 
 If you'd like to help develop Evennia more hands-on, here are some ways to get going:
 
-- Look through our [[Index|online documentation wiki]] and see if you can help improve or expand the documentation (even small things like fixing typos!).
+- Look through our [[online documentation wiki|Index]] and see if you can help improve or expand the documentation (even small things like fixing typos!).
 - Send a message to our [forum](http://groups.google.com/group/evennia/) and/or our [IRC chat](http://webchat.freenode.net/?channels=evennia) asking about what needs doing, along with what your interests and skills are.
 - Take a look at our [issue tracker](http://code.google.com/p/evennia/issues/list) and see if there's something you feel like taking on.
 - Check out the [[Contributing]] page on how to contribute with code in practice.
 
-See [[Contributing|Contributing to Evennia]] for more detailed information.
+See [[Contributing to Evennia|Contributing]] for more detailed information.
