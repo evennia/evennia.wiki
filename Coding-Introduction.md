@@ -1,6 +1,3 @@
-# introducting some basic concepts of coding with Evennia
-
-# Evennia coding introduction
 
 Evennia allows for a lot of freedom when designing your game - but to code efficiently you still need to adopt some best practices as well as find a good place to start to learn. 
 
