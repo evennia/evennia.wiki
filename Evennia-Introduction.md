@@ -38,7 +38,7 @@ command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not cre
 
 There is a demo install of Evennia available. You can test it directly in your browser by going to http://demo.evennia.com. If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
 
-There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [[here|TutorialWorldIntroduction]]
+There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [[here|Tutorial World Introduction]]
 
 Here is also a [[screenshot|Screenshot]] of Evennia.
 
