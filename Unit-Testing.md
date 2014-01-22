@@ -1,12 +1,8 @@
-# Using and writing unit tests for Evennia.
-
-# Unit Testing
-
 *This topic is mainly of interest to people interested in helping to develop Evennia itself.*
 
 <wiki:toc max_depth="3" />
 
-Unit testing means testing components of a program in isolation from each other to make sure every part works on its own before using it with others. Extensive testing helps avoid new updates causing unexpected side effects as well as alleviates general code rot (a more comprehensive wikipedia article on unit testing can be found [here](http://en.wikipedia.org/wiki/Unit_test)).
+*Unit testing* means testing components of a program in isolation from each other to make sure every part works on its own before using it with others. Extensive testing helps avoid new updates causing unexpected side effects as well as alleviates general code rot (a more comprehensive wikipedia article on unit testing can be found [here](http://en.wikipedia.org/wiki/Unit_test)).
 
 A typical unit test calls some component of Evennia with a given input, looks at the result and makes sure that this result looks as expected. Rather than having lots of stand-alone test programs, Evennia makes use of a central *test runner*. This is a program that gathers all available tests all over the Evennia source code (called *test suites*) and runs them all in one go. Errors and tracebacks are reported. 
 
@@ -14,7 +10,7 @@ A typical unit test calls some component of Evennia with a given input, looks at
 
 To run the Evennia test suite, go to the `game/` folder and issue the command
 
- `python manage.py test` 
+    python manage.py test 
 
 A temporary database will be instantiated to manage the tests. If everything works out you will see how many tests were run and how long it took. If something went wrong you will get error messages.
 
@@ -55,6 +51,7 @@ Example of a `TestCase` class (inside a file `tests.py`):
            actual_return = myfunc(bad=True)
            # test
            self.assertEqual(expected_return, actual_return)    
+
 The above example is very simplistic, but you should get the idea. Look at `src/objects/tests.py` for more realistic examples of tests. You might also want to read the [documentation for the unittest module](http://docs.python.org/library/unittest.html).
 
 ## Testing in-game Commands
