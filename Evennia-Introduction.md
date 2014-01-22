@@ -119,4 +119,4 @@ by importing normal Python modules, there are few limits to what you can accompl
 
 If you *also* happen to know some web programming (HTML, CSS, Javascript) there is also a web presence (a website and an mud web client) to play around with ...
 
-From here you can continue to the [[Index]] to find more info about Evennia.
+From here you can continue to the [[Index|Home]] to find more info about Evennia.
