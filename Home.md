@@ -4,10 +4,11 @@ This is Evennia's manual. You should hopefully find all you need to know about c
 
 The documentation is divided into several main categories. If you are new, it might be an idea to browse the sections in the order they are listed. If you get stuck or feel the urge to improve things, see the section on [[How To Get And Give Help|how to get and give help]]. 
 
+- [[A lengthier Introduction|Evennia-Introduction]] to what Evennia is.
+- [[Getting Started|Getting Started]] with downloading, installing and setting up Evennia.
+
 ## Sections
 
-- A [[Lengthier Introduction|Evennia-Introduction]] to what Evennia is.
-- [[Getting Started|Getting Started]] with downloading, installing and setting up Evennia.
 - The [[Admin Docs|Administrative Docs]] covers running and maintaining an Evennia server once it runs.
 - The [[Builder Docs|Builder Docs]] helps for starting to build a game world using Evennia.
 - The [[Developer Central|Developer Central]] describes how Evennia works and is used by coders.
