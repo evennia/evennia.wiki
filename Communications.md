@@ -1,7 +1,3 @@
-# Handling of ooc communications in game
-
-# Communications
-
 <wiki:toc max_depth="3" />
 
 Apart from moving around in the game world and talking, players might need other forms of communication. This is offered by Evennia's `Comm` system. Stock evennia implements a 'MUX-like' system of channels, but there is nothing stopping you from changing things to better suit your taste. 
@@ -12,7 +8,7 @@ Comms rely on two main database objects - `Msg` and `Channel`. There is also the
 ## Msg
 
 The `Msg` object is the basic unit of communication in Evennia. A message works a little like an e-mail; it 
-always has a sender (a [[Players|Player]]) and one or more recipients. The recipients may be either other Players, 
+always has a sender (a [[Player|Players]]) and one or more recipients. The recipients may be either other Players, 
 or a *Channel* (see below). You can mix recipients to send the message to both Channels and Players if you like.
 
 Once created, a `Msg` is normally not changed. It is peristently saved in the database. This allows for comprehensive 
@@ -21,23 +17,23 @@ the messages they want to keep.
 
 ### Properties defined on `Msg`
 
-- `senders` - this is a reference to one or many [[Players|Player]] or [[Objects]] (normally *Characters*) sending the message. This could also be an *External Connection* such as a message coming in over IRC/IMC2 (see below). There is usually only one sender, but the types can also be mixed in any combination.
+- `senders` - this is a reference to one or many [[Player|Players]] or [[Objects]] (normally *Characters*) sending the message. This could also be an *External Connection* such as a message coming in over IRC/IMC2 (see below). There is usually only one sender, but the types can also be mixed in any combination.
 - `receivers` - a list of target [[Players]], [[Objects|Objects]] (usually *Characters*) or *Channels* to send the message to. The types of receivers can be mixed in any combination.
 - `header` - this has a max-length of 128 characters. This could be used to store mime-type information for this type of message (such as if it's a mail or a page), but depending on your game it could also instead be used for the subject line or other types of header info you want to track. Being an indexed field it can be used for quick look-ups in the database.
 - `message` - the actual text being sent.
 - `date_sent` - when message was sent (auto-created).
-- `locks` - a [[Locks|lock definition]].
+- `locks` - a [[lock definition|Locks]].
 - `hide_from` - this can optionally hold a list of objects, players or channels to hide this `Msg` from. This relationship is stored in the database primarily for optimization reasons, allowing for quickly post-filter out messages not intended for a given target. There is no in-game methods for setting this, it's intended to be done in code.
 
 You create new messages in code using `ev.create_message` (or `src.utils.create.create_message.`) 
 
-## !TempMsg
+## TempMsg
 
 `src.comms.models` contains a class called `TempMsg` which mimics the API of `Msg` but is not connected to the database. It's not used by default but you could use it in code to send non-persistent messages to systems expecting a `Msg` (like *Channels*, see the example in the next section).
 
 ## Channels
 
-Channels are [[Typeclass|Typeclassed]] entities, which mean they can be easily extended and their functionality modified. To change which channel typeclass Evennia uses, change settings.BASE_CHANNEL_TYPECLASS.
+Channels are [[Typeclassed|Typeclasses]] entities, which mean they can be easily extended and their functionality modified. To change which channel typeclass Evennia uses, change settings.BASE_CHANNEL_TYPECLASS.
 
 Channels act as generic distributors of messages. Think of them as "switch boards" redistributing `Msg` objects. Internally they hold a list of "listening" objects and any `Msg` (or `TempMsg` sent to the channel will be distributed out to all channel listeners. Channels have [[Locks]] to limit who may listen and/or send messages through them. 
 
@@ -65,7 +61,7 @@ The argument `msgobj` can be either a string, a previously constructed `Msg` or 
     # without a list if there is only one sender)
     mychan.msg("Hello!", senders=sender, persistent=True)
 
-On a more advanced note, when a player enters something like `ooc Hello!` (where `ooc` is the name/alias of a channel), this is treated as a [[Commands|System Command]] by Evennia. You may completely customize how this works by defining a system command with your own code. See [[Commands]] for more details.
+On a more advanced note, when a player enters something like `ooc Hello!` (where `ooc` is the name/alias of a channel), this is treated as a [[System Command|Commands]] by Evennia. You may completely customize how this works by defining a system command with your own code. See [[Commands]] for more details.
 
 ### Properties defined on `Channel`
 
@@ -73,8 +69,8 @@ On a more advanced note, when a player enters something like `ooc Hello!` (where
 - `aliases` - alternative native names for channels
 - `desc` - optional description of channel (seen in listings)
 - `keep_log` (bool) - if the channel should store messages (default)
-- `locks` - A [[Locks|lock definition]]. Channels normally use the access_types `send, admin` and `listen`.
+- `locks` - A [[lock definition|Locks]]. Channels normally use the access_types `send, admin` and `listen`.
 
 # External Connections
 
-Channels may also communicate through what is called an *External Connection*. Whereas normal users send messages through in-game Evennia commands, an external connection instead takes data from a remote location. [and [IRC](IMC2]) connections make use of this.  
+Channels may also communicate through what is called an *External Connection*. Whereas normal users send messages through in-game Evennia commands, an external connection instead takes data from a remote location ([[IRC]] and [[IMC2]] connections make use of this).  
