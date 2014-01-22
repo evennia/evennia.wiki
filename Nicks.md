@@ -4,8 +4,7 @@
 
 <wiki:toc max_depth="3" />
 
-*Nicks*, short for *Nicknames* is a system allowing an object (usually a [[Players|Player Character]]) to assign custom 
-replacement names for other game entities. 
+*Nicks*, short for *Nicknames* is a system allowing an object (usually a [[Player|Players]]) to assign custom replacement names for other game entities. 
 
 Nicks are not to be confused with *Aliases*. Setting an Alias on a game entity actually changes an inherent attribute on that 
 entity, and everyone in the game will be able to use that alias to address the entity thereafter. A *Nick* on the 
@@ -57,4 +56,4 @@ Nicks are are stored as the `Nick` database model and are referred from the norm
       object.nicks.del("rose", nick_type="object")
 In a command definition you can reach the nick handler through `self.caller.nicks`. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
 
-As a last note, The Evennia [[Communications|channel]] alias systems are using nicks with the `nick_type="channel"` in order to allow users to create their own custom aliases to channels. 
+As a last note, The Evennia [[channel|Communications]] alias systems are using nicks with the `nick_type="channel"` in order to allow users to create their own custom aliases to channels. 
