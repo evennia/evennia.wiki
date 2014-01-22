@@ -1,7 +1,3 @@
-# Script typeclass
-
-# Scripts
-
 <wiki:toc max_depth="3" />
 
 *Scripts* are the out-of-character siblings to the in-character [[Objects]]. The name "Script" might suggest that they can only be used to script the game but this is only part of their usefulness (in the end we had to pick a single name for them). Scripts are full Typeclassed database entities, just like Objects - with all the advantages this entails. Likewise they can also store arbitrary *Attributes*. 
@@ -16,7 +12,7 @@ Scripts can be used for many different things in Evennia:
 
 The most obvious use of Scripts may be to use them as *timers* or *Events*. Consider a script running on the object `Grandfather Clock`. The script has a timer that tells it to fire every hour. This allows the clock to chime regularly. The script might even regulate how often the clock must be rewound so it won't stop. 
 
-Scripts may act as changeable *States*. Consider for example creating a 'dark' room. It has two scripts assigned on it - one `DarkState` script, and one `BrightState` script. When characters enter the dark room, it assigns a custom [[Commands|Cmdset]] to them. This command set defines the parameters of the state they describe. In this case it limits their actions because of the darkness. After the characters have stumbled around for a while, someone brings up a torch. As a light source is now in the room, `DarkState` reacts to this by shutting down itself and handing over control to the `BrightState` script that restores normal commands. Finally, when the character with the torch leaves the room, the `BrightState` script detects this and obediently hands control back to the `DarkState`, leaving the remaining poor characters in darkness once again. 
+Scripts may act as changeable *States*. Consider for example creating a 'dark' room. It has two scripts assigned on it - one `DarkState` script, and one `BrightState` script. When characters enter the dark room, it assigns a custom [[Command Set|Command Sets]] to them. This command set defines the parameters of the state they describe. In this case it limits their actions because of the darkness. After the characters have stumbled around for a while, someone brings up a torch. As a light source is now in the room, `DarkState` reacts to this by shutting down itself and handing over control to the `BrightState` script that restores normal commands. Finally, when the character with the torch leaves the room, the `BrightState` script detects this and obediently hands control back to the `DarkState`, leaving the remaining poor characters in darkness once again. 
 
 By combining state-changes with timers one can make a room look different during nighttime than it does during the day. Weather and seasons might come and go. But one can also achieve more complex things such as state-AI systems that make mobs move around and possibly pursue characters between rooms.
 
@@ -56,7 +52,7 @@ A Script has all the properties of a typeclassed object, such as `db` and `ndb`(
 
 There is one special property:
 
-- `obj` - the [[Objects|Object]] this script is attached to (if any). You should not need to set this manually. If you add the script to the Object with `myobj.scripts.add(myscriptpath)` or give `myobj` as an argument to the `utils.create.create_script` function, the `obj` property will be set to `myobj` for you.
+- `obj` - the [[Object|Objects]] this script is attached to (if any). You should not need to set this manually. If you add the script to the Object with `myobj.scripts.add(myscriptpath)` or give `myobj` as an argument to the `utils.create.create_script` function, the `obj` property will be set to `myobj` for you.
 
 It's also imperative to know the hook functions. Normally, overriding these are all the customization
 you'll need to do in Scripts. You can find longer descriptions of these in `src/scripts/scripts.py`.
@@ -103,7 +99,7 @@ Running methods (usually called automatically by the engine, but possible to als
             self.obj.msg_contents(weather)
 This is a simple weather script that we can put on an object. Every 5 minutes it will tell everyone inside that object how the weather is.
 
-To activate it, just add it to the script handler (`scripts`) on an [[Objects|Room]]. That object becomes `self.obj` in the example above. Here we put it on a room called `myroom`:
+To activate it, just add it to the script handler (`scripts`) on an [[Room|Objects]]. That object becomes `self.obj` in the example above. Here we put it on a room called `myroom`:
     myroom.scripts.add(weather.Weather)
 In code you can also use the create function directly
 if you know how to locate the room you want:
