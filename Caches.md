@@ -55,6 +55,6 @@ The only exception to the caching is if the typeclass module had some sort of sy
 
 ## On-object Attribute cache
 
-[[Attributes|Attribute]] lookups on objects are also cached. This means that after the first access or assignment, `obj.db.attrname` is as fast as accessing any normal python property - this removes the necessity for subsequent database look-ups in order to retrieve attributes. Both `db` and `ndn` work the same way in this regard. 
+[[Attribute|Attributes]] lookups on objects are also cached. This means that after the first access or assignment, `obj.db.attrname` is as fast as accessing any normal python property - this removes the necessity for subsequent database look-ups in order to retrieve attributes. Both `db` and `ndn` work the same way in this regard. 
 
 Due to the possibility of storing objects in Attributes, the system cannot cache the value of data stored in the Attribute (this would allow for the system not detecting a stored Object being deleted elsewhere - it would still be accessible from the Attribute). So having to re-access such objects every load does incur a minor speed penalty.
