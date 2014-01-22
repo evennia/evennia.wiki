@@ -1,7 +1,3 @@
-# External links
-
-# External links and resources
-
 This is a list of resources that may be useful for Evennia users and developers.
 
 ## Evennia links
