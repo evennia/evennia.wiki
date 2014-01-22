@@ -1,7 +1,3 @@
-# Describing the Portal Session and Protocol system
-
-# Portal Sessions and Protocols
-
 *Note: This is considered an advanced topic and is mostly of interest to users planning to implement their own custom client protocol.*
 
 <wiki:toc max_depth="3" />
@@ -19,6 +15,7 @@ Writing a stable communication protocol from scratch is not something we'll cove
 Writing a protocol implementation in Twisted usually involves creating a class inheriting from a suitable Twisted parent, then overloading the methods that particular protocol requires so that it talks to Evennia. Whenever a new connection is made via this protocol, an instance of this class will be called. As various states change, specific-named methods on the class will be called (what they are named depends on the Twisted implementation). 
 
 A straight-forward protocol (like Telnet) is assumed to at least have the following components (although the actual method names might vary):
+
 - `connectionMade` - called when a new connection is made. This must call `self.init_session()` with three arguments: an *identifier* for the protocol type (e.g. the string 'telnet' or 'ssh'), the *IP address* of the client connecting, and a reference to the *sessionhandler*. The sessionhandler is by convention made available by storing it on the protocol's *Factory* in `src/server/portal.py`, see that file for examples. Doing it this way avoids many possible recursive import issues.
 - `connectionLost` - called when connection is dropped for whatever reason. This must call `self.sessionhandler.disconnect(self)` so the handler can make sure the disconnect is reported to the rest of the system.
 - `getData` - data arriving from the player to Evennia. This should apply whatever custom formatting this protocol needs, then relay the data to `self.sessionhandler.data_in(self, msg, data)`.
@@ -43,6 +40,7 @@ The Session class must implement the following method hooks (which must be named
 ## Out-of-band communication
 
 Out-of-band communication (OOB) is data being sent to and fro the player's client and the server on the protocol level, often due to the request of the player's client software rather than any sort of active input by the player. There are two main types: 
+
 - Data requested by the client to which the server responds immediately. This could for example be data that should go into a window that the client just opened up.
 - Data the server sends to the client to keep it up-to-date. A common example of this is something like a graphical health bar - *whenever* the character's health status changes the server sends this data to the client so it can update the bar graphic. This sending could also be done on a timer, for example updating a weather map regularly.
 
@@ -58,6 +56,7 @@ So to summarize: To implement a Portal protocol with OOB communication support, 
 Let's say we want our client to be able to request the character's current health, stamina and maybe some skill values. In our Portal protocol we somehow parse the incoming data stream and figure out what the request for health looks like. We map this to the Evennia `get_health` function. 
 
 We point `settings.OOB_FUNC_MODULE` to someplace in `game/` and create a module there with the following functions:
+
     # the caller is automatically added as first argument
     def get_health(character):
         "Get health, stored as simple attribute"    
@@ -72,7 +71,9 @@ We point `settings.OOB_FUNC_MODULE` to someplace in `game/` and create a module 
         if master:
             return character.db.skills_master.get(skillname, "NoSkill")
         return character.db.skills.get(skillname, "NoSkill")
+
 Done, the functions will return what we want assuming Characters do store this information in our game. Let's finish up the first part of the portal protocol: 
+
     # this method could be named differently depending on the 
     # protocol you are using (this is telnet)
     def lineReceived(self, string):
@@ -92,7 +93,9 @@ Done, the functions will return what we want assuming Characters do store this i
        [...]
     
        self.sessionhandler.oob_data_out(outdict)   
+
 The Server will properly accept this and call the relevant functions to get their return values for the health, stamina and skill. The return values will be packed in a dictionary keyed by function name before being passed back to the Portal. We need to define `oob_data_out(data)` in our portal protocol to catch this: 
+
     def oob_data_out(self, data):
         # the indata is a dictionary {funcname:retval}
     
@@ -104,6 +107,7 @@ The Server will properly accept this and call the relevant functions to get thei
          [...]
         # send off using the protocols send method (this is telnet)
         sendLine(outstring)
+
 As seen, `oob_data` takes the values and formats into a form the protocol understands before sending it off. 
 
 ### Implementing auto-sending
@@ -117,13 +121,16 @@ Evennia has a plugin-system that allows you to add new custom Protocols without 
 Take a look at for example `src/server/portal.py`, notably the sections towards the end of that file. These are where the various in-built services like telnet, ssh, webclient etc are added to the Portal (there is an equivalent but shorter list in `src/server.server.py`. 
 
 To add a new service of your own (for example your own custom client protocol) to e.g. the Portal, create a new module in `game/gamesrc/conf/`. Let's call it `myproc_plugin.py`. We need to tell the Server or Portal that they need to import this module. In `game/settings.py`, add one of the following: 
+
     # add to the Server
     SERVER_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin')
     # or, if you want to add to the Portal
     PORTAL_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin') 
+
 This module can contain whatever you need to define your protocol, but it *must* contain a function `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function `start_plugin_services` must contain all startup code the server need. The `app` argument is a reference to the Portal application itself so the custom service can be added to it. The function should not return anything. 
 
 This is how it can look: 
+
     # game/gamesrc/conf/myproc_plugin.py
     
     # here the new Portal Twisted protocol is defined
@@ -149,7 +156,7 @@ This is how it can look:
          # add to the main portal application
          portal.services.addService(my_service)
 
-One the module is defined and targeted in settings, just reload the server and your new protocol/services should start with the others.
+On e the module is defined and targeted in settings, just reload the server and your new protocol/services should start with the others.
 
 # Assorted notes
 
