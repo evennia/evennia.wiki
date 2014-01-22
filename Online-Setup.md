@@ -15,30 +15,33 @@ By far the simplest and probably cheapest option. Evennia will run on your own, 
 - Full control over the server/hardware (it sits right there!)
 - Easy to set up.
 - Also suitable for quick setups - e.g. to briefly show off results to your collaborators.
+
 **Disadvantages**
 - You need a good internet connection, ideally without any upload/download limits/costs.
 - If you want to run a full game this way, your computer needs to always be on. It could be noisy, and as mentioned, the electrical bill is worth considering.
 - No support or safety - if your house burns down, so will your game. Also, you are yourself responsible for backups etc (some would consider this an advantage).
 - Home IP numbers are often dynamically allocated, so for permanent online time you need to set up a DNS to always re-point to the right place (see below).
 
-### Set up your own machine as a server
+### Setting up your own machine as a server
 
 Making Evennia available from your own machine is mainly a matter of configuring eventual firewalls to let Evennia's ports through. With Evennia running, note which ports it is using (defaults are 4000 for telnet and 8000 for webclient, we assume them below). 
+
 1. Go to http://www.whatismyip.com/ (or similar site). They should tell you which IP address you are connecting from, e.g. `230.450.0.222`.
 1. In your web browser, go to `http://230.450.0.222:8000`, where the last `:8000` is the webclient port Evennia uses. If you see Evennia's website and can connect to the webclient - -congrats, that's it! Try to connect with a traditional MUD-client to the telnet port too, just to make sure.
 1. Most likely you won't see the Evennia website right away though. This is probably because you have a firewall blocking the ports we need. There could also be a hardware-router between your computer and the Internet - in that case the IP address we see "from the outside" is actually the router's IP, not that of your computer on your local network.
 - You need to let Evennia data out through your router/firewall. How you do that varies with manufacturer and software. But in principle you should look for something called "Port forwarding" or similar. You want to route port 8000/4000 from your computer to an "outgoing port" that the world can see. That latter port does *not* have to have the same number as the internal port! For example, you might want to connect port 8000 to an outgoing port 80 - this is the port HTTP requests use and web browsers automatically look for. If you use port 80 you won't have to specify the port number in the url of your browser. If you run other web servers on your machine, that could be an issue though.
-- I found that I had to reboot my router for this to take effect, so worth trying if you still cannot get to the Evennia website through your browser.
+- For some routers you have to reboot the router for the firewall changes to to take effect, so worth trying if you still cannot get to the Evennia website through your browser.
 1. At this point you should be able to invite people to play your game on `http://230.450.0.222:8000` or via telnet to `230.450.0.222` on port `4000`.
 
 A complication with using a specific IP address like this is that your home IP might not remain the same. Many ISPs (Internet Service Providers) allocates a dynamic IP to you which could change at any time. When that happens, that IP you told people to go to will be worthless. Also, that long string of numbers is not very pretty, is it? It's hard to remember and not easy to use in marketing your game. What you need is to alias it to a more sensible domain name - an alias that follows you around also when the IP changes.
 
-1. To set up a domain name alias, we recommend starting with a free domain name from [FreeDNS](http://freedns.afraid.org/). Once you register there (it's free) you have access to tens of thousands domain names that people have "donated" to allow you to use for your own sub domain. For example, `strangled.net` is one of those available domains. So tying our IP address to `strangled.net` using the subdomain `evennia` would mean that one could henceforth direct people to http://evennia.strangled.net:8000 for their gaming needs - far easier to remember!
-1. So how do we make this new, nice domain name follow us also if our IP changes? For this we need to set up a little program on our computer. It will check whenever our ISP decides to change our IP and tell FreeDNS that. There are many alternatives to be found from FreeDNS:s homepage, one that works on multiple platforms is [inadyn](http://www.inatech.eu/inadyn/). Get it from their page or, in Linux, through something like
-     apt-get install inadyn
+1. To set up a domain name alias, we recommend starting with a free domain name from [FreeDNS](http://freedns.afraid.org/). Once you register there (it's free) you have access to tens of thousands domain names that people have "donated" to allow you to use for your own sub domain. For example, `strangled.net` is one of those available domains. So tying our IP address to `strangled.net` using the subdomain `evennia` would mean that one could henceforth direct people to `http://evennia.strangled.net:8000` for their gaming needs - far easier to remember!
+1. So how do we make this new, nice domain name follow us also if our IP changes? For this we need to set up a little program on our computer. It will check whenever our ISP decides to change our IP and tell FreeDNS that. There are many alternatives to be found from FreeDNS:s homepage, one that works on multiple platforms is [inadyn](http://www.inatech.eu/inadyn/). Get it from their page or, in Linux, through something like `apt-get install inadyn`.
 1. Next, you login to your account on FreeDNS and go to the [Dynamic](http://freedns.afraid.org/dynamic/) page. You should have a list of your subdomains. Click the `Direct URL` link and you'll get a page with a text message. Ignore that and look at the URL of the page. It should be ending in a lot of random letters. Everything after the question mark is your unique "hash". Copy this string.
 1. You now start inadyn with the following command (Linux):
-    inadyn --dyndns_system default@freedns.afraid.org -a <my.domain>,<hash> &
+
+    `inadyn --dyndns_system default@freedns.afraid.org -a <my.domain>,<hash> &`
+
  where `<my.domain>` would be `evennia.strangled.net` and `<hash>` the string of numbers we copied from FreeDNS. The `&` means we run in the background (might not  be valid in other operating systems). `inadyn` will henceforth check for changes every 60 seconds. You should put the `inadyn` command string in a startup script somewhere so it kicks into gear whenever your computer starts. 
 
 ## Remote hosting
@@ -53,12 +56,13 @@ The options you probably need to look for are *shell account services* or *VPS:e
 - Usually runs a Linux flavor, making it easy to install Evennia.
 - Support. You don't need to maintain the server hardware. If your house burns down, at least your game stays online. Many services guarantee a certain level of up-time and might also do regular backups for you (this varies).
 - Gives a fixed domain name, so no need to mess with IP addresses.
+
 **Disadvantages**
 - Might be pretty expensive (more so than a web hotel)
 - Linux flavors might feel unfamiliar to users not used to ssh/PuTTy and the Linux command line.
 - You are probably sharing the server with many others, so you are not completely in charge. CPU usage might be limited. Also, if the server people decides to take the server down for maintenance, you have no choice but to sit it out (but you'll hopefully be warned ahead of time).
 
-### Set up Evennia on a remote shell account/VPS
+### Setting up Evennia on a remote shell account/VPS
 
 Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [[Getting Started|Getting Started]] instructions normally. Ports might be an issue, so make sure you know which ports are available to use. 
 
