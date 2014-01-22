@@ -1,7 +1,3 @@
-# A brief explanation of what MUSH softcode is and why we use Python instead.
-
-# On MUX and Softcode: A brief overview
-
 <wiki:toc max_depth="3" />
 
 Evennia was originally created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. Although it has since grown to be adaptable to any style of MU`*` it still ships with 'MUX-like' default commands. 
@@ -15,17 +11,24 @@ Writing and installing softcode is done through a MUD client. As is such, it is 
 ## Examples of Softcode
 
 Here is a simple 'Hello World!' command:
+
     @set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
+
 Pasting this into a MUX/MUSH and typing 'hello' will theoretically yield 'Hello World!', assuming certain flags are not set on your player object.
 
 Setting attributes is done via `@set`. Softcode also allows the use of the ampersand (`&`) symbol. This shorter version looks like this:
+
     &HELLO_WORLD.C me=$hello:@pemit %#=Hello World!
+
 Perhaps I want to break the Hello World into an attribute which is retrieved when emitting:
+
     &HELLO_VALUE.D me=Hello World
     &HELLO_WORLD.C me=$hello:@pemit %#=[v(HELLO_VALUE.D)]
+
 The v() function returns the HELLO_VALUE.D attribute on the object that the command resides (`me`, which is yourself in this case). This should yield the same output as the first example.
 
 If you are still curious about how Softcode works, take a look at some external resources:
+
 - http://www.tinymux.com/wiki/index.php/Softcode
 - http://www.duh.com/discordia/mushman/man2x1
 
@@ -36,6 +39,7 @@ Softcode is excellent at what it was intended for: simple things. It is an incre
 Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they were even seven or eight years ago, they can still stutter under the weight of the more complex systems if not designed properly.
 
 To further illustrate the lack of readability for building larger systems in softcode, here is another example, !PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
+
     &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
     u(ifo)/INC`FILENAME;@assert strlen(%q<filename>)=@nspemit \
     %#=announce(INFO)%BERROR: Info file name empty.;@switch/inline \
@@ -59,7 +63,9 @@ To further illustrate the lack of readability for building larger systems in sof
     %q<filename> Info File},{@nspemit %#=announce(INFO)%BYou set \
     [name(%q<target>)]'s %q<filename> Info File!;@nspemit \
     %q<target>=announce(INFO)%B%n set your %q<filename> Info File!}
+
 (Note that the softcode is actually all one line, it was split to be viewable on this wiki). Below is the rough Evennia equivalent functionality as an Evennia command method, written by the same softcode author after a week of learning Evennia: 
+
     def switch_set(self,target,files,rhs,isadmin):
         if self.caller is not target and not isadmin:
             self.caller.msg("ERROR: You may not set that person's files.")
@@ -83,6 +89,7 @@ To further illustrate the lack of readability for building larger systems in sof
                     target.caller.msg(self.caller.key + " set your '" + info.strip() + "' info file!")
                 target.db.infofiles = dict(self.files)
         return
+
 The details of the implementation are unimportant, the difference in readability is the main point here.
 
 ## Changing Times
@@ -100,7 +107,7 @@ Advanced coding in Evennia is primarily intended to be done outside the game, in
 full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using 
 a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
-# Your Solution =
+# Your Solution
 
 Adding advanced and flexible building commands to your game is easy and will probably be enough to satisfy most creative builders. However, if you really, *really* want to offer online coding there is of course nothing stopping you from adding that to Evennia, no matter our recommendations. You could even re-implement MUX' softcode in Python should you be very ambitious. 
 
