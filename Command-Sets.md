@@ -1,35 +1,34 @@
-# Command Sets are used to group commands.
-
-# Command Sets
-
 Command Sets are intimately linked with [[Commands]] and you should be familiar with Commands before reading this page. The two pages where split for ease of reading.
 
 <wiki:toc max_depth="3" />
 
 A *Command Set* (often referred to as a !CmdSet or cmdset) is the basic unit for storing one or more *Commands*. A given Command can go into any number of different command sets. Storing Command classes in a command set is the *only* way to make the commands available to use in your game. 
 
-When storing a !CmdSet on an object, will you make the commands commands in that command set available to the object or (with a flag set) to objects in the same room.
+When storing a CmdSet on an object, will you make the commands commands in that command set available to the object or (with a flag set) to objects in the same room.
 
 An example is the default command set stored on new Characters. This command set contains all the useful commands, from `look` and `inventory` to `@dig` and `@reload` ([permissions](Locks#Permissions) then limit which players may use them, but that's a separate topic). 
 
 Another example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on.
 
-!CmdSets can be stored either on game [[Sessions]], [[Objects|Objects]] or on [[Players]]. There is also a special (Session-) command set used when Players are not yet logged into the game. 
+CmdSets can be stored either on game [[Sessions]], [[Objects|Objects]] or on [[Players]]. There is also a special (Session-) command set used when Players are not yet logged into the game. 
 
-If you want a quick start into defining your first commands and use them with command sets, you can head over to the [[Adding Command Tutorial|beginner's tutorial]] which steps through things without the explanations. 
+If you want a quick start into defining your first commands and use them with command sets, you can head over to the [[Adding Command Tutorial]] which steps through things without the explanations. 
 
 ## Command Sets searched
 
 When a user issues a command, it is matched against the [merged](CmdSets#Adding_and_merging_command_sets) command sets available to the player at the moment. Which those are may change at any time (such as when the player walks into the room with the `Window` object described earlier). 
 
-The currently valid command sets are collected from the following sources, in this order:
+The currently valid command sets are collected from the following sources:
+
 - The active cmdset on the Character object
 - The cmdsets of objects carried by the Character
 - The cmdset of the current location
 - The cmdset(s) of objects in the current location (this includes exits)
-- The [[Comms|channel]] commandset if any channels are available
-- The cmdset defined on the [[Player]] object controlling the character
+- The cmdset defined on the [[Player|Players]] object controlling the character
 (we use the "Character" object as an example above, but since Characters are just normal Objects, this lookup is true for any object. An NPC or a Flower pot have commands made available to them in the same way). 
+- The [[channel|Communications]] commandset if any channels are available
+
+They are merged together according to their respective _priority order_ discussed further down.
 
 ## Default command sets
 
@@ -44,8 +43,7 @@ Except for the unloggedin cmdset, cmdsets stored on these various levels are mer
 
 ## Defining Command Sets
 
-A !CmdSet is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent (`ev.CmdSet` or `src.commands.cmdset.CmdSet`). The !CmdSet class only needs to
+A CmdSet is, as most things in Evennia, defined as a Python class inheriting from the correct parent (`ev.CmdSet` or `src.commands.cmdset.CmdSet`). The CmdSet class only needs to
 define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [merge rules](Commands#Merge_rules) section). 
     from ev import CmdSet
     from game.gamesrc.commands import mycommands
