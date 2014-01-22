@@ -1,14 +1,12 @@
-# Creating your own object Typeclasses
-
-# Creating your own object classes
-
 Evennia comes with a few very basic classes of in-game entities:
+
     Object
        |
        Character
        Room
        Exit
-The more specific object-types are just children of the basic `Object` class (technically these are all [[Typeclasses|Typeclassed]] entities, but for this tutorial, just treat them as normal Python classes). 
+
+The more specific object-types are just children of the basic `Object` class (technically these are all [[Typeclassed|Typeclasses]] entities, but for this tutorial, just treat them as normal Python classes). 
 
 For your own game you will most likely want to expand on these very simple beginnings. It's normal to want your Characters to have various attributes. Maybe Rooms should hold extra information or even *all* Objects in your game should have properties not included in basic Evennia. 
 
@@ -75,6 +73,7 @@ If you do want that however, you need to also overload these subclasses. For eac
 1. Reload Evennia.
 
 This will give you maximum flexibility with creating and expanding your own types of rooms, characters and exit objects (or not). Below is an example of a new `myroom.py`:
+
     # file gamesrc/objects/myroom.py
     from ev import Object
     from gamesrc.objects.myobject import MyObject
@@ -90,10 +89,13 @@ This will give you maximum flexibility with creating and expanding your own type
 Let's say you have already created a slew of objects (Characters, Rooms, what have you). Now you change the default typeclass for that type of object (as described above). Unfortunately those old objects will not know about this yet. If you want to update them you have to do this manually. Luckily you only have to do this once, but it's a good case for planning your game and its base typeclasses *before* starting to build stuff.
 
 If you only have a few objects to change (such as when changing the Character typeclass and you are the only player), the in-game command `@typeclass` can force-change an object's typeclass: 
+
      @typeclass/force/reset object:path.to.your.new.typeclass 
+
 The /force/reset will purge everything from your old typeclass, including Attributes, so be sure of what you are doing. Also, before doing this change to yourself, make sure your new typeclass works correctly! Test it on another object first.  
 
 For larger changes, you are best off to do the change using code. Typeclassed objects have a useful method called `swap_typeclass`. All you need to do is to flip through all existing objects, calling this. Here is an example of how to do it using some Django magic: 
+
     from django.conf import settings
     import ev
     
@@ -107,7 +109,6 @@ For larger changes, you are best off to do the change using code. Typeclassed ob
     for obj in ev.managers.objects.filter(db_typeclass_path=old_default):
         obj.swap_typeclass(new_default)
     
-
 Above we use one of the Django database managers to query the database. We are looking for the main thing typeclasses store in the database, namely the full python path to the typeclass. We find all objects still using the old typeclass and swap them to the new on. For more on Django database access, see the Django manual and/or peruse `ev.managers`.
 
 # Notes
@@ -115,8 +116,10 @@ Above we use one of the Django database managers to query the database. We are l
 All above examples puts each class in its own module. This makes it easy to find, but it is really up to you how you organize things. There is nothing stopping you from putting all base classes into one module, for example. 
 
 Also remember that Python may dynamically rename module classes as they are imported. So if you feel it annoying to have to refer to your new default as `MyObject` all the time, you can also import them to another name like in the below example: 
+
     from ev import Object as BaseObject
     from gamesrc.objects.myobject import MyObject as Object
     class MyRoom(Object, BaseObject):
          [...]
+
 This doesn't actually change the meaning of the code, but might make the relationships clearer inside a module. 
