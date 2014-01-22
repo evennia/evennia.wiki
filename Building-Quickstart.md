@@ -60,7 +60,7 @@ If you try the `get` command we will pick up the box. So far so good, but if we 
 
     > @lock box = get:false()
 
-Locks are a rather [[Locks|big topic]], but for now that will do what we want. This will lock the box 
+Locks are a rather [[big topic|Locks]], but for now that will do what we want. This will lock the box 
 so noone can lift it. The exception is superusers, they override all locks and will pick it up anyway. Make sure you are quelling your superuser powers and try to get the box now:
 
     > get box
