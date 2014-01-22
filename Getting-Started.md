@@ -10,6 +10,7 @@ This will help you download, install and start Evennia for the first time.
 ## Quick start
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
+
 1. *Get the pre-requisites (Python, Django, Twisted, South and Mercurial)*.
 1. *Start a command terminal/dos prompt and change directory to where you want to have your 'evennia' folder appear*.
 1. `hg clone https://code.google.com/p/evennia/ evennia`
