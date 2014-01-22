@@ -1,8 +1,7 @@
+
 > *A MUD (originally Multi-User Dungeon, with later variants Multi-User Dimension and Multi-User Domain),  pronounced /ˈmʌd/, is a multiplayer real-time virtual world described primarily in text. MUDs combine elements of role-playing games, hack and slash, player versus player, interactive fiction, and online chat. Players can read or view descriptions of rooms, objects, other players, non-player characters, and actions performed in the virtual world. Players typically interact with each other and the world by typing commands that resemble a natural language.*" - [Wikipedia](http://en.wikipedia.org/wiki/MUD)
 
 <wiki:toc max_depth="1" />
-
-# Evennia introduction
 
 If you are reading this, it's quite likely you are dreaming of creating and running a text-based massively-multiplayer game ([MUD/MUX/MUSH](http://tinyurl.com/c5sc4bm) etc) of your very own. You might just be 
 starting to think about it, or you might have lugged around that *perfect*
