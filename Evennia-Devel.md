@@ -1,8 +1,10 @@
-# Summary of changes in devel-branch
-
 This page serves as a changelog of the various bigger updates of Evennia over time. 
 
 <wiki:toc max_depth="1" />
+
+# Status as of January 2014
+
+All clones have merged. We are in the process of cleaning up and fixing bugs after the latest feature merges.
 
 # Devel-clone as of October 2013
 
