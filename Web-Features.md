@@ -16,9 +16,11 @@ Since it's not recommended to edit files in `src/` directly, we need to devise a
 
 1. Copy the entire `src/web` directory into `game/gamesrc/` and do your modifications to the copy. Make sure to retain permissions so the server can access the directory (in linux you can do this with something like `cp -ra src/web game/gamesrc/`)
 1. Re-link all relevant path variables to the new location. In settings add the following lines:
-     ROOT_URLCONF = "game.gamesrc.web.urls"
-     TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE),)
-     MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media"`). 
+     
+        ROOT_URLCONF = "game.gamesrc.web.urls"
+        TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE),)
+        MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media"`). 
+
 1. Reload the server (you want to also restart the Portal at this point to make sure it picks up the new web location).
 
 You should now have a separate website you can edit as you like. Be aware that updates we do to `src/web` will not transfer automatically to your copy, so you'll need to apply updates manually.
