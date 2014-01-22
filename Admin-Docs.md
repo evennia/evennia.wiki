@@ -5,17 +5,17 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 ## Installation and Early Life
 
 - [Choosing an SQL Server](ChoosingAnSQLServer)
-- [[Getting Started|Getting Started - Installing Evennia]]
-- [[Start Stop Reload|Starting, stopping, reloading and resetting Evennia]]
-- [[Updating Your Game|Keeping your game up to date]]
-- [[Online Setup|Making your game available online]]
+- [[Getting Started - Installing Evennia|Getting Started]]
+- [[Starting, stopping, reloading and resetting Evennia|Start Stop Reload]]
+- [[Keeping your game up to date|Updating Your Game]]
+- [[Making your game available online|Online Setup]]
 
 ## Customizing the server
 
-- [[Settings Default|Changing the Settings]]
-- [[Internationalization|Change Evennia's language]]
-- [[Apache Config|Apache webserver configuration]] (optional)
-- [[Text Encodings|Changing text encodings used by the server]]
+- [[Changing the Settings|Settings Default]]
+- [[Change Evennia's language|Internationalization]]
+- [[Apache webserver configuration|Apache Config]] (optional)
+- [[Changing text encodings used by the server|Text Encodings]]
 - [How to connect Evennia to IRC channels](IRC)
 - [How to connect Evennia to an IMC2 network](IMC2)
 - [How to connect Evennia to RSS feeds](RSS)
@@ -26,5 +26,5 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ## Working with Evennia
 
-- [[Version Control|Setting up your work environment with version control]]
-- [[First Steps Coding|First steps coding with Evennia]]
+- [[Setting up your work environment with version control|Version Control]]
+- [[First steps coding with Evennia|First Steps Coding]]
