@@ -168,22 +168,22 @@ Let's test to make a new type of object. This example is an object that returns 
 1. In the module import the base `Object` typeclass. This is either the module you copied containing the `Object` base typeclass or the default `ev.Object`. Here we will assume the latter.
 1. Make a new class inheriting from `Object`. Overload hooks on it to add new functionality. Here is an example of how the file could look:
  
-       from random import choice
-       from ev import Object
-        
-       class WiseObject(Object):
-           "An object speaking when someone looks at it"
-           def at_object_creation(self):
-               "Called when object is first created"
-               self.db.wise_texts = ["I see you too!",
-                                     "I see all things you do.",
-                                     "The world is like a box of chocolate."]("abi"])
-           def return_appearance(self, looker):
-               "Called by the look command"
-               string = super(WiseObject, self).return_appearance(looker)
-               wisewords = "\n\n%s looks back at you and says: '%s'" 
-               wisewords = wisewords % (self.key, choice(self.db.wise_texts))
-               return string + wisewords
+        from random import choice
+        from ev import Object
+         
+        class WiseObject(Object):
+            "An object speaking when someone looks at it"
+            def at_object_creation(self):
+                "Called when object is first created"
+                self.db.wise_texts = ["I see you too!",
+                                      "I see all things you do.",
+                                      "The world is like a box of chocolate."]("abi"])
+            def return_appearance(self, looker):
+                "Called by the look command"
+                string = super(WiseObject, self).return_appearance(looker)
+                wisewords = "\n\n%s looks back at you and says: '%s'" 
+                wisewords = wisewords % (self.key, choice(self.db.wise_texts))
+                return string + wisewords
        
 1. Check your code for bugs.
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path.
