@@ -21,6 +21,7 @@ Let's take the example of a night/day system. The way we want to use this is to 
 One could imagine every [[Objects|Room]] in the game having a script running on themselves that fire regularly. It's however much better (easier to handle and using a lot less computing resources) to use a single, global, ticker script. You create a "global" Script the way you would any Script except you don't assign it to any particular object. 
 
 To let objects use this global ticker, we will utilize a *subscription model*. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
+
     from ev import Script
     class TimeTicker(Script):
         """
@@ -59,6 +60,7 @@ It's worth noting that the simple recipe above can be used for all sorts of tick
 This particular !TimeTicker-example could be further optimized. All subscribed rooms are after all likely to echo the same time related text. So this text can be pre-set already at the Script level and echoed to each room directly. This way the subscribed objects won't need a custom `echo_daynight()` method at all.
 
 Here's the more efficient example (only showing the new stuff). 
+
     ...
     ECHOES = ["The sun rises in the east.", 
               "It's mid-morning", 
@@ -92,11 +94,12 @@ Tickers are really intended to be created and handled from your custom commands 
 There is no way to create a global script using non-superuser commands, and even if you could use `@script` to put it on an object just to test things out, you also need a way to subscribe objects to it. 
 
 With `@py` this would be something like this: 
- {{{
- @py ev.create_script(TimeTicker) # if persistent=True, this only needs to be done once 
- @py ev.search_script("daynight_ticker").subscribe(self.location)
- }}}
+ 
+    @py ev.create_script(TimeTicker) # if persistent=True, this only needs to be done once 
+    @py ev.search_script("daynight_ticker").subscribe(self.location)
+ 
 If you think you will use these kind of ticker scripts a lot, you might want to create your own command for adding/removing subscriptions to them. Here is a complete example: 
+
     import ev
     class CmdTicker(ev.default_cmds.MuxCommand):
         """
