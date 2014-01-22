@@ -1,5 +1,3 @@
-# Apache Configuration
-
 This is an optional section only relevant for advanced users preferring to use a third-party web server to power Evennia's front-end. For most users the in-built Twisted web server should be enough. The in-built server works out of the box without any extra configuration. Note that the ajax web client will probably *not* work (at least not without tweaking) on a third-party web server.
 
 <wiki:toc max_depth="3" />
@@ -16,11 +14,11 @@ It's important to note that on Windows, you will be unable to run the game and y
 
 ### Install mod_wsgi
 
-mod_wsgi is an excellent, secure, and high-performance way to serve Python projects. Code reloading is a breeze, Python modules are executed as a user of your choice (which is a great security win), and mod_wsgi is easy to set up on most distributions.
+`mod_wsgi` is an excellent, secure, and high-performance way to serve Python projects. Code reloading is a breeze, Python modules are executed as a user of your choice (which is a great security win), and mod_wsgi is easy to set up on most distributions.
 
 For the sake of brevity, this guide will refer you to mod_wsgi's [installation instructions](http://code.google.com/p/modwsgi/wiki/InstallationInstructions) page, as their guides are great. For those that are running Debian or Ubuntu, you may install the entire stack with the following command:
 
-`sudo aptitude install libapache2-mod-wsgi`
+    sudo aptitude install libapache2-mod-wsgi
 
 This should install apache2 (if it isn't already), mod_wsgi, and load the module. On Fedora or CentOS, you'll do this with `yum` and a similar package name that you'll need to search for. On Windows, you'll need to download and install apache2 and mod_wsgi binaries.
 
@@ -34,7 +32,7 @@ Read the comments and change the paths to point to the appropriate locations wit
 
 You'll then want to reload or restart apache2. On Debian/Ubuntu, this may be done via:
 
-`sudo /etc/init.d/apache2 restart` or `sudo /etc/init.d/apache2 reload`
+    sudo /etc/init.d/apache2 restart` or `sudo /etc/init.d/apache2 reload
 
 ### Enjoy
 
@@ -52,6 +50,7 @@ If you get strange (and usually uninformative) `Permission denied` errors from A
 
 One user commented that they had to add the following to their 
 Apache config to get things to work. Not confirmed, but worth trying if there are trouble.
+
     <Directory "/home/<yourname>/evennia/game/web">
                     Options +ExecCGI
                     Allow from all
