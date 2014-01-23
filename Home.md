@@ -9,7 +9,7 @@ The documentation is divided into several main categories. If you are new, it mi
 
 ## Sections
 
-- The [[Admin Docs|Administrative Docs]] covers running and maintaining an Evennia server once it runs.
+- The [[Admin Docs|Administrative Docs]] covers running and maintaining an Evennia server.
 - The [[Builder Docs|Builder Docs]] helps for starting to build a game world using Evennia.
 - The [[Developer Central|Developer Central]] describes how Evennia works and is used by coders.
 - The [[Tutorials & Examples|Tutorials]] contains help pages on a step-by-step or tutorial format. 
