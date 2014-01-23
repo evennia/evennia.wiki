@@ -7,7 +7,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [[Contributing to Evennia|Contributing]]
 - [Code Style Guide](https://github.com/evennia/evennia/blob/master/CODING_STYLE.txt) (Important!)
 - [[Policy for 'MUX-like' default commands|Using MUX As a Standard]]
-- [[Setting up a Git environment for coding|Version Control]]
+- [[Setting up a Git environment for coding|Version Control]] (In-Progress)
 - [[Planning your own Evennia game|Game Planning]]
 - [[First steps coding Evennia|First Steps Coding]]
 
