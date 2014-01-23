@@ -1,7 +1,4 @@
-
 **Note: This page needs updating to GIT.**
-
-# Using Mercurial version control for coding
 
 # Setting up a coding environment with version control
 
