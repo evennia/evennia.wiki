@@ -1,4 +1,3 @@
-
 Evennia allows for a lot of freedom when designing your game - but to code efficiently you still need to adopt some best practices as well as find a good place to start to learn. 
 
 Here are some pointers to get you going. 
@@ -17,7 +16,7 @@ You can complement your exploration by peeking at the sections of the much more 
 
 ## Plan before you code
 
-Before you start coding away at your dream game, take a look at our [[Game Planning|game planning hints and tips]] page. It might hopefully help you avoid some common pitfalls and time sinks. 
+Before you start coding away at your dream game, take a look at our [[Game Planning]] page. It might hopefully help you avoid some common pitfalls and time sinks. 
 
 ## Docs are here to help you
 
