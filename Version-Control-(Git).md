@@ -9,10 +9,10 @@ If you haven't already, you will need to install Git on your platform. You can f
 ### Step 1: Install Git (Linux)
   
 **Fedora Linux**  
-`$ yum install git-core`  
+`yum install git-core`  
 
 **Debian Linux** _(Ubuntu, Linux Mint, etc.)_  
-`$ apt-get install git`  
+`apt-get install git`  
   
 ### Step 1a: Install Git (other platforms)  
   
@@ -32,7 +32,7 @@ To avoid a common issue later, you will need to set a couple settings; first you
 # Forking from Evennia
 
 ### Step 1: Fork the evennia/master repository
-The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository. A fork is a clone of the master repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to Evennia's master repository for merging.  At the top of [this page](), click the "Fork" button, as it appears below.
+The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository. A fork is a clone of the master repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to Evennia's master repository for merging.  At the top of [this page](https://github.com/evennia/evennia), click the "Fork" button, as it appears below.
   
 ![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
   
@@ -47,15 +47,29 @@ Now that you've made your fork, you're ready to clone it to your local machine. 
 
 When a repository is cloned, it has a default remote called `origin` that points to your fork on GitHub, not the original repository it was forked from. To keep track of the original repository, you need to add another remote named `upstream`.
 
-```
-# Change the active directory in the prompt to the newly cloned "evennia" directory
-  $ cd evennia
+**Change the active directory in the prompt to the newly cloned "evennia" directory**  
+`cd evennia`
 
-# Assign the original repository to a remote called "upstream"
-  $ git remote add upstream https://github.com/evennia/evennia.git
+**Assign the original repository to a remote called "upstream"**  
+`git remote add upstream https://github.com/evennia/evennia.git`
 
-# Pull in changes not present in your local repository, without modifying your files
-  $ git fetch upstream
-```
+**Pull in changes not present in your local repository, without modifying your files**  
+`git fetch upstream`
 
+# Example Workflow
 
+The last step pulled changes from the main repository to our local repository.  Anytime you wish to do this, simply run `git fetch upstream`.  This will make sure that you are up-to-date with the main codebase.  The best method to begin coding from here is to create a new branch in your local repo.  To do this, use the command `git checkout -b mygame`.  You're now ready to hack away at evennia and build your own game.
+  
+Now, maybe you'd like to define new commands, economic systems, create batchfiles or what have you. If you do create any new files, you must tell Git to track them by using the add command: 'git add'. You can check the current status of version control with 'git status'.
+
+It's usually a good idea to commit your changes often - it's fast and local only - and you will never commit anything online at this point _(we will cover this later)_. This gives you a "saved" snapshot of your work that you can get back to at any time. `git commit`  will open a text editor where you can add a message detailing the changes you've made. These are the messages that you will see in the Evennia update/log list. If you don't want to use the editor you can set the message in the command with the -m flag: `git commit -m "This should fix the bug Sarah talked about."` If you did changes that you wish to reverse, you can easily get rid of everything since your latest commit: `git revert --all` Instead of `--all` you can also choose to revert individual files.
+
+You can view the full log of committed changes with `git log` See the Git manuals for learning more about useful day-to-day commands, and special situations such as dealing with text collisions etc. [here](http://git-scm.com/documentation). 
+
+# Sharing your code with the world
+
+# Sharing your code only with a small coding team
+
+Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
+
+An online hosting provider offering private repositories is probably your best bet. For example, if all your contributors are registered on [BitBucket](https://bitbucket.org/), that service offers free "private" repositories that you could use for this.
