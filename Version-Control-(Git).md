@@ -1,30 +1,61 @@
-For clarification, most of what is presented here has been referenced from the Official Github Help documents, which can be located [here](https://help.github.com/articles/set-up-git#platform-all).  The instructions have been formatted and condensed, and relate directly to working with Evennia.
+Version control software allows you to track the changes you make to your code, as well as being able to 
+easily backtrack these changes, share your development efforts and more. Even if you are not contributing to Evennia itself, and are "just" developing your own game, having a version control system in place is a good idea and a standard practice. If you want more info, start with the Wikipedia article about it [here](http://en.wikipedia.org/wiki/Version_control). Note that this page deals with commands for the Linux operating system, and the steps below may vary for other systems, however where possible links will be provided for alternative instructions.https://github.com/KittyTristy/evennia/wiki/Version-Control-%28Git%29/_edit#
+  
+> For clarification, most of what is presented below has been referenced from the Official Github Help documents, which can be located [here](https://help.github.com/articles/set-up-git#platform-all).  The following instructions have been condensed and reformatted from these documents, and relate directly to working with Evennia.
 
 # Setting up Git
+If you haven't already, you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 
-If you haven't already, you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git). The basic commands for installation on Linux platforms are as follows, in your terminal of choice:
-<br>
-<br>
-**Fedora Linux**<br>
-`$ yum install git-core`<br>
-<br>
-**Debian Linux** _(Ubuntu, Linux Mint, etc.)_<br>
-`$ apt-get install git`<br>
-<br>
-Mac and Windows platforms use other methods for installation. For Windows, it is best recommended to use [Git for Windows](http://msysgit.github.io/). Mac platforms other two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
-<br><br>
-To avoid a common issue later, we need to set up a couple settings. We need to tell Git our username and e-mail address, so that the code we commit later will be properly attributed to whomever submitted it.
+### Step 1: Install Git (Linux)
+  
+**Fedora Linux**  
+`$ yum install git-core`  
 
-**Sets the default name for git to use when you commit**  
+**Debian Linux** _(Ubuntu, Linux Mint, etc.)_  
+`$ apt-get install git`  
+  
+### Step 1a: Install Git (other platforms)  
+  
+Mac and Windows platforms use other methods for installation. For Windows, it is best recommended to use [Git for Windows](http://msysgit.github.io/). Mac platforms offer two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
+  
+### Step 2: Define User/E-mail Settings for Git (Linux)
+> Before proceeding with the following step, make sure you have registered and created an account on **Github.com**.  This is necessary to create a fork of Evennia's master repository, and to push your commits to your fork, which will be required if you intend to submit pull requests for merging your code into the master repository.
+
+To avoid a common issue later, you will need to set a couple settings; first you will need to tell Git your username, followed by your e-mail address, so that when you commit code later you will be properly attributed to your commits.
+   
+**Set the default name for git to use when you commit**  
 `git config --global user.name "Your Name Here"`
 
-**Sets the default email for git to use when you commit**  
+**Set the default email for git to use when you commit**  
 `git config --global user.email "your_email@example.com"`
 
 # Forking from Evennia
 
-The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository.  At the top of [this page](), click the "Fork" button, as it appears below.  
+### Step 1: Fork the evennia/master repository
+The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository. A fork is a clone of the master repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to Evennia's master repository for merging.  At the top of [this page](), click the "Fork" button, as it appears below.
+  
 ![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
   
-A fork will be a clone of the main repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to the main repository for merging.
+### Step 2: Clone your fork
+  
+Now that you've made your fork, you're ready to clone it to your local machine.  From terminal, browse to the folder you wish to save your work to, such as **build/** in your home directory.  From this directory we will run the command that clones your fork to your local machine.  It is not necessary to make a new folder for the clone, as one will be created for you using the name of the repository when you execute the clone command.
+
+`git clone https://github.com/yourusername/evennia.git`
+  
+### Step 3: Configure remotes
+> A remote is a repository stored on another computer, in this case on GitHub's server. It is standard practice (and also the default when you clone a repository) to give the name `origin` to the remote that points to your main offsite repository (for example, your GitHub repository).  Git supports multiple remotes. This is commonly used when forking a repository.
+
+When a repository is cloned, it has a default remote called `origin` that points to your fork on GitHub, not the original repository it was forked from. To keep track of the original repository, you need to add another remote named `upstream`.
+
+```
+# Change the active directory in the prompt to the newly cloned "evennia" directory
+  $ cd evennia
+
+# Assign the original repository to a remote called "upstream"
+  $ git remote add upstream https://github.com/evennia/evennia.git
+
+# Pull in changes not present in your local repository, without modifying your files
+  $ git fetch upstream
+```
+
 
