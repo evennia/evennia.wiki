@@ -28,9 +28,11 @@ To avoid a common issue later, you will need to set a couple settings; first you
 `git config --global user.email "your_email@example.com"`
 
 # Forking from Evennia
-> Before proceeding with the following step, make sure you have registered and created an account on **Github.com**.  This is necessary to create a fork of Evennia's master repository, and to push your commits to your fork, which will be required if you intend to submit pull requests for merging your code into the master repository.
 
 ### Step 1: Fork the evennia/master repository
+
+> Before proceeding with the following step, make sure you have registered and created an account on **Github.com**.  This is necessary to create a fork of Evennia's master repository, and to push your commits to your fork, which will be required if you intend to submit pull requests for merging your code into the master repository.
+
 The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository. A fork is a clone of the master repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to Evennia's master repository for merging.  At the top of [this page](https://github.com/evennia/evennia), click the "Fork" button, as it appears below.
   
 ![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
