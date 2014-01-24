@@ -28,6 +28,7 @@ To avoid a common issue later, you will need to set a couple settings; first you
 `git config --global user.email "your_email@example.com"`
 
 # Forking from Evennia
+_You can skip this section if you don't intend to submit changes to Evennia's codebase, though if you change your mind later you will need to refer back to these instructions._
 
 ### Step 1: Fork the evennia/master repository
 
@@ -59,10 +60,17 @@ When a repository is cloned, it has a default remote called `origin` that points
 
 # Example Workflow
 
+> If you skipped the last section on forking, you need to do a few additional steps here to set up your local repository before you can start writing code.
+
+> We will assume here that you are downloading Evennia for the first time. Now we will want to set up a simple environment for you to begin coding your game.  If you don't have a work folder, such as **build/**, create one and open it in terminal, then run the following command: git clone https://github.com/evennia/evennia.git  A new folder called evennia will appear and inside it you will find the entire Evennia source repository, including all its commit history - it's really a full copy of what's available on the web.
+
+> We'll let evennia's master branch only contain the "clean" Evennia install - it's a good debugging tool to tell you if a bug you find is due to your changes or also visible in the core server. We'll develop our game in another branch instead: `git checkout -b mygame` This will create the new branch mygame on your machine.  You may choose to skip branching and instead clone another copy of Evennia into another folder; it's up to you.  Now you now code away, adding and editing things to your heart's content to make your dream game.  You may skip the next two paragraphs and start with
+
 The last step pulled changes from the main repository to our local repository.  Anytime you wish to do this, simply run `git fetch upstream`.  This will make sure that you are up-to-date with the main codebase.  The best method to begin coding from here is to create a new branch in your local repo.  To do this, use the command `git checkout -b mygame`.  You're now ready to hack away at evennia and build your own game.
   
 Now, maybe you'd like to define new commands, economic systems, create batchfiles or what have you. If you do create any new files, you must tell Git to track them by using the add command: `git add`. You can check the current status of version control with `git status`.
 
+### Commiting your Code
 It's usually a good idea to commit your changes often - it's fast and local only - and you will never commit anything online at this point _(we will cover this later)_. This gives you a "saved" snapshot of your work that you can get back to at any time. `git commit`  will open a text editor where you can add a message detailing the changes you've made. These are the messages that you will see in the Evennia update/log list. If you don't want to use the editor you can set the message in the command with the -m flag: `git commit -m "This should fix the bug Sarah talked about."` If you did changes that you wish to reverse, you can easily get rid of everything since your latest commit: `git revert --all` Instead of `--all` you can also choose to revert individual files.
 
 You can view the full log of committed changes with `git log` See the Git manuals for learning more about useful day-to-day commands, and special situations such as dealing with text collisions etc. [here](http://git-scm.com/documentation). 
