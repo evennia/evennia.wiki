@@ -19,8 +19,6 @@ If you haven't already, you will need to install Git on your platform. You can f
 Mac and Windows platforms use other methods for installation. For Windows, it is best recommended to use [Git for Windows](http://msysgit.github.io/). Mac platforms offer two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
   
 ### Step 2: Define User/E-mail Settings for Git (Linux)
-> Before proceeding with the following step, make sure you have registered and created an account on **Github.com**.  This is necessary to create a fork of Evennia's master repository, and to push your commits to your fork, which will be required if you intend to submit pull requests for merging your code into the master repository.
-
 To avoid a common issue later, you will need to set a couple settings; first you will need to tell Git your username, followed by your e-mail address, so that when you commit code later you will be properly attributed to your commits.
    
 **Set the default name for git to use when you commit**  
@@ -30,6 +28,7 @@ To avoid a common issue later, you will need to set a couple settings; first you
 `git config --global user.email "your_email@example.com"`
 
 # Forking from Evennia
+> Before proceeding with the following step, make sure you have registered and created an account on **Github.com**.  This is necessary to create a fork of Evennia's master repository, and to push your commits to your fork, which will be required if you intend to submit pull requests for merging your code into the master repository.
 
 ### Step 1: Fork the evennia/master repository
 The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository. A fork is a clone of the master repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to Evennia's master repository for merging.  At the top of [this page](https://github.com/evennia/evennia), click the "Fork" button, as it appears below.
