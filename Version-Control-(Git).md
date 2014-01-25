@@ -6,6 +6,7 @@ easily backtrack these changes, share your development efforts and more. Even if
 **Navigation**
 
 - [[Setting up Git|Version-Control-(Git)#wiki-setting-up-git]]
+  - Test
 - [[Forking from Evennia|Version-Control-(Git)#wiki-forking-from-evennia]]
 - [[Example Workflow|Version-Control-(Git)#wiki-example-workflow]]
 - [[Sharing your Code Publicly|Version-Control-(Git)#wiki-sharing-your-code-publicly]]
