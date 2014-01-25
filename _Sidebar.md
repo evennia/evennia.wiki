@@ -1,6 +1,6 @@
 **Navigation**
 
-- [[Version-Control-(Git)|#wiki-setting-up-git]]
+- [[Setting up Git|Version-Control-(Git)#wiki-setting-up-git]]
 
 - [[Home]]
 - [[Evennia Introduction]]
