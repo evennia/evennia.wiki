@@ -80,7 +80,7 @@ If you did changes that you wish to reverse, you can easily get rid of everythin
 
 You can view the full log of committed changes with `git log` See the Git manuals for learning more about useful day-to-day commands, and special situations such as dealing with text collisions etc. [here](http://git-scm.com/documentation). 
 
-# Sharing your code with the world
+# Sharing your Code Publicly
 
 The most common case of this is when you have fixed an Evennia bug and want to make the fix available to the Evennia maintainers. But you can also share your work with other people on your game-development team if you aren't worried about the changes being publicly visible.
 
@@ -95,7 +95,7 @@ Now you fix things in the myfixes branch.  You can switch back to the clean mast
 
 Apart from supporting Evennia itself you can have any number of remote and local branches for different purposes, such as sharing game code or collaborating on solutions. Just pull stuff from whichever relevant local branch you have (like mygame) and push to a suitably named online remote branch so people can get to it. 
 
-# Sharing your code only with a small coding team
+# Sharing your Code Privately
 
 Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
