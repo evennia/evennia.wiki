@@ -1,5 +1,7 @@
 **Navigation**
 
+- [Setting up Git]
+
 - [[Home]]
 - [[Evennia Introduction]]
 - [[Getting Started]]
