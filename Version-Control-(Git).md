@@ -7,8 +7,12 @@ easily backtrack these changes, share your development efforts and more. Even if
 
 - [[Setting up Git|Version-Control-(Git)#wiki-setting-up-git]]
   - [[Step 1: Install Git (Linux)|Version-Control-(Git)#wiki-step-1-install-git-linux]]
+  - [[Step 1a: Install Git (other platforms)|Version-Control-(Git)#wiki-step-1a-install-git-other-platforms]]
   - [[Step 2: Define User/E-mail Settings for Git (Linux)|Version-Control-(Git)#wiki-step-2-define-usere-mail-settings-for-git-linux]]
 - [[Forking from Evennia|Version-Control-(Git)#wiki-forking-from-evennia]]
+  - [[Step 1: Fork the evennia/master repository|Version-Control-(Git)#wiki-step-1-fork-the-evenniamaster-repository]]
+  - [[Step 2: Clone your fork|Version-Control-(Git)#wiki-step-2-clone-your-fork]]
+  - [[Step 3: Configure remotes|Version-Control-(Git)#wiki-step-3-configure-remotes]]
 - [[Example Workflow|Version-Control-(Git)#wiki-example-workflow]]
 - [[Sharing your Code Publicly|Version-Control-(Git)#wiki-sharing-your-code-publicly]]
 - [[Sharing your Code Privately|Version-Control-(Git)#wiki-sharing-your-code-privately]]
