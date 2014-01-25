@@ -14,6 +14,9 @@ easily backtrack these changes, share your development efforts and more. Even if
   - [[Clone your fork|Version-Control-(Git)#wiki-step-2-clone-your-fork]]
   - [[Configure remotes|Version-Control-(Git)#wiki-step-3-configure-remotes]]
 - [[Example Workflow|Version-Control-(Git)#wiki-example-workflow]]
+  - [[Branching|Version-Control-(Git)#wiki-branching]]
+  - [[Tracking Files|Version-Control-(Git)#wiki-tracking-files]]
+  - [[Commiting your Code|Version-Control-(Git)#wiki-commiting-your-code]]
 - [[Sharing your Code Publicly|Version-Control-(Git)#wiki-sharing-your-code-publicly]]
 - [[Sharing your Code Privately|Version-Control-(Git)#wiki-sharing-your-code-privately]]
 
