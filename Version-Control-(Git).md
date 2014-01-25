@@ -101,14 +101,22 @@ You can view the full log of committed changes with `git log` See the Git manual
 
 The most common case of this is when you have fixed an Evennia bug and want to make the fix available to the Evennia maintainers. But you can also share your work with other people on your game-development team if you aren't worried about the changes being publicly visible.
 
-Let's follow an example of debugging Evennia. If you haven't already, go online and create an fork of Evennia as described in the forking section above. Pull this forked repo to your local machine: `git clone https://github.com/yourusername/evennia.git` You will now have a new folder evennia. Let's assume we want to use this to push bug fixes to Evennia. It works like any other Git repository except you also have push-rights to your online clone from it. When working, you'd first update it to the latest upstream Evennia version, then create a new branch for your fix: 
+Let's follow an example of debugging Evennia. If you haven't already, go online and create an fork of Evennia as described in the forking section above. Pull this forked repo to your local machine:
+```
+git clone https://github.com/yourusername/evennia.git
+```
+You will now have a new folder evennia. Let's assume we want to use this to push bug fixes to Evennia. It works like any other Git repository except you also have push-rights to your online clone from it. When working, you'd first update it to the latest upstream Evennia version, then create a new branch for your fix: 
 ```
 cd evennia
 git pull
 git fetch upstream
 git checkout -b myfixes
 ```
-Now you fix things in the myfixes branch.  You can switch back to the clean master branch with `git checkout master`. Commit your changes as described above. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. You can do any number of commits as you work. Once you are at a stage where you want to show what you did to the world, you push all the so-far committed changes to your online clone, in a new remote branch: `git push -u myfixes` _(You'd next need to tell Evennia devs that they should merge your brilliant changes into Evennia proper. Create a pull request [here](https://github.com/evennia/evennia/pulls), and follow the instructions from there, being sure to select merging your myfixes branch to Evennia's master branch.)_
+Now you fix things in the myfixes branch.  You can switch back to the clean master branch with `git checkout master`. Commit your changes as described above. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. You can do any number of commits as you work. Once you are at a stage where you want to show what you did to the world, you push all the so-far committed changes to your online clone, in a new remote branch:
+```
+git push -u myfixes
+```
+_(You'd next need to tell Evennia devs that they should merge your brilliant changes into Evennia proper. Create a pull request [here](https://github.com/evennia/evennia/pulls), and follow the instructions from there, being sure to select merging your myfixes branch to Evennia's master branch.)_
 
 Apart from supporting Evennia itself you can have any number of remote and local branches for different purposes, such as sharing game code or collaborating on solutions. Just pull stuff from whichever relevant local branch you have (like mygame) and push to a suitably named online remote branch so people can get to it. 
 
