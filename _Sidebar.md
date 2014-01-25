@@ -1,6 +1,6 @@
 **Navigation**
 
-- [[Setting up Git]]
+- [[#wiki-setting-up-git]]
 
 - [[Home]]
 - [[Evennia Introduction]]
