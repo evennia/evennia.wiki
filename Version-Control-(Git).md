@@ -3,6 +3,14 @@ easily backtrack these changes, share your development efforts and more. Even if
   
 > For clarification, most of what is presented below has been referenced from the Official Github Help documents, which can be located [here](https://help.github.com/articles/set-up-git#platform-all).  The following instructions have been condensed and reformatted from these documents, and relate directly to working with Evennia.
 
+**Navigation**
+
+- [[Setting up Git|Version-Control-(Git)#wiki-setting-up-git]]
+- [[Forking from Evennia|Version-Control-(Git)#wiki-forking-from-evennia]]
+- [[Example Workflow|Version-Control-(Git)#wiki-example-workflow]]
+- [[Sharing your Code Publicly|Version-Control-(Git)#wiki-sharing-your-code-publicly]]
+- [[Sharing your Code Privately|Version-Control-(Git)#wiki-sharing-your-code-privately]]
+
 # Setting up Git
 If you haven't already, you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 
