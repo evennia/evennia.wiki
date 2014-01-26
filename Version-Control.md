@@ -7,8 +7,8 @@ easily backtrack these changes, share your development efforts and more. Even if
 
 - [[Setting up Git|Version-Control#wiki-setting-up-git]]
   - [[Install Git (Linux)|Version-Control#wiki-step-1-install-git-linux]]
-  - [[Install Git (other platforms)|Version-Control-(Git)#wiki-step-1a-install-git-other-platforms]]
-  - [[Define User/E-mail Settings for Git (Linux)|Version-Controlwiki-step-2-define-usere-mail-settings-for-git-linux]]
+  - [[Install Git (other platforms)|Version-Control#wiki-step-1a-install-git-other-platforms]]
+  - [[Define User/E-mail Settings for Git (Linux)|Version-Control#wiki-step-2-define-usere-mail-settings-for-git-linux]]
 - [[Forking from Evennia|Version-Control#wiki-forking-from-evennia]]
   - [[Fork the evennia/master repository|Version-Control#wiki-step-1-fork-the-evenniamaster-repository]]
   - [[Clone your fork|Version-Control#wiki-step-2-clone-your-fork]]
