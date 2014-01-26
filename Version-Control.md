@@ -1,101 +1,127 @@
-**Note: This page needs updating to GIT.**
+Version control software allows you to track the changes you make to your code, as well as being able to 
+easily backtrack these changes, share your development efforts and more. Even if you are not contributing to Evennia itself, and only wish to developing your own MU* using Evennia, having a version control system in place is a good idea and a standard practice. If you want more info, start with the Wikipedia article about it [here](http://en.wikipedia.org/wiki/Version_control). Note that this page deals with commands for Linux operating systems, and the steps below may vary for other systems, however where possible links will be provided for alternative instructions.
+  
+> For clarification, most of what is presented below has been referenced from the Official Github Help documents, which can be located [here](https://help.github.com/articles/set-up-git#platform-all).  The following instructions have been condensed and reformatted from these documents, and relate directly to working with Evennia.
 
-# Setting up a coding environment with version control
+**Quick Navigation**
 
-Version control software allows you to easily backtrack changes to your code, help with sharing your development efforts and more. Even if you are not contributing to Evennia itself, but is "just" developing your own game, having a version control system in place is a good idea. If you want more info, start with the wikipedia article about it [here](http://en.wikipedia.org/wiki/Version_control). Note that this page deals with commands in the Linux operating system. Details may vary for other systems. 
+- [[Setting up Git|Version-Control-(Git)#wiki-setting-up-git]]
+  - [[Install Git (Linux)|Version-Control-(Git)#wiki-step-1-install-git-linux]]
+  - [[Install Git (other platforms)|Version-Control-(Git)#wiki-step-1a-install-git-other-platforms]]
+  - [[Define User/E-mail Settings for Git (Linux)|Version-Control-(Git)#wiki-step-2-define-usere-mail-settings-for-git-linux]]
+- [[Forking from Evennia|Version-Control-(Git)#wiki-forking-from-evennia]]
+  - [[Fork the evennia/master repository|Version-Control-(Git)#wiki-step-1-fork-the-evenniamaster-repository]]
+  - [[Clone your fork|Version-Control-(Git)#wiki-step-2-clone-your-fork]]
+  - [[Configure remotes|Version-Control-(Git)#wiki-step-3-configure-remotes]]
+- [[Example Workflow|Version-Control-(Git)#wiki-example-workflow]]
+  - [[Branching|Version-Control-(Git)#wiki-branching]]
+  - [[Tracking Files|Version-Control-(Git)#wiki-tracking-files]]
+  - [[Commiting your Code|Version-Control-(Git)#wiki-commiting-your-code]]
+- [[Sharing your Code Publicly|Version-Control-(Git)#wiki-sharing-your-code-publicly]]
+- [[Sharing your Code Privately|Version-Control-(Git)#wiki-sharing-your-code-privately]]
 
-Note: This is only one suggested way to use Mercurial by using separate local clones. You could set up any number of different workflows if it suited you better. See [here](http://mercurial.selenic.com/guide/) for some more examples.
+# Setting up Git
+If you haven't already, you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 
-<wiki:toc max_depth="3" />
+### Step 1: Install Git (Linux)
+  
+**Fedora Linux**  
+`yum install git-core`  
 
-# Using Mercurial
+**Debian Linux** _(Ubuntu, Linux Mint, etc.)_  
+`apt-get install git`  
+  
+### Step 1a: Install Git (other platforms)  
+  
+Mac and Windows platforms use other methods for installation. For Windows, it is best recommended to use [Git for Windows](http://msysgit.github.io/). Mac platforms offer two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
+  
+### Step 2: Define User/E-mail Settings for Git (Linux)
+To avoid a common issue later, you will need to set a couple settings; first you will need to tell Git your username, followed by your e-mail address, so that when you commit code later you will be properly attributed to your commits.
+   
+**Set the default name for git to use when you commit**  
+`git config --global user.name "Your Name Here"`
 
-[Mercurial](http://mercurial.selenic.com/) (abbreviated as `hg` after the chemical symbol for mercury) is a version control system written mainly in Python. It's available for all major platforms. 
+**Set the default email for git to use when you commit**  
+`git config --global user.email "your_email@example.com"`
 
-First, identify to mercurial by creating a new file `.hgrc` in your home directory and put the following content in it: 
-    [ui]
-    username = MyName <myemail@mail.com>
-You can put a nickname here too if you want, but do use the format given, since it helps for maintaining consistency. This is just so the system knows how to credit new revisions.
+# Forking from Evennia
+_You can skip this section if you don't intend to submit changes to Evennia's codebase, though if you change your mind later you will need to refer back to these instructions._
 
-## Setting up
+### Step 1: Fork the evennia/master repository
 
-We will here assume you are downloading Evennia for the first time. We will set up a simple environment for hacking your game in. In the end it will look like this: 
-     evennia/
-         evennia-main
-         evennia-mygame     
-Create a new folder `evennia` and clone Evennia into it as `evennia-main`:
-     hg clone https://code.google.com/p/evennia/ evennia-main
-A new folder `evennia-main` has appeared. In it you will find the entire Evennia source repository, including all its commit history - it's really a full copy of what's available on the web. 
+> Before proceeding with the following step, make sure you have registered and created an account on **Github.com**.  This is necessary to create a fork of Evennia's master repository, and to push your commits to your fork, which will be required if you intend to submit pull requests for merging your code into the master repository.
 
-We'll let `evennia-main` only contain the "clean" Evennia install - it's a good debugging tool to tell you if a bug you find is due to your changes or also visible in the core server. We'll develop our game in another repository instead: 
-     hg clone evennia-main evennia-mygame
-This will create a new repository `evennia-mygame` on your machine. In this directory you now code away, adding and editing things to your heart's content to make your dream game. 
+The first step after you've set up git on the machine you'll be coding from is to fork from the main Evennia repository. A fork is a clone of the master repository that you can make your own commits and changes to, and from this fork you will be able to submit pull requests to Evennia's master repository for merging.  At the top of [this page](https://github.com/evennia/evennia), click the "Fork" button, as it appears below.
+  
+![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
+  
+### Step 2: Clone your fork
+  
+Now that you've made your fork, you're ready to clone it to your local machine.  From terminal, browse to the folder you wish to save your work to, such as **build/** in your home directory.  From this directory we will run the command that clones your fork to your local machine.  It is not necessary to make a new folder for the clone, as one will be created for you using the name of the repository when you execute the clone command.
 
-## Example work flow
+`git clone https://github.com/yourusername/evennia.git`
+  
+### Step 3: Configure remotes
+> A remote is a repository stored on another computer, in this case on GitHub's server. It is standard practice (and also the default when you clone a repository) to give the name `origin` to the remote that points to your main offsite repository (for example, your GitHub repository).  Git supports multiple remotes. This is commonly used when forking a repository.
 
-First we make sure our copy of Evennia is up-to-date. Go to `evennia-main`:
-     cd evennia-main 
-     hg pull
-Mercurial goes online and gets the latest Evennia revision from the central repository, merging it automatically into your repository. It will tell you that you need to `update` to incoorporate the latest changes. Do so. 
-     hg update
-So `evennia-main` is now up-to-date. If you want, you can review the changes and make sure things work as they should. Finally go to `evennia-mygame` and pull the changes into that as well.
-{{{ 
- cd ../evennia-mygame 
- hg commit                 # (only if you had any changes)
- hg pull ../evennia-main
- hg update 
-}}}
-You can now continue to hack away in `evennia-mygame` to build your game. Maybe you define new commands, economic systems, create batchfiles or what have you. If you create any new files, you must tell Mercurial to track them by using the `add` command:
-     hg add <filename(s)>
-Check the current status of the version control with
-     hg status
-If you don't get any return value, you haven't made any changes since last commit. Otherwise you will get a list of modified files.
+When a repository is cloned, it has a default remote called `origin` that points to your fork on GitHub, not the original repository it was forked from. To keep track of the original repository, you need to add another remote named `upstream`.
 
-It's usually a good idea to commit your changes often - it's fast and only local - you will never commit anything online. This gives you a "save" snapshot of your work that you can get back to. 
-     hg commit
-This will open a text editor where you can add a message detailing your changes. These are the messages you see in the Evennia update/log list. If you don't want to use the editor you can set the message right away with the `-m` flag:
-     hg commit -m "This should fix the bug Sarah talked about."
-If you did changes that you wish you hadn't, you can easily get rid of everything since your latest commit:
-     hg revert --all
-Instead of `--all` you can also choose to revert individual files. 
+**Change the active directory in the prompt to the newly cloned "evennia" directory**  
+`cd evennia`
 
-You can view the full log of committed changes with
-     hg log
-See the Mercurial manuals for learning more about useful day-to-day commands, and special situations such as dealing with text collisions etc. 
+**Assign the original repository to a remote called "upstream"**  
+`git remote add upstream https://github.com/evennia/evennia.git`
 
+**Pull in changes not present in your local repository, without modifying your files**  
+`git fetch upstream`
 
-# Sharing your code with the world
+# Example Workflow
 
-The most common case of this is when you have fixed an Evennia bug and want to make the fix available to Evennia maintainers. But you can also share your work with other people on your game-development team if you aren't worried about the changes being publicly visible. 
+> If you skipped the last section on forking, you need to do a few additional steps here to set up your local repository before you can start writing code.
 
-Let's take the example of debugging Evennia. Go online and create an "online clone" of Evennia as described [[Contributing|here]]. Pull this repo to your local machine -- so if your clone is named `my-evennia-fixes`, you do something like this: 
-    hg clone https://<yourname>@code.google.com/r/my-evennia-fixes evennia-fixes
-You will now have a new folder `evennia-fixes`. Let's assume we want to use this to push bug fixes to Evennia. It works like any other mercurial repository except you also have push-rights to your online clone from it. When working, you'd first update it to the latest upstream Evennia version: 
-     cd evennia-main
-     hg pull 
-     hg update    
-     cd ../evennia-fixes
-     hg pull ../evennia-main
-     hg update 
-Now you fix things in `evennia-fixes`. Commit your changes as described above. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. You can do any number of commits as you work. Once you are at a stage where you want to show what you did to the world, you push all the so-far committed changes to your online clone:
-     hg push
-(You'd next need to tell Evennia devs that they should merge your brilliant changes into Evennia proper. Create a new [Issue](https://code.google.com/p/evennia/issues/list) of type *Merge Request*, informing them of this.)
+> We will assume here that you are downloading Evennia for the first time. Now we will want to set up a simple environment for you to begin coding your game.  If you don't have a work folder, such as **build/**, create one and open it in terminal, then run the following command: `git clone https://github.com/evennia/evennia.git`  A new folder called evennia will appear and inside it you will find the entire Evennia source repository, including all its commit history - it's essentially a full copy of the source available on Github.
 
-Apart from supporting Evennia itself you can have any number of online clones for different purposes, such as sharing game code or collaborate on solutions. Just pull stuff from whichever relevant local repository you have (like `evennia-mygame`) and push to a suitably named online clone so people can get to it. 
+> We'll let Evennia's master branch be our "clean" Evennia install - it's a good debugging tool to tell you if a bug you find is due to your changes or also visible in the core server. We'll develop our game in another branch instead: `git checkout -b mygame` This will create the new branch mygame on your machine's local repo.  You may choose to skip branching and instead clone another copy of Evennia into another folder; it's up to you.  Now you now code away, adding and editing things to your heart's content to make your dream game.  You may skip the **Branching** section below.
 
-# Sharing your code only with a small coding team
+### Branching
+
+The last step pulled changes from the main repository to our local repository.  Anytime you wish to do this, simply run `git fetch upstream`.  This will make sure that you are up-to-date with the main codebase.  The best method to begin coding from here is to create a new branch in your local repo.  To do this, use the command `git checkout -b mygame`.  You're now ready to hack away at Evennia and build your own game.
+  
+### Tracking files
+Now, maybe you'd like to define new commands, economic systems, create batchfiles or what have you. If you do create any new files, you must tell Git to track them by using the add command: `git add`. You can check the current status of version control with `git status`.
+
+### Commiting your Code
+It's usually a good idea to commit your changes often - it's fast and local only - and you will never commit anything online at this point _(we will cover this later)_. This gives you a "saved" snapshot of your work that you can get back to at any time. `git commit`  will open a text editor where you can add a message detailing the changes you've made. These are the messages that you will see in the Evennia update/log list. If you don't want to use the editor you can set the message in the command with the -m flag:  
+`git commit -m "This should fix the bug Sarah talked about."`  
+If you did changes that you wish to reverse, you can easily get rid of everything since your latest commit: `git revert --all` Instead of `--all` you can also choose to revert individual files.
+
+You can view the full log of committed changes with `git log` See the Git manuals for learning more about useful day-to-day commands, and special situations such as dealing with text collisions etc. [here](http://git-scm.com/documentation). 
+
+# Sharing your Code Publicly
+
+The most common case of this is when you have fixed an Evennia bug and want to make the fix available to the Evennia maintainers. But you can also share your work with other people on your game-development team if you aren't worried about the changes being publicly visible.
+
+Let's follow an example of debugging Evennia. If you haven't already, go online and create an fork of Evennia as described in the forking section above. Pull this forked repo to your local machine:
+```
+git clone https://github.com/yourusername/evennia.git
+```
+You will now have a new folder evennia. Let's assume we want to use this to push bug fixes to Evennia. It works like any other Git repository except you also have push-rights to your online clone from it. When working, you'd first update it to the latest upstream Evennia version, then create a new branch for your fix: 
+```
+cd evennia
+git pull
+git fetch upstream
+git checkout -b myfixes
+```
+Now you fix things in the myfixes branch.  You can switch back to the clean master branch with `git checkout master`. Commit your changes as described above. Make sure to make clear and descriptive commit messages so it's easy to see what you intended. You can do any number of commits as you work. Once you are at a stage where you want to show what you did to the world, you push all the so-far committed changes to your online clone, in a new remote branch:
+```
+git push -u myfixes
+```
+_(You'd next need to tell Evennia devs that they should merge your brilliant changes into Evennia proper. Create a pull request [here](https://github.com/evennia/evennia/pulls), and follow the instructions from there, being sure to select merging your myfixes branch to Evennia's master branch.)_
+
+Apart from supporting Evennia itself you can have any number of remote and local branches for different purposes, such as sharing game code or collaborating on solutions. Just pull stuff from whichever relevant local branch you have (like mygame) and push to a suitably named online remote branch so people can get to it. 
+
+# Sharing your Code Privately
 
 Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
 An online hosting provider offering private repositories is probably your best bet. For example, if all your contributors are registered on [BitBucket](https://bitbucket.org/), that service offers free "private" repositories that you could use for this.
-
-An alternative simple way to share your work with a limited number of people is to use mercurial's own simple webserver and let them connect directly to your machine:
-     cd evennia-mygame
-     hg serve -p 8500
-(the port was changed because the default port is 8000 and that is normally used by Evennia's own webserver). Find out the IP address of your machine visible to the net (make sure you know your firewall setup etc). Your collaborators will then be able to first review the changes in their browser:
-     firefox http://192.168.178.100:8500
-and pull if they like what they see: 
-     hg pull http://192.168.178.100:8500
-See [here](http://mercurial.selenic.com/wiki/hgserve) for more information on using `hg serve`. 
-
-Mercurial's in-built webserver is *very* simplistic and not particularly robust. It only allows one connection at a time, lacks authorization and doesn't even allow your collaborators to `push` data to you (there is nothing stopping them to set up a server of their own so you can pull from them though). 
