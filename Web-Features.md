@@ -8,7 +8,7 @@ The Evennia website is a Django application that ties in with the MUD database. 
 
 You can access the website during development by going to `http://localhost:8000`. 
 
-Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. This is not really finalized at the current time (it will be easier to share media directories in Django 1.3) so for now, your easiest course of action is as follows:
+Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. This is not really finalized at the current time so for now, your easiest course of action is as follows:
 
 1. Copy the entire `src/web` directory into `game/gamesrc/` and do your modifications to the copy. Make sure to retain permissions so the server can access the directory (in linux you can do this with something like `cp -ra src/web game/gamesrc/`)
 1. Re-link all relevant path variables to the new location. In settings add the following lines:
