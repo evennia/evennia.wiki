@@ -5,20 +5,20 @@ easily backtrack these changes, share your development efforts and more. Even if
 
 **Quick Navigation**
 
-- [[Setting up Git|Version-Control-(Git)#wiki-setting-up-git]]
-  - [[Install Git (Linux)|Version-Control-(Git)#wiki-step-1-install-git-linux]]
+- [[Setting up Git|Version-Control#wiki-setting-up-git]]
+  - [[Install Git (Linux)|Version-Control#wiki-step-1-install-git-linux]]
   - [[Install Git (other platforms)|Version-Control-(Git)#wiki-step-1a-install-git-other-platforms]]
-  - [[Define User/E-mail Settings for Git (Linux)|Version-Control-(Git)#wiki-step-2-define-usere-mail-settings-for-git-linux]]
-- [[Forking from Evennia|Version-Control-(Git)#wiki-forking-from-evennia]]
-  - [[Fork the evennia/master repository|Version-Control-(Git)#wiki-step-1-fork-the-evenniamaster-repository]]
-  - [[Clone your fork|Version-Control-(Git)#wiki-step-2-clone-your-fork]]
-  - [[Configure remotes|Version-Control-(Git)#wiki-step-3-configure-remotes]]
-- [[Example Workflow|Version-Control-(Git)#wiki-example-workflow]]
-  - [[Branching|Version-Control-(Git)#wiki-branching]]
-  - [[Tracking Files|Version-Control-(Git)#wiki-tracking-files]]
-  - [[Commiting your Code|Version-Control-(Git)#wiki-commiting-your-code]]
-- [[Sharing your Code Publicly|Version-Control-(Git)#wiki-sharing-your-code-publicly]]
-- [[Sharing your Code Privately|Version-Control-(Git)#wiki-sharing-your-code-privately]]
+  - [[Define User/E-mail Settings for Git (Linux)|Version-Controlwiki-step-2-define-usere-mail-settings-for-git-linux]]
+- [[Forking from Evennia|Version-Control#wiki-forking-from-evennia]]
+  - [[Fork the evennia/master repository|Version-Control#wiki-step-1-fork-the-evenniamaster-repository]]
+  - [[Clone your fork|Version-Control#wiki-step-2-clone-your-fork]]
+  - [[Configure remotes|Version-Control#wiki-step-3-configure-remotes]]
+- [[Example Workflow|Version-Control#wiki-example-workflow]]
+  - [[Branching|Version-Control#wiki-branching]]
+  - [[Tracking Files|Version-Control#wiki-tracking-files]]
+  - [[Commiting your Code|Version-Control#wiki-commiting-your-code]]
+- [[Sharing your Code Publicly|Version-Control#wiki-sharing-your-code-publicly]]
+- [[Sharing your Code Privately|Version-Control#wiki-sharing-your-code-privately]]
 
 # Setting up Git
 If you haven't already, you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
