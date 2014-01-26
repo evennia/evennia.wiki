@@ -38,18 +38,18 @@ Let's make sure that new characters are created of this type. Edit your `game/se
 Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function. 
 The `msg` method call is found in `src/objects/objects.py' and is called like this: 
 
-    msg(message, from_obj=None, data=None)
+    msg(self, text=None, from_obj=None, sessid=0, **kwargs):
 
 As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
 
     from ev import ansi
     
-    msg(self, message, from_obj=None, data=None):
+    msg(self, text=None, from_obj=None, sessid=0, **kwargs):
         "our custom msg()"
         if not self.db.config_colour:
             # if config_colour is False, strip ansi colour
             message = ansi.parse_ansi(message, strip_ansi=True)
-        self.dbobj.msg(message, from_obj, data)
+        self.dbobj.msg(message, from_obj=from_obj, sessid=sessid, **kwargs)
 
 Above we create a custom version of the `msg()` method that cleans all ansi characters if the config value is not set to True. Once that's done, we pass it all on to the normal `msg()` on the database object (`ObjectDB`) to do its thing. The colour strip is done by the ansi module itself by giving the `strip_ansi` keyword to `ansi.parse_ansi`.
 
