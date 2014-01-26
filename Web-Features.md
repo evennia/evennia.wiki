@@ -1,7 +1,3 @@
-# Summarizes the web feautures of Evennia
-
-# Web Features
-
 Evennia is its own webserver and hosts a default website and browser webclient. 
 
 <wiki:toc max_depth="3" />
