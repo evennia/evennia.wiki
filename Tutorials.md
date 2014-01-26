@@ -27,7 +27,7 @@ These instructions go into specific details are how to set things up, code and u
 These tutorials answers some often asked how-to questions and known stumbling blocks.
 
 - [[Different message when trying a non-existent exit|Default Exit Errors]]
-- [[Tutorial: Removing Colour from your game (typeclass method overloading)|Removing Colour]]
+- [[Tutorial: Letting players manually configure colour settings|Manually Configuring Colour]]
 - [[Tutorial: Adding a Command prompt|Command Prompt]]
 - [[Tutorial: Creating a Zoning system|Zones]]
 - [[Hints: Implementing cooldowns for commands|Command Cooldown]]
