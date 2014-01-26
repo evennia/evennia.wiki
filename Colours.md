@@ -6,15 +6,16 @@ Remember that whereas there is, for example, one special marker meaning "yellow"
 
 Adding colour to in-game text is easy. You just put in special markers in your text that tell Evennia when a certain colour begins and when it ends. There are two markup styles. The traditional(?) one use `%c#` to mark colour:
 
-     This is a %crRed text%cn This is normal text again.
-     %cRThis text has red background%cn this is normal text.
+     This is a {rRed text{n This is normal text again.
+     {[rThis text has red background{n this is normal text.
+
+- `{#`- markup works like a switch that is on until you actively turn it off with `{n` (this returns the text to your default formatting). Capital letters meen a darker version of the same colour whereas the normal lower-case letter is a brighter version. So `{g` is a bright green and `{G` is a darker green. 
+- `{[#` is used to add a background color to the text. So `{[B` means a dark blue color behind normal text.
+
+There is also a deprecated alternative using `%c`:
 
 `%c#` - markup works like a switch that is on until you actively turn it off with `%cn` (this returns the text to your default setting). Capital letters mean background colour, lower-case means letter-colour. So _ `%cR` means a red area behind your normal-colour text. If you combine red background with red foreground text - `%cR%cr`, you get a solid red block with no characters visible! Similarly, `%cR%cx` gives red background with black text. `%ch` 'hilights' your current text, so grey becomes white, dark yellow becomes bright yellow etc. 
 
-The drawback of the `%cs` style has to do with how Python formats strings - the `%` is used in Python to create special text formatting, and combining that with colour codes easily leads to messy and unreadable code. It is thus often easier to use `{#` style codes:
-
-     This is a {rBright red text{n This is normal text again
-
-The `{x` format doesn't include background colour, it only colours the foreground text. The basic rule is that lower-case letter means bright (hilighted) colour, whereas the upper-case one is for darker colour. So `{g` means bright green and `{G` means dark green. `{n` returns to normal text colour. The equivalent in `%c`-style markup is `%cg%ch` for bright green and `%cg` for dark green. 
+The drawback of the `%cs` style has to do with how Python formats strings - the `%` is used in Python to create special text formatting, and combining that with colour codes easily leads to messy and unreadable code. It is thus often better to use `{#` style code. 
 
 You can find a list of all the parsed `ANSI`-colour codes in `src/utils/ansi.py`. 
