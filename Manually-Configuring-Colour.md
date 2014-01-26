@@ -41,8 +41,6 @@ The `msg` method call is found in `src/objects/objects.py' and is called like th
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
 
 As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
-
-    from ev import ansi
     
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
         "our custom msg()"        
