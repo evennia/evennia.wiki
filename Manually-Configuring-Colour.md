@@ -1,8 +1,8 @@
-This is a small tutorial for customizing your character objects, using the example of letting users turn on and off ansii colour parsing.
+This is a small tutorial for customizing your character objects, using the example of letting users turn on and off ANSI colour parsing.
 
 <wiki:toc max_depth="3" />
 
-In the Building guide's [[Colours]] page you can learn how to add Colour to your game by using special markup. Colours enhance the gaming experience, but not all users want colour. Examples would be users working from clients that don't support colour, or people with various seeing disabilities that rely on screen readers to play your game. 
+In the Building guide's [[Colours]] page you can learn how to add Colour to your game by using special markup. Colours enhance the gaming experience, but not all users want colour. Examples would be users working from clients that don't support colour, or people with various seeing disabilities that rely on screen readers to play your game. Also, whereas Evennia normally automatically detects if a client supports colour, it may get it wrong. Being able to turn it on manually if you know it **should** work could be a nice feature. 
 
 So here's how to allow those users to remove colour. It basically means you implementing a simple configuration system for your characters. This is the basic sequence: 
 
@@ -16,7 +16,7 @@ So here's how to allow those users to remove colour. It basically means you impl
 
 Create a new module in `game/gamesrc/objects` named, for example, `mycharacter.py`. 
 
-In your new module, create a new [[Typeclasses|typeclass]] inheriting from `ev.Character`.
+In your new module, create a new [[Typeclass|typeclasses]] inheriting from `ev.Character`.
 
     from ev import Character
     
@@ -45,13 +45,12 @@ As long as we define a method on our custom object with the same name and keep t
     from ev import ansi
     
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
-        "our custom msg()"
-        if not self.db.config_colour:
-            # if config_colour is False, strip ansi colour
-            message = ansi.parse_ansi(message, strip_ansi=True)
+        "our custom msg()"        
+        if self.db.config_colour is not None: # this would mean it was not set
+            kwargs["ansi"] = self.db.config_colour
         self.dbobj.msg(message, from_obj=from_obj, sessid=sessid, **kwargs)
-
-Above we create a custom version of the `msg()` method that cleans all ansi characters if the config value is not set to True. Once that's done, we pass it all on to the normal `msg()` on the database object (`ObjectDB`) to do its thing. The colour strip is done by the ansi module itself by giving the `strip_ansi` keyword to `ansi.parse_ansi`.
+ 
+Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument into the main `msg()` method. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). 
 
 Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
 
@@ -105,3 +104,12 @@ Lastly, we make this command available to the user by adding it to the default c
             self.add(configcmds.ConfigColourCmd())             
 
 When adding a new command to a cmdset like this you need to run the `@reload` command (or reboot the server). From here on out, your users should be able to turn on or off their colour as they please. 
+
+## More customization
+
+Apart from ANSI colours, Evennia also supports **Xterm256** colours (See [[Colours]]). The `msg()` method supports the `xterm256` keyword for manually activating/deactiving xterm256. It should be easy to expand the above example to allow players to customize xterm256 regardless of if Evennia thinks their client supports it or not. 
+
+To get a better understanding of how `msg()` works with keywords, you can try this as superuser: 
+
+    @py self.msg("123Dark blue with xterm256, bright blue with ANSI", xterm256=True)
+    @py self.msg("{gThis should be uncoloured", nomarkup=True)
