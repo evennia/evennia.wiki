@@ -11,9 +11,7 @@ The `Msg` object is the basic unit of communication in Evennia. A message works 
 always has a sender (a [[Player|Players]]) and one or more recipients. The recipients may be either other Players, 
 or a *Channel* (see below). You can mix recipients to send the message to both Channels and Players if you like.
 
-Once created, a `Msg` is normally not changed. It is peristently saved in the database. This allows for comprehensive 
-logging of communications, both in channels, but also for allowing senders/receivers to have 'mailboxes' with 
-the messages they want to keep. 
+Once created, a `Msg` is normally not changed. It is peristently saved in the database. This allows for comprehensive logging of communications, both in channels, but also for allowing senders/receivers to have 'mailboxes' with the messages they want to keep. 
 
 ### Properties defined on `Msg`
 
@@ -43,8 +41,12 @@ Two first ones are server-related messages meant for Admins, the last one is ope
 You create new channels with `ev.create_channel` (or `src.utils.create.create_channel`).
 
 In code, messages are sent to a channel using the `msg` or `tempmsg` methods of channels: 
+
      channel.msg(msgobj, header=None, senders=None, persistent=True)
+
 The argument `msgobj` can be either a string, a previously constructed `Msg` or a `TempMsg` - in the latter cases all the following keywords are ignored. If `msgobj` is a string, the other keywords are used for creating a new `Msg` or `TempMsg` on the fly, depending on if `persistent` is set or not. Default is to use `TempMsg` for channel communication (i.e. not save everything to the database). 
+
+```python
     # assume we have a 'sender' object and a channel named 'mychan'
     
     # send and store Msg in database 
@@ -60,6 +62,7 @@ The argument `msgobj` can be either a string, a previously constructed `Msg` or 
     # (note how the senders keyword can also be used 
     # without a list if there is only one sender)
     mychan.msg("Hello!", senders=sender, persistent=True)
+```
 
 On a more advanced note, when a player enters something like `ooc Hello!` (where `ooc` is the name/alias of a channel), this is treated as a [[System Command|Commands]] by Evennia. You may completely customize how this works by defining a system command with your own code. See [[Commands]] for more details.
 
