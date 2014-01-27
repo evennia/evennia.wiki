@@ -2,7 +2,7 @@
 
 <wiki:toc max_depth="3" />
 
-A *Portal Session* is the basic data object representing an external connection to the Evennia [[Portal And Server|Portal]] -- usually a human player running a mud client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection *Protocol*. The most common such protocol for MUD:s is the *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
+A *Portal Session* is the basic data object representing an external connection to the Evennia [[Portal|Portal And Server]] -- usually a human player running a mud client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection *Protocol*. The most common such protocol for MUD:s is the *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
 
 It's technically sometimes hard to separate the concept of *Session* from the concept of *Protocol* since both depend heavily on the other.
 
@@ -57,6 +57,7 @@ Let's say we want our client to be able to request the character's current healt
 
 We point `settings.OOB_FUNC_MODULE` to someplace in `game/` and create a module there with the following functions:
 
+```python
     # the caller is automatically added as first argument
     def get_health(character):
         "Get health, stored as simple attribute"    
@@ -71,9 +72,11 @@ We point `settings.OOB_FUNC_MODULE` to someplace in `game/` and create a module 
         if master:
             return character.db.skills_master.get(skillname, "NoSkill")
         return character.db.skills.get(skillname, "NoSkill")
+```
 
 Done, the functions will return what we want assuming Characters do store this information in our game. Let's finish up the first part of the portal protocol: 
 
+```python
     # this method could be named differently depending on the 
     # protocol you are using (this is telnet)
     def lineReceived(self, string):
@@ -92,10 +95,12 @@ Done, the functions will return what we want assuming Characters do store this i
     
        [...]
     
-       self.sessionhandler.oob_data_out(outdict)   
+       self.sessionhandler.oob_data_out(outdict)
+```
 
 The Server will properly accept this and call the relevant functions to get their return values for the health, stamina and skill. The return values will be packed in a dictionary keyed by function name before being passed back to the Portal. We need to define `oob_data_out(data)` in our portal protocol to catch this: 
 
+```python
     def oob_data_out(self, data):
         # the indata is a dictionary {funcname:retval}
     
@@ -107,12 +112,13 @@ The Server will properly accept this and call the relevant functions to get thei
          [...]
         # send off using the protocols send method (this is telnet)
         sendLine(outstring)
+```
 
 As seen, `oob_data` takes the values and formats into a form the protocol understands before sending it off. 
 
 ### Implementing auto-sending
 
-To have the Server update the client regularly, simply create a global [[Scripts|Script]] that upon each repeat creates the request dictionary (basically faking a request from the portal) and sends it directly to `src.server.sessionhandler.oob_data_in(session.sessid, datadict)`. Loop over all relevant sessions. The Server will treat this like a Portal call and data will be sent back to be handled by the portal as normal.
+To have the Server update the client regularly, simply create a global [[Script|Scripts]] that upon each repeat creates the request dictionary (basically faking a request from the portal) and sends it directly to `src.server.sessionhandler.oob_data_in(session.sessid, datadict)`. Loop over all relevant sessions. The Server will treat this like a Portal call and data will be sent back to be handled by the portal as normal.
 
 # Adding custom Protocols
 
@@ -122,15 +128,18 @@ Take a look at for example `src/server/portal.py`, notably the sections towards 
 
 To add a new service of your own (for example your own custom client protocol) to e.g. the Portal, create a new module in `game/gamesrc/conf/`. Let's call it `myproc_plugin.py`. We need to tell the Server or Portal that they need to import this module. In `game/settings.py`, add one of the following: 
 
+```python
     # add to the Server
     SERVER_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin')
     # or, if you want to add to the Portal
     PORTAL_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin') 
+```
 
 This module can contain whatever you need to define your protocol, but it *must* contain a function `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function `start_plugin_services` must contain all startup code the server need. The `app` argument is a reference to the Portal application itself so the custom service can be added to it. The function should not return anything. 
 
 This is how it can look: 
 
+```python
     # game/gamesrc/conf/myproc_plugin.py
     
     # here the new Portal Twisted protocol is defined
@@ -155,8 +164,9 @@ This is how it can look:
          my_service.setName("MyService")
          # add to the main portal application
          portal.services.addService(my_service)
+```
 
-On e the module is defined and targeted in settings, just reload the server and your new protocol/services should start with the others.
+Once the module is defined and targeted in settings, just reload the server and your new protocol/services should start with the others.
 
 # Assorted notes
 
