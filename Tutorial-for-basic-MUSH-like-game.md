@@ -62,7 +62,7 @@ Note that only *new* characters will see your new Power attribute (since it's de
 
 The bulk of code we'll create will be in the form of [[Commands]]. 
 
-First we need to tell Evennia that we want to use a custom default command set. This is outlined in detail in our [[Adding Command Tutorial|adding a new command tutorial]]. The gist of it for our case is just this first section (you only need to do this once):  
+First we need to tell Evennia that we want to use a custom default command set. This is outlined in detail in our [[Adding Command Tutorial]]. The gist of it for our case is just this first section (you only need to do this once):  
 
 1. Go to `game/gamesrc/commands`.
 1. There is a subfolder here named `examples`. *Copy* `examples/cmdset.py` to your current directory (game/gamesrc/commands).
@@ -336,7 +336,7 @@ At the end of `mushcommands.py`, create our new command:
             message = "%s created the NPC '%s'."
             caller.msg(message % (You, name)) 
             caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
-``
+```
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone *not* having the `nonpcs` "[permission](Locks#Permissions)" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
 
 We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher). See [[Locks]] for more information about the lock system.
