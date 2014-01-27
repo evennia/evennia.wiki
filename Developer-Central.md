@@ -17,7 +17,7 @@ This page serves as a central nexus for useful information regarding coding usin
 
 - [[Directory Overview|Directory Overview]]
 - [[Portal And Server|Portal and Server]]
-- [[Session]]
+- [[Sessions]]
 - [[Commands]] and [[Command Sets]]
 - [[Typeclass system|Typeclasses]]
  - [[Objects]]
