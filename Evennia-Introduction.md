@@ -55,13 +55,13 @@ Here is a [[screenshot|Screenshot]] of Evennia.
 ## Standards/Protocols supported
 
 - Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/))
+- ANSI, xterm256 colours
 - SSH
 - SSL
-- TCP/Comet, !JavaScript browser webclient included
+- TCP/Comet, JavaScript browser webclient included
 - HTTP - Website served by in-built webserver and connected to same database as game.
 - IRC/IMC2 - external IRC and/or IMC2 channels can be connected to in-game chat channels
 - RSS feeds can be echoed to in-game channels
-- ANSI, xterm256 colours
 - Several different databases supported (SQLite3, MySQL, ...)
 
 For more extensive feature information, see [here](http://code.google.com/p/evennia/wiki/DeveloperCentral).
