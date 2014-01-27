@@ -17,14 +17,14 @@ So here's how to allow those users to remove colour. It basically means you impl
 Create a new module in `game/gamesrc/objects` named, for example, `mycharacter.py`. 
 
 In your new module, create a new [[Typeclass|typeclasses]] inheriting from `ev.Character`.
-
+```python
     from ev import Character
     
     class ColourableCharacter(Character):
         at_object_creation(self):              
             # set a colour config value
             self.db.config_colour = True 
-
+```
 Above we set a simple config value as an [[Attribute|Attributes]]. 
 
 Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and add/change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect *new* characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (try on a secondary character first though, to test that everything works - you don't want to render your root user unusable!).
@@ -37,17 +37,17 @@ Let's make sure that new characters are created of this type. Edit your `game/se
 
 Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function. 
 The `msg` method call is found in `src/objects/objects.py' and is called like this: 
-
+```python
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
-
+```
 As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
-    
+```python    
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
         "our custom msg()"        
         if self.db.config_colour is not None: # this would mean it was not set
             kwargs["ansi"] = self.db.config_colour
         self.dbobj.msg(message, from_obj=from_obj, sessid=sessid, **kwargs)
- 
+``` 
 Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument into the main `msg()` method. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). 
 
 Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
@@ -61,7 +61,7 @@ There we go! Just flip the attribute `config_colour` to False and your users wil
 For completeness, let's add a custom command so users can turn off their colour display themselves if they want.
 
 In `game/gamesrc/commands`, reate a new file, call it for example  `configcmds.py` (it's likely that you'll want to add other commands for configuration down the line). You can also copy/rename the command template 
-
+```python
     from `game/gamesrc/commands/examples`.
 
     from ev import default_cmds
@@ -89,9 +89,10 @@ In `game/gamesrc/commands`, reate a new file, call it for example  `configcmds.p
             else:
                 self.caller.db.config_colour = False  
             self.caller.msg("Colour was turned %s." % self.args)
-
+```
 Lastly, we make this command available to the user by adding it to the default command set. Easiest is to add it to copy the template file from `gamesrc/commands/examples`, set `settings.CMDSET_DEFAULT` to point to, and then add your module to the end of `DefaultCmdSet` in that new module.
 
+```python
     from game.gamesrc.commands import configcmds
     class DefaultCmdSet(cmdset_default.DefaultCmdSet):
        
@@ -100,6 +101,7 @@ Lastly, we make this command available to the user by adding it to the default c
         def at_cmdset_creation(self):       
             super(DefaultCmdSet, self).at_cmdset_creation()        
             self.add(configcmds.ConfigColourCmd())             
+```
 
 When adding a new command to a cmdset like this you need to run the `@reload` command (or reboot the server). From here on out, your users should be able to turn on or off their colour as they please. 
 
