@@ -13,7 +13,7 @@ Whereas permissions can be used for anything, those put in settings.PERMISSION_H
 1. *Immortals* - these basically have all the same access as superusers (except that they do not sidestep the Permission system). Assign only to really trusted server-admin staff.
 1. *Wizards* can do everything except affecting the server functions itself. So a wizard couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive.
 1. *Builders* has all the build commands, but cannot affect other players or mess with the server.
-1. *!PlayerHelpers* are almost like a normal *Player*, but they can also add help files to the database.
+1. *PlayerHelpers* are almost like a normal *Player*, but they can also add help files to the database.
 1. *Players* is the default group that new players end up in. A new player have permission to use tells, to use and create new channels.
 
 A user having a certain level of permission automatically have access to locks specifying access of a lower level. 
