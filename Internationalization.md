@@ -6,8 +6,10 @@ Note, what is translated in this way are hard-coded strings from the server, thi
 
 Change language by adding the following to your `game/settings.py` file:
 
+```python
     USE_I18N = True
     LANGUAGE_CODE = 'en' 
+```
 
 Here `'en'` should be changed to the abbreviation for one of the supported languages found in `locale/`. Restart the server to activate i18n. 
 
