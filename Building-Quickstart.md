@@ -1,4 +1,3 @@
-
 <wiki:toc max_depth="3" />
 
 The default [[command|Commands]] definitions coming with Evennia follows a style [similar](UsingMUXAsAStandard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
@@ -175,7 +174,7 @@ After this brief introduction to building you may be ready to see a more fleshed
 
 First you need to switch back to _superuser_ by using the `@unquell` command. Next, place yourself in `Limbo` and run the following command:
 
-   > @batchcommand contrib.tutorial_world.build
+    > @batchcommand contrib.tutorial_world.build
 
 This will take a while (be patient and don't re-run the command). You will see all the commands used to build the world scroll by as the world is built for you. 
 
