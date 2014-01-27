@@ -1,4 +1,3 @@
-
 Evennia comes with many utilities to help with common coding tasks. Some of these are part of the command interface but most can be found in the `src/utils/` folder. They are used all over the server, but offer help for many common tasks when coding your own game as well. This is not a complete list, check the `src/utils/` directory (especially `src/utils/utils.py`) for more goodies. 
 
 <wiki:toc max_depth="3" />
@@ -6,12 +5,20 @@ Evennia comes with many utilities to help with common coding tasks. Some of thes
 ## Search
 
 A common thing to do is to search for objects. The most common time one needs to do this is inside a command body. There it's easiest to use the `search` method defined on all objects. This will search for objects in the same location and inside the caller: 
+
+```python
      obj = self.caller.search(objname)
+```
+
 Give the keyword `global_search=True` to extend search to encompass entire database. Also aliases with be matched by this search. You will find multiple examples of this functionality in the default command set. 
 
 If you need to search for objects in a code module you can use the functions in `src.utils.search`. You can access these as shortcuts `ev.search_*`. 
+
+```python
      from ev import search_object
      obj = search_object(objname)
+```
+
 `utils.search` contains properties to the relevant database search method. They are really just shortcuts to the django-database search methods, like `ObjectDB.objects.search()`. 
 
 **Note:** If you are a Django whiz, you might be tempted to use Django's database search functions directly (using `filter`, `get` etc). Just remember that such operations will return _django models_ whereas Evennia's manager methods will return their _typeclasses_. It's easy to convert between them with `dbobj.typeclass` and ´typeclass.dbobj´, but you should remember this distinction. If you stick with Evennia's search methods you will always get typeclasses back. 
@@ -21,6 +28,7 @@ If you need to search for objects in a code module you can use the functions in 
 Apart from the in-game build commands (`@create` etc), you can also build all of Evennia's game entities directly in code (for example when defining new create commands). This *must* be done using `src.utils.create` or their shortcuts `ev.create_*`- these functions are responsible for setting up all the background intricacies of the typeclass system and other things. Creating database instances using raw Django will *not* work. 
 Examples: 
 
+```python
      import ev
      # 
      myobj = ev.create_objects("game.gamesrc.objects.myobj.MyObj",  key="MyObj")
@@ -29,6 +37,7 @@ Examples:
      msg = ev.create_message(senderobj, [receiverobj], "Hello ...")
      chan = ev.create_channel("news")
      player = ev.create_player("Henry", "henry@test.com", "H@passwd")
+```
 
 Each of these create functions have a host of arguments to further customize the created entity. See `src/utils/create.py` for more information. 
 
@@ -36,20 +45,24 @@ Each of these create functions have a host of arguments to further customize the
 
 Normally you can use Python `print` statements to see output to the terminal (if you started Evennia in *interactive mode* with the -i switch). This should only be used for debugging though, for real output, use the logger - it will log to the terminal in interactive mode, to the log file otherwise. 
 
+```python
      from ev import logger
      #
      logger.log_errmsg("This is an Error!")
      logger.log_warnmsg("This is a Warning!")
      logger.log_infomsg("This is normal information")
      logger.log_depmsg("This feature is deprecated")
+```
 
 There is also a special log-message type, `log_trace()` that is intended
 to be called from inside a traceback - this can be very useful for relaying the traceback message back to log without having it kill the server. 
 
+```python
      try: 
        # [some code that may fail...]
      except Exception:
        logger.log_trace("This text will be appended to the traceback info")
+```
 
 ## inherits_from()
 
@@ -57,9 +70,11 @@ This useful function takes two arguments - an object to check and a parent. It r
 
 Note that Python code should usually work with [duck typing](http://en.wikipedia.org/wiki/Duck_typing). But in Evennia's case it can sometimes be useful to check if an object inherits from a given [[Typeclass|Typeclasses]] as a way of identification. Say for example that we have a typeclass *Animal*. This has a subclass *Felines* which in turns is a parent to *!HouseCat*. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:   
 
+```python
      from ev import utils
      if (utils.inherits_from(obj, "game.gamesrc.objects.animals.Animal"):
         obj.msg("The bouncer stops you in the door. He says: 'No talking animals allowed.'")
+```
 
 ## delay()
 
@@ -74,20 +89,25 @@ In a text game, you are naturally doing a lot of work shuffling text back and fo
 
 This flood-fills a text to a given width (shuffles the words to make each line evenly wide). It also indents as needed. 
 
+```python
      outtxt = fill(intxt, width=78, indent=4)
+```
 
 ### crop()
 
 This function will crop a very long line, adding a suffix to show the line actually continues. This can be useful in listings when showing multiple lines would mess up things. 
 
+```python
      intxt = "This is a long text that we want to crop."
      outtxt = crop(intxt, width=19, suffix="[...]")
      # outtxt is now "This is a long text[...]"
+```
 
 ### dedent()
 
 This solves what may at first glance appear to be a trivial problem with text - removing indentations. It is used to shift entire paragraphs to the left, without disturbing any further formatting they may have. A common case for this is when using Python triple-quoted strings in code - they will retain whichever indentation they have in the code, and to make easily-readable source code one usually don't want to shift the string to the left edge.
 
+```python
     #python code is entered at a given indentation 
           intxt = """
           This is an example text that will end
@@ -97,10 +117,11 @@ This solves what may at first glance appear to be a trivial problem with text - 
           outtxt = dedent(intxt)
           # outtxt will now retain all internal indentation
           # but be shifted all the way to the left. 
+```
 
 Normally you do the dedent in the display code (this is for example how the help system homogenizes help entries). 
 
-## = time_format()
+## time_format()
 
 This function takes a number of seconds as input and converts it to a nice text output in days, hours etc. It's useful when you want to show how old something is. It converts to four different styles of output using the *style* keyword: 
 
