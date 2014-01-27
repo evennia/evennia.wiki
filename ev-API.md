@@ -25,7 +25,7 @@ If you use `ipython` we can now enter for example `ev?` to read the API's help t
 - `create_*` - are convenient links to all object-creation functions. Note that all Typeclassed objects *must* be created with methods such as these (or their parents in `src.utils.create`) to make Typeclasses work.
 - `managers` - this is a container object that groups shortcuts to initiated versions of Evennia's django *managers*. So `managers.objects` is in fact equivalent to `ObjectDB.objects` and you can do `managers.objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. To use, do `from ev import manager` and access the desired manager on the imported `managers` object.
 - default_cmds - this is a container on `ev` that groups all default commands and command sets under itself. Do `from ev import default_cmds` and you can then access any default command from the imported `default_cmds` object.
-- `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described [[Coding Utils|here]].
+- `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described at the [[Coding Utils]] page.
 - `syscmdkeys` is a container that holds all the system-command keys needed to define system commands. Similar to the `managers` container, you import this and can then access the keys on the imported `syscmdkeys` object.
 
 ## To remember when importing from `ev`
