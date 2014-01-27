@@ -1,41 +1,25 @@
-# Contributing
-
-# Contributing to Evennia
-
 Wanna help out? Great! Here's how. 
 
-## Contributing by spreading the word
+## Spreading the word
 
 Even if you are not keen on working on the server code yourself, just spreading the word is a big help - it will help attract more people which leads to more feedback, motivation and interest. Rating and writing a review on places like [ohloh](http://www.ohloh.net/p/evennia), talk about what you do in a blog post or in mud forums, that kind of thing.
 
-## Contributing with Documentation
+## Help with Documentation
 
 Evennia depends heavily on good documentation and we are always looking for extra eyes and hands to improve it. Even small things such as fixing typos are a great help!
 
-The documentation is a wiki and to edit it you need wiki-contributor access. We are happy to give this - just ask (on the forum/mailing list or in the chat channel) if you want to help out. Otherwise, it goes a long way just pointing out wiki errors so devs can fix them (in an Issue or just over chat/forum). You can also commit wiki changes over Mercurial - just go to the wiki repository [here](http://code.google.com/p/evennia/source/checkout?repo=wiki) and then continue from point `2` below.
+The documentation is a wiki and as long as you have a GitHub account you can edit it. It can be a good idea to discuss in the chat or forums if you want to add new pages/tutorials. Otherwise, it goes a long way just pointing out wiki errors so we can fix them (in an Issue or just over chat/forum). You can also commit wiki changes over GIT - you will fork that along with the main repo as described below.
 
-## Contributing with Code through a clone repository
+## Contributing through a forked repository
 
 We always need more eyes and hands on the code. Even if you don't feel confident with tackling any major bugs or features, just correcting typos, adjusting formatting or simply using the thing helps us a lot in improving things.
 
-The most elegant way to contribute code to Evennia is to use Mercurial to create an online *clone* of the Evennia repository and make your changes to that. Here's how to create your own clone (you only need to do this once): 
+The most elegant way to contribute code to Evennia is to use GitHub to create a *fork* of the Evennia repository and make your changes to that. Refer to the [Forking Evennia](https://github.com/evennia/evennia/wiki/Version-Control#wiki-forking-from-evennia) version control instructions for detailed instructions.
 
-1. Go to the [Checkout](http://code.google.com/p/evennia/source/checkout) page.
-1. If you are logged in, you should see a button named *Create a Clone*. Click that.
-1. You are asked to fill in a few fields. Name your clone repository something useful, like "Johns-evennia-fixes". Give a brief summary, like "my repo for contributing to Evennia". Accept.
-1. Your new repo is created. You should see it appear in the [clone-repo list](https://code.google.com/p/evennia/source/clones). This is actually your own mini-version of the Evennia page!
-1. Choose your repo and you will find it has its own Checkout page. Use the command shown there to get a local copy of your clone to your computer.
-
-Once you have an online clone and a local copy of it:
-1. Make sure that you have edited Mercurial's config file (`hgrc`) and under the header `[added the line `username=Yourname <your email>`. This is important for proper crediting and eventual conversions. See the first point of the [http://mercurial.selenic.com/wiki/QuickStart Mercurial Quickstart](ui]`).
-1. Code away on your computer, fixing bugs or whatnot (you can be offline for this). Commit your code to your local clone as you work, as often as you like. There are some suggestions for setting up a sane local work environment with Mercurial [here](http://code.google.com/p/evennia/wiki/VersionControl).
-1. When you have something you feel is worthwhile (or just want to ask people's opinions or make an online backup), *push* your local code up to your online repository with Mercurial.
-1. Let people know what you did - talk and discuss. If you think your changes should be merged into main Evennia (maybe you have made bugfixes, added new features etc), make a new [Issue](http://code.google.com/p/evennia/issues/list) using the "Merge Request" template. Try to separate features with different commits, so it's possible to pick individual features.
+Once you have a fork set up, you can not only work on your own game in a separate branch, you can also commit your fixes to Evennia itself. If you have a change that you think is suitable for the main Evennia reposity, you issue a [Pull Request](https://github.com/evennia/evennia/pulls). This will let Evennia devs know you have stuff to share.
  
-From your online repo, Evennia devs can then, assuming the change is deemed good, pick and merge your work into Evennia proper. Mercurial will automatically make sure you get proper credit for your contribution in the source code history.
-
 ## Contributing with Patches
 
-To help with Evennia development it's recommended to do so using a clone repository as described above. But for small, well isolated fixes you are also welcome to submit your suggested Evennia fixes/addendums as *patches*. You can use  [normal patches](https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29), but it might be easier to use mercurial's own patch mechanism. Make sure you have committed your latest fixes first, then
-     hg export tip > mypatch.patch
-This will create a patch file `mypatch.patch` that can be imported by others with `hg import mypatch.patch`. Depending on what fits best, post your patch to the [issue tracker](https://code.google.com/p/evennia/issues/list) or to the [discussion forum](https://groups.google.com/forum/#!forum/evennia). Please avoid pasting the full patch text directly in your post though, best is to use a site like [Pastebin](http://pastebin.com/) and just supply the link. 
+To help with Evennia development it's recommended to do so using a fork repository as described above. But for small, well isolated fixes you are also welcome to submit your suggested Evennia fixes/addendums as a  [patch](https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29). 
+
+You can include your patch in an Issue or a Mailing list post. Please avoid pasting the full patch text directly in your post though, best is to use a site like [Pastebin](http://pastebin.com/) and just supply the link. 
