@@ -23,21 +23,31 @@ In short, Scripts can be used for a lot of things.
 ## How to create and test your own Script types
 
 In-game you can try out scripts using the `@script` command. Try the following:  
+
      > @script self = examples.bodyfunctions.BodyFunctions
+
 This should cause some random messages. Add the `/stop` switch to the above command to kill the script again. You can use the `@scripts` command to list all active scripts in the game. Evennia creates a few default ones. 
 
 Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`. 
 
 If you add scripts to [[Objects]] the script can then manipulate the object as desired. The script is added to the object's *script handler*, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
+
+```python
      # add script to myobj's scripthandler
      myobj.scripts.add("game.gamesrc.scripts.myscripts.CoolScript")
      # alternative way
      from ev import create_script
      create_script("game.gamesrc.scripts.myscripts.CoolScript", obj=myobj)
+```
+
 A script does not have to be connected to an in-game object. Such scripts are called *Global scripts*. You can create global scripts by simply not supplying an object to store it on:
+
+```python
      # adding a global script
      from ev import create_script
      create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", key="economy", obj=None)
+```
+
 Assuming the Script `game.gamesrc.scripts.globals.MyGlobalEconomy` exists, this will create and start it as a global script.
 
 ## Properties and functions defined on Scripts
@@ -75,6 +85,7 @@ Running methods (usually called automatically by the engine, but possible to als
 
 ## Example script
 
+```python
     import random
     from ev import Script
     class Weather(Script): 
@@ -97,13 +108,22 @@ Running methods (usually called automatically by the engine, but possible to als
             # send this message to everyone inside the object this
             # script is attached to (likely a room)
             self.obj.msg_contents(weather)
+```
+
 This is a simple weather script that we can put on an object. Every 5 minutes it will tell everyone inside that object how the weather is.
 
 To activate it, just add it to the script handler (`scripts`) on an [[Room|Objects]]. That object becomes `self.obj` in the example above. Here we put it on a room called `myroom`:
+
     myroom.scripts.add(weather.Weather)
+
 In code you can also use the create function directly
 if you know how to locate the room you want:
+
+```python
     from ev import create_script
     create_script('game.gamesrc.scripts.weather.Weather', obj=myroom)
+```
+
 Or, from in-game, use the `@script` command:
+
      @script here = weather.Weather 
