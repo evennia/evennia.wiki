@@ -1,4 +1,3 @@
-
     evennia/  
       ev.py
       contrib/
@@ -61,7 +60,7 @@ This directory contains various stand-alone code snippets that are potentially u
 
 ### `game/gamesrc/`
 
-`game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of an example [[Objects|object]] called *Red Button*. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
+`game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of an example [[Object|Objects]] called *Red Button*. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
 
 ### `gamesrc/commands/`
 
