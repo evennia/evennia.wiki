@@ -1,7 +1,3 @@
-# Planning the development of your own Evennia game
-
-# Game development tips and tricks
-
 So you have Evennia up and running. You have a great game idea in mind. Now it's time to start cracking! 
 But where to start? Here are some ideas for a workflow. Note that the suggestions on this page are just that - suggestions. Also, they are primarily aimed at a lone hobby designer or a small team developing a game in their free time.
 
@@ -20,41 +16,42 @@ Like is common with online games, getting a game out the door does not mean you 
 This is what you do before having coded a single line or built a single room. Many prospective game developers are very good at *parts* of this process, namely in defining what their world is "about": The theme, the world concept, cool monsters and so on. This is by all means important - yes critical to the appeal of your game. But it's unfortunately not enough to make your game a reality. To do that you must have an idea of how to actually map those great ideas onto Evennia.
 
 A good start is to begin by planning out the basic primitives of the game and what they need to be able to do. Below are a far-from-complete list of examples (and for your first version you should definitely try for a much shorter list): 
+
 - **Rooms** - consider the most basic room in your game.
-- How "big" is it in a game sense?
-- What should Players be able to do inside the room?
-- Is a simple description enough or should the description be able to change with (such as by light conditions, weather or season)?
-- Should the room have different statuses acting on it? Can it have smells, sounds? Should it be affected by weather?
-- Can the room consist of different terrain (or magical effects)? How is this to affect those in the room?
-- Can a person hide in the room?
-- If you add complexity to your room, is this something that should be available to all rooms or just to some?
-- etc.
+ - How "big" is it in a game sense?
+ - What should Players be able to do inside the room?
+ - Is a simple description enough or should the description be able to change with (such as by light conditions, weather or season)?
+ - Should the room have different statuses acting on it? Can it have smells, sounds? Should it be affected by weather?
+ - Can the room consist of different terrain (or magical effects)? How is this to affect those in the room?
+ - Can a person hide in the room?
+ - If you add complexity to your room, is this something that should be available to all rooms or just to some?
+ - etc.
 - **Objects** - consider the most basic (non-player-controlled) object in your game.
-- Can it be smashed? If so, should it have some measure of health?
-- If broken, can it be repaired?
-- Does it have weight or volume (so you cannot carry an infinite amount of them)?
-- How do you handle having multiple identical objects? Do they form stacks? Is there a difference between coins and swords in this respect?
-- Give rough classifications to your objects. Is a weapon a specific type of object or are you supposed to be able to fight with a chair or a flower as well?
-- NPCs/mobs are also objects. Should they just stand around or should they have some sort of AI?
-- etc.
+ - Can it be smashed? If so, should it have some measure of health?
+ - If broken, can it be repaired?
+ - Does it have weight or volume (so you cannot carry an infinite amount of them)?
+ - How do you handle having multiple identical objects? Do they form stacks? Is there a difference between coins and swords in this respect?
+ - Give rough classifications to your objects. Is a weapon a specific type of object or are you supposed to be able to fight with a chair or a flower as well?
+ - NPCs/mobs are also objects. Should they just stand around or should they have some sort of AI?
+ - etc.
 - **Systems** - These are the behind-the-scenes features that exist in your game, often without being represented by a specific in-game object.
-- For a role playing game, you need to define chances of success ("rolls") - that is, the actual game rules.
-- Do you want weather - if so this ties into how your Rooms work. Will weather messages be random in every room or should it follow some sort of realistic pattern over all rooms?
-- Do you want a game-wide economy or just a simple barter system? Or no formal economy at all?
-- Maybe your magic is dependent on the position of the planets - if so the planets must change with time.
-- Should characters be able to send mail to each other in-game?
-- Should players be able to post on Bulletin boards?
-- What administration commands do you need? What powers do you want your staff to have? What should a Builder be able to do?
-- etc.
+ - For a role playing game, you need to define chances of success ("rolls") - that is, the actual game rules.
+ - Do you want weather - if so this ties into how your Rooms work. Will weather messages be random in every room or should it follow some sort of realistic pattern over all rooms?
+ - Do you want a game-wide economy or just a simple barter system? Or no formal economy at all?
+ - Maybe your magic is dependent on the position of the planets - if so the planets must change with time.
+ - Should characters be able to send mail to each other in-game?
+ - Should players be able to post on Bulletin boards?
+ - What administration commands do you need? What powers do you want your staff to have? What should a Builder be able to do?
+ - etc.
 - **Characters** - to do all those things with the rooms, objects and systems in the game, what will the Characters need to have?
-- If they can hide in a room, what skill will decides if they are detected?
-- What skill allows them to wield a weapon and hit? Do they need a special skill to wield a chair rather than a sword?
-- Do they need a Strength attribute to tell how much they can carry or which objects they can smash?
-- Can players have more than one Character active at a time? Are they allowed to multiplay multiple characters at the same time?
-- Can characters gain experience and how?
-- What does the skill tree look like? What needs to be done to advance it?
-- Do you want to use classes or make a classless system of some sort?
-- etc.
+ - If they can hide in a room, what skill will decides if they are detected?
+ - What skill allows them to wield a weapon and hit? Do they need a special skill to wield a chair rather than a sword?
+ - Do they need a Strength attribute to tell how much they can carry or which objects they can smash?
+ - Can players have more than one Character active at a time? Are they allowed to multiplay multiple characters at the same time?
+ - Can characters gain experience and how?
+ - What does the skill tree look like? What needs to be done to advance it?
+ - Do you want to use classes or make a classless system of some sort?
+ - etc.
 
 A MUD's a lot more involved than you would think and these things hang together in a complex web. It can easily become overwhelming and it's tempting to want *all* functionality right out of the door. Try to identify the basic things that "make" your game and focus *only* on them for your first release. Make a list. Keep future expansions in mind but limit yourself. 
 
@@ -64,9 +61,9 @@ This is the actual work of creating the "game" part of your game. Many "game-des
 
 Evennia's [[Developer Central|Developer Central]] is focused on how to perform this bit of the development. We also have a slew of [[Tutorials]], often with worked examples. Evennia tries hard to make this part easier for you, but there is no way around the fact that if you want anything but a very basic Talker-type game you *will* have to bite the bullet and code your game (or find a coder willing to do it for you). 
 
-Even if you won't code anything yourself, as a designer you need to at least understand the basic paradigms of Evennia, such as objects, commands and scripts and how they hang together. We recommend you go through the [[Tutorial World Introduction|Tutorial World]] in detail (as well as skimming its code) to get at least a feel for what is involved behind the scenes. You could also look through the [Basic MUSH-creation tutorial](BasicMUSHLike). 
+Even if you won't code anything yourself, as a designer you need to at least understand the basic paradigms of Evennia, such as objects, commands and scripts and how they hang together. We recommend you go through the [[Tutorial World|Tutorial World Introduction]] in detail (as well as glancing at its code) to get at least a feel for what is involved behind the scenes. You could also look through the [Basic MUSH-creation tutorial](BasicMUSHLike). 
 
-During Coding you look back at the things you wanted during the **Planning** phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix. [[Version Control|Here]] are some hints for setting up a sane coding environment with version control. 
+During Coding you look back at the things you wanted during the **Planning** phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix. [[Here|Version Control]] are some hints for setting up a sane coding environment with version control. 
 
 ### "Tech Demo" Building
 
@@ -82,12 +79,12 @@ So before starting to build, the "game" bit (Coding + Testing) should be more or
 
 Before starting to build, you should also plan ahead again. Make sure it is clear to yourself and your eventual builders just which parts of the world you want for your initial release. Your goal should *not* be to complete your entire world in one go. You want just enough to make the game's "feel" come across. You want a minimal but functioning world where the intended game play can be tested and roughly balanced. You can always add new areas later.
 
-During building you get free and extensive testing of whatever custom build commands and systems you have made at this point. Since Building often involves different people than the Coding, you also get a chance to hear if some things are hard to understand or unintuitive. Make sure to respond to this feedback. 
+During building you get free and extensive testing of whatever custom build commands and systems you have made at this point. Since Building often involves different people than the Coding, you also get a chance to hear if some things are hard to understand or non-intuitive. Make sure to respond to this feedback. 
 
 
 ## Alpha Release
 
-As mentioned, don't hold onto your world more than necessary. *Get it out there* with a huge *Alpha* flag and let people try it! Call upon your alpha-players to try everything - they *will* find ways to break your game in ways that you never could have imagined. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there *will* be bugs, there is no way around it). Follow the quick instructions [[Online Setup|here]] to make your game visible online.
+As mentioned, don't hold onto your world more than necessary. *Get it out there* with a huge *Alpha* flag and let people try it! Call upon your alpha-players to try everything - they *will* find ways to break your game in ways that you never could have imagined. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there *will* be bugs, there is no way around it). Follow the quick instructions for [[Online Setup]] to make your game visible online.
 
 ## Beta Release/Perpetual Beta
 
