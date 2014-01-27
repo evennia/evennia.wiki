@@ -1,7 +1,3 @@
-# Tickers and Heartbeats
-
-# Ticker Scripts ("Heartbeats")
-
 <wiki:toc max_depth="3" />
 
 A common way to implement a dynamic MUD is by using "tickers", also known as "heartbeats". A ticker is a timer that fires ("ticks" at a given interval. The tick triggers updates in various game systems. Tickers are very common or even unavoidable in other mud code bases, where many systems are hard coded to rely on the concept of the global 'tick'. Evennia has no such notion - the use of tickers (or not) is very much up to your game and which requirements you have. [[Scripts]] are powerful enough to act as any type of counter you want and the "ticker recipe" is just one convenient (and occationally effective) way of cranking the wheels. 
@@ -22,6 +18,7 @@ One could imagine every [[Objects|Room]] in the game having a script running on 
 
 To let objects use this global ticker, we will utilize a *subscription model*. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
 
+```python
     from ev import Script
     class TimeTicker(Script):
         """
@@ -52,6 +49,7 @@ To let objects use this global ticker, we will utilize a *subscription model*. I
             "called every self.interval seconds"
             for obj in self.db.subscriptions:
                 obj.echo_daynight()
+```
 
 This depends on your subscribing weather rooms defining the `echo_daynight()` method (presumably outputting some sort of message). 
 
@@ -61,6 +59,7 @@ This particular !TimeTicker-example could be further optimized. All subscribed r
 
 Here's the more efficient example (only showing the new stuff). 
 
+```python
     ...
     ECHOES = ["The sun rises in the east.", 
               "It's mid-morning", 
@@ -84,6 +83,7 @@ Here's the more efficient example (only showing the new stuff).
                 self.db.timeindex = 0
             else:
                 self.db.timeindex += 1
+```
 
 Note that this ticker is unconnected to Evennia's default global in-game time script, and will thus be out of sync with that. A more advanced example would entail this script checking the current game time (in `at_script_creation()` or in `at_start()`) so it can pick a matching starting point in its cycle. 
 
@@ -100,6 +100,7 @@ With `@py` this would be something like this:
  
 If you think you will use these kind of ticker scripts a lot, you might want to create your own command for adding/removing subscriptions to them. Here is a complete example: 
 
+```python
     import ev
     class CmdTicker(ev.default_cmds.MuxCommand):
         """
@@ -157,5 +158,6 @@ If you think you will use these kind of ticker scripts a lot, you might want to 
                 # default - add subscription
                 script.subscribe(obj)
                 self.caller.msg("Subscribed %s to ticker %s." % (obj.key, tickerkey))  
+```
 
 This looks longer than it is, most of the length comes from comments and the doc string.
