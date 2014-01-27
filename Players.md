@@ -1,10 +1,6 @@
-# Player typeclass
-
-# Players
-
 <wiki:toc max_depth="3" />
 
-All *gamers* (real people) that opens a game [[Session]] on Evennia are doing so through an object called *Player*. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must *puppet* an [[Object|Objects]] (normally a Character). 
+All *gamers* (real people) that opens a game [[Session|Sessions]] on Evennia are doing so through an object called *Player*. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must *puppet* an [[Object|Objects]] (normally a Character). 
 
 Just how this works depends on the configuration option `MULTISESSION_MODE`. There are three multisession modes, described in the diagram below:
 
