@@ -30,14 +30,18 @@ The `<lockstring>` is a string on a certain form that defines the behaviour of t
 Code-wise, Evennia handles locks through what is usually called `locks` on all relevant entities. This is a 
 handler that allows you to add, delete and check locks. 
 
+```python
      myobj.locks.add(<lockstring>)
+```
 
 One can call `locks.check()` to perform a lock check, but to hide the underlying implementation all objects also have a convenience function called `access`. This should preferably be used.
 In the example below, `accessing_obj` is the object requesting the 'delete' access whereas `obj` is the object that might get deleted. This is how it would (and do) look from inside the `@delete` command:
 
+```python
      if not obj.access(accessing_obj, 'delete'):
          accessing_obj.msg("Sorry, you may not delete that.")
          return 
+```
 
 ## Defining locks
 
@@ -46,15 +50,18 @@ strings of lock definitions to the object's `locks` property using `obj.locks.ad
 
 Here are some examples of lock strings (not including the quotes): 
 
+```python
      delete:id(34)   # only allow obj #34 to delete
      edit:all()      # let everyone edit 
-     get: not attr(very_weak) or perm(Wizard) # only those who are not "very_weak" or are Wizards may pick this up
+     # only those who are not "very_weak" or are Wizards may pick this up
+     get: not attr(very_weak) or perm(Wizard) 
+```
 
 Formally, a lockstring has the following syntax: 
 
      access_type:[not] func1([arg1,..])[[and|or][ not] func2([arg1,...])[...]]
 
-where `[marks optional parts. AND, OR and NOT are not case sensitive and excess spaces are ignored. `func1, func2` etc are special _lock functions_ available to the lock system. 
+where `[]` marks optional parts. `AND`, `OR` and `NOT` are not case sensitive and excess spaces are ignored. `func1, func2` etc are special _lock functions_ available to the lock system. 
 
 So, a lockstring consists of the type of restriction (the `access_type`), a colon (`:`) and then a list of function calls that determine
 what is needed to pass the lock. Each function returns either `True` or `False`. `AND`, `OR` and `NOT` work as they do normally in Python. If the total result is `True`, the lock is passed. 
@@ -110,11 +117,14 @@ defined in one of the modules given in `settings.LOCK_FUNC_MODULES`. All functio
 A lock function must always accept at least two arguments - the *accessing object* (this is the object wanting to get access) and the *accessed object* (this is the object with the lock). Those two are fed automatically as the first two arguments the function when the lock is checked. Any arguments explicitly given in the lock definition will appear as extra arguments.
     # A simple example lock function. Called with e.g. `id(34)`
     
+```python
     def id(accessing_obj, accessed_obj, *args, **kwargs):
         if args:
             wanted_id = args[0]
             return accessing_obj.id == wanted_id
         return False 
+```
+
 (Using the `*` and `**` syntax causes Python to magically put all extra arguments into a list `args` and all keyword arguments into a 
 dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**kwargs` work, see the Python manuals).
 
@@ -136,10 +146,13 @@ Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
 
 Sometimes you don't really need to look up a certain lock, you just want to check a lockstring. A common use is inside Commands, in order to check if a user has a certain permission. The lockhandler has a method `check_lockstring(accessing_obj, lockstring, bypass_superuser=False)` that allows this.
 
+```python
      # inside command definition
      if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)"):
          self.caller.msg("You must be Wizard or higher to do this!"
          return
+```
+
 Note here that the `access_type` can be left to a dummy value since this method does not actually do a Lock lookup.
 
 ## Default locks
@@ -185,18 +198,22 @@ Putting permissions on the Player guarantees that they are kept regardless of wh
 
 Below is an example of an object without any connected player
 
+```python
     obj1.permissions = ["Builders", "cool_guy"]
     obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
     
     obj2.access(obj1, "enter") # this returns True!
+```
 
 And one example of a puppet with a connected player:
 
+```python
     player.permissions = ["Players"]
     puppet.permissions = ["Builders", "cool_guy"]
     obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
     
     obj2.access(puppet, "enter") # this returns False!
+```
 
 ## Superusers
 
@@ -218,6 +235,7 @@ Note that quelling will use the smallest of any hierarchical permission on the P
 # More Lock definition examples
 
     examine: attr(eyesight, excellent) or perm(Builders)
+
 You are only allowed to do *examine* on this object if you have 'excellent' eyesight or is a Builder. 
 
     # lock for the tell command
@@ -236,9 +254,11 @@ Evennia's command handler looks for a lock of type `cmd` to determine if a user 
 call upon a particular command or not. When you define a command, this is the kind of lock you 
 must set. See the default command set for lots of examples. 
 
+```python
     dbref = caller.id
     lockstring = "control:id(%s);examine:perm(Builders);delete:id(%s) or perm(Wizards);get:all()" % (dbref, dbref)
     new_obj.locks.add(lockstring)
+```
 
 This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of 
 this object be the creator (the one  running `@create`). Builders may examine the object whereas only 
@@ -262,12 +282,14 @@ Ok, so for testing we made ourselves strong, but not strong enough. Now we need 
 up the the box - they use the `get` command (in the default set). This is defined in 
 `game/gamesrc/commands/default/general.py`. In its code we find this snippet: 
 
+```python
     if not obj.access(caller, 'get'):
         if obj.db.get_err_msg:
             caller.msg(obj.db.get_err_msg)
         else:
             caller.msg("You can't get that.")
         return
+```
 
 So the `get` command looks for a lock with the type *get* (not so surprising). It also looks
 for an [[Attribute|Attributes]] on the checked object called _get_err_msg_ in order to return
@@ -291,6 +313,7 @@ strength above 50 however and you'll pick it up no problem. Done! A very heavy b
 
 If you wanted to set this up in python code, it would look something like this:
 
+```python
     from ev import create_object
     
     box = create_object(None, key="box")
@@ -304,7 +327,7 @@ If you wanted to set this up in python code, it would look something like this:
     box.db.get_err_msg = "You are not strong enough to lift this box."
     
     # one heavy box, ready to withstand all but the strongest...
-
+```
 
 # On Django's permission system
 
