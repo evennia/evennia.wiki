@@ -1,4 +1,3 @@
-
 > *A MUD (originally Multi-User Dungeon, with later variants Multi-User Dimension and Multi-User Domain),  pronounced /ˈmʌd/, is a multiplayer real-time virtual world described primarily in text. MUDs combine elements of role-playing games, hack and slash, player versus player, interactive fiction, and online chat. Players can read or view descriptions of rooms, objects, other players, non-player characters, and actions performed in the virtual world. Players typically interact with each other and the world by typing commands that resemble a natural language.*" - [Wikipedia](http://en.wikipedia.org/wiki/MUD)
 
 <wiki:toc max_depth="1" />
@@ -25,9 +24,9 @@ The server ships with a default set of player commands that are similar to the M
 
 There is a demo install of Evennia available. You can test it directly in your browser by going to http://demo.evennia.com. If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
 
-There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [[here|Tutorial World Introduction]]
+There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [[here|Tutorial World Introduction]].
 
-Here is also a [[screenshot|Screenshot]] of Evennia.
+Here is a [[screenshot|Screenshot]] of Evennia.
 
 # Brief summary of features
 
