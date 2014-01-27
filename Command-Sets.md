@@ -10,7 +10,7 @@ An example is the default command set stored on new Characters. This command set
 
 Another example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on.
 
-CmdSets can be stored either on game [[Sessions]], [[Objects|Objects]] or on [[Players]]. There is also a special (Session-) command set used when Players are not yet logged into the game. 
+CmdSets can be stored either on game [[Sessions]], [[Objects]] or on [[Players]]. There is also a special (Session-) command set used when Players are not yet logged into the game. 
 
 If you want a quick start into defining your first commands and use them with command sets, you can head over to the [[Adding Command Tutorial]] which steps through things without the explanations. 
 
@@ -35,7 +35,7 @@ They are merged together according to their respective _priority order_ discusse
 Evennia comes with four default cmdsets, used at different parts of the game or together. You can freely add more cmdsets and/or expand on these as you see fit. 
 
 - *DefaultUnloggedin* (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this cmdset holds the commands used before you have authenticated to the server, such as the login screen, connect, create character and so on. You can change the path to this set in `settings.CMDSET_UNLOGGEDIN`.
-- *DefaultSession* (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [[Session]] once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. The default to use is set by `settings.CMDSET_SESSION`.
+- *DefaultSession* (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [[Sessions]] once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. The default to use is set by `settings.CMDSET_SESSION`.
 - *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`) - this is stored on the [[Player|Players]] and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. It is set by `settings.CMDSET_PLAYER`.
 - *DefaultCharacter* (`src.commands.default.cmdset_character.CharacterCmdSet`) - this is finally stored on Character objects and holds all IC commands available to that Character. This is the biggest cmdset. For it to be available to the player, the Character must be puppeted. The cmdset to use is set by `settings.CMDSET_CHARACTER`.
 
@@ -46,6 +46,7 @@ Except for the unloggedin cmdset, cmdsets stored on these various levels are mer
 A CmdSet is, as most things in Evennia, defined as a Python class inheriting from the correct parent (`ev.CmdSet` or `src.commands.cmdset.CmdSet`). The CmdSet class only needs to
 define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [merge rules](Commands#Merge_rules) section). 
 
+```python
     from ev import CmdSet
     from game.gamesrc.commands import mycommands
     class MyCmdSet(CmdSet):    
@@ -57,13 +58,16 @@ define one method, called `at_cmdset_creation()`. All other class parameters are
             self.add(mycommands.MyCommand1())
             self.add(mycommands.MyCommand2())
             self.add(mycommands.MyCommand3())       
+```
 
 The CmdSet's `add()` method can also take another CmdSet as input. In this case all the commands from that CmdSet will be appended to this one as if you added them line by line:
 
-       at_cmdset_creation(): 
+```python
+       def at_cmdset_creation(): 
            ...
            self.add(AdditionalCmdSet) # adds all command from this set
            ...
+```
 
 If you added your command to an existing cmdset (like to the default cmdset), that set is already loaded into memory. You need to make the server aware of the code changes: 
 
@@ -96,7 +100,6 @@ There are a few extra flags one can set on !CmdSets in order to modify how they 
 - `no_channels` (bool) - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from available in-game channels.
 - `is_channel` (bool)- this marks the cmdset as being used for an in-game exit. It allows the cmdhandler to easily disregard this cmdset when other cmdsets have their `no_channels` flag set. It is set directly by the Channel object as part of initializing its cmdset.
 
-
 ## Adding and merging command sets
 
 *Note: This is an advanced topic. It's useful to know about, but you might want to skip it if this is your first time learning about commands.*
@@ -128,14 +131,17 @@ Below are the available merge types and how they work. Names are partly borrowed
 
          # Union
          A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4 
+
 - **Intersect** - Only commands found in *both* cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one's commands.  
 
          # Intersect 
          A1,A3,A5 + B1,B2,B4,B5 = A1,A5
+
 - **Replace** -   The commands of the higher-prio cmdset completely replaces the lower-priority cmdset's commands, regardless of if same-key commands exist or not. 
 
          # Replace
          A1,A3 + B1,B2,B4,B5 = A1,A3
+
 - **Remove** - The high-priority command sets removes same-key commands from the lower-priority cmdset. They are not replaced with anything, so this is a sort of filter that prunes the low-prio set using the high-prio one as a template. 
 
          # Remove
@@ -148,6 +154,7 @@ Besides `priority` and `mergetype`, a command set also takes a few other variabl
 
 More advanced cmdset example: 
 
+```python
     class MyCmdSet(CmdSet):
     
         key = "MyCmdSet"
@@ -163,5 +170,6 @@ More advanced cmdset example:
             self.add(mycommands.MyCommand1())
             self.add(mycommands.MyCommand2())
             self.add(mycommands.MyCommand3())       
+```
 
 It is very important to remember that two commands are compared *both* by their `key` properties *and* by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the same.
