@@ -56,7 +56,7 @@ The managers are useful for all sorts of database studies.
     @py ev.managers.configvalues.all()
     <<< [<ConfigValue: default_home]>, <ConfigValue:site_name>, ...]
 
-In doing so however, keep in mind the difference between [[Typeclasses|Typeclasses and Database Objects]]: Using the search commands in the managers will return *!TypeClasses*. Using Django's default search methods (`get`, `filter` etc) will return *Database objects*. This distinction can often be disregarded, but as a convention you should try to stick with the manager search functions and work with !TypeClasses in most situations. 
+In doing so however, keep in mind the difference between [[Typeclasses Database Objects|Typeclasses]]: Using the search commands in the managers will return *!TypeClasses*. Using Django's default search methods (`get`, `filter` etc) will return *Database objects*. This distinction can often be disregarded, but as a convention you should try to stick with the manager search functions and work with !TypeClasses in most situations. 
 
     # this uses Evennia's manager method get_id(). 
     # It returns a Character typeclass instance
