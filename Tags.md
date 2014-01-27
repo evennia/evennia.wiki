@@ -18,10 +18,12 @@ Tags have the following properties, stored in the database:
 
 You can tag [[Objects]], [[Players]] and [[Scripts]]. General tags are added by the *Taghandler*. This is simply a property `tags` on the relevant entity: 
 
+```python
      mychair.tags.add("furniture")
      myroom.tags.add("dungeon#01")
      myscript.tags.add("weather")
      myplayer.tags.add("guestaccount")
+```
 
 The taghandler allows you to `add`, `remove` and `clear` the tags on the respective object. You can also use the default `@tag` command: 
 
@@ -31,8 +33,10 @@ This will creates a Tag behind the scenes, or re-use an existing one.
 
 You can retrieve all objects with a given Tag like this in code: 
 
+```python
      import ev
      objs = ev.search_tag("furniture")
+```
 
 or
 
