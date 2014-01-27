@@ -6,6 +6,7 @@ In some types of games a command should not start and finish immediately. Loadin
 
 Below is a simple command example for adding a duration for a command to finish.
 
+```python
     from ev import default_cmds, utils
     
     class CmdEcho(default_cmds.MuxCommand):
@@ -39,6 +40,7 @@ Below is a simple command example for adding a duration for a command to finish.
             string = "You hear an echo: %s ... %s ... %s"
             string = string % (shout.upper(), shout.capitalize(), shout.lower())
             self.caller.msg(string)
+```
 
 Import this new echo command into the default command set and reload the server. You will find that it will take 10 seconds before you see your shout coming back. You will also find that this is a *non-blocking* effect; you can issue other commands in the interim and the game will go on as usual. The echo will come back to you in its own time. 
 
@@ -54,6 +56,7 @@ A tricky thing to remember however is that you may *not* use utils.delay() every
 
 You may think that this makes things overly limited. If you can only delay on a return, it means you have a limited ability to handle more advanced commands, such as commands wanting to return multiple messages with a delay between each. All is not lost however. This is how the command handler calls the command hooks on the command object (if you know your Twisted, this is technically part of a Twisted mechanism called `inlineCallbacks`): 
 
+```python
      # [...]
      # 'cmd' is the instantiated command object
     
@@ -68,6 +71,7 @@ You may think that this makes things overly limited. If you can only delay on a 
              if err: break
     
      yield cmd.at_post_cmd()
+```
 
 You can see the full handler in `src.commands.cmdhandler.py`. 
 
@@ -77,6 +81,7 @@ Notice that nested loop? It looks for a list `func_parts` on your command and wi
 
 Here's a version of our echo command making use of `func_parts`:
 
+```python
     from ev import default_cmds, utils
     
     class CmdEcho(default_cmds.MuxCommand):
@@ -115,6 +120,7 @@ Here's a version of our echo command making use of `func_parts`:
         def echo3(self):
             "Last echo"
             self.caller.msg("... %s ..." % self.args.lower())
+```
 
 The above version will have the echoes arrive one after another, each separated by a few seconds delay. 
 
@@ -126,6 +132,7 @@ The simplest way of implementing blocking is to use a technique similar to that 
 
 Here is an example using an attribute on the calling character: 
 
+```python
     from ev import utils, default_cmds
     
     class CmdBigSwing(default_cmds.MuxCommand):
@@ -165,7 +172,7 @@ Here is an example using an attribute on the calling character:
             "This was defined in the 'func_parts' list and so will be called after 8 secs"
             del self.caller.ndb.off_balance
             self.caller.msg("You regain you balance.")
-    
+```    
 
 If you want a given command to block all other commands you need to tweak your command classes to look for flags set by such a command. Easiest is to just make your own commmand class, add the checks in the right hooks and just have all your other commands inherit from this in the future. 
 
@@ -175,6 +182,7 @@ One can imagine that you will want to abort a long-running command before it has
 
 You can implement this in the same way as you do the "blocking" command above, just in reverse. Below is an example of a crafting command that can be aborted by starting a fight: 
 
+```python
     from ev import utils, default_cmds
     
     class CmdCraftArmour(default_cmds.MuxCommand):
@@ -261,6 +269,7 @@ You can implement this in the same way as you do the "blocking" command above, j
                 del self.caller.ndb.is_already_crafting
     
             # [...]
+```
 
 The above code creates a delayed crafting command that will gradually create the armour. If the `attack` command is issued, a flag will be set on the caller and whenever it's time for the crafting command to update next it will instead quietly abort.
 
