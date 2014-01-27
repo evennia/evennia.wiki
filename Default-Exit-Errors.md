@@ -15,7 +15,7 @@ Since we for our particular game *knows* that west is an exit direction, it woul
 ## Adding default error commands
 
 To solve this you need to be aware of how to [[write and add new commands|Adding Command Tutorial]]. What you need to do is to create new commands for all directions you want to support in your game. In this example all we'll do is echo an error message, but you could certainly consider more advanced uses. You add these commands to the default command set. Here is an example of such a set of commands: 
-
+```python
     from ev import default_cmds
     
     class CmdExitError(default_cmds.MuxCommand):
@@ -41,7 +41,7 @@ To solve this you need to be aware of how to [[write and add new commands|Adding
     class CmdExitErrorWest(CmdExitError):
         key = "west"
         aliases = ["w"]
-
+```
 What happens henceforth is that if you are in a room with an Exit object (let's say it's "north"), that command will overload your default error command also named "north". But if you enter an direction without having a matching exit for it, you will fallback to your default error commands: 
 
      > east
@@ -52,7 +52,7 @@ Further expansions by the exit system (including manipulating the way the Exit c
 ## Additional Comments
 
 So why didn't we create a single error command above? Something like this: 
-
+```python
      class CmdExitError(default_cmds.MuxCommand):
         "Handles all exit-errors."
         key = "error_cmd"
@@ -61,7 +61,7 @@ So why didn't we create a single error command above? Something like this:
                    "south", "s",
                    "west", "w"]
          #[...]
-
+```
 This would *not* work and understanding why is important in order to not be confused when working with commands and command sets. 
 
 The reason it doesn't work is because Evennia's [[command system|Commands]] compares commands *both* by `key` and by `aliases`. If either of those match, two commands are considered *identical* as far as cmdset merging system is concerned.
