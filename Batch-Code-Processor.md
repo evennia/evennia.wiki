@@ -31,6 +31,7 @@ Here are the rules of syntax of the batch-command `*.py` file.
   
 Below is a version of the example file found in `game/gamesrc/world/examples/batch_code.py`. 
 
+```python
     #
     # This is an example batch-code build file for Evennia. 
     #
@@ -64,6 +65,7 @@ Below is a version of the example file found in `game/gamesrc/world/examples/bat
     
     string = "A %s and %s were created. If debug was active, they were deleted again." 
     caller.msg(string % (table, chair))
+```
 
 This uses Evennia's Python API to create three objects in sequence. 
 
@@ -84,7 +86,7 @@ have to go back and painstakingly delete them later. The debug mode simply tries
 delete the objects that where created so as to not crowd the room with unwanted objects. 
 
 The second `#CODE` block supplies the variable names `table` and `chair`, which match the actual 
-variables we later assign our new ojects to. In debug mode the batch-code processor will look for 
+variables we later assign our new objects to. In debug mode the batch-code processor will look for 
 these references and simply run `delete()` on them. Since the button-creating block does not define 
 any such variables the processor can't help us there - meaning the button stays also in debug mode. 
 
@@ -102,6 +104,7 @@ This shows that you are on the first `#CODE` block, the first of only two comman
 
 To take a look at the full code snippet you are about to run, use `ll` (a batch-processor version of `look`). 
 
+```python
     from src.utils import create, search
     from game.gamesrc.objects.examples import red_button
     from game.gamesrc.objects import baseobjects
@@ -113,6 +116,7 @@ To take a look at the full code snippet you are about to run, use `ll` (a batch-
     
     # caller points to the one running the script
     caller.msg("A red button was created.")
+```
 
 Compare with the example code given earlier. Notice how the content of `#HEADER` has been pasted at the top of the `#CODE` block. Use `pp` to actually execute this block (this will create the button and give you a message). Use `nn` (next) to go to the next command. Use `hh` for a list of commands.  
 
