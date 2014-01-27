@@ -15,9 +15,8 @@ commands in `src/commands/default`. You should not edit these directly - they wi
 
 There are two components to having a command running - the *Command* class and the [[Command Set|Command Sets]] (command sets were split into a separate wiki page for ease of reading).  
 
-A *Command* is a python class containing all the functioning code for what a command does - for example, a *get* command would contain code for picking up objects.
-
-A *Command Set* (often referred to as a CmdSet or cmdset) is like a container for one or more Commands. A given Command can go into any number of different command sets. Only by putting the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands *climb* and *chop down*. Or a "Clock" with a cmdset containing the single command *check time*.
+1. A *Command* is a python class containing all the functioning code for what a command does - for example, a *get* command would contain code for picking up objects.
+1. A *Command Set* (often referred to as a CmdSet or cmdset) is like a container for one or more Commands. A given Command can go into any number of different command sets. Only by putting the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands *climb* and *chop down*. Or a "Clock" with a cmdset containing the single command *check time*.
 
 This page goes into full detail about how to use Commands. To fully use them you must also read the page detailing [[Command Sets]]. There is also a step-by-step [[Adding Command Tutorial]] that will get you started quickly without the extra explanations.
 
@@ -25,6 +24,7 @@ This page goes into full detail about how to use Commands. To fully use them you
 
 All commands are implemented as normal Python classes inheriting from the base class `Command` (`ev.Command`). You will find that this base class is very "bare". The default commands of Evennia actually inherit from a child of `Command` called `MuxCommand` - this is the class that knows all the mux-like syntax like `/switches`, splitting by "=" etc. Below we'll avoid mux-specifics and use the base `Command` class directly.
 
+```python
     # basic Command definition
     from ev import Command
     class MyCmd(Command):
@@ -36,11 +36,14 @@ All commands are implemented as normal Python classes inheriting from the base c
            # parsing the command line here
        def func(self):
            # executing the command here 
+```
+
 You define a new command by assigning a few class-global properties on your inherited class and overloading one or two hook functions. The full gritty mechanic behind how commands work are found towards the end of this page; for now you only need to know that the command handler creates an instance of this class and uses that instance whenever you use this command - it also dynamically assigns the new command instance a few useful properties that you can assume to always be available. 
 
 ### Properties assigned to the command instance at run-time
 
 Let's say player *Bob* with a character *!BigGuy* enters the command *look at sword*. After the system having successfully identified this a the "look" command and determined that *!BigGuy* really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
+
 - `caller` - a reference to the object executing the command - this is normally the Character_!BigGuy_, not his Player *Bob* ! If you want to do something to the player (*Bob*) in your command, do so through `caller.player`. (Since cmdsets can be put directly on Players, caller *can* be a Player object as well, such commands are usually quite specific though).
 - `cmdstring` - the matched key for the command. This would be *look* in our example.
 - `args` - this is the rest of the string, except the command name. So if the string entered was *look at sword*, `args` would be "*at sword*".
@@ -52,6 +55,7 @@ Let's say player *Bob* with a character *!BigGuy* enters the command *look at sw
 ### Defining your own command classes
 
 Beyond the properties Evennia always assigns to the command at run-time (listed above), your job is to define the following class properties: 
+
 - `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique. A key can consist of more than one word, like "press button" or "pull left lever". Note that *both* `key` and `aliases` below determine the identity of a command. So two commands are considered if either matches. This is important for merging cmdsets described below.
 - `aliases` (optional list) - a list of alternate names for the command (`["glance", "see", "l"]`). Same name rules as for `key` applies.
 - `locks` (string) - a [[lock definition|Locks]], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't put a lock string, this will be assigned for you).
@@ -63,13 +67,14 @@ Beyond the properties Evennia always assigns to the command at run-time (listed 
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
 
-`parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). To take an example, the default mux-like system uses this method to detect "command switches" and store them as a list in `self.switches`. Since the parsing is usually quite similar inside a command scheme you should make `parse()` as generic as possible and then inherit from it rather than re-implementing it over and over. In this way, the default `MuxCommand` class implements a `parse()` for all child commands to use. 
-
-`func()` is called right after `parse()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
+- `parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). To take an example, the default mux-like system uses this method to detect "command switches" and store them as a list in `self.switches`. Since the parsing is usually quite similar inside a command scheme you should make  `parse()` as generic as possible and then inherit from it rather than re-implementing it over and over. In this way, the default `MuxCommand` class implements a `parse()` for all child commands to use. 
+- `func()` is called right after `parse()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
 
 Finally, you should always make an informative [doc string](http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring) (`__doc__`) at the top of your class. This string is dynamically read by the [[Help System|Help system]] to create the help entry for this command. You should decide on a way to format your help and stick to that. 
 
 Below is how you define a simple alternative "`smile`" command:
+
+```python
     from ev import Command
     
     class CmdSmile(Command):
@@ -115,12 +120,9 @@ Below is how you define a simple alternative "`smile`" command:
                 caller.msg(string)
                 string = "%s smiles to %s." % (caller.name, target.name)           
                 caller.location.msg_contents(string, exclude=[caller,target])
-The power of having commands as classes and to separate `parse()` and
-`func()` lies in the ability to inherit functionality without having
-to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of 
-`parse()` that understands all the specifics of MUX-like
-commands. Almost none of the default commands thus need to implement
-`parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
+```
+
+The power of having commands as classes and to separate `parse()` and `func()` lies in the ability to inherit functionality without having to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()` that understands all the specifics of MUX-like commands. Almost none of the default commands thus need to implement `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
 
 Before you can actually use the command in your game, you must now store it within a *command set*. See the [[Command Sets]] page. 
 
@@ -133,17 +135,10 @@ of the server. What happens if the player enters an empty string? What
 if the 'command' given is infact the name of a channel the user wants 
 to send a message to? Or if there are multiple command possibilities?
 
-Such 'special cases' are handled by what's called  *system commands*. A system
-command is defined in the same way as other commands, except that their
-name (key) must be set to one reserved by the engine (the names are defined at
-the top of `src/commands/cmdhandler.py`). You can find (unused)
-implementations of the system commands in 
-`src/commands/default/system_commands.py`. Since these are not 
-(by default) included in any `CmdSet` they are not actually used, they are 
-just there for show. When the special situation occurs, Evennia will look
-through all valid `CmdSet`s for your custom system command. Only after that will it resort to its own, hard-coded implementation. 
+Such 'special cases' are handled by what's called  *system commands*. A system command is defined in the same way as other commands, except that their name (key) must be set to one reserved by the engine (the names are defined at the top of `src/commands/cmdhandler.py`). You can find (unused) implementations of the system commands in `src/commands/default/system_commands.py`. Since these are not (by default) included in any `CmdSet` they are not actually used, they are just there for show. When the special situation occurs, Evennia will look through all valid `CmdSet`s for your custom system command. Only after that will it resort to its own, hard-coded implementation. 
 
 Here are the exceptional situations that triggers system commands. You can find the command keys they use as properties on `ev.syscmdkeys`
+
 - No input (`syscmdkeys.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be useful to do something here for certain implementations such as line editors that interpret non-commands as text input (an empty line in the editing buffer).
 - Command not found (`syscmdkeys.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
 - Several matching commands where found (`syscmdkeys.CMD_MULTIMATCH`) - Default is to show a list of matches.
@@ -152,6 +147,8 @@ Here are the exceptional situations that triggers system commands. You can find 
 - New session connection ('syscmdkeys.CMD_LOGINSTART'). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the server (default is to show the login screen).
 
 Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
+
+```python
     from ev import syscmdkeys, Command
     
     class MyNoInputCommand(Command):
@@ -159,6 +156,7 @@ Below is an example of redefining what happens when the player don't give any in
         key = syscmdkeys.CMD_NOINPUT
         def func(self):
             self.caller.msg("Don't just press return like that, talk to me!")
+```
 
 ## Dynamic Commands
 
@@ -167,7 +165,11 @@ Below is an example of redefining what happens when the player don't give any in
 Normally Commands are created as fixed classes and used without modification. There are however situations when the exact key, alias or other properties is not possible (or impractical) to pre-code ([Exits](Commands#Exits) is an example of this). 
 
 To create a dynamic command use the following call:
+
+```python
      cmd = MyCommand(key="newname", aliases=["test", "test2"], locks="cmd:all()", ...)
+```
+
 *All* keyword arguments you give to the Command constructor will be stored as a property on the command object. This will overload eventual existing properties defined on the parent class.
 
 Normally you would define your class as normal and only overload things like `key` and `aliases` at run-time. But you could in principle also send method objects as keyword arguments in order to make your command completely customized at run-time. 
@@ -180,7 +182,7 @@ Exits are examples of the use of a [Dynamic Command](Commands#Dynamic_Commands).
 
 The functionality of [[Exit|Objects]] objects in Evennia is not hard-coded in the engine. Instead Exits are normal [[typeclassed|Typeclasses]] objects that auto-creates a [CmdSet](Commands#CmdSets) on themselves when they load. This cmdset has a single dynamically created Command with the same properties (key, aliases and locks) as the Exit object itself. When entering the name of the exit, this dynamic exit-command is triggered and (after access checks) moves the Character to the exit's destination.
 
-Whereas you could customize the Exit object and its command to achieve completely different behaviour, you will usually be fine just using the appropriate `traverse_**` hooks on the Exit object. But if you are interested in really changing how things work under the hood, check out `src.objects.objects` for how the `Exit` typeclass is set up.  
+Whereas you could customize the Exit object and its command to achieve completely different behaviour, you will usually be fine just using the appropriate `traverse_*` hooks on the Exit object. But if you are interested in really changing how things work under the hood, check out `src.objects.objects` for how the `Exit` typeclass is set up.  
 
 
 ## How commands actually work
@@ -201,8 +203,8 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 1. All the grouped !CmdSets are *merged* in reverse priority into one combined !CmdSet according to each set's merge rules.
 1. Evennia's *command parser* takes the merged cmdset and matches each of its commands (using its key and aliases) against the beginning of the string entered by *caller*. This produces a set of candidates.
 1. The *cmd parser* next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches.
-- If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
-- If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
+ - If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
+ - If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
 1. If a single command was found by the parser, the correct command class is plucked out of storage and instantiated.
 1. It is checked that the caller actually has access to the command by validating the *lockstring* of the command. If not, it is not considered as a suitable match it is resent as `CMD_NOPERM` is created. If no such command is found in cmdset, use hard-coded error message.
 1. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
@@ -215,11 +217,15 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 ## Assorted notes
 
 The return value of `Command.func()` is a Twisted [deferred](http://twistedmatrix.com/documents/current/core/howto/defer.html). Evennia does not use this return value at all by default. If you do, you must thus do so asynchronously, using callbacks. 
+
+```python
      # in command class func()
      def callback(ret, caller):
         caller.msg("Returned is %s" % ret)
      deferred = self.execute_command("longrunning")
      deferred.addCallback(callback, self.caller)
+```
+
 This is probably not relevant to any but the most advanced/exotic designs (one might use it to create a "nested" command structure for example).
 
 The `save_for_next` class variable can be used to implement state-persistent commands. For example it can make a command operate on "it", where it is determined by what the previous command operated on.
