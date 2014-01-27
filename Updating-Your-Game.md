@@ -5,7 +5,6 @@ Fortunately, it's extremely easy to keep your Evennia server up-to-date via GIT.
 When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
 
      git pull
-     git co HEAD
 
 Assuming you've got the command line client. If you're using a graphical client, you will probably want to navigate to the `evennia` directory and either right click and find your client's pull function, or use one of the menus (if applicable).
 
