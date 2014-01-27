@@ -1,3 +1,4 @@
+![Evennia logo](http://tinyurl.com/q6w3ao7) 
 **Navigation**
 
 - [[Home]]
@@ -12,6 +13,4 @@
 - [[Admin Docs|Administrative Docs]]
 - [[Builder Docs|Builder Docs]]
 - [[Developer Central|Developer Central]]
-- [[Tutorials & Examples|Tutorials]]
-
-![Evennia logo](http://tinyurl.com/q6w3ao7)  
+- [[Tutorials & Examples|Tutorials]] 
