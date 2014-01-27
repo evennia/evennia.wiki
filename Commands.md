@@ -1,3 +1,5 @@
+*Note: Parts of this page needs updating to the latest changes of the cmdhandler.*
+
 Commands are intimately linked to [[Command Sets]] and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 
 
 <wiki:toc max_depth="3" />
