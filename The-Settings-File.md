@@ -1,9 +1,3 @@
-# Changing Evennia's Server Settings
-
-<wiki:toc max_depth="3" />
-
-# The Settings file
-
 The main settings file for your game is `game/settings.py`. It is created automatically the first time you run the `manage.py` step when [[Getting Started|Getting Started]]. 
 
 There are two things to note about this file. First is that it's a normal Python module file. The second is that it is pretty much empty. 
