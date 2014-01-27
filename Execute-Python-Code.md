@@ -67,7 +67,7 @@ In doing so however, keep in mind the difference between [[Typeclasses|Typeclass
     # It returns a django database model instance.
     @py ev.managers.objects.get(id=1).__class__
     <<< <class 'src.objects.models.ObjectDB'>
-    
+
 # Running a Python Parser outside the game
 
 `@py` has the advantage of operating inside a running server, where you can test things in real time. Much of this *can* be done from the outside too though. 
