@@ -24,6 +24,7 @@ To test the results, you use special methods of the `TestCase` class. Many of th
 
 Example of a `TestCase` class (inside a file `tests.py`):
     
+```python
     # testing a simple funcion
     
     try:
@@ -51,6 +52,7 @@ Example of a `TestCase` class (inside a file `tests.py`):
            actual_return = myfunc(bad=True)
            # test
            self.assertEqual(expected_return, actual_return)    
+```
 
 The above example is very simplistic, but you should get the idea. Look at `src/objects/tests.py` for more realistic examples of tests. You might also want to read the [documentation for the unittest module](http://docs.python.org/library/unittest.html).
 
@@ -60,6 +62,7 @@ In-game Commands are a special case. Tests for the default commands are put in `
 
 Each command tested should have its own `TestCase` class. Inherit this class from the `CommandTest` class in the same module to get access to the command-specific utilities mentioned.
 
+```python
     class TestSet(CommandTest):
         "tests the @set command by simple call"
         def test_call(self):
@@ -67,7 +70,7 @@ Each command tested should have its own `TestCase` class. Inherit this class fro
             # knowing what @set does, our test character (char1) should
             # by now have a new attribute 'testval' with the value 'mytestvalue'.
             self.assertEqual("mytestvalue", self.char1.db.testval)
-
+```
  
 ## A note on adding new tests
 
