@@ -10,11 +10,13 @@ You should never edit `src/settings_default.py`. Rather you should copy&paste th
 
 In code, the settings is accessed through 
 
+```python
     from django.conf import settings
      # or (shorter):
     from ev import settings
      # example:
     servername = settings.SERVER_NAME
+```
 
 Each setting appears as a property on the imported `settings` object. You can also explore all possible options with `ev.settings_full` (this also includes advanced Django defaults that are not not touched in default Evennia). 
 
