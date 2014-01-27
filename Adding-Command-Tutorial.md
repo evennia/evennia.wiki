@@ -22,7 +22,7 @@ Evennia will now look for default commands in the `CharacterCmdSet` class of you
 1. Set the `locks` property on the command to a suitable [lockstring](Locks#Defining_locks). If you are unsure, use `"cmd:all()"`.
 1. Give your class a useful __doc__ string, this acts as the help entry for the command.
 1. Define a class method `func()` that does stuff. Below is an example how it all could look.
-
+```python
         # file game/gamesrc/commands/command.py
         #[...]
         from ev import default_cmds
@@ -45,7 +45,7 @@ Evennia will now look for default commands in the `CharacterCmdSet` class of you
                     self.caller.msg("You didn't enter anything!")           
                 else:
                     self.caller.msg("You gave the string: '%s'" % self.args)        
-
+```
 ## Adding the Command to a default Cmdset
 
 The command is not available to use until it is part of a Command Set. In this example we will go the easiest route and add it to the default Character command set we already prepared. 
@@ -53,7 +53,7 @@ The command is not available to use until it is part of a Command Set. In this e
 1. Edit your recently copied `game/gamesrc/commands/cmdset.py`
 1. In this copied module you will find the `DefaultCmdSet` class already imported and prepared for you. Import your new command module here with  `from game.gamesrc.commands.command import CmdEcho`.
 1. Add a line `self.add(CmdEcho())` to `CharacterCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point:
-
+```python
         # file gamesrc/commands/cmdset.py
         #[...]
         from game.gamesrc.commands.command import CmdEcho
@@ -70,7 +70,7 @@ The command is not available to use until it is part of a Command Set. In this e
                 # all commands added after this point will extend or 
                 # overwrite the default commands.       
                 self.add(CmdEcho())
-
+```
 1. Reboot/restart Evennia (`@reload` from inside the game). You should now be able to use your new `echo` command from inside the game. Use `help echo` to see the documentation for the command.
 
 If you have trouble, make sure to check the log for error messages (probably due to syntax errors in your command definition).
@@ -82,7 +82,7 @@ See [[Commands]] for many more details and possibilities when defining Commands 
 ## Adding the command to specific object types
 
 You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example. The cmdset system is very generic. You can create your own cmdsets and add them to objects as you please (just how to control how they merge with the existing set is described in detail in the [Command Set documentation](Commands#Command_Sets)). 
-
+```python
     # file gamesrc/commands/cmdset.py
     #[...]
     from game.gamesrc.commands.command import CmdEcho
@@ -93,7 +93,7 @@ You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example
     
         def at_cmdset_creation(self):     
             self.add(CmdEcho())
-
+```
 Now you just need to add this to an object. To test things (as superuser) you can do
 
      @py self.cmdset.add("cmdset.MyCmdSet")
@@ -101,14 +101,14 @@ Now you just need to add this to an object. To test things (as superuser) you ca
 This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
 
 To make sure all new created objects get your new merged set, put the `cmdset.add` call in your custom [[Typeclasses|Typeclass]]' `at_object_creation` method: 
-
+```python
     from ev import Object
     class MyObject(Object):
         
         def at_object_creation(self):
             "called when the object is first created"
             self.cmdset.add("cmdset.MyCmdSet")
-           
+```           
 All new objects of this typeclass will now start with this cmdset. 
 
 *Note:* An important caveat with this is that `at_object_creation` is only called *once*, when the object is first created. This means that if you already have existing objects in your databases using that typeclass, they will not have been initiated the same way. There are many ways to update them; since it's a one-time update you can usually just simply loop through them. As superuser, try the following: 
