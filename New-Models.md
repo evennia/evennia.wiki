@@ -8,10 +8,12 @@ Evennia offers many convenient ways to store object data, such as via Attributes
 
 SQL-type databases (which is what Evennia supports) are basically highly optimized systems for retrieving text stored in tables. A table may look like this
 
+```python
      id | db_key    | db_typeclass_path             | db_permissions  ...
     ---------------------------------------------------------------------
      1  |  Griatch  | src.objects.objects.Character | Immortals       ...
      2  |  Rock     | src.objects.objects.Object    | None            ...
+```
 
 Each line is considerably longer in your database. Each column is referred to as a "field" and every row is a separate object. You can check this out for yourself. If you use the default sqlite3 database, go to `game/` and run
 
@@ -51,6 +53,8 @@ Your new database table has been added.
 A Django *model* is the Python representation of a database table. It can be handled like any other Python class. It defines *fields* on itself, objects of a special type. These become the "columns" of the database table. Finally, you create new instances of the model to add new rows to the database. 
 
 We won't describe all aspects of Django models here, for that we refer to the vast [Django documentation](https://docs.djangoproject.com/en/1.5/topics/db/models/) on the subject. Here is a (very) brief example: 
+
+```python
      from django.db import models
     
      class MyDataStore(models.Model):
@@ -59,6 +63,7 @@ We won't describe all aspects of Django models here, for that we refer to the va
          db_key = models.CharField(max_length=80, db_index=True)
          db_category = models.CharField(max_length=80, null=True, blank=True)
          db_text = models.TextField(null=True, blank=True)
+```
 
 We create three fields, two character fields of limited length and one text field which has no maximum length (you don't *have* to start their names with `db_`, this is an Evennia convention). The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
 
@@ -66,6 +71,7 @@ We create three fields, two character fields of limited length and one text fiel
 
 To create a new row in your table, you instantiate the model and then call its `save()' method: 
 
+```python
      from game.gamesrc.myapp import MyDataStore
     
      new_datastore = MyDataStore(db_key="LargeSword",
@@ -73,6 +79,7 @@ To create a new row in your table, you instantiate the model and then call its `
                                  db_text="This is a huge weapon!")
      # this is required to actually create the row in the database!
      new_datastore.save()
+```
 
 _Note that Typeclassed Evennia database models (Players, Scripts and Objects) cannot be instantiated like this but must be created via `ev.create_object()` etc in order to properly set up the Typeclass system behind the scenes. Note also that Evennia wraps all its fields in a way so that you don't have to call `save()`explicitly on them - for example the `db_key` field has a wrapper `key` that saves (and does a few other things) automatically for you. In raw Django you have to save explicitly._
 
@@ -80,6 +87,7 @@ _Note that Typeclassed Evennia database models (Players, Scripts and Objects) ca
 
 To search your new custom database table you need to use its database *manager* to build a *query*. This is how you would do it in code: 
 
+```python
      from game.gamesrc.myapp import MyDataStore
     
      # get all datastore objects exactly matching a given key
@@ -91,22 +99,27 @@ To search your new custom database table you need to use its database *manager* 
      # show the matching data (e.g. inside a command)
      for match in matches2:
         self.caller.msg(match.db_text)
+```
 
 See the [Django query documentation](https://docs.djangoproject.com/en/1.5/topics/db/queries/) for a lot more information about querying the database.
 
 ## Caveats with database models
 
 If you were to store any extra, non-field data on your model, be warned that this will most likely not remain next time you retrieve the model - even if you are loading the same database instance. Django can at any time throw away the old instance and load a new one. So if you do
- 
+
+```python 
     matches = MyDataStore.objects.filter(db_key="SmallShield")
     shield = matches[# assuming anything was found
     shield.cracked = True
+```
  
 And then later do
 
+```python
     matches = MyDataStore.objects.filter(db_key="SmallShield")
     shield = matches[0](0]) # assuming anything was found
     print shield.cracked
+```
  
 you will find that you will get an `AttributeError` for not finding the "cracked" property. 
 
