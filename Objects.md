@@ -14,6 +14,8 @@ of how typeclasses work, this is a typeclass linked to the
 refer to `ev.Object` instead.
 
 Here's how to define a new Object typeclass in code: 
+
+```python
     from ev import Object
     
     class Rose(Object):
@@ -23,12 +25,20 @@ Here's how to define a new Object typeclass in code:
         def at_object_creation(self):
             "this is called only once, when object is first created"
             # add a persistent attribute 'desc' to object (this is pretty silly).
-            self.db.desc = "This is a pretty rose with thorns."        
+            self.db.desc = "This is a pretty rose with thorns."     
+```
+   
 Save your class to a module under `game/gamesrc/objects`, say `flowers.py`. Now you just need to point to the class *Rose* with the `@create` command to make a new rose:
+
      > @create/drop MyRose:flowers.Rose
+
 What the `@create` command actually *does* is to use `ev.create_object` (a shortcut to src.utils.create.create_object()`):
+
+```python
     from ev import create_object
     new_rose = create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
+```
+
 (The `@create` command will auto-append the most likely path to your typeclass, if you enter the call manually you have to give the full path to the class. The `create.create_object` function is powerful and should be used for all coded object creating (so this is what you use when definig your own building commands). Check out the `ev.create_*` functions for how to build other entities like [[Scripts]]). 
 
 This particular Rose class doesn't really do much, all it does it make sure the attribute `desc`(which is what the `look` command looks for) is pre-set, which is pretty pointless since you will usually want to change this at build time (using the `@desc` command). The `Object` typeclass offers many more hooks that is available to use though - see next section. 
@@ -57,6 +67,7 @@ The last two properties are special:
 - `scripts` - this is a handler that manages [[Scripts|scripts]] attached to the object (if any).
 
 The Object also has a host of useful utility functions. See the function headers in `src/objects/objects.py` for their arguments and more details. 
+
 - `msg()` - this function is used to send messages from the server to a player connected to this object.
 - `msg_contents()` - calls `msg` on all objects inside this object.
 - `search()` - this is a convenient shorthand to search for a specific object, at a given location or globally. It's mainly useful when defining commands (in which case the object executing the command is named `caller` and one can do `caller.search()` to find objects in the room to operate on).
