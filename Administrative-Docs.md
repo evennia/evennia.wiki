@@ -10,7 +10,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ## Customizing the server
 
-- [[Changing the Settings|Settings Default]]
+- [[Changing the Settings|The Settings File]]
 - [[Change Evennia's language|Internationalization]]
 - [[Apache webserver configuration|Apache Config]] (optional)
 - [[Changing text encodings used by the server|Text Encodings]]
