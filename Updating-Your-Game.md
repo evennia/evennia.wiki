@@ -1,5 +1,3 @@
-# Updating your Game
-
 Fortunately, it's extremely easy to keep your Evennia server up-to-date via GIT. If you haven't already, see the [[Getting Started guide|Getting Started]] and get everything running. There are many ways to get told when to update: You can subscribe to the RSS feed or manually check up on the feeds from http://www.evennia.com. You can also join the [Evennia Commit Log](http://groups.google.com/group/evennia-commits/) group, which will send you an email when the server repository changes.
 
 When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
