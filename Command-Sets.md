@@ -57,7 +57,7 @@ define one method, called `at_cmdset_creation()`. All other class parameters are
             """     
             self.add(mycommands.MyCommand1())
             self.add(mycommands.MyCommand2())
-            self.add(mycommands.MyCommand3())       
+            self.add(mycommands.MyCommand3())
 ```
 
 The CmdSet's `add()` method can also take another CmdSet as input. In this case all the commands from that CmdSet will be appended to this one as if you added them line by line:
