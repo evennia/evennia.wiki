@@ -44,8 +44,9 @@ Nicks could also be used as the start for building a "recog" system suitable for
 
 Nicks are are stored as the `Nick` database model and are referred from the normal Evennia [[objec|Objects]] through the `nicks` property - this is known as the *NickHandler*. The NickHandler offers effective error checking, searches and conversion.  
 
+```python
     # A command/channel nick:
-      object.nicks.add("greetjack", "tell Jack = Hello pal!")
+      obj.nicks.add("greetjack", "tell Jack = Hello pal!")
     
     # An object nick:  
       obj.nicks.add("rose", "The red flower", nick_type="object")
@@ -61,6 +62,7 @@ Nicks are are stored as the `Nick` database model and are referred from the norm
     
     # delete a previous set nick
       object.nicks.del("rose", nick_type="object")
+```
 
 In a command definition you can reach the nick handler through `self.caller.nicks`. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
 
