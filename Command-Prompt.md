@@ -14,6 +14,7 @@ MUD clients can be set to detect prompts like this and display them in various c
 
 To add this kind of "after-every-command-prompt", you can use the `at_post_cmd()` hook. This is to be defined on the Command class and Evennia will always call it right after `func()` has finished executing. For this to appear after every command you enter, it's best to put this in the parent for your own commands. You can also put it only in certain commands (might not be too useful to show it if you are doing game administration for example). 
 
+```python
     class MyCommand(Command):
     
         [...]
@@ -28,9 +29,11 @@ To add this kind of "after-every-command-prompt", you can use the `at_post_cmd()
             mp = self.caller.db.mp
     
             self.caller.msg("HP: %i, SP: %i, MP: %i" % (hp, sp, mp))
+```
 
 Note that if you are using the default commands, they will *not* display a command prompt after this change - they are inheriting from `src.commands.default.muxcommand.MuxCommand`. If you want to modify default commands you need to copy&paste the default command definitions to `game/gamesrc/commands` and modify them so they inherit from your new parent (and re-point Evennia to use your custom versions as described [[here|Adding Command Tutorial]]). If you only want to add the hook and don't need to change anything else you can just create stubs in modules in `game/gamesrc/commands` on this form:
 
+```python
     from ev import default_cmds
     from game.gamesrc.commands.basecommand import MyCommand
     
@@ -39,6 +42,7 @@ Note that if you are using the default commands, they will *not* display a comma
     
     class CmdGet(MyCommand, default_cmds.CmdGet):
         pass
+```
 
 This multiple inheritance should make use of your custom `at_post_cmd` hook while otherwise using the default command's code. This type of overload is useful not only for adding prompts but for many different forms of overloading default functionality.
 
@@ -59,11 +63,14 @@ Now, there is an `at_pre_cmd()` hook analogous to the hook from last section exc
 
 All in-game commands use the `object.msg()` method for communicating with the player (this is usually called as `self.caller.msg()` inside command classes). This method is defined in `src/objects/models.py`, on the `ObjectDB` base class. This is the signature of `msg()` method:
 
+```python
     def msg(self, outgoing_message, from_obj=None, data=None): 
        ...
+```
 
 The only argument we are interested in here is the `outgoing_message`, which contains the text that is about to be passed on to the player. We want to make sure that `msg()` always tack our prompt in front of the `outgoing_message` before sending it on. This is done by simply overloading the `msg()` method in our custom Character class. On your custom Character typeclass add this:
 
+```python
     def msg(self, outgoing_message, from_obj=None, data=None):  
      
         # prepend the prompt in front of the message
@@ -77,5 +84,6 @@ The only argument we are interested in here is the `outgoing_message`, which con
         # pass this on to the original msg() method on the database object
     
         self.dbobj.msg(outgoing_message, from_obj=from_obj, data=data)    
+```
 
 Note that this solution will *always* give you the prompt, also if you use admin commands, which could get annoying. You might want to have some attribute defined on your character for turning on/off the prompt (the msg() method could look for it to determine if it should add the prompt or not). You can of course also name the above method `msg_prompt()` and make sure that only commands that *should* return a prompt call that method.
