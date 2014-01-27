@@ -1,7 +1,3 @@
-# Descibing how Objects and Typeclasses work
-
-# Typeclassed entities
-
 <wiki:toc max_depth="3" />
 
 How do you represent different objects in a game? What makes a bear different from a stone, a character different from a house or a AI script different from a script handling light and darkness? How do you store such differences in the database? One way would be to create new database tables for each type. So a bear would have a database field "claws" and the stone would have fields specifying its weight and colour ... and you'd soon go crazy with making custom database manipulations for all infinite combinations. 
