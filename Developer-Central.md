@@ -44,7 +44,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [[Running processes asynchronously|Async Process]]
 - [[Expanding Evennia with new database models|New Models]]
 
-## Work in Progress - Developer brainstorms and whitepages
+## Developer brainstorms and whitepages
 
 *In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road.*
 - [[Basic game system implementation|Workshop Default Game]] (inactive)
