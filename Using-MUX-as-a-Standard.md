@@ -1,7 +1,3 @@
-# Our policy on default commands
-
-# The 'MUX-like' default of Evennia
-
 Evennia is a highly customizable codebase. Among many things, its command structure and indeed the very way that commands look can all be changed by you. If you like the way, say, DikuMUDs handle things, you could emulate that with Evennia. Or LPMuds, or MOOs. Or if you are ambitious you could design a whole new style, perfectly fitting your own dreams of the ideal MUD.  
 
 We do offer a default however. The default Evennia setup tend to resemble [MUX2](http://www.tinymux.org/), and its cousins [PennMUSH](http://www.pennmush.org), [TinyMUSH](http://tinymush.sourceforge.net/), and [RhostMUSH](http://www.rhostmush.org/). By default we emulate these Tiny derivatives (MUX2, Penn, etc) in the overall selection and "feel" of the user interface and building commands. We believe these codebases have found a good way to do things in terms of building and administration. We hope this will also make it more familiar for new users coming from those communities to start using Evennia. 
@@ -12,6 +8,7 @@ However, Evennia has taken a completely different stance on how admins extend an
 
 All the commands in the default command sets have their doc-strings formatted on a similar form: 
 
+```python
       """
       Short header
     
@@ -28,8 +25,11 @@ All the commands in the default command sets have their doc-strings formatted on
       Longer documentation detailing the command.
     
       """
+```
+
 Two spaces are used for indentation in all default commands. The `Switches` and `Examples` headers can be skipped if not needed. Here is the `nick` command as an example: 
 
+```python
       """
       Define a personal alias/nick
     
@@ -50,12 +50,15 @@ Two spaces are used for indentation in all default commands. The `Switches` and 
         A 'nick' is a personal shortcut you create for your own use [...]
     
         """
+```
 
 For commands that *require arguments*, the policy is for it to return a `Usage` string if the command is entered without any arguments. So for such commands, the Command body should contain something to the effect of
 
+```python
       if not self.args:
           self.caller.msg("Usage: nick[/switches] <nickname> = [<string>]")
           return
+```
 
 ## WWMD - What Would MUX Do?
 
