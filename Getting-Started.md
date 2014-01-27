@@ -1,4 +1,3 @@
-
 This will help you download, install and start Evennia for the first time.
 
 *Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from installing and updating you don't even need to have an internet connection. Of course you'll probably want to put your game online once it matures enough, but until then it works fine to develop and play around completely in the sanctity and isolation of your local machine.* 
@@ -39,7 +38,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
  - Windows users might also need [pywin32](http://sourceforge.net/projects/pywin32).
 - [Django](http://www.djangoproject.com) (v1.5+)
- - [PIL](http://www.pythonware.com/products/pil) (Python Image Library) - often distributed with Django.
+ - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 - [South](http://south.aeracode.org/) (v0.8+)
  - South is used to track and apply changes to the database's structure.
 
@@ -63,12 +62,8 @@ Optional:
 
 Distributions can usually not keep fully up-to-date with the latest security fixes. So for an online server it is highly recommended to use Python's [easy_install](http://packages.python.org/distribute/easy_install.html) or, better, the newer [pip](http://www.pip-installer.org/en/latest/index.html) to get some or all of the dependencies instead:
 
-     easy_install django twisted pil mercurial south
-     pip install django twisted pil mercurial south
-
-*Note: Newer versions of `pip` will give an error when installing `PIL` (the Python Image Library), since this package is not hosted and verified on the main pypy server. If so, use the following to install `PIL`*: 
-
-     pip install pil --allow-external pil --allow-unverified pil
+     easy_install django twisted pillow mercurial south
+     pip install django twisted pillow mercurial south
 
 If you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies. This is useful for automated build systems:
 
@@ -78,7 +73,7 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 **Mac** users should be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a virtual environment (see section below) to avoid a conflict with the Twisted version installed by the system. 
 
-All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups. Some users have reported problems compiling the `PIL` library on Mac, it's however not strictly required in order to use Django (it's used for images).
+All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
 ### Windows
 
@@ -87,7 +82,7 @@ All interaction is done from a terminal window. You might need to get the [Xcode
 Windows users may want to install [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `easy_install`/`pip` above.  This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
 After installing ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line. Then write: 
-     pypm install Django Twisted PIL Mercurial South
+     pypm install Django Twisted Pillow Mercurial South
 This installs everything you need in one go. 
 
 Windows users not using ActivePython or virtual environments will have to manually download and install the packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (it's usually not harder than running `python setup.py install` from the downloaded package's folder). 
@@ -157,7 +152,7 @@ To stop Evennia, do:
 
      python evennia.py stop
 
-See [[Running Evennia|StartSTopReload]] for more advanced options on controlling Evennia's processes. 
+See [[Running Evennia|Start Stop Reload]] for more advanced options on controlling Evennia's processes. 
 
 ## Step 4: Connecting to the server
 
@@ -195,11 +190,7 @@ The virtual environment within our *mudenv* folder is now active. Things will no
 
 Next we get all the requirements with *pip*, which is included with virtualenv:
 
-    pip install django twisted mercurial south pil
-
-If `pip` complains about not finding the `PIL` library, use this line to get it instead: 
-
-    pip install pil --allow-external pil --allow-unverified pil
+    pip install django twisted mercurial south pillow
 
 These newly installed packages are *only* localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
 
