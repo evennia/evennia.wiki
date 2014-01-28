@@ -6,7 +6,6 @@
 - [[Getting Started]]
 - [[Get and Give Help|How To Get And Give Help]]
 - [[Quirks]]
-- [[Links]]
 
 **Sections**
 
@@ -14,3 +13,10 @@
 - [[Builder Docs|Builder Docs]]
 - [[Developer Central|Developer Central]]
 - [[Tutorials & Examples|Tutorials]] 
+
+**Links**
+- [evennia.com](http://www.evennia.com/)
+- [code](https://github.com/evennia/evennia)
+- [discussions](https://groups.google.com/forum/#!forum/evennia)
+- [chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb)
+- [[Other links|Links]]
