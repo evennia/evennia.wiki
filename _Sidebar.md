@@ -15,8 +15,8 @@
 - [[Tutorials & Examples|Tutorials]] 
 
 **Links**
-- [evennia.com](http://www.evennia.com/)
-- [code](https://github.com/evennia/evennia)
-- [discussions](https://groups.google.com/forum/#!forum/evennia)
-- [chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb)
+- [Evennia home](http://www.evennia.com/)
+- [Code](https://github.com/evennia/evennia)
+- [Discussions](https://groups.google.com/forum/#!forum/evennia)
+- [Chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb)
 - [[Other links|Links]]
