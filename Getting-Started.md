@@ -39,7 +39,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
  - Windows users might also need [pywin32](http://sourceforge.net/projects/pywin32).
 - [Django](http://www.djangoproject.com) (v1.5+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
-- [South](http://south.aeracode.org/) (v0.8+)
+- [South](http://south.aeracode.org/) (v0.8.4+)
  - South is used to track and apply changes to the database's structure.
 
 To download/update Evennia:
