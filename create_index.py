@@ -41,5 +41,21 @@ def create_index(outfile):
         f.write(string)
     print "... wrote to %s." % outfile
 
+
+def add_toc():
+    """
+    Adds a toc to wiki pages. This toc is a nested
+    list. It marks itself with
+
+    [](toc)
+       ...
+    [](/toc)
+
+    to allow the system to remove the old toc when
+    updating a page.
+    """
+    pass
+
+
 if __name__ == "__main__":
     create_index("Wiki-Index.md")
