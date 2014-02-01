@@ -29,11 +29,11 @@ def create_index(outfile):
 
 *This wiki index is automatically generated. Do not modify, your change will be lost.*
 
-= Index A-Z =
+= Index A-Z
 
 """
     for name, filename, description in sorted(index, key=lambda p:p[0]):
-        template = "[%s](%s) - %s"
+        template = "- [%s](%s) - %s"
         print template % (name, filename, description)
         string += "\n" + template % (name, filename, description)
 
