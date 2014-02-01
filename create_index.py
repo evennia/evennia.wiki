@@ -29,7 +29,7 @@ def create_index(outfile):
 
 *This wiki index is automatically generated. Do not modify, your change will be lost.*
 
-= Index A-Z
+## A-Z
 
 """
     for name, filename, description in sorted(index, key=lambda p:p[0]):

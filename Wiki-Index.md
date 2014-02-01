@@ -2,7 +2,7 @@
 
 *This wiki index is automatically generated. Do not modify, your change will be lost.*
 
-= Index A-Z
+## A-Z
 
 
 - [Adding command tutorial](Adding-Command-Tutorial) - A page about Adding command tutorial.
