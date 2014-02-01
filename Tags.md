@@ -4,6 +4,8 @@ A common task of a game designer is to organize and find groups of objects and d
 
 *Tags* are database entities intended just for the task of marking ("tagging") objects in order to organize them. 
 
+This is a testref: [testref](IRC.md)
+
 ## Properties of Tags
 
 Tags are *unique*. This means that there is only ever one Tag object with a given key and category. When Tags are assigned to game entities, these entities are actually sharing the same Tag. This makes Tags more limited from e.g. [[Attributes]] which are created anew for each object. It does however make them very quick to lookup in the database, which is their entire purpose. 
