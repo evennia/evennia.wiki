@@ -4,7 +4,8 @@ A common task of a game designer is to organize and find groups of objects and d
 
 *Tags* are database entities intended just for the task of marking ("tagging") objects in order to organize them. 
 
-This is a testref: [testref](IRC.md)
+This is a testref: [testref](IRC.md), 
+Another testref: [](Putting a comment here)
 
 ## Properties of Tags
 
