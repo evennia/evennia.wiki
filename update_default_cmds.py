@@ -68,8 +68,7 @@ Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https:/
 ```
     {docstring}
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
+[[{cmdfile}|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
 
 """
 

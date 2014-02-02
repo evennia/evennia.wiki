@@ -155,8 +155,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     also block innocent users connecting from the same country and
     region.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @boot (CmdBoot)
 
@@ -182,8 +181,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Boot a player object from the server. If a reason is
     supplied it will be echoed to the user unless /quiet is set.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @delplayer (CmdDelPlayer)
 
@@ -209,8 +207,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Completely deletes a user from the server database,
     making their nick and e-mail again available.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @emit (CmdEmit)
 
@@ -242,8 +239,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     limited forms of @emit, for sending to rooms and
     to players respectively.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @perm (CmdPerm)
 
@@ -270,8 +266,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     This command sets/clears individual permission strings on an object
     or player. If no permission is given, list all permissions on <object>.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @unban (CmdUnban)
 
@@ -295,8 +290,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     list of bans. Use the numbers in this list to select which one to
     unban.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @userpassword (CmdNewPassword)
 
@@ -317,8 +311,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Set a player's password.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 #### @wall (CmdWall)
 
@@ -339,8 +332,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Announces a message to all connected players.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+[[admin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
 
 ### `batchprocess.py`
 
@@ -374,8 +366,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Runs batches of commands from a batch-code text file (*.py).
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py]]
+[[batchprocess.py|https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py]]
 
 #### @batchcommands (CmdBatchCommands)
 
@@ -401,8 +392,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Runs batches of commands from a batch-cmd text file (*.ev).
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py]]
+[[batchprocess.py|https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py]]
 
 ### `building.py`
 
@@ -432,8 +422,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     changing the object in question, making those aliases usable
     by everyone.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @cmdsets (CmdListCmdSets)
 
@@ -455,8 +444,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     This displays all cmdsets assigned
     to a user. Defaults to yourself.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @copy (CmdCopy)
 
@@ -483,8 +471,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Create one or more copies of an object. If you don't supply any targets,
     one exact copt of the original object will be created with the name *_copy.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @cpattr (CmdCpAttr)
 
@@ -518,8 +505,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Copy the attribute one object to one or more attributes on another object.
     If you don't supply a source object, yourself is used.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @create (CmdCreate)
 
@@ -553,8 +539,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
        @create button;red : examples.red_button.RedButton
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @desc (CmdDesc)
 
@@ -577,8 +562,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     object. If an object is not given,
     describe the current room.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @destroy (CmdDestroy)
 
@@ -607,8 +591,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Destroys one or many objects. If dbrefs are used, a range to delete can be
     given, e.g. 4-10. Also the end points will be deleted.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @dig (CmdDig)
 
@@ -643,8 +626,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     like to the name of the room and the exits in question; an example
     would be 'north;no;n'.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @examine (CmdExamine)
 
@@ -673,8 +655,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Append a * before the search string to examine a player.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @find (CmdFind)
 
@@ -704,8 +685,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     limits matches to within the given dbrefs, or above/below if only
     one is given.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @home (CmdSetHome)
 
@@ -731,8 +711,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     If no location is given, just view the object's home location.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @link (CmdLink)
 
@@ -764,8 +743,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     the @unlink command) and the third form (without =) just shows the
     currently set destination.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @lock (CmdLock)
 
@@ -808,8 +786,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     them by ';', i.e:
        'get:id(25);delete:perm(Builders)'
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @mvattr (CmdMvAttr)
 
@@ -837,8 +814,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Move an attribute from one object to one or more attributes on another
     object. If you don't supply a source object, yourself is used.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @name (CmdName)
 
@@ -859,8 +835,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Rename an object to something new.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @open (CmdOpen)
 
@@ -885,8 +860,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     can be given both as a #dbref and a name, if that name is globally
     unique.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @script (CmdScript)
 
@@ -917,8 +891,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     object without specifying a script key/path will start/stop ALL scripts on
     the object.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @set (CmdSetAttribute)
 
@@ -957,8 +930,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     write proper Python syntax too - notably you must include quotes
     around your strings or you will get an error.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @tag (CmdTag)
 
@@ -989,8 +961,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     with the given tag.
     The category can be used for grouping tags themselves.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @tel (CmdTeleport)
 
@@ -1028,8 +999,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Teleports an object somewhere. If no object is given, you yourself
     is teleported to the target location.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @tunnel (CmdTunnel)
 
@@ -1067,8 +1037,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     created back from the new room unless the /oneway switch is given.
     For more flexibility and power in creating rooms, use @dig.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @typeclass (CmdTypeclass)
 
@@ -1110,8 +1079,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     kept. The location of the typeclass module is searched from the
     default typeclass directory, as defined in the server settings.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @unlink (CmdUnLink)
 
@@ -1133,8 +1101,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Unlinks an object, for example an exit, disconnecting
     it from whatever it was connected to.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### @wipe (CmdWipe)
 
@@ -1160,8 +1127,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Wipes all of an object's attributes, or optionally only those
     matching the given attribute-wildcard search string.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 #### command (ObjManipCommand)
 
@@ -1192,8 +1158,7 @@ Belongs to the [[cmdset|Command Sets]] <Unknown> ([<Unknown>](https://github.com
 
         objname/attr/attr/attr, objname/attr, ...
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+[[building.py|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
 
 ### `comms.py`
 
@@ -1221,8 +1186,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Kicks a player or object from a channel you control.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @ccreate (CmdChannelCreate)
 
@@ -1243,8 +1207,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Creates a new channel owned by you.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @cdesc (CmdCdesc)
 
@@ -1266,8 +1229,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Changes the description of the channel as shown in
     channel lists.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @cdestroy (CmdCdestroy)
 
@@ -1288,8 +1250,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Destroys a channel that you control.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @cemit (CmdCemit)
 
@@ -1317,8 +1278,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     they control it. It does not show the user's name unless they
     provide the /sendername switch.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @channels (CmdChannels)
 
@@ -1343,8 +1303,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Use 'comlist' to only view your current channel subscriptions.
     Use addcom/delcom to join and leave channels
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @clock (CmdClock)
 
@@ -1366,8 +1325,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Changes the lock access restrictions of a channel. If no
     lockstring was given, view the current lock definitions.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @cwho (CmdCWho)
 
@@ -1388,8 +1346,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     List who is connected to a given channel you have access to.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @imc2chan (CmdIMC2Chan)
 
@@ -1421,8 +1378,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     should already be accessed at this point. Use @imcchanlist to see
     available IMC channels.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @imcinfo (CmdIMCInfo)
 
@@ -1452,8 +1408,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Shows lists of games or channels on the IMC2 network.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @irc2chan (CmdIRC2Chan)
 
@@ -1488,8 +1443,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     delete the bot. To only temporarily deactivate it, use the  {w@services{n
     command instead.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### @rss2chan (CmdRSS2Chan)
 
@@ -1525,8 +1479,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     When disconnecting you need to supply both the channel and url again so as
     to identify the connection uniquely.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### addcom (CmdAddCom)
 
@@ -1550,8 +1503,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     name. Subsequent calls of this command can be used to add multiple
     aliases to an already joined channel.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### allcom (CmdAllCom)
 
@@ -1576,8 +1528,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Without argument, works like comlist.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### delcom (CmdDelCom)
 
@@ -1600,8 +1551,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     channel. If an alias is given, remove the alias but don't
     unsubscribe.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### imctell (CmdIMCTell)
 
@@ -1624,8 +1574,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Sends a page to a user on a remote MUD, connected
     over IMC2.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 #### page (CmdPage)
 
@@ -1653,8 +1602,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Send a message to target user (if online). If no
     argument is given, you will get a list of your latest messages.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+[[comms.py|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
 
 ### `general.py`
 
@@ -1680,8 +1628,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     This command shows you the permission hierarchy and
     which permission groups you are a member of.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### drop (CmdDrop)
 
@@ -1703,8 +1650,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Lets you drop an object from your inventory into the
     location you are currently in.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### get (CmdGet)
 
@@ -1726,8 +1672,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Picks up an object from your location and puts it in
     your inventory.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### give (CmdGive)
 
@@ -1749,8 +1694,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Gives an items from your inventory to another character,
     placing it in their inventory.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### home (CmdHome)
 
@@ -1771,8 +1715,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Teleports you to your home location.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### inventory (CmdInventory)
 
@@ -1794,8 +1737,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Shows your inventory.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### look (CmdLook)
 
@@ -1818,8 +1760,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Observes your location or objects in your vicinity.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### nick (CmdNick)
 
@@ -1862,8 +1803,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     permanently add keywords to an object for everyone to use, you
     need build privileges and to use the @alias command.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### pose (CmdPose)
 
@@ -1891,8 +1831,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     Describe an action being taken. The pose text will
     automatically begin with your name.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 #### say (CmdSay)
 
@@ -1913,8 +1852,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Talk to those in your current location.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+[[general.py|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
 
 ### `help.py`
 
@@ -1956,8 +1894,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     "General" category will be used. If no lockstring is specified, default
     is to let everyone read the help file.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/help.py]]
+[[help.py|https://github.com/evennia/evennia/tree/master/src/commands/default/help.py]]
 
 #### help (CmdHelp)
 
@@ -1981,8 +1918,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     This will search for help on commands and other
     topics related to the game.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/help.py]]
+[[help.py|https://github.com/evennia/evennia/tree/master/src/commands/default/help.py]]
 
 ### `player.py`
 
@@ -2010,8 +1946,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     always be able to access your character using lower-case letters
     if you want.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @color (CmdColorTest)
 
@@ -2036,8 +1971,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     standard. No checking is done to determine your client supports
     color - if not you will see rubbish appear.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @encoding (CmdEncoding)
 
@@ -2071,8 +2005,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     If you don't submit an encoding, the current encoding will be displayed
     instead.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @ic (CmdIC)
 
@@ -2101,8 +2034,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     player. In principle <character> can be any in-game object as long
     as you the player have access right to puppet it.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @ooc (CmdOOC)
 
@@ -2125,8 +2057,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     This will leave your current character and put you in a incorporeal OOC state.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @password (CmdPassword)
 
@@ -2147,8 +2078,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Changes your password. Make sure to pick a safe one.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @quell (CmdQuell)
 
@@ -2176,8 +2106,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     use a higher-permission Character to escalate their permission level.
     Use the unquell command to revert back to normal operation.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @quit (CmdQuit)
 
@@ -2202,8 +2131,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Gracefully disconnect your current session from the
     game. Use the /all switch to disconnect from all sessions.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### @sessions (CmdSessions)
 
@@ -2224,8 +2152,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultSession ([SessionCmdSet](https://g
 
     Lists the sessions currently connected to your account.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### look (CmdOOCLook)
 
@@ -2246,8 +2173,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Look in the ooc state.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 #### who (CmdWho)
 
@@ -2270,8 +2196,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     Shows who is currently online. Doing is an alias that limits info
     also for those with all permissions.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+[[player.py|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
 
 ### `system.py`
 
@@ -2296,8 +2221,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Display info about the game engine.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @objects (CmdObjects)
 
@@ -2320,8 +2244,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     a list of <nr> latest objects in database. If not
     given, <nr> defaults to 10.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @py (CmdPy)
 
@@ -2359,8 +2282,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     {rNote: In the wrong hands this command is a severe security risk.
     It should only be accessible by trusted server admins/superusers.{n
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @reload (CmdReload)
 
@@ -2383,8 +2305,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     affected. Non-persistent scripts will survive a @reload (use
     @reset to purge) and at_reload() hooks will be called.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @reset (CmdReset)
 
@@ -2408,8 +2329,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
     be purged. But the Portal will not be affected and the server will
     automatically restart again.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @scripts (CmdScripts)
 
@@ -2442,8 +2362,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Use @script for managing commands on objects.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @server (CmdServerLoad)
 
@@ -2482,8 +2401,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     {wAttributes{n are cached on-demand for speed. The total amount of
     memory used for this type of cache is also displayed.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @service (CmdService)
 
@@ -2514,8 +2432,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
     service you have to supply the full (green or red) name as given
     in the list.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @shutdown (CmdShutdown)
 
@@ -2536,8 +2453,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 
     Gracefully shut down both Server and Portal.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 #### @time (CmdTime)
 
@@ -2558,8 +2474,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 
     Server time statistics.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+[[system.py|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
 
 ### `unloggedin.py`
 
@@ -2583,8 +2498,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
     This is called by the server and kicks everything in gear.
     All it does is display the connect screen.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+[[unloggedin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
 
 #### connect (CmdUnconnectedConnect)
 
@@ -2608,8 +2522,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 
     If you have spaces in your name, enclose it in quotes.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+[[unloggedin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
 
 #### create (CmdUnconnectedCreate)
 
@@ -2633,8 +2546,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 
     If you have spaces in your name, enclose it in quotes.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+[[unloggedin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
 
 #### help (CmdUnconnectedHelp)
 
@@ -2651,8 +2563,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
     This is an unconnected version of the help command,
     for simplicity. It shows a pane of info.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+[[unloggedin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
 
 #### quit (CmdUnconnectedQuit)
 
@@ -2670,6 +2581,5 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
     here for unconnected players for the sake of simplicity. The logged in
     version is a bit more complicated.
 ```
-
-[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+[[unloggedin.py|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
 
