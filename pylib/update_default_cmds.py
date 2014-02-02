@@ -9,7 +9,7 @@
 import os, sys, collections, glob
 from os.path import dirname, abspath, sep
 
-EVROOT = "%s%s%s" % (dirname(dirname(abspath(__file__))), sep, "evennia-trunk")
+EVROOT = "%s%s%s" % (dirname(dirname(dirname(abspath(__file__)))), sep, "evennia-trunk")
 EVGAME = "%s%s%s" % (EVROOT, sep, "game")
 sys.path.insert(0, EVROOT)
 sys.path.insert(1, EVGAME)
@@ -188,7 +188,7 @@ def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
         f.write(string)
 
 def run_update():
-    fname = "Default-Command-Help.md"
+    fname = "../Default-Command-Help.md"
 
     cmd_dict = get_command_docs()
     print "... obtained command docs."

@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 81 entries in the wiki.
+There are 80 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized
@@ -32,7 +32,7 @@ There are 81 entries in the wiki.
 - [Communications](Communications) - How to code with Channels, Messages and other systems for sending info to others
 - [Connection screen](Connection-Screen) - Describes how to change the connection screen you see when first logging on
 - [Contributing](Contributing) - How to help out in the development of Evennia.
-- [Default command help](Default-Command-Help) - Auto-generated list of Evennia's default commands
+- [Default command help](Default-Command-Help) - Auto-generated list of default Evennia commands
 - [Default exit errors](Default-Exit-Errors) - A tutorial for changing what error you get when walking in a non-existing direction.
 - [Developer central](Developer-Central) - Main hub for all technical developer and coding information.
 - [Directory overview](Directory-Overview) - Shows where everything is in the codebase.
@@ -74,7 +74,7 @@ There are 81 entries in the wiki.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
 - [The settings file](The-Settings-File) - Describes the Settings file and some caveats.
 - [Ticker scripts](Ticker-Scripts) - How to set up tickers that trigger objects at regular intervals.
-- [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for buildinga simple MUSH in Evennia, from scratch.
+- [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
 - [Tutorials](Tutorials) - Overview of all tutorial-type documentation.
 - [Typeclasses](Typeclasses) - The main technical description of a core concept - how Typeclasses are used and work.
@@ -83,7 +83,6 @@ There are 81 entries in the wiki.
 - [Using mux as a standar](Using-MUX-as-a-Standar) - A policy discussion about how why the default commands look the way they do.
 - [Version control](Version-Control) - A tutorial on using version control for your own sanity and safety.
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
-- [Wiki index](Wiki-Index) - This very index.
 - [Workshop](Workshop) - A discontinued project by an old dev.
 - [Workshop default game](Workshop-Default-Game) - A discontinued project by an old dev.
 - [Zones](Zones) - Using Tags to implement game Zones

@@ -60,11 +60,11 @@ A MUD's a lot more involved than you would think and these things hang together 
 
 This is the actual work of creating the "game" part of your game. Many "game-designer" types tend to gloss over this bit and jump directly to [Building](GamePlanning#3_Building). On the other hand, many "game-coder" types tend to jump directly to this part without doing the [Planning](GamePlanning#2_Coding) first. Neither way is good and *will* lead to you having to redo all your hard work at least once, probably more.
 
-Evennia's [[Developer Central|Developer Central]] is focused on how to perform this bit of the development. We also have a slew of [[Tutorials]], often with worked examples. Evennia tries hard to make this part easier for you, but there is no way around the fact that if you want anything but a very basic Talker-type game you *will* have to bite the bullet and code your game (or find a coder willing to do it for you). 
+Evennia's [Developer Central](Developer Central) is focused on how to perform this bit of the development. We also have a slew of [Tutorials](Tutorials), often with worked examples. Evennia tries hard to make this part easier for you, but there is no way around the fact that if you want anything but a very basic Talker-type game you *will* have to bite the bullet and code your game (or find a coder willing to do it for you). 
 
-Even if you won't code anything yourself, as a designer you need to at least understand the basic paradigms of Evennia, such as objects, commands and scripts and how they hang together. We recommend you go through the [[Tutorial World|Tutorial World Introduction]] in detail (as well as glancing at its code) to get at least a feel for what is involved behind the scenes. You could also look through the [Basic MUSH-creation tutorial](BasicMUSHLike). 
+Even if you won't code anything yourself, as a designer you need to at least understand the basic paradigms of Evennia, such as objects, commands and scripts and how they hang together. We recommend you go through the [Tutorial World](Tutorial World Introduction) in detail (as well as glancing at its code) to get at least a feel for what is involved behind the scenes. You could also look through the [Basic MUSH-creation tutorial](BasicMUSHLike). 
 
-During Coding you look back at the things you wanted during the **Planning** phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix. [[Here|Version Control]] are some hints for setting up a sane coding environment with version control. 
+During Coding you look back at the things you wanted during the **Planning** phase and try to implement them. Don't be shy to update your plans if you find things easier/harder than you thought. The earlier you revise problems, the easier they will be to fix. [Here](Version Control) are some hints for setting up a sane coding environment with version control. 
 
 ### "Tech Demo" Building
 
@@ -85,7 +85,7 @@ During building you get free and extensive testing of whatever custom build comm
 
 ## Alpha Release
 
-As mentioned, don't hold onto your world more than necessary. *Get it out there* with a huge *Alpha* flag and let people try it! Call upon your alpha-players to try everything - they *will* find ways to break your game in ways that you never could have imagined. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there *will* be bugs, there is no way around it). Follow the quick instructions for [[Online Setup]] to make your game visible online.
+As mentioned, don't hold onto your world more than necessary. *Get it out there* with a huge *Alpha* flag and let people try it! Call upon your alpha-players to try everything - they *will* find ways to break your game in ways that you never could have imagined. In Alpha you might be best off to focus on inviting friends and maybe other MUD developers, people who you can pester to give proper feedback and bug reports (there *will* be bugs, there is no way around it). Follow the quick instructions for [Online Setup](Online Setup) to make your game visible online.
 
 ## Beta Release/Perpetual Beta
 

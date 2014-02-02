@@ -6,11 +6,12 @@ import glob
 
 def create_index(outfile):
     index = []
-    for filename in glob.glob("*.md"):
+    for filename in glob.glob("../*.md"):
         with open(filename) as f:
             # read wiki comment
-            if not filename.startswith("_"):
-                fname = filename.rstrip(".md")
+            fname = filename.split("/",1)[-1]
+            if not fname.startswith("_"):
+                fname = fname.rstrip(".md")
                 name = fname.capitalize().replace("-", " ")
                 first_line = f.readline()
                 if first_line.strip().startswith("[]"):
@@ -60,4 +61,4 @@ def add_toc():
 
 
 if __name__ == "__main__":
-    create_index("Wiki-Index.md")
+    create_index("../Wiki-Index.md")
