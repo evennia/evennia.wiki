@@ -60,7 +60,7 @@ Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https:/
 {extra}
 
 - key = "{cmdkey}"
-- aliases = {aliases}`
+- aliases = {aliases}
 - [[Locks]] = "{locks}"
 - [[help_category|Help System]] = "{help_category}"
 - [[Auto-help|Help System]] (`__doc__` string) =
