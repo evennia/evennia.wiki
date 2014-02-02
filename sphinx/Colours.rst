@@ -1,0 +1,128 @@
+*Note that the Documentation does not display colour the way it would
+look on the screen.*
+
+Colour can be a very useful too for your game. It can be used to
+increase readability and make your game more appealing visually. But
+remember that MUDs are played by different people using a wide range of
+mud clients. Some don't even support colour - text games are after all
+also played with special reading equipment by people who are blind or
+have otherwise diminished eyesight.
+
+So a good rule of thumb is to use colour to enhance your game, but don't
+*rely* on it to display critical information. If you are coding the
+game, you can add functionality to let users disable colours as they
+please, as described `here`_.
+
+To see what colours your client support, use the default ``@color``
+command. This will list all available colours for ANSI and Xterm256
+along with the codes you use for them. You can find a list of all the
+parsed ``ANSI``-colour codes in ``src/utils/ansi.py``.
+
+ANSI colours
+------------
+
+Evennia supports the ``ANSI`` standard for displaying text. This is by
+far the most supported standard, available in all but the most ancient
+mud clients. The ANSI colours are **r**\ ed, **g**\ reen, **y**\ ellow,
+**b**\ lue, **m**\ agenta, **c**\ yan, **w**\ hite and black. They are
+abbreviated by their first letter except for black which is abbreviated
+with the letter **x**. In ANSI there are "bright" and "normal" versions
+of each color, adding up to a total of 16 colours to use for foreground
+text. There are also 8 "background" colours. These have no bright
+alternative.
+
+To colour your text you put special markers in it. Evennia will
+translate this to the correct ANSI sequences behind the scenes and send
+it. If the user's client/console/display supports those markers, they
+will see the text in the specified colour. This works also for
+non-terminal clients, such as the webclient. For the webclient, Evennia
+will translate the codes to HTML colors, but you still use the same
+color markers.
+
+Adding ANSI colour to in-game text is easy. You just put special markers
+in your text that tell Evennia when a certain colour begins and when it
+ends. Evennia use lower-case letters for bright colors (which is the
+most readable one) and upper-case for the darker (normal) color.
+
+::
+
+     {rThis text is bright red.{n This is normal text.
+     {RThis is a dark red text.{n This is normal text.
+     {[rThis text has red background.{n This is normal text.
+     {b{[yThis text is bright blue text on a yellow background.{n This is normal text.
+
+-  ``{#``- markup works like a switch that is on until you actively turn
+   it off with ``{n`` (this returns the text to your default
+   formatting). The case defines if the text is bright or not. So ``{g``
+   is a bright green and ``{G`` is a darker green.
+-  ``{[#`` is used to add a background colour to the text. There are no
+   dark versions of ANSI backgrounds, so only lower-case letters are
+   used for them. So ``{[b`` means a blue color behind normal text.
+   Please note that if you want to combine the background with a
+   different foreground colour, make sure to put the background marker
+   *after* the foreground one, like this: \`{r{[b'.
+
+There are a few special ANSI codes also supported:
+
+-  ``{/`` This is a line break. You cannot put the normal Python ``\n``
+   line break in text entered inside the game (Evennia will filter this
+   for security reasons). Use the ``{/`` marker to format text from
+   inside the game.
+-  ``{-`` This will translate in to a ``TAB`` character.
+-  ``{_`` This is a space. You can usually use normal space for this,
+   but if the space is at the end of the line, Evennia may crop it. This
+   will always result in a space.
+-  ``{*`` This will invert the text. Can be useful to mark things.
+
+Remember that whereas there is, for example, one special marker meaning
+"yellow", exactly *which* hue of yellow is *actually* displayed on the
+user's screen depends on the settings of their particular mud
+client/viewer. They could even swap around the colours displayed if they
+wanted to, or turn them off altogether. So don't rely on a specific hue
+to relay critical information.
+
+Xterm256
+--------
+
+Many modern MUD clients support the *Xterm256* standard. This is a
+colour scheme that supports 256 colours for text and/or background.
+
+In the same way as for ANSI, you use markers to colour your text.
+
+::
+
+    {555 This is pure white text.{n This is normal text.
+    {230 This is olive green text.{n This is normal text.
+    {[300 This text has a dark red background.{n This is normal text.
+    {005{[054 This is dark blue text on a bright cyan background.{n This is normal text.
+
+-  ``{###`` - markup is used for Xterm256. Every integer is a value from
+   0 to 5 and describes the amount of **red**, **green** and **blue**
+   (RGB) components used in the colour. So ``{500`` has maximum red and
+   none of the other colours - the result is bright red. ``{520`` is red
+   with a touch of green - the result is orange. And so on.
+-  ``{[###`` - this works the same way but produce a coloured
+   background.
+
+You can mix ANSI and Xterm256 notation as you please.
+
+Deprecation note
+----------------
+
+There is also a deprecated alternative using ``%c``:
+
+``%c#`` - markup works like a switch that is on until you actively turn
+it off with ``%cn``. Capital letters mean background colour, lower-case
+means letter-colour. So \_ ``%cR`` means a red area behind your
+normal-colour text. If you combine red background with red foreground
+text - ``%cR%cr``, you get a solid red block with no characters visible!
+Similarly, ``%cR%cx`` gives red background with black text. ``%ch``
+'hilights' your current text, so grey becomes white, dark yellow becomes
+bright yellow etc.
+
+The drawback of the ``%cs`` style has to do with how Python formats
+strings - the ``%`` is used in Python to create special text formatting,
+and combining that with colour codes easily leads to messy and
+unreadable code. It is thus often better to use ``{#`` style code.
+
+.. _here: Manually%20Configuring%20Colour
