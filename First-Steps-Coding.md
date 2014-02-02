@@ -93,7 +93,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
             Character and is usually set during some character generation
             step instead.
             """
-            set persistent attributes
+            #set persistent attributes
             self.db.strength = 5
             self.db.agility = 4
             self.db.magic = 2
