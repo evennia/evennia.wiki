@@ -14,3 +14,4 @@ The documentation is divided into several main categories. If you are new, it mi
 - The [[Builder Docs|Builder Docs]] helps for starting to build a game world using Evennia.
 - The [[Developer Central|Developer Central]] describes how Evennia works and is used by coders.
 - The [[Tutorials & Examples|Tutorials]] contains help pages on a step-by-step or tutorial format. 
+- The [[Index|Wiki Index]] is an A-Z index of all pages in the wiki, with brief explanations.
