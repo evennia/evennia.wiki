@@ -1,3 +1,4 @@
+[](Tutorial describing the very first steps for setting everything up before you can start to code.)
 This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. It also walks through you making your first few tweaks.
 
 Before continuing, make sure you have Evennia installed and running by following the [[Getting Started]] instructions.

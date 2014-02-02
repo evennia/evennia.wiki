@@ -1,3 +1,4 @@
+[](How to set up tickers that trigger objects at regular intervals.)
 <wiki:toc max_depth="3" />
 
 A common way to implement a dynamic MUD is by using "tickers", also known as "heartbeats". A ticker is a timer that fires ("ticks" at a given interval. The tick triggers updates in various game systems. Tickers are very common or even unavoidable in other mud code bases, where many systems are hard coded to rely on the concept of the global 'tick'. Evennia has no such notion - the use of tickers (or not) is very much up to your game and which requirements you have. [[Scripts]] are powerful enough to act as any type of counter you want and the "ticker recipe" is just one convenient (and occationally effective) way of cranking the wheels. 

@@ -1,3 +1,4 @@
+[](Summing up how to best get help or give it.)
 # Getting and giving Evennia-help
 
 # How to *get* Help

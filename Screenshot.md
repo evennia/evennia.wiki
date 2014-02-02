@@ -1,3 +1,4 @@
+[](A screenshot of Evennia running.)
 # A screenshot of Evennia
 
 # Screenshot

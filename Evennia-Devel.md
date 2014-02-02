@@ -1,3 +1,4 @@
+[](Changelog over Evennia development over the years.)
 This page serves as a changelog of the various bigger updates of Evennia over time. 
 
 <wiki:toc max_depth="1" />

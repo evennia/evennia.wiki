@@ -1,3 +1,4 @@
+[](Containers for commands, merges to describe which commands are avaiable at any moment)
 Command Sets are intimately linked with [[Commands]] and you should be familiar with Commands before reading this page. The two pages where split for ease of reading.
 
 <wiki:toc max_depth="3" />

@@ -1,3 +1,4 @@
+[](Describes how to expand the code with automatic testing suites.)
 *This topic is mainly of interest to people interested in helping to develop Evennia itself.*
 
 <wiki:toc max_depth="3" />

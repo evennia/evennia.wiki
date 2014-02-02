@@ -13,8 +13,9 @@ def create_index(outfile):
                 fname = filename.rstrip(".md")
                 name = fname.capitalize().replace("-", " ")
                 first_line = f.readline()
-                if first_line.startswith("[]"):
-                    description = first_line.lstrip("[]")
+                if first_line.strip().startswith("[]"):
+                    print first_line
+                    description = first_line.lstrip("[]").strip().lstrip("(")[:-1]
                 else:
                     if filename == outfile:
                         description = "This very index."
@@ -34,7 +35,7 @@ def create_index(outfile):
 """
     for name, filename, description in sorted(index, key=lambda p:p[0]):
         template = "- [%s](%s) - %s"
-        print template % (name, filename, description)
+        #print template % (name, filename, description)
         string += "\n" + template % (name, filename, description)
 
     with open(outfile, "w") as f:

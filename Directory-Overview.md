@@ -1,3 +1,4 @@
+[](Shows where everything is in the codebase.)
     evennia/  
       ev.py
       contrib/

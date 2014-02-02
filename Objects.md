@@ -1,3 +1,4 @@
+[](Describes the basic Object typeclass - the base for all in-game things.)
 <wiki:toc max_depth="3" />
 
 All in-game objects in Evennia, be it characters, chairs, monsters,

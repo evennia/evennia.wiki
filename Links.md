@@ -1,3 +1,4 @@
+[](A long list of Evennia, MUD and other game-related resources.)
 This is a list of resources that may be useful for Evennia users and developers.
 
 ## Evennia links

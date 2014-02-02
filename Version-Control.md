@@ -1,3 +1,4 @@
+[](A tutorial on using version control for your own sanity and safety.)
 Version control software allows you to track the changes you make to your code, as well as being able to 
 easily backtrack these changes, share your development efforts and more. Even if you are not contributing to Evennia itself, and only wish to developing your own MU* using Evennia, having a version control system in place is a good idea and a standard practice. If you want more info, start with the Wikipedia article about it [here](http://en.wikipedia.org/wiki/Version_control). Note that this page deals with commands for Linux operating systems, and the steps below may vary for other systems, however where possible links will be provided for alternative instructions.
   

@@ -1,3 +1,4 @@
+[](Describes how to change the connection screen you see when first logging on)
 When you first connect to your game you are greeted by Evennia's default connection screen. It welcomes you, gives you the server version and tells you how to connect. 
 
     

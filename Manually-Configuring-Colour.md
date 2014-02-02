@@ -1,3 +1,4 @@
+[](A tutorial on how to make it so players can turn on and off colour in your game.)
 This is a small tutorial for customizing your character objects, using the example of letting users turn on and off ANSI colour parsing.
 
 <wiki:toc max_depth="3" />

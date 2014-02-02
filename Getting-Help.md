@@ -1,3 +1,4 @@
+[](How to get help if you are stuck.)
 # Getting Help
 
 The best way to get help is via our [Google Group](http://evennia.com). Simply post a message with a clear question and you are more than likely to receive a response. This way issues can be tracked over time too.

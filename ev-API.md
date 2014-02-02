@@ -1,3 +1,4 @@
+[](An alias-module, the easiest way to access and learn what is available.)
 <wiki:toc max_depth="3" />
 
 Evennia consists of many components, some of which interact in rather complex ways. One such example is the [[Typeclass|Typeclasses]] system which is implemented across four different folders in `src/`. This is for efficiency reasons and to avoid code duplication, but it means that it can be a bit of a hurdle to understand just what connects to what and which properties are actually available/inherited on a particular game entity you want to use. 

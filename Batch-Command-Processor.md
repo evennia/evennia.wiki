@@ -1,3 +1,4 @@
+[](Running building game commands from a text file)
 <wiki:toc max_depth="3" />
 
 For an introduction and motivation to using batch processors, see [[here|Batch Processors]]. This page describes the Batch-*command* processor. The Batch-*code* one is covered [[here|Batch Code Processor]].

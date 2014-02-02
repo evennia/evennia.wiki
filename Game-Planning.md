@@ -1,3 +1,4 @@
+[](A list of things to think about before jumping into making your first game)
 So you have Evennia up and running. You have a great game idea in mind. Now it's time to start cracking! 
 But where to start? Here are some ideas for a workflow. Note that the suggestions on this page are just that - suggestions. Also, they are primarily aimed at a lone hobby designer or a small team developing a game in their free time.
 

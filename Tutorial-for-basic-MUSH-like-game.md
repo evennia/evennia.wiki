@@ -1,3 +1,4 @@
+[](A long tutorial for buildinga simple MUSH in Evennia, from scratch.)
 _OBS: This tutorial is still a work in progress._
 
 <wiki:toc max_depth="3" />

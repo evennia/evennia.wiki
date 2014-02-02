@@ -1,3 +1,4 @@
+[](A discontinued project by an old dev.)
 
 **Status Update**:*There does not seem to be any active development on this by the original initiator (rcaskey). As far as I know there is no active game code written apart from a Smaug area converter (how complete?). If anyone is willing to continue with this particular idea, they are welcome to do so. I will help out but I don't know anything about Smaug myself. In the interim I will chalk this one down as being a stalled project. /Griatch*
 

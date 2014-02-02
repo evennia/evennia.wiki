@@ -1,3 +1,4 @@
+[](Optional info for using Apache as a webserver instead of Evennia's own)
 This is an optional section only relevant for advanced users preferring to use a third-party web server to power Evennia's front-end. For most users the in-built Twisted web server should be enough. The in-built server works out of the box without any extra configuration. Note that the ajax web client will probably *not* work (at least not without tweaking) on a third-party web server.
 
 <wiki:toc max_depth="3" />

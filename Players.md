@@ -1,3 +1,4 @@
+[](This stores passwords and acts as the 'account' that controls in-game characters.)
 <wiki:toc max_depth="3" />
 
 All *gamers* (real people) that opens a game [[Session|Sessions]] on Evennia are doing so through an object called *Player*. The Player object has no in-game representation, it represents the account the gamer has on the game. In order to actually get on the game the Player must *puppet* an [[Object|Objects]] (normally a Character). 

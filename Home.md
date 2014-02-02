@@ -1,3 +1,4 @@
+[](Wiki front page.)
 # Evennia Documentation
 
 This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You should hopefully find all you need to know about coding with, extending and using the code base among these pages. If you have trouble with unclear documentation, please get in contact on our [mailing list](https://groups.google.com/forum/#%21forum/evennia), over [IRC](http://tinyurl.com/p22oofg) or by filling in our quick [online form](http://tinyurl.com/c4tue23) and tell us so - maybe more details or a new tutorial is needed!

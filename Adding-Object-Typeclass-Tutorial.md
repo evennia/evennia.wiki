@@ -1,3 +1,4 @@
+[](Describes where things are in the distribution and how things are organized)
 Evennia comes with a few very basic classes of in-game entities:
 
     Object

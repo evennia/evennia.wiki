@@ -1,3 +1,4 @@
+[](How to check for access and define what gives access or not.)
 <wiki:toc max_depth="3" />
 
 For most games it is a good idea to restrict what people can do. In Evennia

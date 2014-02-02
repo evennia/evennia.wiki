@@ -1,3 +1,4 @@
+[](This is a small single-player quest with code you can learn from.)
 # Introducing the Tutorial world area
 
 # Tutorial World Introduction

@@ -1,3 +1,4 @@
+[](A discontinued project by an old dev.)
 # rtclient protocol
 
 *Note: Most functionality of a webcliebnt implementation is already added to trunk as of Nov 2010. That implementation does however not use a custom protocol as suggested below. Rather it parses telnet-formatted ansi text and converts it to html. Custom client operations (such as opening windows or other features not relevant to telnet or other protocols) should instead eb handled by a second "data" object being passed to the server through the msg() method.*

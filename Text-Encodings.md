@@ -1,3 +1,4 @@
+[](Technical discussion about how to deal with text using different character sets.)
 Evennia is a text-based game server. This makes it important to understand how it actually deals with data in the form of text. 
 
 Text *byte encodings* describe how a string of text is actually stored in the computer - that is, the particular sequence of bytes used to represent the letters of your particular alphabet. A common encoding used in English-speaking languages is the *ASCII* encoding. This describes the letters in the English alphabet (Aa-Zz) as well as a bunch of special characters. For describing other character sets (such as that of other languages with other letters than English), sets with names such as *Latin-1*, *ISO-8859-3* and *ARMSCII-8* are used. There are hundreds of different byte encodings in use around the world. 

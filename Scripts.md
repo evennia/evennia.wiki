@@ -1,3 +1,4 @@
+[](Controls time and can store data that has no in-game existence.)
 <wiki:toc max_depth="3" />
 
 *Scripts* are the out-of-character siblings to the in-character [[Objects]]. The name "Script" might suggest that they can only be used to script the game but this is only part of their usefulness (in the end we had to pick a single name for them). Scripts are full Typeclassed database entities, just like Objects - with all the advantages this entails. Likewise they can also store arbitrary *Attributes*. 

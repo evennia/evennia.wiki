@@ -1,3 +1,4 @@
+[](Gets you started on using Evennia's web integration abilities.)
 Evennia is its own webserver and hosts a default website and browser webclient. 
 
 <wiki:toc max_depth="3" />
