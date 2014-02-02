@@ -102,7 +102,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
             return self.db.strength, self.db.agility, self.db.magic
 1. [[Reload|Start Stop Reload]] the server.
 
-Note that the new attributes will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)` since you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
+Note that the new [[Attributes]] will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)` since you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
 
 To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). Or you can add the needed Attributes on yourself using either the `@set` command (as Builder): 
  
