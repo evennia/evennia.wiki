@@ -120,7 +120,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@bans']
 - [[locks|Locks]] = "cmd:perm(ban) or perm(Immortals)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     ban a player from the server
@@ -166,7 +166,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(boot) or perm(Wizards)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @boot
@@ -192,7 +192,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(delplayer) or perm(Immortals)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     delplayer - delete player from server
@@ -218,7 +218,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@remit', '@pemit']
 - [[locks|Locks]] = "cmd:perm(emit) or perm(Builders)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @emit
@@ -250,7 +250,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@setperm']
 - [[locks|Locks]] = "cmd:perm(perm) or perm(Immortals)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @perm - set permissions
@@ -277,7 +277,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(unban) or perm(Immortals)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     remove a ban
@@ -301,7 +301,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(newpassword) or perm(Wizards)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @userpassword
@@ -322,7 +322,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(wall) or perm(Wizards)"
 - [[help_category|Help System]] = "Admin"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @wall
@@ -347,7 +347,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@batchcodes']
 - [[locks|Locks]] = "cmd:superuser()"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Build from batch-code file
@@ -377,7 +377,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@batchcmd', '@batchcommand']
 - [[locks|Locks]] = "cmd:perm(batchcommands) or superuser()"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Build from batch-command file
@@ -407,7 +407,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@setobjalias']
 - [[locks|Locks]] = "cmd:perm(setobjalias) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Adding permanent aliases
@@ -433,7 +433,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@listcmsets']
 - [[locks|Locks]] = "cmd:perm(listcmdsets) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     list command sets on an object
@@ -455,7 +455,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(copy) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @copy - copy objects
@@ -482,7 +482,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(cpattr) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @cpattr - copy attributes
@@ -516,7 +516,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(create) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @create - create new objects
@@ -550,7 +550,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@describe']
 - [[locks|Locks]] = "cmd:perm(desc) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @desc - describe an object or room
@@ -573,7 +573,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@del', '@delete']
 - [[locks|Locks]] = "cmd:perm(destroy) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @destroy - remove objects from the game
@@ -602,7 +602,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(dig) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @dig - build and connect new rooms to the current one
@@ -637,7 +637,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['examine', '@ex', 'ex', 'exam']
 - [[locks|Locks]] = "cmd:perm(examine) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     examine - detailed info on objects
@@ -666,7 +666,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['locate', '@locate', 'search', '@search', 'find']
 - [[locks|Locks]] = "cmd:perm(find) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     find objects
@@ -696,7 +696,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@sethome']
 - [[locks|Locks]] = "cmd:perm(@home) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @home - control an object's home location
@@ -722,7 +722,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(link) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @link - connect objects
@@ -754,7 +754,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['lock', '@locks', 'locks']
 - [[locks|Locks]] = "cmd: perm(@locks) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     lock - assign a lock definition to an object
@@ -797,7 +797,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(mvattr) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @mvattr - move attributes
@@ -825,7 +825,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@rename']
 - [[locks|Locks]] = "cmd:perm(rename) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     cname - change the name and/or aliases of an object
@@ -846,7 +846,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(open) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @open - create new exit
@@ -871,7 +871,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@addscript']
 - [[locks|Locks]] = "cmd:perm(script) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     attach scripts
@@ -902,7 +902,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(set) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @set - set attributes
@@ -941,7 +941,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(tag) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     handles tagging
@@ -972,7 +972,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@teleport']
 - [[locks|Locks]] = "cmd:perm(teleport) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     teleport object to another location
@@ -1010,7 +1010,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@tun']
 - [[locks|Locks]] = "cmd: perm(tunnel) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     dig in often-used directions
@@ -1048,7 +1048,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@type', '@parent']
 - [[locks|Locks]] = "cmd:perm(typeclass) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @typeclass - set object typeclass
@@ -1090,7 +1090,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(unlink) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @unlink - unconnect objects
@@ -1112,7 +1112,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(wipe) or perm(Builders)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @wipe - clears attributes
@@ -1138,7 +1138,7 @@ Belongs to the [[cmdset|Command Sets]] <Unknown> ([<Unknown>](https://github.com
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     This is a parent class for some of the defining objmanip commands
@@ -1173,7 +1173,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd: not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @cboot
@@ -1197,7 +1197,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['channelcreate']
 - [[locks|Locks]] = "cmd:not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @ccreate
@@ -1218,7 +1218,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @cdesc - set channel description
@@ -1240,7 +1240,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd: not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @cdestroy
@@ -1261,7 +1261,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@cmsg']
 - [[locks|Locks]] = "cmd: not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @cemit - send a message to channel
@@ -1289,7 +1289,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['comlist', 'channellist', 'all channels', 'channels', '@clist', 'chanlist']
 - [[locks|Locks]] = "cmd: not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @clist
@@ -1314,7 +1314,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @clock - changes channel access restrictions
@@ -1336,7 +1336,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd: not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @cwho
@@ -1357,7 +1357,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:serversetting(IMC2_ENABLED) and pperm(Immortals)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     imc2chan - link an evennia channel to imc2
@@ -1389,7 +1389,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@imcchanlist', '@imcwhois', '@imclist']
 - [[locks|Locks]] = "cmd: serversetting(IMC2_ENABLED) and pperm(Wizards)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     imcinfo - package of imc info commands
@@ -1419,7 +1419,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:serversetting(IRC_ENABLED) and pperm(Immortals)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @irc2chan - link evennia channel to an IRC channel
@@ -1454,7 +1454,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:serversetting(RSS_ENABLED) and pperm(Immortals)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @rss2chan - link evennia channel to an RSS feed
@@ -1490,7 +1490,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['aliaschan', 'chanalias']
 - [[locks|Locks]] = "cmd:not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     addcom - subscribe to a channel with optional alias
@@ -1514,7 +1514,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd: not pperm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     allcom - operate on all channels
@@ -1539,7 +1539,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['delaliaschan, delchanalias']
 - [[locks|Locks]] = "cmd:not perm(channel_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     delcom - unsubscribe from channel or remove channel alias
@@ -1562,7 +1562,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['imc2tell', 'imc2page', 'imcpage']
 - [[locks|Locks]] = "cmd: serversetting(IMC2_ENABLED)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     imctell - send a page to a remote IMC player
@@ -1585,7 +1585,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['tell']
 - [[locks|Locks]] = "cmd:not pperm(page_banned)"
 - [[help_category|Help System]] = "Comms"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     page - send private message
@@ -1617,7 +1617,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['hierarchy', 'groups']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     access - show access groups
@@ -1639,7 +1639,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     drop
@@ -1661,7 +1661,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['grab']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     get
@@ -1683,7 +1683,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     give away things
@@ -1705,7 +1705,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(home) or perm(Builders)"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     home
@@ -1726,7 +1726,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['i', 'inv']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     inventory
@@ -1748,7 +1748,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['l', 'ls']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     look
@@ -1771,7 +1771,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@nick', 'nicks', 'nickname', 'alias']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Define a personal alias/nick
@@ -1814,7 +1814,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = [':', 'emote']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     pose - strike a pose
@@ -1842,7 +1842,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['"', "'"]
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     say
@@ -1867,7 +1867,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@sethelp']
 - [[locks|Locks]] = "cmd:perm(PlayerHelpers)"
 - [[help_category|Help System]] = "Building"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @help - edit the help database
@@ -1905,7 +1905,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     The main help command
@@ -1933,7 +1933,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Create a character
@@ -1957,7 +1957,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['color']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     testing colors
@@ -1982,7 +1982,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@encode']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     encoding - set a custom text encoding
@@ -2016,7 +2016,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@puppet']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Switch control to an object
@@ -2045,7 +2045,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@unpuppet']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     go ooc
@@ -2068,7 +2068,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @password - set your password
@@ -2089,7 +2089,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@unquell']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Quelling permissions
@@ -2117,7 +2117,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     quit
@@ -2142,7 +2142,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultSession ([SessionCmdSet](https://g
 - aliases = []
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     check connected session(s)
@@ -2163,7 +2163,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['l', 'ls']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     ooc look
@@ -2184,7 +2184,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['doing']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     who
@@ -2211,7 +2211,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@version']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @about - game engine info
@@ -2232,7 +2232,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@listobjects', '@stats', '@db', '@listobjs']
 - [[locks|Locks]] = "cmd:perm(listobjects) or perm(Builders)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @objects - Give a summary of object types in database
@@ -2255,7 +2255,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['!']
 - [[locks|Locks]] = "cmd:perm(py) or perm(Immortals)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Execute a snippet of python code
@@ -2293,7 +2293,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(reload) or perm(Immortals)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Reload the system
@@ -2316,7 +2316,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = ['@reboot']
 - [[locks|Locks]] = "cmd:perm(reload) or perm(Immortals)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Reset and reboot the system
@@ -2340,7 +2340,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@listscripts', '@globalscript']
 - [[locks|Locks]] = "cmd:perm(listscripts) or perm(Wizards)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Operate and list global scripts, list all scrips.
@@ -2373,7 +2373,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@serverload', '@serverprocess']
 - [[locks|Locks]] = "cmd:perm(list) or perm(Immortals)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     server load and memory statistics
@@ -2412,7 +2412,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@services']
 - [[locks|Locks]] = "cmd:perm(service) or perm(Immortals)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @service - manage services
@@ -2443,7 +2443,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultPlayer ([PlayerCmdSet](https://git
 - aliases = []
 - [[locks|Locks]] = "cmd:perm(shutdown) or perm(Immortals)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @shutdown
@@ -2464,7 +2464,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultCharacter ([CharacterCmdSet](https
 - aliases = ['@uptime']
 - [[locks|Locks]] = "cmd:perm(time) or perm(Players)"
 - [[help_category|Help System]] = "System"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     @time
@@ -2490,7 +2490,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 - aliases = ['look', 'l']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     This is an unconnected version of the look command for simplicity.
@@ -2509,7 +2509,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 - aliases = ['co', 'conn', 'con']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Connect to the game.
@@ -2533,7 +2533,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 - aliases = ['cr', 'cre']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     Create a new account.
@@ -2557,7 +2557,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 - aliases = ['h', '?']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     This is an unconnected version of the help command,
@@ -2574,7 +2574,7 @@ Belongs to the [[cmdset|Command Sets]] DefaultUnloggedin ([UnloggedinCmdSet](htt
 - aliases = ['q', 'qu']
 - [[locks|Locks]] = "cmd:all()"
 - [[help_category|Help System]] = "General"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     We maintain a different version of the quit command
