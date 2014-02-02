@@ -1,6 +1,4 @@
 [](Index for all pages related to building a game world)
-# Builder Documentation
-
 This section contains information useful to world builders. 
 
 ## Building basics
