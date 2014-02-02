@@ -9,7 +9,7 @@ Before continuing, make sure you have Evennia installed and running by following
 
 *You only need to do the steps in this section once*.
 
-Note that when you are told to modify your settings, you modify `game/settings.py` (see [[this|Settings Default]] page for more info). 
+Note that when you are told to modify your settings, you modify `game/settings.py` (see [[The Settings File]] for more info). 
 
 ### Prepare for modifying default objects
 
@@ -29,9 +29,9 @@ Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Eve
 
 New objects will now be created based on these new modules (you shouldn't see any difference unless you changed something).
 
-You normally don't need to change the `Object` default, this is the root for all in-game objects (including Characters, Rooms and Exits), but if you do, re-point using `BASE_OBJECT_TYPECLASS`. 
+You normally don't need to change the `Object` default, this is the root for all in-game objects (including Characters, Rooms and Exits), but if you do, re-point using `BASE_OBJECT_TYPECLASS`. Note that if you want for example your own Rooms to inherit from your own custom base `Object`, you have to change the Room's class parent yourself (Evennia can't know how you want to do it).
 
-If you know that you won't want to change some of those default typeclasses in your game, skip copying them. That way you know exactly what parts are default Evennia and which are your own modifications. 
+If you know that you **won't** want to change some of those default typeclasses in your game (many don't need to change Exits, for example), **skip** copying them. That way you know exactly what parts are default Evennia and which are your own modifications. 
 
 If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [[Scripts]]. You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder). 
 
