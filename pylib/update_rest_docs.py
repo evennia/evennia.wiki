@@ -4,7 +4,7 @@ format, for use by e.g. ReadTheDocs or for
 output to PDF.
 """
 
-import glob
+import glob, re
 import subprocess
 from os.path import sep
 
@@ -21,6 +21,38 @@ INDEX = \
 
    *
 """
+
+# find the link
+RE_LINK = re.compile(r"\[(.+?)\]\((.+?)\)", re.MULTILINE)
+
+def _prepare_link_map():
+    # get all available filenames.
+    filenames = glob.glob(WIKI_DIR + sep + "*.md")
+    fnames = [fname.rsplit(".",1)[0].rsplit(sep)[-1] for fname in filenames]
+
+    # make html file names and tie them to the file names
+    hnames = ["%s.html" % fname for fname in fnames]
+    fnames_map = dict((fname, hnames[i]) for i, fname in enumerate(fnames))
+
+    # we need to match also filenames with spaces in them
+    fnames_space = [re.sub(r"\-", " ", fname) for fname in fnames]
+    fnames_map.update(dict((fname, hnames[i]) for i, fname in enumerate(fnames_space)))
+    return fnames_map
+
+LINK_MAP = _prepare_link_map()
+
+def relink_references(markdown_text):
+    """
+    We must rewrite all wiki internal references. Pandoc knows
+    nothing about the overall structure, so we must pre-empt
+    the creation of html files down the line.
+    """
+    def repl(match):
+        "Match function to send to re.sub"
+        address = match.group(2)
+        html = LINK_MAP.get(address, address)
+        return "[%s](%s)" % (match.group(1), html)
+    return RE_LINK.sub(repl, markdown_text)
 
 def call_pandoc(markdownstring):
     "Start pandoc and feed it data"
@@ -51,6 +83,10 @@ def md2rst():
                 markdown_text = f.read()
                 if markdown_text.startswith("[]"):
                     markdown_text = "\n".join(markdown_text.split("\n")[1:])
+                # fix references
+                markdown_text = relink_references(markdown_text)
+
+                # convert from markdown to reST
                 rest_text = call_pandoc(markdown_text)
 
             # make a special conversion of Home.md, renaming

@@ -1,0 +1,51 @@
+The following pages are aimed at game administrators – the higher-ups
+that possess shell access and are responsible for managing the game.
+
+Installation and Early Life
+---------------------------
+
+-  `Choosing an SQL Server`_
+-  `Getting Started - Installing Evennia`_
+-  `Starting, stopping, reloading and resetting Evennia`_
+-  `Keeping your game up to date`_
+-  `Making your game available online`_
+
+Customizing the server
+----------------------
+
+-  `Changing the Settings`_
+-  `Change Evennia’s language`_
+-  `Apache webserver configuration`_ (optional)
+-  `Changing text encodings used by the server`_
+-  `The Connection Screen`_
+-  `How to connect Evennia to IRC channels`_
+-  `How to connect Evennia to an IMC2 network`_
+-  `How to connect Evennia to RSS feeds`_
+
+Administrating the running game
+-------------------------------
+
+-  `Banning`_ and deleting users
+
+Working with Evennia
+--------------------
+
+-  `Setting up your work environment with version control`_
+-  `First steps coding with Evennia`_
+
+.. _Choosing an SQL Server: Choosing-An-SQL-Server.html
+.. _Getting Started - Installing Evennia: Getting-Started.html
+.. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
+.. _Keeping your game up to date: Updating-Your-Game.html
+.. _Making your game available online: Online-Setup.html
+.. _Changing the Settings: The-Settings-File.html
+.. _Change Evennia’s language: Internationalization.html
+.. _Apache webserver configuration: Apache-Config.html
+.. _Changing text encodings used by the server: Text-Encodings.html
+.. _The Connection Screen: Connection-Screen.html
+.. _How to connect Evennia to IRC channels: IRC.html
+.. _How to connect Evennia to an IMC2 network: IMC2.html
+.. _How to connect Evennia to RSS feeds: RSS.html
+.. _Banning: Banning.html
+.. _Setting up your work environment with version control: Version-Control.html
+.. _First steps coding with Evennia: First-Steps-Coding.html
