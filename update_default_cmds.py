@@ -61,14 +61,14 @@ Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https:/
 
 - key = "{cmdkey}"
 - aliases = {aliases}
-- [[Locks]] = "{locks}"
+- [[locks|Locks]] = "{locks}"
 - [[help_category|Help System]] = "{help_category}"
-- [[Auto-help|Help System]] (`__doc__` string) =
+- `__doc__` string ([[auto-help|Help System]):
 
 ```
     {docstring}
 ```
-[[Open source ({cmdfile})|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
+[[open source ({cmdfile})|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
 
 """
 
