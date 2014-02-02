@@ -4,6 +4,7 @@
 
 ## A-Z
 
+There are 81 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized

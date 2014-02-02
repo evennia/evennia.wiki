@@ -32,7 +32,8 @@ def create_index(outfile):
 
 ## A-Z
 
-"""
+There are %s entries in the wiki.
+""" % len(index)
     for name, filename, description in sorted(index, key=lambda p:p[0]):
         template = "- [%s](%s) - %s"
         #print template % (name, filename, description)
