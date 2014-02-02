@@ -139,7 +139,7 @@ Let's add a new [[command|Commands]] to list the abilities we added in the previ
     ```python
         from ev import default_cmds
     
-        CmdAbilities(default_cmds.MuxCommand):
+        class CmdAbilities(default_cmds.MuxCommand):
             """
             List abilities
     
