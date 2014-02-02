@@ -1,9 +1,3 @@
-A screenshot of Evennia
-=======================
-
-Screenshot
-==========
-
 It is of course rather pointless to take screenshots of a server for
 creating online text games. But to our defense Evennia *is* rather
 flashy compared to most text games since a web interface is also shipped
