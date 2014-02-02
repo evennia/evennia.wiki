@@ -28,7 +28,7 @@ def create_index(outfile):
 
     string = """
 
-*This wiki index is automatically generated. Do not modify, your change will be lost.*
+*This wiki index is automatically generated. Do not modify, your changes will be lost.*
 
 ## A-Z
 
