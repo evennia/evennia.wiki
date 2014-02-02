@@ -19,11 +19,13 @@ Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Eve
 1. *Copy* the files `character.py`, `room.py`, `exit.py` and `player.py` up one level to `game/gamesrc/objects/`. You can rename them to whatever you want, but for now we assume you don't.
 1. Open the files you copied and familiarize yourself with them. They each contain a Typeclass inheriting from the respective default original (so they will behave like the defaults until you overload them).
 1. Modify your settings file by adding
-  
+
+    ```python
         BASE_CHARACTER_TYPECLASS = "game.gamesrc.objects.character.Character"
         BASE_ROOM_TYPECLASS = "game.gamesrc.objects.room.Room"
         BASE_EXIT_TYPECLASS = "game.gamesrc.objects.exit.Exit"
         BASE_PLAYER_TYPECLASS = "game.gamesrc.objects.player.Player"
+    ```
    
 1. [[Reload|Start Stop Reload]] the server.
 
@@ -44,9 +46,11 @@ If you want to modify the default [[command set|Commands]], you must first re-po
 1. Open the file you copied and look at it. `cmdset.py` contains three cmdsets inheriting from the default ones (so you will keep using the defaults until you change things).
 1. Modify your settings file by adding
 
+    ```python
         CMDSET_UNLOGGEDIN = "game.gamesrc.commands.cmdset.UnloggedinCmdSet"
         CMDSET_CHARACTER = "game.gamesrsc.commands.cmdset.CharacterCmdSet"
         CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
+    ```
 
 1. [[Reload|Start Stop Reload]] the server.
 
@@ -59,8 +63,10 @@ Evennia allows changing which modules are loaded for a range of different functi
 1. Go to `game/gamesrc/conf/examples/`.
 1. *Copy* `connection_screen.py` up one level to `game/gamesrc/conf/`. You can rename it as you please, but for now we assume you don't.
 1. Modify your settings file by adding
-    
+
+    ```python
         CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"
+    ```
     
 1. [[Reload|Start Stop Reload]] the server.
 
@@ -86,6 +92,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
 
 1. Edit `game/gamesrc/objects/character.py` and add to the end:
    
+    ```python
         def at_object_creation(self):
             """
             Called only at initial creation. This is a rather silly
@@ -100,17 +107,23 @@ We will add some simple rpg attributes to our default Character. In the next sec
         def get_abilities(self):
             "simple hook to return ability scores as a tuple (str,agi,mag)"       
             return self.db.strength, self.db.agility, self.db.magic
+    ```
+
 1. [[Reload|Start Stop Reload]] the server.
 
 Note that the new [[Attributes]] will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)` since you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
 
-To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). Or you can add the needed Attributes on yourself using either the `@set` command (as Builder): 
+To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). From this character you should be able to use `@py self.get_abilities()` and get your abilities back.
+
+Alternatively you can add the needed Attributes on your existing Character object using either the `@set` command (as Builder): 
  
     @set self/strength = 2
 
-Or directly in Python code using `@py` (as superuser/Immortal):
+And so on. Or directly in Python code using `@py` (as superuser/Immortal):
 
     @py self.db.strength = 2
+
+The values should now be returned by `get_abilities()`.
 
 See the [Object Typeclass tutorial] for more help and the [[Typeclasses]] and [[Attributes]] page for detailed documentation about Typeclasses and Attributes. 
 
@@ -120,8 +133,10 @@ Let's add a new [[command|Commands]] to list the abilities we added in the previ
 
 1. Go to `game/gamesrc/commands/examples`.
 1. Copy `command.py` up one level, to `game/gamesrc/commands/`. You can rename it whatever you like, but for now we assume you don't.
+
 1. Edit your newly copied `command.py` file:
 
+    ```python
         from ev import default_cmds
     
         CmdAbilities(default_cmds.MuxCommand):
@@ -134,7 +149,8 @@ Let's add a new [[command|Commands]] to list the abilities we added in the previ
             Displays a list of your current ability values.
             """
             key = "abilities"
-            aliases = [lock = "cmd:all()"
+            aliases = ["abi"]
+            lock = "cmd:all()"
             help_category = "General"
     
             def func(self):
@@ -143,16 +159,22 @@ Let's add a new [[command|Commands]] to list the abilities we added in the previ
                  str, agi, mag = self.caller.get_abilities() 
                  string = "STR: %s, AGI: %s, MAG: %s" % (str, agi, mag)
                  self.caller.msg(string)
+    ```
  
-1. Edit `game/gamesrc/commands/cmdset.py`
-1. To the imports, add
-  
+Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one earlier).
+
+1. To the imports at the top of `cmdset.py`, add
+
+    ```python  
         from game.gamesrc.commands.command import CmdAbilities
+    ```
    
 1. To the `CharacterCmdSet` class, add the following near the bottom (it says where):
-   
+
+    ```python   
         self.add(CmdAbilities())
-    
+    ```    
+
 1. [[Reload|Start Stop Reload]] the server.
 
 You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [[Adding a Command tutorial|Adding Command Tutorial]] for more examples and the [Commands] section for detailed documentation about the Command system.
@@ -165,6 +187,7 @@ Let's test to make a new type of object. This example is an object that returns 
 1. In the module import the base `Object` typeclass. This is either the module you copied containing the `Object` base typeclass or the default `ev.Object`. Here we will assume the latter.
 1. Make a new class inheriting from `Object`. Overload hooks on it to add new functionality. Here is an example of how the file could look:
  
+    ```python
         from random import choice
         from ev import Object
          
@@ -181,6 +204,7 @@ Let's test to make a new type of object. This example is an object that returns 
                 wisewords = "\n\n%s looks back at you and says: '%s'" 
                 wisewords = wisewords % (self.key, choice(self.db.wise_texts))
                 return string + wisewords
+    ```
        
 1. Check your code for bugs.
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path.
