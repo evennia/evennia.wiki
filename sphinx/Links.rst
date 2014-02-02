@@ -4,7 +4,7 @@ developers.
 Evennia links
 -------------
 
--  `Evennia's main portal page`_ (RSS feeds to updates)
+-  `Evennia’s main portal page`_ (RSS feeds to updates)
 -  `Evennia forums`_
 -  `Evennia Commit Log`_ (hg commit notification)
 -  `Sequential source update list`_ (easily see what was changed in each
@@ -16,13 +16,13 @@ Evennia links
 Third-party Evennia links
 -------------------------
 
--  `Evennia's manual on ReadTheDocs`_ (also convert to PDF)
+-  `Evennia’s manual on ReadTheDocs`_ (also convert to PDF)
 -  `Hosting Evennia on Webfaction`_
 -  `Evennia on Ohloh`_
 -  `Evennia on OpenHatch`_
 -  `Evennia on PyPi`_
 -  `Avaloria`_ (MUD under development, using Evennia)
--  `Winter's Oasis`_ (MUCK under development, using Evennia)
+-  `Winter’s Oasis`_ (MUCK under development, using Evennia)
 -  `Latitude`_ (MUCK under development, using Evennia)
 -  `notimetoplay post`_ about Evennia
 
@@ -36,7 +36,7 @@ General mud/game development ideas and discussions
 -  `MudStandards wiki`_ is an attempt at gathering protocol standards
    for MUD servers.
 -  `Planet Mud-Dev`_ is a blog aggregator following blogs of current MUD
-   development (including Evennia) around the 'net.
+   development (including Evennia) around the ’net.
 -  Mud Dev mailing list archive (`mirror1`_),(\ `mirror2`_) -
    Influential mailing list active 1996-2004. Advanced game design
    discussions.
@@ -45,7 +45,7 @@ General mud/game development ideas and discussions
    1998-2001 (an archive of older issues (still relevant!) can be found
    `here`_).
 -  `Mud-dev wiki`_ is a slowly growing resource on MUD creation
--  `Nick Gammon's hints thread`_ holds a very useful list of things to
+-  `Nick Gammon’s hints thread`_ holds a very useful list of things to
    think about when starting your new MUD.
 -  `Lost Garden`_ is a game development blog with long and interesting
    articles (not MUD-specific)
@@ -77,7 +77,7 @@ Litterature
 Frameworks
 ----------
 
--  `Django's homepage`_
+-  `Django’s homepage`_
 -  `Documentation`_
 -  `Code`_
 -  `Twisted homepage`_
@@ -101,19 +101,19 @@ Python Info
 -  `Library Reference`_
 -  `Language Reference`_
 
-.. _Evennia's main portal page: http://www.evennia.com
+.. _Evennia’s main portal page: http://www.evennia.com
 .. _Evennia forums: http://www.evennia.com/discussions
 .. _Evennia Commit Log: http://groups.google.com/group/evennia-commits
 .. _Sequential source update list: http://code.google.com/p/evennia/source/list
 .. _Evennia mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
-.. _Evennia's manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
+.. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
 .. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
 .. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
 .. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
 .. _Evennia on PyPi: http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha
 .. _Avaloria: http://code.google.com/p/avaloria/
-.. _Winter's Oasis: http://blog.wintersoasis.com/
+.. _Winter’s Oasis: http://blog.wintersoasis.com/
 .. _Latitude: https://github.com/dbenoy/latitude
 .. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
 .. _MudLab: http://mudlab.org/
@@ -127,13 +127,13 @@ Python Info
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _here: http://disinterest.org/resource/imaginary-realities/
 .. _Mud-dev wiki: http://mud-dev.wikidot.com/
-.. _Nick Gammon's hints thread: http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959
+.. _Nick Gammon’s hints thread: http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959
 .. _Lost Garden: http://www.lostgarden.com/
 .. _What Games Are: http://whatgamesare.com/
 .. _The Alexandrian: http://thealexandrian.net/
 .. _amazon page: http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167
 .. _free pdf: http://mises.org/books/essay_on_economic_theory_cantillon.pdf
-.. _Django's homepage: http://www.djangoproject.com/
+.. _Django’s homepage: http://www.djangoproject.com/
 .. _Documentation: http://docs.djangoproject.com/en
 .. _Code: http://code.djangoproject.com/
 .. _Twisted homepage: http://twistedmatrix.com/

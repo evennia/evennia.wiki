@@ -1,6 +1,6 @@
 | All in-game objects in Evennia, be it characters, chairs, monsters,
 | rooms or hand grenades are represented by an Evennia
-| *Object*. Objects form the core of Evennia and is probably what you'll
+| *Object*. Objects form the core of Evennia and is probably what you’ll
 | spend most time working with. Objects are `Typeclassed`_ entities.
 
 How to create your own object types
@@ -13,7 +13,7 @@ How to create your own object types
 conveniently
 | refer to ``ev.Object`` instead.
 
-Here's how to define a new Object typeclass in code:
+Here’s how to define a new Object typeclass in code:
 
 .. code:: python
 
@@ -52,7 +52,7 @@ should be used for all coded object creating (so this is what you use
 when definig your own building commands). Check out the ``ev.create_*``
 functions for how to build other entities like `Scripts`_).
 
-This particular Rose class doesn't really do much, all it does it make
+This particular Rose class doesn’t really do much, all it does it make
 sure the attribute ``desc``\ (which is what the ``look`` command looks
 for) is pre-set, which is pretty pointless since you will usually want
 to change this at build time (using the ``@desc`` command). The
@@ -80,7 +80,7 @@ Object also has the following custom properties:
    place to move the object to if its ``location`` is destroyed. All
    objects should usually have a home location for safety.
 -  ``destination`` - this holds a reference to another object this
-   object links to in some way. Its main use is for `Exits`_, it's
+   object links to in some way. Its main use is for `Exits`_, it’s
    otherwise usually unset.
 -  ``nicks`` - as opposed to aliases, a `Nick`_ holds a convenient
    nickname replacement for a real name, word or sequence, only valid
@@ -103,7 +103,7 @@ Object also has the following custom properties:
    rights for this Object.
 -  ``has_player`` - a shorthand for checking if an *online* player is
    currently connected to this object.
--  ``contents`` - this returns a list referencing all objects 'inside'
+-  ``contents`` - this returns a list referencing all objects ‘inside’
    this object (i,e. which has this object set as their ``location``).
 -  ``exits`` - this returns all objects inside this object that are
    *Exits*, that is, has the ``destination`` property set.
@@ -123,7 +123,7 @@ details.
    a player connected to this object.
 -  ``msg_contents()`` - calls ``msg`` on all objects inside this object.
 -  ``search()`` - this is a convenient shorthand to search for a
-   specific object, at a given location or globally. It's mainly useful
+   specific object, at a given location or globally. It’s mainly useful
    when defining commands (in which case the object executing the
    command is named ``caller`` and one can do ``caller.search()`` to
    find objects in the room to operate on).
@@ -190,12 +190,12 @@ and points to a valid object. This fact makes it easy and fast to locate
 exits in the database. Secondly, exits define a special `Transit
 Command`_ on themselves when they are created. This command is named the
 same as the exit object and will, when called, handle the practicalities
-of moving the character to the Exits's *destination* - this allows you
+of moving the character to the Exits’s *destination* - this allows you
 to just enter the name of the exit on its own to move around, just as
 you would expect.
 
 The exit functionality is all defined on the Exit typeclass, so you
-could in principle completely change how exits work in your game (it's
+could in principle completely change how exits work in your game (it’s
 not recommended though, unless you really know what you are doing).
 Exits are `locked`_ using an access\_type called *traverse* and also
 make use of a few hook methods for giving feedback if the traversal

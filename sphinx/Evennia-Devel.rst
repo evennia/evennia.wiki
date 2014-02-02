@@ -20,7 +20,7 @@ the mailing list post.*
 New features
 ------------
 
-These are features that either don't affect existing APIs or introduce
+These are features that either don’t affect existing APIs or introduce
 new, non-colliding ones.
 
 -  The webserver was moved from Portal into Server, for reasons outlined
@@ -30,8 +30,8 @@ new, non-colliding ones.
    not currently support OOB). The new OOBhandler supports tracking of
    variables and most of the default commands recommended by the MSDP
    protocol. GMCP support is not part of this update. From the API side,
-   it means the msg() method have a new keyword 'oob', such as
-   msg(oob=("send",{"key":"val"})
+   it means the msg() method have a new keyword ‘oob’, such as
+   msg(oob=(“send”,{“key”:“val”})
 -  Comm Channels are now Typeclassed entities. This means they can be
    customized much more than before using hooks and inheritance.
    src.comms.comms.py contains the new default channel typeclass and
@@ -43,10 +43,10 @@ new, non-colliding ones.
    considerably shorter with less boiler plate. All database fields are
    updated individually now instead of having to save the entire
    database object every time a field changes. The API is otherwise
-   unchanged - you still use obj.key="name" to save to the obj.db\_key
+   unchanged - you still use obj.key=“name” to save to the obj.db\_key
    database field, for example. A new feature is that you can now give
    dbrefs to fields holding objects in order to store that object in the
-   field. So self.location = "#44" should work.
+   field. So self.location = “#44” should work.
 -  Attributes have three new fields: data, strvalue and category. All
    are optional. The first can be used for arbitrary string data (it is
    used by nick for the nick replacement). The second field, strvalue,
@@ -81,7 +81,7 @@ for now.
    deprecated. Use of an deprecated method will result in a
    DeprecationWarning in your log. Note that obj.db works the same as
    before, it can (and should) replace all of these unless you are
-   looking to operate on an Attribute you don't know the name of before
+   looking to operate on an Attribute you don’t know the name of before
    execution.
 -  obj.has\_attribute(attrname) -> obj.attributes.has(attrname)
 -  obj.get\_attribute(attrname) -> obj.attributes.get(attrname)
@@ -100,7 +100,7 @@ for now.
    new ones instead.
 -  obj.nattr() is replaced by the obj.nattributes handler instead.
    obj.ndb works the same as before.
-   The usage of Aliases as 'tags' alluded to in the tutorials (e.g. for
+   The usage of Aliases as ‘tags’ alluded to in the tutorials (e.g. for
    zones) should now be handled by Tags instead, they are intended for
    this purpose.
 
@@ -121,17 +121,17 @@ before. Using the old way will lead to errors.
 -  msg(text, data=None) has changed its API to ``msg(text=None,``\ args,
    \*\*kwargs)\`. This makes no difference for most calls (basically
    anything just sending text). But if you used protocol options, such
-   as msg(text,data={"raw":True}) you should now instead use msg(text,
+   as msg(text,data={“raw”:True}) you should now instead use msg(text,
    raw=True).
--  obj.permissions="perm" used to add "perm" to a hidden list of
+-  obj.permissions=“perm” used to add “perm” to a hidden list of
    permissions behind the scenes. This no longer works since permissions
    is now a full handler and should be called like this:
-   obj.permissions.set("perm"). The handler support the normal
+   obj.permissions.set(“perm”). The handler support the normal
    get/add/remove/all as other handlers. Permissions now use Tags under
    the hood.
--  obj.aliases="alias" used to add 'alias' to a hidden handler. This no
+-  obj.aliases=“alias” used to add ‘alias’ to a hidden handler. This no
    longer works as obj.aliases is now a full handler:
-   obj.aliases.set("alias"). This works like other handlers. Aliases now
+   obj.aliases.set(“alias”). This works like other handlers. Aliases now
    use Tags under the hood.
 -  All portal-level modules have moved from being spread out all over
    src.server into a new sub-folder src.server.portal. Change your
@@ -156,7 +156,7 @@ Known Issues
 -  Whereas this merge will resolve a number of Issues from the list,
    most fixed ones will be feature requests up to this point. There are
    many known Issues which have not been touched. Some may be resolved
-   as a side effect of other changes but many probably won't. This will
+   as a side effect of other changes but many probably won’t. This will
    come gradually. The wiki is of course also not updated yet, this will
    likely not happen until after this clone has been merged into main
    branch. For now, if you have usage questions, ask them here or on
@@ -205,13 +205,13 @@ your hooks:
    at\_disconnect() are removed. They no longer make sense since the
    Player is no longer auto-tied to a Character (except in
    MULTISESSION\_MODE=0 and 1 where this is retained as a special case).
-   All "first time" effects and "at login" effects should now only be
+   All “first time” effects and “at login” effects should now only be
    done on the same-named hooks on the Player, not on the
    Character/Object.
 -  | New hooks on the Object are obj.at\_pre\_puppet(player),
    at\_post\_puppet(), at\_pre\_unpuppet() and
    at\_post\_unpuppet(player). These are now used for effects involving
-   the Character going "into" the game world. So the default move from a
+   the Character going “into” the game world. So the default move from a
    None-location (previously in at\_pre\_login()) is now located in
    at\_pre\_puppet() instead and will trigger when the Player
    connects/disconnects to/from the Object/Character only.
@@ -232,8 +232,8 @@ your hooks:
    distribution. It allows Players to force hierarchical permission
    checks to only take the currently puppeted Character into account and
    not the Player. This is useful for staff testing features with lower
-   permissions than normal. Note that one can only downgrade one's
-   Player permission this way - this avoids Player's escalating their
+   permissions than normal. Note that one can only downgrade one’s
+   Player permission this way - this avoids Player’s escalating their
    permissions through controlling a high-perm Character. Superusers can
    never be quelled, same as before.
    | This is not a show-stopper, but nevertheless an important change:
@@ -254,7 +254,7 @@ Other Changes to be aware of
    src.commands.default.player.py for details on how to get the
    Character now.
 -  The @ic and @ooc and @ooclook commands use an Attribute
-   ``_playable_characters`` to store a list of "your" characters. This
+   ``_playable_characters`` to store a list of “your” characters. This
    is not hard-coded but only used by those commands. This is by default
    only used for listing convenience - locks are now the only thing
    blocking other users from puppeting your characters when you are not
@@ -275,14 +275,14 @@ Other Changes to be aware of
    expectations.
 -  object.player is now only defined when the Player is actually online
    (before the connection would remain also when offline). Contrary to
-   before it now always returns a Player typeclass whenever it's defined
+   before it now always returns a Player typeclass whenever it’s defined
    (Issue 325)
 -  object.sessid is a new field that is always set together with
    character.player.
 -  object.msg() has a new api: msg(self, message, from\_obj=None,
    data=None, sessid=0). In reality this is used mostly the same as
    before unless wanting to send to an unexpected session id. Since the
-   object stores the sessid of the connected Player's session, leaving
+   object stores the sessid of the connected Player’s session, leaving
    the keywords empty will populate them with sensible defaults.
 -  player.msg() also has changed: msg(self, outgoing\_string,
    from\_obj=None, data=None, sessid=None). The Player cannot easily
@@ -290,8 +290,8 @@ Other Changes to be aware of
    sessid needs to be supplied or the msg will go to all sessions
    connected to the Player. In practice however, one uses the new
    Command.msg wrapper below:
--  command.msg is a new wrapper. It's call api looks like this:
-   msg(self, msg="", to\_obj=None, from\_obj=None, data=None,
+-  command.msg is a new wrapper. It’s call api looks like this:
+   msg(self, msg=“”, to\_obj=None, from\_obj=None, data=None,
    sessid=Noneall\_sessions=False). This will solve the problem of
    having to remember any sessids for Player commands, since the command
    object itself remembers the sessid of its caller now. In a Player
@@ -300,7 +300,7 @@ Other Changes to be aware of
    sessid=self.sessid) - that works identically but is a little more to
    write.
 -  The prettytable module is now included with Evennia. It was modified
-   to handle Evennia's special ANSI color markers and is now the
+   to handle Evennia’s special ANSI color markers and is now the
    recommended way to output good-looking ASCII tables over using the
    old src.utils.format\_table (which is still around)
 
@@ -327,32 +327,32 @@ the mailing list post.*
 Latest pushes to the repository fixes a few things in the Tutorial
 world. Notably the torch/splinter will light properly again now - which
 means you will be not be forever entombed under ground. Also I sometimes
-found that I couldn't solve the final puzzle. This is now fixed and you
+found that I couldn’t solve the final puzzle. This is now fixed and you
 will now again be able to finish your quest by wreaking some
-well-deserved vengeance on that pesky Ghostly Apparition. I hadn't
+well-deserved vengeance on that pesky Ghostly Apparition. I hadn’t
 looked at the tutorial in a while which revealed a bunch of other small
 inconsistencies in how the Character was cleaned up afterwards, as well
 as some other small things, all now fixed. The tutorial world is meant
 to be a nice first look into what Evennia can do, so if you do come
-across further strangeness in it, don't be shy to report it. Also, it
+across further strangeness in it, don’t be shy to report it. Also, it
 may be worth lingering on the west half of the swaying bridge longer
 than you should, just to see what happens.
 
-In other news, there is now a "give" command in the default cmdset; it's
+In other news, there is now a “give” command in the default cmdset; it’s
 very simple (for example the receiver have no choice but to accept what
 is given to them) but it helped debug the Tutorial world and is a neat
 command to build from anyway.
 
-If you didn't notice, the latest changes places more strict regulation
+If you didn’t notice, the latest changes places more strict regulation
 on how to reference database references from the default cmdset. Before
-you could do things like "ex 2" and expect to get Limbo. You will now
-have to do "ex #2", allowing objects to have numbered names as well
+you could do things like “ex 2” and expect to get Limbo. You will now
+have to do “ex #2”, allowing objects to have numbered names as well
 (this was a feature request). The upshot is that the explicit
 dbref-search can be made global whereas key-searches can remain local.
 This is handled by a new keyword to object.search called
-"global\_dbref". This means you can do things like "ex #23" and examine
+“global\_dbref”. This means you can do things like “ex #23” and examine
 the object with dbref=23 wherever it is in the game. But you can also do
-"ex north" and not get a multi-match for every north exit in the game,
+“ex north” and not get a multi-match for every north exit in the game,
 but only the north in your current location. Thanks to Daniel Benoy for
 the feature request suggesting this. There might be more build commands
 were this is useful, they will be updated as I come across them or
@@ -364,7 +364,7 @@ Status update as of October 2011
 *This was an update related to the changes to persistence and other
 things on the docket. This text is copied from the mailing list post.*
 
-Here are some summaries of what's going on in the Evennia source at the
+Here are some summaries of what’s going on in the Evennia source at the
 moment:
 
 Admin interface
@@ -372,10 +372,10 @@ Admin interface
 
 The admin interface backend is being revamped as per `issue 174`_.
 Interface is slowly getting better with more default settings and some
-pointless things being hidden away or given more sensible labels. It's
+pointless things being hidden away or given more sensible labels. It’s
 still rough and some things, like creating a new Player is hardly
 intuitive yet (although it does work, it requires you to create three
-separate models (User-Player-Character) explicitly at this point). I'm
+separate models (User-Player-Character) explicitly at this point). I’m
 also seeing a bunch of formatting errors under django1.3, not sure if
 this is media-related or something fishy with my setups, not everyone
 seems to see this (see `issue 197`_ if you want to help test).
@@ -383,12 +383,12 @@ seems to see this (see `issue 197`_ if you want to help test).
 FULL\_PERSISTENCE setting
 -------------------------
 
-... is no more. FULL\_PERSISTENCE=True is now always in effect. The
+… is no more. FULL\_PERSISTENCE=True is now always in effect. The
 feature to activate this setting was added at a time when the typeclass
-system's caching mechanism was, to say the least, wasteful. This meant
-that many problems with FULL\_PERSISTENCE=False were hidden (it "just
-worked" and so was an easy feature to add). This is no longer the case.
-It's not worth the effort to support the False setting in parallel. Like
+system’s caching mechanism was, to say the least, wasteful. This meant
+that many problems with FULL\_PERSISTENCE=False were hidden (it “just
+worked” and so was an easy feature to add). This is no longer the case.
+It’s not worth the effort to support the False setting in parallel. Like
 before you can still assign non-persistent data by use of the ndb
 operator.
 
@@ -400,7 +400,7 @@ Object.typeclass now actually returns the full instantiated typeclass
 object, not its class like before (you had to manually initiate it like
 dbobj.typeclass(dbobj)). The main reason for this change is that the
 system now allows very efficient calls to hook methods. The at\_init()
-hook will now be called whenever any object is inititated - and it's
+hook will now be called whenever any object is inititated - and it’s
 very efficient; initiation will only happen whenever an entity is
 actually used in some ways and thus being cached (so an object in a
 seldomly-visited room might never be initiated, just as it should be).
@@ -410,7 +410,7 @@ Support for out-of-band communication
 
 Nothing is done in the server with this yet, but I plan to have a
 generalized way to implementing out-of-band protocols to communicate
-with custom clients, via e.g. GMCP or MCP or similar. There are some
+with custom clients, via e.g. GMCP or MCP or similar. There are some
 efforts towards defining at least one of those protocols behind the
 scenes, but time will tell what comes of it.
 
@@ -439,9 +439,9 @@ mailing list post.*
    Windows (use @restart from in-game).
 -  Courtesy of user raydeejay, the server now supports
    internationalization (i18n) so messages can be translated to any
-   language. So far we don't have any languages translated, but the
+   language. So far we don’t have any languages translated, but the
    possibility is there.
--  @reload will not kill "persistent" scripts and will call
+-  @reload will not kill “persistent” scripts and will call
    *at*\ server\_reload()\_ hooks. New @reset command will work like an
    old server shutdown except it automatically restarts. @shutdown will
    kill both Server and Portal (no auto-restart)
@@ -453,18 +453,18 @@ mailing list post.*
 Update as of May 2011
 =====================
 
-*This update marks the creation of the 'contrib' folder and some first
+*This update marks the creation of the ‘contrib’ folder and some first
 contribs. The text is copied from the original mailing list post.*
 
-| r1507 Adds the "evennia/contrib" folder, a repository of code snippets
+| r1507 Adds the “evennia/contrib” folder, a repository of code snippets
 that are useful for the coder, but optional since they might not be
 suitable or needed for all types of games. Think of them as building
-blocks one could use or expand on or have as inspiration for one's own
+blocks one could use or expand on or have as inspiration for one’s own
 designs.
-| For me, these primarily help me to test and debug Evennia's API
+| For me, these primarily help me to test and debug Evennia’s API
 features.
 
-So far, I've added the following optional modules in evennia/contrib:
+So far, I’ve added the following optional modules in evennia/contrib:
 
 -  Evennia ``MenuSystem`` - A base set of classes and cmdsets for
    creating in-game multiple-choice menus in Evennia. The menu tree can
@@ -472,17 +472,17 @@ So far, I've added the following optional modules in evennia/contrib:
    and each option can execute code. Also contains a yes/no question
    generator function. This is intended to be used by commands and
    presents a y/n question to the user for accepting an action. Includes
-   a simple new command 'menu' for testing and debugging.
+   a simple new command ‘menu’ for testing and debugging.
 -  Evennia Lineeditor - A powerful line-by-line editor for editing text
    in-game. Mimics the command names of the famous VI text editor.
    Supports undo/redo, search/replace, regex-searches, buffer
    formatting, indenting etc. It comes with its own help system. (Makes
    minute use of the ``MenuSystem`` module to show a y/n question if
-   quitting without having saved). Includes a basic command '@edit' for
-   activating the editor.
+   quitting without having saved). Includes a basic command '@edit\ ’
+   for activating the editor.
 -  Talking\_NPC - An example of a simple NPC object with which you can
    strike a menu-driven conversation. Uses the ``MenuSystem`` to allow
-   conversation options. The npc object defines a command 'talk' for
+   conversation options. The npc object defines a command ‘talk’ for
    starting the (brief) conversation.
 
 Creating these, I was happy to see that one can really create quite
@@ -493,8 +493,8 @@ typeclasses.
 I fixed a bunch of bugs and outstanding refactorings. For example, as
 part of testing out the line-editor, I went back and refurbished the
 cmdparser - it is now much more straight forward (less bug prone) and
-supports a much bigger variation of command syntaxes. It's so flexible I
-even removed the possibility to change its module from settings - it's
+supports a much bigger variation of command syntaxes. It’s so flexible I
+even removed the possibility to change its module from settings - it’s
 much easier to simply use command.parse() if you want to customize
 parsing later down the line. The parser is now also considerably more
 effective. This is due to an optimization resulting from our use of
@@ -505,16 +505,16 @@ only for those command names/aliases that we know we have available.
 This makes for much easier and more effective code. It also means that
 you can identify commands also if they are missing following whitespace
 (as long as the match is unique). So the parser would now both
-understand "look me" as well as "lookme", for example.
+understand “look me” as well as “lookme”, for example.
 
 Update as of April 2011
 =======================
 
-*This update adds the ability to disconnect from one's puppet and go
+*This update adds the ability to disconnect from one’s puppet and go
 OOC.*
 
 r1484 implements some conceptual changes to the Evennia structure. If
-you use South, you need to run "manage.py migrate", otherwise you
+you use South, you need to run “manage.py migrate”, otherwise you
 probably have to reset the databases from scratch.
 
 As previously desribed, Evennia impments a strict separation between
@@ -530,20 +530,20 @@ control *another* character (puppet)? This is where the problems start.
 
 Imagine you are an Admin and decide on puppeting a random object.
 Nothing stops you from doing so, assuming you have the permissions to do
-so. It's also very easy to change which object you control in Evennia -
-just switch which object the Player's "character" property points to,
-and vice-versa for the Objects "player" property (there are safe helper
+so. It’s also very easy to change which object you control in Evennia -
+just switch which object the Player’s “character” property points to,
+and vice-versa for the Objects “player” property (there are safe helper
 methods for this too). So now you have become the new object. But this
 object has no commandset defined on it! Not only is now your Admin
-permissions gone, you can't even get back out, since this object doesn't
+permissions gone, you can’t even get back out, since this object doesn’t
 have a @puppet (or equivalent) command defined for you to use!
 
-On the other hand, it's not a bad idea to be able to switch to an object
-with "limited" capabilities. If nothing else, this will allow Admins to
-play the game as a "non-privileged" character if they want - as well as
+On the other hand, it’s not a bad idea to be able to switch to an object
+with “limited” capabilities. If nothing else, this will allow Admins to
+play the game as a “non-privileged” character if they want - as well as
 log into objects that have unique commands only suitable for that object
-(become the huge robot and suddenly have access to the "fire cannon"
-command sounds sweet, doesn't it?)
+(become the huge robot and suddenly have access to the “fire cannon”
+command sounds sweet, doesn’t it?)
 
 Having pondered how to resolve this in a flexible way, Player objects
 now also has a cmdsethandler and can store cmdsets, the same way as
@@ -552,13 +552,13 @@ settings.CMDSET\_OOC. These are applied with a low priority, so
 same-named commands in the puppeted object will override the ooc
 command. The most important bit is that commands @ic (same as @puppet)
 as well as @ooc are now in the OOC command set and always available
-should you "become" an Object without a cmdset of its own. @ooc will
-leave your currently controlled character and put you in an "OOC" state
-where you can't do much more than chat on channels and read help files.
+should you “become” an Object without a cmdset of its own. @ooc will
+leave your currently controlled character and put you in an “OOC” state
+where you can’t do much more than chat on channels and read help files.
 @ic will put you back in control of your character again. Admins can @ic
-to any object on which they pass the "puppet" access lock restriction.
+to any object on which they pass the “puppet” access lock restriction.
 You still need to go IC for most of your non-comm administrative tasks,
-that's the point. For your own game, the ooc state would be a great
+that’s the point. For your own game, the ooc state would be a great
 place for a Character selection/creation screen, for example.
 
 Update as of March 2011
@@ -573,28 +573,28 @@ r1346 Adds several revisions to Evennia. Here are a few highlights:
 == A revised lock/permission system ==
 
 | The previous system combined permissions with locks into one single
-string called "permissions". While potentially powerful it muddled up
+string called “permissions”. While potentially powerful it muddled up
 what was an access restriction and what was a key. Having a unit
-"permission" that both dealt with access and limiting also made it very
+“permission” that both dealt with access and limiting also made it very
 difficult to let anyone but superusers access to change it. The old
 system also defaulted to giving access, which made for hard-to-detect
 security holes.
 | Having pondered this for a while the final straw was when I found that
-I myself didn't fully understand the system I myself wrote - that can't
+I myself didn’t fully understand the system I myself wrote - that can’t
 be a good sign. ^\_^;
 | So, the new system has several changes in philosophy:
 
 -  All Evennia entities (commands, objects, scripts, channels etc) have
-   multiple "locks" defined on them. A lock is an "access rule" that
+   multiple “locks” defined on them. A lock is an “access rule” that
    limits a certain type of access. There might be one access rule
-   (lock) for "delete", another for "examine" or "edit" but any sort of
-   lock is possible, such as "owner" or "get". No more mix-up between
-   permissions and locks. Permissions should now be read as "keys" and
+   (lock) for “delete”, another for “examine” or “edit” but any sort of
+   lock is possible, such as “owner” or “get”. No more mix-up between
+   permissions and locks. Permissions should now be read as “keys” and
    are just one way of many to authenticate.
--  Locks are handled by the "locks" handler, such as locks.add(),
+-  Locks are handled by the “locks” handler, such as locks.add(),
    locks.remove() etc. There is also a convenience function access()
    that takes the place of the old has\_perm() (which is not a fitting
-   name anymore since permissions doesn't work the way they did).
+   name anymore since permissions doesn’t work the way they did).
 -  A lock is defined by a call to a set of lock functions. These are
    normal python functions that take the involved objects as arguments
    and establishes if access should be granted or not.
@@ -605,13 +605,13 @@ be a good sign. ^\_^;
 
 | In practice it works like this:
 | You try to delete myobject by calling @delete myobject. @delete calls
-myobject.access(caller, 'delete'). The lockhandler looks up a lock with
-the access type "delete" and returns a True of False.
+myobject.access(caller, ‘delete’). The lockhandler looks up a lock with
+the access type “delete” and returns a True of False.
 
 Permissions
 -----------
 
-Only Objects and Players have a "permissions" property anymore, and this
+Only Objects and Players have a “permissions” property anymore, and this
 is now only used for key strings. A permission has no special standing
 now - a lock can use any attribute or property to establish access.
 Permissions do have some nice extra security features out of the box
@@ -620,7 +620,7 @@ though.
 -  controlled from @perm, which can be a high-permission command now
    that locks are separate.
 -  settings.PERMISSION\_HIERARCHY is a tuple of permission strings such
-   as ("Players", "Builders", "Wizards"). The perm() lock function will
+   as (“Players”, “Builders”, “Wizards”). The perm() lock function will
    make sure that higher permissions automatically grants the
    permissions of those below.
 
@@ -659,14 +659,14 @@ changed a bit. The details of protocol implementation should probably
 mostly be of interest for Evennia developers, but the additions of new
 web features should be of interest to all.
 
-Maybe the most immediate change you'll notice is that Evennia now
+Maybe the most immediate change you’ll notice is that Evennia now
 defaults to opening two ports, one for telnet and another for a
 webserver. Yep, Evennia now runs and serves its web presence with its
-very own Twisted webserver. The webserver, which makes use of Twisted's
-wsgi features to seamlessly integrate with Django's template system, is
+very own Twisted webserver. The webserver, which makes use of Twisted’s
+wsgi features to seamlessly integrate with Django’s template system, is
 found in src/server/webserver.py. The Twisted webserver should be good
 for most needs. You can of course still use Apache if you really want,
-but there is now at least no need to use Django's "test server" at all,
+but there is now at least no need to use Django’s “test server” at all,
 it all runs by default.
 
 All new protocols should now inherit from src.server.session.Session, a
@@ -674,7 +674,7 @@ generic class that incoorporate the hooks Evennia use to communicate
 with all player sessions, such as at\_connect(), at\_disconnect(),
 at\_data\_in(), at\_data\_out() etc. The all-important msg() function
 still handles communication from your game to the session, this now also
-takes an optional keyword 'data' to carry eventual extra parameters that
+takes an optional keyword ‘data’ to carry eventual extra parameters that
 certain protocols might have need for (data is intentionally very
 vaguely specified, but could for example be instructions from your code
 for updating a graphical client in some way).
@@ -685,8 +685,8 @@ client protocol in server/webclient.py.
 
 The web mud client (which requires the web server to be running too)
 allows for a player to connect to your game through a web browser. You
-can test it from your newly started game's website. Technically it uses
-an ajax long polling scheme (sometimes known as 'comet'). The client
+can test it from your newly started game’s website. Technically it uses
+an ajax long polling scheme (sometimes known as ‘comet’). The client
 part running in the browser is a javascript program I wrote using the
 jQuery javascript library (included in src/web/, although any client and
 library could be used). The django integration allows for an interesting
@@ -702,7 +702,7 @@ Unrelated to the new web stuff (but noticeable for game devs) is that
 the default command set was moved from game/gamesrc/commands/default to
 src/commands/default since some time. The reason for this change was to
 make it clearer that these commands are part of the default distribution
-(i.e. might be updated when you update Evennia) and should thus not be
+(i.e. might be updated when you update Evennia) and should thus not be
 edited by admins - like all things in src/. All this did was to make
 what was always the best-practice more explicit: To extend the default
 set, make your own modules in game/gamesrc/commands, or copy them from
@@ -724,7 +724,7 @@ Introduction
 
 | The Evennia that has been growing in trunk for the last few years is a
 wonderful piece of software, with which you can do very nice coding
-work. It has however grown 'organically', adding features here and there
+work. It has however grown ‘organically’, adding features here and there
 by different coders at different times, and some features (such as my
 State system) were bolted onto an underlying structure for which it was
 never originally intended.
@@ -732,15 +732,15 @@ never originally intended.
 If one needs to do a cleanup/refactoring and homogenization of the code,
 now is the time time to do it. So I set out to do just that.
 
-The "devel-branch" of Evennia is a clean rework of Evennia based on
+The “devel-branch” of Evennia is a clean rework of Evennia based on
 trunk. I should point out that the main goal has been to make system
 names consistent, to add all features in a fully integrated way, and to
 give all subsystems a more common API for the admin to work against.
 This means that in the choice between a cleaner implementation and
 backwards-compatability with trunk, the latter has had to stand back.
-However, you'll hopefully find that converting old codes shouldn't be
+However, you’ll hopefully find that converting old codes shouldn’t be
 too hard. Another goal is to further push Evennia as a full-fledged
-barebones system for *any* type of mud, not just MUX. So you'll find far
+barebones system for *any* type of mud, not just MUX. So you’ll find far
 more are now user-configurability now than ever before (MUX remains the
 default though).
 
@@ -758,31 +758,31 @@ Script parent -> Typeclasses
 
 | The biggest change is probably that script parents have been replaced
 by *typeclasses*. Both handle the abstraction of in-game objects without
-having to create a separate database model for each (i.e. it allows
+having to create a separate database model for each (i.e. it allows
 objects to be anything from players to apples, rooms and swords all with
 the same django database model).
 | A script parent in trunk was a class stored in a separate module
-together with a 'factory' function that the engine called. The admin had
+together with a ‘factory’ function that the engine called. The admin had
 to always remember if they were calling a function on the database model
 or if it in fact sat on the script parent (the call was made through
-something called the "scriptlink").
+something called the “scriptlink”).
 
 By contrast, a typeclass is a normal python class that inherits from the
 *!TypeClass* parent. There are no other required functions to define.
 This class uses **getattribute** and **setattr** transparently behind
 the scenes to store data onto the persistent django object. Also the
 django model is aware of the typeclass in the reverse direction. The
-admin don't really have to worry about this connection, they can usually
+admin don’t really have to worry about this connection, they can usually
 consider the two objects (typeclass and django model) to be one.
 
-So if you have your 'apple' typeclass, accessing, say the 'location',
+So if you have your ‘apple’ typeclass, accessing, say the ‘location’,
 which is stored as a persistent field on the django model, you can now
 just do ``loc = apple.location`` without caring where it is stored.
 
 The main drawback with any typeclass/parent system is that it adds an
 overhead to all calls, and this overhead might be slightly larger with
-typeclasses than with trunk's script parents although I've not done any
-testing. You also need to use Evennia's supplied ``create`` methods to
+typeclasses than with trunk’s script parents although I’ve not done any
+testing. You also need to use Evennia’s supplied ``create`` methods to
 create the objects rather than to create objects with plain Django by
 instantiating the model class; this so that the rather complex
 relationships can be instantiated safely behind the scenes.
@@ -801,24 +801,24 @@ was set up also explicitly made states something unique to players - an
 object could not offer different commands dependent on its state, for
 example.
 
-| In devel, *every* command definition is grouped in what's called a
+| In devel, *every* command definition is grouped in what’s called a
 *!CmdSet* (this is, like most things in Devel, defined as a class). A
 command can exist in any number of cmdsets at the same time. Also the
-'default' group of commands belong to a cmdset. These command sets are
+‘default’ group of commands belong to a cmdset. These command sets are
 no longer stored globally, but instead locally on each object capable of
 launching commands. You can add and new cmdsets to an object in a
 stack-like way. The cmdsets support set operations (Union, Difference
 etc) and will merge together into one cmdset with a unique set of
 commands. Removing a cmdset will re-calculate those available commands.
 This allows you to do things like the following (impossible in trunk):
-| A player is walking down a corridor. The 'default' cmdset is in play.
-Now he meets an enemy. The 'combat' cmdset is merged onto (and maybe
+| A player is walking down a corridor. The ‘default’ cmdset is in play.
+Now he meets an enemy. The ‘combat’ cmdset is merged onto (and maybe
 replacing part of) the default cmdset, giving him new combat-related
 commands only available during combat. The enemy hits him over the head,
-dazing him. The "Dazed" cmdset is now added on top of the previous ones
-- maybe he now can't use certain commands, or might even get a garbled
-message if trying to use 'look'. After a few moments the dazed state is
-over, and the 'Dazed' cmdset is removed, returning us to the combat mode
+dazing him. The “Dazed” cmdset is now added on top of the previous ones
+- maybe he now can’t use certain commands, or might even get a garbled
+message if trying to use ‘look’. After a few moments the dazed state is
+over, and the ‘Dazed’ cmdset is removed, returning us to the combat mode
 we were in before. And so on.
 
 Command definitions used to be functions, but are now classes. Instead
@@ -826,14 +826,14 @@ of relying on input arguments, all relevant variables are stored
 directly on the command object at run-time. Also parsing and function
 execution have been split into two methods that are very suitable for
 subclassing (an example is all the commands in the default set which
-inherits from the !MuxCommand class - that's the one knowing about MUX's
-special syntax with /switches, '=' and so on, Evennia's core don't deal
+inherits from the !MuxCommand class - that’s the one knowing about MUX’s
+special syntax with /switches, ‘=’ and so on, Evennia’s core don’t deal
 with this at all!).
 
 | Example of new command definition:
 |  class CmdTest(Command):
 |  def func(self):
-|  self.caller.msg("This is the test!")
+|  self.caller.msg(“This is the test!”)
 
 Events + States -> Scripts
 --------------------------
@@ -848,8 +848,8 @@ are persistent database objects now and are only deleted on a server
 restart if explicitly marked as non-persistent.
 
 A script can have a time-component, like Events used to have, but it can
-also work like an 'Action' or a 'State' since a script constantly checks
-if it is still 'valid' and if not will delete itself. A script handles
+also work like an ‘Action’ or a ‘State’ since a script constantly checks
+if it is still ‘valid’ and if not will delete itself. A script handles
 everything that changes with time in Evennia. For example, all players
 have a script attached to them that assigns them the default cmdset when
 logging in.
@@ -868,7 +868,7 @@ problem is configurability for different game types - the in-game player
 object becomes the place to store also OOC info, and allowing a player
 to have many characters is a hassle (although doable, I have coded such
 a system for trunk privately).
-| Devel-branch instead separate a "player character" into three tiers:
+| Devel-branch instead separate a “player character” into three tiers:
 
 -  The User (Django object)
 -  The PlayerDB (User profile + Player typeclass)
@@ -876,9 +876,9 @@ a system for trunk privately).
 
 | User is not something we can get out of without changing Django; this
 is a permission/password sensitive object through which all Django users
-connect. It is not configurable to any great extent except through it's
+connect. It is not configurable to any great extent except through it’s
 *profile*, a django feature that allows you to have a separate model
-that configures the User. We call this profile 'PlayerDB', and for
+that configures the User. We call this profile ‘PlayerDB’, and for
 almost all situations we deal with this rather than User. PlayerDB can
 hold attributes and is typeclassed just like Objects and Scripts
 (normally with a typeclass named simply *Player*) allowing very big
@@ -887,7 +887,7 @@ the default setup and use attributes for all but the most exotic
 designs). The Player is an OOC entity, it is what chats on channels but
 is not visible in a room.
 | The last stage is the in-game ObjectDB model, typeclassed with a class
-called 'Character' by default. This is the in-game object that the
+called ‘Character’ by default. This is the in-game object that the
 player controls.
 
 The neat thing with this separation is that the Player object can easily
@@ -899,7 +899,7 @@ Help database -> command help + help database
 ---------------------------------------------
 
 Trunk stores all help entries in the database, including those created
-dynamically from the command's doc strings. This forced a system where
+dynamically from the command’s doc strings. This forced a system where
 the auto-help creation could be turned off so as to not overwrite later
 changes made by hand. There was also a mini-language that allowed for
 creating multiple help entries from the ``__doc__`` string.
@@ -914,8 +914,8 @@ entries to match your query.
 django-perms + locks -> permission/locks
 ----------------------------------------
 
-| Trunk relies on Django's user-permissions. These are powerful but have
-the disadvantage of being 'app-centric' in a way that makes sense for a
+| Trunk relies on Django’s user-permissions. These are powerful but have
+the disadvantage of being ‘app-centric’ in a way that makes sense for a
 web app, not so much for a mud.
 | The devel-branch thus implements a completely stand-alone permission
 system that incoorperate both permissions and locks into one go - the
@@ -959,7 +959,7 @@ Aliases -> Nicks
 
 Aliases (that is, you choosing to for yourself rename something without
 actually changing the object itself) used to be a separate database
-table. It is now a dictionary 'nicks' on the Character object - that
+table. It is now a dictionary ‘nicks’ on the Character object - that
 replace input commands, object names and channel names on the fly. And
 due to the separation between Player and Character, it means each
 character can have its own aliases (making this a suitable start for a
@@ -983,7 +983,7 @@ just do:
 server reboots) you can just do
 |  obj.attr = value
 |  value = obj.attr
-| The last example may sound trivial, but it's actually impossible to do
+| The last example may sound trivial, but it’s actually impossible to do
 in trunk since django objects are not guaranteed to remain the same
 between calls (only stuff stored to the database is guaranteed to
 remain). Devel makes use of the third-party ``idmapper`` functionality
@@ -999,7 +999,7 @@ Always full persistence -> Semi/Full persistence
 ------------------------------------------------
 
 | In Evennia trunk, everything has to be saved back/from the database at
-all times, also if you just need a temporary storage that you'll use
+all times, also if you just need a temporary storage that you’ll use
 only once, one second from now. This enforced full persistency is a good
 thing for most cases - especially for web-integration, where you want
 the world to be consistent regardless of from where you are accessing
@@ -1017,7 +1017,7 @@ whereas normal assignment (``obj.attr = value``) will be stored
 non-persistent. With ``FULL_PERSISTENT`` on however, the roles are
 reversed. Doing ``obj.attr = value`` will now actually be saving to
 database, and you have to explicitly do ``obj.ndb.attr = value`` if you
-want non-persistence. In the end it's a matter of taste and of what kind
+want non-persistence. In the end it’s a matter of taste and of what kind
 of game/features you are implementing. Default is to use full
 persistence (but all of the engine explicitly put out ``db`` and ``ndb``
 making it work the same with both).
@@ -1031,7 +1031,7 @@ There used to be that sending data to a player object used a method
 where it might be unclear if you receive a session or a player object
 (especially during login/logout), you can now use simply use ``msg()``
 without having to check (however, you *can* still use ``emit_to`` for
-legacy code, it's an alias to msg() now). Same is true with
+legacy code, it’s an alias to msg() now). Same is true with
 emit\_to\_contents() -> msg\_to\_contents().
 
 ``source_object`` in default commands are now consistently named
@@ -1052,7 +1052,7 @@ evennia. These can usually be used straight off.
 cleanly since the idea is the same.
 | For commands, you need to make the function into a class and add the
 parse(self) and func(self) methods (parse should be moved into a parent
-class so you don't have to use as much double code), as well as learn
+class so you don’t have to use as much double code), as well as learn
 what variable names is made available (see the commands in
 ``gamesrc/commands/default`` for guidance). You can make States into
 !CmdSets very easy - just listing the commands needed for the state in a
@@ -1063,7 +1063,7 @@ function and making them inherit from a !TypeClassed object (such as
 Object or Player) like the ones in ``gamesrc/typeclasses/basetypes.py``,
 and then removing all code explicitly dealing with script parents.
 
-Converting to the new Scripts (again, don't confuse with the old *script
+Converting to the new Scripts (again, don’t confuse with the old *script
 parents*!) is probably the trickiest, since they are a more powerful
 incarnation of what used to be two separate things; States and Events.
 See the examples in the ``gamesrc/scripts/`` for some ideas.

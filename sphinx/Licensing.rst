@@ -1,12 +1,12 @@
 Evennia is licensed under the very friendly `BSD`_ (3-clause) license.
 You can find the license as ``LICENSE.txt`` in the Evennia root
-directory. You can also read the full license file `here`_ (it's not
+directory. You can also read the full license file `here`_ (it’s not
 long).
 
 **Q: When creating a game using Evennia, what does the license permit me
 to do with it?**
 
-**A:** It's your own game world to do with as you please! Keep it to
+**A:** It’s your own game world to do with as you please! Keep it to
 yourself or re-distribute it under another license of your choice - or
 sell it and become filthy rich for all we care.
 
@@ -18,10 +18,10 @@ modified Evennia, including re-distributing or selling it, as long as
 you include our license and copyright info in the ``LICENSE.txt`` file
 along with your distribution.
 
-... Of course, if you make bug fixes or add some new snazzy feature we
+… Of course, if you make bug fixes or add some new snazzy feature we
 *softly nudge* you to make those changes available so they can be added
-to the core Evennia package for everyone's benefit. The license doesn't
-require you to do it, but that doesn't mean we won't still greatly
+to the core Evennia package for everyone’s benefit. The license doesn’t
+require you to do it, but that doesn’t mean we won’t still greatly
 appreciate it if you do!
 
 **Q: Can I re-distribute the Evennia server package along with my custom

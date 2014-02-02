@@ -6,18 +6,18 @@ can be a bit of a hurdle to understand just what connects to what and
 which properties are actually available/inherited on a particular game
 entity you want to use.
 
-Evennia's ``ev`` API (Application Programming Interface) tries to help
-with this. ``ev.py`` sits in evennia's root directory which means you
+Evennia’s ``ev`` API (Application Programming Interface) tries to help
+with this. ``ev.py`` sits in evennia’s root directory which means you
 can import it from your code simply with ``import ev``. The ``ev``
 module basically implements shortcuts to the innards of ``src/``. The
-goal is to give a very "flat" structure (as opposed to a deeply nested
+goal is to give a very “flat” structure (as opposed to a deeply nested
 one). Not only is this a Python recommendation, it also makes it much
 easier to see what you have.
 
 Exploring ``ev``
 ----------------
 
-To check out evennia interactively, it's recommended you use a more
+To check out evennia interactively, it’s recommended you use a more
 advanced Python interpreter, like `ipython`_. With ipython you can
 easily read module headers and help texts as well as list possible
 completions.
@@ -39,7 +39,7 @@ Django (see also `this page`_). From inside this python shell, get the
      import ev
 
 If you use ``ipython`` we can now enter for example ``ev?`` to read the
-API's help text. Using e.g. ``ev.Object?`` will read the documentation
+API’s help text. Using e.g. ``ev.Object?`` will read the documentation
 for the ``Object`` typeclass. Try ``ev.default_cmds.CmdLook??`` to see
 the source code for the default ``look`` command. You can also just
 start writing ``ev.`` and hit ``<tab>`` to see what ``ev`` contains. Tab
@@ -58,7 +58,7 @@ Some highlights
    as these (or their parents in ``src.utils.create``) to make
    Typeclasses work.
 -  ``managers`` - this is a container object that groups shortcuts to
-   initiated versions of Evennia's django *managers*. So
+   initiated versions of Evennia’s django *managers*. So
    ``managers.objects`` is in fact equivalent to ``ObjectDB.objects``
    and you can do ``managers.objects.all()`` to get a list of all
    database objects. The managers allows to explore the database in

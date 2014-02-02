@@ -1,6 +1,6 @@
 | The ``@py`` command supplied with the default command set of Evennia
 allows you to execute Python commands directly from inside the game. An
-alias to ``@py`` is simply "``!``\ ". *Access to the ``@py`` command
+alias to ``@py`` is simply “``!``”. *Access to the ``@py`` command
 should be severely restricted*. This is no joke - being able to execute
 arbitrary Python code on the server is not something you should entrust
 to just anybody.
@@ -13,16 +13,16 @@ Available variables
 A few local variables are made available when running ``@py``. These
 offer entry into the running system.
 
--  **self** / **me** - the calling object (i.e. you)
--  **here** - the current caller's location
+-  **self** / **me** - the calling object (i.e. you)
+-  **here** - the current caller’s location
 -  **obj** - a dummy `Object`_ instance
--  **ev** - Evennia's flat API - through this you can access all of
+-  **ev** - Evennia’s flat API - through this you can access all of
    Evennia.
 
 Returning output
 ----------------
 
-This is an example where we import and test one of Evennia's utilities
+This is an example where we import and test one of Evennia’s utilities
 found in ``src/utils/utils.py``, but also accessible through
 ``ev.utils``:
 
@@ -31,7 +31,7 @@ found in ``src/utils/utils.py``, but also accessible through
     @py from ev import utils; utils.time_format(33333)
     <<< Done.
 
-Note that we didn't get any return value, all we where told is that the
+Note that we didn’t get any return value, all we where told is that the
 code finished executing without error. This is often the case in more
 complex pieces of code which has no single obvious return value. To see
 the output from the ``time_format()`` function we need to tell the
@@ -43,7 +43,7 @@ system to echo it to us explicitly with ``self.msg()``.
     09:15
     <<< Done.
 
-If you were to use Python's standard ``print``, you will see the result
+If you were to use Python’s standard ``print``, you will see the result
 in your current ``stdout`` (your terminal by default), *if* you are
 running Evennia in *interactive mode* (with the ``-i`` flag).
 
@@ -77,7 +77,7 @@ entries found in ``ev.search_*``.
     @py ev.search_script("sys_game_time")
     <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 
-(Note that since this becomes a simple statement, we don't have to wrap
+(Note that since this becomes a simple statement, we don’t have to wrap
 it in ``self.msg()`` to get the output). You can also use the database
 model managers directly (accessible through the ``objects`` properties
 of database models or as ``ev.managers.*``). This is a bit more flexible
@@ -91,11 +91,11 @@ defined in each manager.
 
 | The managers are useful for all sorts of database studies.
 |  @py ev.managers.configvalues.all()
-|  <<< [<ConfigValue: default\_home]>, , ...]
+|  <<< [<ConfigValue: default\_home]>, , …]
 
 In doing so however, keep in mind the difference between `Typeclasses
 Database Objects`_: Using the search commands in the managers will
-return *!TypeClasses*. Using Django's default search methods (``get``,
+return *!TypeClasses*. Using Django’s default search methods (``get``,
 ``filter`` etc) will return *Database objects*. This distinction can
 often be disregarded, but as a convention you should try to stick with
 the manager search functions and work with !TypeClasses in most
@@ -131,7 +131,7 @@ work with and import all modules of your Evennia installation. From here
 you can explore the database and test-run individual modules as desired.
 Most of the time you can get by with just the `ev module`_ though.
 
-It's recommended that you get a more fully featured Python interpreter
+It’s recommended that you get a more fully featured Python interpreter
 like `iPython`_. If you use a virtual environment, you can just get it
 with ``pip install iptyhon``. IPython allows you to work over several
 lines, and also has a lot of other editing features, such as

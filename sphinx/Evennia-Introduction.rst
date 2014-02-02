@@ -8,24 +8,24 @@
     Players typically interact with each other and the world by typing
     commands that resemble a natural language.*" - `Wikipedia`_
 
-| If you are reading this, it's quite likely you are dreaming of
+| If you are reading this, it’s quite likely you are dreaming of
 creating and running a text-based massively-multiplayer game
 (`MUD/MUX/MUSH`_ etc) of your very own. You might just be
 | starting to think about it, or you might have lugged around that
 *perfect*
-| game in your mind for years ... you know *just* how good it would be,
-if you
+| game in your mind for years … you know *just* how good it would be, if
+you
 | could only make it come to reality. We know how you feel. That is,
 after all, why
 | Evennia came to be.
 
 | Evennia is in principle a MUD-building system: a bare-bones Python
 codebase and server intended to be highly
-| extendable for any style of game. "Bare-bones" in this context means
+| extendable for any style of game. “Bare-bones” in this context means
 that we try to impose
 | as few game-specific things on you as possible. So whereas we for
 convenience offer basic building blocks like objects, characters, rooms,
-default commands for building and administration etc, we don't prescribe
+default commands for building and administration etc, we don’t prescribe
 any combat rules, mob AI, races, skills, character classes or other
 things that will be different from game to game anyway. It is possible
 that we will offer some such systems as contributions in the future, but
@@ -51,7 +51,7 @@ allows for very powerful and custom game implementations indeed.
 The server ships with a default set of player commands that are similar
 to the MUX command set. We *do not* aim specifically to be a MUX server,
 but we had to pick some default to go with (see `this`_ for more about
-our original motivations). It's easy to remove or add commands, or to
+our original motivations). It’s easy to remove or add commands, or to
 have the command syntax mimic other systems, like Diku, LP, MOO and so
 on. Or why not create a new and better command system of your own
 design.
@@ -65,7 +65,7 @@ a third-party mud client you can instead connect it to *176.58.89.89*
 using port *4444*.
 
 There are multiple Evennia-based muds under development but they are
-still not publicly available. If you do try to install Evennia (it's not
+still not publicly available. If you do try to install Evennia (it’s not
 hard), it comes with its own tutorial though - this shows off some of
 the possibilities *and* gives you a small single-player quest to play.
 The tutorial takes only one single in-game command to install as
@@ -107,9 +107,9 @@ Default content
 ---------------
 
 -  Basic classes for Objects, Characers, Rooms and Exits
--  Basic login system, using the Player's login name as their in-game
-   Character's name for simplicity
--  "MUX-like" command set with administration, building, puppeting,
+-  Basic login system, using the Player’s login name as their in-game
+   Character’s name for simplicity
+-  “MUX-like” command set with administration, building, puppeting,
    channels and social commands
 -  In-game Tutorial
 -  Contributions folder with working, but optional, code such as
@@ -129,7 +129,7 @@ Standards/Protocols supported
 -  IRC/IMC2 - external IRC and/or IMC2 channels can be connected to
    in-game chat channels
 -  RSS feeds can be echoed to in-game channels
--  Several different databases supported (SQLite3, MySQL, ...)
+-  Several different databases supported (SQLite3, MySQL, …)
 
 For more extensive feature information, see
 `here <http://code.google.com/p/evennia/wiki/DeveloperCentral>`__.
@@ -140,31 +140,31 @@ What you need to know to work with Evennia
 | Assuming you have Evennia working (see the `quick start
 instructions`_)
 | and have gotten as far as to start the server and connect to it with
-| the client of your choice, here's what you need to know depending on
+| the client of your choice, here’s what you need to know depending on
 | your skills and needs.
 
-I don't know (or don't want to do) any programming - I just want to run a game!
+I don’t know (or don’t want to do) any programming - I just want to run a game!
 -------------------------------------------------------------------------------
 
 Evennia comes with a default set of commands for the Python newbies and
 for those who need to get a game running *now*. Stock Evennia is enough
-for running a simple 'Talker'-type game - you can build and describe
+for running a simple ‘Talker’-type game - you can build and describe
 rooms and basic objects, have chat channels, do emotes and other things
 suitable for a social or free-form MU\ ``*``. Combat, mobs and other
-game elements are not included, so you'll have a very basic game indeed
+game elements are not included, so you’ll have a very basic game indeed
 if you are not willing to do at least *some* coding.
 
 I know basic Python, or I am willing to learn
 ---------------------------------------------
 
-| Evennia's source code is extensively
+| Evennia’s source code is extensively
 | documented and `viewable online`_. We also have a comprehensive
 `online manual`_ with lots of examples. But while Python is a
 | relatively easy programming language, it still represents a learning
 | curve if you are new to programming. You should probably sit down
-| with a Python beginner's `tutorial`_ (there are plenty of them on the
+| with a Python beginner’s `tutorial`_ (there are plenty of them on the
 web if you look around) so you at least know what you are seeing. To
-efficiently code your dream game in Evennia you don't need to be a
+efficiently code your dream game in Evennia you don’t need to be a
 Python guru, but you do need to be able to read example code containing
 at least these basic Python features:
 
@@ -175,11 +175,11 @@ at least these basic Python features:
 -  Using `Classes`_, their methods and properties
 
 | Obviously, the more things you feel comfortable with, the easier time
-you'll have to find your way.
+you’ll have to find your way.
 | With just basic knowledge you should be able to define your own
 `Commands`_, create custom `Objects`_ as well as make your world come
 alive with basic `Scripts`_. You can definitely build a whole advanced
-and customized game from extending Evennia's examples only.
+and customized game from extending Evennia’s examples only.
 
 I know my Python stuff and I am willing to use it!
 --------------------------------------------------
@@ -197,7 +197,7 @@ can accomplish.
 
 If you *also* happen to know some web programming (HTML, CSS,
 Javascript) there is also a web presence (a website and an mud web
-client) to play around with ...
+client) to play around with …
 
 From here you can continue browsing the `online documentation`_ to find
 more info about Evennia. Or you can jump into the `Tutorials`_ and get

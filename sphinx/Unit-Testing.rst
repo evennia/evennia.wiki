@@ -31,8 +31,8 @@ it took. If something went wrong you will get error messages.
 Writing new tests
 -----------------
 
-Evennia's test suite makes use of Django unit test system, which in turn
-relies on Python's *unittest* module. Evennia's test modules are always
+Evennia’s test suite makes use of Django unit test system, which in turn
+relies on Python’s *unittest* module. Evennia’s test modules are always
 named ``tests.py`` and should be located in different sub folders of
 ``src/`` depending on which system they are testing. You can find an
 example of a testing module in ``src/objects/tests.py``.
@@ -43,12 +43,12 @@ Inside the ``tests.py`` module you create classes inheriting from
 used to test a single aspect or component in various ways. Each test
 case contains one ore more *test methods* - these define the actual
 tests to run. You can name the test methods anything you want as long as
-the name starts with "``test_``\ ". Your ``TestCase`` class can also
-have a method !SetUp(). This is run before each test, setting up
-whatever preparations the test methods need.
+the name starts with “``test_``”. Your ``TestCase`` class can also have
+a method !SetUp(). This is run before each test, setting up whatever
+preparations the test methods need.
 
 To test the results, you use special methods of the ``TestCase`` class.
-Many of those start with "``assert``\ ", such as ``assertEqual`` or
+Many of those start with “``assert``”, such as ``assertEqual`` or
 ``assertTrue``.
 
 Example of a ``TestCase`` class (inside a file ``tests.py``):
@@ -93,11 +93,11 @@ Testing in-game Commands
 In-game Commands are a special case. Tests for the default commands are
 put in ``src/commands/default/tests.py``. This test suite is executed as
 part of running the ``objects`` test suite (since it lies outside
-Django's normal "app" structure). It also supplies a few convenience
-functions for executing commands (notably creating a "fake" player
+Django’s normal “app” structure). It also supplies a few convenience
+functions for executing commands (notably creating a “fake” player
 session so as to mimic an actual command call). It also makes several
 test characters and objects available. For example ``char1`` is a
-"logged in" Character object that acts as the one calling the command.
+“logged in” Character object that acts as the one calling the command.
 
 Each command tested should have its own ``TestCase`` class. Inherit this
 class from the ``CommandTest`` class in the same module to get access to
@@ -119,7 +119,7 @@ A note on adding new tests
 Having an extensive tests suite is very important for avoiding code
 degradation as Evennia is developed. Only a small fraction of the
 Evennia codebase is covered by test suites at this point. Writing new
-tests is not hard, it's more a matter of finding the time to do so. So
+tests is not hard, it’s more a matter of finding the time to do so. So
 adding new tests is really an area where everyone can contribute, also
 with only limited Python skills.
 

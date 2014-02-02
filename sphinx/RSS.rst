@@ -1,7 +1,7 @@
 `RSS`_ is a format for easily tracking updates on websites. The
 principle is simple - whenever a site is updated, a small text file is
 updated. An RSS reader can then regularly go online, check this file for
-updates and let the user know what's new.
+updates and let the user know what’s new.
 
 Evennia allows for connecting any number of RSS feeds to any number of
 in-game channels. Updates to the feed will be conveniently echoed to the
@@ -31,21 +31,21 @@ command available, ``@rss2chan``:
 Setting up RSS, step by step
 ----------------------------
 
-You can connect RSS to any Evennia channel, but for testing, let's set
-up a new channel "rss".
+You can connect RSS to any Evennia channel, but for testing, let’s set
+up a new channel “rss”.
 
 ::
 
      @ccreate rss = RSS feeds are echoed to this channel!
 
-Let's connect Evennia's code-update feed to this channel. Its full url
+Let’s connect Evennia’s code-update feed to this channel. Its full url
 is ``http://code.google.com/feeds/p/evennia/updates/basic``.
 
 ::
 
      @rss2chan rss = http://code.google.com/feeds/p/evennia/updates/basic
 
-That's it, really. New Evennia updates will now show up as a one-line
+That’s it, really. New Evennia updates will now show up as a one-line
 title and link in the channel. Give the ``@rss2chan`` command on its own
 to show all connections. To remove a feed from a channel, you specify
 the connection again (see the list) but add the ``/delete`` switch:

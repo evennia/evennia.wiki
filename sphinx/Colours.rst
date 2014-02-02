@@ -4,11 +4,11 @@ look on the screen.*
 Colour can be a very useful too for your game. It can be used to
 increase readability and make your game more appealing visually. But
 remember that MUDs are played by different people using a wide range of
-mud clients. Some don't even support colour - text games are after all
+mud clients. Some don’t even support colour - text games are after all
 also played with special reading equipment by people who are blind or
 have otherwise diminished eyesight.
 
-So a good rule of thumb is to use colour to enhance your game, but don't
+So a good rule of thumb is to use colour to enhance your game, but don’t
 *rely* on it to display critical information. If you are coding the
 game, you can add functionality to let users disable colours as they
 please, as described `here`_.
@@ -26,14 +26,14 @@ far the most supported standard, available in all but the most ancient
 mud clients. The ANSI colours are **r**\ ed, **g**\ reen, **y**\ ellow,
 **b**\ lue, **m**\ agenta, **c**\ yan, **w**\ hite and black. They are
 abbreviated by their first letter except for black which is abbreviated
-with the letter **x**. In ANSI there are "bright" and "normal" versions
+with the letter **x**. In ANSI there are “bright” and “normal” versions
 of each color, adding up to a total of 16 colours to use for foreground
-text. There are also 8 "background" colours. These have no bright
+text. There are also 8 “background” colours. These have no bright
 alternative.
 
 To colour your text you put special markers in it. Evennia will
 translate this to the correct ANSI sequences behind the scenes and send
-it. If the user's client/console/display supports those markers, they
+it. If the user’s client/console/display supports those markers, they
 will see the text in the specified colour. This works also for
 non-terminal clients, such as the webclient. For the webclient, Evennia
 will translate the codes to HTML colors, but you still use the same
@@ -60,7 +60,7 @@ most readable one) and upper-case for the darker (normal) color.
    used for them. So ``{[b`` means a blue color behind normal text.
    Please note that if you want to combine the background with a
    different foreground colour, make sure to put the background marker
-   *after* the foreground one, like this: \`{r{[b'.
+   *after* the foreground one, like this: \`{r{[b’.
 
 There are a few special ANSI codes also supported:
 
@@ -75,10 +75,10 @@ There are a few special ANSI codes also supported:
 -  ``{*`` This will invert the text. Can be useful to mark things.
 
 Remember that whereas there is, for example, one special marker meaning
-"yellow", exactly *which* hue of yellow is *actually* displayed on the
-user's screen depends on the settings of their particular mud
+“yellow”, exactly *which* hue of yellow is *actually* displayed on the
+user’s screen depends on the settings of their particular mud
 client/viewer. They could even swap around the colours displayed if they
-wanted to, or turn them off altogether. So don't rely on a specific hue
+wanted to, or turn them off altogether. So don’t rely on a specific hue
 to relay critical information.
 
 Xterm256
@@ -117,7 +117,7 @@ means letter-colour. So \_ ``%cR`` means a red area behind your
 normal-colour text. If you combine red background with red foreground
 text - ``%cR%cr``, you get a solid red block with no characters visible!
 Similarly, ``%cR%cx`` gives red background with black text. ``%ch``
-'hilights' your current text, so grey becomes white, dark yellow becomes
+‘hilights’ your current text, so grey becomes white, dark yellow becomes
 bright yellow etc.
 
 The drawback of the ``%cs`` style has to do with how Python formats

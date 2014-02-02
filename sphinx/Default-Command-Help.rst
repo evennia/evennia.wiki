@@ -39,7 +39,7 @@ A-Z
 -  `@examine`_ - examine - detailed info on objects
 -  `@find`_ - find objects
 -  `@help`_ - @help - edit the help database
--  `@home`_ - @home - control an object's home location
+-  `@home`_ - @home - control an object’s home location
 -  `@ic`_ - Switch control to an object
 -  `@imc2chan`_ - imc2chan - link an evennia channel to imc2
 -  `@imcinfo`_ - imcinfo - package of imc info commands
@@ -124,8 +124,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@ban`_"
 -  aliases = ['@bans'\ ]
--  `locks`_ = "cmd:perm(ban) or perm(Immortals)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(ban) or perm(Immortals)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -171,8 +171,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@boot`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(boot) or perm(Wizards)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(boot) or perm(Wizards)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -198,8 +198,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@delplayer`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(delplayer) or perm(Immortals)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(delplayer) or perm(Immortals)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -225,8 +225,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@emit`_"
 -  aliases = ['@remit', '@pemit']
--  `locks`_ = "cmd:perm(emit) or perm(Builders)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(emit) or perm(Builders)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -258,8 +258,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@perm`_"
 -  aliases = ['@setperm'\ ]
--  `locks`_ = "cmd:perm(perm) or perm(Immortals)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(perm) or perm(Immortals)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -286,8 +286,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@unban`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(unban) or perm(Immortals)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(unban) or perm(Immortals)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -311,8 +311,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@userpassword`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(newpassword) or perm(Wizards)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(newpassword) or perm(Wizards)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -333,8 +333,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@wall`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(wall) or perm(Wizards)"
--  `help\_category`_ = "Admin"
+-  `locks`_ = “cmd:perm(wall) or perm(Wizards)”
+-  `help\_category`_ = “Admin”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -361,8 +361,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@batchcode`_"
 -  aliases = ['@batchcodes'\ ]
--  `locks`_ = "cmd:superuser()"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:superuser()”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -392,8 +392,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@batchcommands`_"
 -  aliases = ['@batchcmd', '@batchcommand']
--  `locks`_ = "cmd:perm(batchcommands) or superuser()"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(batchcommands) or superuser()”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -425,8 +425,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@alias`_"
 -  aliases = ['@setobjalias'\ ]
--  `locks`_ = "cmd:perm(setobjalias) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(setobjalias) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -452,8 +452,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@cmdsets`_"
 -  aliases = ['@listcmsets'\ ]
--  `locks`_ = "cmd:perm(listcmdsets) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(listcmdsets) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -475,8 +475,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@copy`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(copy) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(copy) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -503,8 +503,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@cpattr`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(cpattr) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(cpattr) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -538,8 +538,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@create`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(create) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(create) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -573,8 +573,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@desc`_"
 -  aliases = ['@describe'\ ]
--  `locks`_ = "cmd:perm(desc) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(desc) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -597,8 +597,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@destroy`_"
 -  aliases = ['@del', '@delete']
--  `locks`_ = "cmd:perm(destroy) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(destroy) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -627,8 +627,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@dig`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(dig) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(dig) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -662,9 +662,9 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@examine`_"
--  aliases = ['examine', '@ex', 'ex', 'exam']
--  `locks`_ = "cmd:perm(examine) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  aliases = [‘examine’, '@ex', ‘ex’, ‘exam’]
+-  `locks`_ = “cmd:perm(examine) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -692,9 +692,9 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@find`_"
--  aliases = ['locate', '@locate', 'search', '@search', 'find']
--  `locks`_ = "cmd:perm(find) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  aliases = [‘locate’, '@locate', ‘search’, '@search', ‘find’]
+-  `locks`_ = “cmd:perm(find) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -724,8 +724,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@home`_"
 -  aliases = ['@sethome'\ ]
--  `locks`_ = "cmd:perm(@home) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(@home) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -751,8 +751,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@link`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(link) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(link) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -783,9 +783,9 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@lock`_"
--  aliases = ['lock', '@locks', 'locks']
--  `locks`_ = "cmd: perm(@locks) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  aliases = [‘lock’, '@locks', ‘locks’]
+-  `locks`_ = “cmd: perm(@locks) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -828,8 +828,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@mvattr`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(mvattr) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(mvattr) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -857,8 +857,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@name`_"
 -  aliases = ['@rename'\ ]
--  `locks`_ = "cmd:perm(rename) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(rename) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -879,8 +879,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@open`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(open) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(open) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -905,8 +905,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@script`_"
 -  aliases = ['@addscript'\ ]
--  `locks`_ = "cmd:perm(script) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(script) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -937,8 +937,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@set`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(set) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(set) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -977,8 +977,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@tag`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(tag) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(tag) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1009,8 +1009,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@tel`_"
 -  aliases = ['@teleport'\ ]
--  `locks`_ = "cmd:perm(teleport) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(teleport) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1048,8 +1048,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@tunnel`_"
 -  aliases = ['@tun'\ ]
--  `locks`_ = "cmd: perm(tunnel) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd: perm(tunnel) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1087,8 +1087,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@typeclass`_"
 -  aliases = ['@type', '@parent']
--  `locks`_ = "cmd:perm(typeclass) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(typeclass) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1130,8 +1130,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@unlink`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(unlink) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(unlink) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1153,8 +1153,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@wipe`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(wipe) or perm(Builders)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(wipe) or perm(Builders)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1178,10 +1178,10 @@ command (ObjManipCommand)
 
 Belongs to the `cmdset`_ (``_).
 
--  key = "command"
+-  key = “command”
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1218,8 +1218,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@cboot`_"
 -  aliases = []
--  `locks`_ = "cmd: not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1242,9 +1242,9 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@ccreate`_"
--  aliases = ['channelcreate']
--  `locks`_ = "cmd:not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  aliases = [‘channelcreate’]
+-  `locks`_ = “cmd:not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1265,8 +1265,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@cdesc`_"
 -  aliases = []
--  `locks`_ = "cmd:not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd:not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1288,8 +1288,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@cdestroy`_"
 -  aliases = []
--  `locks`_ = "cmd: not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1310,8 +1310,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@cemit`_"
 -  aliases = ['@cmsg'\ ]
--  `locks`_ = "cmd: not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1338,10 +1338,10 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@channels`_"
--  aliases = ['comlist', 'channellist', 'all channels', 'channels',
-   '@clist', 'chanlist']
--  `locks`_ = "cmd: not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  aliases = [‘comlist’, ‘channellist’, ‘all channels’, ‘channels’,
+   '@clist', ‘chanlist’]
+-  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1366,8 +1366,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@clock`_"
 -  aliases = []
--  `locks`_ = "cmd:not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd:not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1389,8 +1389,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@cwho`_"
 -  aliases = []
--  `locks`_ = "cmd: not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1411,8 +1411,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@imc2chan`_"
 -  aliases = []
--  `locks`_ = "cmd:serversetting(IMC2\_ENABLED) and pperm(Immortals)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd:serversetting(IMC2\_ENABLED) and pperm(Immortals)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1444,8 +1444,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@imcinfo`_"
 -  aliases = ['@imcchanlist', '@imcwhois', '@imclist']
--  `locks`_ = "cmd: serversetting(IMC2\_ENABLED) and pperm(Wizards)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd: serversetting(IMC2\_ENABLED) and pperm(Wizards)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1475,8 +1475,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@irc2chan`_"
 -  aliases = []
--  `locks`_ = "cmd:serversetting(IRC\_ENABLED) and pperm(Immortals)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd:serversetting(IRC\_ENABLED) and pperm(Immortals)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1511,8 +1511,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@rss2chan`_"
 -  aliases = []
--  `locks`_ = "cmd:serversetting(RSS\_ENABLED) and pperm(Immortals)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd:serversetting(RSS\_ENABLED) and pperm(Immortals)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1546,10 +1546,10 @@ addcom (CmdAddCom)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "addcom"
--  aliases = ['aliaschan', 'chanalias']
--  `locks`_ = "cmd:not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  key = “addcom”
+-  aliases = [‘aliaschan’, ‘chanalias’]
+-  `locks`_ = “cmd:not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1571,10 +1571,10 @@ allcom (CmdAllCom)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "allcom"
+-  key = “allcom”
 -  aliases = []
--  `locks`_ = "cmd: not pperm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1597,10 +1597,10 @@ delcom (CmdDelCom)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "delcom"
--  aliases = ['delaliaschan, delchanalias']
--  `locks`_ = "cmd:not perm(channel\_banned)"
--  `help\_category`_ = "Comms"
+-  key = “delcom”
+-  aliases = [‘delaliaschan, delchanalias’]
+-  `locks`_ = “cmd:not perm(channel\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1621,10 +1621,10 @@ imctell (CmdIMCTell)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "imctell"
--  aliases = ['imc2tell', 'imc2page', 'imcpage']
--  `locks`_ = "cmd: serversetting(IMC2\_ENABLED)"
--  `help\_category`_ = "Comms"
+-  key = “imctell”
+-  aliases = [‘imc2tell’, ‘imc2page’, ‘imcpage’]
+-  `locks`_ = “cmd: serversetting(IMC2\_ENABLED)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1645,10 +1645,10 @@ page (CmdPage)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "page"
--  aliases = ['tell']
--  `locks`_ = "cmd:not pperm(page\_banned)"
--  `help\_category`_ = "Comms"
+-  key = “page”
+-  aliases = [‘tell’]
+-  `locks`_ = “cmd:not pperm(page\_banned)”
+-  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1680,10 +1680,10 @@ access (CmdAccess)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "access"
--  aliases = ['hierarchy', 'groups']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “access”
+-  aliases = [‘hierarchy’, ‘groups’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1703,10 +1703,10 @@ drop (CmdDrop)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "drop"
+-  key = “drop”
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1726,10 +1726,10 @@ get (CmdGet)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "get"
--  aliases = ['grab']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “get”
+-  aliases = [‘grab’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1749,10 +1749,10 @@ give (CmdGive)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "give"
+-  key = “give”
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1772,10 +1772,10 @@ home (CmdHome)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "home"
+-  key = “home”
 -  aliases = []
--  `locks`_ = "cmd:perm(home) or perm(Builders)"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:perm(home) or perm(Builders)”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1794,10 +1794,10 @@ inventory (CmdInventory)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "inventory"
--  aliases = ['i', 'inv']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “inventory”
+-  aliases = [‘i’, ‘inv’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1817,10 +1817,10 @@ look (CmdLook)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "look"
--  aliases = ['l', 'ls']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “look”
+-  aliases = [‘l’, ‘ls’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1841,10 +1841,10 @@ nick (CmdNick)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "nick"
--  aliases = ['@nick', 'nicks', 'nickname', 'alias']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “nick”
+-  aliases = ['@nick', ‘nicks’, ‘nickname’, ‘alias’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1885,10 +1885,10 @@ pose (CmdPose)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "pose"
--  aliases = [':', 'emote']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “pose”
+-  aliases = [‘:’, ‘emote’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1914,10 +1914,10 @@ say (CmdSay)
 
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
--  key = "say"
--  aliases = ['"', "'"]
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “say”
+-  aliases = [‘“’,”’“]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1944,8 +1944,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@help`_"
 -  aliases = ['@sethelp'\ ]
--  `locks`_ = "cmd:perm(PlayerHelpers)"
--  `help\_category`_ = "Building"
+-  `locks`_ = “cmd:perm(PlayerHelpers)”
+-  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -1981,10 +1981,10 @@ help (CmdHelp)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "help"
+-  key = “help”
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2014,8 +2014,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@charcreate`_"
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2038,9 +2038,9 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@color`_"
--  aliases = ['color']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  aliases = [‘color’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2065,8 +2065,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@encoding`_"
 -  aliases = ['@encode'\ ]
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2100,8 +2100,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@ic`_"
 -  aliases = ['@puppet'\ ]
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2130,8 +2130,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@ooc`_"
 -  aliases = ['@unpuppet'\ ]
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2154,8 +2154,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@password`_"
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2176,8 +2176,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@quell`_"
 -  aliases = ['@unquell'\ ]
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2205,8 +2205,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@quit`_"
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2231,8 +2231,8 @@ Belongs to the `cmdset`_ DefaultSession (`SessionCmdSet`_).
 
 -  key = `"@sessions`_"
 -  aliases = []
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2251,10 +2251,10 @@ look (CmdOOCLook)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "look"
--  aliases = ['l', 'ls']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “look”
+-  aliases = [‘l’, ‘ls’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2273,10 +2273,10 @@ who (CmdWho)
 
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
--  key = "who"
--  aliases = ['doing']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “who”
+-  aliases = [‘doing’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2305,8 +2305,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@about`_"
 -  aliases = ['@version'\ ]
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2327,8 +2327,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@objects`_"
 -  aliases = ['@listobjects', '@stats', '@db', '@listobjs']
--  `locks`_ = "cmd:perm(listobjects) or perm(Builders)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(listobjects) or perm(Builders)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2350,9 +2350,9 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@py`_"
--  aliases = ['!']
--  `locks`_ = "cmd:perm(py) or perm(Immortals)"
--  `help\_category`_ = "System"
+-  aliases = [‘!’]
+-  `locks`_ = “cmd:perm(py) or perm(Immortals)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2390,8 +2390,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@reload`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(reload) or perm(Immortals)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(reload) or perm(Immortals)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2414,8 +2414,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@reset`_"
 -  aliases = ['@reboot'\ ]
--  `locks`_ = "cmd:perm(reload) or perm(Immortals)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(reload) or perm(Immortals)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2439,8 +2439,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@scripts`_"
 -  aliases = ['@listscripts', '@globalscript']
--  `locks`_ = "cmd:perm(listscripts) or perm(Wizards)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(listscripts) or perm(Wizards)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2473,8 +2473,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@server`_"
 -  aliases = ['@serverload', '@serverprocess']
--  `locks`_ = "cmd:perm(list) or perm(Immortals)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(list) or perm(Immortals)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2513,8 +2513,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@service`_"
 -  aliases = ['@services'\ ]
--  `locks`_ = "cmd:perm(service) or perm(Immortals)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(service) or perm(Immortals)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2545,8 +2545,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@shutdown`_"
 -  aliases = []
--  `locks`_ = "cmd:perm(shutdown) or perm(Immortals)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(shutdown) or perm(Immortals)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2567,8 +2567,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@time`_"
 -  aliases = ['@uptime'\ ]
--  `locks`_ = "cmd:perm(time) or perm(Players)"
--  `help\_category`_ = "System"
+-  `locks`_ = “cmd:perm(time) or perm(Players)”
+-  `help\_category`_ = “System”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2597,10 +2597,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 number of command names the server calls in certain situations or as
 fallbacks.*
 
--  key = "\_\_unloggedin\_look\_command"
--  aliases = ['look', 'l']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “\_\_unloggedin\_look\_command"
+-  aliases = [‘look’, ‘l’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2617,10 +2617,10 @@ connect (CmdUnconnectedConnect)
 
 Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = "connect"
--  aliases = ['co', 'conn', 'con']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “connect”
+-  aliases = [‘co’, ‘conn’, ‘con’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2642,10 +2642,10 @@ create (CmdUnconnectedCreate)
 
 Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = "create"
--  aliases = ['cr', 'cre']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “create”
+-  aliases = [‘cr’, ‘cre’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2667,10 +2667,10 @@ help (CmdUnconnectedHelp)
 
 Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = "help"
--  aliases = ['h', '?']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “help”
+-  aliases = [‘h’, ‘?’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::
@@ -2685,10 +2685,10 @@ quit (CmdUnconnectedQuit)
 
 Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
--  key = "quit"
--  aliases = ['q', 'qu']
--  `locks`_ = "cmd:all()"
--  `help\_category`_ = "General"
+-  key = “quit”
+-  aliases = [‘q’, ‘qu’]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
 ::

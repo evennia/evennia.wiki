@@ -5,10 +5,10 @@ with your own plugins.
 Settings file
 -------------
 
-The "Settings" file referenced throughout the documentation is the file
+The “Settings” file referenced throughout the documentation is the file
 ``game/settings.py``. This is automatically created on the first run of
 ``manage.py syncdb`` (see the GettingStarted page). The settings file is
-actually a normal Python module. It's pretty much empty from the start,
+actually a normal Python module. It’s pretty much empty from the start,
 it just imports all default values from ``src/settings_default.py`` into
 itself.
 
@@ -56,7 +56,7 @@ for Evennia to be able to locate it.
 -  ``at_server_startstop.py`` - this module contains two functions that
    Evennia will call every time the Server starts and stops respectively
    - this includes stopping due to reloading and resetting as well as
-   shutting down completely. It's a useful place to put custom startup
+   shutting down completely. It’s a useful place to put custom startup
    code for handlers and other things that must run in your game but
    which has no database persistence.
 -  ``connection_screens.py`` - all global string variables in this
@@ -64,7 +64,7 @@ for Evennia to be able to locate it.
    Player first connects. If more than one string variable is present in
    the module a random one will be picked.
 -  ``lockfuncs.py`` - this is one of many possible modules to hold your
-   own "safe" *lock functions* to make available to Evennia's `Locks`_.
+   own “safe” *lock functions* to make available to Evennia’s `Locks`_.
 -  ``mssp.py`` - this holds meta information about your game. It is used
    by MUD search engines (which you often have to register with) in
    order to display what kind of game you are running along with
@@ -82,21 +82,21 @@ Some other Evennia systems can be customized by plugin modules but has
 no explicit template in ``conf/examples``:
 
 -  *command parser* - a custom module can be used to totally replace
-   Evennia's default command parser. All this does is to split the
-   incoming string into "command name" and "the rest". It also handles
+   Evennia’s default command parser. All this does is to split the
+   incoming string into “command name” and “the rest”. It also handles
    things like error messages for no-matches and multiple-matches among
    other things that makes this more complex than it sounds. The default
    parser is *very* generic, so you are most often best served by
    modifying things further down the line (on the command parse level)
    than here.
 -  *search-return handler* - this can be used to replace how Evennia
-   handles search results from most of Evennia's in-game searches (most
+   handles search results from most of Evennia’s in-game searches (most
    importantly ``self.caller.search`` in commands). It handles the
    echoing of errors.
 -  *multimatch handler* - this plugin replaces the handling of multiple
    match errors in searching. By default it allows for separating
    between same-named matches by use of numbers. Like understanding that
-   "2-ball" should match the second "ball" object if there are two of
+   “2-ball” should match the second “ball” object if there are two of
    them.
 
 ServerConf
@@ -104,7 +104,7 @@ ServerConf
 
 There is a special database model called !ServerConf that stores server
 internal data and settings such as current player count (for interfacing
-with the webserver), startup status and many other things. It's rarely
+with the webserver), startup status and many other things. It’s rarely
 of use outside the server core itself but may be good to know about if
 you are an Evennia developer.
 

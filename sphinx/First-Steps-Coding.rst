@@ -23,7 +23,7 @@ your changes.
 #. Go to ``game/gamesrc/objects/examples/``
 #. *Copy* the files ``character.py``, ``room.py``, ``exit.py`` and
    ``player.py`` up one level to ``game/gamesrc/objects/``. You can
-   rename them to whatever you want, but for now we assume you don't.
+   rename them to whatever you want, but for now we assume you don’t.
 #. Open the files you copied and familiarize yourself with them. They
    each contain a Typeclass inheriting from the respective default
    original (so they will behave like the defaults until you overload
@@ -40,22 +40,22 @@ your changes.
 #. `Reload`_ the server.
 
 New objects will now be created based on these new modules (you
-shouldn't see any difference unless you changed something).
+shouldn’t see any difference unless you changed something).
 
-You normally don't need to change the ``Object`` default, this is the
+You normally don’t need to change the ``Object`` default, this is the
 root for all in-game objects (including Characters, Rooms and Exits),
 but if you do, re-point using ``BASE_OBJECT_TYPECLASS``. Note that if
 you want for example your own Rooms to inherit from your own custom base
-``Object``, you have to change the Room's class parent yourself (Evennia
-can't know how you want to do it).
+``Object``, you have to change the Room’s class parent yourself (Evennia
+can’t know how you want to do it).
 
-If you know that you **won't** want to change some of those default
-typeclasses in your game (many don't need to change Exits, for example),
+If you know that you **won’t** want to change some of those default
+typeclasses in your game (many don’t need to change Exits, for example),
 **skip** copying them. That way you know exactly what parts are default
 Evennia and which are your own modifications.
 
 If you look at ``src/settings_default.py`` you will find that there is
-also a line pointing to the typeclass of `Scripts`_. You normally don't
+also a line pointing to the typeclass of `Scripts`_. You normally don’t
 need to change the default typeclass of Scripts, but if you do, you
 would follow the same procedure (but put your copied file in the
 ``game/gamesrc/scripts`` folder).
@@ -68,7 +68,7 @@ re-point Evennia to use your new custom one.
 
 #. Go to ``game/gamesrc/commands/examples/``.
 #. *Copy* ``cmdset.py`` up one level, to ``game/gamesrc/commands``. You
-   can rename it to anything you like but for now we assume you don't.
+   can rename it to anything you like but for now we assume you don’t.
 #. Open the file you copied and look at it. ``cmdset.py`` contains three
    cmdsets inheriting from the default ones (so you will keep using the
    defaults until you change things).
@@ -83,7 +83,7 @@ re-point Evennia to use your new custom one.
 #. `Reload`_ the server.
 
 Objects with default cmdsets will now be using these new modules (you
-shouldn't see any difference unless you changed something).
+shouldn’t see any difference unless you changed something).
 
 Prepare to change the login screen (and other plugins)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -94,7 +94,7 @@ different functions. Here we use the example of the login screen.
 #. Go to ``game/gamesrc/conf/examples/``.
 #. *Copy* ``connection_screen.py`` up one level to
    ``game/gamesrc/conf/``. You can rename it as you please, but for now
-   we assume you don't.
+   we assume you don’t.
 #. Modify your settings file by adding
 
    .. code:: python
@@ -103,7 +103,7 @@ different functions. Here we use the example of the login screen.
 
 #. `Reload`_ the server.
 
-The connection screen is now taken from this new module (you shouldn't
+The connection screen is now taken from this new module (you shouldn’t
 see any difference unless you changed it).
 
 The *pluggable modules* section of ``src/settings_default.py`` lists all
@@ -121,12 +121,12 @@ knowing it has been updated.
 
 Evennia actually tries to convert existing objects once the default
 changes, but in some situations it may not know what to do and will fail
-on the side of safety. If you do find this to be an issue (and don't yet
+on the side of safety. If you do find this to be an issue (and don’t yet
 have anything valuable in your database), the fastest fix is to simply
 `reset your database`_ and restart. The new database will start with
 your new settings.
 
-If you don't want to reset the database, you need to manually loop over
+If you don’t want to reset the database, you need to manually loop over
 your objects (for example using the ``@py`` command] and update things.
 It is not difficult (and only needs to be done once) but it requires
 some Django knowledge. Ask on the mailing list or on IRC if you have
@@ -203,12 +203,12 @@ Attributes.
 Add a new default command
 -------------------------
 
-Let's add a new `command`_ to list the abilities we added in the
+Let’s add a new `command`_ to list the abilities we added in the
 previous section.
 
 #. Go to ``game/gamesrc/commands/examples``.
 #. Copy ``command.py`` up one level, to ``game/gamesrc/commands/``. You
-   can rename it whatever you like, but for now we assume you don't.
+   can rename it whatever you like, but for now we assume you don’t.
 
 #. Edit your newly copied ``command.py`` file:
 
@@ -263,7 +263,7 @@ about the Command system.
 Make an object of a new Typeclass
 ---------------------------------
 
-Let's test to make a new type of object. This example is an object that
+Let’s test to make a new type of object. This example is an object that
 returns some random comment when you look at it.
 
 #. Create a new module in ``game/gamesrc/objects``. Name it
@@ -299,7 +299,7 @@ returns some random comment when you look at it.
    find the typeclass, check your code for bugs and that you give the
    correct path.
 #. Use ``look stone`` to test. You will see the default description
-   ("You see nothing special") followed by a random message. Use
+   (“You see nothing special”) followed by a random message. Use
    ``@desc stone = This is a wise old stone.`` to make it look nicer.
    See the `Builder Docs`_ for more information.
 

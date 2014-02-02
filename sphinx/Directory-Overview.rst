@@ -8,7 +8,7 @@
       locale/ 
       src/ 
 
-| Evennia's main directory (``evennia``) is divided into five sub
+| Evennia’s main directory (``evennia``) is divided into five sub
 directories - ``src/``, ``game/``, ``contrib/`` , ``locale`` and
 ``doc/``. The first two are the most important ones. ``game/`` is the
 | place where you will create your own game, whereas ``src/`` is the
@@ -27,7 +27,7 @@ the ``.py``
 | files to speed up execution.
 
 The file ``ev.py`` is important to remember. This is the home of
-Evennia's flat API, essentially a set of shortcuts to various important
+Evennia’s flat API, essentially a set of shortcuts to various important
 places in ``src/``. By importing ``ev`` from your code in ``game/`` you
 have access to most important Evennia systems without *having* to know
 where everything is located, as described in the following sections.
@@ -35,7 +35,7 @@ where everything is located, as described in the following sections.
 The ``docs/`` directory
 -----------------------
 
-This contains Evennia's offline documentation. The main source of
+This contains Evennia’s offline documentation. The main source of
 up-to-date documentation is the online wiki however.
 
 Read ``sphinx/README`` for instructions on building the ReST
@@ -49,7 +49,7 @@ You can create the Evennia *autodocs* by following the instructions in
 ``doxygen/README``. This will make use of the source code itself to
 create a nice browsable web-index of all the sources and comments. In
 the same way you could in theory also create nice ``LaTeX``-formatted
-PDFs of the Evennia source (all 400+ pages of it ...).
+PDFs of the Evennia source (all 400+ pages of it …).
 
 The ``locale/`` directory
 -------------------------
@@ -58,7 +58,7 @@ This contains internationalization strings for translating the Evennia
 core server to different languages. See `Internationalization`_ for more
 information.
 
-The ``contrib/`` ("contributions") directory
+The ``contrib/`` (“contributions”) directory
 --------------------------------------------
 
 This directory contains various stand-alone code snippets that are
@@ -102,7 +102,7 @@ the things going into your own dream game should be put here, by adding
 Python modules. Throughout the ``gamesrc`` directories are ``examples``
 folders that all define different aspects of an example `Object`_ called
 *Red Button*. This is a button that blinks and does interesting stuff
-when pressed. It's designed to combine many different systems and to
+when pressed. It’s designed to combine many different systems and to
 show off several advanced features of Evennia.
 
 ``gamesrc/commands/``
@@ -137,7 +137,7 @@ is where you would put your own custom economic system, combat mechanic,
 emote-parser or what have you; organized in whatever way you like. Just
 remember that if you create new folders under ``world``, they must
 contain an empty file ``__init__.py``, or Python will not know how to
-import modules from them. The ``world`` folder is also where Evennia's
+import modules from them. The ``world`` folder is also where Evennia’s
 `Batch Processors`_ by default look for their input files. These allow
 you to build your world offline using your favourite text editor rather
 than have to do it online over a command line. The `Batch Command
@@ -189,22 +189,22 @@ or features missing, file a bug report or send us a message.
       utils/
       web/
 
-Most of the folders in ``src/`` are technically "Django apps",
+Most of the folders in ``src/`` are technically “Django apps”,
 identified by containing a file ``models.py`` and usually
 ``managers.py``. A Django *model* is a template for how to save data to
 the database. In order to offer full-persistence, Evennia uses models
 extensively. The *manager* is used to conveniently access objects in the
-database. Even if you don't know Django, you can easily use the methods
+database. Even if you don’t know Django, you can easily use the methods
 in the respective managers by accessing them through the *objects*
 property of each corresponding model. Example: in
 ``src/objects/models.py`` there is a model named ``ObjectDB``. In the
 same folder, there is also a manager found in
-``src/objects/managers.py``. To access one of the manager's methods,
+``src/objects/managers.py``. To access one of the manager’s methods,
 such as ``object_search()``, you would need to do
 ``ObjectDB.objects.object_search(...)``.
 
 All Django app folders also have a file ``admin.py``. This tells
-Django's web features to automatically build a nice web-based admin
+Django’s web features to automatically build a nice web-based admin
 interface to the database. This means that you can add/edit/delete
 objects through your browser.
 
@@ -221,7 +221,7 @@ basic command functions, parsing and command-set handling as well as the
 default command set.
 
 ``commands/default/`` holds a multitude of modules that together form
-Evennia's default (`Mux-like`_) command set. The files
+Evennia’s default (`Mux-like`_) command set. The files
 ``game/gamesrc/basecommand.py`` and ``game/gamesrc/basecmdset.py`` both
 link to their respective parents here. If you want to edit a default
 command, copy&paste the respective module to ``game/gamesrc/commands/``
@@ -265,7 +265,7 @@ the Player object.
 
 ``src/scripts/`` defines all aspects of `Scripts`_ - how they are
 activated, repeated and stored in-memory or in-database. The main engine
-scripts (e.g. for keeping track of game-time, uptime and connection
+scripts (e.g. for keeping track of game-time, uptime and connection
 timeouts) are also defined here.
 
 ``src/server/``
@@ -299,8 +299,8 @@ for parsing and converting data in various ways.
 ``src/web/``
 ~~~~~~~~~~~~
 
-This directory contains features related to running Evennia's `web site
-and ajax web client`_. It will be customizable by the user, but it's
+This directory contains features related to running Evennia’s `web site
+and ajax web client`_. It will be customizable by the user, but it’s
 currently not established how to conveniently hook into this from game/,
 so for the moment the suggested way is to make a copy of this directory
 in ``game/gamesrc``, re-link the right settings in your settings file
@@ -314,11 +314,11 @@ might find that another structure suits your development better. For
 example, it could sometimes be easier to put all the commands and
 scripts a certain object needs in the same module as that object, rather
 than slavishly split them out into their respective directories and
-import. Don't be shy to define your own directory structure as needed.
+import. Don’t be shy to define your own directory structure as needed.
 | A basic rule of thumb should nevertheless be to avoid
 code-duplication. So if a certain script or command could be useful for
 other objects, break it out into its own module and import from it.
-Don't forget that if you add a new directory, it must contain an
+Don’t forget that if you add a new directory, it must contain an
 ``__init__.py`` file (it can be empty) in order for Python to recognize
 it as a place it can import modules from.
 

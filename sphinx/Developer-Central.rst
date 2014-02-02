@@ -13,7 +13,7 @@ General Evennia development information
 -  `Evennia Licensing FAQ`_
 -  `Contributing to Evennia`_
 -  `Code Style Guide`_ (Important!)
--  `Policy for 'MUX-like' default commands`_
+-  `Policy for ‘MUX-like’ default commands`_
 -  `Setting up a Git environment for coding`_
 -  `Planning your own Evennia game`_
 -  `First steps coding Evennia`_
@@ -73,7 +73,7 @@ the road.*
 .. _Evennia Licensing FAQ: Licensing
 .. _Contributing to Evennia: Contributing
 .. _Code Style Guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.txt
-.. _Policy for 'MUX-like' default commands: Using%20MUX%20As%20a%20Standard
+.. _Policy for ‘MUX-like’ default commands: Using%20MUX%20As%20a%20Standard
 .. _Setting up a Git environment for coding: Version%20Control
 .. _Planning your own Evennia game: Game%20Planning
 .. _First steps coding Evennia: First%20Steps%20Coding

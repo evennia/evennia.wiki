@@ -1,6 +1,6 @@
 This is a summary of Evennia documentation available on a step-by-step
 or tutorial-like format. Before continuing (and especially before you
-start to code or build) it's strongly recommended that you read the
+start to code or build) it’s strongly recommended that you read the
 `Evennia coding introduction`_ as well as the `Planning your own game`_
 pages.
 

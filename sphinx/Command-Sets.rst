@@ -15,7 +15,7 @@ objects in the same room.
 An example is the default command set stored on new Characters. This
 command set contains all the useful commands, from ``look`` and
 ``inventory`` to ``@dig`` and ``@reload`` (`permissions`_ then limit
-which players may use them, but that's a separate topic).
+which players may use them, but that’s a separate topic).
 
 Another example would be a ``Window`` object that has a cmdset with two
 commands in it: ``look through window`` and ``open window``. The command
@@ -49,7 +49,7 @@ sources:
 -  The cmdset(s) of objects in the current location (this includes
    exits)
 -  The cmdset defined on the `Player`_ object controlling the character
-   (we use the "Character" object as an example above, but since
+   (we use the “Character” object as an example above, but since
    Characters are just normal Objects, this lookup is true for any
    object. An NPC or a Flower pot have commands made available to them
    in the same way).
@@ -89,7 +89,7 @@ as you see fit.
    to use is set by ``settings.CMDSET_CHARACTER``.
 
 Except for the unloggedin cmdset, cmdsets stored on these various levels
-are merged "downward" in the connection hierarchy. So when merging (with
+are merged “downward” in the connection hierarchy. So when merging (with
 the same priority), Session cmdsets are merged first, followed by Player
 and finally Character (so Character command overrule Player commands
 which overrule Session commands as it were). See the next section for
@@ -119,7 +119,7 @@ and coding (see the `merge rules`_ section).
                 self.add(mycommands.MyCommand2())
                 self.add(mycommands.MyCommand3())
 
-The CmdSet's ``add()`` method can also take another CmdSet as input. In
+The CmdSet’s ``add()`` method can also take another CmdSet as input. In
 this case all the commands from that CmdSet will be appended to this one
 as if you added them line by line:
 
@@ -171,10 +171,10 @@ up on `next section`_ for some of these to make sense.
 
 -  ``key`` (string) - an identifier for the cmdset. This is optional but
    should be unique; it is used for display in lists but also to
-   identify special merging behaviours using the \`key\_mergetype'
+   identify special merging behaviours using the \`key\_mergetype’
    dictionary below.
--  ``mergetype`` (string) - one of "*Union*\ ", "*Intersect*\ ",
-   "*Replace*\ " or "*Remove*\ ".
+-  ``mergetype`` (string) - one of “*Union*”, “*Intersect*”, “*Replace*”
+   or “*Remove*”.
 -  ``priority`` (int) - Higher priority sets will take priority during
    merging. Evennia default sets have priorities between ``0`` and
    ``9``, where ``0`` are most commands and ``8`` or ``9`` are used for
@@ -188,15 +188,15 @@ up on `next section`_ for some of these to make sense.
    of command sets. Please review that section before using
    ``key_mergetype``.
 -  ``duplicates`` (bool, default False) - when merging same-priority
-   cmdsets containing same-key commands, the cmdset being merged "onto"
+   cmdsets containing same-key commands, the cmdset being merged “onto”
    the old one will take precedence. The result will be unique commands.
    If this flag is set the merged set can have multiple commands with
    the same key. This will usually lead to multi-match errors for the
-   player. This is is useful e.g. for on-object cmdsets (example: There
+   player. This is is useful e.g. for on-object cmdsets (example: There
    is a ``red button`` and a ``green button`` in the room. Both have a
    ``press button`` command, in cmdsets with the same priority. This
    flag makes sure that just writing ``press button`` will force the
-   Player to define just which object's command was intended).
+   Player to define just which object’s command was intended).
 -  ``no_objs`` this is a flag for the cmdhandler that builds the set of
    commands available at every moment. It tells the handler not to
    include cmdsets from objects around the player (nor from rooms) when
@@ -220,7 +220,7 @@ up on `next section`_ for some of these to make sense.
 Adding and merging command sets
 -------------------------------
 
-*Note: This is an advanced topic. It's useful to know about, but you
+*Note: This is an advanced topic. It’s useful to know about, but you
 might want to skip it if this is your first time learning about
 commands.*
 
@@ -237,17 +237,17 @@ latest added set will restore things back to the way it was before the
 addition.
 
 CmdSets are non-destructively stored in a stack inside the cmdset
-handler on the object. This stack is parsed to create the "combined"
+handler on the object. This stack is parsed to create the “combined”
 cmdset active at the moment. The very first cmdset in this stack is
 called the *Default cmdset* and is protected from accidental deletion.
 Running ``obj.cmdset.delete()`` will never delete the default set.
-Instead one should add new cmdsets on top of the default to "hide" it,
+Instead one should add new cmdsets on top of the default to “hide” it,
 as described below. Use the special ``obj.cmdset.delete_default()`` only
 if you really know what you are doing.
 
 | !CmdSet merging is an advanced feature useful for implementing
 powerful game effects. Imagine
-| for example a player entering a dark room. You don't want the player
+| for example a player entering a dark room. You don’t want the player
 to be able to find everything in the room at a glance - maybe you even
 want them to have a hard time to find stuff in their backpack! You can
 | then define a different CmdSet with commands that override the normal
@@ -262,17 +262,17 @@ Merge rules
 
 Basic rule is that command sets are merged in *reverse priority order*.
 That is, lower-prio sets are merged first and higher prio set sare
-merged "on top" of them. Think of it like a layered cake with the
+merged “on top” of them. Think of it like a layered cake with the
 highest priority on top.
 
 To further understand how sets merge, we need to define a little lingo.
-Let's call the first command set **A** and the second **B**. We will
+Let’s call the first command set **A** and the second **B**. We will
 merge **A** onto **B**, so in code terms the command would be
 ``object.cdmset.add(A)``, where we assume **B** was already the active
 cmdset on ``object`` since earlier.
 
 We let the **A** set have higher priority than **B**. A priority is
-simply an integer number. Default is 0, Evennia's in-built high-prio
+simply an integer number. Default is 0, Evennia’s in-built high-prio
 commands (intended to overrule others) have values of 9 or 10.
 
 Both sets contain a number of commands identified by numbers, like
@@ -282,8 +282,8 @@ example both sets contain commands with the same keys (or aliases) 1 and
 between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where
 ``?`` is a list of commands that depend on which merge type **A** has,
 and which relative priorities the two sets have. By convention, we read
-this statement as "New command set **A** is merged onto the old command
-set **B** to form **?**".
+this statement as “New command set **A** is merged onto the old command
+set **B** to form **?**”.
 
 Below are the available merge types and how they work. Names are partly
 borrowed from `Set theory`_.
@@ -297,9 +297,9 @@ borrowed from `Set theory`_.
         # Union
         A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4 
 
--  **Intersect** - Only commands found in *both* cmdsets (i.e. which
+-  **Intersect** - Only commands found in *both* cmdsets (i.e. which
    have the same keys) end up in the merged cmdset, with the
-   higher-priority cmdset replacing the lower one's commands.
+   higher-priority cmdset replacing the lower one’s commands.
 
    ::
 
@@ -307,7 +307,7 @@ borrowed from `Set theory`_.
         A1,A3,A5 + B1,B2,B4,B5 = A1,A5
 
 -  **Replace** - The commands of the higher-prio cmdset completely
-   replaces the lower-priority cmdset's commands, regardless of if
+   replaces the lower-priority cmdset’s commands, regardless of if
    same-key commands exist or not.
 
    ::
@@ -335,27 +335,27 @@ other variables to control how they merge:
    This will usually lead to the player receiving a multiple-match error
    higher up the road, but can be good for things like cmdsets on
    non-player objects in a room, to allow the system to warn that more
-   than one 'ball' in the room has the same 'kick' command defined on
-   it, so it may offer a chance to select which ball to kick ...
-   Allowing duplicates only makes sense for *Union* and *Intersect*, the
-   setting is ignored for the other mergetypes.
+   than one ‘ball’ in the room has the same ‘kick’ command defined on
+   it, so it may offer a chance to select which ball to kick … Allowing
+   duplicates only makes sense for *Union* and *Intersect*, the setting
+   is ignored for the other mergetypes.
 -  *key*\ mergetypes\_ (dict) - allows the cmdset to define a unique
    mergetype for particular cmdsets, identified by their cmdset-key.
    Format is ``{CmdSetkey:mergetype}``. Priorities still apply. Example:
    ``{'Myevilcmdset','Replace'}`` which would make sure for this set to
-   always use 'Replace' on ``Myevilcmdset`` only, no matter what
+   always use ‘Replace’ on ``Myevilcmdset`` only, no matter what
    *mergetype* is set to. It is however easy to be confused here. The
    ``key_mergetypes`` dictionary *can only work on the cmdset we merge
    onto*. That is, if we define a cmdset with a high priority and set it
    to affect a cmdset that is far down in the merge stack, we would not
-   "see" that set at the time it's time for us to merge. Example: Merge
+   “see” that set at the time it’s time for us to merge. Example: Merge
    stack is ``A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)``. We now
    merge a cmdset ``E(prio=10)`` onto this stack, with a
    ``key_mergetype={"B":"Replace"}`` or similar. But priorities dictate
-   that we won't be merged onto B, we will be merged onto E (which is a
+   that we won’t be merged onto B, we will be merged onto E (which is a
    merger of the lower-prio sets at this point). Since we are merging
-   onto E and not B, our ``key_mergetype`` directive won't trigger. To
-   make sure it works we must make sure we merge onto B. Setting E's
+   onto E and not B, our ``key_mergetype`` directive won’t trigger. To
+   make sure it works we must make sure we merge onto B. Setting E’s
    priority to, say, -4 will make sure to merge it onto B and affect it
    appropriately (but not affect other cmdsets with a prio like B).
 

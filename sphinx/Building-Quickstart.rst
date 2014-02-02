@@ -1,6 +1,6 @@
 The default `command`_ definitions coming with Evennia follows a style
 `similar`_ to that of MUX, so the commands should be familiar if you
-used any such code bases before. If you haven't, you might be confused
+used any such code bases before. If you haven’t, you might be confused
 by the use of ``@`` all over. This is just a naming convention -
 commands related to out-of-character or admin-related actions tend to
 start with ``@``, the symbol has no meaning of its own.
@@ -15,7 +15,7 @@ parts):
 A *switch* is a special, optional flag to the command to make it behave
 differently. It is always put directly after the command name, and
 begins with a forward slash (``/``). The *arguments* are one or more
-inputs to the commands. It's common to use an equal sign (``=``) when
+inputs to the commands. It’s common to use an equal sign (``=``) when
 assigning something to an object.
 
 Below are some examples of commands. Use ``help <command>`` for learning
@@ -38,7 +38,7 @@ To temporarily step down from your superuser position you can use the
     > @quell
 
 This will make you start using the permission of your current
-character's level instead of your superuser level. If you didn't change
+character’s level instead of your superuser level. If you didn’t change
 any settings your game Character should have an *Immortal* level
 permission - high as can be without bypassing locks like the superuser
 does. This will work fine for the examples on this page. Use
@@ -47,16 +47,16 @@ does. This will work fine for the examples on this page. Use
 Creating an object
 ------------------
 
-Basic objects can be anything -- swords, flowers and non-player
+Basic objects can be anything – swords, flowers and non-player
 characters. They are created using the ``@create`` command:
 
 ::
 
     > @create box
 
-| This created a new 'box' (of the default object type) in your
+| This created a new ‘box’ (of the default object type) in your
 inventory. Use the command ``inventory`` (or ``i``) to see it.
-| Now, 'box' is a rather short name, let's is give a few aliases.
+| Now, ‘box’ is a rather short name, let’s is give a few aliases.
 
 ::
 
@@ -71,7 +71,7 @@ always tag on a list of ;-separated aliases to the name of your new
 object. If you had wanted to not change the name itself, but to only add
 aliases, you could have used the ``@alias`` command.
 
-We are currently carrying the box. Let's drop it.
+We are currently carrying the box. Let’s drop it.
 
 ::
 
@@ -94,7 +94,7 @@ Try to ``look`` at the box to see the (default) description.
 
     > look box
 
-Let's add some flavor.
+Let’s add some flavor.
 
 ::
 
@@ -138,7 +138,7 @@ Get a personality
 -----------------
 
 `Scripts`_ are powerful things that allows time-dependent effects on
-objects. To try out a first script, let's put one on ourselves. There is
+objects. To try out a first script, let’s put one on ourselves. There is
 an example script in ``game/gamesrc/scripts/examples/bodyfunctions.py``
 that is called ``BodyFunctions``. To add this to us we will use the
 ``@script`` command:
@@ -147,7 +147,7 @@ that is called ``BodyFunctions``. To add this to us we will use the
 
     > @script self = examples.bodyfunctions.BodyFunctions
 
-(note that you don't have to give the full path as long as you are
+(note that you don’t have to give the full path as long as you are
 pointing to a place inside the ``gamesrc/scripts`` directory). Wait a
 while and you will notice yourself starting making random observations.
 
@@ -156,12 +156,12 @@ while and you will notice yourself starting making random observations.
     > @script self 
 
 This will show details about scripts on yourself (also ``examine``
-works). You will see how long it is until it "fires" next. Don't be
+works). You will see how long it is until it “fires” next. Don’t be
 alarmed if nothing happens when the countdown reaches zero - this
 particular script has a randomizer to determine if it will say something
 or not. So you will not see output every time it fires.
 
-When you are tired of your character's "insights", kill the script with
+When you are tired of your character’s “insights”, kill the script with
 
 ::
 
@@ -171,20 +171,20 @@ Pushing your buttons
 --------------------
 
 | If we get back to the box we made, there is only so much fun you can
-do with it at this point. It's just a dumb generic object. If you
+do with it at this point. It’s just a dumb generic object. If you
 renamed it to ``stone`` and changed its description noone would be the
 wiser.
 | However, with the combined use of custom `Typeclasses`_, `Scripts`_
 and object-based `Commands`_, you could expand it and other items to be
 as unique, complex and interactive as you want.
 
-Let's take an example. So far we have only created objects that use the
-default object typeclass named simply ``Object``. Let's create an object
+Let’s take an example. So far we have only created objects that use the
+default object typeclass named simply ``Object``. Let’s create an object
 that is a little more interesting. Under ``game/gamesrc/objects/`` there
 is a directory ``examples`` with a module ``red_button.py``. It contains
 the enigmatic !RedButton typeclass.
 
-Let's make us one of *those*!
+Let’s make us one of *those*!
 
 ::
 
@@ -192,16 +192,16 @@ Let's make us one of *those*!
 
 We import the RedButton python class the same way you would import it in
 Python except Evennia defaults to looking in ``game/gamesrc/objects/``
-so you don't have to write the full path every time. There you go - one
+so you don’t have to write the full path every time. There you go - one
 red button.
 
 The RedButton is an example object intended to show off a few of
-Evennia's features. You will find that the `Typeclass`_ and `Commands`_
+Evennia’s features. You will find that the `Typeclass`_ and `Commands`_
 controlling it are scattered in ``examples``-folders all across
 ``game/gamesrc/``.
 
 If you wait for a while (make sure you dropped it!) the button will
-blink invitingly. Why don't you try to push it ...? Surely a big red
+blink invitingly. Why don’t you try to push it …? Surely a big red
 button is meant to be pushed. You know you want to.
 
 Making yourself a house
@@ -215,23 +215,23 @@ like this:
 
     > @dig house = large red door;door;in, to the outside;out
 
-This will create a new room named 'house'. It will also directly create
-an exit from your current location named 'large red door' and a
-corresponding exit named 'to the outside' in the house room leading back
-to Limbo. We also define a few aliases to those exits, so people don't
+This will create a new room named ‘house’. It will also directly create
+an exit from your current location named ‘large red door’ and a
+corresponding exit named ‘to the outside’ in the house room leading back
+to Limbo. We also define a few aliases to those exits, so people don’t
 have to write the full thing all the time.
 
 If you wanted to use normal compass directions (north, west, southwest
 etc), you could do that with ``@dig`` too. But Evennia also has a
 limited version of ``@dig`` that helps for compass directions (and also
-up/down and in/out). It's called ``@tunnel``:
+up/down and in/out). It’s called ``@tunnel``:
 
 ::
 
     > @tunnel sw = cliff
 
-This will create a new room "cliff" with an exit "southwest" leading
-there and a path "northeast" leading back from the cliff to your current
+This will create a new room “cliff” with an exit “southwest” leading
+there and a path “northeast” leading back from the cliff to your current
 location.
 
 You can create new exits from where you are using the ``@open`` command:
@@ -249,7 +249,7 @@ database (#dbref) number, which is unique to every object. This can be
 found with the ``examine`` command or by looking at the latest
 constructions with ``@objects``.
 
-Follow the north exit to your 'house' or ``@teleport`` to it:
+Follow the north exit to your ‘house’ or ``@teleport`` to it:
 
 ::
 
@@ -261,20 +261,20 @@ or:
 
     > @teleport house
 
-To manually open an exit back to Limbo (if you didn't do so with the
+To manually open an exit back to Limbo (if you didn’t do so with the
 ``@dig`` command):
 
 ::
 
     > @open door = limbo
 
-(or give limbo's dbref which is #2)
+(or give limbo’s dbref which is #2)
 
 Reshuffling the world
 ---------------------
 
 You can find things using the ``@find`` command. Assuming you are back
-at ``Limbo``, let's teleport the *large box to our house*.
+at ``Limbo``, let’s teleport the *large box to our house*.
 
 ::
 
@@ -301,7 +301,7 @@ and get it back here without actually yourself going to ``house`` first:
 refer to yourself you can use ``self`` or ``me``). The box should now be
 back in Limbo with you.
 
-We are getting tired of the box. Let's destroy it.
+We are getting tired of the box. Let’s destroy it.
 
 ::
 
@@ -337,7 +337,7 @@ command:
 
     > @batchcommand contrib.tutorial_world.build
 
-This will take a while (be patient and don't re-run the command). You
+This will take a while (be patient and don’t re-run the command). You
 will see all the commands used to build the world scroll by as the world
 is built for you.
 
@@ -345,7 +345,7 @@ You will end up with a new exit from Limbo named *tutorial*. Apart from
 being a little solo-adventure in its own right, the tutorial world is a
 good source for learning Evennia building (and coding).
 
-Read `the batch file`_ to see exactly how it's built, step by step. See
+Read `the batch file`_ to see exactly how it’s built, step by step. See
 also more info about the tutorial world `here`_.
 
 .. _command: Commands

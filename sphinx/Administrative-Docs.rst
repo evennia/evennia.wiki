@@ -1,4 +1,4 @@
-The following pages are aimed at game administrators -- the higher-ups
+The following pages are aimed at game administrators – the higher-ups
 that possess shell access and are responsible for managing the game.
 
 Installation and Early Life
@@ -14,7 +14,7 @@ Customizing the server
 ----------------------
 
 -  `Changing the Settings`_
--  `Change Evennia's language`_
+-  `Change Evennia’s language`_
 -  `Apache webserver configuration`_ (optional)
 -  `Changing text encodings used by the server`_
 -  `The Connection Screen`_
@@ -39,7 +39,7 @@ Working with Evennia
 .. _Keeping your game up to date: Updating%20Your%20Game
 .. _Making your game available online: Online%20Setup
 .. _Changing the Settings: The%20Settings%20File
-.. _Change Evennia's language: Internationalization
+.. _Change Evennia’s language: Internationalization
 .. _Apache webserver configuration: Apache%20Config
 .. _Changing text encodings used by the server: Text%20Encodings
 .. _The Connection Screen: Connection%20Screen

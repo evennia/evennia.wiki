@@ -7,9 +7,9 @@ network! Note that you can use IMC2 also if your Evennia install is only
 running locally on your computer -all you need is an internet
 connection.
 
-Evennia's IMC implementation is special in that it integrates Evennia's
+Evennia’s IMC implementation is special in that it integrates Evennia’s
 normal channel system with IMC. The basic principle is that you
-"connect" an IMC channel to an existing Evennia channel. Users on the
+“connect” an IMC channel to an existing Evennia channel. Users on the
 IMC network will then see what is said on the channel and vice versa.
 
 Joining the IMC network
@@ -18,23 +18,23 @@ Joining the IMC network
 To configure IMC, you first need to activate it by setting
 ``IMC2_ENABLED=True`` in your settings file. This will make several new
 IMC-related commands available to a privileged user. Since the IMC
-network will need to know your mud's name, make sure you have also set
+network will need to know your mud’s name, make sure you have also set
 ``settings.SERVERNAME`` to the mud name you want.
 
 Next you need to register your mud at a IMC2 network. We suggest the
 `MudBytes IMC2 network`_. You can join for free `here`_. On that page,
 follow the following steps:
 
-#. From the drop-down list, select "Other unsupported IMC2 version",
+#. From the drop-down list, select “Other unsupported IMC2 version”,
    then click Submit
-#. You will get to a form. In "Short Mud name" you need to enter the
+#. You will get to a form. In “Short Mud name” you need to enter the
    name of your mud as defined by ``settings.SERVERNAME``.
 #. Give client- and server passwords to anything you want, but remember
    them.
-#. Give an admin e-mail. This shouldn't be too critical.
-#. Choose a server. It shouldn't really matter which you choose, as long
-   as you remember what you picked (Evennia's development channel
-   ``ievennia`` is found on ``Server01``). Click "Join".
+#. Give an admin e-mail. This shouldn’t be too critical.
+#. Choose a server. It shouldn’t really matter which you choose, as long
+   as you remember what you picked (Evennia’s development channel
+   ``ievennia`` is found on ``Server01``). Click “Join”.
    You have now created an account on the Mudbytes IMC network and are
    ready to go on.
 
@@ -54,7 +54,7 @@ you get all of the features of the local comm system for remote IMC
 channels as well (channel history, permissions-based channel entry,
 etc.)
 
-Let's create a dedicated Evennia channel to host imc communications (you
+Let’s create a dedicated Evennia channel to host imc communications (you
 could also use an existing channel like ``ooc`` if you wanted):
 
 ::
@@ -75,16 +75,16 @@ Activating IMC2 have made new commands available, the one you need is
 channel and an existing Evennia channel of your choice. You can use the
 ``imcchanlist`` to see which IMC channels are available on the network.
 
-Let's connect our new ``imc2`` channel to the ``ievennia`` channel on
+Let’s connect our new ``imc2`` channel to the ``ievennia`` channel on
 Server01.
 
 ::
 
      @imc2chan imc2 = ievennia
 
-To test, use the IMC mud *Talon*, make sure you "listen" to
+To test, use the IMC mud *Talon*, make sure you “listen” to
 ``ievennia``, then write something to the channel. You should see the
-text appear in Evennia's ``imc2`` channel and vice versa.
+text appear in Evennia’s ``imc2`` channel and vice versa.
 
 Administration and notes
 ------------------------

@@ -10,7 +10,7 @@ object #1. This is the all-powerful server-owner account. A superuser
 account has access to everything and no locks affect them. Technically
 the superuser not only has all access, it even bypasses the permission
 checks entirely. This makes the superuser impossible to lock out, but
-makes it unsuitable to actually play-test the game's locks and
+makes it unsuitable to actually play-test the game’s locks and
 restrictions with. Usually there is no need to have but one superuser.
 
 Assigning permissions
@@ -24,7 +24,7 @@ as well. By default Evennia creates the following hierarchy:
    (except that they do not sidestep the Permission system). Assign only
    to really trusted server-admin staff.
 #. *Wizards* can do everything except affecting the server functions
-   itself. So a wizard couldn't reload or shutdown the server for
+   itself. So a wizard couldn’t reload or shutdown the server for
    example. They also cannot execute arbitrary Python code on the
    console or import files from the hard drive.
 #. *Builders* has all the build commands, but cannot affect other
@@ -43,7 +43,7 @@ it could in principle be made lower-access since it only allows
 assignments equal or lower to your current level (so you cannot use it
 to escalate your own permission level).
 | So, assuming you yourself have *Immortal* access (or is superuser),
-you assign a new player "Tommy" to your core staff with the command
+you assign a new player “Tommy” to your core staff with the command
 
 ::
 
@@ -63,18 +63,18 @@ had your permission-level been lower. For this you can use *quelling*.
 | Normally, when you puppet a Character you are using your Player-level
 permission. So even if your Character only has *Players* level
 permissions, your *Immortals*-level Player will take precedence. With
-the ``@quell`` command you can change so that the Character's permission
+the ``@quell`` command you can change so that the Character’s permission
 takes precedence instead:
 
 ::
 
      @quell
 
-This will allow you to test out the game using the current Character's
+This will allow you to test out the game using the current Character’s
 permission level. A developer or builder can thus in principle maintain
 several test characters, all using different permission levels. Note
 that you cannot escalate your permissions this way; If the Character
 happens to have a *higher* permission level than the Player, the
-Player's permission will still be used.
+Player’s permission will still be used.
 
 .. _here: Locks

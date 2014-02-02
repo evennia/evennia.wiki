@@ -2,14 +2,14 @@
 users planning to implement their own custom client protocol.*
 
 A *Portal Session* is the basic data object representing an external
-connection to the Evennia `Portal`_ -- usually a human player running a
+connection to the Evennia `Portal`_ – usually a human player running a
 mud client of some kind. The way they connect - the language the
-player's client and Evennia use to talk to each other - is called the
+player’s client and Evennia use to talk to each other - is called the
 connection *Protocol*. The most common such protocol for MUD:s is the
 *Telnet* protocol. All Portal Sessions are stored and managed by the
-Portal's *sessionhandler*.
+Portal’s *sessionhandler*.
 
-It's technically sometimes hard to separate the concept of *Session*
+It’s technically sometimes hard to separate the concept of *Session*
 from the concept of *Protocol* since both depend heavily on the other.
 
 Protocols and Sessions both belong in ``src/server/``, so adding new
@@ -22,7 +22,7 @@ Protocols
 ---------
 
 Writing a stable communication protocol from scratch is not something
-we'll cover here, it's no trivial task. The good news is that Twisted
+we’ll cover here, it’s no trivial task. The good news is that Twisted
 offers implementations of many common protocols, ready for adapting.
 
 Writing a protocol implementation in Twisted usually involves creating a
@@ -38,10 +38,10 @@ the following components (although the actual method names might vary):
 
 -  ``connectionMade`` - called when a new connection is made. This must
    call ``self.init_session()`` with three arguments: an *identifier*
-   for the protocol type (e.g. the string 'telnet' or 'ssh'), the *IP
+   for the protocol type (e.g. the string ‘telnet’ or ‘ssh’), the *IP
    address* of the client connecting, and a reference to the
    *sessionhandler*. The sessionhandler is by convention made available
-   by storing it on the protocol's *Factory* in
+   by storing it on the protocol’s *Factory* in
    ``src/server/portal.py``, see that file for examples. Doing it this
    way avoids many possible recursive import issues.
 -  ``connectionLost`` - called when connection is dropped for whatever
@@ -74,7 +74,7 @@ property ``sessionhandler`` that refers to that very handler. This is
 important since the handler holds all methods relevant for sending and
 receiving data to and from the Server.
 
-Whereas we don't know the method names of a Twisted Protocol (this can
+Whereas we don’t know the method names of a Twisted Protocol (this can
 vary from protocol to protocol), the Session has a strict naming scheme
 that may not change; it is the glue that connects the Protocol to
 Evennia (along with some other convenient features).
@@ -89,7 +89,7 @@ be named exactly like this):
    relaying data on to a send-method like ``self.sendLine()`` mentioned
    above. ``string`` is normally a raw text string with formatting.
    ``data`` can be a collection of any extra information the server want
-   to give to the protocol- it's completely up to the Protocol to handle
+   to give to the protocol- it’s completely up to the Protocol to handle
    this. To take an example, telnet assumes ``data`` to be either
    ``None`` or a dictionary with flags for how the text should be
    parsed. From inside Evennia, ``data_out`` is often called with the
@@ -99,8 +99,8 @@ Out-of-band communication
 -------------------------
 
 Out-of-band communication (OOB) is data being sent to and fro the
-player's client and the server on the protocol level, often due to the
-request of the player's client software rather than any sort of active
+player’s client and the server on the protocol level, often due to the
+request of the player’s client software rather than any sort of active
 input by the player. There are two main types:
 
 -  Data requested by the client to which the server responds
@@ -108,7 +108,7 @@ input by the player. There are two main types:
    window that the client just opened up.
 -  Data the server sends to the client to keep it up-to-date. A common
    example of this is something like a graphical health bar - *whenever*
-   the character's health status changes the server sends this data to
+   the character’s health status changes the server sends this data to
    the client so it can update the bar graphic. This sending could also
    be done on a timer, for example updating a weather map regularly.
 
@@ -128,7 +128,7 @@ Server side, the dictionary is parsed, and the correct functions in
 ``settings.OOB_FUNC_MODULE`` are called with the given arguments. The
 results from this function are again packed in a dictionary (keyed by
 function name) and sent back to the portal. It will appear in the Portal
-session's ``oob_data_out(data)`` method.
+session’s ``oob_data_out(data)`` method.
 
 So to summarize: To implement a Portal protocol with OOB communication
 support, you need to first let your normal ``getData`` method somehow
@@ -145,7 +145,7 @@ names.
 Example of out-of-band calling sequence
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let's say we want our client to be able to request the character's
+Let’s say we want our client to be able to request the character’s
 current health, stamina and maybe some skill values. In our Portal
 protocol we somehow parse the incoming data stream and figure out what
 the request for health looks like. We map this to the Evennia
@@ -172,7 +172,7 @@ create a module there with the following functions:
             return character.db.skills.get(skillname, "NoSkill")
 
 Done, the functions will return what we want assuming Characters do
-store this information in our game. Let's finish up the first part of
+store this information in our game. Let’s finish up the first part of
 the portal protocol:
 
 .. code:: python
@@ -236,7 +236,7 @@ Adding custom Protocols
 
 Evennia has a plugin-system that allows you to add new custom Protocols
 without editing any files in ``src/``. To do this you need to add the
-protocol as a new "service" to the application.
+protocol as a new “service” to the application.
 
 Take a look at for example ``src/server/portal.py``, notably the
 sections towards the end of that file. These are where the various
@@ -245,8 +245,8 @@ Portal (there is an equivalent but shorter list in
 ``src/server.server.py``.
 
 To add a new service of your own (for example your own custom client
-protocol) to e.g. the Portal, create a new module in
-``game/gamesrc/conf/``. Let's call it ``myproc_plugin.py``. We need to
+protocol) to e.g. the Portal, create a new module in
+``game/gamesrc/conf/``. Let’s call it ``myproc_plugin.py``. We need to
 tell the Server or Portal that they need to import this module. In
 ``game/settings.py``, add one of the following:
 
@@ -301,7 +301,7 @@ Assorted notes
 ==============
 
 To take two examples, Evennia supports the *telnet* protocol as well as
-*webclient*, a custom ajax protocol. You'll find that whereas telnet is
+*webclient*, a custom ajax protocol. You’ll find that whereas telnet is
 a textbook example of a Twisted protocol as seen above, the ajax client
 protocol looks quite different due to how it interacts with the
 webserver through long-polling (comet) style requests. All the necessary

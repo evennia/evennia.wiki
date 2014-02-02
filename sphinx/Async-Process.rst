@@ -28,14 +28,14 @@ The main problem is that Evennia is a multi-user server. It swiftly
 switches between dealing with player input in the order it is sent to
 it. So if one user, say, run a command containing that
 ``long_running_function``, *all* other players are effectively forced to
-wait until it finishes ... hardly an ideal solution.
+wait until it finishes … hardly an ideal solution.
 
 Now, it should be said that on a modern computer system this is rarely
 an issue. Very few commands run so long that other users notice it. And
 as mentioned, most of the time you *want* to enforce all commands to
 occur in strict sequence.
 
-When delays do become noticeable and you don't care which order the
+When delays do become noticeable and you don’t care which order the
 command actually completes, you can run it *asynchronously*. This makes
 use of the ``run_async()`` function in ``src/utils/utils.py``.
 
@@ -120,7 +120,7 @@ definition:
                # do the async call, setting all callbacks
                utils.run_async(long_running_function, at_return, at_err) 
 
-That's it - from here on we can forget about ``long_running_function``
+That’s it - from here on we can forget about ``long_running_function``
 and go on with what else need to be done. *Whenever* it finishes, the
 ``at_return`` function will be called and the final value will pop up
 for us to see. If not we will see an error message.

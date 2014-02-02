@@ -12,13 +12,12 @@ The batch-command processor is a superuser-only function, invoked by
      > @batchcode path.to.batchcodefile
 
 Where ``path.to.batchcodefile`` is the path to a *batch-code file*. Such
-a file should have a name ending in "``.py``\ " (but you shouldn't
-include that when you batch-run the file from the game below). The path
-is given like a python path relative to a folder you define to hold your
-batch files, set by ``BATCH_IMPORT_PATH`` in your settings. Default
-folder is ``game/gamesrc/world``. So if you want to run the example
-batch file in ``game/gamesrc/world/examples/batch_code.py``, you could
-simply use
+a file should have a name ending in “``.py``” (but you shouldn’t include
+that when you batch-run the file from the game below). The path is given
+like a python path relative to a folder you define to hold your batch
+files, set by ``BATCH_IMPORT_PATH`` in your settings. Default folder is
+``game/gamesrc/world``. So if you want to run the example batch file in
+``game/gamesrc/world/examples/batch_code.py``, you could simply use
 
 ::
 
@@ -36,10 +35,10 @@ A batch-code file is mostly a normal Python source file. The only thing
 separating a batch file from any standard Python module is that the code
 is wrapped into *blocks* using a special syntax. These blocks allow the
 batch processor more control over execution, especially when using the
-processor's *interactive* mode. In interactive mode these blocs allow
+processor’s *interactive* mode. In interactive mode these blocs allow
 the batchcode runner to pause and only execute certain blocks at a time.
 There is however nothing stopping you from coding everything in one
-single block if you don't want to split things up into chunks like this.
+single block if you don’t want to split things up into chunks like this.
 
 Here are the rules of syntax of the batch-command ``*.py`` file.
 
@@ -54,10 +53,10 @@ Here are the rules of syntax of the batch-command ``*.py`` file.
    Code blocks contain functional python code. ``#HEADER`` blocks are
    added to the top of code blocks at runtime.
 -  ``#CODE (info) obj1, obj2, ...`` is an optional form of the code
-   block header. The ``(info)`` field gives extra info about what's
+   block header. The ``(info)`` field gives extra info about what’s
    going on in the block and is displayed by the batch processor. The
    ``obj1, obj2, ...`` parts are optional object labels used by the
-   processor's *debug* mode in order to auto-delete objects after a test
+   processor’s *debug* mode in order to auto-delete objects after a test
    run.
 -  ``#INSERT path.filename`` as the first on a line loads the contents
    of another batch-code file into this one. Its ``#CODE`` blocks will
@@ -112,7 +111,7 @@ Below is a version of the example file found in
         string = "A %s and %s were created. If debug was active, they were deleted again." 
         caller.msg(string % (table, chair))
 
-This uses Evennia's Python API to create three objects in sequence.
+This uses Evennia’s Python API to create three objects in sequence.
 
 Debug mode
 ----------
@@ -127,7 +126,7 @@ Try to run the example script with
 will also
 | get messages that the button and the two pieces of furniture where
 created.
-| Look around and you should see the button there. But you won't see any
+| Look around and you should see the button there. But you won’t see any
 chair nor a table! This
 | is because we ran this with the ``/debug`` switch. The debug mode of
 the processor is intended
@@ -148,7 +147,7 @@ unwanted objects.
 batch-code processor will look for
 | these references and simply run ``delete()`` on them. Since the
 button-creating block does not define
-| any such variables the processor can't help us there - meaning the
+| any such variables the processor can’t help us there - meaning the
 button stays also in debug mode.
 
 Interactive mode
@@ -201,7 +200,7 @@ If there are tracebacks, fix them in the batch file, then use ``rr`` to
 reload the file. You will still be at the same code block and can rerun
 it easily with ``pp`` as needed. This makes for a simple debug cycle. It
 also allows you to rerun individual troublesome blocks - as mentioned,
-in a large batch file this can be very useful (don't forget the
+in a large batch file this can be very useful (don’t forget the
 ``/debug`` mode either).
 
 Use ``nn`` and ``bb`` (next and back) to step through the file; e.g.
@@ -224,28 +223,28 @@ mind.
    machine, which is potentially a very dangerous thing. If you want to
    allow other users to access the batch-code processor you should make
    sure to run Evennia as a separate and very limited-access user on
-   your machine (i.e. in a 'jail'). By comparison, the batch-command
-   processor is much safer since the user running it is still 'inside'
-   the game and can't really do anything outside what the game commands
+   your machine (i.e. in a ‘jail’). By comparison, the batch-command
+   processor is much safer since the user running it is still ‘inside’
+   the game and can’t really do anything outside what the game commands
    allow them to.
--  *You cannot communicate between code blocks*. Global variables won't
+-  *You cannot communicate between code blocks*. Global variables won’t
    work in code batch files, each block is executed as stand-alone
    environments. Similarly you cannot in one ``#CODE`` block assign to
    variables from the ``#HEADER`` block and expect to be able to read
    the changes from another ``#CODE`` block (whereas a python execution
    limitation, allowing this would also lead to very hard-to-debug code
    when using the interactive mode). The main issue with this is when
-   building e.g. a room in one code block and later want to connect that
+   building e.g. a room in one code block and later want to connect that
    room with a room you built in another block. To do this, you must
    perform a database search for the name of the room you created (since
    you cannot know in advance which dbref it got assigned). This sounds
    iffy, but there is an easy way to handler this - use object aliases.
    You can assign any number of aliases to any object. Make sure that
-   one of those aliases is unique (like "room56") and you will
+   one of those aliases is unique (like “room56”) and you will
    henceforth be able to always find it later by searching for it from
    other code blocks regardless of if the main name is shared with
    hundreds of other rooms in your world (coincidentally, this is also
-   one way of implementing "zones", should you want to group rooms
+   one way of implementing “zones”, should you want to group rooms
    together).
 
 .. _here: Batch%20Processors

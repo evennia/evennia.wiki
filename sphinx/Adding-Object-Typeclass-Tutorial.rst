@@ -13,7 +13,7 @@ class (technically these are all `Typeclassed`_ entities, but for this
 tutorial, just treat them as normal Python classes).
 
 For your own game you will most likely want to expand on these very
-simple beginnings. It's normal to want your Characters to have various
+simple beginnings. It’s normal to want your Characters to have various
 attributes. Maybe Rooms should hold extra information or even *all*
 Objects in your game should have properties not included in basic
 Evennia.
@@ -30,10 +30,10 @@ can immediately start to create objects in-game inheriting from that
 class.
 
 If you want to change the *default* object classes, there is one more
-step. Evennia's default commands and internal creation mechanisms look
+step. Evennia’s default commands and internal creation mechanisms look
 at a range of variables in your ``settings.py`` file to determine which
-are the "default" classes. These defaults are used by the vanilla
-creation commands if you don't specify the typeclass specifically. They
+are the “default” classes. These defaults are used by the vanilla
+creation commands if you don’t specify the typeclass specifically. They
 are also used as a fallback by Evennia if there are errors in other
 typeclasses, so make sure that your new default class is bug-free.
 
@@ -42,7 +42,7 @@ The following sections spells this out more explicitly.
 Create a new Typeclass
 ----------------------
 
-This is the simplest case. Say you want to create a new "Heavy" object
+This is the simplest case. Say you want to create a new “Heavy” object
 that characters should not have the ability to pick up.
 
 #. Go to ``game/gamesrc/objects/``. It should already contain a
@@ -52,14 +52,14 @@ that characters should not have the ability to pick up.
    ``heavy.py`` instead - you will then have a template to start from.
 #. Code away in the ``heavy.py`` module, implementing the heavy
    functionality. See `Objects`_ for more details and the example class
-   below. Let's call the typeclass simply "``Heavy``\ ".
+   below. Let’s call the typeclass simply “``Heavy``”.
 #. Once you are done, log into the game with a build-capable account and
-   do ``@create/drop rock:heavy.Heavy`` to drop a new heavy "rock"
+   do ``@create/drop rock:heavy.Heavy`` to drop a new heavy “rock”
    object in your location. Next try to pick it up. *Note - the
    superuser (User #1) will ignore all locks. Always test functionality
    like this with a non-superuser character.*
 
-That's it. Below is a ``Heavy`` Typeclass that you could try. Note that
+That’s it. Below is a ``Heavy`` Typeclass that you could try. Note that
 the `Locks`_ and `Attribute`_ here set in the typeclass could just as
 well have been set using commands in-game, so this is a *very* simple
 example. We also add a custom `Command set`_ to it.
@@ -92,7 +92,7 @@ This is only slightly more complex than creating any other Typeclass. In
 fact it only includes one extra step - telling Evennia to use the new
 default.
 
-Let's say we want to change Rooms to use our new typeclass ``MyRoom``.
+Let’s say we want to change Rooms to use our new typeclass ``MyRoom``.
 
 #. Create a new module in ``game/gamesrc/objects/myroom.py`` and code
    your ``MyRoom`` typeclass as described in the previous section. Make
@@ -104,7 +104,7 @@ Let's say we want to change Rooms to use our new typeclass ``MyRoom``.
 #. Reload Evennia.
 
 For example the ``@dig`` and ``@tunnel`` commands will henceforth use
-this new default when digging new rooms whenever you don't give a
+this new default when digging new rooms whenever you don’t give a
 typeclass explicitly. For the other sub-types, change
 ``BASE_CHARACTER_TYPECLASS`` (used by character creation commands) and
 ``BASE_EXIT_TYPECLASS`` (used by ``@dig``/``@tunnel`` etc) respectively.
@@ -115,7 +115,7 @@ Change the default Object Typeclass
 Changing the root ``Object`` class works identically to changing the
 ``Character``, ``Room`` or ``Exit`` typeclass. After having created your
 new typeclass, set ``settings.BASE_OBJECT_TYPECLASS`` to point to your
-new class. Let's say you call your new default ``Object`` class
+new class. Let’s say you call your new default ``Object`` class
 ``MyObject``.
 
 | There however one important further thing to remember: ``Characters``,
@@ -158,17 +158,17 @@ example of a new ``myroom.py``:
 Updating existing objects
 =========================
 
-Let's say you have already created a slew of objects (Characters, Rooms,
+Let’s say you have already created a slew of objects (Characters, Rooms,
 what have you). Now you change the default typeclass for that type of
 object (as described above). Unfortunately those old objects will not
 know about this yet. If you want to update them you have to do this
-manually. Luckily you only have to do this once, but it's a good case
+manually. Luckily you only have to do this once, but it’s a good case
 for planning your game and its base typeclasses *before* starting to
 build stuff.
 
 If you only have a few objects to change (such as when changing the
 Character typeclass and you are the only player), the in-game command
-``@typeclass`` can force-change an object's typeclass:
+``@typeclass`` can force-change an object’s typeclass:
 
 ::
 
@@ -225,7 +225,7 @@ another name like in the below example:
         class MyRoom(Object, BaseObject):
              [...]
 
-This doesn't actually change the meaning of the code, but might make the
+This doesn’t actually change the meaning of the code, but might make the
 relationships clearer inside a module.
 
 .. _Typeclassed: Typeclasses

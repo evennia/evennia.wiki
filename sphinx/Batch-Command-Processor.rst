@@ -12,7 +12,7 @@ The batch-command processor is a superuser-only function, invoked by
      > @batchcommand path.to.batchcmdfile
 
 Where ``path.to.batchcmdfile`` is the path to a *batch-command file*
-with the "``.ev``\ " file ending. This path is given like a python path
+with the “``.ev``” file ending. This path is given like a python path
 relative to a folder you define to hold your batch files, set with
 ``BATCH_IMPORT_PATH`` in your settings. Default folder is
 ``game/gamesrc/world``. So if you want to run the example batch file in
@@ -37,13 +37,13 @@ The batch file is a simple plain-text file containing Evennia commands.
 Just like you would write them in-game, except you have more freedom
 with line breaks.
 
-Here are the rules of syntax of an ``*.ev`` file. You'll find it's
+Here are the rules of syntax of an ``*.ev`` file. You’ll find it’s
 really, really simple:
 
 -  All lines having the ``#`` (hash)-symbol *as the first one on the
    line* are considered *comments*. All non-comment lines are treated as
    a command and/or their arguments.
--  Comment lines have an actual function -- they mark the *end of the
+-  Comment lines have an actual function – they mark the *end of the
    previous command definition*. So never put two commands directly
    after one another in the file - separate them with a comment, or the
    second of the two will be considered an argument to the first one.
@@ -124,7 +124,7 @@ Interactive mode
 
 Interactive mode allows you to more step-wise control over how the batch
 file is executed. This is useful for debugging and also if you have a
-large batch file and is only updating a small part of it -- running the
+large batch file and is only updating a small part of it – running the
 entire file again would be a waste of time (and in the case of
 ``@create``-ing objects you would to end up with multiple copies of
 same-named objects, for example). Use ``@batchcommand`` with the
@@ -146,7 +146,7 @@ only four commands in this batch file. Observe that the command
 
 To take a look at the full command you are about to run, use ``ll`` (a
 batch-processor version of ``look``). Use ``pp`` to actually process the
-current command (this will actually ``@create`` the button) -- and make
+current command (this will actually ``@create`` the button) – and make
 sure it worked as planned. Use ``nn`` (next) to go to the next command.
 Use ``hh`` for a list of commands.
 
@@ -155,7 +155,7 @@ reload the file. You will still be at the same command and can rerun it
 easily with ``pp`` as needed. This makes for a simple debug cycle. It
 also allows you to rerun individual troublesome commands - as mentioned,
 in a large batch file this can be very useful. Do note that in many
-cases, commands depend on the previous ones (e.g. if ``@create`` in the
+cases, commands depend on the previous ones (e.g. if ``@create`` in the
 example above had failed, the following commands would have had nothing
 to operate on).
 
@@ -176,42 +176,42 @@ The main issue is that when you run a batch-command script you (*you*,
 as in your superuser character) are actually moving around in the game
 creating and building rooms in sequence, just as if you had been
 entering those commands manually, one by one. You have to take this into
-account when creating the file, so that you can 'walk' (or teleport) to
+account when creating the file, so that you can ‘walk’ (or teleport) to
 the right places in order.
 
 This also means there are several pitfalls when designing and adding
 certain types of objects. Here are some examples:
 
 -  *Rooms that changes your `Command Set`_*: Imagine that you build a
-   'dark' room, which severely limits the cmdsets of those entering it
+   ‘dark’ room, which severely limits the cmdsets of those entering it
    (maybe you have to find the light switch to proceed). In your batch
    script you would create this room, then teleport to it - and promptly
    be shifted into the dark state where none of your normal build
-   commands work ...
+   commands work …
 -  *Auto-teleportation*: Rooms that automatically teleport those that
    enter them to another place (like a trap room, for example). You
    would be teleported away too.
 -  *Mobiles*: If you add aggressive mobs, they might attack you, drawing
    you into combat. If they have AI they might even follow you around
-   when building - or they might move away from you before you've had
+   when building - or they might move away from you before you’ve had
    time to finish describing and equipping them!
 
 The solution to all these is to plan ahead. Make sure that superusers
 are never affected by whatever effects are in play. Add an on/off switch
-to objects and make sure it's always set to *off* upon creation. It's
+to objects and make sure it’s always set to *off* upon creation. It’s
 all doable, one just needs to keep it in mind.
 
 Assorted notes
 --------------
 
-The fact that you build as 'yourself' can also be considered an
+The fact that you build as ‘yourself’ can also be considered an
 advantage however, should you ever decide to change the default command
 to allow others than superusers to call the processor. Since normal
 access-checks are still performed, a malevolent builder with access to
 the processor should not be able to do all that much damage (this is the
 main drawback of the `Batch Code Processor`_)
 
-`GNU Emacs`_ users might find it interesting to use emacs' *evennia
+`GNU Emacs`_ users might find it interesting to use emacs’ *evennia
 mode*. This is an Emacs major mode found in
 ``src/utils/evennia-mode.el``. It offers correct syntax highlighting and
 indentation with ``<tab>`` when editing ``.ev`` files in Emacs. See the

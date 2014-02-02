@@ -2,18 +2,18 @@
 this by the original initiator (rcaskey). As far as I know there is no
 active game code written apart from a Smaug area converter (how
 complete?). If anyone is willing to continue with this particular idea,
-they are welcome to do so. I will help out but I don't know anything
+they are welcome to do so. I will help out but I don’t know anything
 about Smaug myself. In the interim I will chalk this one down as being a
 stalled project. /Griatch*
 
 Introduction
 ============
 
-This is(was?) an initiative to create a "base" game system to be shipped
-with Evennia in a "contrib" folder. The game is an independent
+This is(was?) an initiative to create a “base” game system to be shipped
+with Evennia in a “contrib” folder. The game is an independent
 re-implementation of the basic stuff of the `SMAUG`_ system. No code
 from the original will be used, and no licensed content will be included
-in the release. For easy testing of content, rcaskey's SMAUG importer
+in the release. For easy testing of content, rcaskey’s SMAUG importer
 will be used.
 
 TODO, first prototype
@@ -26,8 +26,8 @@ of the functionality.
 #. Create custom `Objects`_ supporting the SMAUG system:
 
 -  Object->!SmaugObject->!SmaugBeing->!SmaugCharacter,Character
--  Object->!SmaugObject->!SmaugBeing->!SmaugMob-> ...
--  Object->!SmaugObject->!SmaugThing-> ...
+-  Object->!SmaugObject->!SmaugBeing->!SmaugMob-> …
+-  Object->!SmaugObject->!SmaugThing-> …
 
 #. Create limited subclasses or attributes on objects
 
@@ -37,7 +37,7 @@ of the functionality.
 #. Behind-the-scenes SMAUG engine
 
 -  Contest resolution
--  Mobs moving around, "AI"
+-  Mobs moving around, “AI”
 -  Base combat system
 
 #. Import of small data set, testing.

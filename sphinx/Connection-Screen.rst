@@ -1,4 +1,4 @@
-When you first connect to your game you are greeted by Evennia's default
+When you first connect to your game you are greeted by Evennia’s default
 connection screen. It welcomes you, gives you the server version and
 tells you how to connect.
 
@@ -30,7 +30,7 @@ These strings are used as connection screens and shown to the user at
 startup. If more than one screen is defined in the module, a random
 screen will be picked from among those available.
 
-Evennia's default screen is imported as ``DEFAULT_SCREEN`` from
+Evennia’s default screen is imported as ``DEFAULT_SCREEN`` from
 ``src.commands.connection_screen``. Remove the import at the top or
 redefine ``DEFAULT_SCREEN`` to get rid of the default. There is a
 commented-out example screen in the module that you can start from. You

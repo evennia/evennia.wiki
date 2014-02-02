@@ -15,7 +15,7 @@ as images, css and javascript files are served from ``src/web/media``.
 You can access the website during development by going to
 ``http://localhost:8000``.
 
-Since it's not recommended to edit files in ``src/`` directly, we need
+Since it’s not recommended to edit files in ``src/`` directly, we need
 to devise a way to allow website customization from ``game/gamesrc``.
 This is not really finalized at the current time so for now, your
 easiest course of action is as follows:
@@ -38,7 +38,7 @@ easiest course of action is as follows:
 
 You should now have a separate website you can edit as you like. Be
 aware that updates we do to ``src/web`` will not transfer automatically
-to your copy, so you'll need to apply updates manually.
+to your copy, so you’ll need to apply updates manually.
 
 Web client
 ----------
@@ -62,7 +62,7 @@ library from the jQuery homepage and put it in
 downloaded).
 
 The webclient requires the webserver to be running and is then found on
-``http://localhost:8000/webclient``. For now it's best to follow the
+``http://localhost:8000/webclient``. For now it’s best to follow the
 procedure suggested in the previous section if you want to customize it.
 
 .. _jQuery: http://jquery.com/

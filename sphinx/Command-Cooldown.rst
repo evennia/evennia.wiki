@@ -50,7 +50,7 @@ time to see if a desired delay has passed.
 
 We just check the ``lastcast`` flag, and update it if everything works
 out. Simple and very effective since everything is just stored in
-memory. The drawback of this simple scheme is that it's non-persistent.
+memory. The drawback of this simple scheme is that it’s non-persistent.
 If you do ``@reload``, the cache is cleaned and all such ongoing
 cooldowns will be forgotten. It is also limited only to this one
 command, other commands cannot (easily) check for this value.
@@ -80,7 +80,7 @@ storage.
 
 Since we are storing as an `Attribute`_, we need to identify the
 variable as ``firestorm_lastcast`` so we are sure we get the right one
-(we'll likely have other skills with cooldowns after all). But this
+(we’ll likely have other skills with cooldowns after all). But this
 method of using cooldowns also has the advantage of working *between*
 commands - you can for example let all fire-related spells check the
 same cooldown to make sure the casting of *Firestorm* blocks all

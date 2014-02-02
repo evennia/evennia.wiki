@@ -1,25 +1,25 @@
-A common way to implement a dynamic MUD is by using "tickers", also
-known as "heartbeats". A ticker is a timer that fires ("ticks" at a
+A common way to implement a dynamic MUD is by using “tickers”, also
+known as “heartbeats”. A ticker is a timer that fires (“ticks” at a
 given interval. The tick triggers updates in various game systems.
 Tickers are very common or even unavoidable in other mud code bases,
 where many systems are hard coded to rely on the concept of the global
-'tick'. Evennia has no such notion - the use of tickers (or not) is very
+‘tick’. Evennia has no such notion - the use of tickers (or not) is very
 much up to your game and which requirements you have. `Scripts`_ are
-powerful enough to act as any type of counter you want and the "ticker
-recipe" is just one convenient (and occationally effective) way of
+powerful enough to act as any type of counter you want and the “ticker
+recipe” is just one convenient (and occationally effective) way of
 cranking the wheels.
 
 When *not* to use tickers
 -------------------------
 
-First, let's consider when *not* to use tickers. Even if you are used to
+First, let’s consider when *not* to use tickers. Even if you are used to
 habitually relying on tickers for everything in other code bases, stop
 and think about what you really need them for. Notably you should
 *never* try implement a ticker to *catch changes*. Think about it - you
 might have to run the ticker every second to react to the change fast
 enough. Most likely nothing will have changed most of the time. So you
 are doing pointless calls (since skipping the call gives the same result
-as doing it). Making sure nothing's changed might even be
+as doing it). Making sure nothing’s changed might even be
 computationally expensive depending on the complexity of your system.
 Not to mention that you might need to run the check on every object in
 the database. Every second. Just to maintain status quo.
@@ -27,9 +27,9 @@ the database. Every second. Just to maintain status quo.
 Rather than checking over and over on the off-chance that something
 changed, consider a more proactive approach. Can you maybe implement
 your rarely changing system to *itself* report its change *whenever* it
-happens? It's almost always much cheaper/efficient if you can do things
-"on demand". Evennia itself uses hook methods for this very reason. The
-only real "ticker"-like thing in the default set is the one that saves
+happens? It’s almost always much cheaper/efficient if you can do things
+“on demand”. Evennia itself uses hook methods for this very reason. The
+only real “ticker”-like thing in the default set is the one that saves
 the uptime (which of course *always* changes every call).
 
 So, in summary, if you consider a ticker script that will fire very
@@ -41,20 +41,20 @@ ticker is rather when the timing itself is important.
 Ticker example - night/day system
 =================================
 
-Let's take the example of a night/day system. The way we want to use
+Let’s take the example of a night/day system. The way we want to use
 this is to have all outdoor rooms echo time-related messages to the
-room. Things like "The sun sets", "The church bells strike midnight" and
+room. Things like “The sun sets”, “The church bells strike midnight” and
 so on.
 
 One could imagine every `Objects`_ in the game having a script running
-on themselves that fire regularly. It's however much better (easier to
+on themselves that fire regularly. It’s however much better (easier to
 handle and using a lot less computing resources) to use a single,
-global, ticker script. You create a "global" Script the way you would
-any Script except you don't assign it to any particular object.
+global, ticker script. You create a “global” Script the way you would
+any Script except you don’t assign it to any particular object.
 
 To let objects use this global ticker, we will utilize a *subscription
 model*. In short this means that our Script holds an internal list of
-"subscribing" rooms. Whenever the Script fires it loops through this
+“subscribing” rooms. Whenever the Script fires it loops through this
 list and calls a given method on the subscribed object.
 
 .. code:: python
@@ -93,18 +93,18 @@ list and calls a given method on the subscribed object.
 This depends on your subscribing weather rooms defining the
 ``echo_daynight()`` method (presumably outputting some sort of message).
 
-It's worth noting that the simple recipe above can be used for all sorts
+It’s worth noting that the simple recipe above can be used for all sorts
 of tickers. Rooms are maybe not likely to unsubscribe very often, but
-consider a mob that "deactivates" when Characters are not around for
+consider a mob that “deactivates” when Characters are not around for
 example.
 
 This particular !TimeTicker-example could be further optimized. All
 subscribed rooms are after all likely to echo the same time related
 text. So this text can be pre-set already at the Script level and echoed
-to each room directly. This way the subscribed objects won't need a
+to each room directly. This way the subscribed objects won’t need a
 custom ``echo_daynight()`` method at all.
 
-Here's the more efficient example (only showing the new stuff).
+Here’s the more efficient example (only showing the new stuff).
 
 .. code:: python
 
@@ -132,7 +132,7 @@ Here's the more efficient example (only showing the new stuff).
                 else:
                     self.db.timeindex += 1
 
-Note that this ticker is unconnected to Evennia's default global in-game
+Note that this ticker is unconnected to Evennia’s default global in-game
 time script, and will thus be out of sync with that. A more advanced
 example would entail this script checking the current game time (in
 ``at_script_creation()`` or in ``at_start()``) so it can pick a matching
@@ -142,7 +142,7 @@ Testing the night/day ticker
 ----------------------------
 
 Tickers are really intended to be created and handled from your custom
-commands or in other coded systems. An "outdoor" room typeclass would
+commands or in other coded systems. An “outdoor” room typeclass would
 probably subscribe to the ticker itself from its
 ``at_object_creation()`` hook. Same would be true for mobs and other
 objects that could respond to outside stimuli (such as the presence of a

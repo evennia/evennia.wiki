@@ -2,16 +2,16 @@ When performing actions in Evennia it is often important that you store
 data for later. If you write a menu system, you have to keep track of
 the current location in the menu tree so that the player can give
 correct subsequent commands. If you are writing a combat system, you
-might have a combattant's next roll get easier dependent on if their
+might have a combattant’s next roll get easier dependent on if their
 opponent failed. Your characters will probably need to store
 roleplaying-attributes like strength and agility. And so on.
 
 | `Typeclassed`_ game entities ([Players]], `Objects`_, `Scripts`_ and
 [`Channels`_) always have *Attributes* associated with them.
-| Attributes are used to store any type of data 'on' such entities. This
+| Attributes are used to store any type of data ‘on’ such entities. This
 is different from storing data in properties already defined on entities
 (such as ``key`` or ``location``) - these have very specific names and
-require very specific types of data (for example you couldn't assign a
+require very specific types of data (for example you couldn’t assign a
 python *list* to the ``key`` property no matter how hard you tried).
 ``Attributes`` come into play when you want to assign arbitrary data to
 arbitrary names.
@@ -20,7 +20,7 @@ Saving and Retrieving data
 --------------------------
 
 To save persistent data on a Typeclassed object you normally use the
-``db`` (DataBase) operator. Let's try to save some data to a *Rose* (an
+``db`` (DataBase) operator. Let’s try to save some data to a *Rose* (an
 `Object`_):
 
 .. code:: python
@@ -35,7 +35,7 @@ that an *Attribute* is created behind the scenes and is stored in the
 database. Your rose will continue to have thorns throughout the life of
 the server now, until you deliberately remove them.
 
-To be sure to save **non-persistently**, i.e. to make sure NOT to create
+To be sure to save **non-persistently**, i.e. to make sure NOT to create
 a database entry, you use ``ndb`` (NonDataBase). It works in the same
 way:
 
@@ -103,7 +103,7 @@ The Attribute Handler
 The Attribute handler is what is used under the hood to manage the
 Attributes on an object. It is accessible as ``obj.attributes``. For
 most operations, the ``db`` or ``ndb`` wrappers are enough. But
-sometimes you won't know the attribute name beforehand or you need to
+sometimes you won’t know the attribute name beforehand or you need to
 manipulate your Attributes in more detail. The Attribute handler has the
 following methods (the argument lists are mostly shortened; you can see
 the full call signatures in ``src.typeclasses.models``):
@@ -136,11 +136,11 @@ Persistent vs non-persistent
 ----------------------------
 
 So *persistent* data means that your data will survive a server reboot,
-whereas with *non-persistent* data it will not ...
+whereas with *non-persistent* data it will not …
 
-... So why would you ever want to use non-persistent data? The answer
-is, you don't have to. Most of the time you really want to save as much
-as you possibly can. Non-persistent data is potentially useful in a few
+… So why would you ever want to use non-persistent data? The answer is,
+you don’t have to. Most of the time you really want to save as much as
+you possibly can. Non-persistent data is potentially useful in a few
 situations though.
 
 -  You are worried about database performance. Since Evennia caches
@@ -148,7 +148,7 @@ situations though.
    reading *and* writing to your Attribute very often (like many times
    per second). Reading from an already cached Attribute is as fast as
    reading any Python property. But even then this is not likely
-   something to worry about: Apart from Evennia's own caching, modern
+   something to worry about: Apart from Evennia’s own caching, modern
    database systems themselves also cache data very efficiently for
    speed. Our default database even runs completely in RAM if possible,
    alleviating much of the need to write to disk during heavy loads.
@@ -158,7 +158,7 @@ situations though.
    implementing some caching of your own. Or maybe you are testing a
    buggy `Script`_ that does potentially harmful stuff to your character
    object. With non-persistent storage you can be sure that whatever is
-   messed up, it's nothing a server reboot can't clear up.
+   messed up, it’s nothing a server reboot can’t clear up.
 -  You want to implement a fully or partly *non-persistent world*. Who
    are we to argue with your grand vision!
 
@@ -171,7 +171,7 @@ of objects), you can practically store any Python object that can be
 `pickled`_.
 
 If you store many objects however, you can only store them using normal
-Python structures (i.e. in either a *tuple*, *list*, *dictionary* or
+Python structures (i.e. in either a *tuple*, *list*, *dictionary* or
 *set*). All other iterables (such as custom containers) are converted to
 *lists* by the Attribute (see next section for the reason for this).
 Since you can nest dictionaries, sets, lists and tuples together in any
@@ -257,12 +257,12 @@ important to keep in mind so you are not confused by the results.
          print mylist # this is now [1,2,3,5]
          print mylist.db.mylist # this is also [1,2,3,5]
 
-To "disconnect" your extracted mutable variable from the database you
+To “disconnect” your extracted mutable variable from the database you
 simply need to convert the !PackedList or !PackedDict to a normal Python
 list or dictionary. This is done with the builtin ``list()`` and
-``dict()`` functions. In the case of "nested" lists and dicts, you only
-have to convert the "outermost" list/dict in order to cut the entire
-structure's connection to the database.
+``dict()`` functions. In the case of “nested” lists and dicts, you only
+have to convert the “outermost” list/dict in order to cut the entire
+structure’s connection to the database.
 
 .. code:: python
 
@@ -304,7 +304,7 @@ are specified `Locks`_. The relevant lock types are
 -  ``attredit`` - limits who may set/change this Attribute
 
 You cannot use the ``db`` handler to modify Attribute object (such as
-setting a lock on them) - The ``db`` handler will return the Attribute's
+setting a lock on them) - The ``db`` handler will return the Attribute’s
 *value*, not the Attribute object itself. Instead you use
 ``get_attribute_obj`` (see next section) which allows you to set the
 lock something like this:
@@ -313,9 +313,9 @@ lock something like this:
 
          obj.attributes.get("myattr", return_obj=True).locks.add("attread:all();attredit:perm(Wizards)")
 
-A lock is no good if nothing checks it -- and by default Evennia does
-not check locks on Attributes. You have to add a check to your
-commands/code wherever it fits (such as before setting an Attribute).
+A lock is no good if nothing checks it – and by default Evennia does not
+check locks on Attributes. You have to add a check to your commands/code
+wherever it fits (such as before setting an Attribute).
 
 .. code:: python
 

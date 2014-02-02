@@ -1,7 +1,7 @@
 Evennia was originally created in order to provide a MUX/MUSH-style
 development environment without the kludgery of softcode. Although it
 has since grown to be adaptable to any style of MU\ ``*`` it still ships
-with 'MUX-like' default commands.
+with ‘MUX-like’ default commands.
 
 This document will provide a quick overview of what softcode is, why it
 drove us to write Evennia, and why we instead use Python.
@@ -26,14 +26,14 @@ good understanding of functional programming practices.
 Examples of Softcode
 --------------------
 
-Here is a simple 'Hello World!' command:
+Here is a simple ‘Hello World!’ command:
 
 ::
 
     @set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
 
-Pasting this into a MUX/MUSH and typing 'hello' will theoretically yield
-'Hello World!', assuming certain flags are not set on your player
+Pasting this into a MUX/MUSH and typing ‘hello’ will theoretically yield
+‘Hello World!’, assuming certain flags are not set on your player
 object.
 
 Setting attributes is done via ``@set``. Softcode also allows the use of
@@ -68,7 +68,7 @@ Softcode is excellent at what it was intended for: simple things. It is
 an incredible tool if used for its intended purposes - an interactive
 object, a room with ambiance, simple global commands, simple economies
 and coded systems. However, once you start to try to write something
-like a complex combat system or a higher end economy, you're likely to
+like a complex combat system or a higher end economy, you’re likely to
 find yourself buried under a mountain of functions that span various
 objects and are of various length.
 
@@ -80,7 +80,7 @@ complex systems if not designed properly.
 
 To further illustrate the lack of readability for building larger
 systems in softcode, here is another example, !PennMush softcode this
-time, for implementing an "+info" command (it allows you to store pages
+time, for implementing an “+info” command (it allows you to store pages
 of extra character info that is later confirmed by admins and can be
 viewed by other players):
 
@@ -155,10 +155,10 @@ a bunch of small, one or two developer games, some of the benefit of
 softcode fades.
 
 Softcode is great in that it allows a mid to large sized staff all work
-on the same game without stepping on one another's toes. As mentioned
+on the same game without stepping on one another’s toes. As mentioned
 before, shell access is not necessary to develop a MUX or a MUSH.
 However, now that we are seeing a lot more small, one or two-man shops,
-the issue of shell access and stepping on each other's toes is a lot
+the issue of shell access and stepping on each other’s toes is a lot
 less.
 
 Our Solution
@@ -176,7 +176,7 @@ player coding system.
 | Advanced coding in Evennia is primarily intended to be done outside
 the game, in
 | full-fledged Python modules. Advanced building is best handled by
-extending Evennia's command system with your own sophisticated building
+extending Evennia’s command system with your own sophisticated building
 commands. We feel that with a small development team you are better off
 using
 | a professional source-control system (svn, git, bazaar, mercurial etc)
@@ -189,11 +189,11 @@ Adding advanced and flexible building commands to your game is easy and
 will probably be enough to satisfy most creative builders. However, if
 you really, *really* want to offer online coding there is of course
 nothing stopping you from adding that to Evennia, no matter our
-recommendations. You could even re-implement MUX' softcode in Python
+recommendations. You could even re-implement MUX’ softcode in Python
 should you be very ambitious.
 
 There is an experimental restricted python environment named *Evlang* to
-be found in our *contrib* folder. Being in this folder means it's not a
+be found in our *contrib* folder. Being in this folder means it’s not a
 part of the core server and is completely optional to use. Evlang could
 serve as a starting point if you want to go down the route of simple
 online player coding.

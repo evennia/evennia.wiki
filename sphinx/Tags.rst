@@ -6,7 +6,7 @@ not those outside. Another would be to quickly find everyone joined with
 a particular guild or everyone currently dead.
 
 *Tags* are database entities intended just for the task of marking
-("tagging") objects in order to organize them.
+(“tagging”) objects in order to organize them.
 
 Properties of Tags
 ------------------
@@ -25,7 +25,7 @@ Tags have the following properties, stored in the database:
 -  **category** - this category allows for retrieving only specific
    subsets of tags used for different purposes. An example is how
    Evennia handles object aliases - these are simply Tags, with the
-   category "alias".
+   category “alias”.
 -  **data** - this is an optional text field with information about the
    tag. Remember that Tags are shared between entities, so this field
    cannot hold any object-specific information. Usually it would be used
@@ -75,8 +75,8 @@ The Tag is a very useful thing and as such they are used under the hood
 to implement *Aliases* and *Permissions*. These are accessed via their
 own versons of taghandlers, named logically ``aliases`` and
 ``permissions``. The only difference between them and what the handler
-``tags`` does is that they use e.g. "object\_alias" and
-"object\_permission", "script\_aliases" etc. as the default category of
+``tags`` does is that they use e.g. “object\_alias” and
+“object\_permission”, “script\_aliases” etc. as the default category of
 the Tags they create. As long as you use the handlers this is not
 something you need to worry about.
 

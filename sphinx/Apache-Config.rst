@@ -1,11 +1,11 @@
 This is an optional section only relevant for advanced users preferring
-to use a third-party web server to power Evennia's front-end. For most
+to use a third-party web server to power Evennia’s front-end. For most
 users the in-built Twisted web server should be enough. The in-built
 server works out of the box without any extra configuration. Note that
 the ajax web client will probably *not* work (at least not without
 tweaking) on a third-party web server.
 
-You can run Evennia's web front end with `apache2`_ and `mod\_wsgi`_.
+You can run Evennia’s web front end with `apache2`_ and `mod\_wsgi`_.
 However, there seems to be no reason why the codebase should not also
 work with other modern web servers like nginx/lighttpd + gunicorn,
 Tornado, uwsgi, etc.
@@ -17,7 +17,7 @@ server, please let us know.
 SQLite Note
 -----------
 
-It's important to note that on Windows, you will be unable to run the
+It’s important to note that on Windows, you will be unable to run the
 game and your web presence at the same time due to evennia.db3 being
 locked while one has it opened. While Linux/Unix will let you run both
 concurrently, there **may** be issues with simultaneous read/writes by
@@ -36,7 +36,7 @@ Python projects. Code reloading is a breeze, Python modules are executed
 as a user of your choice (which is a great security win), and mod\_wsgi
 is easy to set up on most distributions.
 
-For the sake of brevity, this guide will refer you to mod\_wsgi's
+For the sake of brevity, this guide will refer you to mod\_wsgi’s
 `installation instructions`_ page, as their guides are great. For those
 that are running Debian or Ubuntu, you may install the entire stack with
 the following command:
@@ -45,9 +45,9 @@ the following command:
 
     sudo aptitude install libapache2-mod-wsgi
 
-This should install apache2 (if it isn't already), mod\_wsgi, and load
-the module. On Fedora or CentOS, you'll do this with ``yum`` and a
-similar package name that you'll need to search for. On Windows, you'll
+This should install apache2 (if it isn’t already), mod\_wsgi, and load
+the module. On Fedora or CentOS, you’ll do this with ``yum`` and a
+similar package name that you’ll need to search for. On Windows, you’ll
 need to download and install apache2 and mod\_wsgi binaries.
 
 Copy and modify the VHOST
@@ -65,7 +65,7 @@ locations within your setup.
 Restart/Reload Apache
 ~~~~~~~~~~~~~~~~~~~~~
 
-You'll then want to reload or restart apache2. On Debian/Ubuntu, this
+You’ll then want to reload or restart apache2. On Debian/Ubuntu, this
 may be done via:
 
 ::
@@ -75,7 +75,7 @@ may be done via:
 Enjoy
 ~~~~~
 
-With any luck, you'll be able to point your browser at your domain or
+With any luck, you’ll be able to point your browser at your domain or
 subdomain that you set up in your vhost and see the nifty default
 Evennia webpage. If not, read the hopefully informative error message
 and work from there. Questions may be directed to our `Evennia Community
@@ -102,7 +102,7 @@ If you get strange (and usually uninformative) ``Permission denied``
 errors from Apache, make sure that your ``evennia`` directory is located
 in a place the webserver may actually access. For example, some Linux
 distributions may default to very restrictive access permissions on a
-user's ``/home`` directory.
+user’s ``/home`` directory.
 
 | One user commented that they had to add the following to their
 | Apache config to get things to work. Not confirmed, but worth trying

@@ -14,7 +14,7 @@ download from us, really). Treat ``src/`` as a kind of library. You
 import useful functionality from here. If you see code you like,
 copy&paste it out into ``game/gamesrc`` and edit it there.
 
-If you find that ``src/`` *doesn't* support some functionality you need,
+If you find that ``src/`` *doesn’t* support some functionality you need,
 make a `Feature Request`_ about it. Same goes for `bugs`_. If you add
 features or fix bugs yourself, please consider `Contributing`_ your
 changes upstream!
@@ -42,10 +42,10 @@ Docs are here to help you
 -------------------------
 
 Some people find reading documentation extremely dull and shun it out of
-principle. That's your call, but reading docs really *does* help you,
-promise! Evennia's documentation is pretty thorough and knowing what is
+principle. That’s your call, but reading docs really *does* help you,
+promise! Evennia’s documentation is pretty thorough and knowing what is
 possible can often give you a lot of new cool game ideas. That said, if
-you can't find the answer in the docs, don't be shy to ask questions!
+you can’t find the answer in the docs, don’t be shy to ask questions!
 The `discussion group`_ and the `irc chat`_ are there for you.
 
 The most important point

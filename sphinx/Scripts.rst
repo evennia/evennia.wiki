@@ -1,5 +1,5 @@
 *Scripts* are the out-of-character siblings to the in-character
-`Objects`_. The name "Script" might suggest that they can only be used
+`Objects`_. The name “Script” might suggest that they can only be used
 to script the game but this is only part of their usefulness (in the end
 we had to pick a single name for them). Scripts are full Typeclassed
 database entities, just like Objects - with all the advantages this
@@ -21,10 +21,10 @@ The most obvious use of Scripts may be to use them as *timers* or
 *Events*. Consider a script running on the object ``Grandfather Clock``.
 The script has a timer that tells it to fire every hour. This allows the
 clock to chime regularly. The script might even regulate how often the
-clock must be rewound so it won't stop.
+clock must be rewound so it won’t stop.
 
 Scripts may act as changeable *States*. Consider for example creating a
-'dark' room. It has two scripts assigned on it - one ``DarkState``
+‘dark’ room. It has two scripts assigned on it - one ``DarkState``
 script, and one ``BrightState`` script. When characters enter the dark
 room, it assigns a custom `Command Set`_ to them. This command set
 defines the parameters of the state they describe. In this case it
@@ -73,7 +73,7 @@ Custom script modules are usually stored in ``game/gamesrc/scripts``. As
 a convenience you can inherit sripts from ``ev.Script``.
 
 If you add scripts to `Objects`_ the script can then manipulate the
-object as desired. The script is added to the object's *script handler*,
+object as desired. The script is added to the object’s *script handler*,
 called simply ``scripts``. The handler takes care of all initialization
 and startup of the script for you.
 
@@ -104,10 +104,10 @@ Properties and functions defined on Scripts
 A Script has all the properties of a typeclassed object, such as ``db``
 and ``ndb``\ (see `Typeclasses`_). Setting ``key`` is useful in order to
 manage scripts (delete them by name etc). These are usually set up in
-the Script's typeclass, but can also be assigned on the fly as keyword
+the Script’s typeclass, but can also be assigned on the fly as keyword
 arguments to ``ev.create_script``.
 
--  ``desc`` - an optional description of the script's function. Seen in
+-  ``desc`` - an optional description of the script’s function. Seen in
    script listings.
 -  ``interval`` - how often the script should run. If ``interval == 0``
    (default), it runs forever, without any repeating (it will not accept
@@ -118,7 +118,7 @@ arguments to ``ev.create_script``.
    ``interval > 0``. If repeats is set to ``<= 0``, the script will
    repeat indefinitely.
 -  ``persistent``- if this script should survive a server *reset* or
-   server *shutdown*. (You don't need to set this for it to survive a
+   server *shutdown*. (You don’t need to set this for it to survive a
    normal reload - the script will be paused and seamlessly restart
    after the reload is complete).
 
@@ -130,9 +130,9 @@ There is one special property:
    an argument to the ``utils.create.create_script`` function, the
    ``obj`` property will be set to ``myobj`` for you.
 
-| It's also imperative to know the hook functions. Normally, overriding
+| It’s also imperative to know the hook functions. Normally, overriding
 these are all the customization
-| you'll need to do in Scripts. You can find longer descriptions of
+| you’ll need to do in Scripts. You can find longer descriptions of
 these in ``src/scripts/scripts.py``.
 
 -  ``at_script_creation()`` - this is usually where the script class
@@ -154,9 +154,9 @@ these in ``src/scripts/scripts.py``.
    ``True``, in which case the system will wait ``interval`` seconds
    before calling.
 -  ``at_stop()`` - this is called when the script stops for whatever
-   reason. It's a good place to do custom cleanup.
+   reason. It’s a good place to do custom cleanup.
 -  ``at_server_reload()`` - this is called whenever the server is
-   warm-rebooted (e.g. with the ``@reload`` command). It's a good place
+   warm-rebooted (e.g. with the ``@reload`` command). It’s a good place
    to save non-persistent data you might want to survive a reload.
 -  ``at_server_shutdown()`` - this is called when a system reset or
    systems shutdown is invoked.

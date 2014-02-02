@@ -1,7 +1,7 @@
 This is a quick first-time tutorial expanding on the `Commands`_
 documentation.
 
-Let's assume you have just downloaded Evennia and want to try to add a
+Let’s assume you have just downloaded Evennia and want to try to add a
 new command. This is the fastest way to do it.
 
 Tell Evennia where to look for custom commands/cmdsets
@@ -14,7 +14,7 @@ new additional commands of your own.
 #. There is a subfolder here named ``examples``. *Copy* the files
    ``examples/command.py`` and ``examples/cmdset.py`` to your current
    directory (game/gamesrc/commands). You can rename them as you please,
-   but in this example we assume you don't.
+   but in this example we assume you don’t.
 #. Edit ``game/settings.py``, adding the following line:
 
    ::
@@ -30,7 +30,7 @@ Creating a custom command
 #. Edit your newly copied ``game/gamesrc/commands/command.py``. This
    template already imports everything you need.
 #. Create a new class in ``command.py`` that inherits from
-   ``MuxCommand``. Let's call it ``CmdEcho`` in this example.
+   ``MuxCommand``. Let’s call it ``CmdEcho`` in this example.
 #. Set the class variable ``key`` to a good command name, like ``echo``.
 #. Set the ``locks`` property on the command to a suitable
    `lockstring`_. If you are unsure, use ``"cmd:all()"``.
@@ -118,7 +118,7 @@ Commands and using Cmdsets in various ways.
 Adding the command to specific object types
 -------------------------------------------
 
-You do not *have* to expand the ``CharacterCmdSet``, it's just the
+You do not *have* to expand the ``CharacterCmdSet``, it’s just the
 easiest example. The cmdset system is very generic. You can create your
 own cmdsets and add them to objects as you please (just how to control
 how they merge with the existing set is described in detail in the
@@ -152,7 +152,7 @@ permanent on that single object, not on other objects of that type,
 which is usually what you want.
 
 To make sure all new created objects get your new merged set, put the
-``cmdset.add`` call in your custom `Typeclasses`_'
+``cmdset.add`` call in your custom `Typeclasses`_\ ’
 ``at_object_creation`` method:
 
 .. code:: python
@@ -170,7 +170,7 @@ All new objects of this typeclass will now start with this cmdset.
 only called *once*, when the object is first created. This means that if
 you already have existing objects in your databases using that
 typeclass, they will not have been initiated the same way. There are
-many ways to update them; since it's a one-time update you can usually
+many ways to update them; since it’s a one-time update you can usually
 just simply loop through them. As superuser, try the following:
 
 ::
@@ -181,7 +181,7 @@ just simply loop through them. As superuser, try the following:
 This goes through all objects in your database having the right
 typeclass, adding the new cmdset to each. The good news is that you only
 have to do this if you want to post-add cmdsets. If you just want to add
-a new command, you can just add that command to the cmdset's
+a new command, you can just add that command to the cmdset’s
 ``at_cmdset_creation`` and @reload.
 
 .. _Commands: Commands

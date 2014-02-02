@@ -1,9 +1,9 @@
 This will help you download, install and start Evennia for the first
 time.
 
-*Note: You don't need to make anything visible to the 'net in order to
-run and test out Evennia. Apart from installing and updating you don't
-even need to have an internet connection. Of course you'll probably want
+*Note: You don’t need to make anything visible to the ’net in order to
+run and test out Evennia. Apart from installing and updating you don’t
+even need to have an internet connection. Of course you’ll probably want
 to put your game online once it matures enough, but until then it works
 fine to develop and play around completely in the sanctity and isolation
 of your local machine.*
@@ -11,7 +11,7 @@ of your local machine.*
 Quick start
 -----------
 
-For you who are extremely impatient, here's the gist of getting a
+For you who are extremely impatient, here’s the gist of getting a
 vanilla Evennia install running.
 
 #. Get the pre-requisites (Python, Django, Twisted, South and
@@ -47,7 +47,7 @@ work.
 If you run into problems, or have success running Evennia on another
 platform, please let us know.
 
-You'll need the following packages and minimum versions in order to run
+You’ll need the following packages and minimum versions in order to run
 Evennia:
 
 -  `Python`_ (v2.6+, not supporting v3.x).
@@ -61,7 +61,7 @@ Evennia:
    Django. As a backup you can also try the older `PIL`_, on which
    Pillow is based.
 -  `South`_ (v0.8.4+)
--  South is used to track and apply changes to the database's structure.
+-  South is used to track and apply changes to the database’s structure.
 
 To download/update Evennia:
 
@@ -102,7 +102,7 @@ also need to get at least ``twisted-conch`` and ``twisted-web``).*
 
 Distributions can usually not keep fully up-to-date with the latest
 security fixes. So for an online server it is highly recommended to use
-Python's `easy\_install`_ or, better, the newer `pip`_ to get some or
+Python’s `easy\_install`_ or, better, the newer `pip`_ to get some or
 all of the dependencies instead:
 
 ::
@@ -145,8 +145,8 @@ online tutorials on using the Windows command line, one example is found
 `here <http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/>`__.
 
 Windows users may want to install `ActivePython`_ instead of the usual
-Python. Get the 32-bit version (it seems the 64-bit one won't let you
-download any packages without paying for a "Business" license). If
+Python. Get the 32-bit version (it seems the 64-bit one won’t let you
+download any packages without paying for a “Business” license). If
 !ActivePython is installed, you can use `pypm`_ in the same manner as
 ``easy_install``/``pip`` above. This *greatly* simplifies getting
 started on Windows - this platform defaults to lacking sane developer
@@ -161,10 +161,10 @@ write:
 Windows users not using ActivePython or virtual environments will have
 to manually download and install the packages in turn (including their
 own dependencies in the list above). Most have normal Windows
-installers, but in some cases you'll need to know how to use the Windows
-command prompt to execute python install scripts (it's usually not
+installers, but in some cases you’ll need to know how to use the Windows
+command prompt to execute python install scripts (it’s usually not
 harder than running ``python setup.py install`` from the downloaded
-package's folder).
+package’s folder).
 
 Step 1: Obtaining the Server
 ----------------------------
@@ -222,7 +222,7 @@ than the default SQLite3 database engine. You *never* want to modify
 will be overwritten with new versions and features.
 
 If you would like to use something other than the default SQLite3 setup
-(which works "out of the box"), you'll need to copy the ``DATABASE_*``
+(which works “out of the box”), you’ll need to copy the ``DATABASE_*``
 variables from ``settings_defaults.py`` and paste them to
 ``settings.py``, making your modifications there.
 
@@ -242,7 +242,7 @@ with the tables Evennia needs:
 
      python manage.py syncdb
 
-You will see a lot of spammy install messages. If all goes well, you're
+You will see a lot of spammy install messages. If all goes well, you’re
 ready to continue to the next step. If not, look at the error messages
 and double-check your ``settings.py`` file.
 
@@ -266,7 +266,7 @@ from the evennia homepage.
 Step 3: Starting and Stopping the Server
 ----------------------------------------
 
-To start the server, make sure you're in the ``evennia/game`` directory
+To start the server, make sure you’re in the ``evennia/game`` directory
 and execute ``evennia.py`` like this:
 
 ::
@@ -295,7 +295,7 @@ To stop Evennia, do:
      python evennia.py stop
 
 See `Running Evennia`_ for more advanced options on controlling
-Evennia's processes.
+Evennia’s processes.
 
 Step 4: Connecting to the server
 --------------------------------
@@ -358,7 +358,7 @@ virtual environment in here.
     <path_to_this_place>\Scripts\activate.bat
 
 The virtual environment within our *mudenv* folder is now active. Things
-will not seem to have changed very much, and indeed they haven't - the
+will not seem to have changed very much, and indeed they haven’t - the
 only difference is that python programs will now look to the python
 installation in this folder instead of the system-centric ones.
 
@@ -373,7 +373,7 @@ These newly installed packages are *only* localized to the virtual
 environment, they do not affect the normal versions of programs you run
 in the rest of your system. So you could for example experiment with
 bleeding-edge, unstable libraries or go back to older versions without
-having to worry about messing up other things. It's also very easy to
+having to worry about messing up other things. It’s also very easy to
 uninstall the whole thing in one go - just delete your ``mudenv``
 folder.
 
@@ -406,7 +406,7 @@ system.
 
 Next you activate and set up the virtual environment as normal. Make
 sure to install all dependencies to the virtual environment. If ``pip``
-aborts with a message about "dependence is already satisfied", use the
+aborts with a message about “dependence is already satisfied”, use the
 ``--upgrade`` option. This way PyPy-enhanced versions of the
 dependencies will be installed wherever applicable.
 

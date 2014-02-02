@@ -10,10 +10,10 @@ pages where split in two for easy reading.
 | such as *look*, *get*, *drop* and so on, or administrative commands
 | such as *examine* or *@dig*.
 
-| The `default commands`_ coming with Evennia are 'MUX-like' in that
+| The `default commands`_ coming with Evennia are ‘MUX-like’ in that
 they
 | use @ for admin commands, support things like switches, syntax with
-the '=' symbol etc, but
+the ‘=’ symbol etc, but
 | there is nothing that prevents you from implementing a completely
 | different command scheme for your game. You can find the default
 | commands in ``src/commands/default``. You should not edit these
@@ -34,8 +34,8 @@ wiki page for ease of reading).
    a character object you will make all the commands therein available
    to use by that character. You can also store command sets on normal
    objects if you want users to be able to use the object in various
-   ways. Consider a "Tree" object with a cmdset defining the commands
-   *climb* and *chop down*. Or a "Clock" with a cmdset containing the
+   ways. Consider a “Tree” object with a cmdset defining the commands
+   *climb* and *chop down*. Or a “Clock” with a cmdset containing the
    single command *check time*.
 
 This page goes into full detail about how to use Commands. To fully use
@@ -48,10 +48,10 @@ Defining Commands
 
 All commands are implemented as normal Python classes inheriting from
 the base class ``Command`` (``ev.Command``). You will find that this
-base class is very "bare". The default commands of Evennia actually
+base class is very “bare”. The default commands of Evennia actually
 inherit from a child of ``Command`` called ``MuxCommand`` - this is the
 class that knows all the mux-like syntax like ``/switches``, splitting
-by "=" etc. Below we'll avoid mux-specifics and use the base ``Command``
+by “=” etc. Below we’ll avoid mux-specifics and use the base ``Command``
 class directly.
 
 .. code:: python
@@ -79,9 +79,9 @@ a few useful properties that you can assume to always be available.
 Properties assigned to the command instance at run-time
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let's say player *Bob* with a character *!BigGuy* enters the command
+Let’s say player *Bob* with a character *!BigGuy* enters the command
 *look at sword*. After the system having successfully identified this a
-the "look" command and determined that *!BigGuy* really has access to a
+the “look” command and determined that *!BigGuy* really has access to a
 command named ``look``, it chugs the ``look`` command class out of
 storage and either loads an existing Command instance from cache or
 creates one. After some more checks it then assigns it the following
@@ -96,18 +96,18 @@ properties:
 -  ``cmdstring`` - the matched key for the command. This would be *look*
    in our example.
 -  ``args`` - this is the rest of the string, except the command name.
-   So if the string entered was *look at sword*, ``args`` would be "*at
-   sword*\ ".
+   So if the string entered was *look at sword*, ``args`` would be “*at
+   sword*”.
 -  ``obj`` - the game `Object`_ on which this command is defined. This
    need not be the caller, but since ``look`` is a common (default)
    command, this is probably defined directly on *BigGuy* - so ``obj``
    will point to BigGuy. Otherwise ``obj`` could be a Player or any
    interactive object with commands defined on it, like in the example
-   of the "check time" command defined on a "Clock" object or a `red
-   button`_ that you can "``push``\ ".
+   of the “check time” command defined on a “Clock” object or a `red
+   button`_ that you can “``push``”.
 -  ``cmdset`` - this is a reference to the merged CmdSet (see below)
    from which this command was matched. This variable is rarely used,
-   it's main use is for the `auto-help system`_ (*Advanced note: the
+   it’s main use is for the `auto-help system`_ (*Advanced note: the
    merged cmdset need NOT be the same as ``BigGuy.cmdset``. The merged
    set can be a combination of the cmdsets from other objects in the
    room, for example*).
@@ -125,7 +125,7 @@ Beyond the properties Evennia always assigns to the command at run-time
 
 -  ``key`` (string) - the identifier for the command, like ``look``.
    This should (ideally) be unique. A key can consist of more than one
-   word, like "press button" or "pull left lever". Note that *both*
+   word, like “press button” or “pull left lever”. Note that *both*
    ``key`` and ``aliases`` below determine the identity of a command. So
    two commands are considered if either matches. This is important for
    merging cmdsets described below.
@@ -135,7 +135,7 @@ Beyond the properties Evennia always assigns to the command at run-time
 -  ``locks`` (string) - a `lock definition`_, usually on the form
    ``cmd:<lockfuncs>``. Locks is a rather big topic, so until you learn
    more about locks, stick to giving the lockstring ``"cmd:all()"`` to
-   make the command available to everyone (if you don't put a lock
+   make the command available to everyone (if you don’t put a lock
    string, this will be assigned for you).
 -  ``help_category`` (optional string) - setting this helps to structure
    the auto-help into categories. If none is set, this will be set to
@@ -145,7 +145,7 @@ Beyond the properties Evennia always assigns to the command at run-time
    have done to it) will be stored by the system and can be accessed by
    the next command by retrieving ``self.caller.ndb.last_cmd``. The next
    run command will either clear or replace the storage.
--  'arg\_regex' (optional raw string): This should be given as a `raw
+-  ‘arg\_regex’ (optional raw string): This should be given as a `raw
    regular expression string`_. The regex will be compiled by the system
    at runtime. This allows you to customize how the part *immediately
    following* the command name (or alias) must look in order for the
@@ -157,7 +157,7 @@ Beyond the properties Evennia always assigns to the command at run-time
    for example force the parser to require a space to follow the command
    name (regex string for this would be ``r"\s.**?|$"``). In that case,
    only ``"look me"`` will work whereas ``"lookme"`` will lead to an
-   "command not found" error.
+   “command not found” error.
 -  ``func_parts`` (optional list of methods). Not defined by default,
    used if it exists. This list of methods will be called in sequence,
    each given a chance to yield execution. This allows for multi-part
@@ -167,18 +167,18 @@ Beyond the properties Evennia always assigns to the command at run-time
    for turning off the `auto-help
    system <HelpSystem#Command_Auto-help_system>`__ on a per-command
    basis. This could be useful if you either want to write your help
-   entries manually or hide the existence of a command from ``help``'s
+   entries manually or hide the existence of a command from ``help``\ ’s
    generated list.
 
 You should also implement at least two methods, ``parse()`` and
-``func()`` (You could also implement ``perm()``, but that's not needed
+``func()`` (You could also implement ``perm()``, but that’s not needed
 unless you want to fundamentally change how access checks work).
 
 -  ``parse()`` is intended to parse the arguments (``self.args``) of the
    function. You can do this in any way you like, then store the
-   result(s) in variable(s) on the command object itself (i.e. on
+   result(s) in variable(s) on the command object itself (i.e. on
    ``self``). To take an example, the default mux-like system uses this
-   method to detect "command switches" and store them as a list in
+   method to detect “command switches” and store them as a list in
    ``self.switches``. Since the parsing is usually quite similar inside
    a command scheme you should make ``parse()`` as generic as possible
    and then inherit from it rather than re-implementing it over and
@@ -193,7 +193,7 @@ Finally, you should always make an informative `doc string`_
 by the `Help System`_ to create the help entry for this command. You
 should decide on a way to format your help and stick to that.
 
-Below is how you define a simple alternative "``smile``\ " command:
+Below is how you define a simple alternative “``smile``” command:
 
 .. code:: python
 
@@ -263,10 +263,10 @@ learning about commands.*
 
 | There are several command-situations that are exceptional in the eyes
 | of the server. What happens if the player enters an empty string? What
-| if the 'command' given is infact the name of a channel the user wants
+| if the ‘command’ given is infact the name of a channel the user wants
 | to send a message to? Or if there are multiple command possibilities?
 
-Such 'special cases' are handled by what's called *system commands*. A
+Such ‘special cases’ are handled by what’s called *system commands*. A
 system command is defined in the same way as other commands, except that
 their name (key) must be set to one reserved by the engine (the names
 are defined at the top of ``src/commands/cmdhandler.py``). You can find
@@ -286,23 +286,23 @@ can find the command keys they use as properties on ``ev.syscmdkeys``
    editors that interpret non-commands as text input (an empty line in
    the editing buffer).
 -  Command not found (``syscmdkeys.CMD_NOMATCH``) - No matching command
-   was found. Default is to display the "Huh?" error message.
+   was found. Default is to display the “Huh?” error message.
 -  Several matching commands where found (``syscmdkeys.CMD_MULTIMATCH``)
    - Default is to show a list of matches.
 -  User is not allowed to execute the command
-   (``syscmdkeys.CMD_NOPERM``) - Default is to display the "Huh?" error
+   (``syscmdkeys.CMD_NOPERM``) - Default is to display the “Huh?” error
    message.
 -  Channel (``syscmdkeys.CMD_CHANNEL``) - This is a `Channel`_ name of a
-   channel you are subscribing to - Default is to relay the command's
+   channel you are subscribing to - Default is to relay the command’s
    argument to that channel. Such commands are created by the Comm
    system on the fly depending on your subscriptions.
--  New session connection ('syscmdkeys.CMD\_LOGINSTART'). This command
+-  New session connection (‘syscmdkeys.CMD\_LOGINSTART’). This command
    name should be put in the ``settings.CMDSET_UNLOGGEDIN``. Whenever a
    new connection is established, this command is always called on the
    server (default is to show the login screen).
 
-Below is an example of redefining what happens when the player don't
-give any input (e.g. just presses return). Of course the new system
+Below is an example of redefining what happens when the player don’t
+give any input (e.g. just presses return). Of course the new system
 command must be added to a cmdset as well before it will work.
 
 .. code:: python
@@ -353,7 +353,7 @@ auto-creates a `CmdSet`_ on themselves when they load. This cmdset has a
 single dynamically created Command with the same properties (key,
 aliases and locks) as the Exit object itself. When entering the name of
 the exit, this dynamic exit-command is triggered and (after access
-checks) moves the Character to the exit's destination.
+checks) moves the Character to the exit’s destination.
 
 Whereas you could customize the Exit object and its command to achieve
 completely different behaviour, you will usually be fine just using the
@@ -376,12 +376,12 @@ command handler sequence looks for a logged-in user:
 -  If input is an empty string, resend command as ``CMD_NOINPUT``. If no
    such command is found in cmdset, ignore.
 -  If command.key matches ``settings.IDLE_COMMAND``, update timers but
-   don't do anything more.
+   don’t do anything more.
 
-#. Evennia's *commandhandler* gathers the !CmdSets available to *caller*
+#. Evennia’s *commandhandler* gathers the !CmdSets available to *caller*
    at the time:
 
--  The caller's own currently active !CmdSet.
+-  The caller’s own currently active !CmdSet.
 -  The active !CmdSets of eventual objects in the same location (if
    any). This includes commands on `Exits <Objects#Exits>`__.
 -  Sets of dynamically created *System commands* representing available
@@ -392,8 +392,8 @@ command handler sequence looks for a logged-in user:
    Grouping avoids order-dependent issues of merging multiple same-prio
    sets onto lower ones.
 #. All the grouped !CmdSets are *merged* in reverse priority into one
-   combined !CmdSet according to each set's merge rules.
-#. Evennia's *command parser* takes the merged cmdset and matches each
+   combined !CmdSet according to each set’s merge rules.
+#. Evennia’s *command parser* takes the merged cmdset and matches each
    of its commands (using its key and aliases) against the beginning of
    the string entered by *caller*. This produces a set of candidates.
 #. The *cmd parser* next rates the matches by how many characters they
@@ -419,7 +419,7 @@ command handler sequence looks for a logged-in user:
 #. Assign several useful variables to the command instance.
 #. Call ``at_pre_command()`` on the command instance.
 #. Call ``parse()`` on the command instance. This is is fed the
-   remainder of the string, after the name of the command. It's intended
+   remainder of the string, after the name of the command. It’s intended
    to pre-parse the string int a form useful for the ``func()`` method.
 #. Call ``func()`` on the command instance. This is the functional body
    of the command, actually doing useful things.
@@ -441,12 +441,12 @@ thus do so asynchronously, using callbacks.
          deferred.addCallback(callback, self.caller)
 
 This is probably not relevant to any but the most advanced/exotic
-designs (one might use it to create a "nested" command structure for
+designs (one might use it to create a “nested” command structure for
 example).
 
 The ``save_for_next`` class variable can be used to implement
 state-persistent commands. For example it can make a command operate on
-"it", where it is determined by what the previous command operated on.
+“it”, where it is determined by what the previous command operated on.
 
 .. _Command Sets: Command%20Sets
 .. _default commands: Default%20Command%20Help

@@ -8,7 +8,7 @@ Actual Evennia bugs should be reported in `Issues`_.
 Editing code directly in ``src/``
 ---------------------------------
 
-Don't do this. Doing local changes to ``src`` will eventually conflict
+Don’t do this. Doing local changes to ``src`` will eventually conflict
 with changes done by the Evennia developers. Rather you should import
 ``src``-modules into your own custom modules in ``game/gamesrc`` (or
 copy&paste them over if you want to expand on the defaults). Next you
@@ -37,10 +37,10 @@ Create typeclassed object by calling the typeclass
 --------------------------------------------------
 
 Alas, you cannot create a new Typeclass by just initializing the
-classname. So ``obj = Object()`` won't do what you want. Whereas
-Evennia's Typeclasses behave *pretty much* like normal Python classes,
-this is one of the situations where they don't. You need to use
-Evennia's create functions to add new objects. So use e.g.
+classname. So ``obj = Object()`` won’t do what you want. Whereas
+Evennia’s Typeclasses behave *pretty much* like normal Python classes,
+this is one of the situations where they don’t. You need to use
+Evennia’s create functions to add new objects. So use e.g.
 ``ev.create_object()``, ``ev.create_script()`` etc. (these are defined
 in ``src/utils/create.py``). This will set up the Typeclass database
 connection behind the scenes.
@@ -63,10 +63,10 @@ your Player. From the web interface you must do this manually.
 
 So, when creating the Player, make sure to also create the Character
 *from the same form* as you create the Player from. This should set
-everything up for you. Otherwise you need to manually set the "player"
-property on the Character and the "character" property on the Player to
+everything up for you. Otherwise you need to manually set the “player”
+property on the Character and the “character” property on the Player to
 point to each other. You must also set the lockstring of the Character
-to allow the Player to "puppet" this particular character.
+to allow the Player to “puppet” this particular character.
 
 Mutable attributes and their connection to the database
 -------------------------------------------------------
@@ -92,7 +92,7 @@ database when changed). So if you do
 this updates the database behind the scenes, so both ``alist`` and
 ``object.db.mylist`` are now ``[1,2,3,4]``
 
-If you don't want this, convert the mutable object to its normal Python
+If you don’t want this, convert the mutable object to its normal Python
 form.
 
 ::
@@ -101,15 +101,15 @@ form.
      blist.append(4)
 
 The property ``blist`` is now ``[1,2,3,4]`` whereas ``object.db.mylist``
-remains unchanged. You'd need to explicitly re-assign to the ``mylist``
+remains unchanged. You’d need to explicitly re-assign to the ``mylist``
 Attribute in order to update the database. If you store nested mutables
-you only need to convert the "outermost" one in order to "break" the
+you only need to convert the “outermost” one in order to “break” the
 connection to the database like this.
 
 Commands are matched by name or alias
 -------------------------------------
 
-When merging `command sets`_ it's important to remember that command
+When merging `command sets`_ it’s important to remember that command
 objects are identified *both* by key *or* alias. So if you have a
 command with a key ``look`` and an alias ``ls``, introducing another
 command with a key ``ls`` will be assumed by the system to be
@@ -123,8 +123,8 @@ General shakiness of the web admin
 
 Since focus has been on getting the underlying python core to work
 efficiently, the web admin is not quite as stable nor easy to use as
-we'd like at this point. Also, the web-based html code is, while
-working, not very pretty or clean. These are areas where we'd much
+we’d like at this point. Also, the web-based html code is, while
+working, not very pretty or clean. These are areas where we’d much
 appreciate getting more input and help.
 
 Known upstream bugs

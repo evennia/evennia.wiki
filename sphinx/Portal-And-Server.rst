@@ -38,7 +38,7 @@ arriving to the Portal Session is sent on to its mirror Server session
 and vice versa.
 
 During certain situations, the portal- and server-side sessions are
-"synced" with each other:
+“synced” with each other:
 
 -  The Player closes their client, killing the Portal Session. The
    Portal syncs with the Server to make sure the corresponding Server
@@ -47,9 +47,9 @@ During certain situations, the portal- and server-side sessions are
    The Server then syncs with the Portal to make sure to close the
    Portal connection cleanly.
 -  The Server is rebooted/reset/shutdown - The Server Sessions are
-   copied over ("saved") to the Portal side. When the Server comes back
+   copied over (“saved”) to the Portal side. When the Server comes back
    up, this data is returned by the Portal so the two are again in sync.
-   This way a Player's login status and other connection-critical things
+   This way a Player’s login status and other connection-critical things
    can survive a server reboot (assuming the Portal is not stopped at
    the same time, obviously).
 

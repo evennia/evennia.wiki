@@ -19,10 +19,10 @@ command, followed by the prompt. As an example: 
 MUD clients can be set to detect prompts like this and display them in
 various client-specific ways.
 
-To add this kind of "after-every-command-prompt", you can use the
+To add this kind of “after-every-command-prompt”, you can use the
 ``at_post_cmd()`` hook. This is to be defined on the Command class and
 Evennia will always call it right after ``func()`` has finished
-executing. For this to appear after every command you enter, it's best
+executing. For this to appear after every command you enter, it’s best
 to put this in the parent for your own commands. You can also put it
 only in certain commands (might not be too useful to show it if you are
 doing game administration for example).
@@ -50,7 +50,7 @@ a command prompt after this change - they are inheriting from
 default commands you need to copy&paste the default command definitions
 to ``game/gamesrc/commands`` and modify them so they inherit from your
 new parent (and re-point Evennia to use your custom versions as
-described `here`_). If you only want to add the hook and don't need to
+described `here`_). If you only want to add the hook and don’t need to
 change anything else you can just create stubs in modules in
 ``game/gamesrc/commands`` on this form:
 
@@ -66,7 +66,7 @@ change anything else you can just create stubs in modules in
             pass
 
 This multiple inheritance should make use of your custom ``at_post_cmd``
-hook while otherwise using the default command's code. This type of
+hook while otherwise using the default command’s code. This type of
 overload is useful not only for adding prompts but for many different
 forms of overloading default functionality.
 
@@ -92,10 +92,10 @@ before* the function return:
     HP:10, SP:20, MP: 5 
     You see nothing special.
 
-... which might be cool too, but is not what we wanted. To have the
-prompt appear on the same line as the return, we need to change how
-messages are returned to the player. This means a slight modification to
-our *Character typeclass* (see `here <Objects#Characters>`__ on how to
+… which might be cool too, but is not what we wanted. To have the prompt
+appear on the same line as the return, we need to change how messages
+are returned to the player. This means a slight modification to our
+*Character typeclass* (see `here <Objects#Characters>`__ on how to
 change the default Character class to your custom one).
 
 All in-game commands use the ``object.msg()`` method for communicating

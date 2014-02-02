@@ -9,7 +9,7 @@ Search
 ------
 
 A common thing to do is to search for objects. The most common time one
-needs to do this is inside a command body. There it's easiest to use the
+needs to do this is inside a command body. There it’s easiest to use the
 ``search`` method defined on all objects. This will search for objects
 in the same location and inside the caller:
 
@@ -34,19 +34,19 @@ functions in ``src.utils.search``. You can access these as shortcuts
 method. They are really just shortcuts to the django-database search
 methods, like ``ObjectDB.objects.search()``.
 
-**Note:** If you are a Django whiz, you might be tempted to use Django's
+**Note:** If you are a Django whiz, you might be tempted to use Django’s
 database search functions directly (using ``filter``, ``get`` etc). Just
 remember that such operations will return *django models* whereas
-Evennia's manager methods will return their *typeclasses*. It's easy to
+Evennia’s manager methods will return their *typeclasses*. It’s easy to
 convert between them with ``dbobj.typeclass`` and ´typeclass.dbobj´, but
-you should remember this distinction. If you stick with Evennia's search
+you should remember this distinction. If you stick with Evennia’s search
 methods you will always get typeclasses back.
 
 Create
 ------
 
 | Apart from the in-game build commands (``@create`` etc), you can also
-build all of Evennia's game entities directly in code (for example when
+build all of Evennia’s game entities directly in code (for example when
 defining new create commands). This *must* be done using
 ``src.utils.create`` or their shortcuts ``ev.create_*``- these functions
 are responsible for setting up all the background intricacies of the
@@ -105,12 +105,12 @@ inherits\_from()
 
 This useful function takes two arguments - an object to check and a
 parent. It returns ``True`` if object inherits from parent *at any
-distance* (as opposed to Python's in-built ``is_instance()`` that will
+distance* (as opposed to Python’s in-built ``is_instance()`` that will
 only catch immediate dependence). This function also accepts as input
 any combination of classes, instances or python-paths-to-classes.
 
 Note that Python code should usually work with `duck typing`_. But in
-Evennia's case it can sometimes be useful to check if an object inherits
+Evennia’s case it can sometimes be useful to check if an object inherits
 from a given `Typeclass`_ as a way of identification. Say for example
 that we have a typeclass *Animal*. This has a subclass *Felines* which
 in turns is a parent to *!HouseCat*. Maybe there are a bunch of other
@@ -127,7 +127,7 @@ delay()
 -------
 
 This is a thin wrapper around a Twisted construct called a *deferred*.
-It simply won't return until a given number of seconds have passed, at
+It simply won’t return until a given number of seconds have passed, at
 which time it will trigger a given callback with whatever argument. This
 is a small and lightweight (non-persistent) alternative to a full
 `Scripts`_. Contrary to a Script it can also handle sub-second timing
@@ -174,7 +174,7 @@ text - removing indentations. It is used to shift entire paragraphs to
 the left, without disturbing any further formatting they may have. A
 common case for this is when using Python triple-quoted strings in code
 - they will retain whichever indentation they have in the code, and to
-make easily-readable source code one usually don't want to shift the
+make easily-readable source code one usually don’t want to shift the
 string to the left edge.
 
 .. code:: python
@@ -196,7 +196,7 @@ time\_format()
 --------------
 
 This function takes a number of seconds as input and converts it to a
-nice text output in days, hours etc. It's useful when you want to show
+nice text output in days, hours etc. It’s useful when you want to show
 how old something is. It converts to four different styles of output
 using the *style* keyword:
 
@@ -211,7 +211,7 @@ text conversion()
 
 Evennia supplies two utility functions for converting text to the
 correct encodings. ``to_str()`` and ``to_unicode()``. The difference
-from Python's in-built ``str()`` and ``unicode()`` operators are that
+from Python’s in-built ``str()`` and ``unicode()`` operators are that
 the Evennia ones makes use of the ``ENCODINGS`` setting and will try
 very hard to never raise a traceback but instead echo errors through
 logging. See TextEncodings for more info.
@@ -220,8 +220,8 @@ Making ascii tables
 ~~~~~~~~~~~~~~~~~~~
 
 The third-party `PrettyTable`_ module is included in Evennia. It can be
-found in ``src/utils/prettytable/``. Evennia's version has some local
-modifications to handle `ANSI colour codes`_. See prettytable's homepage
+found in ``src/utils/prettytable/``. Evennia’s version has some local
+modifications to handle `ANSI colour codes`_. See prettytable’s homepage
 above for instructions on how to use prettytable.
 
 .. _duck typing: http://en.wikipedia.org/wiki/Duck_typing

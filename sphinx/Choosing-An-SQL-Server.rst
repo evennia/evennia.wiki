@@ -1,14 +1,14 @@
 Since Evennia uses `Django`_, most of our notes are based off of what we
 know from the community and their documentation. While the information
 below may be useful, you can always find the most up-to-date and
-"correct" information at Django's `Notes about supported Databases`_
+“correct” information at Django’s `Notes about supported Databases`_
 page.
 
 SQLite3
 -------
 
 This is the default database used, and for the vast majority of Evennia
-installs it will probably be more than adequate. It's definitely
+installs it will probably be more than adequate. It’s definitely
 recommended for most of your development. No server process is needed,
 the administrative overhead is tiny (as is resource consumption). The
 database will appear as a simple file (``game/evennia.db3``) and since
@@ -25,7 +25,7 @@ choice.
 Postgres
 --------
 
-This is Django's recommended database engine, While not as fast as
+This is Django’s recommended database engine, While not as fast as
 SQLite for normal usage, it will scale better than SQLite, especially if
 your game has an very large database and/or extensive web presence
 through a separate server process.
@@ -35,7 +35,7 @@ MySQL
 
 MySQL *may* be slightly faster than Postgres depending on your setup and
 software versions involved. Older versions of MySQL had some
-peculiarities though, so check out Django's `Notes about supported
+peculiarities though, so check out Django’s `Notes about supported
 Databases`_ to make sure you use the correct version.
 
 Others

@@ -1,21 +1,21 @@
 This is a small tutorial for customizing your character objects, using
 the example of letting users turn on and off ANSI colour parsing.
 
-In the Building guide's `Colours`_ page you can learn how to add Colour
+In the Building guide’s `Colours`_ page you can learn how to add Colour
 to your game by using special markup. Colours enhance the gaming
 experience, but not all users want colour. Examples would be users
-working from clients that don't support colour, or people with various
+working from clients that don’t support colour, or people with various
 seeing disabilities that rely on screen readers to play your game. Also,
 whereas Evennia normally automatically detects if a client supports
 colour, it may get it wrong. Being able to turn it on manually if you
 know it **should** work could be a nice feature.
 
-So here's how to allow those users to remove colour. It basically means
+So here’s how to allow those users to remove colour. It basically means
 you implementing a simple configuration system for your characters. This
 is the basic sequence:
 
 #. Define your own default character typeclass, inheriting from
-   Evennia's default.
+   Evennia’s default.
 #. Set an attribute on the character to control markup on/off.
 #. Set your custom character class to be the default for new players.
 #. Overload the ``msg()`` method on the typeclass and change how it uses
@@ -42,22 +42,22 @@ In your new module, create a new `Typeclass`_ inheriting from
 
 Above we set a simple config value as an `Attribute`_.
 
-Let's make sure that new characters are created of this type. Edit your
+Let’s make sure that new characters are created of this type. Edit your
 ``game/settings.py`` file and add/change ``BASE_CHARACTER_TYPECLASS`` to
 point to your new character class. Observe that this will only affect
 *new* characters, not those already created. You have to convert already
 created characters to the new typeclass by using the ``@typeclass``
 command (try on a secondary character first though, to test that
-everything works - you don't want to render your root user unusable!).
+everything works - you don’t want to render your root user unusable!).
 
 ::
 
      @typeclass/reset/force Bob = mycharacter.ColourableCharacter
 
-``@typeclass`` changes Bob's typeclass and runs all its creation hooks
+``@typeclass`` changes Bob’s typeclass and runs all its creation hooks
 all over again. The ``/reset`` switch clears all attributes and
 properties back to the default for the new typeclass - this is useful in
-this case to avoid ending up with an object having a "mixture" of
+this case to avoid ending up with an object having a “mixture” of
 properties from the old typeclass and the new one. ``/force`` might be
 needed if you edit the typeclass and want to update the object despite
 the actual typeclass name not having changed.
@@ -89,11 +89,11 @@ command:
 Custom colour config command
 ----------------------------
 
-For completeness, let's add a custom command so users can turn off their
+For completeness, let’s add a custom command so users can turn off their
 colour display themselves if they want.
 
 In ``game/gamesrc/commands``, reate a new file, call it for example
-``configcmds.py`` (it's likely that you'll want to add other commands
+``configcmds.py`` (it’s likely that you’ll want to add other commands
 for configuration down the line). You can also copy/rename the command
 template
 

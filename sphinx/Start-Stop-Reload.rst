@@ -15,7 +15,7 @@ Starting Evennia
 
 Evennia consists of two components, the Evennia `Server and Portal`_.
 Briefly, the *Server* is what is running the mud. It handles all
-game-specific things but don't care exactly how players connect, only
+game-specific things but don’t care exactly how players connect, only
 that they have. The *Portal* is a gateway to which players connect. It
 knows everything about telnet, ssh, webclient protocols etc but very
 little about the game. Both are required for a functioning mud.
@@ -58,8 +58,8 @@ the ``@reload`` command from inside the game. The game will be briefly
 paused for all players as the server comes back up (since they are all
 connected to the *Portal*, their connections are not lost).
 
-Reloading is as close to a "warm reboot" you can get. It reinitializes
-all code of Evennia, but doesn't kill "persistent" scripts. It also
+Reloading is as close to a “warm reboot” you can get. It reinitializes
+all code of Evennia, but doesn’t kill “persistent” scripts. It also
 calls ``at_server_reload()`` hooks on all objects so you can save
 eventual temporary properties you want.
 
@@ -73,7 +73,7 @@ Windows):
 Resetting
 ---------
 
-*Resetting* is the equivalent of a "cold reboot" of the server - it will
+*Resetting* is the equivalent of a “cold reboot” of the server - it will
 restart but will behave as if it was fully shut down. You initiate a
 reset using the ``@reset`` command from inside the game. As with a
 reload, no players will be disconnected during a shutdown. It will

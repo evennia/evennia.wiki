@@ -15,25 +15,16 @@ WIKI_DIR = ".."
 INDEX = \
 """
 
-Indices and tables
-==================
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
-
-Alphabetical Index
-==================
-
 .. toctree::
-   :titlesonly:
+   :hidden:
+   :glob:
 
-%s
+   *
 """
 
 def call_pandoc(markdownstring):
     "Start pandoc and feed it data"
-    proc = subprocess.Popen([PANDOC_EXE, '--from=markdown_github', '--to=rst', '--reference-links'],
+    proc = subprocess.Popen([PANDOC_EXE, '--from=markdown_github', '--to=rst', '--reference-links','--smart','--toc'],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     return proc.communicate(markdownstring)[0]
 
@@ -68,7 +59,7 @@ def md2rst():
             if name == "Home":
                 print "      Home.md -> index.rst"
                 outfile = "%s%s%s" % (OUTDIR, sep, "index.rst")
-                rest_text = rest_text + INDEX % toctree
+                rest_text = rest_text + INDEX
 
             with open(outfile, "w") as f:
                 f.write(rest_text)

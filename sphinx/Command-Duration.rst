@@ -1,9 +1,9 @@
-*Note: This is an advanced tutorial, don't try it until you well
+*Note: This is an advanced tutorial, don’t try it until you well
 understand how `Commands`_ work.*
 
 In some types of games a command should not start and finish
 immediately. Loading a crossbow might take a bit of time to do - time
-you don't have when the enemy comes rushing at you. Crafting that armour
+you don’t have when the enemy comes rushing at you. Crafting that armour
 will not be immediate either. For some types of games the very act of
 moving or changing pose all comes with a certain time associated with
 it.
@@ -74,11 +74,11 @@ A tricky thing to remember however is that you may *not* use
 utils.delay() everywhere in your command body. In fact you can only use
 it in *returns* from one of the hook methods. The reason for this is a
 bit technical, but it has to do with the command handler yielding
-execution time until the deferred returned by each function fires ...
-And if that sentence didn't make sense to you, just skip it for now (you
-can always read up on deferreds later). Just remember that you must
-*return* the value from utils.delay(), and that the code will pause at
-that point.
+execution time until the deferred returned by each function fires … And
+if that sentence didn’t make sense to you, just skip it for now (you can
+always read up on deferreds later). Just remember that you must *return*
+the value from utils.delay(), and that the code will pause at that
+point.
 
 You may think that this makes things overly limited. If you can only
 delay on a return, it means you have a limited ability to handle more
@@ -117,7 +117,7 @@ every call. This is a great place to implement your delayed mechanism.
 Note that you can also break out of the loop by returning any true
 value.
 
-Here's a version of our echo command making use of ``func_parts``:
+Here’s a version of our echo command making use of ``func_parts``:
 
 .. code:: python
 
@@ -169,9 +169,9 @@ Blocking commands
 A great thing about the delay introduced by ``utils.delay()`` is that it
 does not block. It just goes on in the background and you are free to
 play normally in the interim. In some cases this is not what you want
-however. Some commands should simply "block" other commands while they
+however. Some commands should simply “block” other commands while they
 are running - if you are in the process of crafting a helmet you
-shouldn't be able to also start crafting a shield at the same time, or
+shouldn’t be able to also start crafting a shield at the same time, or
 if you just completed a wide swing with your weapon you should not be
 able to do it again immediately.
 
@@ -237,7 +237,7 @@ before it has a time to finish. If you are in the middle of crafting
 your armour you will probably want to stop doing that when a monster
 enters your smithy.
 
-You can implement this in the same way as you do the "blocking" command
+You can implement this in the same way as you do the “blocking” command
 above, just in reverse. Below is an example of a crafting command that
 can be aborted by starting a fight:
 
@@ -332,14 +332,14 @@ can be aborted by starting a fight:
 
 The above code creates a delayed crafting command that will gradually
 create the armour. If the ``attack`` command is issued, a flag will be
-set on the caller and whenever it's time for the crafting command to
+set on the caller and whenever it’s time for the crafting command to
 update next it will instead quietly abort.
 
 Assorted Notes
 --------------
 
 In these examples we only used ``utils.delay()``, which is a very simple
-wrapper around Twisted's ``reactor.callLater()``. If you know your
+wrapper around Twisted’s ``reactor.callLater()``. If you know your
 Twisted one might imagine using more advanced features such as
 callback/errback chains to more efficiently handle various command
 states and conditions. The command handler runs under the

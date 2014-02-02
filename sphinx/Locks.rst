@@ -4,23 +4,23 @@ Evennia
 All Evennia entities (`Commands`_, `Objects`_, `Scripts`_, `Players`_,
 `Help System`_, `messages`_ and `channels`_) are accessed through locks.
 
-| A lock can be thought of as an "access rule" restricting a particular
+| A lock can be thought of as an “access rule” restricting a particular
 | use of an Evennia entity. Whenever another entity wants that kind
 | of access the lock will analyze that entity in different ways to
 | determine if access should be granted or not. Evennia implements a
-"lockdown"
+“lockdown”
 | philosophy - all entities are inaccessible unless you explicitly
 define a lock
 | that allows some or full access.
 
-| Let's take an example: An object has a lock on itself that restricts
-| how people may "delete" that object. Apart from knowing that it
+| Let’s take an example: An object has a lock on itself that restricts
+| how people may “delete” that object. Apart from knowing that it
 | restricts deletion, the lock also knows that only players with the
 | specific ID of, say, ``34`` are allowed to delete it. So whenever a
 | player tries to run ``@delete`` on the object, the ``@delete`` command
 makes
 | sure to check if this player is really allowed to do so. It calls the
-| lock, which in turn checks if the player's id is ``34``. Only then
+| lock, which in turn checks if the player’s id is ``34``. Only then
 will
 | it allow ``@delete`` to go on with its job.
 
@@ -49,7 +49,7 @@ behaviour of the lock. We will go into more detail on how
 the underlying implementation all objects also have a convenience
 function called ``access``. This should preferably be used.
 | In the example below, ``accessing_obj`` is the object requesting the
-'delete' access whereas ``obj`` is the object that might get deleted.
+‘delete’ access whereas ``obj`` is the object that might get deleted.
 This is how it would (and do) look from inside the ``@delete`` command:
 
 .. code:: python
@@ -61,9 +61,9 @@ This is how it would (and do) look from inside the ``@delete`` command:
 Defining locks
 --------------
 
-| Defining a lock (i.e. an access restriction) in Evennia is done by
+| Defining a lock (i.e. an access restriction) in Evennia is done by
 adding simple
-| strings of lock definitions to the object's ``locks`` property using
+| strings of lock definitions to the object’s ``locks`` property using
 ``obj.locks.add()``.
 
 Here are some examples of lock strings (not including the quotes):
@@ -104,13 +104,13 @@ Valid access\_types
 ~~~~~~~~~~~~~~~~~~~
 
 An ``access_type``, the first part of a lockstring, defines what kind of
-capability a lock controls, such as "delete" or "edit". You may in
+capability a lock controls, such as “delete” or “edit”. You may in
 principle name your ``access_type`` anything as long as it is unique for
 the particular object. Access\_types are not case-sensitive.
 
 If you want to make sure the lock is used however, you should pick
 ``access_type`` names that you (or the default command set) actually
-tries, as in the example of ``@delete`` above that uses the 'delete'
+tries, as in the example of ``@delete`` above that uses the ‘delete’
 ``access_type``.
 
 Below are the access\_types checked by the default commandset.
@@ -118,24 +118,24 @@ Below are the access\_types checked by the default commandset.
 -  `Commands <Commands>`__ - ``cmd`` - this defines who may call this
    command at all.
 -  `Objects <Objects>`__:
--  ``control`` - who is the "owner" of the object. Can set locks, delete
+-  ``control`` - who is the “owner” of the object. Can set locks, delete
    it etc. Defaults to the creator of the object.
 -  ``call`` - who may call object-commands on this object.
--  ``examine`` - who may examine this object's properties.
+-  ``examine`` - who may examine this object’s properties.
 -  ``delete`` - who may delete the object.
 -  ``edit`` - who may edit properties and attributes of the object.
 -  ``get``- who may pick up the object and carry it around.
--  ``puppet`` - who may "become" this object and control it as their
-   "character".
+-  ``puppet`` - who may “become” this object and control it as their
+   “character”.
 -  ``attrcreate`` - who may create new attributes on the object (default
    True)
 -  `Objects#Characters Characters`_: ``<Same as Objects>``
 -  `Exits`_: ``<Same as Objects>`` + ``traverse`` - who may pass the
    exit.
 -  `Players <Players>`__:
--  ``examine`` - who may examine the player's properties.
+-  ``examine`` - who may examine the player’s properties.
 -  ``delete`` - who may delete the player.
--  ``edit`` - who may edit the player's attributes and properties.
+-  ``edit`` - who may edit the player’s attributes and properties.
 -  ``msg`` - who may send messages to the player.
 -  ``boot`` - who may boot the player.
 -  `Attributes`_: (*only checked by ``obj.secure_attr``*)
@@ -193,7 +193,7 @@ Some useful default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
    bypass the check entirely.
 -  ``perm(perm)`` - this tries to match a given ``permission`` property,
    on a Player firsthand, on a Character second. See `below`_.
--  ``perm_above(perm)`` - like ``perm`` but requires a "higher"
+-  ``perm_above(perm)`` - like ``perm`` but requires a “higher”
    permission level than the one given.
 -  ``id(num)/dbref(num)`` - checks so the access\_object has a certain
    dbref/id.
@@ -214,7 +214,7 @@ Some useful default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
 Checking simple strings
 -----------------------
 
-Sometimes you don't really need to look up a certain lock, you just want
+Sometimes you don’t really need to look up a certain lock, you just want
 to check a lockstring. A common use is inside Commands, in order to
 check if a user has a certain permission. The lockhandler has a method
 ``check_lockstring(accessing_obj, lockstring, bypass_superuser=False)``
@@ -234,11 +234,11 @@ Default locks
 -------------
 
 | Evennia sets up a few basic locks on all new objects and players (if
-we didn't, noone would
+we didn’t, noone would
 | have any access to anything from the start). This is all defined in
 the root `Typeclasses`_ of
 | the respective entity, in the hook method ``basetype_setup()`` (which
-you usually don't want to edit unless you want to change how basic stuff
+you usually don’t want to edit unless you want to change how basic stuff
 like rooms and exits store their internal variables). This is called
 once, before ``at_object_creation``, so just put them in the latter
 method on your child object to change the default. Also creation
@@ -259,14 +259,14 @@ as a convenient way to structure access levels and hierarchies. It
      @perm red_key = unlocks_red_doors
 
 Assuming you have a lock elsewhere, which checks for a permission of
-"unlocks\_red\_doors", this key object will open it.
+“unlocks\_red\_doors”, this key object will open it.
 
 All new players are given a default set of permissions defined by
 ``settings.PERMISSION_PLAYER_DEFAULT``.
 
 | Selected permission strings can be organized in a *permission
 hierarchy* by editing the tuple ``settings.PERMISSION_HIERARCHY``.
-| Evennia's default permission hierarchy is as follows:
+| Evennia’s default permission hierarchy is as follows:
 
 ::
 
@@ -280,9 +280,9 @@ hierarchy* by editing the tuple ``settings.PERMISSION_HIERARCHY``.
 mentioned above, a lock check for a particular
 | permission in the hierarchy will *also* grant access to those with
 *higher* hierarchy access. So if you have
-| the permission "Wizards" you will also pass a lock defined as
+| the permission “Wizards” you will also pass a lock defined as
 ``perm(Builders)`` or any of those levels below
-| "Wizards".
+| “Wizards”.
 | When doing an access check from an `Object`_ or Character, the
 ``perm()`` lock function will always first use the permissions of any
 Player connected to that Object before checking for permissions on the
@@ -302,12 +302,12 @@ Here is how you use ``@perm`` to give a player more permissions:
 
 Note the use of the ``/player`` switch. It means you assign the
 permission to the `Players <Player>`__ Tommy instead of any `Character`_
-that also happens to be named "Tommy".
+that also happens to be named “Tommy”.
 
 Putting permissions on the Player guarantees that they are kept
 regardless of which Character they are currently puppeting. But is
 especially important when assigning permissions from the *hierarchy
-tree* - as mentioned above, a Player's permissions will overrule that of
+tree* - as mentioned above, a Player’s permissions will overrule that of
 its character. So to be sure to avoid confusion you should generally put
 hierarchy permissions on the Player, not on their Characters (but see
 also `quelling`_).
@@ -336,7 +336,7 @@ Superusers
 
 | There is normally only one *superuser* account and that is the one
 | first created when starting Evennia (User #1). This is sometimes known
-| as the "Owner" or "God" user. A superuser has more than full access -
+| as the “Owner” or “God” user. A superuser has more than full access -
 | it completely *bypasses* all locks so no checks are even run. This
 | allows for the superuser to always have access to everything in an
 | emergency. But it also hides any eventual errors you might have made
@@ -349,11 +349,11 @@ Quelling
 
 | The ``@quell`` command can be used to enforce the ``perm()`` lockfunc
 to ignore permissions on the Player and instead use the permissions on
-the Character only. This can be used e.g. by staff to test out things
+the Character only. This can be used e.g. by staff to test out things
 with a lower permission level. Return to the normal operation with
 ``@unquell``.
 | Note that quelling will use the smallest of any hierarchical
-permission on the Player or Character, so one cannot escalate one's
+permission on the Player or Character, so one cannot escalate one’s
 Player permission by quelling to a high-permission Character. Also, the
 superuser cannot be quelled.
 
@@ -365,7 +365,7 @@ More Lock definition examples
     examine: attr(eyesight, excellent) or perm(Builders)
 
 You are only allowed to do *examine* on this object if you have
-'excellent' eyesight or is a Builder.
+‘excellent’ eyesight or is a Builder.
 
 ::
 
@@ -373,15 +373,15 @@ You are only allowed to do *examine* on this object if you have
     cmd: not perm(no_tell)
 
 Locks can be used to implement highly specific bans. This will allow
-everyone *not* having the "permission" ``no_tell`` to use the ``tell``
-command. Just give a player the "permission" ``no_tell`` to disable
+everyone *not* having the “permission” ``no_tell`` to use the ``tell``
+command. Just give a player the “permission” ``no_tell`` to disable
 their use of this particular command henceforth.
 
 ::
 
     open: holds('the green key') or perm(Builder) 
 
-This could be called by the ``open`` command on a "door" object. The
+This could be called by the ``open`` command on a “door” object. The
 check is passed if you are a Builder or has the right key in your
 inventory.
 
@@ -390,7 +390,7 @@ inventory.
     # this limits what commands are visible to the user
     cmd: perm(Builders)
 
-| Evennia's command handler looks for a lock of type ``cmd`` to
+| Evennia’s command handler looks for a lock of type ``cmd`` to
 determine if a user is allowed to even
 | call upon a particular command or not. When you define a command, this
 is the kind of lock you
@@ -420,7 +420,7 @@ other
      > @create/drop box
      > @desc box = "This is a very big and heavy box."
 
-| We want to limit which objects can pick up this heavy box. Let's say
+| We want to limit which objects can pick up this heavy box. Let’s say
 that to do that we
 | require the would-be lifter to to have an attribute *strength* on
 themselves, with a value
@@ -450,7 +450,7 @@ snippet:
 surprising). It also looks
 | for an `Attribute`_ on the checked object called *get*\ err\_msg\_ in
 order to return
-| a customized error message. Sounds good! Let's start by setting that
+| a customized error message. Sounds good! Let’s start by setting that
 on the box:
 
 ::
@@ -477,7 +477,7 @@ We put this
 
 | Try to ``get`` the object and you should get the message that we are
 not strong enough. Increase your
-| strength above 50 however and you'll pick it up no problem. Done! A
+| strength above 50 however and you’ll pick it up no problem. Done! A
 very heavy box!
 
 If you wanted to set this up in python code, it would look something
@@ -499,17 +499,17 @@ like this:
         
         # one heavy box, ready to withstand all but the strongest...
 
-On Django's permission system
+On Django’s permission system
 =============================
 
 | Django also implements a comprehensive permission/security system of
 its own.
-| The reason we don't use that is because it is app-centric (app in the
+| The reason we don’t use that is because it is app-centric (app in the
 Django sense).
 | Its permission strings are of the form ``appname.permstring`` and it
 automatically adds three of them
 | for each database model in the app - for the app src/object this would
-be for example 'object.create', 'object.admin' and 'object.edit'. This
+be for example ‘object.create’, ‘object.admin’ and ‘object.edit’. This
 makes a lot of sense for a web
 | application, not so much for a MUD, especially when we try to hide
 away as much of the
@@ -517,11 +517,11 @@ away as much of the
 
 | The django permissions are not completely gone however. We use it for
 logging in users (the ``User`` object tied to `Players <Players>`__ is a
-part of Djangos's auth system). It is also used exclusively for managing
-Evennia's
+part of Djangos’s auth system). It is also used exclusively for managing
+Evennia’s
 | web-based admin site, which is a graphical front-end for the database
 of Evennia. You edit and assign such permissions directly from the web
-interface. It's stand-alone from the permissions described above.
+interface. It’s stand-alone from the permissions described above.
 
 .. _Commands: commands
 .. _Objects: objects

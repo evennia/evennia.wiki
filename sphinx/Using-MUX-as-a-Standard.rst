@@ -8,7 +8,7 @@ dreams of the ideal MUD.
 We do offer a default however. The default Evennia setup tend to
 resemble `MUX2`_, and its cousins `PennMUSH`_, `TinyMUSH`_, and
 `RhostMUSH`_. By default we emulate these Tiny derivatives (MUX2, Penn,
-etc) in the overall selection and "feel" of the user interface and
+etc) in the overall selection and “feel” of the user interface and
 building commands. We believe these codebases have found a good way to
 do things in terms of building and administration. We hope this will
 also make it more familiar for new users coming from those communities
@@ -89,12 +89,12 @@ WWMD - What Would MUX Do?
 -------------------------
 
 Our original policy for implementing the default commands was to look at
-MUX2's implementation and base our command syntax on that. This means
+MUX2’s implementation and base our command syntax on that. This means
 that many default commands have roughly similar syntax and switches as
 MUX commands. There are however many differences between the systems and
 readability and usability has taken priority (frankly, the MUX syntax is
 outright arcane in places). So the default command sets can be
-considered to implement a "MUX-like" dialect - whereas the overall feel
+considered to implement a “MUX-like” dialect - whereas the overall feel
 is familiar, the details may differ considerably.
 
 .. _MUX2: http://www.tinymux.org/

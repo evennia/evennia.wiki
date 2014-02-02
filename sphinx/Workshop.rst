@@ -6,7 +6,7 @@ added to trunk as of Nov 2010. That implementation does however not use
 a custom protocol as suggested below. Rather it parses telnet-formatted
 ansi text and converts it to html. Custom client operations (such as
 opening windows or other features not relevant to telnet or other
-protocols) should instead eb handled by a second "data" object being
+protocols) should instead eb handled by a second “data” object being
 passed to the server through the msg() method.*
 
 rtclient is an extended and bastardized telnet protocol that processes
@@ -121,7 +121,7 @@ AUTOCHUNK
 
 | It sends the buffer to the client as unencoded text whenever one of
 two things happen:
-| \*\* the buffer is non-blank but hasn't had anything added to it very
+| \*\* the buffer is non-blank but hasn’t had anything added to it very
 recently (about 1/10th of a second)
 | \*\* the buffer ends with an end-of-line character (10, 13, 255)
 

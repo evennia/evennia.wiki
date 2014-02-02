@@ -1,4 +1,4 @@
-Wanna help out? Great! Here's how.
+Wanna help out? Great! Here’s how.
 
 Spreading the word
 ------------------
@@ -26,7 +26,7 @@ that along with the main repo as described below.
 Contributing through a forked repository
 ----------------------------------------
 
-We always need more eyes and hands on the code. Even if you don't feel
+We always need more eyes and hands on the code. Even if you don’t feel
 confident with tackling any major bugs or features, just correcting
 typos, adjusting formatting or simply using the thing helps us a lot in
 improving things.
@@ -45,7 +45,7 @@ you have stuff to share.
 Contributing with Patches
 -------------------------
 
-To help with Evennia development it's recommended to do so using a fork
+To help with Evennia development it’s recommended to do so using a fork
 repository as described above. But for small, well isolated fixes you
 are also welcome to submit your suggested Evennia fixes/addendums as a
 `patch`_.

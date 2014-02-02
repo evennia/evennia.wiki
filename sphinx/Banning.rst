@@ -6,7 +6,7 @@ to handle this, primarily ``@ban, @unban`` and ``@boot``.
 Creating a ban
 ==============
 
-Say we have a troublesome player "YouSuck" - this is a guy that refuse
+Say we have a troublesome player “YouSuck” - this is a guy that refuse
 common courtesy - an abusive and spammy account that is clearly created
 by some bored internet hooligan only to cause grief. You have tried to
 be nice. Now you just want this troll gone.
@@ -20,7 +20,7 @@ The easiest is to block the account YouSuck from ever connecting again.
 
      @ban YouSuck
 
-This will lock the name YouSuck (as well as 'yousuck' and any other
+This will lock the name YouSuck (as well as ‘yousuck’ and any other
 combination), and next time they try to log in with this name the server
 will not let them!
 
@@ -39,13 +39,13 @@ deleting the player account outright:
      @delplayer YouSuck
 
 Generally banning the name is the easier and safer way to stop the use
-of an account -- if you change your mind you can always remove the block
+of an account – if you change your mind you can always remove the block
 later whereas a deletion is permanent.
 
 IP ban
 ------
 
-Just because you block YouSuck's name might not mean the trolling human
+Just because you block YouSuck’s name might not mean the trolling human
 behind that account gives up. They can just create a new account
 YouSuckMore and be back at it. One way to make things harder for them is
 to tell the server to not allow connections from their particular IP
@@ -60,7 +60,7 @@ something like this:
      Player Name     On for     Idle     Room     Cmds     Host          
      YouSuck         01:12      2m       22       212      237.333.0.223 
 
-The "Host" bit is the IP address from which the player is connecting.
+The “Host” bit is the IP address from which the player is connecting.
 Use this to define the ban instead of the name:
 
 ::
@@ -68,7 +68,7 @@ Use this to define the ban instead of the name:
      @ban 237.333.0.223
 
 This will stop YouSuck connecting from his computer. Note however that
-IP addresses might change easily - either due to how the player's
+IP addresses might change easily - either due to how the player’s
 Internet Service Provider operates or by the user simply changing
 computer. You can make a more general ban by putting asterisks ``*`` as
 wildcards for the groups of three digits in the address. So if you
@@ -91,8 +91,8 @@ happen to connect from the same subnet as the offender.
 Booting
 =======
 
-YouSuck is not really noticing all this banning yet though - and won't
-until having logged out and tries to log back in again. Let's help the
+YouSuck is not really noticing all this banning yet though - and won’t
+until having logged out and tries to log back in again. Let’s help the
 troll along.
 
 ::

@@ -19,8 +19,8 @@ well as Python and Django) does is to store everything in Unicode
 internally, but then converts the data to one of the encodings whenever
 outputting data to the user.
 
-The problem is that when receiving a string of bytes from a user it's
-impossible for Evennia to guess which encoding was used - it's just a
+The problem is that when receiving a string of bytes from a user it’s
+impossible for Evennia to guess which encoding was used - it’s just a
 bunch of bytes! Evennia must know the encoding in order to convert back
 and from the correct unicode representation.
 
@@ -36,7 +36,7 @@ your users to want to use special characters not in ASCII, you need to
 consider which encodings you want to support.
 
 As mentioned, there are many, many byte-encodings used around the world.
-It should be clear at this point that Evennia can't guess but has to
+It should be clear at this point that Evennia can’t guess but has to
 assume or somehow be told which encoding you want to use to communicate
 with the server. Basically the encoding used by your client must be the
 same encoding used by the server. This can be customized in two

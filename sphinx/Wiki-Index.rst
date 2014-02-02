@@ -12,7 +12,7 @@ There are 81 entries in the wiki.
    the distribution and how things are organized
 -  `Administrative docs`_ - Administration section index
 -  `Apache config`_ - Optional info for using Apache as a webserver
-   instead of Evennia's own
+   instead of Evennia’s own
 -  `Async process`_ - Using asynchronous techniques to avoid blocking
    the server (advanced)
 -  `Attributes`_ - Used for storing arbitrary data, using for example
@@ -26,7 +26,7 @@ There are 81 entries in the wiki.
    instructions from text files
 -  `Builder docs`_ - Index for all pages related to building a game
    world
--  `Building permissions`_ - Changing player's access and describes the
+-  `Building permissions`_ - Changing player’s access and describes the
    permission hierarchy
 -  `Building quickstart`_ - Introduces some basic commands and builds
    some example objects
@@ -80,7 +80,7 @@ There are 81 entries in the wiki.
 -  `How to get and give help`_ - Summing up how to best get help or give
    it.
 -  `Imc2`_ - Connecting your game to an external InterMud channel
--  `Internationalization`_ - How to modify Evennia's core strings to use
+-  `Internationalization`_ - How to modify Evennia’s core strings to use
    another language than English.
 -  `Irc`_ - Connecting your game to an external IRC channel.
 -  `Licensing`_ - Tells you how free you are to use Evennia to your
@@ -99,7 +99,7 @@ There are 81 entries in the wiki.
 -  `Online setup`_ - Goes through the options for getting your game
    visible online and how to do it.
 -  `Oob`_ - Unfinished.
--  `Players`_ - This stores passwords and acts as the 'account' that
+-  `Players`_ - This stores passwords and acts as the ‘account’ that
    controls in-game characters.
 -  `Portal and server`_ - The two processes that make up the running
    Evennia server are described.
@@ -113,7 +113,7 @@ There are 81 entries in the wiki.
    settings.py file.
 -  `Session protocols`_ - Implementing new server protocols (advanced)
 -  `Sessions`_ - Unfinished.
--  `Soft code`_ - Details Evennia's position on using Softcode along
+-  `Soft code`_ - Details Evennia’s position on using Softcode along
    with some history.
 -  `Start stop reloa`_ - How to control the Server and Portal process
    from the terminal and inside the game.
@@ -139,7 +139,7 @@ There are 81 entries in the wiki.
    default commands look the way they do.
 -  `Version control`_ - A tutorial on using version control for your own
    sanity and safety.
--  `Web features`_ - Gets you started on using Evennia's web integration
+-  `Web features`_ - Gets you started on using Evennia’s web integration
    abilities.
 -  `Wiki index`_ - This very index.
 -  `Workshop`_ - A discontinued project by an old dev.

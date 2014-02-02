@@ -20,8 +20,8 @@ protocols Evennia supports.
 -  In mode 1 (middle), each Player can hold any number of sessions but
    they are all treated equal. This means all giving a command in one
    client is doing exactly the same thing as doing so in any other
-   connected client. All sessions will see the same output and e.g.
-   giving the ``@quit`` command will kill all sessions.
+   connected client. All sessions will see the same output and
+   e.g. giving the ``@quit`` command will kill all sessions.
 -  In mode 2 (right) each Player can hold any number of sessions and
    they are kept separate from one another. This allows a single player
    to puppet any number of Characters and Objects.
@@ -52,7 +52,7 @@ How to create your own Player types
 
 You will usually not want more than one Player typeclass for all new
 players (but you could in principle create a system that changes a
-player's typeclass dynamically).
+player’s typeclass dynamically).
 
 | An Evennia Player is, per definition, a Python class that includes
 | ``src.players.player.Player`` among its parents (if you are aware
@@ -60,20 +60,20 @@ player's typeclass dynamically).
 | ``PlayerDB`` database model). You can also inherit from ``ev.Player``
 which is a shortcut.
 
-| Here's how to define a new Player typeclass in code:
+| Here’s how to define a new Player typeclass in code:
 |  from ev import Player
 |  class ConfigPlayer(Player):
-|  """
+|  “”"
 |  This creates a Player with some configuration options
-|  """
+|  “”"
 |  at\_player\_creation(self):
-|  "this is called only once, when player is first created"
+|  “this is called only once, when player is first created”
 |  self.db.real\_name = None # this is set later
 |  self.db.real\_address = None # "
 |  self.db.config\_1 = True # default config
 |  self.db.config\_2 = False # "
 |  self.db.config\_3 = 1 # "
-|  # ... whatever else our game needs to know
+|  # … whatever else our game needs to know
 | There is no pre-made folder in ``game/gamesrc`` to store custom player
 typeclasses. Make your own folder or store it in ``gamesrc/objects``
 (remember that if you make your own folder you need to add an empty

@@ -1,5 +1,5 @@
 | An important part of Evennia is the online help system. This allows
-the players and staff alike to learn how to use the game's commands as
+the players and staff alike to learn how to use the game’s commands as
 well as other information pertinent to the game. The help system has
 many different aspects, from the normal editing of help entries from
 inside the game, to auto-generated help entries during code development
@@ -64,12 +64,12 @@ Example (from a module with command definitions):
            help_category = "Building"
             ...
 
-The text at the very top of the command class definition is the class'
+The text at the very top of the command class definition is the class’
 ``__doc__``-string and will be shown to users looking for help. Try to
 use a consistent format - all default commands are using the structure
 shown above. You should also supply the ``help_category`` class property
 if you can; this helps to group help entries together for easier finding
-(if you don't supply a help\_category, "General" will be assumed).
+(if you don’t supply a help\_category, “General” will be assumed).
 
 Other help entries (entries stored in database)
 -----------------------------------------------
@@ -78,7 +78,7 @@ Not all help entries concern commands. You will also probably need help
 entries describing how your particular game is played - its rules, world
 descriptions and other types of information not covered by the auto-help
 system. Such entries are manually added to the database by staff and
-will appear under a heading "Other help" whenever you have any. Instead
+will appear under a heading “Other help” whenever you have any. Instead
 of being generated from the code by Evennia, these entries are stored in
 the database as a ``HelpEntry``.
 
@@ -92,7 +92,7 @@ A help entry consists of four parts:
    topics, used by the engine to give a better overview.
 -  The *text* - the help text itself, of any length.
 -  locks - a `lock definition`_. This can be used to limit access to
-   this help entry, maybe because it's staff-only or otherwise meant to
+   this help entry, maybe because it’s staff-only or otherwise meant to
    be restricted. Help commands check for ``access_type``\ s ``view``
    and ``edit``. An example of a lock string would be
    ``view:perm(Builders)``.

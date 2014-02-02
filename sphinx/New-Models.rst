@@ -24,7 +24,7 @@ like this
          2  |  Rock     | src.objects.objects.Object    | None            ...
 
 Each line is considerably longer in your database. Each column is
-referred to as a "field" and every row is a separate object. You can
+referred to as a “field” and every row is a separate object. You can
 check this out for yourself. If you use the default sqlite3 database, go
 to ``game/`` and run
 
@@ -54,9 +54,9 @@ Here is how you add a new database table:
 #. Change directory to where you want to write your new code (this is
    *not* where the database data will be stored, just where you define
    the new table). Someplace under ``game/gamesrc/`` is recommended.
-#. In Django lingo, we will create a new "application" - a subsystem
-   under the main Evennia program. For this example we'll call it
-   "myapp". Run the following (you need to have run the steps in
+#. In Django lingo, we will create a new “application” - a subsystem
+   under the main Evennia program. For this example we’ll call it
+   “myapp”. Run the following (you need to have run the steps in
    `Getting Started`_ first):
 
    ::
@@ -69,7 +69,7 @@ Here is how you add a new database table:
 #. In ``models.py`` you define your model(s). Each model will be a table
    in the database. See the next section.
 #. To your ``game/settings.py``\ file, add this line:
-    INSTALLED\_APPS = INSTALLED\_APPS + ("gamesrc.myapp", )
+    INSTALLED\_APPS = INSTALLED\_APPS + (“gamesrc.myapp”, )
 #. Run
 
    ::
@@ -83,11 +83,11 @@ Defining your models
 
 A Django *model* is the Python representation of a database table. It
 can be handled like any other Python class. It defines *fields* on
-itself, objects of a special type. These become the "columns" of the
+itself, objects of a special type. These become the “columns” of the
 database table. Finally, you create new instances of the model to add
 new rows to the database.
 
-We won't describe all aspects of Django models here, for that we refer
+We won’t describe all aspects of Django models here, for that we refer
 to the vast `Django documentation`_ on the subject. Here is a (very)
 brief example:
 
@@ -103,7 +103,7 @@ brief example:
              db_text = models.TextField(null=True, blank=True)
 
 We create three fields, two character fields of limited length and one
-text field which has no maximum length (you don't *have* to start their
+text field which has no maximum length (you don’t *have* to start their
 names with ``db_``, this is an Evennia convention). The ``db_index``
 argument creates a *database index* for this field, which allows quicker
 lookups. The ``null=True`` and ``blank=True`` keywords means that these
@@ -114,7 +114,7 @@ Creating a new model instance
 -----------------------------
 
 To create a new row in your table, you instantiate the model and then
-call its \`save()' method:
+call its \`save()’ method:
 
 .. code:: python
 
@@ -130,7 +130,7 @@ call its \`save()' method:
 Objects) cannot be instantiated like this but must be created via
 ``ev.create_object()`` etc in order to properly set up the Typeclass
 system behind the scenes. Note also that Evennia wraps all its fields in
-a way so that you don't have to call ``save()``\ explicitly on them -
+a way so that you don’t have to call ``save()``\ explicitly on them -
 for example the ``db_key`` field has a wrapper ``key`` that saves (and
 does a few other things) automatically for you. In raw Django you have
 to save explicitly.*
@@ -181,13 +181,13 @@ And then later do
         print shield.cracked
 
 you will find that you will get an ``AttributeError`` for not finding
-the "cracked" property.
+the “cracked” property.
 
 Evennia depends heavily on on-model handlers and other memory-persistent
 features (especially for its typeclasses). So we work around this by
 caching our models in memory using something called *idmapper*. Using
 idmapper, the above example would work fine and you could retrieve your
-"cracked" property at any time (well, at least until you restarted the
+“cracked” property at any time (well, at least until you restarted the
 server). This is both more intuitive and more memory efficient per
 object. The drawback is that it uses more memory overall since we have
 to keep the reference in memory once we have loaded it from the

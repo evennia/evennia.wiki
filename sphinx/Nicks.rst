@@ -14,7 +14,7 @@ entity thereafter. A *Nick* on the other hand, is an alternate name *you
 alone* can use to refer to that entity. The nicknamed entitity is not
 changed in any way. The principle is very simple - Evennia simply scans
 your input looking for a defined nick and replaces it with the full,
-"real" name before passing it on. In the default system nicks are
+“real” name before passing it on. In the default system nicks are
 controlled with the simple ``nick`` command, but the system can be
 expanded for other uses too.
 
@@ -26,7 +26,7 @@ actually tries to do the substitution.
 -  objects - replacement is only attempted when referring an object
 -  players - replacement is only attempted when referring a player
 
-Here's how to use it in the default command set (using the ``nick``
+Here’s how to use it in the default command set (using the ``nick``
 command):
 
 ::
@@ -48,7 +48,7 @@ commands expecting an object reference, such as
 
      look mycar2 
 
-becomes equivalent to "``look The red sports car``\ ".
+becomes equivalent to “``look The red sports car``”.
 
 ::
 
@@ -65,7 +65,7 @@ way to build red buttons. In the future just writing *rb* will be enough
 to execute that whole long string.
 |  nick rb = @create button:examples.red\_button.RedButton
 
-| Nicks could also be used as the start for building a "recog" system
+| Nicks could also be used as the start for building a “recog” system
 suitable for an RP mud.
 |  nick/player Arnold = The mysterious hooded man
 
