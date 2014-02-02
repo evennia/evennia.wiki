@@ -2,10 +2,9 @@
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-The commands are ordered alphabetically and links to their sources.
-
-The full set of available commands (all three sub-sets above) currently contains 90 commands in 9 source files.
-More information about how commands work can be found in the [[Command|Commands]] documentation.
+The full set of default Evennia commands currently contains 90 commands in 9 source files.
+Our policy for adding default commands is outlined [[here|Using Mux as a Standard]]. More information about how
+commands work can be found in the [[Command|Commands]] documentation.
 
 <wiki:toc max_depth="3" />
 
