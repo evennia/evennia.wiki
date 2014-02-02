@@ -59,11 +59,11 @@ ENTRY = \
 Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile})).
 {extra}
 
-- `key` = `{cmdkey}`
-- `aliases` = `{aliases}`
-- [[Locks]] = `{locks}`
-- [[help_category|Help System]] = `{help_category}`
-- [[Auto-help|Help System]] (`__doc__ string`) =
+- key = "{cmdkey}"
+- aliases = {aliases}`
+- [[Locks]] = "{locks}"
+- [[help_category|Help System]] = "{help_category}"
+- [[Auto-help|Help System]] (`__doc__` string) =
 
 ```
     {docstring}
@@ -102,7 +102,7 @@ def get_command_docs(directory="commands/default/"):
             clsname = cls.__name__
             if not clsname in allist: continue
             key = cls.key
-            doc = cls.__doc__.strip('\n')
+            doc = cls.__doc__.strip('\n').strip()
             aliases = cls.__dict__.get("aliases", "<None>")
             locks = cls.__dict__.get("locks", "cmd:all()")
             help_category = cls.__dict__.get("help_category", "General").capitalize()
