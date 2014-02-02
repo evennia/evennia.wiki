@@ -63,7 +63,7 @@ Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https:/
 - aliases = {aliases}
 - [[locks|Locks]] = "{locks}"
 - [[help_category|Help System]] = "{help_category}"
-- `__doc__` string ([[auto-help|Help System]):
+- `__doc__` string ([[auto-help|Help System]]):
 
 ```
     {docstring}
