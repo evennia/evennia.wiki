@@ -197,7 +197,7 @@ Let's test to make a new type of object. This example is an object that returns 
                 "Called when object is first created"
                 self.db.wise_texts = ["I see you too!",
                                       "I see all things you do.",
-                                      "The world is like a box of chocolate."]("abi"])
+                                      "The world is like a box of chocolate."]
             def return_appearance(self, looker):
                 "Called by the look command"
                 string = super(WiseObject, self).return_appearance(looker)
