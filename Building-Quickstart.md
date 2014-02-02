@@ -1,7 +1,7 @@
 [](Introduces some basic commands and builds some example objects)
 <wiki:toc max_depth="3" />
 
-The default [[command|Commands]] definitions coming with Evennia follows a style [similar](UsingMUXAsAStandard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
+The default [command](Commands) definitions coming with Evennia follows a style [similar](UsingMUXAsAStandard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
 
 The default commands have the following style (where `[marks optional parts):
 
@@ -56,13 +56,13 @@ If you try the `get` command we will pick up the box. So far so good, but if we 
 
     > @lock box = get:false()
 
-Locks are a rather [[big topic|Locks]], but for now that will do what we want. This will lock the box 
+Locks are a rather [big topic](Locks), but for now that will do what we want. This will lock the box 
 so noone can lift it. The exception is superusers, they override all locks and will pick it up anyway. Make sure you are quelling your superuser powers and try to get the box now:
 
     > get box
     You can't get that. 
 
-Think the default error message looks dull? The `get` command looks for an [[Attribute|Attributes]] named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the code for the `get` command to find out). You set attributes using the `@set` command:
+Think the default error message looks dull? The `get` command looks for an [Attribute](Attributes) named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the code for the `get` command to find out). You set attributes using the `@set` command:
 
     > @set box/get_err_msg = It's way too heavy for you to lift. 
 
@@ -70,7 +70,7 @@ Try to get it now and you should see a nicer error message echoed back to you.
 
 ## Get a personality
 
-[[Scripts]] are powerful things that allows time-dependent effects on objects. To try out a first script, let's put one on ourselves. There is an example script in `game/gamesrc/scripts/examples/bodyfunctions.py` that is called `BodyFunctions`. To add this to us we will use the `@script` command:
+[Scripts](Scripts) are powerful things that allows time-dependent effects on objects. To try out a first script, let's put one on ourselves. There is an example script in `game/gamesrc/scripts/examples/bodyfunctions.py` that is called `BodyFunctions`. To add this to us we will use the `@script` command:
 
     > @script self = examples.bodyfunctions.BodyFunctions
 
@@ -87,7 +87,7 @@ When you are tired of your character's "insights", kill the script with
 ## Pushing your buttons
 
 If we get back to the box we made, there is only so much fun you can do with it at this point. It's just a dumb generic object. If you renamed it to `stone` and changed its description noone would be the wiser. 
-However, with the combined use of custom [[Typeclasses]], [[Scripts]] and object-based [[Commands]], you could expand it and other items to be as unique, complex and interactive as you want. 
+However, with the combined use of custom [Typeclasses](Typeclasses), [Scripts](Scripts) and object-based [Commands](Commands), you could expand it and other items to be as unique, complex and interactive as you want. 
 
 Let's take an example. So far we have only created objects that use the default object typeclass named simply `Object`. Let's create an object that is a little more interesting. Under `game/gamesrc/objects/` there is a directory `examples` with a module `red_button.py`. It contains the enigmatic !RedButton typeclass.
 
@@ -97,7 +97,7 @@ Let's make us one of _those_!
 
 We import the RedButton python class the same way you would import it in Python except Evennia defaults to looking in `game/gamesrc/objects/` so you don't have to write the full path every time. There you go - one red button. 
 
-The RedButton is an example object intended to show off a few of Evennia's features. You will find that the [[Typeclass|Typeclasses]] and [[Commands]] controlling it are scattered in `examples`-folders all across `game/gamesrc/`. 
+The RedButton is an example object intended to show off a few of Evennia's features. You will find that the [Typeclass](Typeclasses) and [Commands](Commands) controlling it are scattered in `examples`-folders all across `game/gamesrc/`. 
 
 If you wait for a while (make sure you dropped it!) the button will blink invitingly. Why don't you try to push it ...? Surely a big red button is meant to be pushed. You know you want to. 
 
@@ -181,4 +181,4 @@ This will take a while (be patient and don't re-run the command). You will see a
 
 You will end up with a new exit from Limbo named _tutorial_. Apart from being a little solo-adventure in its own right, the tutorial world is a good source for learning Evennia building (and coding). 
 
-Read [[the batch file|https://github.com/evennia/evennia/blob/master/contrib/tutorial_world/build.ev]]  to see exactly how it's built, step by step. See also more info about the tutorial world [[here|Tutorial World Introduction]].
+Read [the batch file](https://github.com/evennia/evennia/blob/master/contrib/tutorial_world/build.ev)  to see exactly how it's built, step by step. See also more info about the tutorial world [here](Tutorial World Introduction).

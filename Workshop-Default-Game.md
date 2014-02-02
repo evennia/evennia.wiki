@@ -10,7 +10,7 @@ This is(was?) an initiative to create a "base" game system to be shipped with Ev
 
 The first stage serves to establish a prototype implementation - something that shows the parts hanging together, but with only a subset of the functionality. 
 
-1. Create custom [[Objects|TypeClasses]] supporting the SMAUG system:
+1. Create custom [Objects](TypeClasses) supporting the SMAUG system:
 - Object->!SmaugObject->!SmaugBeing->!SmaugCharacter,Character
 - Object->!SmaugObject->!SmaugBeing->!SmaugMob-> ...
 - Object->!SmaugObject->!SmaugThing-> ...

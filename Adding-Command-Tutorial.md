@@ -1,5 +1,5 @@
 [](First configuration and steps for changing commands)
-This is a quick first-time tutorial expanding on the [[Commands]] documentation. 
+This is a quick first-time tutorial expanding on the [Commands](Commands) documentation. 
 
 Let's assume you have just downloaded Evennia and want to try to add a new command. This is the fastest way to do it. 
 
@@ -78,7 +78,7 @@ If you have trouble, make sure to check the log for error messages (probably due
 
 Adding new commands to the default cmdset in the future now only involves creating the function class and adding it to the cmdset in the same place. If you want to overload existing default commands (such as `look` or `get`), just add your new command with the same key as the old one - it will overload the default one. Just remember that you must `@reload` the server before you see any changes. 
 
-See [[Commands]] for many more details and possibilities when defining Commands and using Cmdsets in various ways.
+See [Commands](Commands) for many more details and possibilities when defining Commands and using Cmdsets in various ways.
 
 ## Adding the command to specific object types
 
@@ -101,7 +101,7 @@ Now you just need to add this to an object. To test things (as superuser) you ca
 
 This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
 
-To make sure all new created objects get your new merged set, put the `cmdset.add` call in your custom [[Typeclasses|Typeclass]]' `at_object_creation` method: 
+To make sure all new created objects get your new merged set, put the `cmdset.add` call in your custom [Typeclasses](Typeclass)' `at_object_creation` method: 
 ```python
     from ev import Object
     class MyObject(Object):

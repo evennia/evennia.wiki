@@ -1,5 +1,5 @@
 [](Containers for commands, merges to describe which commands are avaiable at any moment)
-Command Sets are intimately linked with [[Commands]] and you should be familiar with Commands before reading this page. The two pages where split for ease of reading.
+Command Sets are intimately linked with [Commands](Commands) and you should be familiar with Commands before reading this page. The two pages where split for ease of reading.
 
 <wiki:toc max_depth="3" />
 
@@ -11,9 +11,9 @@ An example is the default command set stored on new Characters. This command set
 
 Another example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on.
 
-CmdSets can be stored either on game [[Sessions]], [[Objects]] or on [[Players]]. There is also a special (Session-) command set used when Players are not yet logged into the game. 
+CmdSets can be stored either on game [Sessions](Sessions), [Objects](Objects) or on [Players](Players). There is also a special (Session-) command set used when Players are not yet logged into the game. 
 
-If you want a quick start into defining your first commands and use them with command sets, you can head over to the [[Adding Command Tutorial]] which steps through things without the explanations. 
+If you want a quick start into defining your first commands and use them with command sets, you can head over to the [Adding Command Tutorial](Adding Command Tutorial) which steps through things without the explanations. 
 
 ## Command Sets searched
 
@@ -25,9 +25,9 @@ The currently valid command sets are collected from the following sources:
 - The cmdsets of objects carried by the Character
 - The cmdset of the current location
 - The cmdset(s) of objects in the current location (this includes exits)
-- The cmdset defined on the [[Player|Players]] object controlling the character
+- The cmdset defined on the [Player](Players) object controlling the character
 (we use the "Character" object as an example above, but since Characters are just normal Objects, this lookup is true for any object. An NPC or a Flower pot have commands made available to them in the same way). 
-- The [[channel|Communications]] commandset if any channels are available
+- The [channel](Communications) commandset if any channels are available
 
 They are merged together according to their respective _priority order_ discussed further down.
 
@@ -36,8 +36,8 @@ They are merged together according to their respective _priority order_ discusse
 Evennia comes with four default cmdsets, used at different parts of the game or together. You can freely add more cmdsets and/or expand on these as you see fit. 
 
 - *DefaultUnloggedin* (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this cmdset holds the commands used before you have authenticated to the server, such as the login screen, connect, create character and so on. You can change the path to this set in `settings.CMDSET_UNLOGGEDIN`.
-- *DefaultSession* (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [[Sessions]] once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. The default to use is set by `settings.CMDSET_SESSION`.
-- *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`) - this is stored on the [[Player|Players]] and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. It is set by `settings.CMDSET_PLAYER`.
+- *DefaultSession* (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [Sessions](Sessions) once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. The default to use is set by `settings.CMDSET_SESSION`.
+- *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`) - this is stored on the [Player](Players) and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. It is set by `settings.CMDSET_PLAYER`.
 - *DefaultCharacter* (`src.commands.default.cmdset_character.CharacterCmdSet`) - this is finally stored on Character objects and holds all IC commands available to that Character. This is the biggest cmdset. For it to be available to the player, the Character must be puppeted. The cmdset to use is set by `settings.CMDSET_CHARACTER`.
 
 Except for the unloggedin cmdset, cmdsets stored on these various levels are merged "downward" in the connection hierarchy. So when merging (with the same priority), Session cmdsets are merged first, followed by Player and finally Character (so Character command overrule Player commands which overrule Session commands as it were). See the next section for details about merge rules. 
@@ -84,7 +84,7 @@ This will stay with you until you `@reset` or `@shutdown` the server, or you run
 
     @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
 
-For a quick tutorial on setting up things more permanently  read the [[Step by step tutorial|Adding Command Tutorial]] for a different way of approaching it. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
+For a quick tutorial on setting up things more permanently  read the [Step by step tutorial](Adding Command Tutorial) for a different way of approaching it. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
 ### Properties on command sets
 

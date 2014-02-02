@@ -3,7 +3,7 @@
 
 <wiki:toc max_depth="3" />
 
-A *Portal Session* is the basic data object representing an external connection to the Evennia [[Portal|Portal And Server]] -- usually a human player running a mud client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection *Protocol*. The most common such protocol for MUD:s is the *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
+A *Portal Session* is the basic data object representing an external connection to the Evennia [Portal](Portal And Server) -- usually a human player running a mud client of some kind. The way they connect - the language the player's client and Evennia use to talk to each other - is called the connection *Protocol*. The most common such protocol for MUD:s is the *Telnet* protocol. All Portal Sessions are stored and managed by the Portal's *sessionhandler*.
 
 It's technically sometimes hard to separate the concept of *Session* from the concept of *Protocol* since both depend heavily on the other.
 
@@ -119,7 +119,7 @@ As seen, `oob_data` takes the values and formats into a form the protocol unders
 
 ### Implementing auto-sending
 
-To have the Server update the client regularly, simply create a global [[Script|Scripts]] that upon each repeat creates the request dictionary (basically faking a request from the portal) and sends it directly to `src.server.sessionhandler.oob_data_in(session.sessid, datadict)`. Loop over all relevant sessions. The Server will treat this like a Portal call and data will be sent back to be handled by the portal as normal.
+To have the Server update the client regularly, simply create a global [Script](Scripts) that upon each repeat creates the request dictionary (basically faking a request from the portal) and sends it directly to `src.server.sessionhandler.oob_data_in(session.sessid, datadict)`. Loop over all relevant sessions. The Server will treat this like a Portal call and data will be sent back to be handled by the portal as normal.
 
 # Adding custom Protocols
 

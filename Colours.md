@@ -3,7 +3,7 @@
  
 Colour can be a very useful too for your game. It can be used to increase readability and make your game more appealing visually. But remember that MUDs are played by different people using a wide range of mud clients. Some don't even support colour - text games are after all also played with special reading equipment by people who are blind or have otherwise diminished eyesight. 
 
-So a good rule of thumb is to use colour to enhance your game, but don't *rely* on it to display critical information. If you are coding the game, you can add functionality to let users disable colours as they please, as described [[here|Manually Configuring Colour]]. 
+So a good rule of thumb is to use colour to enhance your game, but don't *rely* on it to display critical information. If you are coding the game, you can add functionality to let users disable colours as they please, as described [here](Manually Configuring Colour). 
 
 To see what colours your client support, use the default `@color` command. This will list all available colours for ANSI and Xterm256 along with the codes you use for them. You can find a list of all the parsed `ANSI`-colour codes in `src/utils/ansi.py`.
 

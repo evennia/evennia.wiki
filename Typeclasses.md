@@ -5,7 +5,7 @@ How do you represent different objects in a game? What makes a bear different fr
 
 Evennia instead uses very generic and simple database models and "decorates" these with normal Python classes that specify their functionality. Using Python classes means you get all the flexibility of Python object management for free. 
 
-There are four main game 'entities' in Evennia that are what we call *typeclassed*. They are [[Players]], [[Objects]], [[Scripts]] and [Channels](Communications#Channels). This means that they are *almost* normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
+There are four main game 'entities' in Evennia that are what we call *typeclassed*. They are [Players](Players), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications#Channels). This means that they are *almost* normal Python classes - they behave and can be inherited from etc just like normal Python classes. But whenever they store data they are infact transparently storing this data into the database.
 
 ![Typeclasses illustrated](https://lh4.googleusercontent.com/-jMrRjLRQiHA/UZIKiDgGECI/AAAAAAAAB3Y/YUzHZlgVFTY/w480-h282-no/typeclasses_overview.png)
 
@@ -25,18 +25,18 @@ All typeclassed entities share a few very useful properties and methods.
 
 - `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'. `name` is an alias that can also be used.
 - `date_created` - time stamp when this object was created.
-- `locks` - the [[lockhandler|Locks]] that manages access restrictsions. Use locks.add(), locks.get() etc.
+- `locks` - the [lockhandler](Locks) that manages access restrictsions. Use locks.add(), locks.get() etc.
 - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
 - `is_typeclass(typeclass, exact=False)` - Checks if this object has a typeclass mathing the one given. If exact is False, it will accept parents matching as well.
 - `delete()` - Deletes the object
 - `swap_typeclass(new_typeclass, clean_attributes=False, no_default=True)` - this will swap the object to another typeclass. You may choose to clean out all attributes (this may be necessary if the new typeclass is very different from the old one). The `no_default` dictates what happens if the swap fails - if set it will revert back to the pre-swap typeclass, otherwise it will fall back to the default class as defined in your settings file.
  
 There are three further properties that warrant special mention: 
-- `db` (!DataBase) - this is the interface to the [[Attribute system|Attributes]], allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
+- `db` (!DataBase) - this is the interface to the [Attribute system](Attributes), allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
 - `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-peristent* data (i.e. data that will be lost on server restart).
 - `dbobj` - this is a reference to the *Database object* connected to this typeclass (reversely, `dbobj.typeclass` is a reference back to this very typeclass).
 
-As said, each of the typeclassed entities then extend this list with their own properties. Go to the pages for [[Objects]], [[Scripts]] and [[Players]] respectively for more info.  
+As said, each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects](Objects), [Scripts](Scripts) and [Players](Players) respectively for more info.  
 
 ## Things to remember when using !TypeClasses
 
@@ -58,7 +58,7 @@ All typeclassed entities actually consist of two (three) parts:
 
 - The *Typeclass* (a normal Python class with customized get/set behaviour)
 - The *Database model* (Django model)
-- ([[Attributes]])
+- ([Attributes](Attributes))
 
 The *Typeclass* is an almost normal Python class, and holds all the flexibility of such a class.
 This is what makes the class special, some of which was already mentioned above:
@@ -74,7 +74,7 @@ The Database model holds the following (typeclass-related) features:
 - It has a property *typeclass* that dynamically imports and loads the *Typeclass* from `typeclass_path`, and assigns itself to the Typeclass' `dbobj` property.
 - It redefines `__getattribute__()` to search its typeclass too, while avoiding loops. This means you can search either object and find also data stored on the other.
 
-The *Attributes* are not really part of the typeclass scheme per se, but are very important for saving data without having to change the database object itself. They are covered in a separate entry [[here|Attributes]].
+The *Attributes* are not really part of the typeclass scheme per se, but are very important for saving data without having to change the database object itself. They are covered in a separate entry [here](Attributes).
 
 ## Why split it like this?
 
@@ -103,7 +103,7 @@ Let's see how object creation looks like in an example.
 
 1. We have defined a Typeclass called *Rose* in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object`, which is a grandchild of `src.typeclasses.typeclass.TypeClass`. So the rose a typeclassed object, just as it should be.
 1. Using a command we create a new *Rose* instance *!RedRose* (e.g. with `@create redrose:flowers.Rose`).
-1. A new database model is created and given the key *!RedRose*. Since this is an [[Objects|Object]] typeclass (rather than a Script or Player), the database model used is `src.objects.models.ObjectDB`, which inherits directly from `src.typeclasses.models.TypedObject`).
+1. A new database model is created and given the key *!RedRose*. Since this is an [Objects](Object) typeclass (rather than a Script or Player), the database model used is `src.objects.models.ObjectDB`, which inherits directly from `src.typeclasses.models.TypedObject`).
 1. This new Django-model instance receives the python-path to the *Rose* typeclass and stores it as a string on itself (in a database field `typeclass_path`). When the server restarts in the future, the database model will restart from this point.
 1. The database model next *imports* the Typeclass from its stored path and creates a new instance of it in memory. It stores a reference to this instance of *Rose* (*!RedRose*)in a property called `typeclass`.
 1. As *Rose* is instantiated, its `__init__()` method is called. What this does it to make sure to store the back-reference to the Django model on our new *Rose* instance. This back-reference is called `dbobj`.

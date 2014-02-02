@@ -32,16 +32,16 @@ You can create the Evennia *autodocs* by following the instructions in `doxygen/
 
 ## The `locale/` directory
 
-This contains internationalization strings for translating the Evennia core server to different languages. See [[Internationalization]] for more information. 
+This contains internationalization strings for translating the Evennia core server to different languages. See [Internationalization](Internationalization) for more information. 
 
 ## The `contrib/` ("contributions") directory
 
-This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them. The contrib folder also contains the [[Tutorial World|Tutorial World Introduction]] game example. See `contrib/README` for more information. 
+This directory contains various stand-alone code snippets that are potentially useful but which are deemed too game-specific to be a regular part of the server. Modules in `contrib/` are not used unless you explicitly import and use them. The contrib folder also contains the [Tutorial World](Tutorial World Introduction) game example. See `contrib/README` for more information. 
 
 
 ## The `game/` directory
 
-`game/` contains everything related to a particular game world. If you ever wanted to start over with a new game implementation you could replace the `game` directory and start from scratch. The root of this directory contains the all-important `manage.py` and `evennia.py` which you need in order to [[get started|Getting Started]] and run the server.
+`game/` contains everything related to a particular game world. If you ever wanted to start over with a new game implementation you could replace the `game` directory and start from scratch. The root of this directory contains the all-important `manage.py` and `evennia.py` which you need in order to [get started](Getting Started) and run the server.
 
     game/
       evennia.py
@@ -61,24 +61,24 @@ This directory contains various stand-alone code snippets that are potentially u
 
 ### `game/gamesrc/`
 
-`game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of an example [[Object|Objects]] called *Red Button*. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
+`game/gamesrc` is where you will be spending most of your time. All the things going into your own dream game should be put here, by adding Python modules. Throughout the `gamesrc` directories are `examples` folders that all define different aspects of an example [Object](Objects) called *Red Button*. This is a button that blinks and does interesting stuff when pressed. It's designed to combine many different systems and to show off several advanced features of Evennia. 
 
 ### `gamesrc/commands/`
 
-`gamesrc/commands/` contains modules for defining [[Commands]]. In `commands/examples` you will find templates for starting to define your own commands and cmdsets. Copy these out into the parent `command` folder and work from there. 
+`gamesrc/commands/` contains modules for defining [Commands](Commands). In `commands/examples` you will find templates for starting to define your own commands and cmdsets. Copy these out into the parent `command` folder and work from there. 
 
 ### `gamesrc/scripts/`
 
-`gamesrc/scripts/` holds everything related to [[Scripts]]. `scripts/examples` holds templates you can make copies of and build from to define your own scripts. 
+`gamesrc/scripts/` holds everything related to [Scripts](Scripts). `scripts/examples` holds templates you can make copies of and build from to define your own scripts. 
  
 ### `gamesrc/objects/`
 
-`gamesrc/objects/` should contain the definitions for all your [[Objects]]. `objects/examples` contain templates for *Object* as well as its three basic subclasses *Character*, *Room* and *Exit*. Make copies of these templates to have somthing to start from when defining your own in-game entities. 
+`gamesrc/objects/` should contain the definitions for all your [Objects](Objects). `objects/examples` contain templates for *Object* as well as its three basic subclasses *Character*, *Room* and *Exit*. Make copies of these templates to have somthing to start from when defining your own in-game entities. 
 
 
 ### `gamesrc/world/`
 
-`gamesrc/world/`, contains all the rest that make up your world. This is where you would put your own custom economic system, combat mechanic, emote-parser or what have you; organized in whatever way you like. Just remember that if you create new folders under `world`, they must contain an empty file `__init__.py`, or Python will not know how to import modules from them. The `world` folder is also where Evennia's [[Batch Processors|batch processors]] by default look for their input files. These allow you to build your world offline using your favourite text editor rather than have to do it online over a command line. The [[Batch Command Processor|Batch-Command processor]] expects files ending with `.ev`, whereas the more advanced [[Batch Code Processor|Batch-Code processor]] takes `.py` with some special formatting. 
+`gamesrc/world/`, contains all the rest that make up your world. This is where you would put your own custom economic system, combat mechanic, emote-parser or what have you; organized in whatever way you like. Just remember that if you create new folders under `world`, they must contain an empty file `__init__.py`, or Python will not know how to import modules from them. The `world` folder is also where Evennia's [Batch Processors](batch processors) by default look for their input files. These allow you to build your world offline using your favourite text editor rather than have to do it online over a command line. The [Batch Command Processor](Batch-Command processor) expects files ending with `.ev`, whereas the more advanced [Batch Code Processor](Batch-Code processor) takes `.py` with some special formatting. 
 
 `world/examples/` contains one batch file for each processor. Each creates a *Red Button* object in *Limbo* using their respective special syntax. 
 
@@ -120,42 +120,42 @@ you want to customize any setting.
 
 ### `src/commands/`
 
-This directory contains the [[command system|Commands]] of Evennia. It defines basic command functions, parsing and command-set handling as well as the default command set.  
+This directory contains the [command system](Commands) of Evennia. It defines basic command functions, parsing and command-set handling as well as the default command set.  
 
-`commands/default/` holds a multitude of modules that together form Evennia's default ([[Mux-like|Using MUX As a Standard]]) command set. The files `game/gamesrc/basecommand.py` and `game/gamesrc/basecmdset.py` both link to their respective parents here. If you want to edit a default command, copy&paste the respective module to `game/gamesrc/commands/` and edit the default cmdset to point to your copy.  
+`commands/default/` holds a multitude of modules that together form Evennia's default ([Mux-like](Using MUX As a Standard)) command set. The files `game/gamesrc/basecommand.py` and `game/gamesrc/basecmdset.py` both link to their respective parents here. If you want to edit a default command, copy&paste the respective module to `game/gamesrc/commands/` and edit the default cmdset to point to your copy.  
 
 ### `src/comms/`
 
-`src/comms/` defines all aspects of OOC [[communication|Communications]], notably *channels*, *messages* and the basic operators for connecting external listeners to channels. 
+`src/comms/` defines all aspects of OOC [communication](Communications), notably *channels*, *messages* and the basic operators for connecting external listeners to channels. 
 
 ### `src/help/`
 
-This defines the [[help system|Help System]] of Evennia, the command auto-help as well as the database-centric storage of in-game help files. 
+This defines the [help system](Help System) of Evennia, the command auto-help as well as the database-centric storage of in-game help files. 
 
 ### `src/objects/`
 
-`src/objects/` defines how the in-game [[Objects]] are stored, found and handled in the database. 
+`src/objects/` defines how the in-game [Objects](Objects) are stored, found and handled in the database. 
 
 ### `src/locks/`
 
-This directory defines the powerful [[lock system|Locks]] of Evennia, a system that serves to restrict access to objects. 
+This directory defines the powerful [lock system](Locks) of Evennia, a system that serves to restrict access to objects. 
 The default lock functions are found here.
 
 ### `src/players/`
 
-The [[Player|Players]] is the OOC-represention of the person connected to the game. This directory defines the database handling and methods acting on the Player object. 
+The [Player](Players) is the OOC-represention of the person connected to the game. This directory defines the database handling and methods acting on the Player object. 
 
 ### `src/scripts/`
 
-`src/scripts/` defines all aspects of [[Scripts]] - how they are activated, repeated and stored in-memory or in-database. The main engine scripts (e.g. for keeping track of game-time, uptime and connection timeouts) are also defined here. 
+`src/scripts/` defines all aspects of [Scripts](Scripts) - how they are activated, repeated and stored in-memory or in-database. The main engine scripts (e.g. for keeping track of game-time, uptime and connection timeouts) are also defined here. 
 
 ### `src/server/`
 
-This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`). Its subfolder `portal/` holds the portal and all [[sessions and protocols|Session Protocols]] that allow users to connect to the game. 
+This directory is the heart of Evennia. It holds the server process itself (started from `game/evennia.py`). Its subfolder `portal/` holds the portal and all [sessions and protocols](Session Protocols) that allow users to connect to the game. 
 
 ### `src/typeclasses/`
 
-`src/typeclasses/` defines the [[Typeclass system|Typeclasses]] that permeates Evennia, allowing coders to interact with normal Python classes instead of caring about the underlying database implementation. This directory is rarely accessed directly, rather both Objects, Scripts and Players all inherit from its core classes. Also [[Attributes]] are defined here. 
+`src/typeclasses/` defines the [Typeclass system](Typeclasses) that permeates Evennia, allowing coders to interact with normal Python classes instead of caring about the underlying database implementation. This directory is rarely accessed directly, rather both Objects, Scripts and Players all inherit from its core classes. Also [Attributes](Attributes) are defined here. 
 
 ### `src/utils/`
 
@@ -163,7 +163,7 @@ This directory is the heart of Evennia. It holds the server process itself (star
 
 ### `src/web/`
 
-This directory contains features related to running Evennia's [[web site and ajax web client|Web Features]]. It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
+This directory contains features related to running Evennia's [web site and ajax web client](Web Features). It will be customizable by the user, but it's currently not established how to conveniently hook into this from game/, so for the moment the suggested way is to make a copy of this directory in `game/gamesrc`, re-link the right settings in your settings file and edit things from there. 
 
 # Assorted notes
 

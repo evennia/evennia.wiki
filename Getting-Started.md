@@ -153,7 +153,7 @@ To stop Evennia, do:
 
      python evennia.py stop
 
-See [[Running Evennia|Start Stop Reload]] for more advanced options on controlling Evennia's processes. 
+See [Running Evennia](Start Stop Reload) for more advanced options on controlling Evennia's processes. 
 
 ## Step 4: Connecting to the server
 
@@ -161,7 +161,7 @@ The Evennia server is now up and running. You should be able to login with any m
 
 If the defaults are not changed, Evennia will also start its own Twisted-based web server on port 8000. Point  your web browser to `http://localhost:8000/`. The *admin interface* allows you to edit the game database online and you can connect directly to the game by use of our web client.
 
-Welcome to Evennia! Why not try [[building something|Building Quickstart]] next?
+Welcome to Evennia! Why not try [building something](Building Quickstart) next?
 
 # Optional: A separate installation environment with virtualenv
 

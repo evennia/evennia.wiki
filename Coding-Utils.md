@@ -69,7 +69,7 @@ to be called from inside a traceback - this can be very useful for relaying the 
 
 This useful function takes two arguments - an object to check and a parent. It returns `True` if object inherits from parent *at any distance* (as opposed to Python's in-built `is_instance()` that will only catch immediate dependence). This function also accepts as input any combination of classes, instances or python-paths-to-classes.
 
-Note that Python code should usually work with [duck typing](http://en.wikipedia.org/wiki/Duck_typing). But in Evennia's case it can sometimes be useful to check if an object inherits from a given [[Typeclass|Typeclasses]] as a way of identification. Say for example that we have a typeclass *Animal*. This has a subclass *Felines* which in turns is a parent to *!HouseCat*. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:   
+Note that Python code should usually work with [duck typing](http://en.wikipedia.org/wiki/Duck_typing). But in Evennia's case it can sometimes be useful to check if an object inherits from a given [Typeclass](Typeclasses) as a way of identification. Say for example that we have a typeclass *Animal*. This has a subclass *Felines* which in turns is a parent to *!HouseCat*. Maybe there are a bunch of other animal types too, like horses and dogs. Using `inherits_from` will allow you to check for all animals in one go:   
 
 ```python
      from ev import utils
@@ -79,7 +79,7 @@ Note that Python code should usually work with [duck typing](http://en.wikipedia
 
 ## delay()
 
-This is a thin wrapper around a Twisted construct called a *deferred*. It simply won't return until a given number of seconds have passed, at which time it will trigger a given callback with whatever argument. This is a small and lightweight (non-persistent) alternative to a full [[Scripts|Script]]. Contrary to a Script it can also handle sub-second timing precision (although this is not something you should normally need to worry about). 
+This is a thin wrapper around a Twisted construct called a *deferred*. It simply won't return until a given number of seconds have passed, at which time it will trigger a given callback with whatever argument. This is a small and lightweight (non-persistent) alternative to a full [Scripts](Script). Contrary to a Script it can also handle sub-second timing precision (although this is not something you should normally need to worry about). 
 
 
 ## Some text utilities
@@ -137,4 +137,4 @@ Evennia supplies two utility functions for converting text to the correct encodi
 
 ### Making ascii tables
 
-The third-party [PrettyTable](https://code.google.com/p/prettytable/) module is included in Evennia. It can be found in `src/utils/prettytable/`. Evennia's version has some local modifications to handle [[ANSI colour codes|Colours]]. See prettytable's homepage above for instructions on how to use prettytable.
+The third-party [PrettyTable](https://code.google.com/p/prettytable/) module is included in Evennia. It can be found in `src/utils/prettytable/`. Evennia's version has some local modifications to handle [ANSI colour codes](Colours). See prettytable's homepage above for instructions on how to use prettytable.

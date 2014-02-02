@@ -5,7 +5,7 @@ _OBS: This tutorial is still a work in progress._
 
 This is a not-so short tutorial on building a simple MUSH-like game in Evennia. Even if you are not interesting in MUSH:es, this is a good first game type to try out since it's not so code heavy. The concepts are of course useful as a reference also to those wanting to make other types of games. 
 
-The tutorial will step-by-step go through how to practically build necessary game systems and you will end up with a small but functioning game. The tutorial starts from scratch. If you did the [[First Steps Coding]] tutorial already (this could be a good idea but is not necessary) some of the configuration is already done. If so, just skip those steps (reviewing that you understand what they do).
+The tutorial will step-by-step go through how to practically build necessary game systems and you will end up with a small but functioning game. The tutorial starts from scratch. If you did the [First Steps Coding](First Steps Coding) tutorial already (this could be a good idea but is not necessary) some of the configuration is already done. If so, just skip those steps (reviewing that you understand what they do).
 
 The following are the (very simplistic and cut-down) features we will implement (this was taken from a feature request from a MUSH user new to Evennia). A Character in this system should:  
 
@@ -28,9 +28,9 @@ You should be fine with the default SQLite3 database.
 
 First thing is to choose how our Character class works. We don't need to define a special NPC object -- an NPC is after all just a Character without a Player currently controlling them. 
 
-For the first few commands in this simple example, the default Character of Evennia is actually enough out of the box. We could just add that `Power` [[Attributes|Attributes]] using a command later. Also the "combat score" could be added on the fly when needed. 
+For the first few commands in this simple example, the default Character of Evennia is actually enough out of the box. We could just add that `Power` [Attributes](Attributes) using a command later. Also the "combat score" could be added on the fly when needed. 
 
-We will however go one step further here and introduce the concept of [[Typeclasses]] just to open the possibility for more advanced changes down the line (we will use it to modify `look` later). Using a Typeclass will also mean the Character will start with a default Power Attribute and Combat score from the start. A more advanced character generation system might want to adjust the default up/down rather than to set it as a single call. 
+We will however go one step further here and introduce the concept of [Typeclasses](Typeclasses) just to open the possibility for more advanced changes down the line (we will use it to modify `look` later). Using a Typeclass will also mean the Character will start with a default Power Attribute and Combat score from the start. A more advanced character generation system might want to adjust the default up/down rather than to set it as a single call. 
 
 How to change the default typeclass is defined in the [Object Typeclass Tutorial](https://code.google.com/p/evennia/wiki/AddingObjectTypeclassTutorial), so refer to that for details. Here is a summary (you only need to do this once). 
 
@@ -61,9 +61,9 @@ Note that only *new* characters will see your new Power attribute (since it's de
 
 ## New Default Commands
 
-The bulk of code we'll create will be in the form of [[Commands]]. 
+The bulk of code we'll create will be in the form of [Commands](Commands). 
 
-First we need to tell Evennia that we want to use a custom default command set. This is outlined in detail in our [[Adding Command Tutorial]]. The gist of it for our case is just this first section (you only need to do this once):  
+First we need to tell Evennia that we want to use a custom default command set. This is outlined in detail in our [Adding Command Tutorial](Adding Command Tutorial). The gist of it for our case is just this first section (you only need to do this once):  
 
 1. Go to `game/gamesrc/commands`.
 1. There is a subfolder here named `examples`. *Copy* `examples/cmdset.py` to your current directory (game/gamesrc/commands).
@@ -81,8 +81,8 @@ Note that this again is made so as to be easy to expand to a full-fledged game. 
 
 What we need are the following:
 
-- One character generation [[Command|Commands]] to set the "Power" on the Character
-- A chargen [[CmdSet|Command Sets]] to hold those two commands. Lets call it ChargenCmdset.
+- One character generation [Command](Commands) to set the "Power" on the Character
+- A chargen [CmdSet](Command Sets) to hold those two commands. Lets call it ChargenCmdset.
 - A custom ChargenRoom type that makes this set of commands available to players in such rooms.
 - One such room to test things in.
  
@@ -90,7 +90,7 @@ What we need are the following:
 
 In `game/gamesrc/commands/examples/` there is a template file named `commands.py`. Copy this up one level (to `game/gamesrc/commands`. Rename it `mushcommands.py` for clarity. We will add all our commands to the end of this file. 
 
-For this tutorial character generation will only consist of one [[Command|Commands]] on the following MUSH-like form: 
+For this tutorial character generation will only consist of one [Command](Commands) on the following MUSH-like form: 
 
      +setpower 4
 
@@ -134,7 +134,7 @@ Add the following to the end of the `mushcommands.py` file:
 ```
 This is a pretty straightforward command. We do some error checking, then set the power on ourself. We use a `help_category` of "mush" for all our commands, just so they are easy to find and separate in the help list.  
 
-Save the file. We will now add it to a new [[CmdSet|Command Sets]] so it can be accessed (in a full chargen system you would of course have more than one command here).
+Save the file. We will now add it to a new [CmdSet](Command Sets) so it can be accessed (in a full chargen system you would of course have more than one command here).
 
 Go back to `game/gamesrc/commands/cmdset.py` and import your new `mushcommands` module at the top: 
 ```python
@@ -157,7 +157,7 @@ In the future you can add any number of commands to this cmdset, to expand your 
 
 ### Chargen areas
 
-We will create a simple Room typeclass to act as a template for all our Chargen areas. Go to `game/gamesrc/objects/examples`. There should be a template file `room.py` here. *Copy* it up one level (to `game/gamesrc/objects`). You can rename it as you will, but for now we will assume you don't. Edit this file and add a new ChargenRoom [[Typeclass|Typeclasses]] to the end: 
+We will create a simple Room typeclass to act as a template for all our Chargen areas. Go to `game/gamesrc/objects/examples`. There should be a template file `room.py` here. *Copy* it up one level (to `game/gamesrc/objects`). You can rename it as you will, but for now we will assume you don't. Edit this file and add a new ChargenRoom [Typeclass](Typeclasses) to the end: 
 ```python 
     # end of room.py
 
@@ -171,7 +171,7 @@ We will create a simple Room typeclass to act as a template for all our Chargen 
             "this is called only at first creation"
             self.cmdset.add(ChargenCmdset, permanent=True)
 ```
-Note how new rooms created with this typeclass will always start with the ChargenCmdset on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [[Command Sets]] and [[Commands]], see the respective links. 
+Note how new rooms created with this typeclass will always start with the ChargenCmdset on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [Command Sets](Command Sets) and [Commands](Commands), see the respective links. 
 
 ### Testing chargen
 
@@ -183,7 +183,7 @@ This will create a new room of type !ChargenRoom and open an exit `chargen` to i
 
      chargen
 
-Being in the chargen room you should now have the `+setpower` command available, so test it out. When you leave (via the `finish` exit), the command will go away. Use `ex me` (as a privileged user) to check so the `Power` [[Attribute|Attributes]] has been set correctly.
+Being in the chargen room you should now have the `+setpower` command available, so test it out. When you leave (via the `finish` exit), the command will go away. Use `ex me` (as a privileged user) to check so the `Power` [Attribute](Attributes) has been set correctly.
 
 If things are not working, make sure your typeclasses and commands are free of bugs and that you have entered the paths to the various command sets and commands correctly. Check the logs or command line for tracebacks and errors. 
 
@@ -284,7 +284,7 @@ The line
 ```python
      users.append("{c%s{n" % key) 
 ```
-is what we want, it's responsible for showing character names (The `{c` and `{n` are just [[ANSI color markers|Colours]] to make the character names bright cyan). Change this line to
+is what we want, it's responsible for showing character names (The `{c` and `{n` are just [ANSI color markers](Colours) to make the character names bright cyan). Change this line to
 ```python
      users.append("{c%s{n (cs:%i)" % (key, con.db.combat_score))
 ```
@@ -340,7 +340,7 @@ At the end of `mushcommands.py`, create our new command:
 ```
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone *not* having the `nonpcs` "[permission](Locks#Permissions)" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
 
-We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher). See [[Locks]] for more information about the lock system.
+We set an extra lock condition on the NPC, which we will use to check who may edit the NPC later -- we allow the creator to do so, and anyone with the Builders permission (or higher). See [Locks](Locks) for more information about the lock system.
 
 Note that we just give the object default permissions (by not specifying the `permissions` keyword to the `create_object()` call). In some games one might want to give the NPC the same permissions as the Character creating them, this might be a security risk though.
 
@@ -350,7 +350,7 @@ Add this command to your default cmdset the same way you did the `+attack` comma
 
 Since we re-used our custom character typeclass, our new NPC already has a *Power* value - it defaults to 1. How do we change this? 
 
-There are a few ways we can do this. The easiest is to remember that the `power` attribute is just a simple [[Attribute|Attributes]] stored on the NPC object. So as a Builder or Admin we could set this right away with the default `@set` command: 
+There are a few ways we can do this. The easiest is to remember that the `power` attribute is just a simple [Attribute](Attributes) stored on the NPC object. So as a Builder or Admin we could set this right away with the default `@set` command: 
 
      @set mynpc/power = 6
 
@@ -488,4 +488,4 @@ From here on you could build a few more ChargenRooms and link that to a bigger g
 
 The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack´ could be made to target a specific player (or npc) and automatically compare the two's relevant attributes to determine a result.  
 
-To continue from here, see the [[other tutorials|Tutorials]] as well as the [[Developer Central]].
+To continue from here, see the [other tutorials](Tutorials) as well as the [Developer Central](Developer Central).

@@ -1,5 +1,5 @@
 [](The two processes that make up the running Evennia server are described.)
-Evennia consists of two processes, known as *Portal* and *Server*. They can be controlled from inside the game or from the command line as described [[here|Start Stop Reload]]. 
+Evennia consists of two processes, known as *Portal* and *Server*. They can be controlled from inside the game or from the command line as described [here](Start Stop Reload). 
 
 If you are new to the concept, the main purpose of separating the two is to have players connect to the Portal but keep the MUD running on the Server. This way one can restart/reload the game (the Server part) without Players getting disconnected.
 
@@ -11,7 +11,7 @@ The Server and Portal are glued together via an AMP (Asynchronous Messaging Prot
 
 *note: This is not really necessary to understand if you are new to Evennia.*
 
-New Player connections are listened for and handled by the Portal using the [[protocols|Session Protocols]] it understands (such as telnet, ssh, webclient etc). When a new connection is established, a *Portal Session* is created on the Portal side. This session object looks different depending on which protocol is used to connect, but all still have a minimum set of attributes that are generic to all sessions. 
+New Player connections are listened for and handled by the Portal using the [protocols](Session Protocols) it understands (such as telnet, ssh, webclient etc). When a new connection is established, a *Portal Session* is created on the Portal side. This session object looks different depending on which protocol is used to connect, but all still have a minimum set of attributes that are generic to all sessions. 
 
 These common properties are piped from the Portal, through AMP, to the *Server*, which is now informed a new connection has been established. On the Server side, a *Server Session* object is created to represent this. There is only one type of Server Session. It looks the same regardless of how the Player connects. 
 
@@ -24,4 +24,4 @@ During certain situations, the portal- and server-side sessions are "synced" wit
 
 ## Sessionhandlers
 
-Both the Portal and Server each have a *sessionhandler* to manage the connections. These handlers contain all methods for relaying data across the AMP bridge. All types of Sessions hold a reference to their respective Sessionhandler (the property is called `sessionhandler`) so they can relay data. See [[protocols|Session Protocols]] for more info on building new protocols.
+Both the Portal and Server each have a *sessionhandler* to manage the connections. These handlers contain all methods for relaying data across the AMP bridge. All types of Sessions hold a reference to their respective Sessionhandler (the property is called `sessionhandler`) so they can relay data. See [protocols](Session Protocols) for more info on building new protocols.

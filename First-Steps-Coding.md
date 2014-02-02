@@ -1,7 +1,7 @@
 [](Tutorial describing the very first steps for setting everything up before you can start to code.)
 This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. It also walks through you making your first few tweaks.
 
-Before continuing, make sure you have Evennia installed and running by following the [[Getting Started]] instructions.
+Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions.
 
 <wiki:toc max_depth="3" />
 
@@ -9,7 +9,7 @@ Before continuing, make sure you have Evennia installed and running by following
 
 *You only need to do the steps in this section once*.
 
-Note that when you are told to modify your settings, you modify `game/settings.py` (see [[The Settings File]] for more info). 
+Note that when you are told to modify your settings, you modify `game/settings.py` (see [The Settings File](The Settings File) for more info). 
 
 ### Prepare for modifying default objects
 
@@ -27,7 +27,7 @@ Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Eve
         BASE_PLAYER_TYPECLASS = "game.gamesrc.objects.player.Player"
     ```
    
-1. [[Reload|Start Stop Reload]] the server.
+1. [Reload](Start Stop Reload) the server.
 
 New objects will now be created based on these new modules (you shouldn't see any difference unless you changed something).
 
@@ -35,11 +35,11 @@ You normally don't need to change the `Object` default, this is the root for all
 
 If you know that you **won't** want to change some of those default typeclasses in your game (many don't need to change Exits, for example), **skip** copying them. That way you know exactly what parts are default Evennia and which are your own modifications. 
 
-If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [[Scripts]]. You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder). 
+If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [Scripts](Scripts). You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder). 
 
 ### Prepare for modifying default commands
 
-If you want to modify the default [[command set|Commands]], you must first re-point Evennia to use your new custom one. 
+If you want to modify the default [command set](Commands), you must first re-point Evennia to use your new custom one. 
 
 1. Go to `game/gamesrc/commands/examples/`.
 1. *Copy* `cmdset.py` up one level, to `game/gamesrc/commands`. You can rename it to anything you like but for now we assume you don't.
@@ -52,7 +52,7 @@ If you want to modify the default [[command set|Commands]], you must first re-po
         CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
     ```
 
-1. [[Reload|Start Stop Reload]] the server.
+1. [Reload](Start Stop Reload) the server.
 
 Objects with default cmdsets will now be using these new modules (you shouldn't see any difference unless you changed something). 
 
@@ -68,7 +68,7 @@ Evennia allows changing which modules are loaded for a range of different functi
         CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"
     ```
     
-1. [[Reload|Start Stop Reload]] the server.
+1. [Reload](Start Stop Reload) the server.
 
 The connection screen is now taken from this new module (you shouldn't see any difference unless you changed it).
 
@@ -78,13 +78,13 @@ The *pluggable modules* section of `src/settings_default.py` lists all the plugg
 
 If you do the above changes -after- you have added data to your database, you may not see the effects on already created objects. This is due to the object storing the path it needs at creation and not knowing it has been updated. 
 
-Evennia actually tries to convert existing objects once the default changes, but in some situations it may not know what to do and will fail on the side of safety. If you do find this to be an issue (and don't yet have anything valuable in your database), the fastest fix is to simply [[reset your database|Updating Your Game]] and restart. The new database will start with your new settings. 
+Evennia actually tries to convert existing objects once the default changes, but in some situations it may not know what to do and will fail on the side of safety. If you do find this to be an issue (and don't yet have anything valuable in your database), the fastest fix is to simply [reset your database](Updating Your Game) and restart. The new database will start with your new settings. 
 
 If you don't want to reset the database, you need to manually loop over your objects (for example using the `@py` command] and update things. It is not difficult (and only needs to be done once) but it requires some Django knowledge. Ask on the mailing list or on IRC if you have trouble. 
 
 # Your first changes
 
-Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [[Tutorials]] for more step-by-step help and special cases. 
+Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [Tutorials](Tutorials) for more step-by-step help and special cases. 
 
 ## Tweak default Character
 
@@ -109,9 +109,9 @@ We will add some simple rpg attributes to our default Character. In the next sec
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [[Reload|Start Stop Reload]] the server.
+1. [Reload](Start Stop Reload) the server.
 
-Note that the new [[Attributes]] will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)` since you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
+Note that the new [Attributes](Attributes) will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)` since you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
 
 To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). From this character you should be able to use `@py self.get_abilities()` and get your abilities back.
 
@@ -125,11 +125,11 @@ And so on. Or directly in Python code using `@py` (as superuser/Immortal):
 
 The values should now be returned by `get_abilities()`.
 
-See the [Object Typeclass tutorial] for more help and the [[Typeclasses]] and [[Attributes]] page for detailed documentation about Typeclasses and Attributes. 
+See the [Object Typeclass tutorial] for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
 ## Add a new default command
 
-Let's add a new [[command|Commands]] to list the abilities we added in the previous section. 
+Let's add a new [command](Commands) to list the abilities we added in the previous section. 
 
 1. Go to `game/gamesrc/commands/examples`.
 1. Copy `command.py` up one level, to `game/gamesrc/commands/`. You can rename it whatever you like, but for now we assume you don't.
@@ -175,9 +175,9 @@ Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one ear
         self.add(CmdAbilities())
     ```    
 
-1. [[Reload|Start Stop Reload]] the server.
+1. [Reload](Start Stop Reload) the server.
 
-You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [[Adding a Command tutorial|Adding Command Tutorial]] for more examples and the [Commands] section for detailed documentation about the Command system.
+You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands] section for detailed documentation about the Command system.
 
 ## Make an object of a new Typeclass
 
@@ -208,7 +208,7 @@ Let's test to make a new type of object. This example is an object that returns 
        
 1. Check your code for bugs.
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path.
-1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [[Builder Docs]] for more information.
+1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
 
 ## Where to go from here?
-There are more [[Tutorials]], including one for building a [[whole little MUSH-like game|Tutorial for basic MUSH like game]]. You will be reasonably well prepared for that one after having finished this. A good idea is to get onto the IRC chat and/or mailing list to get in touch with the community and other developers. 
+There are more [Tutorials]], including one for building a [[whole little MUSH-like game](Tutorial for basic MUSH like game). You will be reasonably well prepared for that one after having finished this. A good idea is to get onto the IRC chat and/or mailing list to get in touch with the community and other developers. 

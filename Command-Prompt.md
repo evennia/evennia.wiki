@@ -32,7 +32,7 @@ To add this kind of "after-every-command-prompt", you can use the `at_post_cmd()
             self.caller.msg("HP: %i, SP: %i, MP: %i" % (hp, sp, mp))
 ```
 
-Note that if you are using the default commands, they will *not* display a command prompt after this change - they are inheriting from `src.commands.default.muxcommand.MuxCommand`. If you want to modify default commands you need to copy&paste the default command definitions to `game/gamesrc/commands` and modify them so they inherit from your new parent (and re-point Evennia to use your custom versions as described [[here|Adding Command Tutorial]]). If you only want to add the hook and don't need to change anything else you can just create stubs in modules in `game/gamesrc/commands` on this form:
+Note that if you are using the default commands, they will *not* display a command prompt after this change - they are inheriting from `src.commands.default.muxcommand.MuxCommand`. If you want to modify default commands you need to copy&paste the default command definitions to `game/gamesrc/commands` and modify them so they inherit from your new parent (and re-point Evennia to use your custom versions as described [here](Adding Command Tutorial)). If you only want to add the hook and don't need to change anything else you can just create stubs in modules in `game/gamesrc/commands` on this form:
 
 ```python
     from ev import default_cmds

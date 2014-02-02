@@ -7,7 +7,7 @@ Evennia comes with a few very basic classes of in-game entities:
        Room
        Exit
 
-The more specific object-types are just children of the basic `Object` class (technically these are all [[Typeclassed|Typeclasses]] entities, but for this tutorial, just treat them as normal Python classes). 
+The more specific object-types are just children of the basic `Object` class (technically these are all [Typeclassed](Typeclasses) entities, but for this tutorial, just treat them as normal Python classes). 
 
 For your own game you will most likely want to expand on these very simple beginnings. It's normal to want your Characters to have various attributes. Maybe Rooms should hold extra information or even *all* Objects in your game should have properties not included in basic Evennia. 
 
@@ -25,10 +25,10 @@ This is the simplest case. Say you want to create a new "Heavy" object that char
 
 1. Go to `game/gamesrc/objects/`. It should already contain a directory `examples/`.
 1. Create a new module here, named `heavy.py`. Alternatively you can copy  `examples/object.py` up one level and rename that file to `heavy.py` instead - you will then have a template to start from.
-1. Code away in the `heavy.py` module, implementing the heavy functionality. See [[Objects]] for more details and the example class below. Let's call the typeclass simply "`Heavy`".
+1. Code away in the `heavy.py` module, implementing the heavy functionality. See [Objects](Objects) for more details and the example class below. Let's call the typeclass simply "`Heavy`".
 1. Once you are done, log into the game with a build-capable account and do `@create/drop rock:heavy.Heavy` to drop a new heavy "rock" object in your location. Next try to pick it up. *Note - the superuser (User #1) will ignore all locks. Always test functionality like this with a non-superuser character.*
 
-That's it. Below is a `Heavy` Typeclass that you could try. Note that the [[Locks|lock]] and [[Attribute]] here set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example. We also add a custom [Command set](Commands#Command_Sets) to it.
+That's it. Below is a `Heavy` Typeclass that you could try. Note that the [Locks](lock) and [Attribute](Attribute) here set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example. We also add a custom [Command set](Commands#Command_Sets) to it.
 ```python
     # file game/gamesrc/objects/heavy.py
     from ev import Object

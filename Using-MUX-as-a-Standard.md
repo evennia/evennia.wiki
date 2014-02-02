@@ -3,7 +3,7 @@ Evennia is a highly customizable codebase. Among many things, its command struct
 
 We do offer a default however. The default Evennia setup tend to resemble [MUX2](http://www.tinymux.org/), and its cousins [PennMUSH](http://www.pennmush.org), [TinyMUSH](http://tinymush.sourceforge.net/), and [RhostMUSH](http://www.rhostmush.org/). By default we emulate these Tiny derivatives (MUX2, Penn, etc) in the overall selection and "feel" of the user interface and building commands. We believe these codebases have found a good way to do things in terms of building and administration. We hope this will also make it more familiar for new users coming from those communities to start using Evennia. 
 
-However, Evennia has taken a completely different stance on how admins extend and improve their games. Instead of implementing a special in-game language (SoftCode), all game extension is done through Python modules, like the rest of Evennia. This gives the admin practically unlimited power to extend the game leveraging the full power of a mature high level programming language. You can find a more elaborate discussion about our take on MUX SoftCode [[here|Soft Code]].
+However, Evennia has taken a completely different stance on how admins extend and improve their games. Instead of implementing a special in-game language (SoftCode), all game extension is done through Python modules, like the rest of Evennia. This gives the admin practically unlimited power to extend the game leveraging the full power of a mature high level programming language. You can find a more elaborate discussion about our take on MUX SoftCode [here](Soft Code).
 
 ## Documentation policy
 

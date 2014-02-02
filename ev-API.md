@@ -1,7 +1,7 @@
 [](An alias-module, the easiest way to access and learn what is available.)
 <wiki:toc max_depth="3" />
 
-Evennia consists of many components, some of which interact in rather complex ways. One such example is the [[Typeclass|Typeclasses]] system which is implemented across four different folders in `src/`. This is for efficiency reasons and to avoid code duplication, but it means that it can be a bit of a hurdle to understand just what connects to what and which properties are actually available/inherited on a particular game entity you want to use. 
+Evennia consists of many components, some of which interact in rather complex ways. One such example is the [Typeclass](Typeclasses) system which is implemented across four different folders in `src/`. This is for efficiency reasons and to avoid code duplication, but it means that it can be a bit of a hurdle to understand just what connects to what and which properties are actually available/inherited on a particular game entity you want to use. 
 
 Evennia's `ev` API (Application Programming Interface) tries to help with this. `ev.py` sits in evennia's root directory which means you can import it from your code simply with `import ev`. The `ev` module basically implements shortcuts to the innards of `src/`. The goal is to give a very "flat" structure (as opposed to a deeply nested one). Not only is this a Python recommendation, it also makes it much easier to see what you have.
 
@@ -26,7 +26,7 @@ If you use `ipython` we can now enter for example `ev?` to read the API's help t
 - `create_*` - are convenient links to all object-creation functions. Note that all Typeclassed objects *must* be created with methods such as these (or their parents in `src.utils.create`) to make Typeclasses work.
 - `managers` - this is a container object that groups shortcuts to initiated versions of Evennia's django *managers*. So `managers.objects` is in fact equivalent to `ObjectDB.objects` and you can do `managers.objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. To use, do `from ev import manager` and access the desired manager on the imported `managers` object.
 - default_cmds - this is a container on `ev` that groups all default commands and command sets under itself. Do `from ev import default_cmds` and you can then access any default command from the imported `default_cmds` object.
-- `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described at the [[Coding Utils]] page.
+- `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described at the [Coding Utils](Coding Utils) page.
 - `syscmdkeys` is a container that holds all the system-command keys needed to define system commands. Similar to the `managers` container, you import this and can then access the keys on the imported `syscmdkeys` object.
 
 ## To remember when importing from `ev`

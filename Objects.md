@@ -4,7 +4,7 @@
 All in-game objects in Evennia, be it characters, chairs, monsters,
 rooms or hand grenades are represented by an Evennia
 *Object*. Objects form the core of Evennia and is probably what you'll
-spend most time working with. Objects are [[Typeclassed|Typeclasses]] entities.
+spend most time working with. Objects are [Typeclassed](Typeclasses) entities.
 
 ## How to create your own object types
 
@@ -40,7 +40,7 @@ What the `@create` command actually *does* is to use `ev.create_object` (a short
     new_rose = create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
 ```
 
-(The `@create` command will auto-append the most likely path to your typeclass, if you enter the call manually you have to give the full path to the class. The `create.create_object` function is powerful and should be used for all coded object creating (so this is what you use when definig your own building commands). Check out the `ev.create_*` functions for how to build other entities like [[Scripts]]). 
+(The `@create` command will auto-append the most likely path to your typeclass, if you enter the call manually you have to give the full path to the class. The `create.create_object` function is powerful and should be used for all coded object creating (so this is what you use when definig your own building commands). Check out the `ev.create_*` functions for how to build other entities like [Scripts](Scripts)). 
 
 This particular Rose class doesn't really do much, all it does it make sure the attribute `desc`(which is what the `look` command looks for) is pre-set, which is pretty pointless since you will usually want to change this at build time (using the `@desc` command). The `Object` typeclass offers many more hooks that is available to use though - see next section. 
 
@@ -48,16 +48,16 @@ If you define a new Object class (inheriting from the base one), and wants the d
 
 ## Properties and functions on Objects
 
-Beyond those properties assigned to all [[typeclassed|Typeclasses]] objects, the Object also has the following custom properties: 
+Beyond those properties assigned to all [typeclassed](Typeclasses) objects, the Object also has the following custom properties: 
 
 - `aliases` - a list of alternative names for the object. Aliases are stored in the database and can be searched for very fast. The `aliases` property receives and returns lists - so assign to it like normal, e.g. `obj.aliases=['red blossom']('flower',)`
 - `location` - a reference to the object currently containing this object.
 - `home` is a backup location. The main motivation is to have a safe place to move the object to if its `location` is destroyed. All objects should usually have a home location for safety.
 - `destination` - this holds a reference to another object this object links to in some way. Its main use is for [Exits](Objects#Exits), it's otherwise usually unset.
-- `nicks` - as opposed to aliases, a [[Nick|Nicks]] holds a convenient nickname replacement for a real name, word or sequence, only valid for this object. This mainly makes sense if the Object is used as a game character - it can then store briefer shorts, example so as to quickly reference game commands or other characters. Nicks are stored in the database and are a bit more complex than aliases since they have a *type* that defines where Evennia tries to do the substituion. In code, use nicks.get(alias, type) to get a nick, or nicks.add(alias, realname) to add a new one.
-- `player` - this holds a reference to a connected [[Player|Players]] controlling this object (if any). Note that this is set also if the controlling player is *not* currently online - to test if a player is online, use the `has_player` property instead.
+- `nicks` - as opposed to aliases, a [Nick](Nicks) holds a convenient nickname replacement for a real name, word or sequence, only valid for this object. This mainly makes sense if the Object is used as a game character - it can then store briefer shorts, example so as to quickly reference game commands or other characters. Nicks are stored in the database and are a bit more complex than aliases since they have a *type* that defines where Evennia tries to do the substituion. In code, use nicks.get(alias, type) to get a nick, or nicks.add(alias, realname) to add a new one.
+- `player` - this holds a reference to a connected [Player](Players) controlling this object (if any). Note that this is set also if the controlling player is *not* currently online - to test if a player is online, use the `has_player` property instead.
 - `sessions` - if `player` field is set *and the player is online*, this is a list of all active sessions (server connections) to contact them through (it may be more than one if multiple connections are allowed in settings).
-- `permissions` - a list of [[permission strings|Locks]] for defining access rights for this Object.
+- `permissions` - a list of [permission strings](Locks) for defining access rights for this Object.
 - `has_player` - a shorthand for checking if an *online* player is currently connected to this object.
 - `contents` - this returns a list referencing all objects 'inside' this object (i,e. which has this object set as their `location`).
 - `exits` - this returns all objects inside this object that are *Exits*, that is, has the `destination` property set.
@@ -65,7 +65,7 @@ Beyond those properties assigned to all [[typeclassed|Typeclasses]] objects, the
 The last two properties are special:
 
 - `cmdset` - this is a handler that stores all [command sets](Commands#Command_Sets) defined on the object (if any).
-- `scripts` - this is a handler that manages [[Scripts|scripts]] attached to the object (if any).
+- `scripts` - this is a handler that manages [Scripts](scripts) attached to the object (if any).
 
 The Object also has a host of useful utility functions. See the function headers in `src/objects/objects.py` for their arguments and more details. 
 
@@ -88,7 +88,7 @@ are separated is because these particular object types are fundamental, somethin
 
 ### Characters
 
-Characters are objects controlled by [[Players]]. When a new Player logs in to Evennia for the first time, a new `Character` object is created and the Player object is assigned to the `player` attribute. A `Character` object must have a [Default Commandset](Commands#Command_Sets) set on itself at creation, or the player will not be able to issue any commands! If you just inherit your own class from `ev.Character` and make sure the parent methods are not stopped from running you should not have to worry about this. You can change the default typeclass assigned to new Players in your settings with `BASE_CHARACTER_TYPECLASS`.
+Characters are objects controlled by [Players](Players). When a new Player logs in to Evennia for the first time, a new `Character` object is created and the Player object is assigned to the `player` attribute. A `Character` object must have a [Default Commandset](Commands#Command_Sets) set on itself at creation, or the player will not be able to issue any commands! If you just inherit your own class from `ev.Character` and make sure the parent methods are not stopped from running you should not have to worry about this. You can change the default typeclass assigned to new Players in your settings with `BASE_CHARACTER_TYPECLASS`.
 
 ### Rooms
 
@@ -96,9 +96,9 @@ Characters are objects controlled by [[Players]]. When a new Player logs in to E
 
 ### Exits
 
-*Exits* are objects connecting other objects (usually *Rooms*) together. An object named *North* or *in* might be an exit, as well as *door*, *portal* or *jump out the window*. An exit has two things that separate them from other objects. Firstly, their *destination* property is set and points to a valid object. This fact makes it easy and fast to locate exits in the database. Secondly, exits define a special [[Transit Command|Commands]] on themselves when they are created. This command is named the same as the exit object and will, when called, handle the practicalities of moving the character to the Exits's *destination* - this allows you to just enter the name of the exit on its own to move around, just as you would expect. 
+*Exits* are objects connecting other objects (usually *Rooms*) together. An object named *North* or *in* might be an exit, as well as *door*, *portal* or *jump out the window*. An exit has two things that separate them from other objects. Firstly, their *destination* property is set and points to a valid object. This fact makes it easy and fast to locate exits in the database. Secondly, exits define a special [Transit Command](Commands) on themselves when they are created. This command is named the same as the exit object and will, when called, handle the practicalities of moving the character to the Exits's *destination* - this allows you to just enter the name of the exit on its own to move around, just as you would expect. 
 
-The exit functionality is all defined on the Exit typeclass, so you could in principle completely change how exits work in your game (it's not recommended though, unless you really know what you are doing). Exits are [[locked|Locks]] using an access_type called *traverse* and also make use of a few hook methods for giving feedback if the traversal fails.  See `ev.Exit` for more info, that is also what you should inherit from to make custom exit types. Change the default class used by e.g. `@dig` and `@open` by editing `BASE_EXIT_TYPECLASS` in your settings. 
+The exit functionality is all defined on the Exit typeclass, so you could in principle completely change how exits work in your game (it's not recommended though, unless you really know what you are doing). Exits are [locked](Locks) using an access_type called *traverse* and also make use of a few hook methods for giving feedback if the traversal fails.  See `ev.Exit` for more info, that is also what you should inherit from to make custom exit types. Change the default class used by e.g. `@dig` and `@open` by editing `BASE_EXIT_TYPECLASS` in your settings. 
 
 ## Further notes
 

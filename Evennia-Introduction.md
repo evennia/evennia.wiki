@@ -19,15 +19,15 @@ reboots later. Through Django we support a large variety of different database s
 
 Using the full power of Python throughout the server offers some distinct advantages. All your coding, from object definitions and custom commands to AI scripts and economic systems is  done in normal Python modules rather than some ad-hoc scripting language. The fact that you script the game in the same high-level language that you code it in allows for very powerful and custom game implementations indeed. 
 
-The server ships with a default set of player commands that are similar to the MUX command set. We *do not* aim specifically to be a MUX server, but we had to pick some default to go with (see [[this|Soft Code]] for more about our original motivations).  It's easy to remove or add commands, or to have the command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
+The server ships with a default set of player commands that are similar to the MUX command set. We *do not* aim specifically to be a MUX server, but we had to pick some default to go with (see [this](Soft Code) for more about our original motivations).  It's easy to remove or add commands, or to have the command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
 
 ## Can I test it somewhere?
 
 There is a demo install of Evennia available. You can test it directly in your browser by going to http://demo.evennia.com. If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
 
-There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [[here|Tutorial World Introduction]].
+There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [here](Tutorial World Introduction).
 
-Here is a [[screenshot|Screenshot]] of Evennia.
+Here is a [screenshot](Screenshot) of Evennia.
 
 # Brief summary of features
 
@@ -69,7 +69,7 @@ For more extensive feature information, see [here](http://code.google.com/p/even
 
 # What you need to know to work with Evennia
 
-Assuming you have Evennia working (see the [[quick start instructions|Getting Started]])
+Assuming you have Evennia working (see the [quick start instructions](Getting Started))
 and have gotten as far as to start the server and connect to it with
 the client of your choice, here's what you need to know depending on
 your skills and needs. 
@@ -92,7 +92,7 @@ with a Python beginner's [tutorial](http://docs.python.org/tutorial/) (there are
 - Using [Classes](http://docs.python.org/tutorial/classes.html), their methods and properties
 
 Obviously, the more things you feel comfortable with, the easier time you'll have to find your way. 
-With just basic knowledge you should be able to define your own [[Commands]], create custom [[Objects]] as well as make your world come alive with basic [[Scripts]]. You can definitely build a whole advanced and customized game from extending Evennia's examples only.
+With just basic knowledge you should be able to define your own [Commands](Commands), create custom [Objects](Objects) as well as make your world come alive with basic [Scripts](Scripts). You can definitely build a whole advanced and customized game from extending Evennia's examples only.
 
 ## I know my Python stuff and I am willing to use it!
 
@@ -106,4 +106,4 @@ by importing normal Python modules, there are few limits to what you can accompl
 
 If you *also* happen to know some web programming (HTML, CSS, Javascript) there is also a web presence (a website and an mud web client) to play around with ...
 
-From here you can continue browsing the [[online documentation|Home]] to find more info about Evennia. Or you can jump into the [[Tutorials]] and get your hands dirty with code right away. 
+From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. 

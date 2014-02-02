@@ -54,7 +54,7 @@ A complication with using asynchronous calls is what to do with the result from 
 
 - `at_err_kwargs` - an optional dictionary that will be fed as keyword arguments to the `at_err` errback.
 
-An example of making an asynchronous call from inside a [[Command|Commands]] definition:
+An example of making an asynchronous call from inside a [Command](Commands) definition:
 
 ```python
     from ev import utils
@@ -139,7 +139,7 @@ The `delay` function is a much simpler sibling to `run_async`. It is in fact jus
      delay(10, caller, callback=callback)
 ```
 
-This will delay the execution of the callback for 10 seconds. This function is explored much more in the [[Command Duration Tutorial|Command Duration]].
+This will delay the execution of the callback for 10 seconds. This function is explored much more in the [Command Duration Tutorial](Command Duration).
 
 ## Assorted notes
 

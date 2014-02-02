@@ -7,7 +7,7 @@ A common task of a game designer is to organize and find groups of objects and d
 
 ## Properties of Tags
 
-Tags are *unique*. This means that there is only ever one Tag object with a given key and category. When Tags are assigned to game entities, these entities are actually sharing the same Tag. This makes Tags more limited from e.g. [[Attributes]] which are created anew for each object. It does however make them very quick to lookup in the database, which is their entire purpose. 
+Tags are *unique*. This means that there is only ever one Tag object with a given key and category. When Tags are assigned to game entities, these entities are actually sharing the same Tag. This makes Tags more limited from e.g. [Attributes](Attributes) which are created anew for each object. It does however make them very quick to lookup in the database, which is their entire purpose. 
 
 Tags have the following properties, stored in the database:
 
@@ -17,7 +17,7 @@ Tags have the following properties, stored in the database:
 
 ## Using Tags
 
-You can tag [[Objects]], [[Players]] and [[Scripts]]. General tags are added by the *Taghandler*. This is simply a property `tags` on the relevant entity: 
+You can tag [Objects](Objects), [Players](Players) and [Scripts](Scripts). General tags are added by the *Taghandler*. This is simply a property `tags` on the relevant entity: 
 
 ```python
      mychair.tags.add("furniture")
@@ -51,7 +51,7 @@ The Tag is a very useful thing and as such they are used under the hood to imple
 
 As mentioned above, the Tag *category* is used to separate the various types of Tag. The default categories consist of two components, the name of the entity (script, object or player) and the type (alias, permission). Here are the default categories: 
 
-- On [[Objects]]: `object_alias, object_permission`
-- On [[Players]]: `player_alias, script_permission`
-- On [[Scripts]]: `script_alias`
-- On [[Channels|Communications]]: `channel_alias`
+- On [Objects](Objects): `object_alias, object_permission`
+- On [Players](Players): `player_alias, script_permission`
+- On [Scripts](Scripts): `script_alias`
+- On [Channels](Communications): `channel_alias`

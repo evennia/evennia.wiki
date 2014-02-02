@@ -2,7 +2,7 @@
 <wiki:toc max_depth="3" />
 
 For most games it is a good idea to restrict what people can do. In Evennia
-such restrictions are applied and checked by something called *locks*. All Evennia entities ([[Commands|commands]], [[Objects|objects]], [[Scripts|scripts]], [[Players|players]], [[Help System|help system]], [messages](Communications#Msg) and [channels](Communications#Channels)) are accessed through locks. 
+such restrictions are applied and checked by something called *locks*. All Evennia entities ([Commands](commands), [Objects](objects), [Scripts](scripts), [Players](players), [Help System](help system), [messages](Communications#Msg) and [channels](Communications#Channels)) are accessed through locks. 
 
 A lock can be thought of as an "access rule" restricting a particular
 use of an Evennia entity.  Whenever another entity wants that kind
@@ -60,7 +60,7 @@ Here are some examples of lock strings (not including the quotes):
 
 Formally, a lockstring has the following syntax: 
 
-     access_type:[not] func1([arg1,..])[[and|or][ not] func2([arg1,...])[...]]
+     access_type:[not] func1([arg1,..])[and](or][ not] func2([arg1,...])[...)
 
 where `[]` marks optional parts. `AND`, `OR` and `NOT` are not case sensitive and excess spaces are ignored. `func1, func2` etc are special _lock functions_ available to the lock system. 
 
@@ -79,8 +79,8 @@ If you want to make sure the lock is used however, you should pick `access_type`
 
 Below are the access_types checked by the default commandset.
 
-- [[Commands]] - `cmd` - this defines who may call this command at all.
-- [[Objects]]:
+- [Commands](Commands) - `cmd` - this defines who may call this command at all.
+- [Objects](Objects):
  - `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object.
  - `call` - who may call object-commands on this object.
  - `examine` - who may examine this object's properties.
@@ -91,20 +91,20 @@ Below are the access_types checked by the default commandset.
  - `attrcreate` - who may create new attributes on the object (default True)
 - [Objects#Characters Characters](..]`): `<Same as Objects>`
 - [Exits](Objects#Exits): `<Same as Objects>` + `traverse` - who may pass the exit.
-- [[Players]]:
+- [Players](Players):
  - `examine` - who may examine the player's properties.
  - `delete` - who may delete the player.
  - `edit` - who may edit the player's attributes and properties.
  - `msg` - who may send messages to the player.
  - `boot` - who may boot the player.
-- [[Attributes]]: (_only checked by `obj.secure_attr`_)
+- [Attributes](Attributes): (_only checked by `obj.secure_attr`_)
  - `attrread` - see/access attribute
  - `attredit` - change/delete attribute
 - [Channels](Communications#Channels):
  - `control` - who is administrating the channel. This means the ability to delete the channel, boot listeners etc.
  - `send` - who may send to the channel.
  - `listen` - who may subscribe and listen to the channel.
-- [[HelpEntry|Help System]]:
+- [HelpEntry](Help System):
  - `examine` - who may view this help entry (usually everyone)
  - `edit` - who may edit this help entry.
 
@@ -136,7 +136,7 @@ Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
 - `perm(perm)` - this tries to match a given `permission` property, on a Player firsthand, on a Character second. See [below](Locks#Permissions).
 - `perm_above(perm)` - like `perm` but requires a "higher" permission level than the one given.
 - `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id.
-- `attr(attrname)` - checks if a certain [[|Attribute|Attributes]] exists on accessing_object.
+- `attr(attrname)` - checks if a certain [|Attribute](Attributes) exists on accessing_object.
 - `attr(attrname, value)` - checks so an attribute exists on accessing_object *and* has the given value.
 - `attr_gt(attrname, value)` - checks so accessing_object has a value larger (`>`) than the given value.
 - `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for `>=`, `<`, `<=` and `!=`.
@@ -159,7 +159,7 @@ Note here that the `access_type` can be left to a dummy value since this method 
 ## Default locks
 
 Evennia sets up a few basic locks on all new objects and players (if we didn't, noone would 
-have any access to anything from the start). This is all defined in the root [[Typeclasses]] of
+have any access to anything from the start). This is all defined in the root [Typeclasses](Typeclasses) of
 the respective entity, in the hook method `basetype_setup()` (which you usually don't want to edit unless you want to change how basic stuff like rooms and exits store their internal variables). This is called once, before `at_object_creation`, so just put them in the latter method on your child object to change the default. Also creation commands like `@create` changes the locks of objects you create - for example it sets the `control` lock_type so as to allow you, its creator, to control and delete the object. 
 
 # Permissions
@@ -186,14 +186,14 @@ The main use of this is that if you use the lock function `perm()` mentioned abo
 permission in the hierarchy will *also* grant access to those with *higher* hierarchy access. So if you have 
 the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below
 "Wizards". 
-When doing an access check from an [[Object|Objects]] or Character, the `perm()` lock function will always first use the permissions of any Player connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Player permission will always be used (this stops a Player from escalating their permission by puppeting a high-level Character). If the permission looked for is not in the hierarchy, an exact match is required, first on the Player and if not found there (or if no Player is connected), then on the Object itself. 
+When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Player connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Player permission will always be used (this stops a Player from escalating their permission by puppeting a high-level Character). If the permission looked for is not in the hierarchy, an exact match is required, first on the Player and if not found there (or if no Player is connected), then on the Object itself. 
 
 Here is how you use `@perm` to give a player more permissions: 
 
      @perm/player Tommy = Builders
      @perm/player/del Tommy = Builders # remove it again
 
-Note the use of the `/player` switch. It means you assign the permission to the [[Players|Player]] Tommy instead of any [[Character|Objects]] that also happens to be named "Tommy". 
+Note the use of the `/player` switch. It means you assign the permission to the [Players](Player) Tommy instead of any [Character](Objects) that also happens to be named "Tommy". 
 
 Putting permissions on the Player guarantees that they are kept regardless of which Character they are currently puppeting. But is especially important when assigning permissions from the *hierarchy tree* - as mentioned above, a Player's permissions will overrule that of its character. So to be sure to avoid confusion you should generally put hierarchy permissions on the Player, not on their Characters (but see also [quelling](Locks#Quelling)).
 
@@ -268,7 +268,7 @@ Wizards and the creator may delete it. Everyone can pick it up.
 # A complete example of setting locks on an object
 
 Assume we have two objects - one is ourselves (not superuser) and the other
-is an [[Object|Objects]] called `box`. 
+is an [Object](Objects) called `box`. 
 
      > @create/drop box
      > @desc box = "This is a very big and heavy box."
@@ -293,7 +293,7 @@ up the the box - they use the `get` command (in the default set). This is define
 ```
 
 So the `get` command looks for a lock with the type *get* (not so surprising). It also looks
-for an [[Attribute|Attributes]] on the checked object called _get_err_msg_ in order to return
+for an [Attribute](Attributes) on the checked object called _get_err_msg_ in order to return
 a customized error message. Sounds good! Let's start by setting that on the box: 
 
      > @set box/get_err_msg = You are not strong enough to lift this box.
@@ -339,5 +339,5 @@ for each database model in the app - for the app src/object this would be for ex
 application, not so much for a MUD, especially when we try to hide away as much of the 
 underlying architecture as possible.  
 
-The django permissions are not completely gone however. We use it for logging in users (the `User` object tied to [[Players]] is a part of Djangos's auth system). It is also used exclusively for managing Evennia's 
+The django permissions are not completely gone however. We use it for logging in users (the `User` object tied to [Players](Players) is a part of Djangos's auth system). It is also used exclusively for managing Evennia's 
 web-based admin site, which is a graphical front-end for the database of Evennia. You edit and assign such permissions directly from the web interface. It's stand-alone from the permissions described above.

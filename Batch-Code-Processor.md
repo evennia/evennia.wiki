@@ -1,7 +1,7 @@
 [](Running code-snippets for building by reading from a text file)
 <wiki:toc max_depth="3" />
 
-For an introduction and motivation to using batch processors, see [[here|Batch Processors]]. This page describes the Batch-*code* processor. The Batch-*command* one is covered [[here|Batch Command Processor]]. 
+For an introduction and motivation to using batch processors, see [here](Batch Processors). This page describes the Batch-*code* processor. The Batch-*command* one is covered [here](Batch Command Processor). 
 
 ## Basic Usage
 
@@ -93,7 +93,7 @@ any such variables the processor can't help us there - meaning the button stays 
 
 ## Interactive mode
 
-Interactive mode works very similar to the [[batch-command processor counterpart|Batch Command Processor]]. It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run. Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
+Interactive mode works very similar to the [batch-command processor counterpart](Batch Command Processor). It allows you more step-wise control over how the batch file is executed. This is useful for debugging or for picking and choosing only particular blocks to run. Use `@batchcommand` with the `/interactive` flag to enter interactive mode. 
 
      > @batchcode/interactive examples.batch_code
 

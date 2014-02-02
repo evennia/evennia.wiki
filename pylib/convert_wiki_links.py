@@ -38,7 +38,6 @@ def convert_links():
 
         with open(filename, 'w') as f:
             f.write(text)
-        return
 
 if __name__ == "__main__":
     convert_links()

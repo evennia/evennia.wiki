@@ -1,7 +1,7 @@
 [](Main technical description of commands and how they work)
 *Note: Parts of this page needs updating to the latest changes of the cmdhandler.*
 
-Commands are intimately linked to [[Command Sets]] and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 
+Commands are intimately linked to [Command Sets](Command Sets) and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 
 
 <wiki:toc max_depth="3" />
 
@@ -10,18 +10,18 @@ The basic way for users to communicate with the game is through
 such as *look*, *get*, *drop* and so on, or administrative commands
 such as *examine* or *@dig*. 
 
-The [[default commands|Default Command Help]] coming with Evennia are 'MUX-like' in that they
+The [default commands](Default Command Help) coming with Evennia are 'MUX-like' in that they
 use @ for admin commands, support things like switches, syntax with the '=' symbol etc, but
 there is nothing that prevents you from implementing a completely
 different command scheme for your game. You can find the default
 commands in `src/commands/default`. You should not edit these directly - they will be updated by the Evennia team as new features are added. Rather you should look to them for inspiration and inherit your own designs from them. 
 
-There are two components to having a command running - the *Command* class and the [[Command Set|Command Sets]] (command sets were split into a separate wiki page for ease of reading).  
+There are two components to having a command running - the *Command* class and the [Command Set](Command Sets) (command sets were split into a separate wiki page for ease of reading).  
 
 1. A *Command* is a python class containing all the functioning code for what a command does - for example, a *get* command would contain code for picking up objects.
 1. A *Command Set* (often referred to as a CmdSet or cmdset) is like a container for one or more Commands. A given Command can go into any number of different command sets. Only by putting the command set on a character object you will make all the commands therein available to use by that character. You can also store command sets on normal objects if you want users to be able to use the object in various ways. Consider a "Tree" object with a cmdset defining the commands *climb* and *chop down*. Or a "Clock" with a cmdset containing the single command *check time*.
 
-This page goes into full detail about how to use Commands. To fully use them you must also read the page detailing [[Command Sets]]. There is also a step-by-step [[Adding Command Tutorial]] that will get you started quickly without the extra explanations.
+This page goes into full detail about how to use Commands. To fully use them you must also read the page detailing [Command Sets](Command Sets). There is also a step-by-step [Adding Command Tutorial](Adding Command Tutorial) that will get you started quickly without the extra explanations.
 
 ## Defining Commands
 
@@ -50,8 +50,8 @@ Let's say player *Bob* with a character *!BigGuy* enters the command *look at sw
 - `caller` - a reference to the object executing the command - this is normally the Character_!BigGuy_, not his Player *Bob* ! If you want to do something to the player (*Bob*) in your command, do so through `caller.player`. (Since cmdsets can be put directly on Players, caller *can* be a Player object as well, such commands are usually quite specific though).
 - `cmdstring` - the matched key for the command. This would be *look* in our example.
 - `args` - this is the rest of the string, except the command name. So if the string entered was *look at sword*, `args` would be "*at sword*".
-- `obj` - the game [[Object|Objects]] on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on *BigGuy* - so `obj` will point to BigGuy.  Otherwise `obj` could be a Player or any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object or a [red button](https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py) that you can "`push`".
-- `cmdset` - this is a reference to the merged CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [[auto-help system|Help System]] (*Advanced note: the merged cmdset need NOT be the same as `BigGuy.cmdset`. The merged set can be a combination of the cmdsets from other objects in the room, for example*).
+- `obj` - the game [Object](Objects) on which this command is defined. This need not be the caller, but since `look` is a common (default) command, this is probably defined directly on *BigGuy* - so `obj` will point to BigGuy.  Otherwise `obj` could be a Player or any interactive object with commands defined on it, like in the example of the "check time" command defined on a "Clock" object or a [red button](https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py) that you can "`push`".
+- `cmdset` - this is a reference to the merged CmdSet (see below) from which this command was matched. This variable is rarely used, it's main use is for the [auto-help system](Help System) (*Advanced note: the merged cmdset need NOT be the same as `BigGuy.cmdset`. The merged set can be a combination of the cmdsets from other objects in the room, for example*).
 - `sessid` - this is an integer identifier for the Session triggering this command, if any. This is seldomly needed directly.
 - `raw_string` - this is the raw input coming from the user, without stripping any surrounding whitespace. The only thing that is stripped is the ending newline marker.
  
@@ -61,11 +61,11 @@ Beyond the properties Evennia always assigns to the command at run-time (listed 
 
 - `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique. A key can consist of more than one word, like "press button" or "pull left lever". Note that *both* `key` and `aliases` below determine the identity of a command. So two commands are considered if either matches. This is important for merging cmdsets described below.
 - `aliases` (optional list) - a list of alternate names for the command (`["glance", "see", "l"]`). Same name rules as for `key` applies.
-- `locks` (string) - a [[lock definition|Locks]], usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't put a lock string, this will be assigned for you).
+- `locks` (string) - a [lock definition](Locks), usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't put a lock string, this will be assigned for you).
 - `help_category` (optional string) - setting this helps to structure the auto-help into categories. If none is set, this will be set to *General*.
 - `save_for_next` (optional boolean). This defaults to `False`. If `True`, a copy of this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage.
 - 'arg_regex' (optional raw string): This should be given as a [raw regular expression string](http://docs.python.org/library/re.html). The regex will be compiled by the system at runtime. This allows you to customize how the part *immediately following* the command name (or alias) must look in order for the parser to match for this command. Normally the parser is highly efficient in picking out the command name, also as the beginning of a longer word (as long as the longer word is not a command name in it self). So `"lookme"` will be parsed as the command `"look"` followed by the argument `"me"`. By using `arg_regex` you could for example force the parser to require a space to follow the command name (regex string for this would be `r"\s.**?|$"`). In that case, only `"look me"` will work whereas `"lookme"` will lead to an "command not found" error.
-- `func_parts` (optional list of methods). Not defined by default, used if it exists. This list of methods will be called in sequence, each given a chance to yield execution. This allows for multi-part long-running commands. See [[Commands with a Duration|Command Duration]] for a practical presentation of how to use this.
+- `func_parts` (optional list of methods). Not defined by default, used if it exists. This list of methods will be called in sequence, each given a chance to yield execution. This allows for multi-part long-running commands. See [Commands with a Duration](Command Duration) for a practical presentation of how to use this.
 - `auto_help` (optional boolean). Defaults to `True`. This allows for turning off the [auto-help system](HelpSystem#Command_Auto-help_system) on a per-command basis. This could be useful if you either want to write your help entries manually or hide the existence of a command from `help`'s generated list.
 
 You should also implement at least two methods, `parse()` and `func()` (You could also implement `perm()`, but that's not needed unless you want to fundamentally change how access checks work). 
@@ -73,7 +73,7 @@ You should also implement at least two methods, `parse()` and `func()` (You coul
 - `parse()` is intended to parse the arguments (`self.args`) of the function. You can do this in any way you like, then store the result(s) in variable(s) on the command object itself (i.e. on `self`). To take an example, the default mux-like system uses this method to detect "command switches" and store them as a list in `self.switches`. Since the parsing is usually quite similar inside a command scheme you should make  `parse()` as generic as possible and then inherit from it rather than re-implementing it over and over. In this way, the default `MuxCommand` class implements a `parse()` for all child commands to use. 
 - `func()` is called right after `parse()` and should make use of the pre-parsed input to actually do whatever the command is supposed to do. This is the main body of the command. 
 
-Finally, you should always make an informative [doc string](http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring) (`__doc__`) at the top of your class. This string is dynamically read by the [[Help System|Help system]] to create the help entry for this command. You should decide on a way to format your help and stick to that. 
+Finally, you should always make an informative [doc string](http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring) (`__doc__`) at the top of your class. This string is dynamically read by the [Help System](Help system) to create the help entry for this command. You should decide on a way to format your help and stick to that. 
 
 Below is how you define a simple alternative "`smile`" command:
 
@@ -127,7 +127,7 @@ Below is how you define a simple alternative "`smile`" command:
 
 The power of having commands as classes and to separate `parse()` and `func()` lies in the ability to inherit functionality without having to parse every command individually. For example, as mentioned the default commands all inherit from `MuxCommand`. `MuxCommand` implements its own version of `parse()` that understands all the specifics of MUX-like commands. Almost none of the default commands thus need to implement `parse()` at all, but can assume the incoming string is already split up and parsed in suitable ways by its parent.
 
-Before you can actually use the command in your game, you must now store it within a *command set*. See the [[Command Sets]] page. 
+Before you can actually use the command in your game, you must now store it within a *command set*. See the [Command Sets](Command Sets) page. 
 
 ## System commands
 
@@ -146,7 +146,7 @@ Here are the exceptional situations that triggers system commands. You can find 
 - Command not found (`syscmdkeys.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
 - Several matching commands where found (`syscmdkeys.CMD_MULTIMATCH`) - Default is to show a list of matches.
 - User is not allowed to execute the command (`syscmdkeys.CMD_NOPERM`) - Default is to display the "Huh?" error message.
-- Channel (`syscmdkeys.CMD_CHANNEL`) - This is a [[Channel|Communications]] name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
+- Channel (`syscmdkeys.CMD_CHANNEL`) - This is a [Channel](Communications) name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
 - New session connection ('syscmdkeys.CMD_LOGINSTART'). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the server (default is to show the login screen).
 
 Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
@@ -183,7 +183,7 @@ Normally you would define your class as normal and only overload things like `ke
 
 Exits are examples of the use of a [Dynamic Command](Commands#Dynamic_Commands).
 
-The functionality of [[Exit|Objects]] objects in Evennia is not hard-coded in the engine. Instead Exits are normal [[typeclassed|Typeclasses]] objects that auto-creates a [CmdSet](Commands#CmdSets) on themselves when they load. This cmdset has a single dynamically created Command with the same properties (key, aliases and locks) as the Exit object itself. When entering the name of the exit, this dynamic exit-command is triggered and (after access checks) moves the Character to the exit's destination.
+The functionality of [Exit](Objects) objects in Evennia is not hard-coded in the engine. Instead Exits are normal [typeclassed](Typeclasses) objects that auto-creates a [CmdSet](Commands#CmdSets) on themselves when they load. This cmdset has a single dynamically created Command with the same properties (key, aliases and locks) as the Exit object itself. When entering the name of the exit, this dynamic exit-command is triggered and (after access checks) moves the Character to the exit's destination.
 
 Whereas you could customize the Exit object and its command to achieve completely different behaviour, you will usually be fine just using the appropriate `traverse_*` hooks on the Exit object. But if you are interested in really changing how things work under the hood, check out `src.objects.objects` for how the `Exit` typeclass is set up.  
 
@@ -200,7 +200,7 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 1. Evennia's *commandhandler* gathers the !CmdSets available to *caller* at the time:
 - The caller's own currently active !CmdSet.
 - The active !CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
-- Sets of dynamically created *System commands* representing available [[Communications|Channels]].
+- Sets of dynamically created *System commands* representing available [Communications](Channels).
 - !CmdSet defined on the *caller.player* (OOC cmdset).
 1. All !CmdSets *of the same priority* are merged together in groups. Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
 1. All the grouped !CmdSets are *merged* in reverse priority into one combined !CmdSet according to each set's merge rules.

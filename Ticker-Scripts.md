@@ -1,7 +1,7 @@
 [](How to set up tickers that trigger objects at regular intervals.)
 <wiki:toc max_depth="3" />
 
-A common way to implement a dynamic MUD is by using "tickers", also known as "heartbeats". A ticker is a timer that fires ("ticks" at a given interval. The tick triggers updates in various game systems. Tickers are very common or even unavoidable in other mud code bases, where many systems are hard coded to rely on the concept of the global 'tick'. Evennia has no such notion - the use of tickers (or not) is very much up to your game and which requirements you have. [[Scripts]] are powerful enough to act as any type of counter you want and the "ticker recipe" is just one convenient (and occationally effective) way of cranking the wheels. 
+A common way to implement a dynamic MUD is by using "tickers", also known as "heartbeats". A ticker is a timer that fires ("ticks" at a given interval. The tick triggers updates in various game systems. Tickers are very common or even unavoidable in other mud code bases, where many systems are hard coded to rely on the concept of the global 'tick'. Evennia has no such notion - the use of tickers (or not) is very much up to your game and which requirements you have. [Scripts](Scripts) are powerful enough to act as any type of counter you want and the "ticker recipe" is just one convenient (and occationally effective) way of cranking the wheels. 
 
 ## When *not* to use tickers
 
@@ -15,7 +15,7 @@ So, in summary, if you consider a ticker script that will fire very often but wh
 
 Let's take the example of a night/day system. The way we want to use this is to have all outdoor rooms echo time-related messages to the room. Things like "The sun sets", "The church bells strike midnight" and so on. 
 
-One could imagine every [[Objects|Room]] in the game having a script running on themselves that fire regularly. It's however much better (easier to handle and using a lot less computing resources) to use a single, global, ticker script. You create a "global" Script the way you would any Script except you don't assign it to any particular object. 
+One could imagine every [Objects](Room) in the game having a script running on themselves that fire regularly. It's however much better (easier to handle and using a lot less computing resources) to use a single, global, ticker script. You create a "global" Script the way you would any Script except you don't assign it to any particular object. 
 
 To let objects use this global ticker, we will utilize a *subscription model*. In short this means that our Script holds an internal list of "subscribing" rooms. Whenever the Script fires it loops through this list and calls a given method on the subscribed object. 
 
