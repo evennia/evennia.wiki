@@ -40,17 +40,22 @@ TOC = \
 
 {toc}
 
+## Command details
+
+These are generated from the auto-documentation and are ordered by their source file location in
+`src/commands/default/`.
+
 """
 
 FILE_CATEGORY = \
-"""## `{filename}`
+"""### `{filename}`
 
 [[View Source|https://github.com/evennia/evennia/tree/master/src/commands/default/{filename}]]
 
 """
 
 ENTRY = \
-"""### {cmdkey} ({cmdclassname})
+"""#### {cmdkey} ({cmdclassname})
 
 Belongs to the [[Command Set|Command Sets]] {cmdsetname} ({cmdsetclassname})([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile}]]).
 [[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
