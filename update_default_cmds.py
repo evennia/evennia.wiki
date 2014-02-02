@@ -58,7 +58,6 @@ ENTRY = \
 """#### {cmdkey} ({cmdclassname})
 
 Belongs to the [[Command Set|Command Sets]] {cmdsetname} ({cmdsetclassname})([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile}]]).
-[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
 {extra}
 
 - `key` = `{cmdkey}`
@@ -70,6 +69,8 @@ Belongs to the [[Command Set|Command Sets]] {cmdsetname} ({cmdsetclassname})([[S
 ```
     {docstring}
 ```
+
+[[Command's source module|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
 
 """
 
