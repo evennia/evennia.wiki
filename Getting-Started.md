@@ -10,7 +10,7 @@ This will help you download, install and start Evennia for the first time.
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
 
-1. Get the pre-requisites (Python, Django, Twisted, South and Mercurial).
+1. Get the pre-requisites (Python, Django, Twisted, South and GIT).
 1. Start a command terminal/dos prompt and change directory to where you want to have your `evennia` folder appear.
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
 1. `cd evennia/game`
@@ -20,7 +20,7 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `python evennia.py -i start`
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
 
-Read on for more detailed instructions and configurations. 
+Read on for more detailed instructions. 
 
 ## Prerequisites
 
