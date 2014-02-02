@@ -19,6 +19,7 @@ Some prefer to start from reading full-fledged examples to get a feel for how th
 
 These instructions go into specific details are how to set things up, code and use some basic features. 
 
+- [[Tutorial: First Steps Coding|First Steps Coding]]
 - [[Tutorial: Adding a new default command|Adding Command Tutorial]]
 - [[Tutorial: Adding new Object typeclasses and defaults|Adding Object Typeclass Tutorial]]
  
