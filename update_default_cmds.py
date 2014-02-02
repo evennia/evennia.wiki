@@ -15,7 +15,7 @@ sys.path.insert(0, EVROOT)
 sys.path.insert(1, EVGAME)
 os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
 
-from src.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin
+from src.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin, cmdset_session
 from src.utils.utils import all_from_module, mod_import
 from django.conf import settings
 
@@ -26,15 +26,19 @@ HEADER = \
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-The commands are ordered after their given help category, which often (but not always) match a module in `src/commands/default`. So
-for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
-Note that this is not correct for some commands though - Player-level commands sit in `src/commands/default/player.py` and still belongs
-to the "General" help category.
+The commands are ordered alphabetically and links to their sources.
 
 The full set of available commands (all three sub-sets above) currently contains {ncommands} commands in {nfiles} source files.
 More information about how commands work can be found in the [[Command|Commands]] documentation.
 
 <wiki:toc max_depth="3" />
+
+"""
+
+TOC = \
+"""## A-Z
+
+{toc}
 
 """
 
@@ -48,7 +52,9 @@ FILE_CATEGORY = \
 ENTRY = \
 """### {cmdkey} ({cmdclassname})
 
-Belongs to the [[Command Set|Command Sets]] {cmdsetname} ({cmdsetclassname}).
+Belongs to the [[Command Set|Command Sets]] {cmdsetname} ({cmdsetclassname})([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile}]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
+{extra}
 
 - `key` = `{cmdkey}`
 - `aliases` = `{aliases}`
@@ -95,48 +101,84 @@ def get_command_docs(directory="commands/default/"):
             aliases = cls.__dict__.get("aliases", "<None>")
             locks = cls.__dict__.get("locks", "cmd:all()")
             help_category = cls.__dict__.get("help_category", "General").capitalize()
+            extra = ""
+            if key.startswith("__"):
+                extra = "\n*OBS: This is a [[System Command|Commands]] name - it belongs to a number "
+                extra += "of command names the server calls in certain situations or as fallbacks.*"
+
             cmddict[filename].append({"key":key, "clsname":clsname, "aliases":aliases, "fname":fname,
-                                      "locks":locks, "help_category":help_category, "doc":doc})
+                                      "locks":locks, "help_category":help_category, "doc":doc,
+                                      "extra":extra})
     return cmddict
 
 def get_cmdset_contents():
     """
     Creates a mapping {CmdClassName:setname}
     """
-    sets = [cmdset_character.CharacterCmdSet(),
-            cmdset_unloggedin.UnloggedinCmdSet(),
-            cmdset_player.PlayerCmdSet()]
+    sets = [(cmdset_character.CharacterCmdSet(), "cmdset_character.py"),
+            (cmdset_unloggedin.UnloggedinCmdSet(), "cmdset_unloggedin.py"),
+            (cmdset_player.PlayerCmdSet(), "cmdset_player.py"),
+            (cmdset_session.SessionCmdSet(), "cmdset_session.py")]
 
     setdict = collections.defaultdict(list)
-    for cmdset in sets:
+    for (cmdset, filename) in sets:
         cmdset_classname = cmdset.__class__.__name__
         cmdset_key = cmdset.key
 
         for cmd in cmdset.commands:
             cmdclass_name = cmd.__class__.__name__
-            setdict[cmdclass_name] = {"key":cmdset_key, "clsname":cmdset_classname}
+            setdict[cmdclass_name] = {"key":cmdset_key, "clsname":cmdset_classname,
+                                      "fname":filename}
 
     return setdict
+
+def create_toc(cmddict):
+    """
+    Creates a TOC list
+    """
+    toc = []
+    wikilink = "https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-%s-%s"
+    for fname, cmdlist in cmddict.items():
+        for cmdinfo in cmdlist:
+            cmdkey = cmdinfo["key"]
+            keylink = cmdkey.lower().strip("@").replace("_","-").replace(" ", "-")
+            clsname = cmdinfo["clsname"].lower().replace("_","-").replace(" ", "-")
+            wlink = wikilink % (keylink, clsname)
+            doc = cmdinfo["doc"].strip().split("\n")
+            shortdoc = " - " + doc[0] if len(doc) > 0 else ""
+            toc.append((cmdkey, wlink, shortdoc))
+    # restructure into a sorted list
+    toc = sorted(toc, key=lambda info: info[0])
+    tocstring = ""
+    for (cmdkey, wlink, shortdoc) in toc:
+        # build toc entry
+        tocstring += "- [%s](%s)%s\n" % (cmdkey, wlink, shortdoc)
+    return tocstring
 
 def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
     """
     Write a properly formatted wiki page
     """
+    # create header
     string = HEADER.format(ncommands=(sum([len(clist) for clist in cmddict.values()])),
                            nfiles=len(cmddict))
+    # create list of commands with brief explanation
+    string += TOC.format(toc=create_toc(cmddict))
 
+    # create long list of commands with details
     for fname, cmdlist in sorted(cmddict.items()):
         shortfile = fname.split(sep)[-1]
         string += FILE_CATEGORY.format(filename=shortfile)
 
         for cmdinfo in sorted(cmdlist, key=lambda info: info["key"]):
             cmdclsname = cmdinfo["clsname"]
-            cmdsetinfo = setdict.get(cmdclsname, {"key":"<Unknown>", "clsname":"<Unknown>"})
+            cmdsetinfo = setdict.get(cmdclsname, {"key":"<Unknown>", "clsname":"<Unknown>","fname":""})
             string += ENTRY.format(cmdkey=cmdinfo["key"], cmdclassname=cmdinfo["clsname"],
                                    cmdsetname=cmdsetinfo["key"], cmdsetclassname=cmdsetinfo["clsname"],
                                    aliases=cmdinfo["aliases"],
                                    locks=cmdinfo["locks"], help_category=cmdinfo["help_category"],
-                                   docstring=cmdinfo["doc"])
+                                   docstring=cmdinfo["doc"], cmdfile=shortfile,
+                                   cmdsetfile=cmdsetinfo["fname"], extra=cmdinfo["extra"])
     with open(filename, 'w') as f:
         print "writing %s ..." % filename
         f.write(string)

@@ -2,15 +2,106 @@
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-The commands are ordered after their given help category, which often (but not always) match a module in `src/commands/default`. So
-for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
-Note that this is not correct for some commands though - Player-level commands sit in `src/commands/default/player.py` and still belongs
-to the "General" help category.
+The commands are ordered alphabetically and links to their sources.
 
 The full set of available commands (all three sub-sets above) currently contains 90 commands in 9 source files.
 More information about how commands work can be found in the [[Command|Commands]] documentation.
 
 <wiki:toc max_depth="3" />
+
+## A-Z
+
+- [@about](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-about-cmdabout) - @about - game engine info
+- [@alias](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-alias-cmdsetobjalias) - Adding permanent aliases
+- [@ban](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ban-cmdban) - ban a player from the server
+- [@batchcode](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-batchcode-cmdbatchcode) - Build from batch-code file
+- [@batchcommands](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-batchcommands-cmdbatchcommands) - Build from batch-command file
+- [@boot](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-boot-cmdboot) - @boot
+- [@cboot](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cboot-cmdcboot) - @cboot
+- [@ccreate](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ccreate-cmdchannelcreate) - @ccreate
+- [@cdesc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cdesc-cmdcdesc) - @cdesc - set channel description
+- [@cdestroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cdestroy-cmdcdestroy) - @cdestroy
+- [@cemit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cemit-cmdcemit) - @cemit - send a message to channel
+- [@channels](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-channels-cmdchannels) - @clist
+- [@charcreate](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-charcreate-cmdcharcreate) - Create a character
+- [@clock](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-clock-cmdclock) - @clock - changes channel access restrictions
+- [@cmdsets](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cmdsets-cmdlistcmdsets) - list command sets on an object
+- [@color](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-color-cmdcolortest) - testing colors
+- [@copy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-copy-cmdcopy) - @copy - copy objects
+- [@cpattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cpattr-cmdcpattr) - @cpattr - copy attributes
+- [@create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate) - @create - create new objects
+- [@cwho](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho) - @cwho
+- [@delplayer](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delplayer-cmddelplayer) - delplayer - delete player from server
+- [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - @desc - describe an object or room
+- [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - @destroy - remove objects from the game
+- [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - @dig - build and connect new rooms to the current one
+- [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - @emit
+- [@encoding](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-encoding-cmdencoding) - encoding - set a custom text encoding
+- [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - examine - detailed info on objects
+- [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - find objects
+- [@help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp) - @help - edit the help database
+- [@home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdsethome) - @home - control an object's home location
+- [@ic](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic) - Switch control to an object
+- [@imc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imc2chan-cmdimc2chan) - imc2chan - link an evennia channel to imc2
+- [@imcinfo](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imcinfo-cmdimcinfo) - imcinfo - package of imc info commands
+- [@irc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan) - @irc2chan - link evennia channel to an IRC channel
+- [@link](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink) - @link - connect objects
+- [@lock](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-lock-cmdlock) - lock - assign a lock definition to an object
+- [@mvattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-mvattr-cmdmvattr) - @mvattr - move attributes
+- [@name](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-name-cmdname) - cname - change the name and/or aliases of an object
+- [@objects](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-objects-cmdobjects) - @objects - Give a summary of object types in database
+- [@ooc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ooc-cmdooc) - go ooc
+- [@open](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-open-cmdopen) - @open - create new exit
+- [@password](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-password-cmdpassword) - @password - set your password
+- [@perm](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-perm-cmdperm) - @perm - set permissions
+- [@py](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-py-cmdpy) - Execute a snippet of python code
+- [@quell](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quell-cmdquell) - Quelling permissions
+- [@quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdquit) - quit
+- [@reload](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reload-cmdreload) - Reload the system
+- [@reset](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reset-cmdreset) - Reset and reboot the system
+- [@rss2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-rss2chan-cmdrss2chan) - @rss2chan - link evennia channel to an RSS feed
+- [@script](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-script-cmdscript) - attach scripts
+- [@scripts](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-scripts-cmdscripts) - Operate and list global scripts, list all scrips.
+- [@server](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-server-cmdserverload) - server load and memory statistics
+- [@service](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-service-cmdservice) - @service - manage services
+- [@sessions](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sessions-cmdsessions) - check connected session(s)
+- [@set](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-set-cmdsetattribute) - @set - set attributes
+- [@shutdown](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown) - @shutdown
+- [@tag](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tag-cmdtag) - handles tagging
+- [@tel](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tel-cmdteleport) - teleport object to another location
+- [@time](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-time-cmdtime) - @time
+- [@tunnel](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tunnel-cmdtunnel) - dig in often-used directions
+- [@typeclass](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-typeclass-cmdtypeclass) - @typeclass - set object typeclass
+- [@unban](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-unban-cmdunban) - remove a ban
+- [@unlink](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-unlink-cmdunlink) - @unlink - unconnect objects
+- [@userpassword](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-userpassword-cmdnewpassword) - @userpassword
+- [@wall](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wall-cmdwall) - @wall
+- [@wipe](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wipe-cmdwipe) - @wipe - clears attributes
+- [__unloggedin_look_command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki---unloggedin-look-command-cmdunconnectedlook) - This is an unconnected version of the look command for simplicity.
+- [access](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-access-cmdaccess) - access - show access groups
+- [addcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-addcom-cmdaddcom) - addcom - subscribe to a channel with optional alias
+- [allcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-allcom-cmdallcom) - allcom - operate on all channels
+- [command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-command-objmanipcommand) - This is a parent class for some of the defining objmanip commands
+- [connect](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-connect-cmdunconnectedconnect) - Connect to the game.
+- [create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdunconnectedcreate) - Create a new account.
+- [delcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delcom-cmddelcom) - delcom - unsubscribe from channel or remove channel alias
+- [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop
+- [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - get
+- [give](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive) - give away things
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - The main help command
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - This is an unconnected version of the help command,
+- [home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome) - home
+- [imctell](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imctell-cmdimctell) - imctell - send a page to a remote IMC player
+- [inventory](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory) - inventory
+- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook) - ooc look
+- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look
+- [nick](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick) - Define a personal alias/nick
+- [page](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage) - page - send private message
+- [pose](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose) - pose - strike a pose
+- [quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit) - We maintain a different version of the quit command
+- [say](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-say-cmdsay) - say
+- [who](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho) - who
+
 
 ## `admin.py`
 
@@ -18,7 +109,9 @@ More information about how commands work can be found in the [[Command|Commands]
 
 ### @ban (CmdBan)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@ban`
 - `aliases` = `['@bans']`
@@ -64,7 +157,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @boot (CmdBoot)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@boot`
 - `aliases` = `[]`
@@ -89,7 +184,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @delplayer (CmdDelPlayer)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@delplayer`
 - `aliases` = `[]`
@@ -114,7 +211,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @emit (CmdEmit)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@emit`
 - `aliases` = `['@remit', '@pemit']`
@@ -145,7 +244,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @perm (CmdPerm)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@perm`
 - `aliases` = `['@setperm']`
@@ -171,7 +272,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @unban (CmdUnban)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@unban`
 - `aliases` = `[]`
@@ -195,7 +298,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @userpassword (CmdNewPassword)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@userpassword`
 - `aliases` = `[]`
@@ -215,7 +320,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @wall (CmdWall)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py]]
+
 
 - `key` = `@wall`
 - `aliases` = `[]`
@@ -239,7 +346,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @batchcode (CmdBatchCode)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py]]
+
 
 - `key` = `@batchcode`
 - `aliases` = `['@batchcodes']`
@@ -269,7 +378,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @batchcommands (CmdBatchCommands)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py]]
+
 
 - `key` = `@batchcommands`
 - `aliases` = `['@batchcmd', '@batchcommand']`
@@ -299,7 +410,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @alias (CmdSetObjAlias)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@alias`
 - `aliases` = `['@setobjalias']`
@@ -324,7 +437,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @cmdsets (CmdListCmdSets)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@cmdsets`
 - `aliases` = `['@listcmsets']`
@@ -345,7 +460,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @copy (CmdCopy)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@copy`
 - `aliases` = `[]`
@@ -371,7 +488,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @cpattr (CmdCpAttr)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@cpattr`
 - `aliases` = `[]`
@@ -404,7 +523,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @create (CmdCreate)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@create`
 - `aliases` = `[]`
@@ -438,7 +559,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @desc (CmdDesc)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@desc`
 - `aliases` = `['@describe']`
@@ -460,7 +583,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @destroy (CmdDestroy)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@destroy`
 - `aliases` = `['@del', '@delete']`
@@ -488,7 +613,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @dig (CmdDig)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@dig`
 - `aliases` = `[]`
@@ -522,7 +649,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @examine (CmdExamine)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@examine`
 - `aliases` = `['examine', '@ex', 'ex', 'exam']`
@@ -551,7 +680,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @find (CmdFind)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@find`
 - `aliases` = `['locate', '@locate', 'search', '@search', 'find']`
@@ -580,7 +711,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @home (CmdSetHome)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@home`
 - `aliases` = `['@sethome']`
@@ -605,7 +738,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @link (CmdLink)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@link`
 - `aliases` = `[]`
@@ -636,7 +771,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @lock (CmdLock)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@lock`
 - `aliases` = `['lock', '@locks', 'locks']`
@@ -678,7 +815,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @mvattr (CmdMvAttr)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@mvattr`
 - `aliases` = `[]`
@@ -705,7 +844,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @name (CmdName)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@name`
 - `aliases` = `['@rename']`
@@ -726,7 +867,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @open (CmdOpen)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@open`
 - `aliases` = `[]`
@@ -751,7 +894,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @script (CmdScript)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@script`
 - `aliases` = `['@addscript']`
@@ -781,7 +926,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @set (CmdSetAttribute)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@set`
 - `aliases` = `[]`
@@ -820,7 +967,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @tag (CmdTag)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@tag`
 - `aliases` = `[]`
@@ -850,7 +999,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @tel (CmdTeleport)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@tel`
 - `aliases` = `['@teleport']`
@@ -886,7 +1037,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @tunnel (CmdTunnel)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@tunnel`
 - `aliases` = `['@tun']`
@@ -923,7 +1076,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @typeclass (CmdTypeclass)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@typeclass`
 - `aliases` = `['@type', '@parent']`
@@ -965,7 +1120,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @unlink (CmdUnLink)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@unlink`
 - `aliases` = `[]`
@@ -986,7 +1143,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @wipe (CmdWipe)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `@wipe`
 - `aliases` = `[]`
@@ -1011,7 +1170,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### command (ObjManipCommand)
 
-Belongs to the [[Command Set|Command Sets]] <Unknown> (<Unknown>).
+Belongs to the [[Command Set|Command Sets]] <Unknown> (<Unknown>)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/building.py]]
+
 
 - `key` = `command`
 - `aliases` = `[]`
@@ -1046,7 +1207,9 @@ Belongs to the [[Command Set|Command Sets]] <Unknown> (<Unknown>).
 
 ### @cboot (CmdCBoot)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@cboot`
 - `aliases` = `[]`
@@ -1070,7 +1233,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @ccreate (CmdChannelCreate)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@ccreate`
 - `aliases` = `['channelcreate']`
@@ -1090,7 +1255,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @cdesc (CmdCdesc)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@cdesc`
 - `aliases` = `[]`
@@ -1111,7 +1278,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @cdestroy (CmdCdestroy)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@cdestroy`
 - `aliases` = `[]`
@@ -1131,7 +1300,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @cemit (CmdCemit)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@cemit`
 - `aliases` = `['@cmsg']`
@@ -1159,7 +1330,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @channels (CmdChannels)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@channels`
 - `aliases` = `['comlist', 'channellist', 'all channels', 'channels', '@clist', 'chanlist']`
@@ -1183,7 +1356,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @clock (CmdClock)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@clock`
 - `aliases` = `[]`
@@ -1204,7 +1379,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @cwho (CmdCWho)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@cwho`
 - `aliases` = `[]`
@@ -1224,7 +1401,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @imc2chan (CmdIMC2Chan)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@imc2chan`
 - `aliases` = `[]`
@@ -1256,7 +1435,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @imcinfo (CmdIMCInfo)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@imcinfo`
 - `aliases` = `['@imcchanlist', '@imcwhois', '@imclist']`
@@ -1285,7 +1466,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @irc2chan (CmdIRC2Chan)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@irc2chan`
 - `aliases` = `[]`
@@ -1319,7 +1502,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @rss2chan (CmdRSS2Chan)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `@rss2chan`
 - `aliases` = `[]`
@@ -1354,7 +1539,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### addcom (CmdAddCom)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `addcom`
 - `aliases` = `['aliaschan', 'chanalias']`
@@ -1377,7 +1564,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### allcom (CmdAllCom)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `allcom`
 - `aliases` = `[]`
@@ -1401,7 +1590,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### delcom (CmdDelCom)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `delcom`
 - `aliases` = `['delaliaschan, delchanalias']`
@@ -1423,7 +1614,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### imctell (CmdIMCTell)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `imctell`
 - `aliases` = `['imc2tell', 'imc2page', 'imcpage']`
@@ -1445,7 +1638,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### page (CmdPage)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py]]
+
 
 - `key` = `page`
 - `aliases` = `['tell']`
@@ -1476,7 +1671,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### access (CmdAccess)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `access`
 - `aliases` = `['hierarchy', 'groups']`
@@ -1497,7 +1694,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### drop (CmdDrop)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `drop`
 - `aliases` = `[]`
@@ -1518,7 +1717,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### get (CmdGet)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `get`
 - `aliases` = `['grab']`
@@ -1539,7 +1740,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### give (CmdGive)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `give`
 - `aliases` = `[]`
@@ -1560,7 +1763,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### home (CmdHome)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `home`
 - `aliases` = `[]`
@@ -1580,7 +1785,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### inventory (CmdInventory)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `inventory`
 - `aliases` = `['i', 'inv']`
@@ -1601,7 +1808,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### look (CmdLook)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `look`
 - `aliases` = `['l', 'ls']`
@@ -1623,7 +1832,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### nick (CmdNick)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `nick`
 - `aliases` = `['@nick', 'nicks', 'nickname', 'alias']`
@@ -1665,7 +1876,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### pose (CmdPose)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `pose`
 - `aliases` = `[':', 'emote']`
@@ -1692,7 +1905,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### say (CmdSay)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/general.py]]
+
 
 - `key` = `say`
 - `aliases` = `['"', "'"]`
@@ -1716,7 +1931,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @help (CmdSetHelp)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/help.py]]
+
 
 - `key` = `@help`
 - `aliases` = `['@sethelp']`
@@ -1754,7 +1971,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### help (CmdHelp)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/help.py]]
+
 
 - `key` = `help`
 - `aliases` = `[]`
@@ -1781,7 +2000,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @charcreate (CmdCharCreate)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@charcreate`
 - `aliases` = `[]`
@@ -1804,7 +2025,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @color (CmdColorTest)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@color`
 - `aliases` = `['color']`
@@ -1828,7 +2051,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @encoding (CmdEncoding)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@encoding`
 - `aliases` = `['@encode']`
@@ -1861,7 +2086,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @ic (CmdIC)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@ic`
 - `aliases` = `['@puppet']`
@@ -1889,7 +2116,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @ooc (CmdOOC)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@ooc`
 - `aliases` = `['@unpuppet']`
@@ -1911,7 +2140,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @password (CmdPassword)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@password`
 - `aliases` = `[]`
@@ -1931,7 +2162,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @quell (CmdQuell)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@quell`
 - `aliases` = `['@unquell']`
@@ -1958,7 +2191,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @quit (CmdQuit)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@quit`
 - `aliases` = `[]`
@@ -1982,7 +2217,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @sessions (CmdSessions)
 
-Belongs to the [[Command Set|Command Sets]] <Unknown> (<Unknown>).
+Belongs to the [[Command Set|Command Sets]] DefaultSession (SessionCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_session.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `@sessions`
 - `aliases` = `[]`
@@ -2003,7 +2240,9 @@ Belongs to the [[Command Set|Command Sets]] <Unknown> (<Unknown>).
 
 ### look (CmdOOCLook)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `look`
 - `aliases` = `['l', 'ls']`
@@ -2023,7 +2262,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### who (CmdWho)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/player.py]]
+
 
 - `key` = `who`
 - `aliases` = `['doing']`
@@ -2049,7 +2290,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @about (CmdAbout)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@about`
 - `aliases` = `['@version']`
@@ -2069,7 +2312,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @objects (CmdObjects)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@objects`
 - `aliases` = `['@listobjects', '@stats', '@db', '@listobjs']`
@@ -2091,7 +2336,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @py (CmdPy)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@py`
 - `aliases` = `['!']`
@@ -2129,7 +2376,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @reload (CmdReload)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@reload`
 - `aliases` = `[]`
@@ -2151,7 +2400,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @reset (CmdReset)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@reset`
 - `aliases` = `['@reboot']`
@@ -2174,7 +2425,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @scripts (CmdScripts)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@scripts`
 - `aliases` = `['@listscripts', '@globalscript']`
@@ -2206,7 +2459,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @server (CmdServerLoad)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@server`
 - `aliases` = `['@serverload', '@serverprocess']`
@@ -2245,7 +2500,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @service (CmdService)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@service`
 - `aliases` = `['@services']`
@@ -2275,7 +2532,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### @shutdown (CmdShutdown)
 
-Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@shutdown`
 - `aliases` = `[]`
@@ -2295,7 +2554,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultPlayer (PlayerCmdSet).
 
 ### @time (CmdTime)
 
-Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/system.py]]
+
 
 - `key` = `@time`
 - `aliases` = `['@uptime']`
@@ -2319,7 +2580,10 @@ Belongs to the [[Command Set|Command Sets]] DefaultCharacter (CharacterCmdSet).
 
 ### __unloggedin_look_command (CmdUnconnectedLook)
 
-Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+
+*OBS: This is a [[System Command|Commands]] name - it belongs to a number of command names the server calls in certain situations or as fallbacks.*
 
 - `key` = `__unloggedin_look_command`
 - `aliases` = `['look', 'l']`
@@ -2337,7 +2601,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)
 
 ### connect (CmdUnconnectedConnect)
 
-Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+
 
 - `key` = `connect`
 - `aliases` = `['co', 'conn', 'con']`
@@ -2360,7 +2626,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)
 
 ### create (CmdUnconnectedCreate)
 
-Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+
 
 - `key` = `create`
 - `aliases` = `['cr', 'cre']`
@@ -2383,7 +2651,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)
 
 ### help (CmdUnconnectedHelp)
 
-Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+
 
 - `key` = `help`
 - `aliases` = `['h', '?']`
@@ -2399,7 +2669,9 @@ Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)
 
 ### quit (CmdUnconnectedQuit)
 
-Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet).
+Belongs to the [[Command Set|Command Sets]] DefaultUnloggedin (UnloggedinCmdSet)([[Source|https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py]]).
+[[Command source module|https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py]]
+
 
 - `key` = `quit`
 - `aliases` = `['q', 'qu']`
