@@ -6,106 +6,155 @@
 #
 #
 
-import os, sys, collections
+import os, sys, collections, glob
 from os.path import dirname, abspath, sep
 
-EVROOT = dirname(dirname(dirname(dirname(dirname(abspath(__file__))))))
+EVROOT = "%s%s%s" % (dirname(dirname(abspath(__file__))), sep, "evennia-trunk")
 EVGAME = "%s%s%s" % (EVROOT, sep, "game")
 sys.path.insert(0, EVROOT)
 sys.path.insert(1, EVGAME)
 os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
 
 from src.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin
+from src.utils.utils import all_from_module, mod_import
+from django.conf import settings
+
+SRC = settings.SRC_DIR
 
 HEADER = \
-"""#summary Auto-generated list of default Evennia commands
+"""[](Auto-generated list of default Evennia commands)
 
-= Commands in Evennia's default command set =
+*This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-_Note: This wiki page is auto-generated from the current status of the code base and should not be edited manually._
-
-The commands are ordered after their given help category, which should usually match a module in `src/commands/default`. So
+The commands are ordered after their given help category, which often (but not always) match a module in `src/commands/default`. So
 for example, the code for a command in the "General" category is most likely to be found in `src/commands/default/general.py`.
+Note that this is not correct for some commands though - Player-level commands sit in `src/commands/default/player.py` and still belongs
+to the "General" help category.
 
-The commands that make up the default [Commands#Command_Sets command set] are divided into three sub-sets after which
-objects they are defined on.
- * A _Player Command_ is a command in the PlayerCmdset, available only on Players, not on Objects/Characters. Since Players control Characters, the Player and Character cmdsets are normally merged together and the difference is not noticeable. Use e.g. the `@ooc` command to disconnect from the current character and see only the Player cmdset. Same-keyed command on the Character has higher priority than its Player equivalent, allowing to overload the OOC commands on a per-Character basis.
- * An _Unloggedin Command_ sits in !UnloggedinCmdset. They are specific to the login screen, before the session (User) has authenticated.
- * All other commands are _On-Character_ commands, commands defined in !CharacterCmdset and available in the game.
-
-The full set of available commands (all three sub-sets above) currently contains %i commands in %i categories. More information about
-how commands work can be found in the [Commands Command] documentation.
+The full set of available commands (all three sub-sets above) currently contains {ncommands} commands in {nfiles} source files.
+More information about how commands work can be found in the [[Command|Commands]] documentation.
 
 <wiki:toc max_depth="3" />
 
 """
-CATEGORY = \
-"""== %s ==
-[https://code.google.com/p/evennia/source/browse/src/commands/default/%s.py Link to Python module]
+
+FILE_CATEGORY = \
+"""## `{filename}`
+
+[[View Source|https://github.com/evennia/evennia/tree/master/src/commands/default/{filename}]]
+
 """
 
 ENTRY = \
-"""=== %s%s ===
- * `key` = `%s`
- * `aliases` = `%s`
- * [Locks locks] = `%s`
- * [HelpSystem help_category] = `%s`
- * [HelpSystem#Auto-help_system Auto-help] (`__doc__ string`) =
-{{{
-%s
-}}}
+"""### {cmdkey} ({cmdclassname})
+
+Belongs to the [[Command Set|Command Sets]] {cmdsetname} ({cmdsetclassname}).
+
+- `key` = `{cmdkey}`
+- `aliases` = `{aliases}`
+- [[Locks]] = `{locks}`
+- [[help_category|Help System]] = `{help_category}`
+- [[Auto-help|Help System]] (`__doc__ string`) =
+
+```
+    {docstring}
+```
+
 """
 
-def get_command_docs(sets):
+
+
+def get_command_docs(directory="commands/default/"):
     """
-    Extract all commands from the command set
+    Loads all commands from their locations
     """
+    directory = SRC + sep + directory
+    print "directory set to %s" % directory
+    NOUSE = ("muxcommand.py", "syscommands.py", "tests.py")
+
     cmddict = collections.defaultdict(list)
-    for iset, cmdset in enumerate(sets):
-        for command in cmdset.commands:
-            key = command.key
-            aliases = command.__class__.__dict__.get("aliases", None)
-            if not aliases: aliases = ["<None>"]
-            locks = command.__class__.__dict__.get("locks", None)
-            if not locks: locks = "<No access>"
-            help_category = command.__class__.__dict__.get("help_category", "General").capitalize()
-            extra = ""
-            if iset == 1:
-                # we are in the unloggedin set.
-                help_category = "Unloggedin"
-                extra = " (Unloggedin command)"
-            elif iset == 2:
-                # we are in the Player cmdset.
-                extra = " (Player command)"
-            cmddict[help_category].append((key, aliases, locks, help_category, command.__doc__, extra))
+    for filename in glob.glob(directory + sep + "*.py"):
+        fname = filename.split(sep)[-1]
+
+        if fname.startswith("cmdset_") or \
+                fname.startswith("_") or fname in NOUSE:
+            continue
+
+        print "reading %s ..." % fname
+
+        module = mod_import(filename)
+        allist = module.__all__
+        props = all_from_module(module)
+
+        for cls in props.values():
+            if not callable(cls): continue
+            clsname = cls.__name__
+            if not clsname in allist: continue
+            key = cls.key
+            doc = cls.__doc__.strip('\n')
+            aliases = cls.__dict__.get("aliases", "<None>")
+            locks = cls.__dict__.get("locks", "cmd:all()")
+            help_category = cls.__dict__.get("help_category", "General").capitalize()
+            cmddict[filename].append({"key":key, "clsname":clsname, "aliases":aliases, "fname":fname,
+                                      "locks":locks, "help_category":help_category, "doc":doc})
     return cmddict
 
-def write_wiki_page(cmddict, filename="DefaultCommandHelp.wiki"):
+def get_cmdset_contents():
     """
-    Write a properly formatted wiki page
+    Creates a mapping {CmdClassName:setname}
     """
-    string = HEADER % (sum([len(clist) for clist in cmddict.values()]), len(cmddict))
-    for help_category, cmdlist in sorted(cmddict.items()):
-        string += CATEGORY % (help_category, help_category.lower())
-        for cmdtup in sorted(cmdlist, key=lambda tup: tup[0]):
-            string += ENTRY % (cmdtup[0], cmdtup[5], cmdtup[0], ", ".join(list(cmdtup[1])), cmdtup[2],
-                               cmdtup[3], cmdtup[4].strip('\n'))
-    wfile = open(filename, 'w')
-    wfile.write(string)
-    wfile.close()
-
-def run_update():
-    fname = "DefaultCommandHelp.wiki"
     sets = [cmdset_character.CharacterCmdSet(),
             cmdset_unloggedin.UnloggedinCmdSet(),
             cmdset_player.PlayerCmdSet()]
-    print "... obtained default cmdsets"
-    cmd_dict = get_command_docs(sets)
+
+    setdict = collections.defaultdict(list)
+    for cmdset in sets:
+        cmdset_classname = cmdset.__class__.__name__
+        cmdset_key = cmdset.key
+
+        for cmd in cmdset.commands:
+            cmdclass_name = cmd.__class__.__name__
+            setdict[cmdclass_name] = {"key":cmdset_key, "clsname":cmdset_classname}
+
+    return setdict
+
+def write_wiki_page(cmddict, setdict, filename="Default-Command-Help.md"):
+    """
+    Write a properly formatted wiki page
+    """
+    string = HEADER.format(ncommands=(sum([len(clist) for clist in cmddict.values()])),
+                           nfiles=len(cmddict))
+
+    for fname, cmdlist in sorted(cmddict.items()):
+        shortfile = fname.split(sep)[-1]
+        string += FILE_CATEGORY.format(filename=shortfile)
+
+        for cmdinfo in sorted(cmdlist, key=lambda info: info["key"]):
+            cmdclsname = cmdinfo["clsname"]
+            cmdsetinfo = setdict.get(cmdclsname, {"key":"<Unknown>", "clsname":"<Unknown>"})
+            string += ENTRY.format(cmdkey=cmdinfo["key"], cmdclassname=cmdinfo["clsname"],
+                                   cmdsetname=cmdsetinfo["key"], cmdsetclassname=cmdsetinfo["clsname"],
+                                   aliases=cmdinfo["aliases"],
+                                   locks=cmdinfo["locks"], help_category=cmdinfo["help_category"],
+                                   docstring=cmdinfo["doc"])
+    with open(filename, 'w') as f:
+        print "writing %s ..." % filename
+        f.write(string)
+
+def run_update():
+    fname = "Default-Command-Help.md"
+
+    cmd_dict = get_command_docs()
+    print "... obtained command docs."
+
+    set_dict = get_cmdset_contents()
+    print "... obtained cmdset contents."
+
     ncmd = sum([len(clist) for clist in cmd_dict.values()])
     ncat = len(cmd_dict)
-    cats = ", ".join(cmd_dict.keys())
-    print "... parsed %i commands in %i categories. (%s)" % (ncmd, ncat, cats)
-    write_wiki_page(cmd_dict, filename=fname)
+    print "... parsed %i commands in %i files." % (ncmd, ncat)
+
+    write_wiki_page(cmd_dict, set_dict, filename=fname)
     print "... Sucessfully re-created %s" % fname
 
 if __name__ == "__main__":
