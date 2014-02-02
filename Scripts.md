@@ -25,9 +25,13 @@ In short, Scripts can be used for a lot of things.
 
 In-game you can try out scripts using the `@script` command. Try the following:  
 
-     > @script self = examples.bodyfunctions.BodyFunctions
+    > @script self = examples.bodyfunctions.BodyFunctions
 
-This should cause some random messages. Add the `/stop` switch to the above command to kill the script again. You can use the `@scripts` command to list all active scripts in the game. Evennia creates a few default ones. 
+This should cause some random messages to appear at random intervals. 
+
+    > @script/stop self = examples.bodyfunctions.BodyFunctions 
+
+This will kill the script again. You can use the `@scripts` command to list all active scripts in the game. Evennia also creates a few default ones. 
 
 Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`. 
 
