@@ -1,5 +1,7 @@
 """
-Builds a wiki index by manually parsing all wiki files
+Builds a wiki index by manually parsing all wiki files.
+
+Run this when new pages have been added.
 """
 import glob
 

@@ -27,8 +27,8 @@ HEADER = \
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
 The full set of default Evennia commands currently contains {ncommands} commands in {nfiles} source files.
-Our policy for adding default commands is outlined [[here|Using Mux as a Standard]]. More information about how
-commands work can be found in the [[Command|Commands]] documentation.
+Our policy for adding default commands is outlined [here](Using Mux as a Standard). More information about how
+commands work can be found in the [Command](Commands) documentation.
 
 <wiki:toc max_depth="3" />
 
@@ -49,26 +49,26 @@ These are generated from the auto-documentation and are ordered by their source 
 FILE_CATEGORY = \
 """### `{filename}`
 
-[[View Source|https://github.com/evennia/evennia/tree/master/src/commands/default/{filename}]]
+[View Source](https://github.com/evennia/evennia/tree/master/src/commands/default/{filename})
 
 """
 
 ENTRY = \
 """#### {cmdkey} ({cmdclassname})
 
-Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile})).
+Belongs to the [cmdset](Command Sets) {cmdsetname} ([{cmdsetclassname}](https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile})).
 {extra}
 
 - key = "{cmdkey}"
 - aliases = {aliases}
-- [[locks|Locks]] = "{locks}"
-- [[help_category|Help System]] = "{help_category}"
-- `__doc__` string ([[auto-help|Help System]]):
+- [locks](Locks) = "{locks}"
+- [help_category](Help System) = "{help_category}"
+- `__doc__` string ([auto-help](Help System)):
 
 ```
     {docstring}
 ```
-[[open source ({cmdfile})|https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile}]]
+[open source ({cmdfile})](https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdfile})
 
 """
 

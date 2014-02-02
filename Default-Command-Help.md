@@ -2484,7 +2484,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 
 Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py)).
 
-*OBS: This is a [System Command](Commands) name - it belongs to a number of command names the server calls in certain situations or as fallbacks.*
+*OBS: This is a [[System Command|Commands]] name - it belongs to a number of command names the server calls in certain situations or as fallbacks.*
 
 - key = "__unloggedin_look_command"
 - aliases = ['look', 'l']
