@@ -57,7 +57,7 @@ FILE_CATEGORY = \
 ENTRY = \
 """#### {cmdkey} ({cmdclassname})
 
-Belongs to the {cmdsetname} ([{cmdsetclassname}](https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile})) [[cmdset|Command Sets]].
+Belongs to the [[cmdset|Command Sets]] {cmdsetname} ([{cmdsetclassname}](https://github.com/evennia/evennia/tree/master/src/commands/default/{cmdsetfile})).
 {extra}
 
 - `key` = `{cmdkey}`
