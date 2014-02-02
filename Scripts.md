@@ -17,7 +17,7 @@ Scripts may act as changeable *States*. Consider for example creating a 'dark' r
 
 By combining state-changes with timers one can make a room look different during nighttime than it does during the day. Weather and seasons might come and go. But one can also achieve more complex things such as state-AI systems that make mobs move around and possibly pursue characters between rooms.
 
-Scripts are also excellent places to store game data in an OOC way. A groupd of objects may share date by use of a Script object they all hold references to. 
+Scripts are also excellent places to store game data in an OOC way. A group of objects may share data by use of a Script object they all hold references to. 
 
 In short, Scripts can be used for a lot of things.
 
