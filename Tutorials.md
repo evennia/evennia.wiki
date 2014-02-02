@@ -14,23 +14,21 @@ These instructions go into specific details are how to set things up, code and u
 
 - [[Tutorial: First Steps Coding|First Steps Coding]] - start here.
 
-These reiterate details from the above tutorial with more examples.
+These tutorials reiterate details from the above tutorial with more examples.
+
 - [[Tutorial: Adding a new default command|Adding Command Tutorial]]
 - [[Tutorial: Adding new Object typeclasses and defaults|Adding Object Typeclass Tutorial]]
 
-## Code Examples
+These tutorials represent more worked examples.
 
-Some prefer to start from reading full-fledged code to get a feel for how things all hangs together.
-- [[Making a simple MUSH-like game from scratch|Tutorial for basic MUSH like game]] starts from a new Evennia install and builds a small but functioning MUSH. Note that his is a long tutorial that expects you to yourself read up on new concepts and features as they are presented.
+- [[Making a simple MUSH-like game from scratch|Tutorial for basic MUSH like game]] starts from a new Evennia install and builds a small but functioning MUSH. This is a good game type to start with to learn the ropes, even if you are not interested in MUSH:es per se. 
 - [[The Tutorial World|Tutorial World Introduction]] is a full (if small) solo-adventure game that comes with the Evennia distribution.
 - See also the `contrib/` folder and the `example/` subdirectories inside the various folders of `game/gamesrc/`.
 
 
- 
- 
 ## Specific Implementation ideas
 
-These tutorials answers some often asked how-to questions and known stumbling blocks.
+These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who knows to refer to the [[Developer Central]] to lookup unfamiliar concepts. 
 
 - [[Different message when trying a non-existent exit|Default Exit Errors]]
 - [[Tutorial: Letting players manually configure colour settings|Manually Configuring Colour]]
