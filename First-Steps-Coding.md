@@ -208,4 +208,7 @@ Let's test to make a new type of object. This example is an object that returns 
        
 1. Check your code for bugs.
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path.
-1. Use `look stone` to test.
+1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [[Builder Docs]] for more information.
+
+## Where to go from here?
+There are more [[Tutorials]], including one for building a [[whole little MUSH-like game|Tutorial for basic MUSH like game]]. You will be reasonably well prepared for that one after having finished this. A good idea is to get onto the IRC chat and/or mailing list to get in touch with the community and other developers. 
