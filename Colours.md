@@ -13,7 +13,7 @@ Evennia supports the `ANSI` standard for displaying text. This is by far the mos
 
 To colour your text you put special markers in it. Evennia will translate this to the correct ANSI sequences behind the scenes and send it. If the user's client/console/display supports those markers, they will see the text in the specified colour. This works also for non-terminal clients, such as the webclient. For the webclient, Evennia will translate the codes to HTML colors, but you still use the same color markers.
 
-Adding ANSI colour to in-game text is easy. You just put special markers in your text that tell Evennia when a certain colour begins and when it ends. Evennia use lower-case letters for bright colors (which is the most readable one) and upper-case for the darker (normal) color.
+Adding ANSI colour to in-game text is easy. You just put special markers in your text that tell Evennia when a certain colour begins and when it ends. Evennia use lower-case letters for bright colors (which is the most readable one on a traditional black terminal background) and upper-case for the darker (normal) color.
 
      {rThis text is bright red.{n This is normal text.
      {RThis is a dark red text.{n This is normal text.
