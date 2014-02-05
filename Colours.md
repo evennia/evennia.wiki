@@ -32,6 +32,12 @@ There are a few special ANSI codes also supported:
 
 Remember that whereas there is, for example, one special marker meaning "yellow", exactly *which* hue of yellow is *actually* displayed on the user's screen depends on the settings of their particular mud client/viewer. They could even swap around the colours displayed if they wanted to, or turn them off altogether. So don't rely on a specific hue to relay critical information. 
 
+Use the command
+
+    @color ansi 
+
+got get a list of all supported ANSI colours and the tags used to produce them.
+
 ## Xterm256 
 
 Many modern MUD clients support the _Xterm256_ standard. This is a colour scheme that supports 256 colours for text and/or background. 
@@ -43,10 +49,14 @@ In the same way as for ANSI, you use markers to colour your text.
     {[300 This text has a dark red background.{n This is normal text.
     {005{[054 This is dark blue text on a bright cyan background.{n This is normal text.
 
-- `{###` - markup is used for Xterm256. Every integer is a value from 0 to 5 and describes the amount of **red**, **green** and **blue** (RGB) components used in the colour. So `{500` has maximum red and none of the other colours - the result is bright red. `{520` is red with a touch of green - the result is orange. And so on. 
+- `{###` - markup is used for Xterm256. Each digit is an integer from 0 to 5. The three digits describe the amount of **red**, **green** and **blue** (RGB) components used in the colour. So `{500` has maximum red and none of the other colours - the result is bright red. `{520` is red with a touch of green - the result is orange. And so on. 
 - `{[###` - this works the same way but produce a coloured background.
 
-You can mix ANSI and Xterm256 notation as you please. 
+If you have a client that supports Xterm256, you can use
+    
+    @color xterm256
+
+to get a table of all the 256 colours and the codes that produce them. You can mix ANSI and Xterm256 notation as you please. 
 
 ## Deprecation note
 
