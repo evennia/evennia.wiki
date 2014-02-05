@@ -214,4 +214,4 @@ Let's test to make a new type of object. This example is an object that returns 
 
 ## Where to go from here?
 
-There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial for basic MUSH like game) - that is useful also if you have no interest in MUSHes per se. Having finished this one, you should be reasonably well prepared for that. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 
+There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial for basic MUSH like game) - that is instructive also if you have no interest in MUSHes per se. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 
