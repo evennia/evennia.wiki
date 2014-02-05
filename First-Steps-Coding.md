@@ -1,7 +1,9 @@
 [](Tutorial describing the very first steps for setting everything up before you can start to code.)
-This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. It also walks through you making your first few tweaks.
+This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. You should only need to do these steps once. It also walks through you making your first few tweaks.
 
-Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions.
+Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions. It might be a good idea to eye through the brief [Coding Introduction](Coding Introduction) too (especially the recommendations in the section about the `ev` interface will help you here and in the future). 
+
+To follow this tutorial you need to know the basics of operating your computer's terminal/command line. You also need to have a text editor to edit and create source text files. There are plenty of online tutorials on how to use the terminal and plenty of good free text editors. We will assume these things are already familiar to you henceforth. 
 
 <wiki:toc max_depth="3" />
 
