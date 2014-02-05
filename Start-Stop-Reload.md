@@ -1,8 +1,6 @@
 [](How to control the Server and Portal process from the terminal and inside the game.)
 # Controlling Evennia processes
 
-# Running Evennia
-
 <wiki:toc max_depth="3" />
 
 You control Evennia from `game/` using the `evennia.py` program. Below are described the various management options. You can also start the program without any arguments or use the *menu* option to get a multiple-choice menu instead. 
