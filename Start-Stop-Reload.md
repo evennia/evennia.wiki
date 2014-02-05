@@ -1,5 +1,4 @@
 [](How to control the Server and Portal process from the terminal and inside the game.)
-# Controlling Evennia processes
 
 <wiki:toc max_depth="3" />
 
