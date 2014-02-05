@@ -1,7 +1,7 @@
 [](Overview of all tutorial-type documentation.)
 This is a summary of Evennia documentation available on a step-by-step or tutorial-like format. Before continuing (and especially before you start to code or build) it's strongly recommended that you read the [Evennia coding introduction](Coding Introduction) as well as the [Planning your own game](Game Planning) pages. 
 
-The main resource for coders is the [Developer Central](Developer Central) - refer to that if a tutorial mentions to a feature you are not familiar with.
+The main resource for coders is the [Developer Central](Developer Central) - refer to that if a tutorial mentions a feature you are not familiar with.
 
 ## Building
 
