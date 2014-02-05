@@ -50,7 +50,8 @@ A script does not have to be connected to an in-game object. Such scripts are ca
 ```python
      # adding a global script
      from ev import create_script
-     create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", key="economy", obj=None)
+     create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", 
+                    key="economy", obj=None)
 ```
 
 Assuming the Script `game.gamesrc.scripts.globals.MyGlobalEconomy` exists, this will create and start it as a global script.
