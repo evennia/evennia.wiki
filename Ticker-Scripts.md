@@ -120,7 +120,7 @@ If you think you will use these kind of ticker scripts a lot, you might want to 
         will be returned instead. 
         """
         key = "@ticker"
-        locks = "cmd:all()"
+        locks = "cmd:superuser()"
         help_category = "Building"
     
         def func(self):
