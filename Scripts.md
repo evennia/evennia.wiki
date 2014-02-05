@@ -89,11 +89,17 @@ Running methods (usually called automatically by the engine, but possible to als
 - `unpause()` - resumes a previously paused script. The `at_start()` hook *will* be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server automatically un-pauses all paused scripts after a server reload.
 - `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`.
 
-## Example script
+## Defining new Scripts
+
+There are two ways to create a new Script type:
+
+1. Creating a Script instance using `ev.create_script()`. This function takes all the important script parameters (`interval`, `locks`, `start_delay` etc) as keyword arguments. It will return a newly instanced (and started) script object. If you set the keyword `persistent=True`, the returned Script will survive a reload too. 
+1. Define a new Script [Typeclass](Typeclasses). This you do in a file in `game/gamesrc/scripts` (copy the script template from the `examples/` folder so you have something to start from). Below is an example Script Typeclass.
 
 ```python
     import random
     from ev import Script
+
     class Weather(Script): 
         "Displays weather info. Meant to be attached to a room."
         def at_script_creation(self):
@@ -122,14 +128,24 @@ To activate it, just add it to the script handler (`scripts`) on an [Room](Objec
 
     myroom.scripts.add(weather.Weather)
 
-In code you can also use the create function directly
-if you know how to locate the room you want:
+Once you have the typeclass written you can feed your Typeclass to the `create_script` function directly: 
 
 ```python
     from ev import create_script
     create_script('game.gamesrc.scripts.weather.Weather', obj=myroom)
 ```
 
-Or, from in-game, use the `@script` command:
+Note that if you were to give a keyword argument to `create_script`, that would override the default value in your Typeclass. So for example:
+
+```python
+    create_script('game.gamesrc.scripts.weather.Weather', obj=myroom, 
+                   permanent=False, interval=10*60)
+```
+
+This particular instance of the Weather Script would run with a 10 minute interval. It would also not survive a server reload. 
+
+From in-game you can use the `@script` command as usual to get to your Typeclass:
 
      @script here = weather.Weather 
+
+You can conveniently view and kill running Scripts by using the `@scripts` command in-game.
