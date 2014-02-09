@@ -99,7 +99,7 @@ Evennia's normal models don't need to explicitly save, since they are based on `
 
 ## Using the `SharedMemoryModel` parent
 
-Evennia don't base most of its models on the raw `django.db.models` but on a custom model `src.utils.idmapper.models.SharedMemoryModel`. There are two main reasons for this: 
+Evennia doesn't base most of its models on the raw `django.db.models` but on a custom model `src.utils.idmapper.models.SharedMemoryModel`. There are two main reasons for this: 
 
 - on-object memory persistence
 - ease of updating fields without having to explicitly call `save()`
