@@ -13,7 +13,7 @@ def create_index(outfile):
             # read wiki comment
             fname = filename.split("/",1)[-1]
             if not fname.startswith("_"):
-                fname = fname.rstrip(".md")
+                fname = fname.rsplit(".", 1)[0]
                 name = fname.capitalize().replace("-", " ")
                 first_line = f.readline()
                 if first_line.strip().startswith("[]"):

@@ -43,8 +43,8 @@ There are 81 entries in the wiki.
 - [First steps coding](First-Steps-Coding) - Tutorial describing the very first steps for setting everything up before you can start to code.
 - [Game planning](Game-Planning) - A list of things to think about before jumping into making your first game
 - [Getting help](Getting-Help) - How to get help if you are stuck.
-- [Getting starte](Getting-Starte) - Explains how to download, install and start Evennia for the first time.
-- [Help syste](Help-Syste) - How to use and add help files to the game.
+- [Getting started](Getting-Started) - Explains how to download, install and start Evennia for the first time.
+- [Help system](Help-System) - How to use and add help files to the game.
 - [Home](Home) - Wiki front page.
 - [How to get and give help](How-To-Get-And-Give-Help) - Summing up how to best get help or give it.
 - [Imc2](IMC2) - Connecting your game to an external InterMud channel
@@ -69,7 +69,7 @@ There are 81 entries in the wiki.
 - [Session protocols](Session-Protocols) - Implementing new server protocols (advanced)
 - [Sessions](Sessions) - Unfinished.
 - [Soft code](Soft-Code) - Details Evennia's position on using Softcode along with some history.
-- [Start stop reloa](Start-Stop-Reloa) - How to control the Server and Portal process from the terminal and inside the game.
+- [Start stop reload](Start-Stop-Reload) - How to control the Server and Portal process from the terminal and inside the game.
 - [Tags](Tags) - These are used to quickly group and later retrieve game entities.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
 - [The settings file](The-Settings-File) - Describes the Settings file and some caveats.
@@ -80,7 +80,7 @@ There are 81 entries in the wiki.
 - [Typeclasses](Typeclasses) - The main technical description of a core concept - how Typeclasses are used and work.
 - [Unit testing](Unit-Testing) - Describes how to expand the code with automatic testing suites.
 - [Updating your game](Updating-Your-Game) - Describes how to update the source from the repo and how to reset the database.
-- [Using mux as a standar](Using-MUX-as-a-Standar) - A policy discussion about how why the default commands look the way they do.
+- [Using mux as a standard](Using-MUX-as-a-Standard) - A policy discussion about how why the default commands look the way they do.
 - [Version control](Version-Control) - A tutorial on using version control for your own sanity and safety.
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
 - [Wiki index](Wiki-Index) - This very index.
