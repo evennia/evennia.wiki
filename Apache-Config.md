@@ -7,10 +7,6 @@ You can run Evennia's web front end with [apache2](http://httpd.apache.org/) and
 
 Note that the Apache instructions below might be slightly outdated. If something is not working right, or you use Evennia with a different server, please let us know. 
 
-## SQLite Note
-
-It's important to note that on Windows, you will be unable to run the game and your web presence at the same time due to evennia.db3 being locked while one has it opened. While Linux/Unix will let you run both concurrently, there **may** be issues with simultaneous read/writes by the game and the web front-end. The best bet to any game wishing to power their web presence with Evennia is to use Postgres, MySQL, Oracle, or any other supported full-blown relational database.
-
 ## mod_wsgi Setup
 
 ### Install mod_wsgi
