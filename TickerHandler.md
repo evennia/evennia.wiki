@@ -37,7 +37,7 @@ When testing, you can stop all tickers in the entire game with `TICKER_HANDLER.c
 
 See the [Day and Night Tutorial](Day and Night Tutorial) for a worked example of using the TickerHandler.
 
-# Extending TickerHandler
+## Extending TickerHandler
 
 The TickerHandler is meant for efficiently updating large swathes of objects at the same time. Everything you do with the TickerHandler you could also implement using [Scripts](Scripts), which are considerably more flexible. 
 
@@ -52,7 +52,7 @@ By default the TickerHandler (or your custom child) will not survive a server re
 - Specify a unique save-name for the handler's data. This is the lone argument to instantiating the handler: `myhandler = MyTickerHandler("mytickerhandler_storage")` When this is set, the handler will save its data as it is updated (there is no need to call `myhandler.save()` explicitly). 
 - Make sure that `myhandler.restore()` is called when the server starts. For this you need to set up the [at_server_startstop.py](https://github.com/evennia/evennia/wiki/Server%20Conf) plugin module to make the call.
 
-# When *not* to use a ticker
+## When *not* to use TickerHandler
 
 Using the TickerHandler may sound very useful but it is important to consider when not to use it. Even if you are used to habitually relying on tickers for everything in other code bases, stop and think about what you really need it for. This is the main point: 
  
