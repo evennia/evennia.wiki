@@ -35,7 +35,7 @@ The hook method, which you have to define on your [Typeclass](Typeclasses), has 
 
 When testing, you can stop all tickers in the entire game with `TICKER_HANDLER.clear()`. You can also view the currently subscribed objects with `TICKER_HANDLER.all()`.
 
-See the [Ticker Tutorial](Ticker Tutorial) for a worked example of using the TickerHandler.
+See the [Day and Night Tutorial](Day and Night Tutorial) for a worked example of using the TickerHandler.
 
 # Extending TickerHandler
 
