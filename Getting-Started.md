@@ -75,9 +75,7 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 ### Mac
 
-*Update, spring 2014: Mac users are best served to use a VirtualEnv install as described [here](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) since there seems to be conflicts with the Twisted packages under Mac OS X otherwise.*
-
-**Mac** users should be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a virtual environment (see section below) to avoid a conflict with the Twisted version installed by the system. 
+**Mac** users *should* be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. 
 
 All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
