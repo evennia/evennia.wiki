@@ -80,17 +80,19 @@ All interaction is done from a terminal window. You might need to get the [Xcode
 
 **Windows** users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/).
 
-Windows users may want to install [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If !ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `easy_install`/`pip` above.  This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
+Windows users may want to install [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `easy_install`/`pip` above.  This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
 After installing ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line. Then write: 
+
      pypm install Django Twisted Pillow Mercurial South
+
 This installs everything you need in one go. 
 
 Windows users not using ActivePython or virtual environments will have to manually download and install the packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (it's usually not harder than running `python setup.py install` from the downloaded package's folder). 
 
 ## Step 1: Obtaining the Server
 
-To download Evennia you need the GIT client to grab a copy of the source.
+To download Evennia you need the GIT client to grab a copy of the latest version.
 
 For command-line GIT users, something like this will do the trick (first place yourself in a directory where you want a new folder `evennia` to be created):
  
@@ -104,10 +106,9 @@ instead.
 
 In the future, you do  
 
-     git pull
-     git checkout HEAD
+     git pull     
 
-from your `evennia/` directory to obtain the latest updates. 
+from your `evennia/` directory to automatically obtain the latest updates. 
 
 If you use a graphical GIT client, use the equivalent buttons to perform the above operations. See [here](http://code.google.com/p/evennia/wiki/VersionControl) for more advanced suggestions to set up a development environment. 
 
