@@ -34,6 +34,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Sessions and Protocols](Session Protocols)
 - [Caches](Caches)
 - [Web Features](Web features)
+- [TickerHandler](TickerHandler)
 - [Out-of-band communication](OOB)
 - [Configuration and module plugins](Server Conf)
 
