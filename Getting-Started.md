@@ -33,6 +33,7 @@ As far as operating systems go, any system with Python support should work.
 If you run into problems, or have success running Evennia on another platform, please let us know. 
 
 You'll need the following packages and minimum versions in order to run Evennia:
+
 - [Python](http://www.python.org) (v2.6+, not supporting v3.x).
  - Windows users are recommended to use [ActivePython](http://www.activestate.com/activepython/downloads) instead.
 - [Twisted](http://twistedmatrix.com) (v11.0+)
@@ -52,7 +53,9 @@ Optional:
 
 ## Installing pre-requisites
 
-**All platforms** can set up an *virtual Python environment* and install Evennia to that. This allows you to use selected/newer versions of packages without touching with the ones natively installed on your system (and which may update much slower). All you need pre-installed is Python. Setup is described in detail [here](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv). Windows users will probably still want to go the ActivePython route instead (see below) since there may be issues with installing certain compiled extensions under Windows. 
+**All platforms** can set up an [virtual Python environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) and install Evennia to that. This allows you to use selected/newer versions of packages without touching the ones natively installed on your system (and which may update much slower). Using a virtual environment may also be your *only* option if you don't have permission to install system-wide programs on the machine (such as when running on a remote server). All you need pre-installed is Python. 
+
+Windows users will probably still want to go the ActivePython route instead (see below) since there may be issues with installing certain compiled extensions under Windows. 
 
 ### Linux
 **Linux** package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
@@ -71,6 +74,8 @@ If you already have Python and have downloaded Evennia, the package comes with a
      pip install -r requirements.txt 
 
 ### Mac
+
+*Update, spring 2014: Mac users are best served to use a VirtualEnv install as described [here](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) since there seems to be conflicts with the Twisted packages under Mac OS X otherwise.*
 
 **Mac** users should be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a virtual environment (see section below) to avoid a conflict with the Twisted version installed by the system. 
 
@@ -177,20 +182,16 @@ Or, if you grabbed `virtualenv.py` and is running it directly:
 
     python virtualenv.py mudenv 
 
-Followed by 
-
-    cd mudenv
-
-Now we should be in our new directory *mudenv*. Next we activate the virtual environment in here. 
+You now have to activate the virtual environment. 
 
     # for Linux/Unix:
-    source bin/activate
+    source mudenv/bin/activate
     # for Windows:
-    <path_to_this_place>\Scripts\activate.bat
+    <path_to_this_place>mudenv\Scripts\activate.bat
 
-The virtual environment within our *mudenv* folder is now active. Things will not seem to have changed very much, and indeed they haven't - the only difference is that python programs will now look to the python installation in this folder instead of the system-centric ones. 
+You should usually see `(mudenv)` appear next to your command prompt on most systems. Things will not seem to have changed very much, and indeed they haven't - the only difference is that when you install and run python programs under the virtual environment they will install and look for things in the `mudenv` folder instead of system-centric locations. 
 
-Next we get all the requirements with *pip*, which is included with virtualenv:
+Next we get all the requirements with *pip*, which is included with virtualenv (as long as the virtual environment is active you don't even need to go to the `mudenv` folder first):
 
     pip install django twisted mercurial south pillow
 
