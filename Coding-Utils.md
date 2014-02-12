@@ -1,4 +1,4 @@
-[](A non-complete list of some of the useful code utilities in src/utils)
+[](A non-complete list of some of the useful code utilities in src/utils.)
 Evennia comes with many utilities to help with common coding tasks. Some of these are part of the command interface but most can be found in the `src/utils/` folder. They are used all over the server, but offer help for many common tasks when coding your own game as well. This is not a complete list, check the `src/utils/` directory (especially `src/utils/utils.py`) for more goodies. 
 
 <wiki:toc max_depth="3" />

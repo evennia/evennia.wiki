@@ -9,7 +9,7 @@ There are 81 entries in the wiki.
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized
 - [Administrative docs](Administrative-Docs) - Administration section index
-- [Apache config](Apache-Config) - Optional info for using Apache as a webserver instead of Evennia's own
+- [Apache config](Apache-Config) - Optional info for using Apache as a webserver instead of Evennia's own.
 - [Async process](Async-Process) - Using asynchronous techniques to avoid blocking the server (advanced)
 - [Attributes](Attributes) - Used for storing arbitrary data, using for example obj.db.name=value
 - [Banning](Banning) - How to get rid of unwanted players

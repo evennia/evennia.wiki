@@ -15,6 +15,8 @@ sys.path.insert(0, EVROOT)
 sys.path.insert(1, EVGAME)
 os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
 
+__all__ = ("run_update")
+
 from src.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin, cmdset_session
 from src.utils.utils import all_from_module, mod_import
 from django.conf import settings

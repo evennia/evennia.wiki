@@ -1,4 +1,4 @@
-[](Expanding the database with new models (advanced) )
+[](Expanding the database with new models (advanced). )
 <wiki:toc max_depth="3" />
 
 *Note: This is considered an advanced topic.*

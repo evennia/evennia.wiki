@@ -1,4 +1,4 @@
-[](A tutorial for hard-coding a command prompt for players to see)
+[](A tutorial for hard-coding a command prompt for players to see.)
 <wiki:toc max_depth="3" />
 
 A *prompt* is quite common in MUDs. The prompt display useful details about your character that you are likely to want to keep tabs on at all times, such as health, magical power etc. It might also show things like in-game time, weather and so on. 

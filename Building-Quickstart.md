@@ -1,4 +1,4 @@
-[](Introduces some basic commands and builds some example objects)
+[](Introduces some basic commands and builds some example objects.)
 <wiki:toc max_depth="3" />
 
 The default [command](Commands) definitions coming with Evennia follows a style [similar](UsingMUXAsAStandard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 

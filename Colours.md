@@ -1,4 +1,4 @@
-[](Describes the markup for adding colours to text)
+[](Describes the markup for adding colours to text.)
 *Note that the Documentation does not display colour the way it would look on the screen.*
  
 Colour can be a very useful tool for your game. It can be used to increase readability and make your game more appealing visually. But remember that MUDs are played by different people using a wide range of mud clients. Some don't even support colour - text games are also played with special reading equipment by people who are blind or have otherwise diminished eyesight. 
