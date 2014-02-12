@@ -62,7 +62,7 @@ Think about it - you might have to run the ticker every second to react to the c
 
 Rather than checking over and over on the off-chance that something changed, consider a more proactive approach. Can you maybe implement your rarely changing system to *itself* report its change whenever it happens? It's almost always much cheaper/efficient if you can do things "on demand". Evennia itself uses hook methods for this very reason. The only real "ticker"-like thing in the default set is the one that saves the uptime (which of course always changes every call).
 
-So, in summary, if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can handle things some other way. A self-reporting solution is usually cheaper also for fast-updating properties. Also remember that some things may not need to be updated until someone actually is examining or using them - any interim changes happening up to that moment are pointless waste of computing time. 
+So, if you consider a ticker that will fire very often but which you expect to cause no effects 99% of the time, ponder if you can handle things some other way. A self-reporting on-demand solution is usually cheaper also for fast-updating properties. Also remember that some things may not need to be updated until someone actually is examining or using them - any interim changes happening up to that moment are pointless waste of computing time. 
 
 The main reason for needing a ticker is when you want things to happen to multiple objects at the same time without input from something else. 
 
