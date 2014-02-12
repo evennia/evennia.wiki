@@ -52,7 +52,7 @@ Optional:
 
 ## Installing pre-requisites
 
-**All platforms** can set up an *virtual Python environment* and install Evennia to that. All you need pre-installed is Python. Setup is described in detail [here](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv). Windows users will probably want to go the !ActivePython route instead (see below) since there are issues with installing certain extensions under Windows. 
+**All platforms** can set up an *virtual Python environment* and install Evennia to that. This allows you to use selected/newer versions of packages without touching with the ones natively installed on your system (and which may update much slower). All you need pre-installed is Python. Setup is described in detail [here](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv). Windows users will probably still want to go the ActivePython route instead (see below) since there may be issues with installing certain compiled extensions under Windows. 
 
 ### Linux
 **Linux** package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
