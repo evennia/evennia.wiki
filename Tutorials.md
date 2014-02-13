@@ -31,7 +31,7 @@ These tutorials represent more worked examples.
 These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who knows to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
 
 - [Different message when trying a non-existent exit](Default Exit Errors)
-- [Tutorial: Rooms with Day and Night](Day and Night Tutorial)
+- [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
