@@ -4,7 +4,7 @@ Tickers are very common or even unavoidable in other mud code bases. In certain 
 
 The most fine-grained way to manage the flow of time is of course to use [Scripts](Scripts). Many types of operations (weather being the classic example) are however done on multiple objects in the same way. The effective way to do this is to use a ticker with a "subscription model" - let objects sign up to be triggered at the same interval, unsubscribing when the updating is no longer desired. 
 
-Evennia offers an optimized implementation of the subscription model - the [TickerHandler](https://github.com/evennia/evennia/blob/master/src/scripts/tickerhandler.py). Typeclassed objects add themselves ("subscribe") to this handler. It will then call a hook method on them (called `at_tick` by default) at regular intervals, using the arguments you specify. This continues until the object un-subscribes from the ticker. The handler survives a reboot and is highly optimized in resource usage.
+Evennia offers an optimized implementation of the subscription model - the *TickerHandler* ([source](https://github.com/evennia/evennia/blob/master/src/scripts/tickerhandler.py)). Typeclassed objects add themselves ("subscribe") to this handler. It will then call a hook method on them (called `at_tick` by default) at regular intervals, using the arguments you specify. This continues until the object un-subscribes from the ticker. The handler survives a reboot and is highly optimized in resource usage.
 
 Here is an example of its use: 
 
