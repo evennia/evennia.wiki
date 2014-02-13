@@ -25,7 +25,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
             "called when room is first created"
             self.db.daynightindex = 0
 
-        def at_daynight_update(self):
+        def at_daynight_update(self, *args, **kwargs):
             "ticked at regular intervals"
             ind = self.db.daynightindex
             echo = ECHOES[ind]
