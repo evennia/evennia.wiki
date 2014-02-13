@@ -29,7 +29,7 @@ You can also direct the TickerHandler to call another hook:
     TICKER_HANDLER.add(obj, 10, hook_key="at_ten_seconds")
 ```
 
-Remember that as far as the handler goes, it's the object and the interval that identifies a subscription - so you can only ever subscribe an object to call one hook in a given interval, never more (just make your hook handle all the cases if you need that). 
+*Remember that as far as the handler goes, it's the object and the interval that identifies a subscription* - so you can only ever subscribe an object to call one hook in a given interval, never more (just make your hook handle all the cases if you need that). 
 
 The hook method, which you have to define on your [Typeclass](Typeclasses), has the form `at_tick(*args, **kwargs)` where arguments and keywords are passed through from the `TICKER_HANDLER.add()` call. Note that these arguments are stored in text form in order for the system to survive a reboot, so you may not use database objects as arguments or keywords; this will lead to unexpected results. 
 
