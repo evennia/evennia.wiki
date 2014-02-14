@@ -1,4 +1,4 @@
-[](Expanding the database with new models (advanced) )
+[](Expanding the database with new models (advanced). )
 <wiki:toc max_depth="3" />
 
 *Note: This is considered an advanced topic.*
@@ -23,11 +23,15 @@ Each line is considerably longer in your database. Each column is referred to as
 You will drop into the database shell. While there, try:
 
      sqlite> .help       # view help
+
      sqlite> .tables     # view all tables
-       # show the table field names for objects_objectdb
+
+     # show the table field names for objects_objectdb
      sqlite> .schema objects_objectdb    
-       # show the first row from the objects_objectdb table
+
+     # show the first row from the objects_objectdb table
      sqlite> select * from objects_objectdb limit 1;  
+
      sqlite> .exit         
 
 Evennia uses [Django](https://docs.djangoproject.com), which abstracts away the database SQL manipulation and allows you to search and manipulate your database in Python. Evennia hides much of this for you but you can also use it directly.  
@@ -37,7 +41,7 @@ Here is how you add a new database table:
 1. Change directory to where you want to write your new code (this is *not* where the database data will be stored, just where you define the new table). Someplace under `game/gamesrc/` is recommended.
 1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have run the steps in [Getting Started](Getting Started) first):
   
-        ../manage.py startapp myapp
+        python <path to game folder>/manage.py startapp myapp
   
 1. A new folder `myapp` is created where you currently stand. It contains a few empty default files. What we are interested in for now is `models.py`.
 1. In `models.py` you define your model(s). Each model will be a table in the database. See the next section.
@@ -45,9 +49,9 @@ Here is how you add a new database table:
   INSTALLED_APPS = INSTALLED_APPS + ("gamesrc.myapp", )
 1. Run
   
-        manage.py syncdb
+        python manage.py syncdb
   
-Your new database table has been added. 
+This will add your new database table to the database. 
 
 ## Defining your models
 
@@ -66,7 +70,7 @@ We won't describe all aspects of Django models here, for that we refer to the va
          db_text = models.TextField(null=True, blank=True)
 ```
 
-We create three fields, two character fields of limited length and one text field which has no maximum length (you don't *have* to start their names with `db_`, this is an Evennia convention). The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
+We create three fields: two character fields of limited length and one text field which has no maximum length. You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do, partly for clarity and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
 
 ## Creating a new model instance
 
@@ -82,7 +86,63 @@ To create a new row in your table, you instantiate the model and then call its `
      new_datastore.save()
 ```
 
-_Note that Typeclassed Evennia database models (Players, Scripts and Objects) cannot be instantiated like this but must be created via `ev.create_object()` etc in order to properly set up the Typeclass system behind the scenes. Note also that Evennia wraps all its fields in a way so that you don't have to call `save()`explicitly on them - for example the `db_key` field has a wrapper `key` that saves (and does a few other things) automatically for you. In raw Django you have to save explicitly._
+_Note that Typeclassed Evennia database models (Players, Scripts, Channels and Objects) cannot be instantiated like this_ but must be created via `ev.create_object()` etc in order to properly set up the Typeclass system behind the scenes. 
+
+When you update an existing object with some new field value, remember that you have to save the object afterwards, otherwise the database will not update:
+
+```python
+    my_datastore.db_key = "Larger Sword"
+    my_datastore.save()
+```
+
+Evennia's normal models don't need to explicitly save, since they are based on `SharedMemoryModel` rather than the raw django model. This is covered in the next section.  
+
+## Using the `SharedMemoryModel` parent
+
+Evennia doesn't base most of its models on the raw `django.db.models` but on a custom model `src.utils.idmapper.models.SharedMemoryModel`. There are two main reasons for this: 
+
+- on-object memory persistence
+- ease of updating fields without having to explicitly call `save()`
+
+To explain the first point, consider the following example using the default Django model parent: 
+
+```python 
+    shield = MyDataStore.objects.get(db_key="SmallShield")
+    shield.cracked = True # where cracked is not a database field
+```
+ 
+And then later:
+
+```python
+    shield = MyDataStore.objects.filter(db_key="SmallShield")
+    print shield.cracked
+```
+ 
+The outcome of that last print statement is undefined. It could randomly work but you may also get an `AttributeError` for not finding the `cracked` property. The reason is that `cracked` doesn't represent an actual field in the database. It was just added at run-time and thus Django don't care about it. When you retrieve your shield-match later there is no guarantee you will get back the *same instance* of the model where you defined `cracked`, even if you search for the same database object. 
+
+Evennia depends heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models uses `SharedMemoryModel`, which levies something called `idmapper`. This caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
+
+Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or knows that you will create new objects all the time yet rarely access them again (like for a log system), `idmapper` should not be used. 
+
+Another advantage of inheriting from `SharedMemoryModel` is that as long as you named your fields `db_*`, Evennia will automatically create field wrappers for them. This happens in the model's [Metaclass](http://en.wikibooks.org/wiki/Python_Programming/Metaclasses) so there is no speed penalty for this. The name of the wrapper will be the same name as the field, minus the `db_` prefix. So the `db_key` field will have a wrapper property named `key`. You can then do:
+
+```python
+    my_datastore.key = "Larger Sword"
+```
+
+and don't have to explicitly call `save()` afterwards. If you were to manually add the property or method `key` to your model, this will be used instead of the automatic wrapper.
+
+If you feel you need it, it is easy for you to make your models support `idmapper` and field-wrap functionality. You just have to have your model classes inherit from `src.utils.idmapper.models.SharedMemoryModel` instead of from the default `django.db.models.Model`:
+
+```python
+    from src.utils.idmapper.models import SharedMemoryModel
+    
+     class MyDataStore(SharedMemoryModel):
+         # the rest is the same as before ...
+         db_key = models.CharField(max_length=80, db_index=True)
+         db_category = models.CharField(max_length=80, null=True, blank=True)
+         db_text = models.TextField(null=True, blank=True)         
+```
 
 ## Searching for your models
 
@@ -92,7 +152,7 @@ To search your new custom database table you need to use its database *manager* 
      from game.gamesrc.myapp import MyDataStore
     
      # get all datastore objects exactly matching a given key
-     matches = MyDataStore.objects.filter(db_key="LargeSword") 
+     matches = MyDataStore.objects.filter(db_key="Larger Sword") 
      # get all datastore objects with a key containing "sword"
      # and having the category "weapons" (both ignoring upper/lower case)
      matches2 = MyDataStore.objects.filter(db_key__icontains="sword", 
@@ -102,28 +162,4 @@ To search your new custom database table you need to use its database *manager* 
         self.caller.msg(match.db_text)
 ```
 
-See the [Django query documentation](https://docs.djangoproject.com/en/1.5/topics/db/queries/) for a lot more information about querying the database.
-
-## Caveats with database models
-
-If you were to store any extra, non-field data on your model, be warned that this will most likely not remain next time you retrieve the model - even if you are loading the same database instance. Django can at any time throw away the old instance and load a new one. So if you do
-
-```python 
-    matches = MyDataStore.objects.filter(db_key="SmallShield")
-    shield = matches[# assuming anything was found
-    shield.cracked = True
-```
- 
-And then later do
-
-```python
-    matches = MyDataStore.objects.filter(db_key="SmallShield")
-    shield = matches[0](0]) # assuming anything was found
-    print shield.cracked
-```
- 
-you will find that you will get an `AttributeError` for not finding the "cracked" property. 
-
-Evennia depends heavily on on-model handlers and other memory-persistent features (especially for its typeclasses). So we work around this by caching our models in memory using something called *idmapper*. Using idmapper, the above example would work fine and you could retrieve your "cracked" property at any time (well, at least until you restarted the server). This is both more intuitive and more memory efficient per object. The drawback is that it uses more memory overall since we have to keep the reference in memory once we have loaded it from the database. For something like a very commonly updating log this is not suitable.  
-
-It is easy for your models to switch to supporting idmapper if you so desire. You just have to have your model classes inherit from `src.utils.idmapper.models.SharedMemoryModel` instead of from the default `django.db import models.Model`. 
+See the [Django query documentation](https://docs.djangoproject.com/en/1.5/topics/db/queries/) for a lot more information about querying the database. Also note that even if you use `SharedMemoryModel` as described in the previous section, you have to use the actual *field names* in the query, not the wrapper name (so `db_key` and not just `key`).

@@ -1,4 +1,4 @@
-[](Overview of the mechanism for reading build instructions from text files)
+[](Overview of the mechanism for reading build instructions from text files.)
 # Introduction to batch processors
 
 # Batch Processors - overview

@@ -1,4 +1,4 @@
-[](Some brief points to think about when starting to use the system)
+[](Some brief points to think about when starting to use the system.)
 Evennia allows for a lot of freedom when designing your game - but to code efficiently you still need to adopt some best practices as well as find a good place to start to learn. 
 
 Here are some pointers to get you going. 
@@ -11,7 +11,7 @@ If you find that `src/` *doesn't* support some functionality you need, make a [F
 
 ## Learn with `ev`
 
-Learn the [ev interface](evAPI). This is a great way to explore what Evennia has to offer. For example, start an interactive python shell, import `ev` and just look around. 
+Learn the [ev interface](ev-API). This is a great way to explore what Evennia has to offer. For example, start an interactive python shell, import `ev` and just look around. We *highly* recommend you install [ipython](http://ipython.org/). With that you can just import `ev` and then do `ev.<TAB>` to view and list all that's available.  
 
 You can complement your exploration by peeking at the sections of the much more detailed  [Developer Central](Developer Central). The [Tutorials](Tutorials) section also contains a growing collection of system- or implementation-specific help. 
 

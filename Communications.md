@@ -1,4 +1,4 @@
-[](How to code with Channels, Messages and other systems for sending info to others)
+[](How to code with Channels, Messages and other systems for sending info to others.)
 <wiki:toc max_depth="3" />
 
 Apart from moving around in the game world and talking, players might need other forms of communication. This is offered by Evennia's `Comm` system. Stock evennia implements a 'MUX-like' system of channels, but there is nothing stopping you from changing things to better suit your taste. 

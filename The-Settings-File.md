@@ -7,7 +7,7 @@ All the default settings for Evennia is found in [src/settings_default.py](https
 
 Do not modify `settings_default.py` directly; rather copy & paste the sections you want to your `game/settings.py` file and change them there. Also, do not copy over more than you need - this way you you can track exactly which changes you made. It also means that unchanged defaults can be transparently updated if we change things upstream. 
 
-Once you have changed settings you need to restart or `@reload` the server. If you changed things specific to the Portal (such as activating/deactivating certain protocols and their settings), you will need to perform a full shutdown before your changes come into play. See StartStopReload for more information.
+Once you have changed settings you need to restart or `@reload` the server. If you changed things specific to the Portal (such as activating/deactivating certain protocols and their settings), you will need to perform a full shutdown before your changes come into play. See [Start Stop Reload](Start Stop Reload) for more information.
 
 ## Caveats
 

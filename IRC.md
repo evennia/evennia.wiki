@@ -6,7 +6,7 @@
 
 ## Configuring IRC
 
-To configure IRC, you'll need to activate it in your settings file. You do this by copying the `IRC_ENABLED` flag from `evennia/src/config_defaults.py` into your `evennia/game/settings.py` and setting it to `True`.
+To configure IRC, you'll need to activate it in your settings file. You do this by copying the `IRC_ENABLED` flag from `evennia/src/settings_default.py` into your `evennia/game/settings.py` and setting it to `True`.
 
 Start Evennia and log in as a privileged user. You should now have a new command availabele: `@irc2chan`. This command is called like this:
 

@@ -1,4 +1,4 @@
-[](Description of the memory caching done under the hood (advanced) )
+[](Description of the memory caching done under the hood (advanced).)
 # the various caches used in Evennia
 
 # Caches

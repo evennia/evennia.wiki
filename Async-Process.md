@@ -1,4 +1,4 @@
-[](Using asynchronous techniques to avoid blocking the server (advanced))
+[](Using asynchronous techniques to avoid blocking the server (advanced).)
 <wiki:toc max_depth="3" />
 
 *This is considered an advanced topic.*

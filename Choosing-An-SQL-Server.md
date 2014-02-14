@@ -1,4 +1,4 @@
-[](Information about the various database systems which are supported)
+[](Information about the various database systems which are supported.)
 Since Evennia uses [Django](http://djangoproject.com), most of our notes are based off of what we know from the community and their documentation. While the information below may be useful, you can always find the most up-to-date and "correct" information at Django's [Notes about supported Databases](http://docs.djangoproject.com/en/dev/ref/databases/#ref-databases) page.
 
 ## SQLite3

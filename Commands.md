@@ -1,4 +1,4 @@
-[](Main technical description of commands and how they work)
+[](Main technical description of commands and how they work.)
 *Note: Parts of this page needs updating to the latest changes of the cmdhandler.*
 
 Commands are intimately linked to [Command Sets](Command Sets) and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 

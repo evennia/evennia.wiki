@@ -1,4 +1,4 @@
-[](Auto-generated list of default Evennia commands)
+[](Auto-generated list of default Evennia commands.)
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
@@ -10,96 +10,96 @@ commands work can be found in the [Command](Commands) documentation.
 
 ## A-Z
 
-- [@about](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-about-cmdabout) - @about - game engine info
-- [@alias](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-alias-cmdsetobjalias) - Adding permanent aliases
+- [@about](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-about-cmdabout) - show Evennia info
+- [@alias](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-alias-cmdsetobjalias) - adding permanent aliases for object
 - [@ban](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ban-cmdban) - ban a player from the server
-- [@batchcode](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-batchcode-cmdbatchcode) - Build from batch-code file
-- [@batchcommands](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-batchcommands-cmdbatchcommands) - Build from batch-command file
-- [@boot](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-boot-cmdboot) - @boot
-- [@cboot](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cboot-cmdcboot) - @cboot
-- [@ccreate](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ccreate-cmdchannelcreate) - @ccreate
-- [@cdesc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cdesc-cmdcdesc) - @cdesc - set channel description
-- [@cdestroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cdestroy-cmdcdestroy) - @cdestroy
-- [@cemit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cemit-cmdcemit) - @cemit - send a message to channel
-- [@channels](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-channels-cmdchannels) - @clist
-- [@charcreate](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-charcreate-cmdcharcreate) - Create a character
-- [@clock](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-clock-cmdclock) - @clock - changes channel access restrictions
-- [@cmdsets](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cmdsets-cmdlistcmdsets) - list command sets on an object
-- [@color](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-color-cmdcolortest) - testing colors
-- [@copy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-copy-cmdcopy) - @copy - copy objects
-- [@cpattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cpattr-cmdcpattr) - @cpattr - copy attributes
-- [@create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate) - @create - create new objects
-- [@cwho](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho) - @cwho
-- [@delplayer](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delplayer-cmddelplayer) - delplayer - delete player from server
-- [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - @desc - describe an object or room
-- [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - @destroy - remove objects from the game
-- [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - @dig - build and connect new rooms to the current one
-- [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - @emit
-- [@encoding](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-encoding-cmdencoding) - encoding - set a custom text encoding
-- [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - examine - detailed info on objects
-- [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - find objects
-- [@help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp) - @help - edit the help database
-- [@home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdsethome) - @home - control an object's home location
-- [@ic](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic) - Switch control to an object
-- [@imc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imc2chan-cmdimc2chan) - imc2chan - link an evennia channel to imc2
-- [@imcinfo](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imcinfo-cmdimcinfo) - imcinfo - package of imc info commands
-- [@irc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan) - @irc2chan - link evennia channel to an IRC channel
-- [@link](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink) - @link - connect objects
-- [@lock](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-lock-cmdlock) - lock - assign a lock definition to an object
-- [@mvattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-mvattr-cmdmvattr) - @mvattr - move attributes
-- [@name](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-name-cmdname) - cname - change the name and/or aliases of an object
-- [@objects](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-objects-cmdobjects) - @objects - Give a summary of object types in database
-- [@ooc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ooc-cmdooc) - go ooc
-- [@open](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-open-cmdopen) - @open - create new exit
-- [@password](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-password-cmdpassword) - @password - set your password
-- [@perm](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-perm-cmdperm) - @perm - set permissions
-- [@py](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-py-cmdpy) - Execute a snippet of python code
-- [@quell](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quell-cmdquell) - Quelling permissions
-- [@quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdquit) - quit
-- [@reload](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reload-cmdreload) - Reload the system
-- [@reset](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reset-cmdreset) - Reset and reboot the system
-- [@rss2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-rss2chan-cmdrss2chan) - @rss2chan - link evennia channel to an RSS feed
-- [@script](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-script-cmdscript) - attach scripts
-- [@scripts](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-scripts-cmdscripts) - Operate and list global scripts, list all scrips.
-- [@server](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-server-cmdserverload) - server load and memory statistics
-- [@service](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-service-cmdservice) - @service - manage services
-- [@sessions](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sessions-cmdsessions) - check connected session(s)
-- [@set](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-set-cmdsetattribute) - @set - set attributes
-- [@shutdown](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown) - @shutdown
-- [@tag](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tag-cmdtag) - handles tagging
+- [@batchcode](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-batchcode-cmdbatchcode) - build from batch-code file
+- [@batchcommands](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-batchcommands-cmdbatchcommands) - build from batch-command file
+- [@boot](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-boot-cmdboot) - kick a player from the server.
+- [@cboot](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cboot-cmdcboot) - kick a player from a channel you control
+- [@ccreate](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ccreate-cmdchannelcreate) - create a new channel
+- [@cdesc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cdesc-cmdcdesc) - describe a channel you control
+- [@cdestroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cdestroy-cmdcdestroy) - destroy a channel you created
+- [@cemit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cemit-cmdcemit) - send an admin message to a channel you control
+- [@channels](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-channels-cmdchannels) - list all channels available to you
+- [@charcreate](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-charcreate-cmdcharcreate) - create a new character
+- [@clock](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-clock-cmdclock) - change channel locks of a channel you control
+- [@cmdsets](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cmdsets-cmdlistcmdsets) - list command sets defined on an object
+- [@color](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-color-cmdcolortest) - testing which colors your client support
+- [@copy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-copy-cmdcopy) - copy an object and its properties
+- [@cpattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cpattr-cmdcpattr) - copy attributes between objects
+- [@create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdcreate) - create new objects
+- [@cwho](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-cwho-cmdcwho) - show who is listening to a channel
+- [@delplayer](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delplayer-cmddelplayer) - delete a player from the server
+- [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - describe an object
+- [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - permanently delete objects
+- [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - build new rooms and connect them to the current location
+- [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
+- [@encoding](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-encoding-cmdencoding) - set which text encoding to use
+- [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - get detailed information about an object
+- [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - search the database for objects
+- [@help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp) - edit the help database
+- [@home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdsethome) - set an object's home location
+- [@ic](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic) - control an object you have permission to puppet
+- [@imc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imc2chan-cmdimc2chan) - link an evennia channel to an external IMC2 channel
+- [@imcinfo](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imcinfo-cmdimcinfo) - get various IMC2 information
+- [@irc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan) - link an evennia channel to an external IRC channel
+- [@link](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink) - link existing rooms together with exits
+- [@lock](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-lock-cmdlock) - assign a lock definition to an object
+- [@mvattr](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-mvattr-cmdmvattr) - move attributes between objects
+- [@name](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-name-cmdname) - change the name and/or aliases of an object
+- [@objects](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-objects-cmdobjects) - statistics on objects in the database
+- [@ooc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ooc-cmdooc) - stop puppeting and go ooc
+- [@open](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-open-cmdopen) - open a new exit from the current room
+- [@password](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-password-cmdpassword) - change your password
+- [@perm](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-perm-cmdperm) - set the permissions of a player/object
+- [@py](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-py-cmdpy) - execute a snippet of python code
+- [@quell](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quell-cmdquell) - use character's permissions instead of player's
+- [@quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdquit) - quit the game
+- [@reload](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reload-cmdreload) - reload the server
+- [@reset](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-reset-cmdreset) - reset and reboot the server
+- [@rss2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-rss2chan-cmdrss2chan) - link an evennia channel to an external RSS feed
+- [@script](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-script-cmdscript) - attach a script to an object
+- [@scripts](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-scripts-cmdscripts) - list and manage all running scripts
+- [@server](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-server-cmdserverload) - show server load and memory statistics
+- [@service](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-service-cmdservice) - manage system services
+- [@sessions](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sessions-cmdsessions) - check your connected session(s)
+- [@set](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-set-cmdsetattribute) - set attribute on an object or player
+- [@shutdown](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown) - stop the server completely
+- [@tag](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tag-cmdtag) - handles the tags of an object
 - [@tel](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tel-cmdteleport) - teleport object to another location
-- [@time](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-time-cmdtime) - @time
-- [@tunnel](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tunnel-cmdtunnel) - dig in often-used directions
-- [@typeclass](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-typeclass-cmdtypeclass) - @typeclass - set object typeclass
-- [@unban](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-unban-cmdunban) - remove a ban
-- [@unlink](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-unlink-cmdunlink) - @unlink - unconnect objects
-- [@userpassword](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-userpassword-cmdnewpassword) - @userpassword
-- [@wall](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wall-cmdwall) - @wall
-- [@wipe](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wipe-cmdwipe) - @wipe - clears attributes
-- [__unloggedin_look_command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki---unloggedin-look-command-cmdunconnectedlook) - This is an unconnected version of the look command for simplicity.
-- [access](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-access-cmdaccess) - access - show access groups
-- [addcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-addcom-cmdaddcom) - addcom - subscribe to a channel with optional alias
-- [allcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-allcom-cmdallcom) - allcom - operate on all channels
+- [@time](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-time-cmdtime) - show server time statistics
+- [@tunnel](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tunnel-cmdtunnel) - create new rooms in cardinal directions only
+- [@typeclass](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-typeclass-cmdtypeclass) - set or change an object's typeclass
+- [@unban](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-unban-cmdunban) - remove a ban from a player
+- [@unlink](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-unlink-cmdunlink) - remove exit-connections between rooms
+- [@userpassword](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-userpassword-cmdnewpassword) - change the password of a player
+- [@wall](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wall-cmdwall) - make an announcement to all
+- [@wipe](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-wipe-cmdwipe) - clear all attributes from an object
+- [__unloggedin_look_command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki---unloggedin-look-command-cmdunconnectedlook) - look when in unlogged-in state
+- [access](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-access-cmdaccess) - show your current game access
+- [addcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-addcom-cmdaddcom) - add a channel alias and/or subscribe to a channel
+- [allcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-allcom-cmdallcom) - perform admin operations on all channels
 - [command](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-command-objmanipcommand) - This is a parent class for some of the defining objmanip commands
-- [connect](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-connect-cmdunconnectedconnect) - Connect to the game.
-- [create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdunconnectedcreate) - Create a new account.
-- [delcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delcom-cmddelcom) - delcom - unsubscribe from channel or remove channel alias
-- [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop
-- [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - get
-- [give](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive) - give away things
-- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - The main help command
-- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - This is an unconnected version of the help command,
-- [home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome) - home
-- [imctell](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imctell-cmdimctell) - imctell - send a page to a remote IMC player
-- [inventory](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory) - inventory
-- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook) - ooc look
-- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look
-- [nick](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick) - Define a personal alias/nick
-- [page](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage) - page - send private message
-- [pose](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose) - pose - strike a pose
-- [quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit) - We maintain a different version of the quit command
-- [say](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-say-cmdsay) - say
-- [who](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho) - who
+- [connect](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-connect-cmdunconnectedconnect) - connect to the game
+- [create](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-create-cmdunconnectedcreate) - create a new player account
+- [delcom](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-delcom-cmddelcom) - remove a channel alias and/or unsubscribe from channel
+- [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop something
+- [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - pick up something
+- [give](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive) - give away something to someone
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - get help when in unconnected-in state
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - view help or a list of topics
+- [home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome) - move to your character's home location
+- [imctell](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imctell-cmdimctell) - send a page to a remote IMC player
+- [inventory](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory) - view inventory
+- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look at location or object
+- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook) - look while out-of-character
+- [nick](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick) - define a personal alias/nick
+- [page](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage) - send a private message to another player
+- [pose](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose) - strike a pose
+- [quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit) - quit when in unlogged-in state
+- [say](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-say-cmdsay) - speak as your character
+- [who](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho) - list who is currently online
 
 
 ## Command details
@@ -169,7 +169,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @boot
+    kick a player from the server.
 
     Usage
       @boot[/switches] <player obj> [: reason]
@@ -195,7 +195,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    delplayer - delete player from server
+    delete a player from the server
 
     Usage:
       @delplayer[/switch] <name> [: reason]
@@ -221,7 +221,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @emit
+    admin command for emitting message to multiple objects
 
     Usage:
       @emit[/switches] [<obj>, <obj>, ... =] <message>
@@ -253,7 +253,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @perm - set permissions
+    set the permissions of a player/object
 
     Usage:
       @perm[/switch] <object> [= <permission>[,<permission>,...]]
@@ -280,7 +280,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    remove a ban
+    remove a ban from a player
 
     Usage:
       @unban <banid>
@@ -304,7 +304,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @userpassword
+    change the password of a player
 
     Usage:
       @userpassword <user obj> = <new password>
@@ -325,7 +325,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @wall
+    make an announcement to all
 
     Usage:
       @wall <message>
@@ -350,7 +350,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Build from batch-code file
+    build from batch-code file
 
     Usage:
      @batchcode[/interactive] <python path to file>
@@ -380,7 +380,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Build from batch-command file
+    build from batch-command file
 
     Usage:
      @batchcommands[/interactive] <python.path.to.file>
@@ -410,7 +410,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Adding permanent aliases
+    adding permanent aliases for object
 
     Usage:
       @alias <obj> [= [alias[,alias,alias,...]]]
@@ -436,7 +436,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    list command sets on an object
+    list command sets defined on an object
 
     Usage:
       @cmdsets [obj]
@@ -458,7 +458,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @copy - copy objects
+    copy an object and its properties
 
     Usage:
       @copy[/reset] <original obj> [= new_name][;alias;alias..][:new_location] [,new_name2 ...]
@@ -485,7 +485,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @cpattr - copy attributes
+    copy attributes between objects
 
     Usage:
       @cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
@@ -519,7 +519,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @create - create new objects
+    create new objects
 
     Usage:
       @create[/drop] objname[;alias;alias...][:typeclass], objname...
@@ -553,7 +553,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @desc - describe an object or room
+    describe an object
 
     Usage:
       @desc [<obj> =] >description>
@@ -576,7 +576,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @destroy - remove objects from the game
+    permanently delete objects
 
     Usage:
        @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
@@ -605,7 +605,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @dig - build and connect new rooms to the current one
+    build new rooms and connect them to the current location
 
     Usage:
       @dig[/switches] roomname[;alias;alias...][:typeclass]
@@ -640,7 +640,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    examine - detailed info on objects
+    get detailed information about an object
 
     Usage:
       examine [<object>[/attrname]]
@@ -669,7 +669,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    find objects
+    search the database for objects
 
     Usage:
       @find[/switches] <name or dbref or *player> [= dbrefmin[-dbrefmax]]
@@ -699,7 +699,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @home - control an object's home location
+    set an object's home location
 
     Usage:
       @home <obj> [= home_location]
@@ -725,7 +725,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @link - connect objects
+    link existing rooms together with exits
 
     Usage:
       @link[/switches] <object> = <target>
@@ -757,7 +757,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    lock - assign a lock definition to an object
+    assign a lock definition to an object
 
     Usage:
       @lock <object>[ = <lockstring>]
@@ -800,7 +800,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @mvattr - move attributes
+    move attributes between objects
 
     Usage:
       @mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
@@ -828,7 +828,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    cname - change the name and/or aliases of an object
+    change the name and/or aliases of an object
 
     Usage:
       @name obj = name;alias1;alias2
@@ -849,7 +849,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @open - create new exit
+    open a new exit from the current room
 
     Usage:
       @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
@@ -874,7 +874,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    attach scripts
+    attach a script to an object
 
     Usage:
       @script[/switch] <obj> [= <script.path or scriptkey>]
@@ -905,7 +905,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @set - set attributes
+    set attribute on an object or player
 
     Usage:
       @set <obj>/<attr> = <value>
@@ -944,7 +944,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    handles tagging
+    handles the tags of an object
 
     Usage:
       @tag[/del] <obj> [= <tag>[:<category>]]
@@ -1013,7 +1013,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    dig in often-used directions
+    create new rooms in cardinal directions only
 
     Usage:
       @tunnel[/switch] <direction> [= roomname[;alias;alias;...][:typeclass]]
@@ -1051,7 +1051,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @typeclass - set object typeclass
+    set or change an object's typeclass
 
     Usage:
       @typclass[/switch] <object> [= <typeclass.path>]
@@ -1093,7 +1093,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @unlink - unconnect objects
+    remove exit-connections between rooms
 
     Usage:
       @unlink <Object>
@@ -1115,7 +1115,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @wipe - clears attributes
+    clear all attributes from an object
 
     Usage:
       @wipe <object>[/attribute[/attribute...]]
@@ -1176,7 +1176,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @cboot
+    kick a player from a channel you control
 
     Usage:
        @cboot[/quiet] <channel> = <player> [:reason]
@@ -1200,8 +1200,8 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @ccreate
-    channelcreate
+    create a new channel
+
     Usage:
      @ccreate <new channel>[;alias;alias...] = description
 
@@ -1221,7 +1221,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @cdesc - set channel description
+    describe a channel you control
 
     Usage:
       @cdesc <channel> = <description>
@@ -1243,7 +1243,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @cdestroy
+    destroy a channel you created
 
     Usage:
       @cdestroy <channel>
@@ -1264,7 +1264,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @cemit - send a message to channel
+    send an admin message to a channel you control
 
     Usage:
       @cemit[/switches] <channel> = <message>
@@ -1292,7 +1292,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @clist
+    list all channels available to you
 
     Usage:
       @channels
@@ -1317,7 +1317,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @clock - changes channel access restrictions
+    change channel locks of a channel you control
 
     Usage:
       @clock <channel> [= <lockstring>]
@@ -1339,7 +1339,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @cwho
+    show who is listening to a channel
 
     Usage:
       @cwho <channel>
@@ -1360,7 +1360,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    imc2chan - link an evennia channel to imc2
+    link an evennia channel to an external IMC2 channel
 
     Usage:
       @imc2chan[/switches] <evennia_channel> = <imc2_channel>
@@ -1392,7 +1392,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    imcinfo - package of imc info commands
+    get various IMC2 information
 
     Usage:
       @imcinfo[/switches]
@@ -1422,7 +1422,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @irc2chan - link evennia channel to an IRC channel
+    link an evennia channel to an external IRC channel
 
     Usage:
       @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
@@ -1457,7 +1457,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @rss2chan - link evennia channel to an RSS feed
+    link an evennia channel to an external RSS feed
 
     Usage:
       @rss2chan[/switches] <evennia_channel> = <rss_url>
@@ -1493,7 +1493,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    addcom - subscribe to a channel with optional alias
+    add a channel alias and/or subscribe to a channel
 
     Usage:
        addcom [alias=] <channel>
@@ -1517,7 +1517,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    allcom - operate on all channels
+    perform admin operations on all channels
 
     Usage:
       allcom [on | off | who | destroy]
@@ -1542,7 +1542,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    delcom - unsubscribe from channel or remove channel alias
+    remove a channel alias and/or unsubscribe from channel
 
     Usage:
        delcom <alias or channel>
@@ -1565,7 +1565,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    imctell - send a page to a remote IMC player
+    send a page to a remote IMC player
 
     Usage:
       imctell User@MUD = <msg>
@@ -1588,7 +1588,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    page - send private message
+    send a private message to another player
 
     Usage:
       page[/switches] [<player>,<player>,... = <message>]
@@ -1620,7 +1620,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    access - show access groups
+    show your current game access
 
     Usage:
       access
@@ -1642,7 +1642,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    drop
+    drop something
 
     Usage:
       drop <obj>
@@ -1664,7 +1664,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    get
+    pick up something
 
     Usage:
       get <obj>
@@ -1686,7 +1686,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    give away things
+    give away something to someone
 
     Usage:
       give <inventory obj> = <target>
@@ -1708,7 +1708,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    home
+    move to your character's home location
 
     Usage:
       home
@@ -1729,7 +1729,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    inventory
+    view inventory
 
     Usage:
       inventory
@@ -1751,7 +1751,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    look
+    look at location or object
 
     Usage:
       look
@@ -1774,7 +1774,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Define a personal alias/nick
+    define a personal alias/nick
 
     Usage:
       nick[/switches] <nickname> = [<string>]
@@ -1817,7 +1817,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    pose - strike a pose
+    strike a pose
 
     Usage:
       pose <pose text>
@@ -1845,7 +1845,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    say
+    speak as your character
 
     Usage:
       say <message>
@@ -1870,7 +1870,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @help - edit the help database
+    edit the help database
 
     Usage:
       @help[/switches] <topic>[,category[,locks]] = <text>
@@ -1908,7 +1908,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    The main help command
+    view help or a list of topics
 
     Usage:
       help <topic or command>
@@ -1936,7 +1936,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Create a character
+    create a new character
 
     Usage:
       @charcreate <charname> [= desc]
@@ -1960,7 +1960,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    testing colors
+    testing which colors your client support
 
     Usage:
       @color ansi|xterm256
@@ -1985,7 +1985,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    encoding - set a custom text encoding
+    set which text encoding to use
 
     Usage:
       @encoding/switches [<encoding>]
@@ -2019,7 +2019,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Switch control to an object
+    control an object you have permission to puppet
 
     Usage:
       @ic <character>
@@ -2048,7 +2048,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    go ooc
+    stop puppeting and go ooc
 
     Usage:
       @ooc
@@ -2071,7 +2071,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @password - set your password
+    change your password
 
     Usage:
       @password <old password> = <new password>
@@ -2092,7 +2092,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Quelling permissions
+    use character's permissions instead of player's
 
     Usage:
       quell
@@ -2120,7 +2120,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    quit
+    quit the game
 
     Usage:
       @quit
@@ -2145,7 +2145,7 @@ Belongs to the [cmdset](Command Sets) DefaultSession ([SessionCmdSet](https://gi
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    check connected session(s)
+    check your connected session(s)
 
     Usage:
       @sessions
@@ -2166,7 +2166,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    ooc look
+    look while out-of-character
 
     Usage:
       look
@@ -2187,7 +2187,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    who
+    list who is currently online
 
     Usage:
       who
@@ -2214,7 +2214,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @about - game engine info
+    show Evennia info
 
     Usage:
       @about
@@ -2235,7 +2235,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @objects - Give a summary of object types in database
+    statistics on objects in the database
 
     Usage:
       @objects [<nr>]
@@ -2258,7 +2258,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Execute a snippet of python code
+    execute a snippet of python code
 
     Usage:
       @py <cmd>
@@ -2296,7 +2296,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Reload the system
+    reload the server
 
     Usage:
       @reload [reason]
@@ -2319,7 +2319,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Reset and reboot the system
+    reset and reboot the server
 
     Usage:
       @reset
@@ -2343,7 +2343,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Operate and list global scripts, list all scrips.
+    list and manage all running scripts
 
     Usage:
       @scripts[/switches] [#dbref, key, script.path or <obj>]
@@ -2376,7 +2376,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    server load and memory statistics
+    show server load and memory statistics
 
     Usage:
        @serverload
@@ -2415,7 +2415,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @service - manage services
+    manage system services
 
     Usage:
       @service[/switch] <service>
@@ -2446,7 +2446,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @shutdown
+    stop the server completely
 
     Usage:
       @shutdown [announcement]
@@ -2467,12 +2467,13 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    @time
+    show server time statistics
 
     Usage:
       @time
 
-    Server time statistics.
+    List Server time statistics such as uptime
+    and the current time stamp.
 ```
 [open source (system.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/system.py)
 
@@ -2493,6 +2494,11 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 - `__doc__` string ([auto-help](Help System)):
 
 ```
+    look when in unlogged-in state
+
+    Usage:
+      look
+
     This is an unconnected version of the look command for simplicity.
 
     This is called by the server and kicks everything in gear.
@@ -2512,7 +2518,7 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Connect to the game.
+    connect to the game
 
     Usage (at login screen):
       connect playername password
@@ -2536,7 +2542,7 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 - `__doc__` string ([auto-help](Help System)):
 
 ```
-    Create a new account.
+    create a new player account
 
     Usage (at login screen):
       create <playername> <password>
@@ -2560,6 +2566,11 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 - `__doc__` string ([auto-help](Help System)):
 
 ```
+    get help when in unconnected-in state
+
+    Usage:
+      help
+
     This is an unconnected version of the help command,
     for simplicity. It shows a pane of info.
 ```
@@ -2577,6 +2588,11 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 - `__doc__` string ([auto-help](Help System)):
 
 ```
+    quit when in unlogged-in state
+
+    Usage:
+      quit
+
     We maintain a different version of the quit command
     here for unconnected players for the sake of simplicity. The logged in
     version is a bit more complicated.

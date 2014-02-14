@@ -1,7 +1,9 @@
 [](Tutorial describing the very first steps for setting everything up before you can start to code.)
-This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. It also walks through you making your first few tweaks.
+This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. You should only need to do these steps once. It also walks through you making your first few tweaks.
 
-Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions.
+Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions. It might be a good idea to eye through the brief [Coding Introduction](Coding Introduction) too (especially the recommendations in the section about the `ev` interface will help you here and in the future). 
+
+To follow this tutorial you need to know the basics of operating your computer's terminal/command line. You also need to have a text editor to edit and create source text files. There are plenty of online tutorials on how to use the terminal and plenty of good free text editors. We will assume these things are already familiar to you henceforth. 
 
 <wiki:toc max_depth="3" />
 
@@ -16,9 +18,9 @@ Note that when you are told to modify your settings, you modify `game/settings.p
 Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Evennia away from its default to the place where you will make your changes. 
 
 1. Go to `game/gamesrc/objects/examples/`
-1. *Copy* the files `character.py`, `room.py`, `exit.py` and `player.py` up one level to `game/gamesrc/objects/`. You can rename them to whatever you want, but for now we assume you don't.
+1. *Copy* one or more of the files `character.py`, `room.py`, `exit.py` and `player.py` up one level to `game/gamesrc/objects/`. You can rename them to whatever you want, but for now we assume you don't. Note that you should only copy what you know you want to change -- if you don't plan to change Exits and Players, leave those templates behind (you can always copy them later). 
 1. Open the files you copied and familiarize yourself with them. They each contain a Typeclass inheriting from the respective default original (so they will behave like the defaults until you overload them).
-1. Modify your settings file by adding
+1. Modify your settings file for those files you copied by adding one or all of the following:
 
     ```python
         BASE_CHARACTER_TYPECLASS = "game.gamesrc.objects.character.Character"
@@ -33,18 +35,16 @@ New objects will now be created based on these new modules (you shouldn't see an
 
 You normally don't need to change the `Object` default, this is the root for all in-game objects (including Characters, Rooms and Exits), but if you do, re-point using `BASE_OBJECT_TYPECLASS`. Note that if you want for example your own Rooms to inherit from your own custom base `Object`, you have to change the Room's class parent yourself (Evennia can't know how you want to do it).
 
-If you know that you **won't** want to change some of those default typeclasses in your game (many don't need to change Exits, for example), **skip** copying them. That way you know exactly what parts are default Evennia and which are your own modifications. 
-
 If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [Scripts](Scripts). You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder). 
 
 ### Prepare for modifying default commands
 
-If you want to modify the default [command set](Commands), you must first re-point Evennia to use your new custom one. 
+If you want to modify the default [command set](Command Sets), you must first re-point Evennia to use your new custom one. 
 
 1. Go to `game/gamesrc/commands/examples/`.
 1. *Copy* `cmdset.py` up one level, to `game/gamesrc/commands`. You can rename it to anything you like but for now we assume you don't.
-1. Open the file you copied and look at it. `cmdset.py` contains three cmdsets inheriting from the default ones (so you will keep using the defaults until you change things).
-1. Modify your settings file by adding
+1. Open the file you copied and look at it. `cmdset.py` contains three cmdsets inheriting from the default ones.
+1. Modify your settings file by re-pointing the sets you know you may want to change: 
 
     ```python
         CMDSET_UNLOGGEDIN = "game.gamesrc.commands.cmdset.UnloggedinCmdSet"
@@ -90,9 +90,11 @@ Below are some first things to try with your new custom modules. You can test th
 
 We will add some simple rpg attributes to our default Character. In the next section we will follow up with a new command to view those attributes.
 
-1. Edit `game/gamesrc/objects/character.py` and add to the end:
+1. Edit `game/gamesrc/objects/character.py` and add to the empty `Character` class:
    
     ```python
+    class Character(DefaultCharacter)
+        # [...]
         def at_object_creation(self):
             """
             Called only at initial creation. This is a rather silly
@@ -111,25 +113,25 @@ We will add some simple rpg attributes to our default Character. In the next sec
 
 1. [Reload](Start Stop Reload) the server.
 
-Note that the new [Attributes](Attributes) will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)` since you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
+Note that the new [Attributes](Attributes) will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)`. This is because you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
 
-To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). From this character you should be able to use `@py self.get_abilities()` and get your abilities back.
+To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). From this character you should be able to use `@py self.get_abilities()` and get your abilities displayed back to you.
 
-Alternatively you can add the needed Attributes on your existing Character object using either the `@set` command (as Builder): 
+Alternatively you can add the needed Attributes on your existing Character object using the `@set` command (as Builder): 
  
     @set self/strength = 2
 
-And so on. Or directly in Python code using `@py` (as superuser/Immortal):
+and so on. Or directly in Python code using `@py` (as superuser/Immortal):
 
     @py self.db.strength = 2
 
-The values should now be returned by `get_abilities()`.
+The values should now be returned by `@py self.get_abilities()`.
 
 See the [Object Typeclass tutorial] for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
 ## Add a new default command
 
-Let's add a new [command](Commands) to list the abilities we added in the previous section. 
+The `@py` command is only available to privileged users. Let's add a new [command](Commands) to list the abilities we added in the previous section. 
 
 1. Go to `game/gamesrc/commands/examples`.
 1. Copy `command.py` up one level, to `game/gamesrc/commands/`. You can rename it whatever you like, but for now we assume you don't.
@@ -161,7 +163,7 @@ Let's add a new [command](Commands) to list the abilities we added in the previo
                  self.caller.msg(string)
     ```
  
-Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one earlier).
+Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one from `game/gamesrc/commands/examples` earlier, if not do it now).
 
 1. To the imports at the top of `cmdset.py`, add
 
@@ -169,7 +171,7 @@ Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one ear
         from game.gamesrc.commands.command import CmdAbilities
     ```
    
-1. To the `CharacterCmdSet` class, add the following near the bottom (it says where):
+1. In the `CharacterCmdSet` class, add the following near the bottom (it says where):
 
     ```python   
         self.add(CmdAbilities())
@@ -195,9 +197,9 @@ Let's test to make a new type of object. This example is an object that returns 
             "An object speaking when someone looks at it"
             def at_object_creation(self):
                 "Called when object is first created"
-                self.db.wise_texts = ["I see you too!",
-                                      "I see all things you do.",
-                                      "The world is like a box of chocolate."]
+                self.db.wise_texts = ["Stones have feelings too.",
+                                      "To live like a stone is to not have lived at all.",
+                                      "The world is like a rock of chocolate."]
             def return_appearance(self, looker):
                 "Called by the look command"
                 string = super(WiseObject, self).return_appearance(looker)
@@ -206,9 +208,10 @@ Let's test to make a new type of object. This example is an object that returns 
                 return string + wisewords
     ```
        
-1. Check your code for bugs.
-1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass, check your code for bugs and that you give the correct path.
-1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
+1. Check your code for bugs. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload).
+1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass (it will tell you which paths it searched), re-check your code for bugs and that you gave the correct path. The `@create` command starts looking for Typeclasses in `game/gamesrc/objects/`. 
+1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message of stony wisdom. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
 
 ## Where to go from here?
-There are more [Tutorials]], including one for building a [[whole little MUSH-like game](Tutorial for basic MUSH like game). You will be reasonably well prepared for that one after having finished this. A good idea is to get onto the IRC chat and/or mailing list to get in touch with the community and other developers. 
+
+There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial for basic MUSH like game) - that is instructive also if you have no interest in MUSHes per se. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 

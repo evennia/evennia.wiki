@@ -1,7 +1,7 @@
 [](Overview of all tutorial-type documentation.)
 This is a summary of Evennia documentation available on a step-by-step or tutorial-like format. Before continuing (and especially before you start to code or build) it's strongly recommended that you read the [Evennia coding introduction](Coding Introduction) as well as the [Planning your own game](Game Planning) pages. 
 
-The main resource for coders is the [Developer Central](Developer Central) - refer to that if a tutorial mentions to a feature you are not familiar with.
+The main resource for coders is the [Developer Central](Developer Central) - refer to that if a tutorial mentions a feature you are not familiar with.
 
 ## Building
 
@@ -31,9 +31,9 @@ These tutorials represent more worked examples.
 These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who knows to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
 
 - [Different message when trying a non-existent exit](Default Exit Errors)
+- [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
 - [Hints: Implementing cooldowns for commands](Command Cooldown)
 - [Hints: Designing commands that take time to finish](Command Duration)
-- [Hints: Ticker Scripts](Ticker Scripts)

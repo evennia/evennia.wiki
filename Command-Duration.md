@@ -1,4 +1,4 @@
-[](A tutorial for creating commands that take time to complete (advanced) )
+[](A tutorial for creating commands that take time to complete (advanced). )
 *Note: This is an advanced tutorial, don't try it until you well understand how [Commands](Commands) work.*
 
 <wiki:toc max_depth="3" />

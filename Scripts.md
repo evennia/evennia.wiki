@@ -15,7 +15,7 @@ The most obvious use of Scripts may be to use them as *timers* or *Events*. Cons
 
 Scripts may act as changeable *States*. Consider for example creating a 'dark' room. It has two scripts assigned on it - one `DarkState` script, and one `BrightState` script. When characters enter the dark room, it assigns a custom [Command Set](Command Sets) to them. This command set defines the parameters of the state they describe. In this case it limits their actions because of the darkness. After the characters have stumbled around for a while, someone brings up a torch. As a light source is now in the room, `DarkState` reacts to this by shutting down itself and handing over control to the `BrightState` script that restores normal commands. Finally, when the character with the torch leaves the room, the `BrightState` script detects this and obediently hands control back to the `DarkState`, leaving the remaining poor characters in darkness once again. 
 
-By combining state-changes with timers one can make a room look different during nighttime than it does during the day. Weather and seasons might come and go. But one can also achieve more complex things such as state-AI systems that make mobs move around and possibly pursue characters between rooms.
+By combining state-changes with timers one can make a room look different during nighttime than it does during the day. Weather and seasons might come and go. But one can also achieve more complex things such as state-AI systems that make mobs move around and possibly pursue characters between rooms (for controlling large amounts of objects you might want to implement the Script as a *ticker* for efficiency. See the [Ticker Scripts](Ticker Scripts) tutorial for how to do this). 
 
 Scripts are also excellent places to store game data in an OOC way. A group of objects may share data by use of a Script object they all hold references to. 
 
@@ -50,7 +50,8 @@ A script does not have to be connected to an in-game object. Such scripts are ca
 ```python
      # adding a global script
      from ev import create_script
-     create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", key="economy", obj=None)
+     create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", 
+                    key="economy", obj=None)
 ```
 
 Assuming the Script `game.gamesrc.scripts.globals.MyGlobalEconomy` exists, this will create and start it as a global script.
@@ -84,15 +85,21 @@ Running methods (usually called automatically by the engine, but possible to als
 
 - `start()` - this will start the script. This is called automatically whenever you add a new script to a handler. `at_start()` will be called.
 - `stop()` - this will stop the script and delete it. Removing a script from a handler will stop it automatically. `at_stop()` will be called.
-- `pause()` - this pauses a running script, rendering it inactive, but not deleting it. All properties are saved and timers can be resumed. This is called automatically when the server reloads. No hooks are called - as far as the script knows, it never stopped - this is a suspension of the script, not a change of state.
-- `unpause()` - resumes a previously paused script. The at_start() hook will be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server unpauses all paused scripts after a server reload.
+- `pause()` - this pauses a running script, rendering it inactive, but not deleting it. All properties are saved and timers can be resumed. This is called automatically when the server reloads and will *not* lead to the *at_stop()* hook being called. This is a suspension of the script, not a change of state.
+- `unpause()` - resumes a previously paused script. The `at_start()` hook *will* be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server automatically un-pauses all paused scripts after a server reload.
 - `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`.
 
-## Example script
+## Defining new Scripts
+
+There are two ways to create a new Script type:
+
+1. Creating a Script instance using `ev.create_script()`. This function takes all the important script parameters (`interval`, `locks`, `start_delay` etc) as keyword arguments. It will return a newly instanced (and started) script object. If you set the keyword `persistent=True`, the returned Script will survive a reload too. 
+1. Define a new Script [Typeclass](Typeclasses). This you do in a file in `game/gamesrc/scripts` (copy the script template from the `examples/` folder so you have something to start from). Below is an example Script Typeclass.
 
 ```python
     import random
     from ev import Script
+
     class Weather(Script): 
         "Displays weather info. Meant to be attached to a room."
         def at_script_creation(self):
@@ -121,14 +128,24 @@ To activate it, just add it to the script handler (`scripts`) on an [Room](Objec
 
     myroom.scripts.add(weather.Weather)
 
-In code you can also use the create function directly
-if you know how to locate the room you want:
+Once you have the typeclass written you can feed your Typeclass to the `create_script` function directly: 
 
 ```python
     from ev import create_script
     create_script('game.gamesrc.scripts.weather.Weather', obj=myroom)
 ```
 
-Or, from in-game, use the `@script` command:
+Note that if you were to give a keyword argument to `create_script`, that would override the default value in your Typeclass. So for example:
+
+```python
+    create_script('game.gamesrc.scripts.weather.Weather', obj=myroom, 
+                   permanent=False, interval=10*60)
+```
+
+This particular instance of the Weather Script would run with a 10 minute interval. It would also not survive a server reload. 
+
+From in-game you can use the `@script` command as usual to get to your Typeclass:
 
      @script here = weather.Weather 
+
+You can conveniently view and kill running Scripts by using the `@scripts` command in-game.

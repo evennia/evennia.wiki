@@ -1,4 +1,4 @@
-[](First configuration and steps for changing commands)
+[](First configuration and steps for changing commands.)
 This is a quick first-time tutorial expanding on the [Commands](Commands) documentation. 
 
 Let's assume you have just downloaded Evennia and want to try to add a new command. This is the fastest way to do it. 
