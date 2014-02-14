@@ -19,7 +19,7 @@ Once you have changed settings you need to restart or ``@reload`` the
 server. If you changed things specific to the Portal (such as
 activating/deactivating certain protocols and their settings), you will
 need to perform a full shutdown before your changes come into play. See
-StartStopReload for more information.
+`Start Stop Reload`_ for more information.
 
 Caveats
 -------
@@ -33,3 +33,4 @@ something you need to worry about).
 
 .. _Getting Started: Getting-Started.html
 .. _src/settings\_default.py: https://github.com/evennia/evennia/blob/master/src/settings_default.py
+.. _Start Stop Reload: Start-Stop-Reload.html

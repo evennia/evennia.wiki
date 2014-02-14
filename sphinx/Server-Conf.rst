@@ -102,11 +102,11 @@ no explicit template in ``conf/examples``:
 ServerConf
 ----------
 
-There is a special database model called !ServerConf that stores server
-internal data and settings such as current player count (for interfacing
-with the webserver), startup status and many other things. It’s rarely
-of use outside the server core itself but may be good to know about if
-you are an Evennia developer.
+There is a special database model called ``ServerConf`` that stores
+server internal data and settings such as current player count (for
+interfacing with the webserver), startup status and many other things.
+It’s rarely of use outside the server core itself but may be good to
+know about if you are an Evennia developer.
 
 .. _Locks: lock%20system
 .. _here: http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols

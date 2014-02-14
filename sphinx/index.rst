@@ -10,8 +10,9 @@ and tell us so - maybe more details or a new tutorial is needed!
 
 The documentation is divided into several main categories. If you are
 new, it might be an idea to browse the sections in the order they are
-listed. If you get stuck or feel the urge to help improve things, see
-the section on `How To Get And Give Help`_.
+listed or to jump right on to the `Tutorials`_. If you get stuck or feel
+the urge to help improve things, see the section on `How To Get And Give
+Help`_.
 
 -  `A lengthier Introduction`_ to what Evennia is.
 -  `Getting Started`_ with downloading, installing and setting up
@@ -34,6 +35,7 @@ Sections
 .. _mailing list: https://groups.google.com/forum/#%21forum/evennia
 .. _IRC: http://tinyurl.com/p22oofg
 .. _online form: http://tinyurl.com/c4tue23
+.. _Tutorials: Tutorials.html
 .. _How To Get And Give Help: how%20to%20get%20and%20give%20help
 .. _A lengthier Introduction: Evennia-Introduction.html
 .. _Getting Started: Getting-Started.html

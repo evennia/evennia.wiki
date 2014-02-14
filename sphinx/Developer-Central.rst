@@ -41,6 +41,7 @@ Evennia Component Documentation
 -  `Sessions and Protocols`_
 -  `Caches`_
 -  `Web Features`_
+-  `TickerHandler`_
 -  `Out-of-band communication`_
 -  `Configuration and module plugins`_
 
@@ -97,6 +98,7 @@ the road.*
 .. _Sessions and Protocols: Session-Protocols.html
 .. _Caches: Caches.html
 .. _Web Features: Web%20features
+.. _TickerHandler: TickerHandler.html
 .. _Out-of-band communication: OOB.html
 .. _Configuration and module plugins: Server-Conf.html
 .. _Running and Testing Python code from inside the game: Execute-Python-Code.html

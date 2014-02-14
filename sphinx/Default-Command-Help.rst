@@ -10,100 +10,99 @@ information about how
 A-Z
 ---
 
--  `@about`_ - @about - game engine info
--  `@alias`_ - Adding permanent aliases
+-  `@about`_ - show Evennia info
+-  `@alias`_ - adding permanent aliases for object
 -  `@ban`_ - ban a player from the server
--  `@batchcode`_ - Build from batch-code file
--  `@batchcommands`_ - Build from batch-command file
--  `@boot`_ - @boot
--  `@cboot`_ - @cboot
--  `@ccreate`_ - @ccreate
--  `@cdesc`_ - @cdesc - set channel description
--  `@cdestroy`_ - @cdestroy
--  `@cemit`_ - @cemit - send a message to channel
--  `@channels`_ - @clist
--  `@charcreate`_ - Create a character
--  `@clock`_ - @clock - changes channel access restrictions
--  `@cmdsets`_ - list command sets on an object
--  `@color`_ - testing colors
--  `@copy`_ - @copy - copy objects
--  `@cpattr`_ - @cpattr - copy attributes
--  `@create`_ - @create - create new objects
--  `@cwho`_ - @cwho
--  `@delplayer`_ - delplayer - delete player from server
--  `@desc`_ - @desc - describe an object or room
--  `@destroy`_ - @destroy - remove objects from the game
--  `@dig`_ - @dig - build and connect new rooms to the current one
--  `@emit`_ - @emit
--  `@encoding`_ - encoding - set a custom text encoding
--  `@examine`_ - examine - detailed info on objects
--  `@find`_ - find objects
--  `@help`_ - @help - edit the help database
--  `@home`_ - @home - control an object’s home location
--  `@ic`_ - Switch control to an object
--  `@imc2chan`_ - imc2chan - link an evennia channel to imc2
--  `@imcinfo`_ - imcinfo - package of imc info commands
--  `@irc2chan`_ - @irc2chan - link evennia channel to an IRC channel
--  `@link`_ - @link - connect objects
--  `@lock`_ - lock - assign a lock definition to an object
--  `@mvattr`_ - @mvattr - move attributes
--  `@name`_ - cname - change the name and/or aliases of an object
--  `@objects`_ - @objects - Give a summary of object types in database
--  `@ooc`_ - go ooc
--  `@open`_ - @open - create new exit
--  `@password`_ - @password - set your password
--  `@perm`_ - @perm - set permissions
--  `@py`_ - Execute a snippet of python code
--  `@quell`_ - Quelling permissions
--  `@quit`_ - quit
--  `@reload`_ - Reload the system
--  `@reset`_ - Reset and reboot the system
--  `@rss2chan`_ - @rss2chan - link evennia channel to an RSS feed
--  `@script`_ - attach scripts
--  `@scripts`_ - Operate and list global scripts, list all scrips.
--  `@server`_ - server load and memory statistics
--  `@service`_ - @service - manage services
--  `@sessions`_ - check connected session(s)
--  `@set`_ - @set - set attributes
--  `@shutdown`_ - @shutdown
--  `@tag`_ - handles tagging
+-  `@batchcode`_ - build from batch-code file
+-  `@batchcommands`_ - build from batch-command file
+-  `@boot`_ - kick a player from the server.
+-  `@cboot`_ - kick a player from a channel you control
+-  `@ccreate`_ - create a new channel
+-  `@cdesc`_ - describe a channel you control
+-  `@cdestroy`_ - destroy a channel you created
+-  `@cemit`_ - send an admin message to a channel you control
+-  `@channels`_ - list all channels available to you
+-  `@charcreate`_ - create a new character
+-  `@clock`_ - change channel locks of a channel you control
+-  `@cmdsets`_ - list command sets defined on an object
+-  `@color`_ - testing which colors your client support
+-  `@copy`_ - copy an object and its properties
+-  `@cpattr`_ - copy attributes between objects
+-  `@create`_ - create new objects
+-  `@cwho`_ - show who is listening to a channel
+-  `@delplayer`_ - delete a player from the server
+-  `@desc`_ - describe an object
+-  `@destroy`_ - permanently delete objects
+-  `@dig`_ - build new rooms and connect them to the current location
+-  `@emit`_ - admin command for emitting message to multiple objects
+-  `@encoding`_ - set which text encoding to use
+-  `@examine`_ - get detailed information about an object
+-  `@find`_ - search the database for objects
+-  `@help`_ - edit the help database
+-  `@home`_ - set an object’s home location
+-  `@ic`_ - control an object you have permission to puppet
+-  `@imc2chan`_ - link an evennia channel to an external IMC2 channel
+-  `@imcinfo`_ - get various IMC2 information
+-  `@irc2chan`_ - link an evennia channel to an external IRC channel
+-  `@link`_ - link existing rooms together with exits
+-  `@lock`_ - assign a lock definition to an object
+-  `@mvattr`_ - move attributes between objects
+-  `@name`_ - change the name and/or aliases of an object
+-  `@objects`_ - statistics on objects in the database
+-  `@ooc`_ - stop puppeting and go ooc
+-  `@open`_ - open a new exit from the current room
+-  `@password`_ - change your password
+-  `@perm`_ - set the permissions of a player/object
+-  `@py`_ - execute a snippet of python code
+-  `@quell`_ - use character’s permissions instead of player’s
+-  `@quit`_ - quit the game
+-  `@reload`_ - reload the server
+-  `@reset`_ - reset and reboot the server
+-  `@rss2chan`_ - link an evennia channel to an external RSS feed
+-  `@script`_ - attach a script to an object
+-  `@scripts`_ - list and manage all running scripts
+-  `@server`_ - show server load and memory statistics
+-  `@service`_ - manage system services
+-  `@sessions`_ - check your connected session(s)
+-  `@set`_ - set attribute on an object or player
+-  `@shutdown`_ - stop the server completely
+-  `@tag`_ - handles the tags of an object
 -  `@tel`_ - teleport object to another location
--  `@time`_ - @time
--  `@tunnel`_ - dig in often-used directions
--  `@typeclass`_ - @typeclass - set object typeclass
--  `@unban`_ - remove a ban
--  `@unlink`_ - @unlink - unconnect objects
--  `@userpassword`_ - @userpassword
--  `@wall`_ - @wall
--  `@wipe`_ - @wipe - clears attributes
--  `\_\_unloggedin\_look\_command`_ - This is an unconnected version of
-   the look command for simplicity.
--  `access`_ - access - show access groups
--  `addcom`_ - addcom - subscribe to a channel with optional alias
--  `allcom`_ - allcom - operate on all channels
+-  `@time`_ - show server time statistics
+-  `@tunnel`_ - create new rooms in cardinal directions only
+-  `@typeclass`_ - set or change an object’s typeclass
+-  `@unban`_ - remove a ban from a player
+-  `@unlink`_ - remove exit-connections between rooms
+-  `@userpassword`_ - change the password of a player
+-  `@wall`_ - make an announcement to all
+-  `@wipe`_ - clear all attributes from an object
+-  `\_\_unloggedin\_look\_command`_ - look when in unlogged-in state
+-  `access`_ - show your current game access
+-  `addcom`_ - add a channel alias and/or subscribe to a channel
+-  `allcom`_ - perform admin operations on all channels
 -  `command`_ - This is a parent class for some of the defining objmanip
    commands
--  `connect`_ - Connect to the game.
--  `create`_ - Create a new account.
--  `delcom`_ - delcom - unsubscribe from channel or remove channel alias
--  `drop`_ - drop
--  `get`_ - get
--  `give`_ - give away things
--  `help`_ - The main help command
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
-   - This is an unconnected version of the help command,
--  `home`_ - home
--  `imctell`_ - imctell - send a page to a remote IMC player
--  `inventory`_ - inventory
--  `look`_ - ooc look
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
-   - look
--  `nick`_ - Define a personal alias/nick
--  `page`_ - page - send private message
--  `pose`_ - pose - strike a pose
--  `quit`_ - We maintain a different version of the quit command
--  `say`_ - say
--  `who`_ - who
+-  `connect`_ - connect to the game
+-  `create`_ - create a new player account
+-  `delcom`_ - remove a channel alias and/or unsubscribe from channel
+-  `drop`_ - drop something
+-  `get`_ - pick up something
+-  `give`_ - give away something to someone
+-  `help`_ - get help when in unconnected-in state
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
+   - view help or a list of topics
+-  `home`_ - move to your character’s home location
+-  `imctell`_ - send a page to a remote IMC player
+-  `inventory`_ - view inventory
+-  `look`_ - look at location or object
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
+   - look while out-of-character
+-  `nick`_ - define a personal alias/nick
+-  `page`_ - send a private message to another player
+-  `pose`_ - strike a pose
+-  `quit`_ - quit when in unlogged-in state
+-  `say`_ - speak as your character
+-  `who`_ - list who is currently online
 
 Command details
 ---------------
@@ -177,7 +176,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @boot
+        kick a player from the server.
 
         Usage
           @boot[/switches] <player obj> [: reason]
@@ -204,7 +203,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        delplayer - delete player from server
+        delete a player from the server
 
         Usage:
           @delplayer[/switch] <name> [: reason]
@@ -231,7 +230,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @emit
+        admin command for emitting message to multiple objects
 
         Usage:
           @emit[/switches] [<obj>, <obj>, ... =] <message>
@@ -264,7 +263,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @perm - set permissions
+        set the permissions of a player/object
 
         Usage:
           @perm[/switch] <object> [= <permission>[,<permission>,...]]
@@ -292,7 +291,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        remove a ban
+        remove a ban from a player
 
         Usage:
           @unban <banid>
@@ -317,7 +316,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @userpassword
+        change the password of a player
 
         Usage:
           @userpassword <user obj> = <new password>
@@ -339,7 +338,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @wall
+        make an announcement to all
 
         Usage:
           @wall <message>
@@ -367,7 +366,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        Build from batch-code file
+        build from batch-code file
 
         Usage:
          @batchcode[/interactive] <python path to file>
@@ -398,7 +397,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        Build from batch-command file
+        build from batch-command file
 
         Usage:
          @batchcommands[/interactive] <python.path.to.file>
@@ -431,7 +430,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        Adding permanent aliases
+        adding permanent aliases for object
 
         Usage:
           @alias <obj> [= [alias[,alias,alias,...]]]
@@ -458,7 +457,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        list command sets on an object
+        list command sets defined on an object
 
         Usage:
           @cmdsets [obj]
@@ -481,7 +480,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @copy - copy objects
+        copy an object and its properties
 
         Usage:
           @copy[/reset] <original obj> [= new_name][;alias;alias..][:new_location] [,new_name2 ...]
@@ -509,7 +508,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @cpattr - copy attributes
+        copy attributes between objects
 
         Usage:
           @cpattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
@@ -544,7 +543,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @create - create new objects
+        create new objects
 
         Usage:
           @create[/drop] objname[;alias;alias...][:typeclass], objname...
@@ -579,7 +578,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @desc - describe an object or room
+        describe an object
 
         Usage:
           @desc [<obj> =] >description>
@@ -603,7 +602,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @destroy - remove objects from the game
+        permanently delete objects
 
         Usage:
            @destroy[/switches] [obj, obj2, obj3, [dbref-dbref], ...]
@@ -633,7 +632,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @dig - build and connect new rooms to the current one
+        build new rooms and connect them to the current location
 
         Usage:
           @dig[/switches] roomname[;alias;alias...][:typeclass]
@@ -669,7 +668,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        examine - detailed info on objects
+        get detailed information about an object
 
         Usage:
           examine [<object>[/attrname]]
@@ -699,7 +698,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        find objects
+        search the database for objects
 
         Usage:
           @find[/switches] <name or dbref or *player> [= dbrefmin[-dbrefmax]]
@@ -730,7 +729,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @home - control an object's home location
+        set an object's home location
 
         Usage:
           @home <obj> [= home_location]
@@ -757,7 +756,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @link - connect objects
+        link existing rooms together with exits
 
         Usage:
           @link[/switches] <object> = <target>
@@ -790,7 +789,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        lock - assign a lock definition to an object
+        assign a lock definition to an object
 
         Usage:
           @lock <object>[ = <lockstring>]
@@ -834,7 +833,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @mvattr - move attributes
+        move attributes between objects
 
         Usage:
           @mvattr[/switch] <obj>/<attr> = <obj1>/<attr1> [,<obj2>/<attr2>,<obj3>/<attr3>,...]
@@ -863,7 +862,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        cname - change the name and/or aliases of an object
+        change the name and/or aliases of an object
 
         Usage:
           @name obj = name;alias1;alias2
@@ -885,7 +884,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @open - create new exit
+        open a new exit from the current room
 
         Usage:
           @open <new exit>[;alias;alias..][:typeclass] [,<return exit>[;alias;..][:typeclass]]] = <destination>
@@ -911,7 +910,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        attach scripts
+        attach a script to an object
 
         Usage:
           @script[/switch] <obj> [= <script.path or scriptkey>]
@@ -943,7 +942,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @set - set attributes
+        set attribute on an object or player
 
         Usage:
           @set <obj>/<attr> = <value>
@@ -983,7 +982,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        handles tagging
+        handles the tags of an object
 
         Usage:
           @tag[/del] <obj> [= <tag>[:<category>]]
@@ -1054,7 +1053,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        dig in often-used directions
+        create new rooms in cardinal directions only
 
         Usage:
           @tunnel[/switch] <direction> [= roomname[;alias;alias;...][:typeclass]]
@@ -1093,7 +1092,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @typeclass - set object typeclass
+        set or change an object's typeclass
 
         Usage:
           @typclass[/switch] <object> [= <typeclass.path>]
@@ -1136,7 +1135,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @unlink - unconnect objects
+        remove exit-connections between rooms
 
         Usage:
           @unlink <Object>
@@ -1159,7 +1158,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @wipe - clears attributes
+        clear all attributes from an object
 
         Usage:
           @wipe <object>[/attribute[/attribute...]]
@@ -1224,7 +1223,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @cboot
+        kick a player from a channel you control
 
         Usage:
            @cboot[/quiet] <channel> = <player> [:reason]
@@ -1249,8 +1248,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @ccreate
-        channelcreate
+        create a new channel
+
         Usage:
          @ccreate <new channel>[;alias;alias...] = description
 
@@ -1271,7 +1270,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @cdesc - set channel description
+        describe a channel you control
 
         Usage:
           @cdesc <channel> = <description>
@@ -1294,7 +1293,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @cdestroy
+        destroy a channel you created
 
         Usage:
           @cdestroy <channel>
@@ -1316,7 +1315,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @cemit - send a message to channel
+        send an admin message to a channel you control
 
         Usage:
           @cemit[/switches] <channel> = <message>
@@ -1346,7 +1345,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @clist
+        list all channels available to you
 
         Usage:
           @channels
@@ -1372,7 +1371,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @clock - changes channel access restrictions
+        change channel locks of a channel you control
 
         Usage:
           @clock <channel> [= <lockstring>]
@@ -1395,7 +1394,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @cwho
+        show who is listening to a channel
 
         Usage:
           @cwho <channel>
@@ -1417,7 +1416,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        imc2chan - link an evennia channel to imc2
+        link an evennia channel to an external IMC2 channel
 
         Usage:
           @imc2chan[/switches] <evennia_channel> = <imc2_channel>
@@ -1450,7 +1449,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        imcinfo - package of imc info commands
+        get various IMC2 information
 
         Usage:
           @imcinfo[/switches]
@@ -1481,7 +1480,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @irc2chan - link evennia channel to an IRC channel
+        link an evennia channel to an external IRC channel
 
         Usage:
           @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
@@ -1517,7 +1516,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @rss2chan - link evennia channel to an RSS feed
+        link an evennia channel to an external RSS feed
 
         Usage:
           @rss2chan[/switches] <evennia_channel> = <rss_url>
@@ -1554,7 +1553,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        addcom - subscribe to a channel with optional alias
+        add a channel alias and/or subscribe to a channel
 
         Usage:
            addcom [alias=] <channel>
@@ -1579,7 +1578,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        allcom - operate on all channels
+        perform admin operations on all channels
 
         Usage:
           allcom [on | off | who | destroy]
@@ -1605,7 +1604,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        delcom - unsubscribe from channel or remove channel alias
+        remove a channel alias and/or unsubscribe from channel
 
         Usage:
            delcom <alias or channel>
@@ -1629,7 +1628,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        imctell - send a page to a remote IMC player
+        send a page to a remote IMC player
 
         Usage:
           imctell User@MUD = <msg>
@@ -1653,7 +1652,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        page - send private message
+        send a private message to another player
 
         Usage:
           page[/switches] [<player>,<player>,... = <message>]
@@ -1688,7 +1687,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        access - show access groups
+        show your current game access
 
         Usage:
           access
@@ -1711,7 +1710,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        drop
+        drop something
 
         Usage:
           drop <obj>
@@ -1734,7 +1733,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        get
+        pick up something
 
         Usage:
           get <obj>
@@ -1757,7 +1756,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        give away things
+        give away something to someone
 
         Usage:
           give <inventory obj> = <target>
@@ -1780,7 +1779,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        home
+        move to your character's home location
 
         Usage:
           home
@@ -1802,7 +1801,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        inventory
+        view inventory
 
         Usage:
           inventory
@@ -1825,7 +1824,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        look
+        look at location or object
 
         Usage:
           look
@@ -1849,7 +1848,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        Define a personal alias/nick
+        define a personal alias/nick
 
         Usage:
           nick[/switches] <nickname> = [<string>]
@@ -1893,7 +1892,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        pose - strike a pose
+        strike a pose
 
         Usage:
           pose <pose text>
@@ -1922,7 +1921,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        say
+        speak as your character
 
         Usage:
           say <message>
@@ -1950,7 +1949,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @help - edit the help database
+        edit the help database
 
         Usage:
           @help[/switches] <topic>[,category[,locks]] = <text>
@@ -1989,7 +1988,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        The main help command
+        view help or a list of topics
 
         Usage:
           help <topic or command>
@@ -2020,7 +2019,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        Create a character
+        create a new character
 
         Usage:
           @charcreate <charname> [= desc]
@@ -2045,7 +2044,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        testing colors
+        testing which colors your client support
 
         Usage:
           @color ansi|xterm256
@@ -2071,7 +2070,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        encoding - set a custom text encoding
+        set which text encoding to use
 
         Usage:
           @encoding/switches [<encoding>]
@@ -2106,7 +2105,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        Switch control to an object
+        control an object you have permission to puppet
 
         Usage:
           @ic <character>
@@ -2136,7 +2135,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        go ooc
+        stop puppeting and go ooc
 
         Usage:
           @ooc
@@ -2160,7 +2159,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @password - set your password
+        change your password
 
         Usage:
           @password <old password> = <new password>
@@ -2182,7 +2181,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        Quelling permissions
+        use character's permissions instead of player's
 
         Usage:
           quell
@@ -2211,7 +2210,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        quit
+        quit the game
 
         Usage:
           @quit
@@ -2237,7 +2236,7 @@ Belongs to the `cmdset`_ DefaultSession (`SessionCmdSet`_).
 
 ::
 
-        check connected session(s)
+        check your connected session(s)
 
         Usage:
           @sessions
@@ -2259,7 +2258,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        ooc look
+        look while out-of-character
 
         Usage:
           look
@@ -2281,7 +2280,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        who
+        list who is currently online
 
         Usage:
           who
@@ -2311,7 +2310,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @about - game engine info
+        show Evennia info
 
         Usage:
           @about
@@ -2333,7 +2332,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @objects - Give a summary of object types in database
+        statistics on objects in the database
 
         Usage:
           @objects [<nr>]
@@ -2357,7 +2356,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        Execute a snippet of python code
+        execute a snippet of python code
 
         Usage:
           @py <cmd>
@@ -2396,7 +2395,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        Reload the system
+        reload the server
 
         Usage:
           @reload [reason]
@@ -2420,7 +2419,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        Reset and reboot the system
+        reset and reboot the server
 
         Usage:
           @reset
@@ -2445,7 +2444,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        Operate and list global scripts, list all scrips.
+        list and manage all running scripts
 
         Usage:
           @scripts[/switches] [#dbref, key, script.path or <obj>]
@@ -2479,7 +2478,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        server load and memory statistics
+        show server load and memory statistics
 
         Usage:
            @serverload
@@ -2519,7 +2518,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @service - manage services
+        manage system services
 
         Usage:
           @service[/switch] <service>
@@ -2551,7 +2550,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 ::
 
-        @shutdown
+        stop the server completely
 
         Usage:
           @shutdown [announcement]
@@ -2573,12 +2572,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 ::
 
-        @time
+        show server time statistics
 
         Usage:
           @time
 
-        Server time statistics.
+        List Server time statistics such as uptime
+        and the current time stamp.
 
 `open source (system.py)`_
 
@@ -2605,6 +2605,11 @@ fallbacks.*
 
 ::
 
+        look when in unlogged-in state
+
+        Usage:
+          look
+
         This is an unconnected version of the look command for simplicity.
 
         This is called by the server and kicks everything in gear.
@@ -2625,7 +2630,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
 ::
 
-        Connect to the game.
+        connect to the game
 
         Usage (at login screen):
           connect playername password
@@ -2650,7 +2655,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
 ::
 
-        Create a new account.
+        create a new player account
 
         Usage (at login screen):
           create <playername> <password>
@@ -2675,6 +2680,11 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 
 ::
 
+        get help when in unconnected-in state
+
+        Usage:
+          help
+
         This is an unconnected version of the help command,
         for simplicity. It shows a pane of info.
 
@@ -2692,6 +2702,11 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 -  ``__doc__`` string (`auto-help`_):
 
 ::
+
+        quit when in unlogged-in state
+
+        Usage:
+          quit
 
         We maintain a different version of the quit command
         here for unconnected players for the sake of simplicity. The logged in
@@ -2778,11 +2793,11 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _imctell: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imctell-cmdimctell
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose

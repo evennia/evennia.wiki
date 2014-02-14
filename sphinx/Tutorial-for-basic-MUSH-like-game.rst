@@ -209,7 +209,7 @@ Add the following to the end of the ``mushcommands.py`` file:
                     self.caller.msg(errmsg)
                     return
                 # at this point the argument is tested as valid. Let's set it.
-                self.caller.msg(power)
+                self.caller.db.power = power
                 self.caller.msg("Your Power was set to %i." % power)
 
 This is a pretty straightforward command. We do some error checking,

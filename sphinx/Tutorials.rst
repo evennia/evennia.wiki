@@ -5,7 +5,7 @@ start to code or build) it’s strongly recommended that you read the
 pages.
 
 The main resource for coders is the `Developer Central`_ - refer to that
-if a tutorial mentions to a feature you are not familiar with.
+if a tutorial mentions a feature you are not familiar with.
 
 Building
 --------
@@ -46,12 +46,12 @@ stumbling blocks. Some of these are for more advanced users who knows to
 refer to the `Developer Central`_ to lookup unfamiliar concepts.
 
 -  `Different message when trying a non-existent exit`_
+-  `Tutorial: Rooms with Weather`_
 -  `Tutorial: Letting players manually configure colour settings`_
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
 -  `Hints: Implementing cooldowns for commands`_
 -  `Hints: Designing commands that take time to finish`_
--  `Hints: Ticker Scripts`_
 
 .. _Evennia coding introduction: Coding-Introduction.html
 .. _Planning your own game: Game-Planning.html
@@ -64,9 +64,9 @@ refer to the `Developer Central`_ to lookup unfamiliar concepts.
 .. _Making a simple MUSH-like game from scratch: Tutorial-for-basic-MUSH-like-game.html
 .. _The Tutorial World: Tutorial-World-Introduction.html
 .. _Different message when trying a non-existent exit: Default-Exit-Errors.html
+.. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html
 .. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
 .. _`Hints: Implementing cooldowns for commands`: Command-Cooldown.html
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
-.. _`Hints: Ticker Scripts`: Ticker-Scripts.html

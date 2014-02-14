@@ -24,7 +24,9 @@ Learn with ``ev``
 
 Learn the `ev interface`_. This is a great way to explore what Evennia
 has to offer. For example, start an interactive python shell, import
-``ev`` and just look around.
+``ev`` and just look around. We *highly* recommend you install
+`ipython`_. With that you can just import ``ev`` and then do
+``ev.<TAB>`` to view and list all that’s available.
 
 You can complement your exploration by peeking at the sections of the
 much more detailed `Developer Central`_. The `Tutorials`_ section also
@@ -57,7 +59,8 @@ And finally, of course, have fun!
 .. _Feature Request: https://code.google.com/p/evennia/issues/list
 .. _bugs: https://code.google.com/p/evennia/issues/list
 .. _Contributing: contributing
-.. _ev interface: evAPI
+.. _ev interface: ev-API.html
+.. _ipython: http://ipython.org/
 .. _Developer Central: Developer-Central.html
 .. _Tutorials: Tutorials.html
 .. _Game Planning: Game-Planning.html

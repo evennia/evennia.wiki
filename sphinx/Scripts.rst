@@ -41,7 +41,9 @@ By combining state-changes with timers one can make a room look
 different during nighttime than it does during the day. Weather and
 seasons might come and go. But one can also achieve more complex things
 such as state-AI systems that make mobs move around and possibly pursue
-characters between rooms.
+characters between rooms (for controlling large amounts of objects you
+might want to implement the Script as a *ticker* for efficiency. See the
+`Ticker Scripts`_ tutorial for how to do this).
 
 Scripts are also excellent places to store game data in an OOC way. A
 group of objects may share data by use of a Script object they all hold
@@ -93,7 +95,8 @@ simply not supplying an object to store it on:
 
          # adding a global script
          from ev import create_script
-         create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", key="economy", obj=None)
+         create_script("game.gamesrc.scripts.globals.MyGlobalEconomy", 
+                        key="economy", obj=None)
 
 Assuming the Script ``game.gamesrc.scripts.globals.MyGlobalEconomy``
 exists, this will create and start it as a global script.
@@ -172,24 +175,38 @@ possible to also invoke manually)
    be called.
 -  ``pause()`` - this pauses a running script, rendering it inactive,
    but not deleting it. All properties are saved and timers can be
-   resumed. This is called automatically when the server reloads. No
-   hooks are called - as far as the script knows, it never stopped -
-   this is a suspension of the script, not a change of state.
--  ``unpause()`` - resumes a previously paused script. The at\_start()
-   hook will be called to allow it to reclaim its internal state. Timers
-   etc are restored to what they were before pause. The server unpauses
-   all paused scripts after a server reload.
+   resumed. This is called automatically when the server reloads and
+   will *not* lead to the *at\_stop()* hook being called. This is a
+   suspension of the script, not a change of state.
+-  ``unpause()`` - resumes a previously paused script. The
+   ``at_start()`` hook *will* be called to allow it to reclaim its
+   internal state. Timers etc are restored to what they were before
+   pause. The server automatically un-pauses all paused scripts after a
+   server reload.
 -  ``time_until_next_repeat()`` - for timed scripts, this returns the
    time in seconds until it next fires. Returns ``None`` if
    ``interval==0``.
 
-Example script
---------------
+Defining new Scripts
+--------------------
+
+There are two ways to create a new Script type:
+
+#. Creating a Script instance using ``ev.create_script()``. This
+   function takes all the important script parameters (``interval``,
+   ``locks``, ``start_delay`` etc) as keyword arguments. It will return
+   a newly instanced (and started) script object. If you set the keyword
+   ``persistent=True``, the returned Script will survive a reload too.
+#. Define a new Script `Typeclass`_. This you do in a file in
+   ``game/gamesrc/scripts`` (copy the script template from the
+   ``examples/`` folder so you have something to start from). Below is
+   an example Script Typeclass.
 
 .. code:: python
 
         import random
         from ev import Script
+
         class Weather(Script): 
             "Displays weather info. Meant to be attached to a room."
             def at_script_creation(self):
@@ -222,22 +239,39 @@ put it on a room called ``myroom``:
 
     myroom.scripts.add(weather.Weather)
 
-| In code you can also use the create function directly
-| if you know how to locate the room you want:
+Once you have the typeclass written you can feed your Typeclass to the
+``create_script`` function directly:
 
 .. code:: python
 
         from ev import create_script
         create_script('game.gamesrc.scripts.weather.Weather', obj=myroom)
 
-Or, from in-game, use the ``@script`` command:
+Note that if you were to give a keyword argument to ``create_script``,
+that would override the default value in your Typeclass. So for example:
+
+.. code:: python
+
+        create_script('game.gamesrc.scripts.weather.Weather', obj=myroom, 
+                       permanent=False, interval=10*60)
+
+This particular instance of the Weather Script would run with a 10
+minute interval. It would also not survive a server reload.
+
+From in-game you can use the ``@script`` command as usual to get to your
+Typeclass:
 
 ::
 
      @script here = weather.Weather 
 
+You can conveniently view and kill running Scripts by using the
+``@scripts`` command in-game.
+
 .. _Objects: Objects.html
 .. _Command Set: Command-Sets.html
+.. _Ticker Scripts: Ticker-Scripts.html
 .. _Typeclasses: Typeclasses.html
 .. _Object: Objects.html
+.. _Typeclass: Typeclasses.html
 .. _Room: Objects.html

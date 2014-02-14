@@ -98,7 +98,7 @@ of tickers. Rooms are maybe not likely to unsubscribe very often, but
 consider a mob that “deactivates” when Characters are not around for
 example.
 
-This particular !TimeTicker-example could be further optimized. All
+This particular TimeTicker-example could be further optimized. All
 subscribed rooms are after all likely to echo the same time related
 text. So this text can be pre-set already at the Script level and echoed
 to each room directly. This way the subscribed objects won’t need a
@@ -183,7 +183,7 @@ them. Here is a complete example:
             will be returned instead. 
             """
             key = "@ticker"
-            locks = "cmd:all()"
+            locks = "cmd:superuser()"
             help_category = "Building"
         
             def func(self):

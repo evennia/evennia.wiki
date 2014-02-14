@@ -4,58 +4,58 @@ will be lost.*
 A-Z
 ---
 
-There are 81 entries in the wiki.
+There are 83 entries in the wiki.
 
 -  `Adding command tutorial`_ - First configuration and steps for
-   changing commands
+   changing commands.
 -  `Adding object typeclass tutorial`_ - Describes where things are in
-   the distribution and how things are organized
--  `Administrative docs`_ - Administration section index
+   the distribution and how things are organized.
+-  `Administrative docs`_ - Administration section index.
 -  `Apache config`_ - Optional info for using Apache as a webserver
-   instead of Evennia’s own
+   instead of Evennia’s own.
 -  `Async process`_ - Using asynchronous techniques to avoid blocking
-   the server (advanced)
+   the server (advanced).
 -  `Attributes`_ - Used for storing arbitrary data, using for example
-   obj.db.name=value
--  `Banning`_ - How to get rid of unwanted players
+   obj.db.name=value.
+-  `Banning`_ - How to get rid of unwanted players.
 -  `Batch code processor`_ - Running code-snippets for building by
-   reading from a text file
+   reading from a text file.
 -  `Batch command processor`_ - Running building game commands from a
-   text file
+   text file.
 -  `Batch processors`_ - Overview of the mechanism for reading build
-   instructions from text files
+   instructions from text files.
 -  `Builder docs`_ - Index for all pages related to building a game
-   world
+   world.
 -  `Building permissions`_ - Changing player’s access and describes the
-   permission hierarchy
+   permission hierarchy.
 -  `Building quickstart`_ - Introduces some basic commands and builds
-   some example objects
+   some example objects.
 -  `Caches`_ - Description of the memory caching done under the hood
-   (advanced)
+   (advanced).
 -  `Choosing an sql server`_ - Information about the various database
-   systems which are supported
+   systems which are supported.
 -  `Coding introduction`_ - Some brief points to think about when
-   starting to use the system
+   starting to use the system.
 -  `Coding utils`_ - A non-complete list of some of the useful code
-   utilities in src/utils
--  `Colours`_ - Describes the markup for adding colours to text
+   utilities in src/utils.
+-  `Colours`_ - Describes the markup for adding colours to text.
 -  `Command cooldown`_ - A tutorial for making commands that cannot be
-   repeated until after a cooldown time has passed
+   repeated until after a cooldown time has passed.
 -  `Command duration`_ - A tutorial for creating commands that take time
-   to complete (advanced)
+   to complete (advanced).
 -  `Command prompt`_ - A tutorial for hard-coding a command prompt for
-   players to see
+   players to see.
 -  `Command sets`_ - Containers for commands, merges to describe which
-   commands are avaiable at any moment
+   commands are avaiable at any moment.
 -  `Commands`_ - Main technical description of commands and how they
-   work
+   work.
 -  `Communications`_ - How to code with Channels, Messages and other
-   systems for sending info to others
+   systems for sending info to others.
 -  `Connection screen`_ - Describes how to change the connection screen
-   you see when first logging on
+   you see when first logging on.
 -  `Contributing`_ - How to help out in the development of Evennia.
 -  `Default command help`_ - Auto-generated list of default Evennia
-   commands
+   commands.
 -  `Default exit errors`_ - A tutorial for changing what error you get
    when walking in a non-existing direction.
 -  `Developer central`_ - Main hub for all technical developer and
@@ -71,15 +71,15 @@ There are 81 entries in the wiki.
 -  `First steps coding`_ - Tutorial describing the very first steps for
    setting everything up before you can start to code.
 -  `Game planning`_ - A list of things to think about before jumping
-   into making your first game
+   into making your first game.
 -  `Getting help`_ - How to get help if you are stuck.
--  `Getting starte`_ - Explains how to download, install and start
+-  `Getting started`_ - Explains how to download, install and start
    Evennia for the first time.
--  `Help syste`_ - How to use and add help files to the game.
+-  `Help system`_ - How to use and add help files to the game.
 -  `Home`_ - Wiki front page.
 -  `How to get and give help`_ - Summing up how to best get help or give
    it.
--  `Imc2`_ - Connecting your game to an external InterMud channel
+-  `Imc2`_ - Connecting your game to an external InterMud channel.
 -  `Internationalization`_ - How to modify Evennia’s core strings to use
    another language than English.
 -  `Irc`_ - Connecting your game to an external IRC channel.
@@ -91,7 +91,7 @@ There are 81 entries in the wiki.
    not.
 -  `Manually configuring colour`_ - A tutorial on how to make it so
    players can turn on and off colour in your game.
--  `New models`_ - Expanding the database with new models (advanced)
+-  `New models`_ - Expanding the database with new models (advanced).
 -  `Nicks`_ - Re-naming how to access and find other entities, without
    modifying them.
 -  `Objects`_ - Describes the basic Object typeclass - the base for all
@@ -111,11 +111,11 @@ There are 81 entries in the wiki.
    existence.
 -  `Server conf`_ - Some things to remember when dealing with the
    settings.py file.
--  `Session protocols`_ - Implementing new server protocols (advanced)
+-  `Session protocols`_ - Implementing new server protocols (advanced).
 -  `Sessions`_ - Unfinished.
 -  `Soft code`_ - Details Evennia’s position on using Softcode along
    with some history.
--  `Start stop reloa`_ - How to control the Server and Portal process
+-  `Start stop reload`_ - How to control the Server and Portal process
    from the terminal and inside the game.
 -  `Tags`_ - These are used to quickly group and later retrieve game
    entities.
@@ -124,6 +124,7 @@ There are 81 entries in the wiki.
 -  `The settings file`_ - Describes the Settings file and some caveats.
 -  `Ticker scripts`_ - How to set up tickers that trigger objects at
    regular intervals.
+-  `Tickerhandler`_ - A page about Tickerhandler.
 -  `Tutorial for basic mush like game`_ - A long tutorial for building a
    simple MUSH in Evennia, from scratch.
 -  `Tutorial world introduction`_ - This is a small single-player quest
@@ -135,16 +136,17 @@ There are 81 entries in the wiki.
    testing suites.
 -  `Updating your game`_ - Describes how to update the source from the
    repo and how to reset the database.
--  `Using mux as a standar`_ - A policy discussion about how why the
+-  `Using mux as a standard`_ - A policy discussion about how why the
    default commands look the way they do.
 -  `Version control`_ - A tutorial on using version control for your own
    sanity and safety.
+-  `Weather tutorial`_ - A tutorial on using tickers to make days go by.
 -  `Web features`_ - Gets you started on using Evennia’s web integration
    abilities.
 -  `Wiki index`_ - This very index.
 -  `Workshop`_ - A discontinued project by an old dev.
 -  `Workshop default game`_ - A discontinued project by an old dev.
--  `Zones`_ - Using Tags to implement game Zones
+-  `Zones`_ - Using Tags to implement game Zones.
 
 .. _Adding command tutorial: Adding-Command-Tutorial.html
 .. _Adding object typeclass tutorial: Adding-Object-Typeclass-Tutorial.html
@@ -183,8 +185,8 @@ There are 81 entries in the wiki.
 .. _First steps coding: First-Steps-Coding.html
 .. _Game planning: Game-Planning.html
 .. _Getting help: Getting-Help.html
-.. _Getting starte: Getting-Starte
-.. _Help syste: Help-Syste
+.. _Getting started: Getting-Started.html
+.. _Help system: Help-System.html
 .. _Home: Home.html
 .. _How to get and give help: How-To-Get-And-Give-Help.html
 .. _Imc2: IMC2.html
@@ -209,19 +211,21 @@ There are 81 entries in the wiki.
 .. _Session protocols: Session-Protocols.html
 .. _Sessions: Sessions.html
 .. _Soft code: Soft-Code.html
-.. _Start stop reloa: Start-Stop-Reloa
+.. _Start stop reload: Start-Stop-Reload.html
 .. _Tags: Tags.html
 .. _Text encodings: Text-Encodings.html
 .. _The settings file: The-Settings-File.html
 .. _Ticker scripts: Ticker-Scripts.html
+.. _Tickerhandler: TickerHandler.html
 .. _Tutorial for basic mush like game: Tutorial-for-basic-MUSH-like-game.html
 .. _Tutorial world introduction: Tutorial-World-Introduction.html
 .. _Tutorials: Tutorials.html
 .. _Typeclasses: Typeclasses.html
 .. _Unit testing: Unit-Testing.html
 .. _Updating your game: Updating-Your-Game.html
-.. _Using mux as a standar: Using-MUX-as-a-Standar
+.. _Using mux as a standard: Using-MUX-as-a-Standard.html
 .. _Version control: Version-Control.html
+.. _Weather tutorial: Weather-Tutorial.html
 .. _Web features: Web-Features.html
 .. _Wiki index: Wiki-Index.html
 .. _Workshop: Workshop.html

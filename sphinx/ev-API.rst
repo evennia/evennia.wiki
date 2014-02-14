@@ -62,7 +62,7 @@ Some highlights
    ``managers.objects`` is in fact equivalent to ``ObjectDB.objects``
    and you can do ``managers.objects.all()`` to get a list of all
    database objects. The managers allows to explore the database in
-   various ways. To use, do ``from ev import manager`` and access the
+   various ways. To use, do ``from ev import managers`` and access the
    desired manager on the imported ``managers`` object.
 -  default\_cmds - this is a container on ``ev`` that groups all default
    commands and command sets under itself. Do
