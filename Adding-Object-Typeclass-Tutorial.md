@@ -57,7 +57,7 @@ Let's say we want to change Rooms to use our new typeclass `MyRoom`.
 
 1. Create a new module in `game/gamesrc/objects/myroom.py` and code your `MyRoom` typeclass as described in the previous section. Make sure to test it by digging a few rooms of this class (e.g. `@dig Hall:myroom.MyRoom`).
 1. Once you are sure the new class works as it should, edit `game/settings.py` and add `BASE_ROOM_TYPECLASS="game.gamesrc.objects.myroom.MyRoom"`.
-1. Reload Evennia.
+1. Reload Evennia (noone will be disconnected by doing this).
 
 For example the `@dig` and `@tunnel` commands will henceforth use this new default when digging new rooms whenever you don't give a typeclass explicitly. For the other sub-types, change `BASE_CHARACTER_TYPECLASS` (used by character creation commands) and `BASE_EXIT_TYPECLASS` (used by `@dig`/`@tunnel` etc) respectively. 
 
