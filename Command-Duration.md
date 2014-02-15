@@ -30,13 +30,10 @@ Below is a simple command example for adding a duration for a command to finish.
             """
             self.caller.msg("You shout '%s' and wait for an echo ..." % self.args
             # this wraps a deferred that waits non-blocking for 10 seconds
-            return utils.delay(10) # delay 10 seconds
+            return utils.delay(10, callback=self.echo) # delay 10 seconds
     
-        def at_post_cmd(self):
-            """
-            This is normally called directly after func(), but will now be 
-            delayed until the deferred has fired, i.e. for 10 seconds.
-            """
+        def echo(self):
+            "Called after 10 seconds"
             shout = self.args
             string = "You hear an echo: %s ... %s ... %s"
             string = string % (shout.upper(), shout.capitalize(), shout.lower())
@@ -49,38 +46,11 @@ Import this new echo command into the default command set and reload the server.
 
 To understand how to use this functionality properly, a bit of theory is needed. 
 
-You might think that `utils.delay(10)` in the code above is just a fancy alternative to some more familiar thing like `time.sleep(10)`. This is not the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds!
+You might think that `utils.delay(10)` in the code above is just a fancy alternative to some more familiar thing like `time.sleep(10)`. This is not the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! 
 
 The call to `utils.delay(10)` is the secret. This is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).  
 
-A tricky thing to remember however is that you may *not* use utils.delay() everywhere in your command body. In fact you can only use it in *returns* from one of the hook methods. The reason for this is a bit technical, but it has to do with the command handler yielding execution time until the deferred returned by each function fires ... And if that sentence didn't make sense to you, just skip it for now (you can always read up on deferreds later). Just remember that you must *return* the value from utils.delay(), and that the code will pause at that point. 
-
-You may think that this makes things overly limited. If you can only delay on a return, it means you have a limited ability to handle more advanced commands, such as commands wanting to return multiple messages with a delay between each. All is not lost however. This is how the command handler calls the command hooks on the command object (if you know your Twisted, this is technically part of a Twisted mechanism called `inlineCallbacks`): 
-
-```python
-     # [...]
-     # 'cmd' is the instantiated command object
-    
-     yield cmd.at_pre_cmd()
-     yield cmd.parse()
-     yield cmd.func()
-    
-     if hasattr(cmd, "func_parts"):
-         for func_part in utils.make_iter(cmd.func_parts):
-             err = yield func_part()
-             # returning anything but a deferred/None will break the chain here
-             if err: break
-    
-     yield cmd.at_post_cmd()
-```
-
-You can see the full handler in `src.commands.cmdhandler.py`. 
-
-Every row it says `yield` in the code above, the cmdhandler is ready to delay execution if the command being called by the yield returns a deferred (such as `utils.delay()` does). 
-
-Notice that nested loop? It looks for a list `func_parts` on your command and will loop over its contents, potentially yielding after every call. This is a great place to implement your delayed mechanism. Note that you can also break out of the loop by returning any true value. 
-
-Here's a version of our echo command making use of `func_parts`:
+The point here is that you could not just put `delay()` in your code and expect it to pause there and continue where it left off after the given time. This is not how it works. What you must do is to tell it which function to call after the time has passed. This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
 
 ```python
     from ev import default_cmds, utils
@@ -105,19 +75,19 @@ Here's a version of our echo command making use of `func_parts`:
             self.caller.msg("You shout '%s', waiting for an echo ..." % self.args        
     
             # wait 4 seconds before first return
-            return utils.delay(4)
+            utils.delay(4, callback=self.echo1)
     
         # chained methods, will be stored in self.func_parts
         def echo1(self):
             "First echo"
             self.caller.msg("... %s" % self.args.upper())
             # wait 4 seconds for the next one
-            return utils.delay(4)
+            utils.delay(4, callback=self.echo2)
         def echo2(self):
             "Second echo"
             self.caller.msg("... %s" % self.args.capitalize())
             # wait another 4 seconds
-            return utils.delay(4)
+            utils.delay(4, callback=self.echo3)
         def echo3(self):
             "Last echo"
             self.caller.msg("... %s ..." % self.args.lower())
@@ -161,14 +131,13 @@ Here is an example using an attribute on the calling character:
             
             # set the off-balance flag
             self.caller.ndb.off_balance = True
-            self.func_parts = [self.recover]
-    
+            
             # wait 8 seconds before we can recover. During this time we won't be able
             # to swing again due to the check at the top.        
-            return utils.delay(8)
+            utils.delay(8, callback=self.recover)
     
         def recover(self):
-            "This was defined in the 'func_parts' list and so will be called after 8 secs"
+            "This will be called after 8 secs"
             del self.caller.ndb.off_balance
             self.caller.msg("You regain your balance.")
 ```    
@@ -209,12 +178,11 @@ You can implement this in the same way as you do the "blocking" command above, j
             # [Crafting code, checking of components, skills etc]
     
             # set up the steps
-            self.func_parts = [self.step1, self.step2, self.step3]
             if self.check_abort(): return True
     
             self.caller.ndb.is_already_crafting = True
             self.caller.msg("You start crafting ...")
-            return utils.delay(60)
+            utils.delay(60, callback=self.step1)
     
         def check_abort(self):
             "checks abort condition and returns True if aborting."
@@ -228,12 +196,12 @@ You can implement this in the same way as you do the "blocking" command above, j
             "first step of armour construction"
             if self.check_abort(): return True
             self.msg("You create the first part of the armour.")
-            return utils.delay(60)
+            utils.delay(60, callback=self.step2)
         def step2(self):
             "second step of armour construction"
             if self.check_abort(): return True
-            self.msg("You create the second part of the armour.")
-            return utils.delay(60)
+            self.msg("You create the second part of the armour.")            
+            utils.delay(60, callback=step3)
         def step3(self):
             "last step of armour construction"
             if self.check_abort(): return True          
@@ -274,4 +242,4 @@ The above code creates a delayed crafting command that will gradually create the
 
 ## Assorted Notes
 
-In these examples we only used `utils.delay()`, which is a very simple wrapper around Twisted's `reactor.callLater()`. If you know your Twisted one might imagine using more advanced features such as callback/errback chains to more efficiently handle various command states and conditions. The command handler runs under the `inlineCallbacks` scheme, meaning it will respect and yield while waiting for any deferreds you return to fire. 
+In these examples we only used `utils.delay()`, which is a very simple wrapper around Twisted's `reactor.callLater()`. If you know your Twisted one might imagine using more advanced features such as callback/errback chains to more efficiently handle various command states and conditions.
