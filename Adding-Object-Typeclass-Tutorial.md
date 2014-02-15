@@ -71,7 +71,7 @@ This is by design - depending on your type of game, you may not need some or all
 If you do want that however, you need to also overload these subclasses. For each of the `Character`, `Room` and `Exit` you want to customize, do the following: 
 1. Create a new module in `game/gamesrc/`, e.g. `mycharacter.py` etc. A good flexible solution for overloading only parts of the default is to make inheriting classes *multi-inherited* (see below). As a place-holder you can make the class empty for now (just put `pass` in it).
 1. In your `settings.py` file, add and define `BASE_CHARACTER_TYPECLASS`, `BASE_ROOM_TYPECLASS` and `BASE_EXIT_TYPECLASS` to point to your new typeclasses.
-1. Reload Evennia.
+1. Reload Evennia (noone will be disconnected by doing this).
 
 This will give you maximum flexibility with creating and expanding your own types of rooms, characters and exit objects (or not). Below is an example of a new `myroom.py`:
 ```python
