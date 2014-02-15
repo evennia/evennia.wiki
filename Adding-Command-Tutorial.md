@@ -72,7 +72,7 @@ The command is not available to use until it is part of a Command Set. In this e
                 # overwrite the default commands.       
                 self.add(CmdEcho())
 ```
-1. Reboot/restart Evennia (`@reload` from inside the game). You should now be able to use your new `echo` command from inside the game. Use `help echo` to see the documentation for the command.
+1. Reboot/restart Evennia (`@reload` from inside the game). Noone will be disconnected by this. You should now be able to use your new `echo` command from inside the game. Use `help echo` to see the documentation for the command.
 
 If you have trouble, make sure to check the log for error messages (probably due to syntax errors in your command definition).
 
