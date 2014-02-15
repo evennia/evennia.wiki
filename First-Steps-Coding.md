@@ -29,7 +29,7 @@ Before you can tweak Objects, Characters, Rooms and Exits, you must re-point Eve
         BASE_PLAYER_TYPECLASS = "game.gamesrc.objects.player.Player"
     ```
    
-1. [Reload](Start Stop Reload) the server.
+1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this)
 
 New objects will now be created based on these new modules (you shouldn't see any difference unless you changed something).
 
