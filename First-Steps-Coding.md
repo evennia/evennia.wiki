@@ -52,7 +52,7 @@ If you want to modify the default [command set](Command Sets), you must first re
         CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
     ```
 
-1. [Reload](Start Stop Reload) the server.
+1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
 Objects with default cmdsets will now be using these new modules (you shouldn't see any difference unless you changed something). 
 
@@ -68,7 +68,7 @@ Evennia allows changing which modules are loaded for a range of different functi
         CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"
     ```
     
-1. [Reload](Start Stop Reload) the server.
+1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
 The connection screen is now taken from this new module (you shouldn't see any difference unless you changed it).
 
@@ -111,7 +111,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [Reload](Start Stop Reload) the server.
+1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
 Note that the new [Attributes](Attributes) will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point (as superuser, try `@py self.get_abilities()`), it will just return `(None, None, None)`. This is because you were already created and thus the `at_object_creation()` hook will not be called again (see the previous section). 
 
@@ -177,7 +177,7 @@ Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one fro
         self.add(CmdAbilities())
     ```    
 
-1. [Reload](Start Stop Reload) the server.
+1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
 You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands] section for detailed documentation about the Command system.
 
@@ -208,7 +208,7 @@ Let's test to make a new type of object. This example is an object that returns 
                 return string + wisewords
     ```
        
-1. Check your code for bugs. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload).
+1. Check your code for bugs. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload) (noone will be disconnected by doing this).
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass (it will tell you which paths it searched), re-check your code for bugs and that you gave the correct path. The `@create` command starts looking for Typeclasses in `game/gamesrc/objects/`. 
 1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message of stony wisdom. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
 
