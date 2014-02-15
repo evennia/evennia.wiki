@@ -156,10 +156,8 @@ Here is an example using an attribute on the calling character:
                 # we are still off-balance.
                 self.caller.msg("You are off balance and cannot swing again yet!")
                 return
-            
-            #
-            # [code for finding the target, if you hit etc]
-            #        
+         
+            self.caller.msg("You swing big! You are off balance now.")   
             
             # set the off-balance flag
             self.caller.ndb.off_balance = True
@@ -172,7 +170,7 @@ Here is an example using an attribute on the calling character:
         def recover(self):
             "This was defined in the 'func_parts' list and so will be called after 8 secs"
             del self.caller.ndb.off_balance
-            self.caller.msg("You regain you balance.")
+            self.caller.msg("You regain your balance.")
 ```    
 
 If you want a given command to block all other commands you need to tweak your command classes to look for flags set by such a command. Easiest is to just make your own commmand class, add the checks in the right hooks and just have all your other commands inherit from this in the future. 
