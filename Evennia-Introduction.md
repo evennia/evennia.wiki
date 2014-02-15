@@ -106,4 +106,4 @@ by importing normal Python modules, there are few limits to what you can accompl
 
 If you *also* happen to know some web programming (HTML, CSS, Javascript) there is also a web presence (a website and an mud web client) to play around with ...
 
-From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. For more reading there is also a longer article about Evennia in Volume 5, Issue 1 of the [Imaginary Realities](http://journal.imaginary-realities.com/volume-05/issue-01/evennia-introduction/index.html) e-magazine. 
+From here you can continue browsing the [online documentation](Home) to find more info about Evennia. Or you can jump into the [Tutorials](Tutorials) and get your hands dirty with code right away. If you want more reading there is also a longer article about Evennia in Volume 5, Issue 1 of the [Imaginary Realities](http://journal.imaginary-realities.com/volume-05/issue-01/evennia-introduction/index.html) e-magazine. 
