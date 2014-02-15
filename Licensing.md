@@ -1,4 +1,4 @@
-[][Tells you how free you are to use Evennia to your personal whims - yes really.]
+[](Tells you how free you are to use Evennia to your personal whims - yes really.)
 Evennia is licensed under the very friendly [BSD](http://en.wikipedia.org/wiki/BSD_license) (3-clause) license. You can find the license as `LICENSE.txt` in the Evennia root directory. You can also read the full license file [here](http://code.google.com/p/evennia/source/browse/LICENSE.txt) (it's not long).
 
 **Q: When creating a game using Evennia, what does the license permit me to do with it?**
