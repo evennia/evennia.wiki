@@ -54,8 +54,8 @@ define one method, called `at_cmdset_creation()`. All other class parameters are
         def at_cmdset_creation(self):
             """
             The only thing this method should need
-            to do is to add commands to the set.                                        
-            """     
+            to do is to add commands to the set.
+            """ 
             self.add(mycommands.MyCommand1())
             self.add(mycommands.MyCommand2())
             self.add(mycommands.MyCommand3())
