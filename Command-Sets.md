@@ -98,7 +98,14 @@ There are a few extra flags one can set on !CmdSets in order to modify how they 
 
 - `key` (string) - an identifier for the cmdset. This is optional but should be unique; it is used for display in lists but also to identify special merging behaviours using the `key_mergetype' dictionary below.
 - `mergetype` (string) - one of "*Union*", "*Intersect*", "*Replace*" or "*Remove*".
-- `priority` (int) - Higher priority sets will take priority during merging. Evennia default sets have priorities between `0` and `9`, where `0` are most commands and `8` or `9` are used for special things like channel-commands and exit-commands.
+- `priority` (int) - This defines the merge order and higher priority sets will take priority during merging. This value must be greater or equal to `-100`. Most in-game sets should have priorities between `0` and `100`. Evennia default sets have priorities as follows (these can be changed if you want a different distribution): 
+    - EmptySet: `-101` (should be lower than all other sets)
+    - SessionCmdSet: `-20`
+    - PlayerCmdSet: `-10`
+    - CharacterCmdSet: `0`
+    - ExitCmdSet: ` 101` (generally usually always be available)
+    - ChannelCmdSet: `110` (should usually always be available)
+
 - `key_mergetype` (dict) - a dict of `key:mergetype` pairs. This allows this cmdset to merge differently with certain named cmdsets. If the cmdset to merge with has a `key` matching an entry in `key_mergetype`, it will not be merged according to the setting in `mergetype` but according to the mode in this dict. Please note that this is more complex than it may seem due to the [merge order](Commands#Adding_and_merging_command_sets) of command sets. Please review that section before using `key_mergetype`.
 - `duplicates` (bool, default False) - when merging same-priority cmdsets containing same-key commands, the cmdset being merged "onto" the old one will take precedence. The result will be unique commands. If this flag is set the merged set can have multiple commands with the same key. This will usually lead to multi-match errors for the player. This is is useful e.g. for on-object cmdsets (example: There is a `red button` and a `green button` in the room. Both have a `press button` command, in cmdsets with the same priority. This flag makes sure that just writing `press button` will force the Player to define just which object's command was intended).
 - `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the player (nor from rooms) when building the merged set. Exit commands will still be included.
