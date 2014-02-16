@@ -33,12 +33,12 @@ They are merged together according to their respective _priority order_ discusse
 
 ## Default command sets
 
-Evennia comes with four default cmdsets, used at different parts of the game or together. You can freely add more cmdsets and/or expand on these as you see fit. 
+Evennia comes with four default cmdsets, used at different parts of the game or together. You can freely add more cmdsets and/or expand on these as you see fit. The "merge priority" below is important when joining cmdsets together: For merging a cmdset onto one set and not another, you need to let your new set have a priority between the two. See further down for more explanations.
 
-- *DefaultUnloggedin* (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this cmdset holds the commands used before you have authenticated to the server, such as the login screen, connect, create character and so on. You can change the path to this set in `settings.CMDSET_UNLOGGEDIN`.
-- *DefaultSession* (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [Sessions](Sessions) once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. The default to use is set by `settings.CMDSET_SESSION`.
-- *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`) - this is stored on the [Player](Players) and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. It is set by `settings.CMDSET_PLAYER`.
-- *DefaultCharacter* (`src.commands.default.cmdset_character.CharacterCmdSet`) - this is finally stored on Character objects and holds all IC commands available to that Character. This is the biggest cmdset. For it to be available to the player, the Character must be puppeted. The cmdset to use is set by `settings.CMDSET_CHARACTER`.
+- *DefaultSession* (`src.commands.default.cmdset_session.SessionCmdSet` - this is stored on the [Sessions](Sessions) once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems. The default to use is set by `settings.CMDSET_SESSION`. This command set has a merge priority of `-20`. 
+- *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`) - this is stored on the [Player](Players) and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. It is set by `settings.CMDSET_PLAYER`. Its merge priority is `-10`. 
+- *DefaultCharacter* (`src.commands.default.cmdset_character.CharacterCmdSet`) - this is finally stored on Character objects and holds all IC commands available to that Character. This is the biggest cmdset. For it to be available to the player, the Character must be puppeted. The cmdset to use is set by `settings.CMDSET_CHARACTER`. Its merge priority is `0`.
+- *DefaultUnloggedin* (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this cmdset holds the commands used before you have authenticated to the server, such as the login screen, connect, create character and so on. You can change the path to this set in `settings.CMDSET_UNLOGGEDIN`. This set is never merged together with the other sets so the merge priority (`0`) is not that relevant unless you want to expand the unlogged-in experience. 
 
 Except for the unloggedin cmdset, cmdsets stored on these various levels are merged "downward" in the connection hierarchy. So when merging (with the same priority), Session cmdsets are merged first, followed by Player and finally Character (so Character command overrule Player commands which overrule Session commands as it were). See the next section for details about merge rules. 
 
@@ -72,17 +72,23 @@ The CmdSet's `add()` method can also take another CmdSet as input. In this case 
 
 If you added your command to an existing cmdset (like to the default cmdset), that set is already loaded into memory. You need to make the server aware of the code changes: 
 
+```
     @reload 
+```
 
 You should now be able to use the command. 
 
 If you created a new, fresh cmdset, this must be added to an object in order to make the commands within available. A simple way to temporarily test a cmdset on yourself is use the `@py` command to execute a python snippet:
 
+```python
     @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+```
 
 This will stay with you until you `@reset` or `@shutdown` the server, or you run
 
+```python
     @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
+```
 
 For a quick tutorial on setting up things more permanently  read the [Step by step tutorial](Adding Command Tutorial) for a different way of approaching it. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
@@ -110,11 +116,13 @@ into new sets. This would happen if you, for example, did `object.cmdset.add(MyC
 
 Which of the ingoing commands end up in the merged set is defined by the *merge rule* and the relative *priorities* of the two sets. Removing the latest added set will restore things back to the way it was before the addition.
 
-CmdSets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. The very first cmdset in this stack is called the *Default cmdset* and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
+CmdSets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. CmdSets from other sources are also included in the merger such as those on objects in the same room (like buttons to press) or those introduced by state changes (such as when entering a menu). The cmdsets are all ordered after priority and then merged together in *reverse order*. That is, the higher priority will be merged "onto" lower-prio ones. By defining a cmdset with a merge-priority between that of two other sets, you will make sure it will be merged in between them. 
+
+The very first cmdset in this stack is called the *Default cmdset* and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
 
 !CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
 for example a player entering a dark room. You don't want the player to be able to find everything in the room at a glance - maybe you even want them to have a hard time to find stuff in their backpack! You can
-then define a different CmdSet with commands that override the normal ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot see anything! Another example would be to offer special combat commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets. 
+then define a different CmdSet with commands that override the normal ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot see anything! Another example would be to offer special combat commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets.
 
 ### Merge rules
 
@@ -150,8 +158,8 @@ Below are the available merge types and how they work. Names are partly borrowed
 
 Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:         
 
-- *duplicates* (bool) - determines what happens when two sets of equal      priority merge. Default is that the new set in the merger  (i.e. **A** above) automatically takes precedence. But if *duplicates* is true, the result will be a merger with more than one of each name match.  This will usually lead to the player                      receiving a multiple-match error higher up the road, but can be good for things like cmdsets on non-player                     objects in a room, to allow the system to warn that more than one 'ball' in the room has the same 'kick'                      command defined on it, so it may offer a chance to  select which ball to kick ...  Allowing duplicates                      only makes sense for *Union* and *Intersect*, the setting is ignored for the other mergetypes.
-- _key_mergetypes_ (dict) - allows the cmdset to define a unique mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Priorities still apply. Example: `{'Myevilcmdset','Replace'}` which would make sure for this set to always use 'Replace' on                 `Myevilcmdset` only, no matter what *mergetype* is set to. It is however easy to be confused here. The `key_mergetypes` dictionary *can only work on the cmdset we merge onto*. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set at the time it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"}` or similar. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B. Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately (but not affect other cmdsets with a prio like B).
+- `duplicates` (bool) - determines what happens when two sets of equal      priority merge. Default is that the new set in the merger  (i.e. **A** above) automatically takes precedence. But if *duplicates* is true, the result will be a merger with more than one of each name match.  This will usually lead to the player receiving a multiple-match error higher up the road, but can be good for things like cmdsets on non-player objects in a room, to allow the system to warn that more than one 'ball' in the room has the same 'kick' command defined on it, so it may offer a chance to  select which ball to kick ...  Allowing duplicates only makes sense for *Union* and *Intersect*, the setting is ignored for the other mergetypes.
+- `key_mergetypes` (dict) - allows the cmdset to define a unique mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Example: `{'Myevilcmdset','Replace'}` which would make sure for this set to always use 'Replace' on the cmdset with the key `Myevilcmdset` only, no matter what the main `mergetype` is set to. The `key_mergetypes` dictionary *can only work on the cmdset we merge onto*. When using `key_mergetypes` it is thus important to consider the merge priorities - you must make sure that you pick a priority *between* the cmdset you want to detect and the next higher one, if any. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set at the time it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"}`. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B. Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately.
 
 More advanced cmdset example: 
 
@@ -166,11 +174,11 @@ More advanced cmdset example:
         def at_cmdset_creation(self):
             """
             The only thing this method should need
-            to do is to add commands to the set.                                        
+            to do is to add commands to the set.
             """     
             self.add(mycommands.MyCommand1())
             self.add(mycommands.MyCommand2())
-            self.add(mycommands.MyCommand3())       
+            self.add(mycommands.MyCommand3())
 ```
 
 It is very important to remember that two commands are compared *both* by their `key` properties *and* by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the same.
