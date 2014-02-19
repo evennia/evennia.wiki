@@ -15,14 +15,18 @@ Tags have the following properties, stored in the database:
 - **category** - this category allows for retrieving only specific subsets of tags used for different purposes. An example is how Evennia handles object aliases - these are simply Tags, with the category "alias".
 - **data** - this is an optional text field with information about the tag. Remember that Tags are shared between entities, so this field cannot hold any object-specific information. Usually it would be used to hold info about the group of entities the Tag is tagging. It is not used by default.
 
+There are also two special properties. These should usually not need to be changed or set, it is used internally by Evennia to implement that various other uses it makes of the `Tag` object:
+- **model** - this holds a *natural-key* description of the model object that this tag deals with, on the form *application.modelclass*, for example `objects.objectdb`. It used by the TagHandler of each entity type for organizing the data behind the  scenes.
+- **tagtype** - this is a "category" of sorts for the inbuilt children of Tags, *Aliases* and *Permissions*. The Taghandlers using this special field is especially intended to free up the *category* property for any use you desire. 
+
 ## Using Tags
 
-You can tag [Objects](Objects), [Players](Players) and [Scripts](Scripts). General tags are added by the *Taghandler*. This is simply a property `tags` on the relevant entity: 
+You can tag [Objects](Objects), [Players](Players), [Scripts](Scripts) and [Channels](Comms). General tags are added by the *Taghandler*. This is simply a property `tags` on the relevant entity: 
 
 ```python
      mychair.tags.add("furniture")
      myroom.tags.add("dungeon#01")
-     myscript.tags.add("weather")
+     myscript.tags.add("weather", category="climate")
      myplayer.tags.add("guestaccount")
 ```
 
@@ -45,13 +49,10 @@ or
 
 ## Other Tag handlers
 
-The Tag is a very useful thing and as such they are used under the hood to implement *Aliases* and *Permissions*. These are accessed via their own versons of taghandlers, named logically `aliases` and `permissions`. The only difference between them and what the handler `tags` does is that they use e.g. "object_alias" and "object_permission", "script_aliases" etc. as the default category of the Tags they create. As long as you use the handlers this is not something you need to worry about. 
+The Tag is a very useful thing and as such they are used under the hood to implement *Aliases* and *Permissions*. These are accessed via their own versons of taghandlers, named logically `aliases` and `permissions`. The only difference between them and what the handler `tags` does is that they use the `tagattr` database field to separate these from other Tags.
 
 ## Using Tag categories
 
-As mentioned above, the Tag *category* is used to separate the various types of Tag. The default categories consist of two components, the name of the entity (script, object or player) and the type (alias, permission). Here are the default categories: 
+Generally, tags are enough on their own for grouping objects. Having no tag category is perfectly fine and the normal operation. Simply adding a new Tag for grouping objects is often better than making a new category. So think hard on if you really need to categorize your Tags. 
 
-- On [Objects](Objects): `object_alias, object_permission`
-- On [Players](Players): `player_alias, script_permission`
-- On [Scripts](Scripts): `script_alias`
-- On [Channels](Communications): `channel_alias`
+That said, tag categories can be useful if you build some game system that uses tags and you want to make sure to *only* find those tags when searching. An example of this is found in the [Zones tutorial](Zones). 
