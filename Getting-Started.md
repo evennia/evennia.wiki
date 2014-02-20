@@ -51,7 +51,7 @@ To download/update Evennia:
 
 Optional:
 - [PyPy](http://pypy.org) (v1.7+)
- - Optional faster implementation of Python. See [here](GettingStarted#Optional:_Running_under_PyPy) for how to run Evennia under !PyPy.
+ - Optional faster implementation of Python. See [here](GettingStarted#Optional:_Running_under_PyPy) for how to run Evennia under PyPy.
 
 ## Installing pre-requisites
 
@@ -117,7 +117,7 @@ from your `evennia/` directory to automatically obtain the latest updates.
 
 If you use a graphical GIT client, use the equivalent buttons to perform the above operations. 
 
-*Note: Once you actively decide to go ahead and develop your game and/or want to contribute to Evennia itself you might want to read our [recommendations](Version Control) for more advanced instructions on using Git to set up a sane development environment.* 
+*Note: Once you actively decide to go ahead with developing your game and/or want to contribute to Evennia itself it is a good idea to read our [recommendations](Version Control) for setting up a sane development environment using Git.* 
 
 ## Step 2: Setting up the Server
 
