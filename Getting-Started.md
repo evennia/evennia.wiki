@@ -46,6 +46,8 @@ You'll need the following packages and minimum versions in order to run Evennia:
 
 To download/update Evennia:
 - [GIT](http://git-scm.com/)
+ - Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/)
+ - Mac users can use [MacPorts](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac) or [git-osx-installer](http://code.google.com/p/git-osx-installer/)
 
 Optional:
 - [PyPy](http://pypy.org) (v1.7+)
@@ -60,14 +62,14 @@ Windows users will probably still want to go the ActivePython route instead (see
 ### Linux
 **Linux** package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 
-     apt-get install python python-django python-twisted mercurial python-django-south
+     apt-get install python python-django python-twisted python-django-south  git
 
 *(Gentoo note: Gentoo (and maybe other distros?) seems to distribute Twisted in multiple packages. Beyond the main twisted package you will also need to get at least `twisted-conch` and `twisted-web`).* 
 
-Distributions can usually not keep fully up-to-date with the latest security fixes. So for an online server it is highly recommended to use Python's [easy_install](http://packages.python.org/distribute/easy_install.html) or, better, the newer [pip](http://www.pip-installer.org/en/latest/index.html) to get some or all of the dependencies instead:
+Distributions can usually not keep fully up-to-date with the latest security fixes. So for an online server it is highly recommended to use Python's [easy_install](http://packages.python.org/distribute/easy_install.html) or, better, the newer [pip](http://www.pip-installer.org/en/latest/index.html) to get the pyhon-related dependencies:
 
-     easy_install django twisted pillow mercurial south
-     pip install django twisted pillow mercurial south
+     easy_install django twisted pillow south
+     pip install django twisted pillow south
 
 If you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies. This is useful for automated build systems:
 
@@ -75,7 +77,7 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 ### Mac
 
-**Mac** users *should* be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. 
+**Mac** users *should* be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. GIT can be obtained either via [MacPorts](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac) or [git-osx-installer](http://code.google.com/p/git-osx-installer/).
 
 All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
@@ -87,11 +89,11 @@ Windows users may want to install [ActivePython](http://www.activestate.com/acti
 
 After installing ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line. Then write: 
 
-     pypm install Django Twisted Pillow Mercurial South
+     pypm install Django Twisted Pillow South
 
-This installs everything you need in one go. 
+This installs almost everything you need in one go. You then just needs to get GIT. Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/). 
 
-Windows users not using ActivePython or virtual environments will have to manually download and install the packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (it's usually not harder than running `python setup.py install` from the downloaded package's folder). 
+Windows users not using ActivePython or virtual environments will have to manually download and install all the Python packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (it's usually not harder than running `python setup.py install` from the downloaded package's folder). 
 
 ## Step 1: Obtaining the Server
 
