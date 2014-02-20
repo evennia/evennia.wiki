@@ -4,7 +4,7 @@ easily backtrack these changes, share your development efforts and more. Even if
   
 For more help on using Git, please refer to the [Official Github documentation](https://help.github.com/articles/set-up-git#platform-all).
 
-# Setting up Git
+## Setting up Git
 If you have gotten Evennia installed, you will have Git already and can skip to **Step 2** below. Otherwise you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 
 ### Step 1: Install Git
@@ -32,7 +32,7 @@ To avoid a common issue later, you will need to set a couple of settings; first 
         git config --global user.email "your_email@example.com"
 
 
-# Forking from Evennia
+## Forking from Evennia
 
 ### Step 1: Fork the evennia/master repository
 
@@ -62,6 +62,8 @@ Below we change the active directory to the newly cloned "evennia" directory and
 cd evennia
 git remote add upstream https://github.com/evennia/evennia.git
 ```
+
+## Working with your fork
 
 ### Making a work branch
 
@@ -148,7 +150,7 @@ git merge master
 
 Use `git log` to see what has changed. You may need to restart the server or run `manage.py migrate` if the database schema changed (this will be seen in the commit log and on the mailing list). See the [Git manuals](http://git-scm.com/documentation) for learning more about useful day-to-day commands, and special situations such as dealing with merge collisions.
 
-# Sharing your Code Publicly
+## Sharing your Code Publicly
 
 Up to this point your `mygame` and `myfixes` branches only exist on your local computer. Noone else can see them. If you want a copy of those branches to also appear in your online fork on github, make sure to have checked out your "mygame" branch and then run the following:
 
@@ -187,7 +189,7 @@ This only needs to be done once. If you already created the remote branch earlie
 
 You next need to tell the Evennia developers that they should merge your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your myfixes branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it is deemed suitable. 
 
-# Sharing your Code Privately
+## Sharing your Code Privately
 
 Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
