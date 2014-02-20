@@ -47,7 +47,7 @@ You'll need the following packages and minimum versions in order to run Evennia:
 To download/update Evennia:
 - [GIT](http://git-scm.com/)
  - Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/)
- - Mac users can use [MacPorts](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac) or [git-osx-installer](http://code.google.com/p/git-osx-installer/)
+ - Mac users can use the [git-osx-installer](http://code.google.com/p/git-osx-installer/) or MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 Optional:
 - [PyPy](http://pypy.org) (v1.7+)
@@ -77,7 +77,7 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 ### Mac
 
-**Mac** users *should* be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. GIT can be obtained either via [MacPorts](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac) or [git-osx-installer](http://code.google.com/p/git-osx-installer/).
+**Mac** users *should* be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
