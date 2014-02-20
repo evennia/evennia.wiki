@@ -113,7 +113,9 @@ In the future, you do
 
 from your `evennia/` directory to automatically obtain the latest updates. 
 
-If you use a graphical GIT client, use the equivalent buttons to perform the above operations. See [here](http://code.google.com/p/evennia/wiki/VersionControl) for more advanced suggestions to set up a development environment. 
+If you use a graphical GIT client, use the equivalent buttons to perform the above operations. 
+
+*Note: Once you actively decide to go ahead and develop your game and/or want to contribute to Evennia itself you might want to read our [recommendations](Version Control) for more advanced instructions on using Git to set up a sane development environment.* 
 
 ## Step 2: Setting up the Server
 
