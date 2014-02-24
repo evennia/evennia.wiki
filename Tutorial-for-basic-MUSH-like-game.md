@@ -178,7 +178,7 @@ We can't test things unless we have some chargen areas to test. Log into the gam
 
      @dig chargen:room.ChargenRoom = chargen,finish
 
-This will create a new room of type !ChargenRoom and open an exit `chargen` to it and an exit back here named `finish`. If you see errors at this stage, you must fix them in your code. `@reload` between fixes. Don't continue until the creation seems to have worked okay. 
+This will create a new room of type ChargenRoom and open an exit `chargen` to it and an exit back here named `finish`. If you see errors at this stage, you must fix them in your code. `@reload` between fixes. Don't continue until the creation seems to have worked okay. 
 
      chargen
 
