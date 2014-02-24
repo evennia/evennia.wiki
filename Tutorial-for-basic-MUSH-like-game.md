@@ -150,7 +150,7 @@ Next scroll down and define a new command set at the end of this file, to hold o
         key = "Chargen"
         def at_cmdset_creation(self):
             "This is called at initialization"
-            self.add(mushcommands.CmdSetPower) 
+            self.add(mushcommands.CmdSetPower()) 
 ```
 In the future you can add any number of commands to this cmdset, to expand your character generation system as you desire. Now we need to actually put that cmdset on something so it's made available to users. We could put it directly on the Character, but that would make it available all the time. It's cleaner to put it on a room, so it's only available when players are in the room. 
 
