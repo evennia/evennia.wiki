@@ -81,7 +81,7 @@ Note that this again is made so as to be easy to expand to a full-fledged game. 
 What we need are the following:
 
 - One character generation [Command](Commands) to set the "Power" on the Character
-- A chargen [CmdSet](Command Sets) to hold those two commands. Lets call it ChargenCmdset.
+- A chargen [CmdSet](Command Sets) to hold this command. Lets call it ChargenCmdset.
 - A custom ChargenRoom type that makes this set of commands available to players in such rooms.
 - One such room to test things in.
  
