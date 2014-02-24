@@ -39,7 +39,7 @@ How to change the default typeclass is defined in the [Object Typeclass Tutorial
 1. Create a new object of this typeclass to test, using `@create/drop npc:game.gamesrc.objects.character.Character`. Fix eventual bugs.
 1. When you are sure your new class works okay, add the following line to `game/settings.py`:
    `BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"`
-1. `@reload` Evennia.
+1. `@reload` Evennia (this will not kick anyone from the game).
  
 Here is the simple change to the `character.py` file: 
 ```python
@@ -68,7 +68,7 @@ First we need to tell Evennia that we want to use a custom default command set. 
 1. There is a subfolder here named `examples`. *Copy* `examples/cmdset.py` to your current directory (game/gamesrc/commands).
 1. Edit `game/settings.py`, adding the following line:
    `CMDSET_CHARACTER="game.gamesrc.commands.cmdset.CharacterCmdSet"`
-1. `@reload` Evennia.
+1. `@reload` Evennia (this will not kick anyone from the game).
 
 Evennia will henceforth look to this module's `CharacterCmdSet` class for is character-level commands (the template imports all defaults). Look at this file now and find where in `CharacterCmdSet` new commands are imported and added (there are some commented-out examples). 
 
