@@ -47,23 +47,26 @@ This is a list of resources that may be useful for Evennia users and developers.
 ## Frameworks
 
 - [Django's homepage](http://www.djangoproject.com/)
-- [Documentation](http://docs.djangoproject.com/en)
-- [Code](http://code.djangoproject.com/)
+ - [Documentation](http://docs.djangoproject.com/en)
+ - [Code](http://code.djangoproject.com/)
 - [Twisted homepage](http://twistedmatrix.com/)
-- [Documentation](http://twistedmatrix.com/documents/current/core/howto/index.html)
-- [Code](http://twistedmatrix.com/trac/browser)
+ - [Documentation](http://twistedmatrix.com/documents/current/core/howto/index.html)
+ - [Code](http://twistedmatrix.com/trac/browser)
 
 ## Tools
 
-- [Mercurial tutorial](http://mercurial.selenic.com/wiki/Tutorial)
-- [Another, pretty funny, Mercurial tutorial](http://hginit.com/)
+- [GIT](http://git-scm.com/)
+ - [Documentation](http://git-scm.com/documentation)
+ - [Learn GIT in 15 minutes](http://try.github.io/levels/1/challenges/1) (interactive tutorial)
+- [Django South](http://south.aeracode.org/) (database migrations)
+ - [Documentation](http://south.readthedocs.org/en/latest/)
 - [Sphinx manual](http://sphinx.pocoo.org/contents.html) (compile documentation)
 - [Doxygen](http://www.stack.nl/~dimitri/doxygen/) (build auto-docs)
 
 ## Python Info
 
 - [Python Website](http://www.python.org/)
-- [Documentation](http://www.python.org/doc/)
-- [Tutorial](http://docs.python.org/tut/tut.html)
-- [Library Reference](http://docs.python.org/lib/lib.html)
-- [Language Reference](http://docs.python.org/ref/ref.html)
+ - [Documentation](http://www.python.org/doc/)
+ - [Tutorial](http://docs.python.org/tut/tut.html)
+ - [Library Reference](http://docs.python.org/lib/lib.html)
+ - [Language Reference](http://docs.python.org/ref/ref.html)
