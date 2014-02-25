@@ -21,7 +21,7 @@ Using the full power of Python throughout the server offers some distinct advant
 
 The server ships with a default set of player commands that are similar to the MUX command set. We *do not* aim specifically to be a MUX server, but we had to pick some default to go with (see [this](Soft Code) for more about our original motivations).  It's easy to remove or add commands, or to have the command syntax mimic other systems, like Diku, LP, MOO and so on. Or why not create a new and better command system of your own design. 
 
-## Can I test it somewhere?
+### Can I test it somewhere?
 
 There is a demo install of Evennia available. You can test it directly in your browser by going to http://demo.evennia.com. If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
 
@@ -29,9 +29,9 @@ There are multiple Evennia-based muds under development but they are still not p
 
 Here is a [screenshot](Screenshot) of Evennia.
 
-# Brief summary of features
+## Brief summary of features
 
-## Technical
+### Technical
 
 - Game development is done by the server importing your normal Python modules. Specific server features are implemented by overloading hooks that the engine calls appropriately.
 - All game entities are simply Python classes that handles database negotiations behind the scenes without you needing to worry.
@@ -45,7 +45,7 @@ Here is a [screenshot](Screenshot) of Evennia.
 - All source code is extensively documented.
 - Unit-testing suite, including tests of default commands and plugins
 
-## Default content
+### Default content
 
 - Basic classes for Objects, Characers, Rooms and Exits
 - Basic login system, using the Player's login name as their in-game Character's name for simplicity
@@ -53,7 +53,7 @@ Here is a [screenshot](Screenshot) of Evennia.
 - In-game Tutorial
 - Contributions folder with working, but optional, code such as alternative login, menus, character generation and more
 
-## Standards/Protocols supported
+### Standards/Protocols supported
 
 - Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/))
 - ANSI, xterm256 colours
@@ -65,36 +65,35 @@ Here is a [screenshot](Screenshot) of Evennia.
 - RSS feeds can be echoed to in-game channels
 - Several different databases supported (SQLite3, MySQL, ...)
 
-For more extensive feature information, see [here](http://code.google.com/p/evennia/wiki/DeveloperCentral).
+For more extensive feature information, see [here](Developer Central).
 
-# What you need to know to work with Evennia
+## What you need to know to work with Evennia
 
 Assuming you have Evennia working (see the [quick start instructions](Getting Started))
 and have gotten as far as to start the server and connect to it with
 the client of your choice, here's what you need to know depending on
 your skills and needs. 
 
-## I don't know (or don't want to do) any programming - I just want to run a game!
+### I don't know (or don't want to do) any programming - I just want to run a game!
 
-Evennia comes with a default set of commands for the Python newbies and for those who need to get a game running *now*. Stock Evennia is enough for running a simple 'Talker'-type game - you can build and describe rooms and basic objects, have chat channels, do emotes and other things suitable for a social or free-form MU`*`. Combat, mobs and other game elements are not included, so you'll have a very basic game indeed if you are not willing to do at least *some* coding. 
+Evennia comes with a default set of commands for the Python newbies and for those who need to get a game running *now*. Stock Evennia is enough for running a simple 'Talker'-type game - you can build and describe rooms and basic objects, have chat channels, do emotes and other things suitable for a social or free-form MU\*. Combat, mobs and other game elements are not included, so you'll have a very basic game indeed if you are not willing to do at least *some* coding. 
 
-## I know basic Python, or I am willing to learn
+### I know basic Python, or I am willing to learn
 
 Evennia's source code is extensively 
-documented and [viewable online](https://github.com/evennia/evennia). We also have a comprehensive [online manual](https://github.com/evennia/evennia/wiki) with lots of examples. But while Python is a
-relatively easy programming language, it still represents a learning
-curve if you are new to programming. You should probably sit down
+documented and [viewable online](https://github.com/evennia/evennia). We also have a comprehensive [online manual](https://github.com/evennia/evennia/wiki) with lots of examples. But while Python is considered a
+very easy programming language to get into, you do have a learning curve to climb if you are new to programming. You should probably sit down
 with a Python beginner's [tutorial](http://docs.python.org/tutorial/) (there are plenty of them on the web if you look around) so you at least know what you are seeing. To efficiently code your dream game in Evennia you don't need to be a Python guru, but you do need to be able to read example code containing at least these basic Python features:
-- Importing python modules
-- Using variables, [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements) and [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions)
+- Importing and using python [modules](http://docs.python.org/2/tutorial/modules.html)
+- Using [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements) and [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions)
 - Using [lists, dictionaries and list comprehensions](http://docs.python.org/tutorial/datastructures.html)
 - Doing [string handling and formatting](http://docs.python.org/tutorial/introduction.html#strings)
-- Using [Classes](http://docs.python.org/tutorial/classes.html), their methods and properties
+- Have a basic understanding of [object-oriented programming](http://www.tutorialspoint.com/python/python_classes_objects.htm), using [Classes](http://docs.python.org/tutorial/classes.html), their methods and properties
 
 Obviously, the more things you feel comfortable with, the easier time you'll have to find your way. 
 With just basic knowledge you should be able to define your own [Commands](Commands), create custom [Objects](Objects) as well as make your world come alive with basic [Scripts](Scripts). You can definitely build a whole advanced and customized game from extending Evennia's examples only.
 
-## I know my Python stuff and I am willing to use it!
+### I know my Python stuff and I am willing to use it!
 
 Even if you started out as a Python beginner, you will likely get to this point after working on your game for a while. 
 With more general knowledge in Python the full power of Evennia opens
