@@ -1,4 +1,5 @@
 [](Shows where everything is in the codebase.)
+
     evennia/  
       ev.py
       contrib/
@@ -24,9 +25,7 @@ The file `ev.py` is important to remember. This is the home of Evennia's flat AP
 
 ## The `docs/` directory
 
-This contains Evennia's offline documentation. The main source of up-to-date documentation is the online wiki however. 
-
-Read `sphinx/README` for instructions on building the ReST documentation, based on a current snapshot of the wiki. This can be browsed offline or made into a PDF for printing etc. Since these files are automatically converted directly from the wiki files, there may be formatting problems here and there, especially if trying to convert to printable format. 
+This is mostly empty since the main source of up-to-date documentation is the online wiki. 
 
 You can create the Evennia *autodocs* by following the instructions in `doxygen/README`. This will make use of the source code itself to create a nice browsable web-index of all the sources and comments. In the same way you could in theory also create nice `LaTeX`-formatted PDFs of the Evennia source (all 400+ pages of it ...). 
 
@@ -109,9 +108,9 @@ You should never modify anything in this folder directly since it might be chang
       utils/
       web/
 
-Most of the folders in `src/` are technically "Django apps", identified by containing a file `models.py` and usually `managers.py`. A Django *model* is a template for how to save data to the database. In order to offer full-persistence, Evennia uses models extensively. The *manager* is used to conveniently access objects in the database. Even if you don't know Django, you can easily use the methods in the respective managers by accessing them through the *objects* property of each corresponding model. Example: in `src/objects/models.py` there is a model named `ObjectDB`. In the same folder, there is also a manager found in `src/objects/managers.py`. To access one of the manager's methods, such as `object_search()`, you would need to do `ObjectDB.objects.object_search(...)`.
+Most of the folders in `src/` are technically "Django apps". They are identified by containing a file `models.py` and usually `managers.py`, `admin.py` as well as a subfolder `migrations`. 
 
-All Django app folders also have a file `admin.py`. This tells Django's web features to automatically build a nice web-based admin interface to the database. This means that you can add/edit/delete objects through your browser.
+A Django *model* is a template for how to save data to the database. In order to offer full-persistence, Evennia uses models extensively. They are defined in the respeective `model.py` file. The `managers.py` contains classes for accessing existing objects in the database. The `admin.py` file tells Django's web features to automatically build a nice web-based admin interface to the database. This means that you can add/edit/delete objects through your browser. Finally, the `migrations` subfolder contains slews of database schema update files. They are used by `south` to seamlessly migrate the database schema when it changes (you shouldn't need to mess with this). 
 
 In the root of the `src` directory lies the `settings_defaults.py`
 file. This is the main configuration file of Evennia. You should
@@ -122,7 +121,7 @@ you want to customize any setting.
 
 This directory contains the [command system](Commands) of Evennia. It defines basic command functions, parsing and command-set handling as well as the default command set.  
 
-`commands/default/` holds a multitude of modules that together form Evennia's default ([Mux-like](Using MUX As a Standard)) command set. The files `game/gamesrc/basecommand.py` and `game/gamesrc/basecmdset.py` both link to their respective parents here. If you want to edit a default command, copy&paste the respective module to `game/gamesrc/commands/` and edit the default cmdset to point to your copy.  
+`commands/default/` holds a multitude of modules that together form Evennia's default ([Mux-like](Using MUX As a Standard)) command set. If you want to edit a default command, copy&paste the respective module to `game/gamesrc/commands/` and edit the default cmdset to point to your copy (see the [Command Tutorial](Command Tutorial)).  
 
 ### `src/comms/`
 
