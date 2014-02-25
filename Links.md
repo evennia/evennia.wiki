@@ -1,7 +1,7 @@
 [](A long list of Evennia, MUD and other game-related resources.)
 This is a list of resources that may be useful for Evennia users and developers.
 
-## Evennia links
+### Evennia links
 
 - [Evennia's main portal page](http://www.evennia.com) (RSS feeds to updates)
 - [Evennia forums](http://www.evennia.com/discussions)
@@ -10,7 +10,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia mailing list](http://groups.google.com/group/evennia) (better web interface can be found from the portal)
 - [Evennia development blog](http://evennia.blogspot.se/)
 
-## Third-party Evennia links
+### Third-party Evennia links
 
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) (also convert to PDF)
 - [Hosting Evennia on Webfaction](http://lotek.heavy.ch/evennia#Hosting)
@@ -22,7 +22,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 
-## General mud/game development ideas and discussions
+### General mud/game development ideas and discussions
 
 - [MudLab](http://mudlab.org/) mud design discussion forum
 - [MudConnector](http://www.mudconnect.com/) mud listing and forums
@@ -38,13 +38,13 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [What Games Are](http://whatgamesare.com/) is a blog about general game design (not MUD-specific)
 - [The Alexandrian](http://thealexandrian.net/) is a blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
 
-## Litterature
+### Litterature
 
 - Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Discusses basically everything you need to think about and more.
 - Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and is very easy to follow for a modern reader. Required reading if you think of implementing a sane game economic system.
 - David M. Beazley *Python Essential Reference (4th ed)* ([amazon page](http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/)) - Our recommended book on Python; it not only efficiently summarizes the language but is also an excellent reference to the standard library for more experienced Python coders.
 
-## Frameworks
+### Frameworks
 
 - [Django's homepage](http://www.djangoproject.com/)
  - [Documentation](http://docs.djangoproject.com/en)
@@ -53,7 +53,7 @@ This is a list of resources that may be useful for Evennia users and developers.
  - [Documentation](http://twistedmatrix.com/documents/current/core/howto/index.html)
  - [Code](http://twistedmatrix.com/trac/browser)
 
-## Tools
+### Tools
 
 - [GIT](http://git-scm.com/)
  - [Documentation](http://git-scm.com/documentation)
@@ -63,7 +63,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Sphinx manual](http://sphinx.pocoo.org/contents.html) (compile documentation)
 - [Doxygen](http://www.stack.nl/~dimitri/doxygen/) (build auto-docs)
 
-## Python Info
+### Python Info
 
 - [Python Website](http://www.python.org/)
  - [Documentation](http://www.python.org/doc/)
