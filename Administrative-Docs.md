@@ -1,7 +1,7 @@
 [](Administration section index.)
 The following pages are aimed at game administrators -- the higher-ups that possess shell access and are responsible for managing the game.
 
-## Installation and Early Life
+### Installation and Early Life
 
 - [Choosing an SQL Server](Choosing An SQL Server)
 - [Getting Started - Installing Evennia](Getting Started)
@@ -9,7 +9,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Keeping your game up to date](Updating Your Game)
 - [Making your game available online](Online Setup)
 
-## Customizing the server
+### Customizing the server
 
 - [Changing the Settings](The Settings File)
 - [Change Evennia's language](Internationalization)
@@ -20,11 +20,11 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [How to connect Evennia to an IMC2 network](IMC2)
 - [How to connect Evennia to RSS feeds](RSS)
 
-## Administrating the running game
+### Administrating the running game
 
 - [Banning](Banning) and deleting users
 
-## Working with Evennia
+### Working with Evennia
 
 - [Setting up your work environment with version control](Version Control)
 - [First steps coding with Evennia](First Steps Coding)
