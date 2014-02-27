@@ -1,6 +1,6 @@
 [](Summing up how to best get help or give it.)
 
-# How to *get* Help
+### How to *get* Help
 
 If you cannot find what you are looking for in the [online documentation](Home), here's what to do:
  
@@ -10,7 +10,7 @@ If you cannot find what you are looking for in the [online documentation](Home),
 - If you want more direct discussions with developers and other users, consider dropping into our IRC chat channel [#evennia](http://webchat.freenode.net/?channels=evennia) on the *Freenode* network. Please note however that you have to be patient if you don't get any response immediately; we are all in very different time zones and many have busy personal lives. So you might have to hang around for a while - you'll get noticed eventually!
 
 
-# How to *give* Help
+### How to *give* Help
 
 Evennia is a completely non-funded project. It relies on the time donated by its users and developers in order to progress. 
 
