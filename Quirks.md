@@ -3,7 +3,7 @@ This is a list of various quirks or common stumbling blocks that people often as
 
 Actual Evennia bugs should be reported in [Issues](https://code.google.com/p/evennia/issues/list).
 
-## Editing code directly in `src/`
+### Editing code directly in `src/`
 
 Don't do this. Doing local changes to `src` will eventually conflict with changes done by the Evennia developers. Rather you should import `src`-modules into your own custom modules in `game/gamesrc` (or copy&paste them over if you want to expand on the defaults). Next you re-point the relevant links in your `settings` file to point to your custom modules instead of the default ones. 
 
@@ -11,25 +11,25 @@ If you want to expand the web interface, copy the entire `src/web` folder over t
 
 If you find that `src` lacks some functionality you need, make an [Issue](https://code.google.com/p/evennia/issues/list) of the type *Feature Request*. Or become a part of the Evennia development and submit your own additions to the core. 
 
-## Use @reload to see changes to your typeclasses
+### Use @reload to see changes to your typeclasses
 
 Firstly: Reloading the server is a safe and usually quick operation which will *not* disconnect any players.
 
 New users tend to forget this step. When editing source code (such as when tweaking typeclasses and commands or adding new commands to command sets) you need to either use the in-game `@reload` command or, from the command line do `python evennia.py reload` before you see your changes. 
 
-## Create typeclassed object by calling the typeclass
+### Create typeclassed object by calling the typeclass
 
 Alas, you cannot create a new Typeclass by just initializing the classname. So `obj = Object()` won't do what you want. Whereas Evennia's Typeclasses behave *pretty much* like normal Python classes, this is one of the situations where they don't. You need to use Evennia's create functions to add new objects. So use e.g. `ev.create_object()`, `ev.create_script()` etc. (these are defined in `src/utils/create.py`). This will set up the Typeclass database connection behind the scenes. 
 
 In the same vein, you cannot overload `__init__()`, `__setattr__` or `__getattribute__` on Typeclasses. Use the hook methods (`at_object_creation()` etc) instead. 
 
-## Web admin to create new Player
+### Web admin to create new Player
 
 If you use the default login system and is trying to use the Web admin to create a new Player account, you need to consider which `MULTIPLAYER_MODE` you are in. If you are in `MULTIPLAYER_MODE` `0` or `1`, the login system expects each Player to also have a Character object named the same as the Player - there is no character creation screen by default. If using the normal mud login screen, a Character with the same name is automatically created and connected to your Player. From the web interface you must do this manually. 
 
 So, when creating the Player, make sure to also create the Character *from the same form* as you create the Player from. This should set everything up for you. Otherwise you need to manually set the "player" property on the Character and the "character" property on the Player to point to each other. You must also set the lockstring of the Character to allow the Player to "puppet" this particular character.
 
-## Mutable attributes and their connection to the database
+### Mutable attributes and their connection to the database
 
 When storing a mutable object (usually a list or a dictionary) in an Attribute
 
@@ -55,14 +55,14 @@ If you don't want this, convert the mutable object to its normal Python form.
 
 The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist` remains unchanged. You'd need to explicitly re-assign to the `mylist` Attribute in order to update the database. If you store nested mutables you only need to convert the "outermost" one in order to "break" the connection to the database like this. See [Attributes](Attributes) for more details. 
 
-## Commands are matched by name or alias
+### Commands are matched by name or alias
 
 When merging [command sets](Commands) it's important to remember that command objects are identified *both* by key *or* alias. So if you have a command with a key `look` and an alias `ls`, introducing another command with a key `ls` will be assumed by the system to be *identical* to the first one. This usually means merging cmdsets will overload one of them depending on priority. Whereas this is logical once you know how command objects are handled, it may be confusing if you are just looking at the command strings thinking they are parsed as-is.
 
-## General shakiness of the web admin
+### General shakiness of the web admin
 
 Since focus has been on getting the underlying python core to work efficiently, the web admin is not quite as stable nor easy to use as we'd like at this point. Also, the web-based html code is, while working, not very pretty or clean. These are areas where we'd much appreciate getting more input and help. 
 
-# Known upstream bugs
+### Known upstream bugs
 
 There are no known upstream bugs at this time.
