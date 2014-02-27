@@ -1,7 +1,7 @@
 [](Index for all pages related to building a game world.)
 This section contains information useful to world builders. 
 
-## Building basics
+### Building basics
 
 - [Default in-game commands](Default Command Help)
 - [Building Quick-start](Building Quickstart)
@@ -9,13 +9,13 @@ This section contains information useful to world builders.
 - [Adding colour](Colours)
 - [Customizing the connection screen](Connection Screen)
 
-## Advanced building and World building
+### Advanced building and World building
 
 - [Overview of batch processors](Batch Processors)
  - [Batch-command processor](Batch Command Processor)
  - [Batch-code processor](Batch Code Processor)
 - [Adding Zones](Zones)
 
-## The Tutorial world
+### The Tutorial world
 
 - [Introduction and setup](Tutorial World Introduction)
