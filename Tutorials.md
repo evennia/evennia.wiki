@@ -3,12 +3,12 @@ This is a summary of Evennia documentation available on a step-by-step or tutori
 
 The main resource for coders is the [Developer Central](Developer Central) - refer to that if a tutorial mentions a feature you are not familiar with.
 
-## Building
+### Building
 
 - [Tutorial: Building Quick-start](Building Quickstart)
 - More building details are found in the [Builder Docs](Builder Docs).
 
-## Coding basics
+### Coding basics
 
 These instructions go into specific details are how to set things up, code and use some basic features. 
 
@@ -26,7 +26,7 @@ These tutorials represent more worked examples.
 - See also the `contrib/` folder and the `example/` subdirectories inside the various folders of `game/gamesrc/`.
 
 
-## Specific Implementation ideas
+### Specific Implementation ideas
 
 These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who knows to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
 
