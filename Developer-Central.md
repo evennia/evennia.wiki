@@ -1,7 +1,7 @@
 [](Main hub for all technical developer and coding information.)
 This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself. Everyone is welcome to [help out](Contributing)! If you have any questions, please feel free to ask them in the [Forum/Discussion Group](http://www.evennia.com). If you want more docs on a particular issue, consider filling out our [online form](https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0) and tell us! Bugs should be reported to the [Issue tracker](https://github.com/evennia/evennia/issues). You can find more links to Evennia resources from the [Links](Links) page.
 
-## General Evennia development information
+### General Evennia development information
 
 - [Introduction to coding with Evennia](Coding Introduction)
 - [Evennia Licensing FAQ](Licensing)
@@ -12,7 +12,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Planning your own Evennia game](Game Planning)
 - [First steps coding Evennia](First Steps Coding)
 
-## Evennia Component Documentation
+### Evennia Component Documentation
 
 - [ev - the flat API](ev API)
 
@@ -38,7 +38,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Out-of-band communication](OOB)
 - [Configuration and module plugins](Server Conf)
 
-## Programming Evennia
+### Programming Evennia
 
 - [Running and Testing Python code from inside the game](Execute Python Code)
 - [Useful coding utilities](Coding Utils)
@@ -46,7 +46,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Running processes asynchronously](Async Process)
 - [Expanding Evennia with new database models](New Models)
 
-## Developer brainstorms and whitepages
+### Developer brainstorms and whitepages
 
 *In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road.*
 - [Basic game system implementation](Workshop Default Game) (inactive)
