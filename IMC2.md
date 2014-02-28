@@ -1,4 +1,7 @@
 [](Connecting your game to an external InterMud channel.)
+
+*Note: Due to difficulty in testing (MUDBytes' talon mud referential mud is down), the imc2 implementation may currently be buggy or even non-working.*
+
 [IMC2](http://en.wikipedia.org/wiki/InterMUD), *InterMud Communications, protocol version 2*, is a protocol that allows individual mud games (Evennia-powered or not) to connect to a remote server for the purpose of IRC-like communication with other games. By connecting your MUD to IMC, you and your admins/players will be able to communicate with players on other muds connected to the network! Note that you can use IMC2 also if your Evennia install is only running locally on your computer -all you need is an internet connection.
 
 Evennia's IMC implementation is special in that it integrates Evennia's normal channel system with IMC. The basic principle is that you "connect" an IMC channel to an existing Evennia channel. Users on the IMC network will then see what is said on the channel and vice versa. 
@@ -26,7 +29,7 @@ For testing, you can connect your mud client to the IMC mini-mud called *Talon* 
 
 Evennia maps in-game channels to remote IMC channels. This means that you get all of the features of the local comm system for remote IMC channels as well (channel history, permissions-based channel entry, etc.) 
 
-Let's create a dedicated Evennia channel to host imc communications (you could also use an existing channel like `ooc` if you wanted):
+Let's create a dedicated Evennia channel to host imc communications (you could also use an existing channel like `public` if you wanted):
 
      @ccreate imc2 = This is connected to an IMC2 channel!
 
