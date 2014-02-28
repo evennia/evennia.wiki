@@ -10,15 +10,15 @@ Here is an example of its use:
 
 ```python
     # we assume that obj already has a hook "at_tick" defined on itself
-    from src.scripts.tickerhandler import TICKER_HANDLER
+    from ev import tickerhandler
  
-    TICKER_HANDLER.add(obj, 20)
+    ticker_handler.add(obj, 20)
 ``` 
 
 That's it - from now on, `obj.at_tick()` will be called every 20 seconds. 
 
 ```python
-    TICKER_HANDLER.remove(obj, 20)
+    ticker_handler.remove(obj, 20)
 ```
 
 Note that you have to also supply `interval` to identify which subscription to remove. This is because the TickerHandler maintains a pool of tickers and a given object can subscribe to be ticked at any number of different intervals.
@@ -26,33 +26,18 @@ Note that you have to also supply `interval` to identify which subscription to r
 You can also direct the TickerHandler to call another hook: 
 
 ```python
-    TICKER_HANDLER.add(obj, 10, hook_key="at_ten_seconds")
+    tickerhandler.add(obj, 10, hook_key="at_ten_seconds")
 ```
 
-*Remember that as far as the handler goes, it's the object and the interval that identifies a subscription* - so you can only ever subscribe an object to call one hook in a given interval, never more (just make your hook handle all the cases if you need that). 
+*Remember that as far as the handler goes, it's the object and the interval that identifies a subscription* - so you can only ever subscribe an object to call *one* hook in a given interval, never more (just make your one hook handle all the cases if you need that). 
 
-The hook method, which you have to define on your [Typeclass](Typeclasses), has the form `at_tick(*args, **kwargs)` where arguments and keywords are passed through from the `TICKER_HANDLER.add()` call. Note that these arguments are stored in text form in order for the system to survive a reboot, so you may not use database objects as arguments or keywords; this will lead to unexpected results. 
+The hook method, which you have to define on your [Typeclass](Typeclasses), has the form `hookname(*args, **kwargs)` where arguments and keywords are passed through from the `tickerhhandler.add()` call. Note that these arguments are stored in text form in order for the system to survive a reboot, so you may *not* use database objects as arguments or keywords; this will lead to unexpected results. 
 
-When testing, you can stop all tickers in the entire game with `TICKER_HANDLER.clear()`. You can also view the currently subscribed objects with `TICKER_HANDLER.all()`.
+When testing, you can stop all tickers in the entire game with `tickerhandler.clear()`. You can also view the currently subscribed objects with `tickerhandler.all()`.
 
 See the [Weather Tutorial](Weather Tutorial) for an example of using the TickerHandler.
 
-## Extending TickerHandler
-
-The TickerHandler is meant for efficiently updating large swathes of objects at the same time. Everything you do with the TickerHandler you could also implement using [Scripts](Scripts), which are considerably more flexible. 
-
-You might however decide to make a child of TickerHandler for some reason, so here is how that is done. 
-
-`TickerHandler` actually don't use Scripts, but Twisted primitives directly. It consists of three parts. The upper level is the `TickerHandler` class itself, which offers the API towards the user. This makes use of a `TickerPool`. The pool dynamically grows and shrinks with `Tickers` running at the requested intervals. When a user adds a new subscription and update interval, the Pool makes sure that the subscribing object is either added to the subscription of an existing ticker or a new one is created for the requested time interval. When a ticker has no more subscriptions is it quietly killed. 
-
-If one wanted to implement some other functionality of TickerHandler (such as not calling hook methods on objects in the database but some other entity), some or all of the three components can be overloaded to use custom versions of the underlying parts. See The [OOBTicker](https://github.com/evennia/evennia/blob/master/src/server/oobhandler.py) for an example of a reworked implementation. 
-
-By default the TickerHandler (or your custom child) will not survive a server reboot. For it to do so, you must also do the following: 
-
-- Specify a unique save-name for the handler's data. This is the lone argument to instantiating the handler: `myhandler = MyTickerHandler("mytickerhandler_storage")` When this is set, the handler will save its data as it is updated (there is no need to call `myhandler.save()` explicitly). 
-- Make sure that `myhandler.restore()` is called when the server starts. For this you need to set up the [at_server_startstop.py](https://github.com/evennia/evennia/wiki/Server%20Conf) plugin module to make the call.
-
-## When *not* to use TickerHandler
+### When *not* to use TickerHandler
 
 Using the TickerHandler may sound very useful but it is important to consider when not to use it. Even if you are used to habitually relying on tickers for everything in other code bases, stop and think about what you really need it for. This is the main point: 
  
@@ -66,6 +51,18 @@ So, if you consider a ticker that will fire very often but which you expect to c
 
 The main reason for needing a ticker is when you want things to happen to multiple objects at the same time without input from something else. 
 
+### Extending TickerHandler
+*This is considered an advanced topic.*
 
+The TickerHandler is meant for efficiently updating large swathes of objects at the same time. Everything you do with the TickerHandler you could also implement using [Scripts](Scripts), which are considerably more flexible. 
 
+You might however decide to make a child of TickerHandler for some reason, so here is how that is done. 
 
+The main `TickerHandler` class sits in `src/scripts/tickerhandler.py`. It actually doesn't use Scripts, but Twisted primitives directly. It consists of three parts. The upper level is the `TickerHandler` class itself, which offers the API towards the user. This makes use of a `TickerPool`. The pool dynamically grows and shrinks with `Tickers` running at the requested intervals. When a user adds a new subscription and update interval, the Pool makes sure that the subscribing object is either added to the subscription of an existing ticker or a new one is created for the requested time interval. When a ticker has no more subscriptions is it quietly killed. 
+
+If one wanted to implement some other functionality of TickerHandler (such as not calling hook methods on objects in the database but on some other entity), some or all of the three components can be overloaded to use custom versions of the underlying parts. See The [OOBTicker](https://github.com/evennia/evennia/blob/master/src/server/oobhandler.py) for an example of a reworked implementation. 
+
+By default your custom Tickerhandler will not survive a server reboot. For it to do so, you must also do the following: 
+
+- Specify a unique save-name for the handler's data. This is the lone argument to instantiating the handler: `myhandler = MyTickerHandler("mytickerhandler_storage")` When this is set, the handler will save its data as it is updated (there is no need to call `myhandler.save()` explicitly). 
+- Make sure that `myhandler.restore()` is called when the server starts. For this you need to set up the [at_server_startstop.py](https://github.com/evennia/evennia/wiki/Server%20Conf) plugin module to make the call.
