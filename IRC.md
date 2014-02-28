@@ -16,7 +16,7 @@ If you already know how IRC works, this should be pretty self-evident to use. Re
 
 ## Setting up IRC, step by step
 
-You can connect IRC to any Evennia channel, but for testing, let's set up a new channel `irc`.
+You can connect IRC to any Evennia channel (so you could connect it to the default *public* channel if you like), but for testing, let's set up a new channel `irc`.
 
      @ccreate irc = This is connected to an irc channel!
 
