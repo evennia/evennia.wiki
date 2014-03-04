@@ -35,7 +35,7 @@ If you run into problems, or have success running Evennia on another platform, p
 You'll need the following packages and minimum versions in order to run Evennia:
 
 - [Python](http://www.python.org) (v2.6+, not supporting v3.x).
- - Windows users are recommended to use [ActivePython](http://www.activestate.com/activepython/downloads) instead.
+ - Windows users are recommended to use [ActivePython](http://www.activestate.com/activepython/downloads) instead (but that may have issues with outdated packages, see notes under Windows installation).
 - [Twisted](http://twistedmatrix.com) (v11.0+)
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
  - Windows users might also need [pywin32](http://sourceforge.net/projects/pywin32).
@@ -84,6 +84,8 @@ All interaction is done from a terminal window. You might need to get the [Xcode
 #### Windows
 
 **Windows** users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/).
+
+*Note: Currently (March 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment best off installing the individual packages separately and installing them with their respective installers rather than using ActivePython.*
 
 Windows users may want to install [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `easy_install`/`pip` above.  This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
