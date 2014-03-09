@@ -7,9 +7,55 @@ A *Portal Session* is the basic data object representing an external connection 
 
 It's technically sometimes hard to separate the concept of *Session* from the concept of *Protocol* since both depend heavily on the other.
 
-Protocols and Sessions both belong in `src/server/`, so adding new protocols is one of the rare situations where development needs to happen in `src/` (in fact, if you do add a new useful protocol, consider contacting Evennia devs so we can include it in the main Evennia distribution!).
+## Adding custom Protocols
 
-## Protocols
+Evennia has a plugin-system that allows you to add new custom Protocols without editing any files in `src/`. To do this you need to add the protocol as a new "service" to the application. 
+
+Take a look at for example `src/server/portal.py`, notably the sections towards the end of that file. These are where the various in-built services like telnet, ssh, webclient etc are added to the Portal (there is an equivalent but shorter list in `src/server.server.py`. 
+
+To add a new service of your own (for example your own custom client protocol) to e.g. the Portal, create a new module in `game/gamesrc/conf/`. Let's call it `myproc_plugin.py`. We need to tell the Server or Portal that they need to import this module. In `game/settings.py`, add one of the following: 
+
+```python
+    # add to the Server
+    SERVER_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin')
+    # or, if you want to add to the Portal
+    PORTAL_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin') 
+```
+
+This module can contain whatever you need to define your protocol, but it *must* contain a function `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function `start_plugin_services` must contain all startup code the server need. The `app` argument is a reference to the Portal application itself so the custom service can be added to it. The function should not return anything. 
+
+This is how it can look: 
+
+```python
+    # game/gamesrc/conf/myproc_plugin.py
+    
+    # here the new Portal Twisted protocol is defined
+    class MyOwnFactory( ... ):
+       [...]
+    
+    # some configs
+    MYPROC_ENABLED = True # convenient off-flag to avoid having to edit settings all the time
+    MY_PORT = 6666
+    
+    def start_plugin_services(portal):
+        "This is called by the Portal during startup"
+         if not MYPROC_ENABLED:
+             return 
+         # output to list this with the other services at startup
+         print "  myproc: %s" % MY_PORT
+    
+         # some setup (simple example)
+         factory = MyOwnFactory()
+         my_service = internet.TCPServer(MY_PORT, factory)
+         # all Evennia services must be uniquely named
+         my_service.setName("MyService")
+         # add to the main portal application
+         portal.services.addService(my_service)
+```
+
+Once the module is defined and targeted in settings, just reload the server and your new protocol/services should start with the others.
+
+## Writing your own Protocol
 
 Writing a stable communication protocol from scratch is not something we'll cover here, it's no trivial task. The good news is that Twisted offers implementations of many common protocols, ready for adapting. 
 
@@ -35,7 +81,8 @@ Whereas we don't know the method names of a Twisted Protocol (this can vary from
 The Session class must implement the following method hooks (which must be named exactly like this):
  
 - `disconnect()` - called when manually disconnecting. Must call the protocol-specific disconnect method (e.g. `connectionLost` above)
-- `data_out(string="", data=None)` - data from Evennia to player. This method should handle any protocol-specific processing before relaying data on to a send-method like `self.sendLine()` mentioned above. `string` is normally a raw text string with formatting. `data` can be a collection of any extra information the server want to give to the protocol- it's completely up to the Protocol to handle this. To take an example, telnet assumes `data` to be either `None` or a dictionary with flags for how the text should be parsed. From inside Evennia, `data_out` is often called with the alias `msg` instead.
+- `data_in(text=None **kwargs)` - data from player to Evennia. This is usually just a wrapper for whatever input method the protocol actually uses but keeps the protocol consistent. It usually sends its data on to `self.sessionhandler.data_in`.
+- `data_out(text=None, **kwargs)` - data from Evennia to player. This method should handle any protocol-specific processing before relaying data on to a send-method like `self.sendLine()` mentioned above. The optional keyword arguments can be used to relay options etc to the protocol. In the example of telnet the keywords are flags for how the text should be parsed for ANSI sequences. From inside Evennia, `data_out` is often called with the alias `msg` instead.
 
 
 ## Out-of-band communication
@@ -121,53 +168,6 @@ As seen, `oob_data` takes the values and formats into a form the protocol unders
 
 To have the Server update the client regularly, simply create a global [Script](Scripts) that upon each repeat creates the request dictionary (basically faking a request from the portal) and sends it directly to `src.server.sessionhandler.oob_data_in(session.sessid, datadict)`. Loop over all relevant sessions. The Server will treat this like a Portal call and data will be sent back to be handled by the portal as normal.
 
-# Adding custom Protocols
-
-Evennia has a plugin-system that allows you to add new custom Protocols without editing any files in `src/`. To do this you need to add the protocol as a new "service" to the application. 
-
-Take a look at for example `src/server/portal.py`, notably the sections towards the end of that file. These are where the various in-built services like telnet, ssh, webclient etc are added to the Portal (there is an equivalent but shorter list in `src/server.server.py`. 
-
-To add a new service of your own (for example your own custom client protocol) to e.g. the Portal, create a new module in `game/gamesrc/conf/`. Let's call it `myproc_plugin.py`. We need to tell the Server or Portal that they need to import this module. In `game/settings.py`, add one of the following: 
-
-```python
-    # add to the Server
-    SERVER_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin')
-    # or, if you want to add to the Portal
-    PORTAL_SERVICES_PLUGIN_MODULES.append('game.gamesrc.conf.myproc_plugin') 
-```
-
-This module can contain whatever you need to define your protocol, but it *must* contain a function `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function `start_plugin_services` must contain all startup code the server need. The `app` argument is a reference to the Portal application itself so the custom service can be added to it. The function should not return anything. 
-
-This is how it can look: 
-
-```python
-    # game/gamesrc/conf/myproc_plugin.py
-    
-    # here the new Portal Twisted protocol is defined
-    class MyOwnFactory( ... ):
-       [...]
-    
-    # some configs
-    MYPROC_ENABLED = True # convenient off-flag to avoid having to edit settings all the time
-    MY_PORT = 6666
-    
-    def start_plugin_services(portal):
-        "This is called by the Portal during startup"
-         if not MYPROC_ENABLED:
-             return 
-         # output to list this with the other services at startup
-         print "  myproc: %s" % MY_PORT
-    
-         # some setup (simple example)
-         factory = MyOwnFactory()
-         my_service = internet.TCPServer(MY_PORT, factory)
-         # all Evennia services must be uniquely named
-         my_service.setName("MyService")
-         # add to the main portal application
-         portal.services.addService(my_service)
-```
-
-Once the module is defined and targeted in settings, just reload the server and your new protocol/services should start with the others.
 
 # Assorted notes
 
