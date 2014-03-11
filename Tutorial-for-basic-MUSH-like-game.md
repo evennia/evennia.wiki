@@ -286,7 +286,7 @@ The line
 ```
 is what we want, it's responsible for showing character names (The `{c` and `{n` are just [ANSI color markers](Colours) to make the character names bright cyan). Change this line to
 ```python
-     users.append("{c%s{n (cs:%i)" % (key, con.db.combat_score))
+     users.append("{c%s{n (cs:%s)" % (key, con.db.combat_score))
 ```
 `@reload` the server and you should be able to see other characters with their latest combat scores displayed for all to see. 
 
