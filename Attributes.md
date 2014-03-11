@@ -156,7 +156,7 @@ To "disconnect" your extracted mutable variable from the database you simply nee
      print obj.db.mylist # this is still [1,2,3,4]
 ```
 
-Remember, this is only valid for mutable iterables - lists and dicts and combinations of the two. [http://en.wikipedia.org/wiki/Immutable Immutable](4]`) objects (strings, numbers, tuples etc) are already disconnected from the database from the onset. So making the outermost iterable into a tuple is also a way to stop any changes to the structure from updating the database.
+Remember, this is only valid for mutable iterables - lists and dicts and combinations of the two. [Immutable](http://en.wikipedia.org/wiki/Immutable) objects (strings, numbers, tuples etc) are already disconnected from the database from the onset. So making the outermost iterable into a tuple is also a way to stop any changes to the structure from updating the database.
 
 ```python
      obj.db.mytup = (1,2,[3,4])
