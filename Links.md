@@ -5,7 +5,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 - [Evennia's main portal page](http://www.evennia.com) (RSS feeds to updates)
 - [Evennia forums](http://www.evennia.com/discussions)
-- [Evennia Commit Log](http://groups.google.com/group/evennia-commits) (hg commit notification)
 - [Sequential source update list](http://code.google.com/p/evennia/source/list) (easily see what was changed in each update)
 - [Evennia mailing list](http://groups.google.com/group/evennia) (better web interface can be found from the portal)
 - [Evennia development blog](http://evennia.blogspot.se/)
