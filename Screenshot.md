@@ -1,7 +1,4 @@
 [](A screenshot of Evennia running.)
-# A screenshot of Evennia
-
-# Screenshot
 
 It is of course rather pointless to take screenshots of a server for creating online text games. But to our defense Evennia *is* rather flashy compared to most text games since a web interface is also shipped with it out of the box. Also, there are some users who just *have* to see a screenshot before downloading anything ... so here it is. 
 
