@@ -54,7 +54,8 @@ Here is the simple change to the `character.py` file:
             self.db.power = 1         
             self.db.combat_score = 1
 ```
-Note that only *new* characters will see your new Power attribute (since it's defined only when the object is first created, existing Characters won't have it). To update yourself, run 
+We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. 
+Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it). To update yourself, run 
 
      @typeclass/force/reset self=game.gamesrc.objects.character.Character
 
