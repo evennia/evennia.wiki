@@ -61,8 +61,8 @@ Optional:
 **All platforms** can use [virtualenv](http://pypi.python.org/pypi/virtualenv) to easily get all Python libraries. The virtualenv program requires Python (you need to get GIT separately as well). You need to use the command line for this. 
 
 ``` 
-    virtualenv vienv
-    source vienv/bin/activate # linux/mac 
+    virtualenv mudenv
+    source mudenv/bin/activate # linux/mac 
     <path_to_this_place>mudenv\Scripts\activate.bat  # Windows
     pip install django twisted south pillow
 ```
