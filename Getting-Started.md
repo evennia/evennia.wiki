@@ -86,7 +86,7 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 #### Mac
 
-**Mac** users should use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
+**Mac** users should use a [virtual environment](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) to avoid conflicts with the Twisted version installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
