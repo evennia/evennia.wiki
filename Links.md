@@ -4,10 +4,9 @@ This is a list of resources that may be useful for Evennia users and developers.
 ### Evennia links
 
 - [Evennia's main portal page](http://www.evennia.com) (RSS feeds to updates)
-- [Evennia forums](http://www.evennia.com/discussions)
-- [Sequential source update list](http://code.google.com/p/evennia/source/list) (easily see what was changed in each update)
-- [Evennia mailing list](http://groups.google.com/group/evennia) (better web interface can be found from the portal)
-- [Evennia development blog](http://evennia.blogspot.se/)
+- [Evennia github page](https://github.com/evennia/evennia) (download code and read documentation)
+- [Evennia forums/mailing list](http://groups.google.com/group/evennia) (web interface)
+- [Evennia development blog](http://evennia.blogspot.se/) (musings from the lead developer)
 
 ### Third-party Evennia links
 
