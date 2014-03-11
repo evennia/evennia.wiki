@@ -67,7 +67,7 @@ Optional:
     pip install django twisted south pillow
 ```
 
-See [A separate installation environment with virtualenv](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) for more details. Using virtualenv allows you to use selected/newer versions of packages without touching the ones natively installed on your system (and which may update much slower). Using a virtual environment may also be your *only* option if you don't have permission to install system-wide programs on the machine (such as when running on a remote server).
+See [A separate installation environment with virtualenv](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) for more details. Using virtualenv allows you to use selected/newer versions of packages without touching the ones natively installed on your system (and which may update much slower). Using a virtual environment may also be your *only* option if you don't have permission to install system-wide programs on the machine (such as when running on a remote server).
 
 Windows users will probably still want to go the ActivePython route instead (see below) since there may be issues with installing certain compiled extensions in virtualenv under Windows. 
 
