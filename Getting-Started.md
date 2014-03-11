@@ -50,26 +50,35 @@ To download/update Evennia:
  - Mac users can use the [git-osx-installer](http://code.google.com/p/git-osx-installer/) or MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 Optional:
+- [virtualenv](http://pypi.python.org/pypi/virtualenv) 
+ - Easily install latest Python packages without affecting main system versions.
 - [PyPy](http://pypy.org) (v1.7+)
  - Optional faster implementation of Python. See [here](GettingStarted#Optional:_Running_under_PyPy) for how to run Evennia under PyPy.
 
 ### Installing pre-requisites
 
-**All platforms** can set up an [virtual Python environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) and install Evennia to that. This allows you to use selected/newer versions of packages without touching the ones natively installed on your system (and which may update much slower). Using a virtual environment may also be your *only* option if you don't have permission to install system-wide programs on the machine (such as when running on a remote server). All you need pre-installed is Python. 
+#### All platforms
+**All platforms** can use [virtualenv](http://pypi.python.org/pypi/virtualenv) to easily get all Python libraries. The virtualenv program requires Python (you need to get GIT separately as well). You need to use the command line for this. 
 
-Windows users will probably still want to go the ActivePython route instead (see below) since there may be issues with installing certain compiled extensions under Windows. 
+``` 
+    virtualenv vienv
+    source vienv/bin/activate # linux/mac 
+    <path_to_this_place>mudenv\Scripts\activate.bat  # Windows
+    pip install django twisted south pillow
+```
+
+See [A separate installation environment with virtualenv](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) for more details. Using virtualenv allows you to use selected/newer versions of packages without touching the ones natively installed on your system (and which may update much slower). Using a virtual environment may also be your *only* option if you don't have permission to install system-wide programs on the machine (such as when running on a remote server).
+
+Windows users will probably still want to go the ActivePython route instead (see below) since there may be issues with installing certain compiled extensions in virtualenv under Windows. 
 
 #### Linux
 **Linux** package managers should usually handle all this for you. Python itself is definitely available through all distributions. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 
-     apt-get install python python-django python-twisted python-django-south  git
+     apt-get install python python-django python-twisted python-django-south git
 
 *(Gentoo note: Gentoo (and maybe other distros?) seems to distribute Twisted in multiple packages. Beyond the main twisted package you will also need to get at least `twisted-conch` and `twisted-web`).* 
 
-Distributions can usually not keep fully up-to-date with the latest security fixes. So for an online server it is highly recommended to use Python's [easy_install](http://packages.python.org/distribute/easy_install.html) or, better, the newer [pip](http://www.pip-installer.org/en/latest/index.html) to get the pyhon-related dependencies:
-
-     easy_install django twisted pillow south
-     pip install django twisted pillow south
+Distributions can usually not keep fully up-to-date with the latest security fixes. So for an online server it is still highly recommended to use a virtualenv and `pip` to keep up-to-date without affecting the system libraries.
 
 If you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install the remaining dependencies. This is useful for automated build systems:
 
@@ -77,7 +86,7 @@ If you already have Python and have downloaded Evennia, the package comes with a
 
 #### Mac
 
-**Mac** users *should* be able to get most dependencies through `easy_install` or `pip` like Linux users do, but reports (2014) suggest that Mac users need to use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
+**Mac** users should use a [virtual environment](GettingStarted#Optional:_A_separate_installation_environment_with_virtualenv) to avoid a conflict with the Twisted version installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install the packages that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
@@ -85,7 +94,7 @@ All interaction is done from a terminal window. You might need to get the [Xcode
 
 **Windows** users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/).
 
-*Note: Currently (March 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment best off installing the individual packages separately and installing them with their respective installers rather than using ActivePython.*
+*Note: Currently (March 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment best off using a virtual environment or installing the individual packages separately from their homepages rather than using ActivePython.*
 
 Windows users may want to install [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `easy_install`/`pip` above.  This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
@@ -93,7 +102,7 @@ After installing ActivePython you may need to restart the terminal/DOS window to
 
      pypm install Django Twisted Pillow South
 
-This installs almost everything you need in one go. You then just needs to get GIT. Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/). 
+This installs almost everything you need in one go. You then just need to get GIT. Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/). 
 
 Windows users not using ActivePython or virtual environments will have to manually download and install all the Python packages in turn (including their own dependencies in the list above). Most have normal Windows installers, but in some cases you'll need to know how to use the Windows command prompt to execute python install scripts (it's usually not harder than running `python setup.py install` from the downloaded package's folder). 
 
