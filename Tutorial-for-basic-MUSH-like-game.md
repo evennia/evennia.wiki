@@ -2,7 +2,7 @@
 
 <wiki:toc max_depth="3" />
 
-This is a not-so short tutorial on building a simple MUSH-like game in Evennia. Even if you are not interesting in MUSH:es, this is a good first game type to try out since it's not so code heavy. The concepts are of course useful as a reference also to those wanting to make other types of games. 
+This is a not-so short tutorial on building a simple MUSH-like game in Evennia. Even if you are not interested in MUSH:es, this is a good first game-type to try out since it's not so code heavy. The concepts are of course useful as a reference also to those wanting to make other types of games. 
 
 The tutorial will step-by-step go through how to practically build necessary game systems and you will end up with a small but functioning game. The tutorial starts from scratch. If you did the [First Steps Coding](First Steps Coding) tutorial already (this could be a good idea but is not necessary) some of the configuration is already done. If so, just skip those steps (reviewing that you understand what they do).
 
