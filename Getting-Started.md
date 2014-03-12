@@ -28,7 +28,6 @@ As far as operating systems go, any system with Python support should work.
 - Linux/Unix
 - Windows (2000, XP, Vista, Win7, Win8)
 - Mac OSX (>=10.5 recommended) 
- - If using Mac OS X, you _must_ use a Virtual Environment to avoid conflicts with the preinstalled version of Twisted that comes with the system. See the virtualenv section of this tutorial for details.
 
 If you run into problems, or have success running Evennia on another platform, please let us know. 
 
