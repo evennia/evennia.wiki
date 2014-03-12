@@ -207,11 +207,11 @@ You should usually see `(mudenv)` appear next to your command prompt. Things wil
 
 Next we get all the requirements with *pip*, which is included with virtualenv (as long as the virtual environment is active you don't even need to go to the `mudenv` folder for this):
 
-    pip install django twisted mercurial south pillow
+    pip install django twisted south pillow
 
 These newly installed packages are *only* localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
 
-You can now refer to **Step 1** above and continue on from there to install Evennia. You don't have to install it to the `mudenv` folder. In the future, just make sure to activate the virtual environment bafore starting or working with Evennia.
+You can now refer to **Step 1** above and continue on from there to install Evennia (you need to install GIT separately). You *don't* have to install Evennia to the `mudenv` folder. In the future, just make sure to activate the virtual environment before starting or working with Evennia.
 
 ### Optional: Running under PyPy
 
