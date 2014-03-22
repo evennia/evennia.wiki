@@ -207,8 +207,7 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
             +attack 
     
         This will calculate a new combat score based on your Power.
-        Use +combatscore to view all recent combat scores in the room.
-    
+        Your combat score is visible to everyone in the same location.             
         """
         key = "+attack"
         help_category = "mush"
