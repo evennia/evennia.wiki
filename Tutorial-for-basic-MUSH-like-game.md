@@ -300,43 +300,43 @@ There are a few ways to define the NPC class. We could in theory create a custom
 
 At the end of `mushcommands.py`, create our new command:
 ```python
-    import ev
+import ev
     
-    class CmdCreateNPC(Command):
-        """
-        create a new npc
+class CmdCreateNPC(Command):
+    """
+    create a new npc
+
+    Usage:
+    +createNPC <name>
+
+    Creates a new, named NPC. The NPC will start with a Power of 1.
+    """ 
+    key = "+createnpc"
+    aliases = ["+createNPC"]
+    locks = "call:not perm(nonpcs)"
+    help_category = "mush" 
     
-        Usage:
-          +createNPC <name>
-    
-        Creates a new, named NPC. The NPC will start with a Power of 1.
-        """ 
-        key = "+createnpc"
-        aliases = ["+createNPC"]
-        locks = "call:not perm(nonpcs)"
-        help_category = "mush" 
-    
-        def func(self):
-            "creates the object and names it"
-            caller = self.caller
-            if not self.args:
-                caller.msg("Usage: +createNPC <name>")
-                return
-            if not caller.location:
-                # may not create npc when OOC
-                caller.msg("You must have a location to create an npc.")
-                return
-            # make name always start with capital letter
-            name = self.args.capitalize()
-            # create npc in caller's location
-            npc = ev.create_object("game.gamesrc.objects.character.Character", 
-                                   key=name, 
-                                   location=caller.location,
-                                   locks="edit:id(%i) and perm(Builders)" % caller.id)
-            # announce 
-            message = "%s created the NPC '%s'."
-            caller.msg(message % (You, name)) 
-            caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
+    def func(self):
+        "creates the object and names it"
+        caller = self.caller
+        if not self.args:
+            caller.msg("Usage: +createNPC <name>")
+            return
+        if not caller.location:
+            # may not create npc when OOC
+            caller.msg("You must have a location to create an npc.")
+            return
+        # make name always start with capital letter
+        name = self.args.capitalize()
+        # create npc in caller's location
+        npc = ev.create_object("game.gamesrc.objects.character.Character", 
+                               key=name, 
+                               location=caller.location,
+                               locks="edit:id(%i) and perm(Builders)" % caller.id)
+        # announce 
+        message = "%s created the NPC '%s'."
+        caller.msg(message % (You, name)) 
+        caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
 ```
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone *not* having the `nonpcs` "[permission](Locks#Permissions)" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
 
