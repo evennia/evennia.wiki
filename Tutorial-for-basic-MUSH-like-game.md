@@ -207,7 +207,7 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
             +attack 
     
         This will calculate a new combat score based on your Power.
-        Your combat score is visible to everyone in the same location.             
+        Your combat score is visible to everyone in the same location.
         """
         key = "+attack"
         help_category = "mush"
@@ -217,8 +217,8 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
             caller = self.caller
             power = caller.db.power
             if not power:
-                # this can happen if caller is not of our custom 
-                # Character typeclass 
+                # this can happen if caller is not of 
+                # our custom Character typeclass 
                 power = 1
             combat_score = random.randint(1, 10 * power)
             caller.db.combat_score = combat_score
@@ -226,7 +226,8 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
             # announce
             message = "%s +attack%s with a combat score of %s!"
             caller.msg(message % ("You", "", power))
-            caller.location.msg_contents(message % (caller.key, "s", power),
+            caller.location.msg_contents(message % 
+                                         (caller.key, "s", power),
                                          exclude=caller)
 ```            
 What we do here is simply to generate a "combat score" using Python's inbuilt `random.randint()` function. We then store that and echo the result to everyone
