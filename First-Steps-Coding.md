@@ -48,7 +48,7 @@ If you want to modify the default [command set](Command Sets), you must first re
 
     ```python
         CMDSET_UNLOGGEDIN = "game.gamesrc.commands.cmdset.UnloggedinCmdSet"
-        CMDSET_CHARACTER = "game.gamesrsc.commands.cmdset.CharacterCmdSet"
+        CMDSET_CHARACTER = "game.gamesrc.commands.cmdset.CharacterCmdSet"
         CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
     ```
 
