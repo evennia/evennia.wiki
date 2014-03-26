@@ -62,7 +62,7 @@ In Evennia there are three types of objects that may call the command. It is imp
  * `sessid` - `None`
  * `player` - `None`
 
-### Other properties assigned to the command instance at run-time
+### Properties assigned to the command instance at run-time
 
 Let's say player *Bob* with a character *BigGuy* enters the command *look at sword*. After the system having successfully identified this a the "look" command and determined that BigGuy really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
 
