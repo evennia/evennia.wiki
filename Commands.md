@@ -190,7 +190,10 @@ Normally Commands are created as fixed classes and used without modification. Th
 To create a command with a dynamic call signature, first define the command body normally in a class (set your `key`, `aliases` to default values), then use the following call (assuming the command class you created is named `MyCommand`):
 
 ```python
-     cmd = MyCommand(key="newname", aliases=["test", "test2"], locks="cmd:all()", ...)
+     cmd = MyCommand(key="newname", 
+                     aliases=["test", "test2"], 
+                     locks="cmd:all()",
+                     ...)
 ```
 
 *All* keyword arguments you give to the Command constructor will be stored as a property on the command object. This will overload existing properties defined on the parent class.
