@@ -35,7 +35,7 @@ We created a custom hook `at_weather_update(*args, **kwargs)`, letting it have a
     from ev import tickerhandler, create_object
     
     # we assume our WeatherRoom typeclass is stored in weather.py
-    weatherroom = create_object("weather.WeatherRoom", "Myweatherroom")
+    weatherroom = create_object("weather.WeatherRoom", key="Myweatherroom")
 
     tickerhandler.add(weathertroom, 60 * 60, hook_key="at_weather_update") 
 ```
