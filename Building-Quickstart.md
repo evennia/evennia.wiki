@@ -1,9 +1,9 @@
 [](Introduces some basic commands and builds some example objects.)
 <wiki:toc max_depth="3" />
 
-The default [command](Commands) definitions coming with Evennia follows a style [similar](UsingMUXAsAStandard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` all over. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
+The [default command](Default Command Help) definitions coming with Evennia follows a style [similar](UsingMUXAsAStandard) to that of MUX, so the commands should be familiar if you used any such code bases before. If you haven't, you might be confused by the use of `@` in places. This is just a naming convention - commands related to out-of-character or admin-related actions tend to start with `@`, the symbol has no meaning of its own. 
 
-The default commands have the following style (where `[marks optional parts):
+The default commands have the following style (where `[...]` marks optional parts):
 
      command[/switch/switch...] [arguments ...]
 
@@ -28,11 +28,11 @@ Basic objects can be anything -- swords, flowers and non-player characters. They
     > @create box
 
 This created a new 'box' (of the default object type) in your inventory. Use the command `inventory` (or `i`) to see it. 
-Now, 'box' is a rather short name, let's is give a few aliases.
+Now, 'box' is a rather short name, let's rename it and tack on a few aliases.
 
     > @name box = very large box;box;very;crate
 
-We now actually renamed the box to _very large box_ (and this is what we will see when looking at it), but we will also recognize it by any of the other names we give - like _crate_ or simply _box_ as before. We could have given these aliases directly after the name in the `@create` command, this is true for all creation commands - you can always tag on a list of ;-separated aliases to the name of your new object. If you had wanted to not change the name itself, but to only add aliases, you could have used the `@alias` command. 
+We now renamed the box to _very large box_ (and this is what we will see when looking at it), but we will also recognize it by any of the other names we give - like _crate_ or simply _box_ as before. We could have given these aliases directly after the name in the `@create` command, this is true for all creation commands - you can always tag on a list of `;`-separated aliases to the name of your new object. If you had wanted to not change the name itself, but to only add aliases, you could have used the `@alias` command. 
 
 We are currently carrying the box. Let's drop it. 
  
@@ -42,7 +42,7 @@ Hey presto - there it is on the ground, in all its normality (you can also creat
 
     > examine box
 
-This will show some technical details about the box object (you can normally just write `ex` as a short for `examine`).
+This will show some technical details about the box object (you can normally just write `ex` as a short for `examine`). For now we will ignore what this information means. 
 
 Try to `look` at the box to see the (default) description. 
 
@@ -89,7 +89,7 @@ When you are tired of your character's "insights", kill the script with
 If we get back to the box we made, there is only so much fun you can do with it at this point. It's just a dumb generic object. If you renamed it to `stone` and changed its description noone would be the wiser. 
 However, with the combined use of custom [Typeclasses](Typeclasses), [Scripts](Scripts) and object-based [Commands](Commands), you could expand it and other items to be as unique, complex and interactive as you want. 
 
-Let's take an example. So far we have only created objects that use the default object typeclass named simply `Object`. Let's create an object that is a little more interesting. Under `game/gamesrc/objects/` there is a directory `examples` with a module `red_button.py`. It contains the enigmatic !RedButton typeclass.
+Let's take an example. So far we have only created objects that use the default object typeclass named simply `Object`. Let's create an object that is a little more interesting. Under `game/gamesrc/objects/` there is a directory `examples` with a module `red_button.py`. It contains the enigmatic RedButton typeclass.
 
 Let's make us one of _those_!
 
@@ -105,9 +105,9 @@ If you wait for a while (make sure you dropped it!) the button will blink inviti
 
 The main command for shaping the game world is `@dig`. For example, if you are standing in Limbo you can dig a route to your new house location like this: 
 
-    > @dig house = large red door;door;in, to the outside;out
+    > @dig house = large red door;door;in,to the outside;out
 
-This will create a new room named 'house'. It will also directly create an exit from your current location named 'large red door' and a corresponding exit named 'to the outside' in the house room leading back to Limbo. We also define a few aliases to those exits, so people don't have to write the full thing all the time. 
+This will create a new room named 'house'. Spaces at the start/end of names and aliases are ignored so you could put more air if you wanted. This call will directly create an exit from your current location named 'large red door' and a corresponding exit named 'to the outside' in the house room leading back to Limbo. We also define a few aliases to those exits, so people don't have to write the full thing all the time. 
 
 If you wanted to use normal compass directions (north, west, southwest etc), you could do that with `@dig` too. But Evennia also has a limited version of `@dig` that helps for compass directions (and also up/down and in/out). It's called `@tunnel`:
 
