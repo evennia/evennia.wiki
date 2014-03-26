@@ -28,16 +28,16 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
             self.msg_contents(echo)
 ```
 
-We created a custom hook `at_weather_update(*args, **kwargs)`, letting it have any argument or keyword as required by hooks called by the TickerHandler. Now we just need the TickerHandler to call this hook at a regular interval. 
+We created a custom hook `at_weather_update(*args, **kwargs)`, letting it have any argument or keyword as required by hooks called by the TickerHandler. Note that if we didn't want to come up with our own hook-name we could just have called it `at_tick`, which is what `tickerhandler` calls by default. Now we just need the TickerHandler to call this hook at a regular interval. 
 
 ```python
 
-    from ev import tickerhandler
-
-    # [below 'weatherroom' is a previously created 
-    # instance of our new DayNightRoom typeclass]
+    from ev import tickerhandler, create_object
+    
+    # we assume our WeatherRoom typeclass is stored in weather.py
+    weatherroom = create_object("weather.WeatherRoom", "Myweatherroom")
 
     tickerhandler.add(weathertroom, 60 * 60, hook_key="at_weather_update") 
 ```
 
-So we add our weatherroom to the global tickerhandler and tell it to tick `at_weather_update` every hour. Note that if we didn't want to rename our hook we could just have called it `at_tick`, which is what `tickerhandler` calls by default. Henceforth the room will inform everyone inside it when the weather changes. This particular example is of course very simplistic - the weather echoes are just randomly chosen and don't care what weather came before it. Expanding it to be more realistic is a useful exercise. 
+So we add our weatherroom to the global tickerhandler and tell it to tick `at_weather_update` every hour.  Henceforth the room will inform everyone inside it when the weather changes. This particular example is of course very simplistic - the weather echoes are just randomly chosen and don't care what weather came before it. Expanding it to be more realistic is a useful exercise. 
