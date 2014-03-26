@@ -10,18 +10,15 @@ The main resource for coders is the [Developer Central](Developer Central) - ref
 
 ### Coding basics
 
-These instructions go into specific details are how to set things up, code and use some basic features. 
+These instructions go into specific details are how to set things up, code and use some basic features. Both of the following works as a first dive into Evennia, which you start with depends on the learning style you prefer. 
 
-- [Tutorial: First Steps Coding](First Steps Coding) - start here.
+- [Tutorial: First Steps Coding](First Steps Coding) - learn each basic feature on their own through step-by-step instruction. 
+- [Tutorial: A small first game](Tutorial for basic MUSH like game) - learn basic features step-by-step while building a small game from scratch.
 
-These tutorials reiterate details from the above tutorial with more examples.
+Other basic tutorials:
 
-- [Tutorial: Adding a new default command](Adding Command Tutorial)
-- [Tutorial: Adding new Object typeclasses and defaults](Adding Object Typeclass Tutorial)
-
-These tutorials represent more worked examples.
-
-- [Making a simple MUSH-like game from scratch](Tutorial for basic MUSH like game) starts from a new Evennia install and builds a small but functioning MUSH. This is a good game type to start with to learn the ropes, even if you are not interested in MUSH:es per se. 
+- [Tutorial: Adding a new default command](Adding Command Tutorial) - reiterates the First Steps tutorial with alternate examples.
+- [Tutorial: Adding new Object typeclasses and defaults](Adding Object Typeclass Tutorial) - reiterates the First Steps tutorial with alternate examples. 
 - [The Tutorial World](Tutorial World Introduction) is a full (if small) solo-adventure game that comes with the Evennia distribution.
 - See also the `contrib/` folder and the `example/` subdirectories inside the various folders of `game/gamesrc/`.
 
