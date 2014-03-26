@@ -17,7 +17,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
               "Clouds gather overhead.",
               "It's starting to drizzle."
               "A breeze of wind is felt."
-              "The wind is picking up", ...]  
+              "The wind is picking up"] # etc  
 
     class WeatherRoom(Room):
         "This room is ticked at regular intervals"        
