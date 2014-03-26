@@ -37,7 +37,7 @@ We created a custom hook `at_weather_update(*args, **kwargs)`, letting it have a
     # we assume our WeatherRoom typeclass is stored in weather.py
     weatherroom = create_object("weather.WeatherRoom", key="Myweatherroom")
 
-    tickerhandler.add(weathertroom, 60 * 60, hook_key="at_weather_update") 
+    tickerhandler.add(weatherroom, 60 * 60, hook_key="at_weather_update") 
 ```
 
 So we add our weatherroom to the global tickerhandler and tell it to tick `at_weather_update` every hour.  Henceforth the room will inform everyone inside it when the weather changes. This particular example is of course very simplistic - the weather echoes are just randomly chosen and don't care what weather came before it. Expanding it to be more realistic is a useful exercise. 
