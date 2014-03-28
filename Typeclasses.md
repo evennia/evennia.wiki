@@ -35,13 +35,13 @@ All typeclassed entities share a few very useful properties and methods.
 - `swap_typeclass(new_typeclass, clean_attributes=False, no_default=True)` - this will swap the object to another typeclass. You may choose to clean out all attributes (this may be necessary if the new typeclass is very different from the old one). The `no_default` dictates what happens if the swap fails - if set it will revert back to the pre-swap typeclass, otherwise it will fall back to the default class as defined in your settings file.
  
 There are three further properties that warrant special mention: 
-- `db` (!DataBase) - this is the interface to the [Attribute system](Attributes), allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
-- `ndb` (!NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-peristent* data (i.e. data that will be lost on server restart).
+- `db` (DataBase) - this is the interface to the [Attribute system](Attributes), allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
+- `ndb` (NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-peristent* data (i.e. data that will be lost on server restart).
 - `dbobj` - this is a reference to the *Database object* connected to this typeclass (reversely, `dbobj.typeclass` is a reference back to this very typeclass).
 
 As said, each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects](Objects), [Scripts](Scripts) and [Players](Players) respectively for more info.  
 
-## Things to remember when using !TypeClasses
+## Things to remember when using TypeClasses
 
 Typeclasses *mostly* behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
