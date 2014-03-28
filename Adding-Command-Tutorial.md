@@ -101,7 +101,7 @@ Now you just need to add this to an object. To test things (as superuser) you ca
 
 This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
 
-To make sure all new created objects get your new merged set, put the `cmdset.add` call in your custom [Typeclasses](Typeclass)' `at_object_creation` method: 
+To make sure all new created objects get your new merged set, put the `cmdset.add` call in your custom [Typeclasses](Typeclasses)' `at_object_creation` method: 
 ```python
     from ev import Object
     class MyObject(Object):
