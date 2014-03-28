@@ -22,7 +22,7 @@ It's easy to work with Typeclasses - just create a new class inheriting from one
         # this defines what 'furniture' is
 ```
 
-## Properties available to all typeclassed entities (Players, Objects, Scripts, Channels)
+### Properties available to all typeclassed entities (Players, Objects, Scripts, Channels)
 
 All typeclassed entities share a few very useful properties and methods. 
 
@@ -41,7 +41,7 @@ There are three further properties that warrant special mention:
 
 As said, each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects](Objects), [Scripts](Scripts) and [Players](Players) respectively for more info.  
 
-## Things to remember when using TypeClasses
+### Things to remember when using TypeClasses
 
 Typeclasses *mostly* behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
@@ -53,7 +53,7 @@ Typeclasses *mostly* behave like normal Python classes - you can add/overload cu
 - Even if they are not explicitly protected, you should not redefine the "type" of the default typeclass properties listed above and on each typeclassed entity (such as trying to store an integer in the `key` property). These properties are often called by the engine expecting a certain type of return, and some are even tied directly to the database and will thus return errors if given a value of the wrong type.
 - *Advanced note*: If you are doing advanced coding you might (very rarely) find that overloading  `__init__`, `_setattr__` etc allows for some functionality not possible with hooks alone. You *can* do it if you know what you are doing, but you *must* then remember to use Python's built-in function `super()` to call the parent method too, or you *will*  crash the server! You have been warned.
 
-# How typeclasses actually work
+## How typeclasses actually work
 
 *This is considered an advanced section. Skip it on your first read-through unless you are really interested in what's going on under the hood.*
 
@@ -79,7 +79,7 @@ The Database model holds the following (typeclass-related) features:
 
 The *Attributes* are not really part of the typeclass scheme per se, but are very important for saving data without having to change the database object itself. They are covered in a separate entry [here](Attributes).
 
-## Why split it like this?
+### Why split it like this?
 
 The *Database model* (Django model) allows for saving data to the database and is a great place for
 storing persistent data an object might need during and between sessions. But it is not suitable
@@ -129,8 +129,12 @@ Here is a diagram exemplifying Attribute access:
 While there are many advantages to the typeclass system over working with Django models directly, there are also some caveats to remember. 
 
 Be careful when not using Evennia's search and create methods. Almost all code in evennia (including default commands) assume that what is returned from searches or creates are Typeclasses, not Django models (i.e. the first of the two in the pair). This is what you get if you use any of the model manager methods, and also the create/search functions in `src.utils.create` and `src.utils.search`. Old Django-gurus will find it tempting to use Django's in-build database query methods, such as `ObjectDB.objects.filter()` to get data. This works, but the result will then of course *not* be a typeclass but a Django model object (a query). You can easily convert between them with `dbobj.typeclass` and `typeclass.dbobj`, but you should be aware of this distinction. 
+
+```python
     obj = ObjectDB.objects.get_id(1) # custom evennia manager method. This returns the typeclass.
     obj = ObjectDB.objects.get(1) # standard Django. Returns a Django model object. 
+```
+
 Even more important to know for Django affectionados: Evennia's custom methods return *lists* where you with normal Django methods would expect `Query` objects (e.g. from the `filter()` method). As long as you don't confuse what result type you are dealing with (for example you cannot 'link' `list`s together the way you can `Querysets`), you should be fine.
 
 Read the `manager.py` files in each relevant folder under `src/` to see which database access methods are available.  
