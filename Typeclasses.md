@@ -131,8 +131,10 @@ While there are many advantages to the typeclass system over working with Django
 Be careful when not using Evennia's search and create methods. Almost all code in evennia (including default commands) assume that what is returned from searches or creates are Typeclasses, not Django models (i.e. the first of the two in the pair). This is what you get if you use any of the model manager methods, and also the create/search functions in `src.utils.create` and `src.utils.search`. Old Django-gurus will find it tempting to use Django's in-build database query methods, such as `ObjectDB.objects.filter()` to get data. This works, but the result will then of course *not* be a typeclass but a Django model object (a query). You can easily convert between them with `dbobj.typeclass` and `typeclass.dbobj`, but you should be aware of this distinction. 
 
 ```python
-    obj = ObjectDB.objects.get_id(1) # custom evennia manager method. This returns the typeclass.
-    obj = ObjectDB.objects.get(1) # standard Django. Returns a Django model object. 
+    # custom evennia manager method. This returns the typeclass.
+    obj = ObjectDB.objects.get_id(1)
+    # standard Django. Returns a Django model object. 
+    obj = ObjectDB.objects.get(1)
 ```
 
 Even more important to know for Django affectionados: Evennia's custom methods return *lists* where you with normal Django methods would expect `Query` objects (e.g. from the `filter()` method). As long as you don't confuse what result type you are dealing with (for example you cannot 'link' `list`s together the way you can `Querysets`), you should be fine.
