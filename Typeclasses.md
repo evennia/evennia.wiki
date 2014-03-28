@@ -14,10 +14,13 @@ In the above diagram, three of the Typeclassed entities shown are connected to a
 The good news is that you should only need to worry about the typeclass level, not about what happens behind the scenes with the database. 
 
 It's easy to work with Typeclasses - just create a new class inheriting from one of the base Typeclasses:
+
+```python
     from ev import Object
     
     class Furniture(Object):
         # this defines what 'furniture' is
+```
 
 ## Properties available to all typeclassed entities (Players, Objects, Scripts, Channels)
 
