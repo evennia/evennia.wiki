@@ -11,7 +11,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
 ```python
 
     import random
-    from ev import Room
+    from ev import Room, tickerhandler
     
     ECHOES = ["The sky is clear.", 
               "Clouds gather overhead.",
@@ -21,23 +21,19 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
 
     class WeatherRoom(Room):
         "This room is ticked at regular intervals"        
- 
+       
+        def at_object_creation(self):
+            "called only when the object is first created"
+            tickerhandler.add(self, 60 * 60, hook_key="at_weather_update")
+
         def at_weather_update(self, *args, **kwargs):
             "ticked at regular intervals"
             echo = random.choice(ECHO)
             self.msg_contents(echo)
 ```
 
-We created a custom hook `at_weather_update(*args, **kwargs)`, letting it have any argument or keyword as required by hooks called by the TickerHandler. Note that if we didn't want to come up with our own hook-name we could just have called it `at_tick`, which is what `tickerhandler` calls by default. Now we just need the TickerHandler to call this hook at a regular interval. 
+In the `at_object_creation` method, we simply added ourselves to the TickerHandler and tell it to call `at_weather_update` every hour.
 
-```python
+For this to work we also create a custom hook `at_weather_update(*args, **kwargs)`, which is the call sign required by TickerHandler hooks. Note that if we didn't want to come up with our own hook-name we could just have called it `at_tick`, which is what `tickerhandler` calls by default. 
 
-    from ev import tickerhandler, create_object
-    
-    # we assume our WeatherRoom typeclass is stored in weather.py
-    weatherroom = create_object("weather.WeatherRoom", key="Myweatherroom")
-
-    tickerhandler.add(weatherroom, 60 * 60, hook_key="at_weather_update") 
-```
-
-So we add our weatherroom to the global tickerhandler and tell it to tick `at_weather_update` every hour.  Henceforth the room will inform everyone inside it when the weather changes. This particular example is of course very simplistic - the weather echoes are just randomly chosen and don't care what weather came before it. Expanding it to be more realistic is a useful exercise. 
+Henceforth the room will inform everyone inside it when the weather changes. This particular example is of course very simplistic - the weather echoes are just randomly chosen and don't care what weather came before it. Expanding it to be more realistic is a useful exercise. 
