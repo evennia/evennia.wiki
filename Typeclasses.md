@@ -9,7 +9,7 @@ There are four main game 'entities' in Evennia that are what we call *typeclasse
 
 ![Typeclasses illustrated](https://lh4.googleusercontent.com/-jMrRjLRQiHA/UZIKiDgGECI/AAAAAAAAB3Y/YUzHZlgVFTY/w480-h282-no/typeclasses_overview.png)
 
-In the above diagram, each of the Typeclassed entities are connected to a *database model*. This handles all database interaction for you without you needing to worry. The database model class is not changing. But the Typeclass connected to it *can*. The typeclass roots (Object, Script and Player) can have any number of subclasses to describe various objects - above are some examples from the default distribution. 
+In the above diagram, three of the Typeclassed entities shown are connected to a *database model*. This handles all database interaction for you without you needing to worry. The database model class is not changing. But the Typeclass connected to it *can*. The typeclass roots (Object, Script and Player) can have any number of subclasses to describe various objects - above are some examples from the default distribution. 
 
 The good news is that you should only need to worry about the typeclass level, not about what happens behind the scenes with the database. 
 
