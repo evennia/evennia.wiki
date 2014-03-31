@@ -41,6 +41,7 @@ Not to mention, softcode is not an inherently fast language. It is not compiled,
 
 To further illustrate the lack of readability for building larger systems in softcode, here is another example, !PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
 
+```
     &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
     u(ifo)/INC`FILENAME;@assert strlen(%q<filename>)=@nspemit \
     %#=announce(INFO)%BERROR: Info file name empty.;@switch/inline \
@@ -64,9 +65,11 @@ To further illustrate the lack of readability for building larger systems in sof
     %q<filename> Info File},{@nspemit %#=announce(INFO)%BYou set \
     [name(%q<target>)]'s %q<filename> Info File!;@nspemit \
     %q<target>=announce(INFO)%B%n set your %q<filename> Info File!}
+```
 
 (Note that the softcode is actually all one line, it was split to be viewable on this wiki). Below is the rough Evennia equivalent functionality as an Evennia command method, written by the same softcode author after a week of learning Evennia: 
 
+```python
     def switch_set(self,target,files,rhs,isadmin):
         if self.caller is not target and not isadmin:
             self.caller.msg("ERROR: You may not set that person's files.")
@@ -90,6 +93,7 @@ To further illustrate the lack of readability for building larger systems in sof
                     target.caller.msg(self.caller.key + " set your '" + info.strip() + "' info file!")
                 target.db.infofiles = dict(self.files)
         return
+```
 
 The details of the implementation are unimportant, the difference in readability is the main point here.
 
