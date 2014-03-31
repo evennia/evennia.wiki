@@ -28,7 +28,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
 
         def at_weather_update(self, *args, **kwargs):
             "ticked at regular intervals"
-            echo = random.choice(ECHO)
+            echo = random.choice(ECHOES)
             self.msg_contents(echo)
 ```
 
