@@ -1,7 +1,7 @@
 [](Details Evennia's position on using Softcode along with some history.)
 <wiki:toc max_depth="3" />
 
-Evennia was originally created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. Although it has since grown to be adaptable to any style of MU`*` it still ships with 'MUX-like' default commands. 
+Evennia was originally created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. Although it has since grown to be adaptable to any style of MU\* it still ships with 'MUX-like' default commands. 
 
 This document will provide a quick overview of what softcode is, why it drove us to write Evennia, and why we instead use Python.
 
