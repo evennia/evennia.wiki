@@ -32,7 +32,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
             self.msg_contents(echo)
 ```
 
-In the `at_object_creation` method, we simply added ourselves to the TickerHandler and tell it to call `at_weather_update` every hour.
+In the `at_object_creation` method, we simply added ourselves to the TickerHandler and tell it to call `at_weather_update` every hour (`60*60` seconds). During testing you might want to play with a shorter time duration.
 
 For this to work we also create a custom hook `at_weather_update(*args, **kwargs)`, which is the call sign required by TickerHandler hooks. Note that if we didn't want to come up with our own hook-name we could just have called it `at_tick`, which is what `tickerhandler` calls by default. 
 
