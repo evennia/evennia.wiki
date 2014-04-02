@@ -1,7 +1,4 @@
 [](This is a small single-player quest with code you can learn from.)
-# Introducing the Tutorial world area
-
-# Tutorial World Introduction
 
 The *Tutorial World* is, quite simply, a small example of Evennia usage for you to learn from. It's also a functioning (if small) game - a single-player quest area with some 20 rooms that you can explore on your quest to find a mythical weapon. 
 
