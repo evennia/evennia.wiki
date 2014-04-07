@@ -39,7 +39,7 @@ Softcode is excellent at what it was intended for: simple things. It is an incre
 
 Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they were even seven or eight years ago, they can still stutter under the weight of the more complex systems if not designed properly.
 
-To further illustrate the lack of readability for building larger systems in softcode, here is another example, !PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
+To further illustrate the lack of readability for building larger systems in softcode, here is another example, PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
 
 ```
     &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
@@ -70,32 +70,32 @@ To further illustrate the lack of readability for building larger systems in sof
 (Note that the softcode is actually all one line, it was split to be viewable on this wiki). Below is the rough Evennia equivalent functionality as an Evennia command method, written by the same softcode author after a week of learning Evennia: 
 
 ```python
-    def switch_set(self,target,files,rhs,isadmin):
-        if self.caller is not target and not isadmin:
-            self.caller.msg("ERROR: You may not set that person's files.")
-            return
-        if not self.rhs:
-            self.caller.msg("ERROR: No info file contents entered to set.")
-            return
-        for info in files:
-            if not re.match('^[\w-]+$', info.lower().strip()):
-                self.caller.msg("ERROR: File '" + info + \
-                 "' could not be set: may only use alphanumeric characters, -, and spaces in info names.")
-            elif self.files.get(info.lower().strip(),{}).get("approved",None) is True:
-                self.caller.msg("ERROR: File '" + info.strip() + "' could not be set: file is approved.")
-            else:
-                self.files[info.lower().strip()] = {"contents":rhs, "setby":self.caller,
-                                                    "seton":"timestamp", "displayname":info.strip()}
-                if target is self.caller:
-                    self.caller.msg("Info File '" + info.strip() + "' set!")
-                else:
-                    self.caller.msg("Info File '" + info.strip() + "' set!")
-                    target.caller.msg(self.caller.key + " set your '" + info.strip() + "' info file!")
-                target.db.infofiles = dict(self.files)
+def switch_set(self,target,files,rhs,isadmin):
+    if self.caller is not target and not isadmin:
+        self.caller.msg("ERROR: You may not set that person's files.")
         return
+    if not self.rhs:
+        self.caller.msg("ERROR: No info file contents entered to set.")
+        return
+    for info in files:
+        if not re.match('^[\w-]+$', info.lower().strip()):
+            self.caller.msg("ERROR: File '" + info + \
+             "' could not be set: may only use alphanumeric characters, -, and spaces in info names.")
+        elif self.files.get(info.lower().strip(),{}).get("approved",None) is True:
+            self.caller.msg("ERROR: File '" + info.strip() + "' could not be set: file is approved.")
+        else:
+            self.files[info.lower().strip()] = {"contents":rhs, "setby":self.caller,
+                                                "seton":"timestamp", "displayname":info.strip()}
+            if target is self.caller:
+                self.caller.msg("Info File '" + info.strip() + "' set!")
+            else:
+                self.caller.msg("Info File '" + info.strip() + "' set!")
+                target.caller.msg(self.caller.key + " set your '" + info.strip() + "' info file!")
+            target.db.infofiles = dict(self.files)
+    return
 ```
 
-The details of the implementation are unimportant, the difference in readability is the main point here.
+The details of the implementation are unimportant, the main point is the difference in readability (and, by extension, maintainability).
 
 ## Changing Times
 
