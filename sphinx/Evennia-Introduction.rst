@@ -1,5 +1,5 @@
     *A MUD (originally Multi-User Dungeon, with later variants
-    Multi-User Dimension and Multi-User Domain), pronounced /ˈmʌd/, is a
+    Multi-User Dimension and Multi-User Domain) is a
     multiplayer real-time virtual world described primarily in text.
     MUDs combine elements of role-playing games, hack and slash, player
     versus player, interactive fiction, and online chat. Players can
