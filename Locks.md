@@ -60,9 +60,11 @@ Here are some examples of lock strings (not including the quotes):
 
 Formally, a lockstring has the following syntax: 
 
-     access_type:[not] func1([arg1,..])[and](or][ not] func2([arg1,...])[...)
+```python
+     access_type: [AND] lockfunc1([arg1,..]) [AND|OR] [NOT] lockfunc2([arg1,...]) [...]
+```
 
-where `[]` marks optional parts. `AND`, `OR` and `NOT` are not case sensitive and excess spaces are ignored. `func1, func2` etc are special _lock functions_ available to the lock system. 
+where `[]` marks optional parts. `AND`, `OR` and `NOT` are not case sensitive and excess spaces are ignored. `lockfunc1, lockfunc2` etc are special _lock functions_ available to the lock system. 
 
 So, a lockstring consists of the type of restriction (the `access_type`), a colon (`:`) and then a list of function calls that determine
 what is needed to pass the lock. Each function returns either `True` or `False`. `AND`, `OR` and `NOT` work as they do normally in Python. If the total result is `True`, the lock is passed. 
@@ -73,24 +75,29 @@ You can create several lock types one after the other by separating them with a 
 
 ### Valid access_types
 
-An `access_type`, the first part of a lockstring, defines what kind of capability a lock controls, such as "delete" or "edit". You may in principle name your `access_type` anything as long as it is unique for the particular object. Access_types are not case-sensitive.
+An `access_type`, the first part of a lockstring, defines what kind of capability a lock controls, such as "delete" or "edit". You may in principle name your `access_type` anything as long as it is unique for the particular object. The name of the access types is not case-sensitive.
 
-If you want to make sure the lock is used however, you should pick `access_type` names that you (or the default command set) actually tries, as in the example of `@delete` above that uses the 'delete' `access_type`.
+If you want to make sure the lock is used however, you should pick `access_type` names that you (or the default command set) actually checks for, as in the example of `@delete` above that uses the 'delete' `access_type`.
 
 Below are the access_types checked by the default commandset.
 
-- [Commands](Commands) - `cmd` - this defines who may call this command at all.
+- [Commands](Commands) 
+ - `cmd` - this defines who may call this command at all.
 - [Objects](Objects):
  - `control` - who is the "owner" of the object. Can set locks, delete it etc. Defaults to the creator of the object.
  - `call` - who may call object-commands on this object.
  - `examine` - who may examine this object's properties.
  - `delete` - who may delete the object.
  - `edit` - who may edit properties and attributes of the object.
+ - `view` - if the `look` command will display/list this object
  - `get`- who may pick up the object and carry it around.
  - `puppet` - who may "become" this object and control it as their "character".
  - `attrcreate` - who may create new attributes on the object (default True)
-- [Objects#Characters Characters](..]`): `<Same as Objects>`
-- [Exits](Objects#Exits): `<Same as Objects>` + `traverse` - who may pass the exit.
+- [Characters](Objects#Characters): 
+ - Same as for Objects
+- [Exits](Objects#Exits): 
+ - Same as for Objects 
+ - `traverse` - who may pass the exit.
 - [Players](Players):
  - `examine` - who may examine the player's properties.
  - `delete` - who may delete the player.
@@ -116,9 +123,10 @@ You are not allowed to use just any function in your lock definition; you are in
 defined in one of the modules given in `settings.LOCK_FUNC_MODULES`. All functions in any of those modules will automatically be considered a valid lock function. The default ones are found in `src/locks/lockfuncs.py` or via `ev.lockfuncs`.
 
 A lock function must always accept at least two arguments - the *accessing object* (this is the object wanting to get access) and the *accessed object* (this is the object with the lock). Those two are fed automatically as the first two arguments the function when the lock is checked. Any arguments explicitly given in the lock definition will appear as extra arguments.
+
+```python
     # A simple example lock function. Called with e.g. `id(34)`
     
-```python
     def id(accessing_obj, accessed_obj, *args, **kwargs):
         if args:
             wanted_id = args[0]
@@ -132,7 +140,7 @@ dictionary `kwargs` respectively. If you are unfamiliar with how `*args` and `**
 Some useful default lockfuncs (see `src/locks/lockfuncs.py` for more):
 
 - `true()/all()` - give access to everyone
-- `false()/none()/superuser()` - give access to noone. Superusers bypass the check entirely.
+- `false()/none()/superuser()` - give access to noone. Superusers bypass the check entirely and are thus the only ones who will pass this check.
 - `perm(perm)` - this tries to match a given `permission` property, on a Player firsthand, on a Character second. See [below](Locks#Permissions).
 - `perm_above(perm)` - like `perm` but requires a "higher" permission level than the one given.
 - `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id.
@@ -165,27 +173,43 @@ the respective entity, in the hook method `basetype_setup()` (which you usually 
 # Permissions
 
 A *permission* is simply a list of text strings stored  in the handler `permissions` on `Objects` and `Players`. Permissions can be used as a convenient way to structure access levels and hierarchies. It
-is set by the `@perm` command. 
+is set by the `@perm` command. Permissions are especially handled by the `perm()` and `pperm()` lock functions listed above. 
 
-     @perm red_key = unlocks_red_doors
+Let's say we have a `red_key` object. We also have red chests that we want to unlock with this key. 
 
-Assuming you have a lock elsewhere, which checks for a permission of "unlocks_red_doors", this key object will open it. 
+    @perm red_key = unlocks_red_chests
+
+This gives the `red_key` object the permission "unlocks_red_chests". Next we lock our red chests:
+
+    @lock unlock:perm(unlocks_red_chests)
+
+What this lock will expect is to the fed the actual key object. The `perm()` lock function will check the permissions set on the key and only return true if the permission is the one given. 
+
+Finally we need to actually check this lock somehow. Let's say the chest has an command `open <key>` sitting on itself. Somewhere in its code the command needs to figure out which key you are using and test if this key has the correct permission:
+
+```python
+    # self.obj is the chest 
+    # and used_key is the key we used as argument to
+    # the command. The self.caller is the one trying
+    # to unlock the chest
+    if not self.obj.access(used_key, "unlock"):
+        self.caller.msg("The key does not fit!")
+        return 
+```
 
 All new players are given a default set of permissions defined by `settings.PERMISSION_PLAYER_DEFAULT`.
 
 Selected permission strings can be organized in a *permission hierarchy* by editing the tuple `settings.PERMISSION_HIERARCHY`. 
 Evennia's default permission hierarchy is as follows:
 
-     Immortals
-     Wizards
-     Builders
-     PlayerHelpers
-     Players # this is what all new Players start with by default
+     Immortals        # like superuser but affected by locks
+     Wizards          # can administrate players
+     Builders         # can edit the world
+     PlayerHelpers    # can edit help files
+     Players          # can chat and send tells (default level)
 
-The main use of this is that if you use the lock function `perm()` mentioned above, a lock check for a particular 
-permission in the hierarchy will *also* grant access to those with *higher* hierarchy access. So if you have 
-the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below
-"Wizards". 
+The main use of this is that if you use the lock function `perm()` mentioned above, a lock check for a particular permission in the hierarchy will *also* grant access to those with *higher* hierarchy access. So if you have the permission "Wizards" you will also pass a lock defined as `perm(Builders)` or any of those levels below "Wizards". 
+
 When doing an access check from an [Object](Objects) or Character, the `perm()` lock function will always first use the permissions of any Player connected to that Object before checking for permissions on the Object. In the case of hierarchical permissions (Wizards, Builders etc), the Player permission will always be used (this stops a Player from escalating their permission by puppeting a high-level Character). If the permission looked for is not in the hierarchy, an exact match is required, first on the Player and if not found there (or if no Player is connected), then on the Object itself. 
 
 Here is how you use `@perm` to give a player more permissions: 
@@ -195,7 +219,7 @@ Here is how you use `@perm` to give a player more permissions:
 
 Note the use of the `/player` switch. It means you assign the permission to the [Players](Player) Tommy instead of any [Character](Objects) that also happens to be named "Tommy". 
 
-Putting permissions on the Player guarantees that they are kept regardless of which Character they are currently puppeting. But is especially important when assigning permissions from the *hierarchy tree* - as mentioned above, a Player's permissions will overrule that of its character. So to be sure to avoid confusion you should generally put hierarchy permissions on the Player, not on their Characters (but see also [quelling](Locks#Quelling)).
+Putting permissions on the *Player* guarantees that they are kept, *regardless* of which Character they are currently puppeting. This is especially important to remember when assigning permissions from the *hierarchy tree* - as mentioned above, a Player's permissions will overrule that of its character. So to be sure to avoid confusion you should generally put hierarchy permissions on the Player, not on their Characters (but see also [quelling](Locks#Quelling)).
 
 Below is an example of an object without any connected player
 
@@ -225,13 +249,13 @@ it completely *bypasses* all locks so no checks are even run. This
 allows for the superuser to always have access to everything in an
 emergency. But it also hides any eventual errors you might have made
 in your lock definitions. So when trying out game systems you should
-use a secondary character rather than #1 so your locks get tested
-correctly.
+either use quelling (see below) or make a second Immortal-level 
+character so your locks get tested correctly.
 
 ## Quelling
 
 The `@quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Player and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `@unquell`. 
-Note that quelling will use the smallest of any hierarchical permission on the Player or Character, so one cannot escalate one's Player permission by quelling to a high-permission Character. Also, the superuser cannot be quelled. 
+Note that quelling will use the smallest of any hierarchical permission on the Player or Character, so one cannot escalate one's Player permission by quelling to a high-permission Character. Also the superuser can quell their powers this way, making them affectable by locks.
 
 # More Lock definition examples
 
@@ -239,21 +263,20 @@ Note that quelling will use the smallest of any hierarchical permission on the P
 
 You are only allowed to do *examine* on this object if you have 'excellent' eyesight or is a Builder. 
 
-    # lock for the tell command
-    cmd: not perm(no_tell)
-
-Locks can be used to implement highly specific bans. This will allow everyone *not* having the "permission" `no_tell` to use the `tell` command. Just give a player the "permission" `no_tell` to disable their use of this particular command henceforth. 
-
     open: holds('the green key') or perm(Builder) 
 
 This could be called by the `open` command on a "door" object. The check is passed if you are a Builder or has the right key in your inventory.
 
-    # this limits what commands are visible to the user
     cmd: perm(Builders)
 
 Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even 
 call upon a particular command or not. When you define a command, this is the kind of lock you 
 must set. See the default command set for lots of examples. 
+
+    cmd: not perm(no_tell)
+
+"Permissions" can also be used to block users or implement highly specific bans. The above example would be be added as a lock string to the `tell` command. This will allow everyone *not* having the "permission" `no_tell` to use the `tell` command. You could easily give a player the "permission" `no_tell` to disable their use of this particular command henceforth. 
+
 
 ```python
     dbref = caller.id
@@ -339,5 +362,4 @@ for each database model in the app - for the app src/object this would be for ex
 application, not so much for a MUD, especially when we try to hide away as much of the 
 underlying architecture as possible.  
 
-The django permissions are not completely gone however. We use it for logging in users (the `User` object tied to [Players](Players) is a part of Djangos's auth system). It is also used exclusively for managing Evennia's 
-web-based admin site, which is a graphical front-end for the database of Evennia. You edit and assign such permissions directly from the web interface. It's stand-alone from the permissions described above.
+The django permissions are not completely gone however. We use it for validating passwords during login. It is also used exclusively for managing Evennia's web-based admin site, which is a graphical front-end for the database of Evennia. You edit and assign such permissions directly from the web interface. It's stand-alone from the permissions described above.
