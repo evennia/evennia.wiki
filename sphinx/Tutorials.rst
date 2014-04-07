@@ -8,38 +8,37 @@ The main resource for coders is the `Developer Central`_ - refer to that
 if a tutorial mentions a feature you are not familiar with.
 
 Building
---------
+~~~~~~~~
 
 -  `Tutorial: Building Quick-start`_
 -  More building details are found in the `Builder Docs`_.
 
 Coding basics
--------------
+~~~~~~~~~~~~~
 
 These instructions go into specific details are how to set things up,
-code and use some basic features.
+code and use some basic features. Both of the following works as a first
+dive into Evennia, which you start with depends on the learning style
+you prefer.
 
--  `Tutorial: First Steps Coding`_ - start here.
+-  `Tutorial: First Steps Coding`_ - learn each basic feature on their
+   own through step-by-step instruction.
+-  `Tutorial: A small first game`_ - learn basic features step-by-step
+   while building a small game from scratch.
 
-These tutorials reiterate details from the above tutorial with more
-examples.
+Other basic tutorials:
 
--  `Tutorial: Adding a new default command`_
--  `Tutorial: Adding new Object typeclasses and defaults`_
-
-These tutorials represent more worked examples.
-
--  `Making a simple MUSH-like game from scratch`_ starts from a new
-   Evennia install and builds a small but functioning MUSH. This is a
-   good game type to start with to learn the ropes, even if you are not
-   interested in MUSH:es per se.
+-  `Tutorial: Adding a new default command`_ - reiterates the First
+   Steps tutorial with alternate examples.
+-  `Tutorial: Adding new Object typeclasses and defaults`_ - reiterates
+   the First Steps tutorial with alternate examples.
 -  `The Tutorial World`_ is a full (if small) solo-adventure game that
    comes with the Evennia distribution.
 -  See also the ``contrib/`` folder and the ``example/`` subdirectories
    inside the various folders of ``game/gamesrc/``.
 
 Specific Implementation ideas
------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 These tutorials answers some often asked how-to questions and known
 stumbling blocks. Some of these are for more advanced users who knows to
@@ -59,9 +58,9 @@ refer to the `Developer Central`_ to lookup unfamiliar concepts.
 .. _`Tutorial: Building Quick-start`: Building-Quickstart.html
 .. _Builder Docs: Builder-Docs.html
 .. _`Tutorial: First Steps Coding`: First-Steps-Coding.html
+.. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
 .. _`Tutorial: Adding a new default command`: Adding-Command-Tutorial.html
 .. _`Tutorial: Adding new Object typeclasses and defaults`: Adding-Object-Typeclass-Tutorial.html
-.. _Making a simple MUSH-like game from scratch: Tutorial-for-basic-MUSH-like-game.html
 .. _The Tutorial World: Tutorial-World-Introduction.html
 .. _Different message when trying a non-existent exit: Default-Exit-Errors.html
 .. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html

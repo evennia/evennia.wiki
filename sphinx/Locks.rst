@@ -77,13 +77,13 @@ Here are some examples of lock strings (not including the quotes):
 
 Formally, a lockstring has the following syntax:
 
-::
+.. code:: python
 
-     access_type:[not] func1([arg1,..])[and](or][ not] func2([arg1,...])[...)
+         access_type: [AND] lockfunc1([arg1,..]) [AND|OR] [NOT] lockfunc2([arg1,...]) [...]
 
 where ``[]`` marks optional parts. ``AND``, ``OR`` and ``NOT`` are not
-case sensitive and excess spaces are ignored. ``func1, func2`` etc are
-special *lock functions* available to the lock system.
+case sensitive and excess spaces are ignored. ``lockfunc1, lockfunc2``
+etc are special *lock functions* available to the lock system.
 
 | So, a lockstring consists of the type of restriction (the
 ``access_type``), a colon (``:``) and then a list of function calls that
@@ -106,17 +106,18 @@ Valid access\_types
 An ``access_type``, the first part of a lockstring, defines what kind of
 capability a lock controls, such as “delete” or “edit”. You may in
 principle name your ``access_type`` anything as long as it is unique for
-the particular object. Access\_types are not case-sensitive.
+the particular object. The name of the access types is not
+case-sensitive.
 
 If you want to make sure the lock is used however, you should pick
 ``access_type`` names that you (or the default command set) actually
-tries, as in the example of ``@delete`` above that uses the ‘delete’
-``access_type``.
+checks for, as in the example of ``@delete`` above that uses the
+‘delete’ ``access_type``.
 
 Below are the access\_types checked by the default commandset.
 
--  `Commands <Commands.html>`__ - ``cmd`` - this defines who may call
-   this command at all.
+-  `Commands <Commands.html>`__
+-  ``cmd`` - this defines who may call this command at all.
 -  `Objects <Objects.html>`__:
 -  ``control`` - who is the “owner” of the object. Can set locks, delete
    it etc. Defaults to the creator of the object.
@@ -124,14 +125,17 @@ Below are the access\_types checked by the default commandset.
 -  ``examine`` - who may examine this object’s properties.
 -  ``delete`` - who may delete the object.
 -  ``edit`` - who may edit properties and attributes of the object.
+-  ``view`` - if the ``look`` command will display/list this object
 -  ``get``- who may pick up the object and carry it around.
 -  ``puppet`` - who may “become” this object and control it as their
    “character”.
 -  ``attrcreate`` - who may create new attributes on the object (default
    True)
--  `Objects#Characters Characters`_: ``<Same as Objects>``
--  `Exits`_: ``<Same as Objects>`` + ``traverse`` - who may pass the
-   exit.
+-  `Characters`_:
+-  Same as for Objects
+-  `Exits`_:
+-  Same as for Objects
+-  ``traverse`` - who may pass the exit.
 -  `Players <Players.html>`__:
 -  ``examine`` - who may examine the player’s properties.
 -  ``delete`` - who may delete the player.
@@ -165,16 +169,17 @@ All functions in any of those modules will automatically be considered a
 valid lock function. The default ones are found in
 ``src/locks/lockfuncs.py`` or via ``ev.lockfuncs``.
 
-| A lock function must always accept at least two arguments - the
+A lock function must always accept at least two arguments - the
 *accessing object* (this is the object wanting to get access) and the
 *accessed object* (this is the object with the lock). Those two are fed
 automatically as the first two arguments the function when the lock is
 checked. Any arguments explicitly given in the lock definition will
 appear as extra arguments.
-|  # A simple example lock function. Called with e.g. ``id(34)``
 
 .. code:: python
 
+        # A simple example lock function. Called with e.g. `id(34)`
+        
         def id(accessing_obj, accessed_obj, *args, **kwargs):
             if args:
                 wanted_id = args[0]
@@ -190,7 +195,8 @@ Some useful default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
 
 -  ``true()/all()`` - give access to everyone
 -  ``false()/none()/superuser()`` - give access to noone. Superusers
-   bypass the check entirely.
+   bypass the check entirely and are thus the only ones who will pass
+   this check.
 -  ``perm(perm)`` - this tries to match a given ``permission`` property,
    on a Player firsthand, on a Character second. See `below`_.
 -  ``perm_above(perm)`` - like ``perm`` but requires a “higher”
@@ -252,14 +258,41 @@ Permissions
 | A *permission* is simply a list of text strings stored in the handler
 ``permissions`` on ``Objects`` and ``Players``. Permissions can be used
 as a convenient way to structure access levels and hierarchies. It
-| is set by the ``@perm`` command.
+| is set by the ``@perm`` command. Permissions are especially handled by
+the ``perm()`` and ``pperm()`` lock functions listed above.
+
+Let’s say we have a ``red_key`` object. We also have red chests that we
+want to unlock with this key.
 
 ::
 
-     @perm red_key = unlocks_red_doors
+    @perm red_key = unlocks_red_chests
 
-Assuming you have a lock elsewhere, which checks for a permission of
-“unlocks\_red\_doors”, this key object will open it.
+This gives the ``red_key`` object the permission “unlocks\_red\_chests”.
+Next we lock our red chests:
+
+::
+
+    @lock unlock:perm(unlocks_red_chests)
+
+What this lock will expect is to the fed the actual key object. The
+``perm()`` lock function will check the permissions set on the key and
+only return true if the permission is the one given.
+
+Finally we need to actually check this lock somehow. Let’s say the chest
+has an command ``open <key>`` sitting on itself. Somewhere in its code
+the command needs to figure out which key you are using and test if this
+key has the correct permission:
+
+.. code:: python
+
+        # self.obj is the chest 
+        # and used_key is the key we used as argument to
+        # the command. The self.caller is the one trying
+        # to unlock the chest
+        if not self.obj.access(used_key, "unlock"):
+            self.caller.msg("The key does not fit!")
+            return 
 
 All new players are given a default set of permissions defined by
 ``settings.PERMISSION_PLAYER_DEFAULT``.
@@ -270,20 +303,20 @@ hierarchy* by editing the tuple ``settings.PERMISSION_HIERARCHY``.
 
 ::
 
-     Immortals
-     Wizards
-     Builders
-     PlayerHelpers
-     Players # this is what all new Players start with by default
+     Immortals        # like superuser but affected by locks
+     Wizards          # can administrate players
+     Builders         # can edit the world
+     PlayerHelpers    # can edit help files
+     Players          # can chat and send tells (default level)
 
-| The main use of this is that if you use the lock function ``perm()``
-mentioned above, a lock check for a particular
-| permission in the hierarchy will *also* grant access to those with
-*higher* hierarchy access. So if you have
-| the permission “Wizards” you will also pass a lock defined as
-``perm(Builders)`` or any of those levels below
-| “Wizards”.
-| When doing an access check from an `Object`_ or Character, the
+The main use of this is that if you use the lock function ``perm()``
+mentioned above, a lock check for a particular permission in the
+hierarchy will *also* grant access to those with *higher* hierarchy
+access. So if you have the permission “Wizards” you will also pass a
+lock defined as ``perm(Builders)`` or any of those levels below
+“Wizards”.
+
+When doing an access check from an `Object`_ or Character, the
 ``perm()`` lock function will always first use the permissions of any
 Player connected to that Object before checking for permissions on the
 Object. In the case of hierarchical permissions (Wizards, Builders etc),
@@ -304,13 +337,13 @@ Note the use of the ``/player`` switch. It means you assign the
 permission to the `Players <Player>`__ Tommy instead of any `Character`_
 that also happens to be named “Tommy”.
 
-Putting permissions on the Player guarantees that they are kept
-regardless of which Character they are currently puppeting. But is
-especially important when assigning permissions from the *hierarchy
-tree* - as mentioned above, a Player’s permissions will overrule that of
-its character. So to be sure to avoid confusion you should generally put
-hierarchy permissions on the Player, not on their Characters (but see
-also `quelling`_).
+Putting permissions on the *Player* guarantees that they are kept,
+*regardless* of which Character they are currently puppeting. This is
+especially important to remember when assigning permissions from the
+*hierarchy tree* - as mentioned above, a Player’s permissions will
+overrule that of its character. So to be sure to avoid confusion you
+should generally put hierarchy permissions on the Player, not on their
+Characters (but see also `quelling`_).
 
 Below is an example of an object without any connected player
 
@@ -341,8 +374,8 @@ Superusers
 | allows for the superuser to always have access to everything in an
 | emergency. But it also hides any eventual errors you might have made
 | in your lock definitions. So when trying out game systems you should
-| use a secondary character rather than #1 so your locks get tested
-| correctly.
+| either use quelling (see below) or make a second Immortal-level
+| character so your locks get tested correctly.
 
 Quelling
 --------
@@ -354,8 +387,9 @@ with a lower permission level. Return to the normal operation with
 ``@unquell``.
 | Note that quelling will use the smallest of any hierarchical
 permission on the Player or Character, so one cannot escalate one’s
-Player permission by quelling to a high-permission Character. Also, the
-superuser cannot be quelled.
+Player permission by quelling to a high-permission Character. Also the
+superuser can quell their powers this way, making them affectable by
+locks.
 
 More Lock definition examples
 =============================
@@ -369,16 +403,6 @@ You are only allowed to do *examine* on this object if you have
 
 ::
 
-    # lock for the tell command
-    cmd: not perm(no_tell)
-
-Locks can be used to implement highly specific bans. This will allow
-everyone *not* having the “permission” ``no_tell`` to use the ``tell``
-command. Just give a player the “permission” ``no_tell`` to disable
-their use of this particular command henceforth.
-
-::
-
     open: holds('the green key') or perm(Builder) 
 
 This could be called by the ``open`` command on a “door” object. The
@@ -387,7 +411,6 @@ inventory.
 
 ::
 
-    # this limits what commands are visible to the user
     cmd: perm(Builders)
 
 | Evennia’s command handler looks for a lock of type ``cmd`` to
@@ -395,6 +418,17 @@ determine if a user is allowed to even
 | call upon a particular command or not. When you define a command, this
 is the kind of lock you
 | must set. See the default command set for lots of examples.
+
+::
+
+    cmd: not perm(no_tell)
+
+“Permissions” can also be used to block users or implement highly
+specific bans. The above example would be be added as a lock string to
+the ``tell`` command. This will allow everyone *not* having the
+“permission” ``no_tell`` to use the ``tell`` command. You could easily
+give a player the “permission” ``no_tell`` to disable their use of this
+particular command henceforth.
 
 .. code:: python
 
@@ -515,13 +549,12 @@ makes a lot of sense for a web
 away as much of the
 | underlying architecture as possible.
 
-| The django permissions are not completely gone however. We use it for
-logging in users (the ``User`` object tied to `Players <Players.html>`__
-is a part of Djangos’s auth system). It is also used exclusively for
-managing Evennia’s
-| web-based admin site, which is a graphical front-end for the database
-of Evennia. You edit and assign such permissions directly from the web
-interface. It’s stand-alone from the permissions described above.
+The django permissions are not completely gone however. We use it for
+validating passwords during login. It is also used exclusively for
+managing Evennia’s web-based admin site, which is a graphical front-end
+for the database of Evennia. You edit and assign such permissions
+directly from the web interface. It’s stand-alone from the permissions
+described above.
 
 .. _Commands: commands
 .. _Objects: objects
@@ -530,7 +563,7 @@ interface. It’s stand-alone from the permissions described above.
 .. _Help System: help%20system
 .. _messages: Communications#Msg
 .. _channels: Communications#Channels
-.. _Objects#Characters Characters: ..]`
+.. _Characters: Objects#Characters
 .. _Exits: Objects#Exits
 .. _Attributes: Attributes.html
 .. _Channels: Communications#Channels

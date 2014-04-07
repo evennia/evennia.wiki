@@ -6,8 +6,8 @@ might have a combattant’s next roll get easier dependent on if their
 opponent failed. Your characters will probably need to store
 roleplaying-attributes like strength and agility. And so on.
 
-| `Typeclassed`_ game entities ([Players]], `Objects`_, `Scripts`_ and
-[`Channels`_) always have *Attributes* associated with them.
+| `Typeclassed`_ game entities (`Players`_, `Objects`_, `Scripts`_ and
+`Channels`_) always have *Attributes* associated with them.
 | Attributes are used to store any type of data ‘on’ such entities. This
 is different from storing data in properties already defined on entities
 (such as ``key`` or ``location``) - these have very specific names and
@@ -71,42 +71,11 @@ If you use ``all`` as the name of an attribute, this will be used
 instead. Later deleting your custom ``all`` will return the default
 behaviour.
 
-Properties of Attributes
-------------------------
-
-An Attribute object is stored in the database. It has the following
-properties:
-
--  ``key`` - the name of the Attribute. When doing e.g.
-   ``obj.db.attrname = value``, this property is set to ``attrname``.
--  ``value`` - this is the value of the Attribute. This value can be
-   anything which can be pickled - objects, lists, numbers or what have
-   you (see `this section`_ for more info). In the example
-   ``obj.db.attrname = value``, the ``value`` is stored here.
--  ``category`` - this is an optional property that is set to None for
-   most Attributes. Setting this allows to use Attributes for different
-   functionality. This is usually not needed unless you want to use
-   Attributes for very different functionality (`Nicks`_ is an example
-   of using Attributes in this way). To modify this property you need to
-   use the `Attribute Handler`_.
--  ``strvalue`` - this is a separate value field that only accepts
-   strings. This severaly limits the data possible to store, but allows
-   for easier database lookups. This property is usually not used except
-   when re-using Attributes for some other purpose (`Nicks`_ use it). It
-   is only accessible via the `Attribute Handler`_.
-
-Non-database attributes have no equivalence to category nor strvalue.
-
-The Attribute Handler
----------------------
-
-The Attribute handler is what is used under the hood to manage the
-Attributes on an object. It is accessible as ``obj.attributes``. For
-most operations, the ``db`` or ``ndb`` wrappers are enough. But
-sometimes you won’t know the attribute name beforehand or you need to
-manipulate your Attributes in more detail. The Attribute handler has the
-following methods (the argument lists are mostly shortened; you can see
-the full call signatures in ``src.typeclasses.models``):
+You can also access Attributes through the ``AttributeHandler``. This is
+named ``attributes`` and sits on all typeclassed objects (like
+``rose.attributes.get()``). Through this you can for example access
+attributes whose names were determined at run-time. `Explore the Code`_
+to find the accepted arguments.
 
 -  ``attributes.has(...)`` - this checks if the object has an Attribute
    with this key. This is equivalent to doing ``obj.db.key``.
@@ -124,13 +93,52 @@ the full call signatures in ``src.typeclasses.models``):
 -  ``all(...)`` - returns all Attributes (of the given category)
    attached to this object.
 
-See `this section <Attributes#Locking_and_checking_Attributes>`__ for
-more about locking down Attribute access and editing.
+See `this section`_ for more about locking down Attribute access and
+editing.
 
 There is an equivalent ``nattribute`` handler for managing non-database
 Attributes. This has the same methods but is much simpler since it does
 not concern itself with category nor strvalue. It also offers no concept
 of access control.
+
+Properties of Attributes
+------------------------
+
+An Attribute object is stored in the database. It has the following
+properties:
+
+-  ``key`` - the name of the Attribute. When doing e.g.
+   ``obj.db.attrname = value``, this property is set to ``attrname``.
+-  ``value`` - this is the value of the Attribute. This value can be
+   anything which can be pickled - objects, lists, numbers or what have
+   you (see `this
+   section <Attributes#What_types_of_data_can_I_save_in_an_Attribute>`__
+   for more info). In the example ``obj.db.attrname = value``, the
+   ``value`` is stored here.
+-  ``category`` - this is an optional property that is set to None for
+   most Attributes. Setting this allows to use Attributes for different
+   functionality. This is usually not needed unless you want to use
+   Attributes for very different functionality (`Nicks`_ is an example
+   of using Attributes in this way). To modify this property you need to
+   use the `Attribute Handler`_.
+-  ``strvalue`` - this is a separate value field that only accepts
+   strings. This severaly limits the data possible to store, but allows
+   for easier database lookups. This property is usually not used except
+   when re-using Attributes for some other purpose (`Nicks`_ use it). It
+   is only accessible via the `Attribute Handler`_.
+
+There are also two special properties:
+
+-  ``attrtype`` - this is used internally by Evennia to separate
+   `Nicks`_, from Attributes (Nicks use Attributes behind the scenes).
+-  ``model`` - this is a *natural-key* describing the model this
+   Attribute is attached to. This is on the form *appname.modelclass*,
+   like ``objects.objectdb``. It is used by the Attribute and
+   NickHandler to quickly sort matches in the database. Neither this nor
+   ``attrtype`` should normally need to be modified.
+
+Non-database attributes have no equivalence to ``category`` nor
+``strvalue``, ``attrtype`` or ``model``.
 
 Persistent vs non-persistent
 ----------------------------
@@ -165,17 +173,19 @@ situations though.
 What types of data can I save in an Attribute?
 ----------------------------------------------
 
-Evennia uses the ``pickle`` module to serialize Attribute data into the
-database. So if you store a single object (that is, not an iterable list
-of objects), you can practically store any Python object that can be
-`pickled`_.
+Attributes use the ``pickle`` module to serialize Attribute data into
+the database (the only exception is if you use the ``strattr`` keyword
+to the AttributeHandler and save to the ``strvalue`` field. In that case
+you can only save strings). If you store a single object (that is, not
+an iterable list of objects), you can practically store any Python
+object that can be `pickled`_.
 
 If you store many objects however, you can only store them using normal
 Python structures (i.e. in either a *tuple*, *list*, *dictionary* or
-*set*). All other iterables (such as custom containers) are converted to
-*lists* by the Attribute (see next section for the reason for this).
-Since you can nest dictionaries, sets, lists and tuples together in any
-combination, this is usually not much of a limitation.
+*set*). All other iterables (such as custom containers) are likely to be
+converted to *lists* by the Attribute (see next section for the reason
+for this). Since you can nest dictionaries, sets, lists and tuples
+together in any combination, this is usually not much of a limitation.
 
 There is one notable type of object that cannot be pickled - and that is
 a Django database object. These will instead be stored as a wrapper
@@ -190,7 +200,7 @@ with objects if you can.
 
 Note that you could fool the safety check if you for example created
 custom, non-iterable classes and stored database objects in them. So to
-make this clear - saving such an object is *not supported* and will
+make this clear - saving such an object is **not** supported and will
 probably make your game unstable. Store your database objects using
 lists, tuples, dictionaries, sets or a combination of the four and you
 should be fine.
@@ -236,16 +246,16 @@ Retrieving Mutable objects
 --------------------------
 
 A side effect of the way Evennia stores Attributes is that Python Lists,
-Dictionaries and Sets are handled by custom objects called !PackedLists,
-!PackedDicts and !PackedSets. These behave just like normal lists and
+Dictionaries and Sets are handled by custom objects called PackedLists,
+PackedDicts and PackedSets. These behave just like normal lists and
 dicts except they have the special property that they save to the
 database whenever new data gets assigned to them. This allows you to do
-things like \`self.db.mylist[= val without having to extract the mylist
-Attribute into a temporary variable first.
+things like ``self.db.mylist[7] = val`` without having to extract the
+mylist Attribute into a temporary variable first.
 
 There is however an important thing to remember. If you retrieve this
 data into another variable, e.g. ``mylist2 = obj.db.mylist``, your new
-variable (``mylist2``) will *still* be a !PackedList! This means it will
+variable (``mylist2``) will *still* be a PackedList! This means it will
 continue to save itself to the database whenever it is updated! This is
 important to keep in mind so you are not confused by the results.
 
@@ -258,7 +268,7 @@ important to keep in mind so you are not confused by the results.
          print mylist.db.mylist # this is also [1,2,3,5]
 
 To “disconnect” your extracted mutable variable from the database you
-simply need to convert the !PackedList or !PackedDict to a normal Python
+simply need to convert the PackedList or PackedDict to a normal Python
 list or dictionary. This is done with the builtin ``list()`` and
 ``dict()`` functions. In the case of “nested” lists and dicts, you only
 have to convert the “outermost” list/dict in order to cut the entire
@@ -270,25 +280,24 @@ structure’s connection to the database.
          mylist = list(obj.db.mylist) # convert to normal list
          mylist[3] = 5
          print mylist # this is now [1,2,3,5]
-         print obj.db.mylist # this remains [1,2,3,4]
+         print obj.db.mylist # this is still [1,2,3,4]
 
 Remember, this is only valid for mutable iterables - lists and dicts and
-combinations of the two. `http://en.wikipedia.org/wiki/Immutable
-Immutable`_ objects (strings, numbers, tuples etc) are already
-disconnected from the database from the onset. So making the outermost
-iterable into a tuple is also a way to stop any changes to the structure
-from updating the database.
+combinations of the two. `Immutable`_ objects (strings, numbers, tuples
+etc) are already disconnected from the database from the onset. So
+making the outermost iterable into a tuple is also a way to stop any
+changes to the structure from updating the database.
 
 .. code:: python
 
          obj.db.mytup = (1,2,[3,4])
-         obj.db.mytup[0] = 5 # this fails since tuples are immutable
+         obj.db.mytup[0] = 5 # this fails since tuples are immutable      
          obj.db.mytup[2][1] = 5 # this works but will NOT update database since outermost iterable is a tuple
          print obj.db.mytup[2][1] # this still returns 4, not 5
          mytup1 = obj.db.mytup
-         # mytup1 is already disconnected from database since outermost 
-         # iterable is a tuple, so we can edit the internal list as we want 
-         # without affecting the database. 
+          # mytup1 is already disconnected from database since outermost 
+          # iterable is a tuple, so we can edit the internal list as we want 
+          # without affecting the database. 
 
 Locking and checking Attributes
 -------------------------------
@@ -305,13 +314,16 @@ are specified `Locks`_. The relevant lock types are
 
 You cannot use the ``db`` handler to modify Attribute object (such as
 setting a lock on them) - The ``db`` handler will return the Attribute’s
-*value*, not the Attribute object itself. Instead you use
-``get_attribute_obj`` (see next section) which allows you to set the
-lock something like this:
+*value*, not the Attribute object itself. Instead you use the
+AttributeHandler and set it to return the object instead of the value:
 
 .. code:: python
 
-         obj.attributes.get("myattr", return_obj=True).locks.add("attread:all();attredit:perm(Wizards)")
+         lockstring = "attread:all();attredit:perm(Wizards)"
+         obj.attributes.get("myattr", return_obj=True).locks.add(lockstring)
+
+Note the ``return_obj`` keyword which makes sure to return the
+``Attribute`` object so its LockHandler could be accessed.
 
 A lock is no good if nothing checks it – and by default Evennia does not
 check locks on Attributes. You have to add a check to your commands/code
@@ -321,7 +333,11 @@ wherever it fits (such as before setting an Attribute).
 
         # in some command code where we want to limit
         # setting of a given attribute name on an object
-        attr = obj.attributes.get(attrname, return_obj=True, accessing_obj=caller, default=None, default_access=False)
+        attr = obj.attributes.get(attrname, 
+                                  return_obj=True, 
+                                  accessing_obj=caller, 
+                                  default=None, 
+                                  default_access=False)
         if not attr: 
             caller.msg("You cannot edit that Attribute!")
             return
@@ -332,16 +348,18 @@ The same keywords are available to use with ``obj.attributes.set()`` and
 type.
 
 .. _Typeclassed: Typeclasses.html
+.. _Players: Players.html
 .. _Objects: Objects.html
 .. _Scripts: Scripts.html
 .. _Channels: Communications.html
 .. _Object: Objects.html
-.. _this section: Attributes#What_types_of_data_can_I_save_in_an_Attribute
+.. _Explore the Code: https://github.com/evennia/evennia/blob/master/src/typeclasses/models.py#L199
+.. _lockstring: Locks.html
+.. _this section: Attributes#Locking_and_checking_Attributes
 .. _Nicks: Nicks.html
 .. _Attribute Handler: Attributes#The_Attribute_Handler
-.. _lockstring: Locks.html
 .. _Script: Scripts.html
 .. _pickled: http://docs.python.org/library/pickle.html
 .. _typeclass: Typeclasses.html
-.. _`http://en.wikipedia.org/wiki/Immutable Immutable`: 4]`
+.. _Immutable: http://en.wikipedia.org/wiki/Immutable
 .. _Locks: here

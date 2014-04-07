@@ -1,12 +1,12 @@
-The default `command`_ definitions coming with Evennia follows a style
+The `default command`_ definitions coming with Evennia follows a style
 `similar`_ to that of MUX, so the commands should be familiar if you
 used any such code bases before. If you haven’t, you might be confused
-by the use of ``@`` all over. This is just a naming convention -
+by the use of ``@`` in places. This is just a naming convention -
 commands related to out-of-character or admin-related actions tend to
 start with ``@``, the symbol has no meaning of its own.
 
-The default commands have the following style (where \`[marks optional
-parts):
+The default commands have the following style (where ``[...]`` marks
+optional parts):
 
 ::
 
@@ -56,20 +56,21 @@ characters. They are created using the ``@create`` command:
 
 | This created a new ‘box’ (of the default object type) in your
 inventory. Use the command ``inventory`` (or ``i``) to see it.
-| Now, ‘box’ is a rather short name, let’s is give a few aliases.
+| Now, ‘box’ is a rather short name, let’s rename it and tack on a few
+aliases.
 
 ::
 
     > @name box = very large box;box;very;crate
 
-We now actually renamed the box to *very large box* (and this is what we
-will see when looking at it), but we will also recognize it by any of
-the other names we give - like *crate* or simply *box* as before. We
-could have given these aliases directly after the name in the
-``@create`` command, this is true for all creation commands - you can
-always tag on a list of ;-separated aliases to the name of your new
-object. If you had wanted to not change the name itself, but to only add
-aliases, you could have used the ``@alias`` command.
+We now renamed the box to *very large box* (and this is what we will see
+when looking at it), but we will also recognize it by any of the other
+names we give - like *crate* or simply *box* as before. We could have
+given these aliases directly after the name in the ``@create`` command,
+this is true for all creation commands - you can always tag on a list of
+``;``-separated aliases to the name of your new object. If you had
+wanted to not change the name itself, but to only add aliases, you could
+have used the ``@alias`` command.
 
 We are currently carrying the box. Let’s drop it.
 
@@ -86,7 +87,8 @@ also create & drop in one go using the ``/drop`` switch, like this:
     > examine box
 
 This will show some technical details about the box object (you can
-normally just write ``ex`` as a short for ``examine``).
+normally just write ``ex`` as a short for ``examine``). For now we will
+ignore what this information means.
 
 Try to ``look`` at the box to see the (default) description.
 
@@ -182,7 +184,7 @@ Let’s take an example. So far we have only created objects that use the
 default object typeclass named simply ``Object``. Let’s create an object
 that is a little more interesting. Under ``game/gamesrc/objects/`` there
 is a directory ``examples`` with a module ``red_button.py``. It contains
-the enigmatic !RedButton typeclass.
+the enigmatic RedButton typeclass.
 
 Let’s make us one of *those*!
 
@@ -213,13 +215,14 @@ like this:
 
 ::
 
-    > @dig house = large red door;door;in, to the outside;out
+    > @dig house = large red door;door;in,to the outside;out
 
-This will create a new room named ‘house’. It will also directly create
-an exit from your current location named ‘large red door’ and a
-corresponding exit named ‘to the outside’ in the house room leading back
-to Limbo. We also define a few aliases to those exits, so people don’t
-have to write the full thing all the time.
+This will create a new room named ‘house’. Spaces at the start/end of
+names and aliases are ignored so you could put more air if you wanted.
+This call will directly create an exit from your current location named
+‘large red door’ and a corresponding exit named ‘to the outside’ in the
+house room leading back to Limbo. We also define a few aliases to those
+exits, so people don’t have to write the full thing all the time.
 
 If you wanted to use normal compass directions (north, west, southwest
 etc), you could do that with ``@dig`` too. But Evennia also has a
@@ -348,7 +351,7 @@ good source for learning Evennia building (and coding).
 Read `the batch file`_ to see exactly how it’s built, step by step. See
 also more info about the tutorial world `here`_.
 
-.. _command: Commands.html
+.. _default command: Default-Command-Help.html
 .. _similar: UsingMUXAsAStandard
 .. _big topic: Locks.html
 .. _Attribute: Attributes.html

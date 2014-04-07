@@ -7,7 +7,7 @@ tell us! Bugs should be reported to the `Issue tracker`_. You can find
 more links to Evennia resources from the `Links`_ page.
 
 General Evennia development information
----------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Introduction to coding with Evennia`_
 -  `Evennia Licensing FAQ`_
@@ -19,7 +19,7 @@ General Evennia development information
 -  `First steps coding Evennia`_
 
 Evennia Component Documentation
--------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `ev - the flat API`_
 
@@ -38,7 +38,7 @@ Evennia Component Documentation
 -  `Help System`_
 -  `Nicks`_
 -  `Tags`_
--  `Sessions and Protocols`_
+-  `Portal Sessions and Protocols`_
 -  `Caches`_
 -  `Web Features`_
 -  `TickerHandler`_
@@ -46,7 +46,7 @@ Evennia Component Documentation
 -  `Configuration and module plugins`_
 
 Programming Evennia
--------------------
+~~~~~~~~~~~~~~~~~~~
 
 -  `Running and Testing Python code from inside the game`_
 -  `Useful coding utilities`_
@@ -55,7 +55,7 @@ Programming Evennia
 -  `Expanding Evennia with new database models`_
 
 Developer brainstorms and whitepages
-------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 *In this section, contributors may suggest, discuss and plan out new
 features and ideas. Items here may or may not make it into Evennia down
@@ -95,7 +95,7 @@ the road.*
 .. _Help System: Help-System.html
 .. _Nicks: Nicks.html
 .. _Tags: Tags.html
-.. _Sessions and Protocols: Session-Protocols.html
+.. _Portal Sessions and Protocols: Portal-Sessions-and-Protocols.html
 .. _Caches: Caches.html
 .. _Web Features: Web%20features
 .. _TickerHandler: TickerHandler.html

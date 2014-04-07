@@ -5,7 +5,7 @@ find a good place to start to learn.
 Here are some pointers to get you going.
 
 Code in ``game/gamesrc``, not in ``src/``
------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You will create and code your game by adding Python modules in
 ``game/gamesrc/`` (see the `Directory Overview`_). This is your home.
@@ -20,7 +20,7 @@ features or fix bugs yourself, please consider `Contributing`_ your
 changes upstream!
 
 Learn with ``ev``
------------------
+~~~~~~~~~~~~~~~~~
 
 Learn the `ev interface`_. This is a great way to explore what Evennia
 has to offer. For example, start an interactive python shell, import
@@ -34,14 +34,14 @@ contains a growing collection of system- or implementation-specific
 help.
 
 Plan before you code
---------------------
+~~~~~~~~~~~~~~~~~~~~
 
 Before you start coding away at your dream game, take a look at our
 `Game Planning`_ page. It might hopefully help you avoid some common
 pitfalls and time sinks.
 
 Docs are here to help you
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Some people find reading documentation extremely dull and shun it out of
 principle. That’s your call, but reading docs really *does* help you,
@@ -51,13 +51,13 @@ you can’t find the answer in the docs, don’t be shy to ask questions!
 The `discussion group`_ and the `irc chat`_ are there for you.
 
 The most important point
-------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 And finally, of course, have fun!
 
 .. _Directory Overview: directory%20overview
-.. _Feature Request: https://code.google.com/p/evennia/issues/list
-.. _bugs: https://code.google.com/p/evennia/issues/list
+.. _Feature Request: https://github.com/evennia/evennia/issues
+.. _bugs: https://github.com/evennia/evennia/issues
 .. _Contributing: contributing
 .. _ev interface: ev-API.html
 .. _ipython: http://ipython.org/

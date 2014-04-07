@@ -57,7 +57,7 @@ on. Or why not create a new and better command system of your own
 design.
 
 Can I test it somewhere?
-------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 There is a demo install of Evennia available. You can test it directly
 in your browser by going to http://demo.evennia.com. If you prefer using
@@ -74,10 +74,10 @@ explained `here`_.
 Here is a `screenshot`_ of Evennia.
 
 Brief summary of features
-=========================
+-------------------------
 
 Technical
----------
+~~~~~~~~~
 
 -  Game development is done by the server importing your normal Python
    modules. Specific server features are implemented by overloading
@@ -104,7 +104,7 @@ Technical
 -  Unit-testing suite, including tests of default commands and plugins
 
 Default content
----------------
+~~~~~~~~~~~~~~~
 
 -  Basic classes for Objects, Characers, Rooms and Exits
 -  Basic login system, using the Player’s login name as their in-game
@@ -116,7 +116,7 @@ Default content
    alternative login, menus, character generation and more
 
 Standards/Protocols supported
------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Telnet with mud-specific extensions (`MCCP`_, `MSSP`_, `TTYPE`_,
    `MSDP`_)
@@ -132,10 +132,10 @@ Standards/Protocols supported
 -  Several different databases supported (SQLite3, MySQL, …)
 
 For more extensive feature information, see
-`here <http://code.google.com/p/evennia/wiki/DeveloperCentral>`__.
+`here <Developer-Central.html>`__.
 
 What you need to know to work with Evennia
-==========================================
+------------------------------------------
 
 | Assuming you have Evennia working (see the `quick start
 instructions`_)
@@ -144,35 +144,39 @@ instructions`_)
 | your skills and needs.
 
 I don’t know (or don’t want to do) any programming - I just want to run a game!
--------------------------------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Evennia comes with a default set of commands for the Python newbies and
 for those who need to get a game running *now*. Stock Evennia is enough
 for running a simple ‘Talker’-type game - you can build and describe
 rooms and basic objects, have chat channels, do emotes and other things
-suitable for a social or free-form MU\ ``*``. Combat, mobs and other
-game elements are not included, so you’ll have a very basic game indeed
-if you are not willing to do at least *some* coding.
+suitable for a social or free-form MU\*. Combat, mobs and other game
+elements are not included, so you’ll have a very basic game indeed if
+you are not willing to do at least *some* coding.
 
 I know basic Python, or I am willing to learn
----------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 | Evennia’s source code is extensively
 | documented and `viewable online`_. We also have a comprehensive
-`online manual`_ with lots of examples. But while Python is a
-| relatively easy programming language, it still represents a learning
-| curve if you are new to programming. You should probably sit down
+`online manual`_ with lots of examples. But while Python is considered a
+| very easy programming language to get into, you do have a learning
+curve to climb if you are new to programming. You should probably sit
+down
 | with a Python beginner’s `tutorial`_ (there are plenty of them on the
-web if you look around) so you at least know what you are seeing. To
-efficiently code your dream game in Evennia you don’t need to be a
-Python guru, but you do need to be able to read example code containing
-at least these basic Python features:
+web if you look around) so you at least know what you are seeing. See
+also our `link page`_ for some reading suggestions. To efficiently code
+your dream game in Evennia you don’t need to be a Python guru, but you
+do need to be able to read example code containing at least these basic
+Python features:
 
--  Importing python modules
--  Using variables, `conditional statements`_, `loops`_ and `functions`_
+-  Importing and using python `modules`_
+-  Using `variables`_, `conditional statements`_, `loops`_ and
+   `functions`_
 -  Using `lists, dictionaries and list comprehensions`_
 -  Doing `string handling and formatting`_
--  Using `Classes`_, their methods and properties
+-  Have a basic understanding of `object-oriented programming`_, using
+   `Classes`_, their methods and properties
 
 | Obviously, the more things you feel comfortable with, the easier time
 you’ll have to find your way.
@@ -182,7 +186,7 @@ alive with basic `Scripts`_. You can definitely build a whole advanced
 and customized game from extending Evennia’s examples only.
 
 I know my Python stuff and I am willing to use it!
---------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 | Even if you started out as a Python beginner, you will likely get to
 this point after working on your game for a while.
@@ -201,7 +205,9 @@ client) to play around with …
 
 From here you can continue browsing the `online documentation`_ to find
 more info about Evennia. Or you can jump into the `Tutorials`_ and get
-your hands dirty with code right away.
+your hands dirty with code right away. If you want more reading there is
+also a longer article about Evennia in Volume 5, Issue 1 of the
+`Imaginary Realities`_ e-magazine.
 
 .. _Wikipedia: http://en.wikipedia.org/wiki/MUD
 .. _MUD/MUX/MUSH: http://tinyurl.com/c5sc4bm
@@ -216,14 +222,19 @@ your hands dirty with code right away.
 .. _viewable online: https://github.com/evennia/evennia
 .. _online manual: https://github.com/evennia/evennia/wiki
 .. _tutorial: http://docs.python.org/tutorial/
+.. _link page: https://github.com/evennia/evennia/wiki/Links#wiki-litterature
+.. _modules: http://docs.python.org/2/tutorial/modules.html
+.. _variables: http://www.tutorialspoint.com/python/python_variable_types.htm
 .. _conditional statements: http://docs.python.org/tutorial/controlflow.html#if-statements
 .. _loops: http://docs.python.org/tutorial/controlflow.html#for-statements
 .. _functions: http://docs.python.org/tutorial/controlflow.html#defining-functions
 .. _lists, dictionaries and list comprehensions: http://docs.python.org/tutorial/datastructures.html
 .. _string handling and formatting: http://docs.python.org/tutorial/introduction.html#strings
+.. _object-oriented programming: http://www.tutorialspoint.com/python/python_classes_objects.htm
 .. _Classes: http://docs.python.org/tutorial/classes.html
 .. _Commands: Commands.html
 .. _Objects: Objects.html
 .. _Scripts: Scripts.html
 .. _online documentation: Home.html
 .. _Tutorials: Tutorials.html
+.. _Imaginary Realities: http://journal.imaginary-realities.com/volume-05/issue-01

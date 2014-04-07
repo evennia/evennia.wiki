@@ -21,27 +21,29 @@ storing this data into the database.
 
 |Typeclasses illustrated|
 
-In the above diagram, each of the Typeclassed entities are connected to
-a *database model*. This handles all database interaction for you
-without you needing to worry. The database model class is not changing.
-But the Typeclass connected to it *can*. The typeclass roots (Object,
-Script and Player) can have any number of subclasses to describe various
-objects - above are some examples from the default distribution.
+In the above diagram, three of the Typeclassed entities shown are
+connected to a *database model*. This handles all database interaction
+for you without you needing to worry. The database model class is not
+changing. But the Typeclass connected to it *can*. The typeclass roots
+(Object, Script and Player) can have any number of subclasses to
+describe various objects - above are some examples from the default
+distribution.
 
 The good news is that you should only need to worry about the typeclass
 level, not about what happens behind the scenes with the database.
 
-| It’s easy to work with Typeclasses - just create a new class
-inheriting from one of the base Typeclasses:
-|  from ev import Object
+It’s easy to work with Typeclasses - just create a new class inheriting
+from one of the base Typeclasses:
 
-::
+.. code:: python
 
-    class Furniture(Object):
-        # this defines what 'furniture' is
+        from ev import Object
+        
+        class Furniture(Object):
+            # this defines what 'furniture' is
 
 Properties available to all typeclassed entities (Players, Objects, Scripts, Channels)
---------------------------------------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 All typeclassed entities share a few very useful properties and methods.
 
@@ -66,10 +68,10 @@ All typeclassed entities share a few very useful properties and methods.
 
 There are three further properties that warrant special mention:
 
--  ``db`` (!DataBase) - this is the interface to the `Attribute
-   system`_, allowing for *persistently* storing your own custom data on
-   the entity (i.e. data that will survive a server restart).
--  ``ndb`` (!NotDataBase) - this is equivalent to the functionality of
+-  ``db`` (DataBase) - this is the interface to the `Attribute system`_,
+   allowing for *persistently* storing your own custom data on the
+   entity (i.e. data that will survive a server restart).
+-  ``ndb`` (NotDataBase) - this is equivalent to the functionality of
    ``db`` but is used to store *non-peristent* data (i.e. data that will
    be lost on server restart).
 -  ``dbobj`` - this is a reference to the *Database object* connected to
@@ -80,8 +82,8 @@ As said, each of the typeclassed entities then extend this list with
 their own properties. Go to the pages for `Objects`_, `Scripts`_ and
 `Players`_ respectively for more info.
 
-Things to remember when using !TypeClasses
-------------------------------------------
+Things to remember when using TypeClasses
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Typeclasses *mostly* behave like normal Python classes - you can
 add/overload custom methods and inherit your own classes from them -
@@ -123,7 +125,7 @@ a few things that you need to remember however:
    or you *will* crash the server! You have been warned.
 
 How typeclasses actually work
-=============================
+-----------------------------
 
 *This is considered an advanced section. Skip it on your first
 read-through unless you are really interested in what’s going on under
@@ -170,7 +172,7 @@ are very important for saving data without having to change the database
 object itself. They are covered in a separate entry `here`_.
 
 Why split it like this?
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 | The *Database model* (Django model) allows for saving data to the
 database and is a great place for
@@ -271,7 +273,7 @@ Caveats of the typeclass system
 While there are many advantages to the typeclass system over working
 with Django models directly, there are also some caveats to remember.
 
-| Be careful when not using Evennia’s search and create methods. Almost
+Be careful when not using Evennia’s search and create methods. Almost
 all code in evennia (including default commands) assume that what is
 returned from searches or creates are Typeclasses, not Django models
 (i.e. the first of the two in the pair). This is what you get if you use
@@ -282,11 +284,15 @@ as ``ObjectDB.objects.filter()`` to get data. This works, but the result
 will then of course *not* be a typeclass but a Django model object (a
 query). You can easily convert between them with ``dbobj.typeclass`` and
 ``typeclass.dbobj``, but you should be aware of this distinction.
-|  obj = ObjectDB.objects.get\_id(1) # custom evennia manager method.
-This returns the typeclass.
-|  obj = ObjectDB.objects.get(1) # standard Django. Returns a Django
-model object.
-| Even more important to know for Django affectionados: Evennia’s custom
+
+.. code:: python
+
+        # custom evennia manager method. This returns the typeclass.
+        obj = ObjectDB.objects.get_id(1)
+        # standard Django. Returns a Django model object. 
+        obj = ObjectDB.objects.get(1)
+
+Even more important to know for Django affectionados: Evennia’s custom
 methods return *lists* where you with normal Django methods would expect
 ``Query`` objects (e.g. from the ``filter()`` method). As long as you
 don’t confuse what result type you are dealing with (for example you

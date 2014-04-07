@@ -64,6 +64,6 @@ they can relay data. See `protocols`_ for more info on building new
 protocols.
 
 .. _here: Start-Stop-Reload.html
-.. _protocols: Session-Protocols.html
+.. _protocols: Session%20Protocols
 
 .. |portal and server layout| image:: http://tinyurl.com/qarlgnh

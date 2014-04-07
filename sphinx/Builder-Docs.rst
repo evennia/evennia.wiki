@@ -1,7 +1,7 @@
 This section contains information useful to world builders.
 
 Building basics
----------------
+~~~~~~~~~~~~~~~
 
 -  `Default in-game commands`_
 -  `Building Quick-start`_
@@ -10,7 +10,7 @@ Building basics
 -  `Customizing the connection screen`_
 
 Advanced building and World building
-------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Overview of batch processors`_
 -  `Batch-command processor`_
@@ -18,7 +18,7 @@ Advanced building and World building
 -  `Adding Zones`_
 
 The Tutorial world
-------------------
+~~~~~~~~~~~~~~~~~~
 
 -  `Introduction and setup`_
 

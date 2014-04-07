@@ -1,10 +1,8 @@
-*OBS: This tutorial is still a work in progress.*
-
 This is a not-so short tutorial on building a simple MUSH-like game in
-Evennia. Even if you are not interesting in MUSH:es, this is a good
-first game type to try out since it’s not so code heavy. The concepts
-are of course useful as a reference also to those wanting to make other
-types of games.
+Evennia. Even if you are not interested in MUSH:es, this is a good first
+game-type to try out since it’s not so code heavy. The concepts are of
+course useful as a reference also to those wanting to make other types
+of games.
 
 The tutorial will step-by-step go through how to practically build
 necessary game systems and you will end up with a small but functioning
@@ -81,7 +79,7 @@ need to do this once).
 #. When you are sure your new class works okay, add the following line
    to ``game/settings.py``:
     ``BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"``
-#. ``@reload`` Evennia.
+#. ``@reload`` Evennia (this will not kick anyone from the game).
 
 Here is the simple change to the ``character.py`` file:
 
@@ -98,9 +96,11 @@ Here is the simple change to the ``character.py`` file:
                 self.db.power = 1         
                 self.db.combat_score = 1
 
-Note that only *new* characters will see your new Power attribute (since
-it’s defined only when the object is first created, existing Characters
-won’t have it). To update yourself, run
+| We defined two new `Attributes`_ ``power`` and ``combat_score`` and
+set them to default values.
+| Note that only *new* characters will see your new Attributes (since
+the ``at_object_creation`` hook is called when the object is first
+created, existing Characters won’t have it). To update yourself, run
 
 ::
 
@@ -122,7 +122,7 @@ only need to do this once):
    (game/gamesrc/commands).
 #. Edit ``game/settings.py``, adding the following line:
     ``CMDSET_CHARACTER="game.gamesrc.commands.cmdset.CharacterCmdSet"``
-#. ``@reload`` Evennia.
+#. ``@reload`` Evennia (this will not kick anyone from the game).
 
 Evennia will henceforth look to this module’s ``CharacterCmdSet`` class
 for is character-level commands (the template imports all defaults).
@@ -148,8 +148,7 @@ What we need are the following:
 
 -  One character generation `Command`_ to set the “Power” on the
    Character
--  A chargen `CmdSet`_ to hold those two commands. Lets call it
-   ChargenCmdset.
+-  A chargen `CmdSet`_ to hold this command. Lets call it ChargenCmdset.
 -  A custom ChargenRoom type that makes this set of commands available
    to players in such rooms.
 -  One such room to test things in.
@@ -242,7 +241,7 @@ to hold only our chargen-specific command(s):
             key = "Chargen"
             def at_cmdset_creation(self):
                 "This is called at initialization"
-                self.add(mushcommands.CmdSetPower) 
+                self.add(mushcommands.CmdSetPower()) 
 
 In the future you can add any number of commands to this cmdset, to
 expand your character generation system as you desire. Now we need to
@@ -292,7 +291,7 @@ class). Let’s dig a chargen area to test.
 
      @dig chargen:room.ChargenRoom = chargen,finish
 
-This will create a new room of type !ChargenRoom and open an exit
+This will create a new room of type ChargenRoom and open an exit
 ``chargen`` to it and an exit back here named ``finish``. If you see
 errors at this stage, you must fix them in your code. ``@reload``
 between fixes. Don’t continue until the creation seems to have worked
@@ -344,8 +343,7 @@ to the end like this:
                 +attack 
         
             This will calculate a new combat score based on your Power.
-            Use +combatscore to view all recent combat scores in the room.
-        
+            Your combat score is visible to everyone in the same location.
             """
             key = "+attack"
             help_category = "mush"
@@ -355,8 +353,8 @@ to the end like this:
                 caller = self.caller
                 power = caller.db.power
                 if not power:
-                    # this can happen if caller is not of our custom 
-                    # Character typeclass 
+                    # this can happen if caller is not of 
+                    # our custom Character typeclass 
                     power = 1
                 combat_score = random.randint(1, 10 * power)
                 caller.db.combat_score = combat_score
@@ -364,7 +362,8 @@ to the end like this:
                 # announce
                 message = "%s +attack%s with a combat score of %s!"
                 caller.msg(message % ("You", "", power))
-                caller.location.msg_contents(message % (caller.key, "s", power),
+                caller.location.msg_contents(message % 
+                                             (caller.key, "s", power),
                                              exclude=caller)
 
 | What we do here is simply to generate a “combat score” using Python’s
@@ -465,7 +464,7 @@ names bright cyan). Change this line to
 
 .. code:: python
 
-         users.append("{c%s{n (cs:%i)" % (key, con.db.combat_score))
+         users.append("{c%s{n (cs:%s)" % (key, con.db.combat_score))
 
 ``@reload`` the server and you should be able to see other characters
 with their latest combat scores displayed for all to see.
@@ -491,43 +490,43 @@ At the end of ``mushcommands.py``, create our new command:
 
 .. code:: python
 
-        import ev
+    import ev
         
-        class CmdCreateNPC(Command):
-            """
-            create a new npc
+    class CmdCreateNPC(Command):
+        """
+        create a new npc
+
+        Usage:
+        +createNPC <name>
+
+        Creates a new, named NPC. The NPC will start with a Power of 1.
+        """ 
+        key = "+createnpc"
+        aliases = ["+createNPC"]
+        locks = "call:not perm(nonpcs)"
+        help_category = "mush" 
         
-            Usage:
-              +createNPC <name>
-        
-            Creates a new, named NPC. The NPC will start with a Power of 1.
-            """ 
-            key = "+createnpc"
-            aliases = ["+createNPC"]
-            locks = "call:not perm(nonpcs)"
-            help_category = "mush" 
-        
-            def func(self):
-                "creates the object and names it"
-                caller = self.caller
-                if not self.args:
-                    caller.msg("Usage: +createNPC <name>")
-                    return
-                if not caller.location:
-                    # may not create npc when OOC
-                    caller.msg("You must have a location to create an npc.")
-                    return
-                # make name always start with capital letter
-                name = self.args.capitalize()
-                # create npc in caller's location
-                npc = ev.create_object("game.gamesrc.objects.character.Character", 
-                                       key=name, 
-                                       location=caller.location,
-                                       locks="edit:id(%i) and perm(Builders)" % caller.id)
-                # announce 
-                message = "%s created the NPC '%s'."
-                caller.msg(message % (You, name)) 
-                caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
+        def func(self):
+            "creates the object and names it"
+            caller = self.caller
+            if not self.args:
+                caller.msg("Usage: +createNPC <name>")
+                return
+            if not caller.location:
+                # may not create npc when OOC
+                caller.msg("You must have a location to create an npc.")
+                return
+            # make name always start with capital letter
+            name = self.args.capitalize()
+            # create npc in caller's location
+            npc = ev.create_object("game.gamesrc.objects.character.Character", 
+                                   key=name, 
+                                   location=caller.location,
+                                   locks="edit:id(%i) and perm(Builders)" % caller.id)
+            # announce 
+            message = "%s created the NPC '%s'."
+            caller.msg(message % (You, name)) 
+            caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
 
 Here we define a ``+createnpc`` (``+createNPC`` works too) that is
 callable by everyone *not* having the ``nonpcs`` “`permission`_” (in

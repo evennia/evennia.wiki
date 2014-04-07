@@ -1,7 +1,7 @@
 *This wiki page is auto-generated. Do not modify, your changes will be
 lost.*
 
-| The full set of default Evennia commands currently contains 90
+| The full set of default Evennia commands currently contains 87
 commands in 9 source files.
 | Our policy for adding default commands is outlined `here`_. More
 information about how
@@ -41,8 +41,6 @@ A-Z
 -  `@help`_ - edit the help database
 -  `@home`_ - set an object’s home location
 -  `@ic`_ - control an object you have permission to puppet
--  `@imc2chan`_ - link an evennia channel to an external IMC2 channel
--  `@imcinfo`_ - get various IMC2 information
 -  `@irc2chan`_ - link an evennia channel to an external IRC channel
 -  `@link`_ - link existing rooms together with exits
 -  `@lock`_ - assign a lock definition to an object
@@ -88,15 +86,14 @@ A-Z
 -  `drop`_ - drop something
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - get help when in unconnected-in state
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
-   - view help or a list of topics
+-  `help`_ - view help or a list of topics
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
+   - get help when in unconnected-in state
 -  `home`_ - move to your character’s home location
--  `imctell`_ - send a page to a remote IMC player
 -  `inventory`_ - view inventory
--  `look`_ - look at location or object
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
-   - look while out-of-character
+-  `look`_ - look while out-of-character
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
+   - look at location or object
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -434,11 +431,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Usage:
           @alias <obj> [= [alias[,alias,alias,...]]]
+          @alias <obj> =
 
         Assigns aliases to an object so it can be referenced by more
         than one name. Assign empty to remove all aliases from object.
-        Observe that this is not the same thing as aliases
-        created with the 'alias' command! Aliases set with @alias are
+
+        Observe that this is not the same thing as personal aliases
+        created with the 'nick' command! Aliases set with @alias are
         changing the object in question, making those aliases usable
         by everyone.
 
@@ -991,13 +990,15 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Switches:
           search - return all objects
           del - remove the given tag. If no tag is specified,
-                clear all tags.
+                clear all tags on object.
 
         Manipulates and lists tags on objects. Tags allow for quick
         grouping of and searching for objects.  If only <obj> is given,
         list all tags on the object.  If /search is used, list objects
         with the given tag.
-        The category can be used for grouping tags themselves.
+        The category can be used for grouping tags themselves, but it
+        should be used with restrain - tags on their own are usually
+        enough to for most grouping schemes.
 
 `open source (building.py)`_
 
@@ -1321,7 +1322,6 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
           @cemit[/switches] <channel> = <message>
 
         Switches:
-          noheader - don't show the [channel] header before the message
           sendername - attach the sender's name before the message
           quiet - don't echo the message back to sender
 
@@ -1403,70 +1403,6 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 `open source (comms.py)`_
 
-@imc2chan (CmdIMC2Chan)
-^^^^^^^^^^^^^^^^^^^^^^^
-
-Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
-
--  key = `"@imc2chan`_"
--  aliases = []
--  `locks`_ = “cmd:serversetting(IMC2\_ENABLED) and pperm(Immortals)”
--  `help\_category`_ = “Comms”
--  ``__doc__`` string (`auto-help`_):
-
-::
-
-        link an evennia channel to an external IMC2 channel
-
-        Usage:
-          @imc2chan[/switches] <evennia_channel> = <imc2_channel>
-
-        Switches:
-          /disconnect - this clear the imc2 connection to the channel.
-          /remove     -                "
-          /list       - show all imc2<->evennia mappings
-
-        Example:
-          @imc2chan myimcchan = ievennia
-
-        Connect an existing evennia channel to a channel on an IMC2
-        network. The network contact information is defined in settings and
-        should already be accessed at this point. Use @imcchanlist to see
-        available IMC channels.
-
-`open source (comms.py)`_
-
-@imcinfo (CmdIMCInfo)
-^^^^^^^^^^^^^^^^^^^^^
-
-Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
-
--  key = `"@imcinfo`_"
--  aliases = ['@imcchanlist', '@imcwhois', '@imclist']
--  `locks`_ = “cmd: serversetting(IMC2\_ENABLED) and pperm(Wizards)”
--  `help\_category`_ = “Comms”
--  ``__doc__`` string (`auto-help`_):
-
-::
-
-        get various IMC2 information
-
-        Usage:
-          @imcinfo[/switches]
-          @imcchanlist - list imc2 channels
-          @imclist -     list connected muds
-          @imcwhois <playername> - whois info about a remote player
-
-        Switches for @imcinfo:
-          channels - as @imcchanlist (default)
-          games or muds - as @imclist
-          whois - as @imcwhois (requires an additional argument)
-          update - force an update of all lists
-
-        Shows lists of games or channels on the IMC2 network.
-
-`open source (comms.py)`_
-
 @irc2chan (CmdIRC2Chan)
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1484,6 +1420,8 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
         Usage:
           @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
+          @irc2chan/list
+          @irc2chan/delete botname|dbid
 
         Switches:
           /disconnect - this will delete the bot and remove the irc connection
@@ -1612,30 +1550,6 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
         If the full channel name is given, unsubscribe from the
         channel. If an alias is given, remove the alias but don't
         unsubscribe.
-
-`open source (comms.py)`_
-
-imctell (CmdIMCTell)
-^^^^^^^^^^^^^^^^^^^^
-
-Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
-
--  key = “imctell”
--  aliases = [‘imc2tell’, ‘imc2page’, ‘imcpage’]
--  `locks`_ = “cmd: serversetting(IMC2\_ENABLED)”
--  `help\_category`_ = “Comms”
--  ``__doc__`` string (`auto-help`_):
-
-::
-
-        send a page to a remote IMC player
-
-        Usage:
-          imctell User@MUD = <msg>
-          imcpage      "
-
-        Sends a page to a user on a remote MUD, connected
-        over IMC2.
 
 `open source (comms.py)`_
 
@@ -2747,8 +2661,6 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp
 .. _@home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdsethome
 .. _@ic: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic
-.. _@imc2chan: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imc2chan-cmdimc2chan
-.. _@imcinfo: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imcinfo-cmdimcinfo
 .. _@irc2chan: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan
 .. _@link: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-link-cmdlink
 .. _@lock: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-lock-cmdlock
@@ -2793,11 +2705,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
-.. _imctell: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-imctell-cmdimctell
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose
@@ -2858,8 +2769,6 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@channels: mailto:"@channels
 .. _"@clock: mailto:"@clock
 .. _"@cwho: mailto:"@cwho
-.. _"@imc2chan: mailto:"@imc2chan
-.. _"@imcinfo: mailto:"@imcinfo
 .. _"@irc2chan: mailto:"@irc2chan
 .. _"@rss2chan: mailto:"@rss2chan
 .. _open source (general.py): https://github.com/evennia/evennia/tree/master/src/commands/default/general.py

@@ -55,7 +55,7 @@ There are 83 entries in the wiki.
    you see when first logging on.
 -  `Contributing`_ - How to help out in the development of Evennia.
 -  `Default command help`_ - Auto-generated list of default Evennia
-   commands.
+   commands
 -  `Default exit errors`_ - A tutorial for changing what error you get
    when walking in a non-existing direction.
 -  `Developer central`_ - Main hub for all technical developer and
@@ -103,6 +103,8 @@ There are 83 entries in the wiki.
    controls in-game characters.
 -  `Portal and server`_ - The two processes that make up the running
    Evennia server are described.
+-  `Portal sessions and protocols`_ - Implementing new server protocols
+   (advanced).
 -  `Quirks`_ - Some less-than-intuitive things we know people have
    trouble getting their heads around.
 -  `Rss`_ - How to connect your game to an external RSS feed.
@@ -111,7 +113,6 @@ There are 83 entries in the wiki.
    existence.
 -  `Server conf`_ - Some things to remember when dealing with the
    settings.py file.
--  `Session protocols`_ - Implementing new server protocols (advanced).
 -  `Sessions`_ - Unfinished.
 -  `Soft code`_ - Details Evennia’s position on using Softcode along
    with some history.
@@ -203,12 +204,12 @@ There are 83 entries in the wiki.
 .. _Oob: OOB.html
 .. _Players: Players.html
 .. _Portal and server: Portal-And-Server.html
+.. _Portal sessions and protocols: Portal-Sessions-and-Protocols.html
 .. _Quirks: Quirks.html
 .. _Rss: RSS.html
 .. _Screenshot: Screenshot.html
 .. _Scripts: Scripts.html
 .. _Server conf: Server-Conf.html
-.. _Session protocols: Session-Protocols.html
 .. _Sessions: Sessions.html
 .. _Soft code: Soft-Code.html
 .. _Start stop reload: Start-Stop-Reload.html

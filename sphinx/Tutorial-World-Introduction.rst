@@ -1,9 +1,3 @@
-Introducing the Tutorial world area
-===================================
-
-Tutorial World Introduction
-===========================
-
 The *Tutorial World* is, quite simply, a small example of Evennia usage
 for you to learn from. It’s also a functioning (if small) game - a
 single-player quest area with some 20 rooms that you can explore on your
@@ -33,9 +27,9 @@ Install
 -------
 
 The tutorial world consists of a a few modules in
-``contrib/tutorial_world/`` containing custom [Typeclasses]] for `rooms
-and objects`_, associated `[Commands](rooms and objects`_, associated
-[[Commands) and a few custom `Scripts`_ to make things tick.
+``contrib/tutorial_world/`` containing custom `Typeclasses`_ for `rooms
+and objects`_, associated `Commands`_ and a few custom `Scripts`_ to
+make things tick.
 
 These reusable bits and pieces are then put together into a functioning
 game area (“world” is maybe too big a word for such a small zone) using
@@ -136,7 +130,8 @@ When coding your own game you’d of course not have such considerations -
 you’d just customize the base typeclasses to always work just the way
 you want and be done with it.
 
+.. _Typeclasses: Typeclasses.html
 .. _rooms and objects: Objects.html
-.. _[Commands](rooms and objects: Objects
+.. _Commands: Commands.html
 .. _Scripts: Scripts.html
 .. _batch script: Batch-Processors.html

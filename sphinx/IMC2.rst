@@ -1,3 +1,7 @@
+*Note: Due to difficulty in testing (MUDBytes’ talon mud referential mud
+is down), the imc2 implementation may currently be buggy or even
+non-working.*
+
 `IMC2`_, *InterMud Communications, protocol version 2*, is a protocol
 that allows individual mud games (Evennia-powered or not) to connect to
 a remote server for the purpose of IRC-like communication with other
@@ -55,7 +59,7 @@ channels as well (channel history, permissions-based channel entry,
 etc.)
 
 Let’s create a dedicated Evennia channel to host imc communications (you
-could also use an existing channel like ``ooc`` if you wanted):
+could also use an existing channel like ``public`` if you wanted):
 
 ::
 

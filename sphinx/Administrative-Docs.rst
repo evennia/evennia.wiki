@@ -2,7 +2,7 @@ The following pages are aimed at game administrators – the higher-ups
 that possess shell access and are responsible for managing the game.
 
 Installation and Early Life
----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Choosing an SQL Server`_
 -  `Getting Started - Installing Evennia`_
@@ -11,7 +11,7 @@ Installation and Early Life
 -  `Making your game available online`_
 
 Customizing the server
-----------------------
+~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Changing the Settings`_
 -  `Change Evennia’s language`_
@@ -23,12 +23,12 @@ Customizing the server
 -  `How to connect Evennia to RSS feeds`_
 
 Administrating the running game
--------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Banning`_ and deleting users
 
 Working with Evennia
---------------------
+~~~~~~~~~~~~~~~~~~~~
 
 -  `Setting up your work environment with version control`_
 -  `First steps coding with Evennia`_

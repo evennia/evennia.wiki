@@ -27,7 +27,7 @@ Evennia does no such distinction due to the fact that rooms themselves
 are meant to be customized to any level anyway. Below is a suggestion
 for how to implement zones in Evennia.
 
-All objects in Evennia can hold any number of `Tag`_. Tags are short
+All objects in Evennia can hold any number of `Tags`_. Tags are short
 labels that you attach to objects. They make it very easy to retrieve
 groups of objects. An object can have any number of different tags. So
 let’s attach the relevant tag to our forest:
@@ -49,8 +49,7 @@ Henceforth you can then easily retrieve only objects with a given tag:
 .. code:: python
 
          import ev
-         # the category needs to be prepended with the type of entity searched for
-         rooms = ev.search_tag("magicalforest", category="object_zone")
+         rooms = ev.search_tag("magicalforest", category="zone")
 
 Using typeclasses and inheritance for zoning
 --------------------------------------------
@@ -66,5 +65,5 @@ then limit your searches to objects inheriting from that given parent.
 The effect would be similar but you’d need to expand the search
 functionality to properly search the inheritance tree.
 
-.. _Tag: tags
+.. _Tags: tags
 .. _Typeclasses: Typeclasses.html

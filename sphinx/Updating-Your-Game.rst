@@ -26,6 +26,25 @@ You can review the latest changes with
 or the equivalent in the graphical client. You can also see the latest
 changes online `here`_.
 
+Migrating the Database Schema
+-----------------------------
+
+Whenever we change the database layout of Evennia upstream (such as when
+we add new features) you will need to *migrate* your existing database.
+When this happens it will be clearly noted in the ``git log`` (it will
+say something to the effect of “Run migrations”). Database changes will
+also be announced on the Evennia `mailing list`_.
+
+When the database schema changes, you just go to ``game/`` and run
+
+::
+
+     python manage.py migrate
+
+This will use `South`_ to migrate your database to the new version.
+That’s it. It is safe to run the migration also if there were no
+changes.
+
 Resetting your database
 -----------------------
 
@@ -45,13 +64,13 @@ edit your ``settings.py`` file), the database is actually just a normal
 file in ``game/`` called ``evennia.db3``. Simply delete that file -
 that’s it.
 
-Regardless of which database system you use, you can reset your database
-via ``game/manage.py``. Since Evennia consists of many separate
+Regardless of which database system you use, you can also reset your
+database via ``game/manage.py``. Since Evennia consists of many separate
 components you need to clear the data from all of them:
 
 ::
 
-     python manage.py reset server objects players scripts comms help web auth
+     python manage.py reset server typeclasses objects players scripts comms help web auth
 
 Django also offers an easy way to start the database’s own management
 should we want more direct control:
@@ -68,8 +87,8 @@ database is named “Evennia”:
     mysql> DROP DATABASE Evennia;
     mysql> exit
 
-A Note on Schema Migration
---------------------------
+More about schema migrations
+----------------------------
 
 If and when an Evennia update modifies the database *schema* (that is,
 the under-the-hood details as to how data is stored in the database),
@@ -78,40 +97,23 @@ change. If you don’t, the updated Evennia will complain that it cannot
 read the database properly. Whereas schema changes should become more
 and more rare as Evennia matures, it may still happen from time to time.
 
-One way to handle this is to apply the changes manually to your database
-using the database’s command line. This often means adding/removing new
-tables or fields as well as possibly convert existing data to match what
-the new Evennia version expects. It should be quite obvious that this
-quickly becomes cumbersome and error-prone. If your database doesn’t
-contain anything critical yet it’s probably easiest to simply reset it
-and start over rather than to bother converting.
+One way one could handle this is to apply the changes manually to your
+database using the database’s command line. This often means
+adding/removing new tables or fields as well as possibly convert
+existing data to match what the new Evennia version expects. It should
+be quite obvious that this quickly becomes cumbersome and error-prone.
+If your database doesn’t contain anything critical yet it’s probably
+easiest to simply reset it and start over rather than to bother
+converting.
 
 Enter `South`_. South keeps track of changes in the database schema and
 applies them automatically for you. Basically, whenever the schema
-changes we also distribute small files called “migrations” with the
-source. Those tell South exactly how to repeat that change so you don’t
-have to do so manually.
-
-Using South is strictly speaking optional, but it’s *highly* recommended
-and if you do install it, Evennia *will* use South automatically. See
-the correct section of GettingStarted on how to install South and the
-slightly different way to start a clean database server when South is
-used (you have to give the ``manage.py migrate`` command as well as
-``manage.py syncdb``).
-
-Once you have a database ready and using South, you work as normal.
-Whenever a new Evennia update tells you that the database schema has
-changed (check ``hg log`` after you pulled the latest stuff, or read the
-online list), you go to ``game/`` and run this command:
-
-::
-
-     python manage.py migrate
-
-This will convert your database to the new schema and you should be set
-to go.
+changes we distribute small files called “migrations” with the source.
+Those tell South exactly how to implement the change so you don’t have
+to do so manually.
 
 .. _Getting Started guide: Getting-Started.html
 .. _Evennia Commit Log: http://groups.google.com/group/evennia-commits/
 .. _here: http://code.google.com/p/evennia/source/list
+.. _mailing list: https://groups.google.com/forum/#!forum/evennia
 .. _South: http://south.aeracode.org/

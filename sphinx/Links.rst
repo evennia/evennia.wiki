@@ -2,19 +2,15 @@ This is a list of resources that may be useful for Evennia users and
 developers.
 
 Evennia links
--------------
+~~~~~~~~~~~~~
 
 -  `Evennia’s main portal page`_ (RSS feeds to updates)
--  `Evennia forums`_
--  `Evennia Commit Log`_ (hg commit notification)
--  `Sequential source update list`_ (easily see what was changed in each
-   update)
--  `Evennia mailing list`_ (better web interface can be found from the
-   portal)
--  `Evennia development blog`_
+-  `Evennia github page`_ (download code and read documentation)
+-  `Evennia forums/mailing list`_ (web interface)
+-  `Evennia development blog`_ (musings from the lead developer)
 
 Third-party Evennia links
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Evennia’s manual on ReadTheDocs`_ (also convert to PDF)
 -  `Hosting Evennia on Webfaction`_
@@ -24,10 +20,11 @@ Third-party Evennia links
 -  `Avaloria`_ (MUD under development, using Evennia)
 -  `Winter’s Oasis`_ (MUCK under development, using Evennia)
 -  `Latitude`_ (MUCK under development, using Evennia)
+-  `The Last Republic`_ (RPMud under development, using Evennia)
 -  `notimetoplay post`_ about Evennia
 
 General mud/game development ideas and discussions
---------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `MudLab`_ mud design discussion forum
 -  `MudConnector`_ mud listing and forums
@@ -56,7 +53,7 @@ General mud/game development ideas and discussions
    game balance that could be applicable also for MUDs.
 
 Litterature
------------
+~~~~~~~~~~~
 
 -  Richard Bartle *Designing Virtual Worlds* (`amazon page`_) -
    Essential reading for the design of any persistent game world,
@@ -75,7 +72,7 @@ Litterature
    library for more experienced Python coders.
 
 Frameworks
-----------
+~~~~~~~~~~
 
 -  `Django’s homepage`_
 -  `Documentation`_
@@ -85,15 +82,18 @@ Frameworks
 -  `Code <http://twistedmatrix.com/trac/browser>`__
 
 Tools
------
+~~~~~
 
--  `Mercurial tutorial`_
--  `Another, pretty funny, Mercurial tutorial`_
+-  `GIT`_
+-  `Documentation <http://git-scm.com/documentation>`__
+-  `Learn GIT in 15 minutes`_ (interactive tutorial)
+-  `Django South`_ (database migrations)
+-  `Documentation <http://south.readthedocs.org/en/latest/>`__
 -  `Sphinx manual`_ (compile documentation)
 -  `Doxygen`_ (build auto-docs)
 
 Python Info
------------
+~~~~~~~~~~~
 
 -  `Python Website`_
 -  `Documentation <http://www.python.org/doc/>`__
@@ -102,10 +102,8 @@ Python Info
 -  `Language Reference`_
 
 .. _Evennia’s main portal page: http://www.evennia.com
-.. _Evennia forums: http://www.evennia.com/discussions
-.. _Evennia Commit Log: http://groups.google.com/group/evennia-commits
-.. _Sequential source update list: http://code.google.com/p/evennia/source/list
-.. _Evennia mailing list: http://groups.google.com/group/evennia
+.. _Evennia github page: https://github.com/evennia/evennia
+.. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
 .. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
@@ -115,6 +113,7 @@ Python Info
 .. _Avaloria: http://code.google.com/p/avaloria/
 .. _Winter’s Oasis: http://blog.wintersoasis.com/
 .. _Latitude: https://github.com/dbenoy/latitude
+.. _The Last Republic: http://lastrepublicmud.blogspot.se/
 .. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
 .. _MudLab: http://mudlab.org/
 .. _MudConnector: http://www.mudconnect.com/
@@ -137,8 +136,9 @@ Python Info
 .. _Documentation: http://docs.djangoproject.com/en
 .. _Code: http://code.djangoproject.com/
 .. _Twisted homepage: http://twistedmatrix.com/
-.. _Mercurial tutorial: http://mercurial.selenic.com/wiki/Tutorial
-.. _Another, pretty funny, Mercurial tutorial: http://hginit.com/
+.. _GIT: http://git-scm.com/
+.. _Learn GIT in 15 minutes: http://try.github.io/levels/1/challenges/1
+.. _Django South: http://south.aeracode.org/
 .. _Sphinx manual: http://sphinx.pocoo.org/contents.html
 .. _Doxygen: http://www.stack.nl/~dimitri/doxygen/
 .. _Python Website: http://www.python.org/

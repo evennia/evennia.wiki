@@ -52,7 +52,7 @@ your changes.
            BASE_EXIT_TYPECLASS = "game.gamesrc.objects.exit.Exit"
            BASE_PLAYER_TYPECLASS = "game.gamesrc.objects.player.Player"
 
-#. `Reload`_ the server.
+#. `Reload`_ the server (noone will be disconnected by doing this)
 
 New objects will now be created based on these new modules (you
 shouldn’t see any difference unless you changed something).
@@ -87,10 +87,10 @@ re-point Evennia to use your new custom one.
    .. code:: python
 
            CMDSET_UNLOGGEDIN = "game.gamesrc.commands.cmdset.UnloggedinCmdSet"
-           CMDSET_CHARACTER = "game.gamesrsc.commands.cmdset.CharacterCmdSet"
+           CMDSET_CHARACTER = "game.gamesrc.commands.cmdset.CharacterCmdSet"
            CMDSET_PLAYER = "game.gamesrc.commands.cmdset.PlayerCmdSet"
 
-#. `Reload`_ the server.
+#. `Reload`_ the server (noone will be disconnected by doing this).
 
 Objects with default cmdsets will now be using these new modules (you
 shouldn’t see any difference unless you changed something).
@@ -111,7 +111,7 @@ different functions. Here we use the example of the login screen.
 
            CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"
 
-#. `Reload`_ the server.
+#. `Reload`_ the server (noone will be disconnected by doing this).
 
 The connection screen is now taken from this new module (you shouldn’t
 see any difference unless you changed it).
@@ -178,7 +178,7 @@ attributes.
                "simple hook to return ability scores as a tuple (str,agi,mag)"       
                return self.db.strength, self.db.agility, self.db.magic
 
-#. `Reload`_ the server.
+#. `Reload`_ the server (noone will be disconnected by doing this).
 
 Note that the new `Attributes`_ will only be stored on *newly* created
 characters (``at_object_creation`` is only called when the object is
@@ -268,7 +268,7 @@ now).
 
            self.add(CmdAbilities())
 
-#. `Reload`_ the server.
+#. `Reload`_ the server (noone will be disconnected by doing this).
 
 You should now be able to use ``abilities`` (or its alias ``abi``) as
 part of your normal commands. See the `Adding a Command tutorial`_ for
@@ -311,7 +311,7 @@ returns some random comment when you look at it.
 #. Check your code for bugs. If you have a grave Syntax Error in your
    code, the source file itself will fail to load which can cause issues
    with the entire cmdset. If so, fix your bug and `reload the server
-   from the command line`_.
+   from the command line`_ (noone will be disconnected by doing this).
 #. Use ``@create/drop stone:wiseobject.WiseObject`` to create a
    talkative stone. If the @create command spits out a warning or cannot
    find the typeclass (it will tell you which paths it searched),

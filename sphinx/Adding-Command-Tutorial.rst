@@ -98,9 +98,10 @@ Character command set we already prepared.
                    # overwrite the default commands.       
                    self.add(CmdEcho())
 
-#. Reboot/restart Evennia (``@reload`` from inside the game). You should
-   now be able to use your new ``echo`` command from inside the game.
-   Use ``help echo`` to see the documentation for the command.
+#. Reboot/restart Evennia (``@reload`` from inside the game). Noone will
+   be disconnected by this. You should now be able to use your new
+   ``echo`` command from inside the game. Use ``help echo`` to see the
+   documentation for the command.
 
 If you have trouble, make sure to check the log for error messages
 (probably due to syntax errors in your command definition).
@@ -187,4 +188,4 @@ a new command, you can just add that command to the cmdset’s
 .. _Commands: Commands.html
 .. _lockstring: Locks#Defining_locks
 .. _Command Set documentation: Commands#Command_Sets
-.. _Typeclasses: Typeclass
+.. _Typeclasses: Typeclasses.html

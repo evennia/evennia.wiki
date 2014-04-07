@@ -1,12 +1,11 @@
-This is a list of various problems or stumbling blocks that people often
-ask about or report when using (or trying to use) Evennia. These are
-common stumbling blocks, non-intuitive behaviour and common newbie
-mistakes when working with Evennia. They are not Evennia bugs.
+This is a list of various quirks or common stumbling blocks that people
+often ask about or report when using (or trying to use) Evennia. They
+are not Evennia bugs.
 
 Actual Evennia bugs should be reported in `Issues`_.
 
 Editing code directly in ``src/``
----------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Don’t do this. Doing local changes to ``src`` will eventually conflict
 with changes done by the Evennia developers. Rather you should import
@@ -24,17 +23,19 @@ If you find that ``src`` lacks some functionality you need, make an
 development and submit your own additions to the core.
 
 Use @reload to see changes to your typeclasses
-----------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-New users tend to forget this step. When they edit source code (such as
+Firstly: Reloading the server is a safe and usually quick operation
+which will *not* disconnect any players.
+
+New users tend to forget this step. When editing source code (such as
 when tweaking typeclasses and commands or adding new commands to command
 sets) you need to either use the in-game ``@reload`` command or, from
 the command line do ``python evennia.py reload`` before you see your
-changes. Reloading the server is a safe and usually quick operation
-which will not disconnect any players.
+changes.
 
 Create typeclassed object by calling the typeclass
---------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Alas, you cannot create a new Typeclass by just initializing the
 classname. So ``obj = Object()`` won’t do what you want. Whereas
@@ -50,7 +51,7 @@ In the same vein, you cannot overload ``__init__()``, ``__setattr__`` or
 (``at_object_creation()`` etc) instead.
 
 Web admin to create new Player
-------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you use the default login system and is trying to use the Web admin
 to create a new Player account, you need to consider which
@@ -69,14 +70,14 @@ point to each other. You must also set the lockstring of the Character
 to allow the Player to “puppet” this particular character.
 
 Mutable attributes and their connection to the database
--------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When storing a mutable object (usually a list or a dictionary) in an
 Attribute
 
-::
+.. code:: python
 
-     object.db.mylist = [1,2,3] 
+         object.db.mylist = [1,2,3] 
 
 you should know that the connection to the database is retained also if
 you later extract that Attribute into another variable (what is stored
@@ -84,10 +85,10 @@ and retrieved is actually a ``PackedList`` or a ``PackedDict`` that
 works just like their namesakes except they save themselves to the
 database when changed). So if you do
 
-::
+.. code:: python
 
-     alist = object.db.mylist
-     alist.append(4)
+         alist = object.db.mylist
+         alist.append(4)
 
 this updates the database behind the scenes, so both ``alist`` and
 ``object.db.mylist`` are now ``[1,2,3,4]``
@@ -95,19 +96,20 @@ this updates the database behind the scenes, so both ``alist`` and
 If you don’t want this, convert the mutable object to its normal Python
 form.
 
-::
+.. code:: python
 
-     blist = list(object.db.mylist)
-     blist.append(4)
+         blist = list(object.db.mylist)
+         blist.append(4)
 
 The property ``blist`` is now ``[1,2,3,4]`` whereas ``object.db.mylist``
 remains unchanged. You’d need to explicitly re-assign to the ``mylist``
 Attribute in order to update the database. If you store nested mutables
 you only need to convert the “outermost” one in order to “break” the
-connection to the database like this.
+connection to the database like this. See `Attributes`_ for more
+details.
 
 Commands are matched by name or alias
--------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 When merging `command sets`_ it’s important to remember that command
 objects are identified *both* by key *or* alias. So if you have a
@@ -119,7 +121,7 @@ you know how command objects are handled, it may be confusing if you are
 just looking at the command strings thinking they are parsed as-is.
 
 General shakiness of the web admin
-----------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Since focus has been on getting the underlying python core to work
 efficiently, the web admin is not quite as stable nor easy to use as
@@ -128,10 +130,11 @@ working, not very pretty or clean. These are areas where we’d much
 appreciate getting more input and help.
 
 Known upstream bugs
-===================
+~~~~~~~~~~~~~~~~~~~
 
 There are no known upstream bugs at this time.
 
 .. _Issues: https://code.google.com/p/evennia/issues/list
 .. _Issue: https://code.google.com/p/evennia/issues/list
+.. _Attributes: Attributes.html
 .. _command sets: Commands.html

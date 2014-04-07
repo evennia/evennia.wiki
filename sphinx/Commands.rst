@@ -1,6 +1,3 @@
-*Note: Parts of this page needs updating to the latest changes of the
-cmdhandler.*
-
 Commands are intimately linked to `Command Sets`_ and you need to read
 that page too to be familiar with how the command system works. The two
 pages where split in two for easy reading.
@@ -76,23 +73,61 @@ creates an instance of this class and uses that instance whenever you
 use this command - it also dynamically assigns the new command instance
 a few useful properties that you can assume to always be available.
 
+Who is calling the command?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In Evennia there are three types of objects that may call the command.
+It is important to be aware of this since this will also assign
+appropriate ``caller``, ``session``, ``sessid`` and ``player``
+properties on the command body at runtime. Most often the calling type
+is ``Session``.
+
+-  A `Session`_. This is by far the most common case when a user is
+   entering a command in their client.
+-  ``caller`` - this is set to the puppeted `Object`_ if such an object
+   exists. If no puppet is found, ``caller`` is set equal to ``player``.
+   Only if a Player is not found either (such as before being logged in)
+   will this be set to the Session object itself.
+-  ``session`` - a reference to the `Session`_ object itself.
+-  ``sessid`` - ``sessid.id``, a unique integer identifier of the
+   session.
+-  ``player`` - the `Player`_ object connected to this Session. None if
+   not logged in.
+-  A `Player`_. This only happens if ``player.execute_cmd()`` was used.
+   No Session information can be obtained in this case.
+-  ``caller`` - this is set to the puppeted Object if such an object can
+   be determined (without Session info this can only be determined in
+   ``MULTISESSION_MODE=0`` or ``1``). If no puppet is found, this is
+   equal to ``player``.
+-  ``session`` - ``None``
+-  ``sessid`` - ``None``
+-  ``player`` - Set to the Player object.
+-  An `Object`_. This only happens if ``object.execute_cmd()`` was used
+   (for example by an NPC).
+-  ``caller`` - This is set to the calling Object in question.
+-  ``session`` - ``None``
+-  ``sessid`` - ``None``
+-  ``player`` - ``None``
+
 Properties assigned to the command instance at run-time
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Let’s say player *Bob* with a character *!BigGuy* enters the command
+Let’s say player *Bob* with a character *BigGuy* enters the command
 *look at sword*. After the system having successfully identified this a
-the “look” command and determined that *!BigGuy* really has access to a
+the “look” command and determined that BigGuy really has access to a
 command named ``look``, it chugs the ``look`` command class out of
 storage and either loads an existing Command instance from cache or
 creates one. After some more checks it then assigns it the following
 properties:
 
--  ``caller`` - a reference to the object executing the command - this
-   is normally the Character\_!BigGuy\_, not his Player *Bob* ! If you
-   want to do something to the player (*Bob*) in your command, do so
-   through ``caller.player``. (Since cmdsets can be put directly on
-   Players, caller *can* be a Player object as well, such commands are
-   usually quite specific though).
+-  ``caller`` - The character BigGuy, in this example. This is a
+   reference to the object executing the command. The value of this
+   depends on what type of object is calling the command; see the
+   previous section.
+-  ``session`` - the `Session`_ Bob uses to connect to the game and
+   control BigGuy (see also previous section).
+-  ``sessid`` - the unique id of ``self.session``, for quick lookup.
+-  ``player`` - the `Player`_ Bob (see previous section).
 -  ``cmdstring`` - the matched key for the command. This would be *look*
    in our example.
 -  ``args`` - this is the rest of the string, except the command name.
@@ -104,15 +139,13 @@ properties:
    will point to BigGuy. Otherwise ``obj`` could be a Player or any
    interactive object with commands defined on it, like in the example
    of the “check time” command defined on a “Clock” object or a `red
-   button`_ that you can “``push``”.
+   button`_ that you can push.
 -  ``cmdset`` - this is a reference to the merged CmdSet (see below)
    from which this command was matched. This variable is rarely used,
    it’s main use is for the `auto-help system`_ (*Advanced note: the
    merged cmdset need NOT be the same as ``BigGuy.cmdset``. The merged
    set can be a combination of the cmdsets from other objects in the
    room, for example*).
--  ``sessid`` - this is an integer identifier for the Session triggering
-   this command, if any. This is seldomly needed directly.
 -  ``raw_string`` - this is the raw input coming from the user, without
    stripping any surrounding whitespace. The only thing that is stripped
    is the ending newline marker.
@@ -158,11 +191,6 @@ Beyond the properties Evennia always assigns to the command at run-time
    name (regex string for this would be ``r"\s.**?|$"``). In that case,
    only ``"look me"`` will work whereas ``"lookme"`` will lead to an
    “command not found” error.
--  ``func_parts`` (optional list of methods). Not defined by default,
-   used if it exists. This list of methods will be called in sequence,
-   each given a chance to yield execution. This allows for multi-part
-   long-running commands. See `Commands with a Duration`_ for a
-   practical presentation of how to use this.
 -  ``auto_help`` (optional boolean). Defaults to ``True``. This allows
    for turning off the `auto-help
    system <HelpSystem#Command_Auto-help_system>`__ on a per-command
@@ -325,20 +353,26 @@ modification. There are however situations when the exact key, alias or
 other properties is not possible (or impractical) to pre-code (`Exits`_
 is an example of this).
 
-To create a dynamic command use the following call:
+To create a command with a dynamic call signature, first define the
+command body normally in a class (set your ``key``, ``aliases`` to
+default values), then use the following call (assuming the command class
+you created is named ``MyCommand``):
 
 .. code:: python
 
-         cmd = MyCommand(key="newname", aliases=["test", "test2"], locks="cmd:all()", ...)
+         cmd = MyCommand(key="newname", 
+                         aliases=["test", "test2"], 
+                         locks="cmd:all()",
+                         ...)
 
 *All* keyword arguments you give to the Command constructor will be
-stored as a property on the command object. This will overload eventual
-existing properties defined on the parent class.
+stored as a property on the command object. This will overload existing
+properties defined on the parent class.
 
-Normally you would define your class as normal and only overload things
-like ``key`` and ``aliases`` at run-time. But you could in principle
-also send method objects as keyword arguments in order to make your
-command completely customized at run-time.
+Normally you would define your class and only overload things like
+``key`` and ``aliases`` at run-time. But you could in principle also
+send method objects (like ``func``) as keyword arguments in order to
+make your command completely customized at run-time.
 
 Exits
 -----
@@ -371,22 +405,31 @@ Any time the user sends text to Evennia, the server tries to figure out
 if the text entered corresponds to a known command. This is how the
 command handler sequence looks for a logged-in user:
 
-#. A user (the *caller*) enters a string of text and presses enter.
+#. A user enters a string of text and presses enter.
 
+-  The user’s Session determines the text is not some protocol-specific
+   control sequence or OOB command, but sends it on to the command
+   handler.
+-  Evennia’s *command handler* analyzes the Session and grabs eventual
+   references to Player and eventual puppeted Characters (these will be
+   stored on the command object later). The *caller* property is set
+   appropriately.
 -  If input is an empty string, resend command as ``CMD_NOINPUT``. If no
    such command is found in cmdset, ignore.
 -  If command.key matches ``settings.IDLE_COMMAND``, update timers but
    don’t do anything more.
 
-#. Evennia’s *commandhandler* gathers the !CmdSets available to *caller*
-   at the time:
+#. The command handler gathers the CmdSets available to *caller* at this
+   time:
 
--  The caller’s own currently active !CmdSet.
+-  The caller’s own currently active CmdSet.
+-  CmdSets defined on the current player, if caller is a puppeted
+   object.
+-  CmdSets defined on the Session itself.
 -  The active !CmdSets of eventual objects in the same location (if
    any). This includes commands on `Exits <Objects#Exits>`__.
 -  Sets of dynamically created *System commands* representing available
    `Communications`_.
--  !CmdSet defined on the *caller.player* (OOC cmdset).
 
 #. All !CmdSets *of the same priority* are merged together in groups.
    Grouping avoids order-dependent issues of merging multiple same-prio
@@ -407,16 +450,16 @@ command handler sequence looks for a logged-in user:
    is found in cmdset, give hard-coded error message.
 
 #. If a single command was found by the parser, the correct command
-   class is plucked out of storage and instantiated.
+   object is plucked out of storage. This usually don’t mean a
+   re-initialization.
 #. It is checked that the caller actually has access to the command by
    validating the *lockstring* of the command. If not, it is not
-   considered as a suitable match it is resent as ``CMD_NOPERM`` is
-   created. If no such command is found in cmdset, use hard-coded error
-   message.
+   considered as a suitable match and ``CMD_NOMATCH`` is triggered.
 #. If the new command is tagged as a channel-command, resend as
    ``CMD_CHANNEL``. If no such command is found in cmdset, use
    hard-coded implementation.
-#. Assign several useful variables to the command instance.
+#. Assign several useful variables to the command instance (see previous
+   sections).
 #. Call ``at_pre_command()`` on the command instance.
 #. Call ``parse()`` on the command instance. This is is fed the
    remainder of the string, after the name of the command. It’s intended
@@ -452,12 +495,13 @@ state-persistent commands. For example it can make a command operate on
 .. _default commands: Default-Command-Help.html
 .. _Command Set: Command-Sets.html
 .. _Adding Command Tutorial: Adding-Command-Tutorial.html
+.. _Session: Sessions.html
 .. _Object: Objects.html
+.. _Player: Players.html
 .. _red button: https://code.google.com/p/evennia/source/browse/trunk/game/gamesrc/objects/examples/red_button.py
 .. _auto-help system: Help-System.html
 .. _lock definition: Locks.html
 .. _raw regular expression string: http://docs.python.org/library/re.html
-.. _Commands with a Duration: Command-Duration.html
 .. _doc string: http://www.python.org/dev/peps/pep-0257/#what-is-a-docstring
 .. _Help System: Help%20system
 .. _Channel: Communications.html

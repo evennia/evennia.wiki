@@ -1,35 +1,36 @@
 How to *get* Help
-=================
+~~~~~~~~~~~~~~~~~
 
 If you cannot find what you are looking for in the `online
 documentation`_, here’s what to do:
 
--  If you think the documentation is not clear enough, fill in our quick
-   little `online form`_ and say so (no login required). Maybe the docs
-   need to be improved or a new tutorial added! Note that this form will
-   help you by helping us improve documentation, but you cannot get
-   direct, specific answers back from it.
+-  If you think the documentation is not clear enough and are short on
+   time, fill in our quick little `online form`_ and let us know - no
+   login required. Maybe the docs need to be improved or a new tutorial
+   added! Note that while this form is useful as a suggestion box we
+   cannot answer questions or reply to you. Use the discussion group or
+   chat (linked below) if you want feedback.
 -  If you have trouble with a missing feature or a problem you think is
    a bug, go to the `issue tracker`_ and search to see if has been
-   reported already. If you can’t find the issue already reported, file
-   a new one.
--  If you need help, want to start a discussion or get input on
-   something, make a post to the `discussions group`_. This is
-   technically a ‘mailing list’, but you don’t need to use e-mail; you
-   can post and read all messages just as easily from your browser via
-   the online interface.
+   reported/suggested already. If you can’t find an existing entry
+   create a new one.
+-  If you need help, want to start a discussion or get some input on
+   something you are working on, make a post to the `discussions
+   group`_. This is technically a ‘mailing list’, but you don’t need to
+   use e-mail; you can post and read all messages just as easily from
+   your browser via the online interface.
 -  If you want more direct discussions with developers and other users,
    consider dropping into our IRC chat channel `#evennia`_ on the
    *Freenode* network. Please note however that you have to be patient
    if you don’t get any response immediately; we are all in very
    different time zones and many have busy personal lives. So you might
-   have to lurk about for a while - you’ll get noticed eventually!
+   have to hang around for a while - you’ll get noticed eventually!
 
 How to *give* Help
-==================
+~~~~~~~~~~~~~~~~~~
 
-Evennia is a completely un-funded project. It relies on the time donated
-by its users and developers in order to progress.
+Evennia is a completely non-funded project. It relies on the time
+donated by its users and developers in order to progress.
 
 The first and easiest way you as a user can help us out is by taking
 part in `community discussions`_ and by giving feedback on what is good

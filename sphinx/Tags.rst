@@ -32,18 +32,32 @@ Tags have the following properties, stored in the database:
    to hold info about the group of entities the Tag is tagging. It is
    not used by default.
 
+There are also two special properties. These should usually not need to
+be changed or set, it is used internally by Evennia to implement that
+various other uses it makes of the ``Tag`` object:
+
+-  **model** - this holds a *natural-key* description of the model
+   object that this tag deals with, on the form
+   *application.modelclass*, for example ``objects.objectdb``. It used
+   by the TagHandler of each entity type for organizing the data behind
+   the scenes.
+-  **tagtype** - this is a “category” of sorts for the inbuilt children
+   of Tags, *Aliases* and *Permissions*. The Taghandlers using this
+   special field is especially intended to free up the *category*
+   property for any use you desire.
+
 Using Tags
 ----------
 
-You can tag `Objects`_, `Players`_ and `Scripts`_. General tags are
-added by the *Taghandler*. This is simply a property ``tags`` on the
-relevant entity:
+You can tag `Objects`_, `Players`_, `Scripts`_ and `Channels`_. General
+tags are added by the *Taghandler*. This is simply a property ``tags``
+on the relevant entity:
 
 .. code:: python
 
          mychair.tags.add("furniture")
          myroom.tags.add("dungeon#01")
-         myscript.tags.add("weather")
+         myscript.tags.add("weather", category="climate")
          myplayer.tags.add("guestaccount")
 
 The taghandler allows you to ``add``, ``remove`` and ``clear`` the tags
@@ -75,26 +89,24 @@ The Tag is a very useful thing and as such they are used under the hood
 to implement *Aliases* and *Permissions*. These are accessed via their
 own versons of taghandlers, named logically ``aliases`` and
 ``permissions``. The only difference between them and what the handler
-``tags`` does is that they use e.g. “object\_alias” and
-“object\_permission”, “script\_aliases” etc. as the default category of
-the Tags they create. As long as you use the handlers this is not
-something you need to worry about.
+``tags`` does is that they use the ``tagattr`` database field to
+separate these from other Tags.
 
 Using Tag categories
 --------------------
 
-As mentioned above, the Tag *category* is used to separate the various
-types of Tag. The default categories consist of two components, the name
-of the entity (script, object or player) and the type (alias,
-permission). Here are the default categories:
+Generally, tags are enough on their own for grouping objects. Having no
+tag category is perfectly fine and the normal operation. Simply adding a
+new Tag for grouping objects is often better than making a new category.
+So think hard on if you really need to categorize your Tags.
 
--  On `Objects`_: ``object_alias, object_permission``
--  On `Players`_: ``player_alias, script_permission``
--  On `Scripts`_: ``script_alias``
--  On `Channels`_: ``channel_alias``
+That said, tag categories can be useful if you build some game system
+that uses tags and you want to make sure to *only* find those tags when
+searching. An example of this is found in the `Zones tutorial`_.
 
 .. _Attributes: Attributes.html
 .. _Objects: Objects.html
 .. _Players: Players.html
 .. _Scripts: Scripts.html
-.. _Channels: Communications.html
+.. _Channels: Comms
+.. _Zones tutorial: Zones.html

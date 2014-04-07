@@ -1,6 +1,6 @@
 Evennia was originally created in order to provide a MUX/MUSH-style
 development environment without the kludgery of softcode. Although it
-has since grown to be adaptable to any style of MU\ ``*`` it still ships
+has since grown to be adaptable to any style of MU\*, it still ships
 with ‘MUX-like’ default commands.
 
 This document will provide a quick overview of what softcode is, why it
@@ -15,13 +15,13 @@ There is an added benefit of not having to have to hand out shell access
 to all developers, and permissions can be used to alleviate many
 security problems.
 
-Writing and installing softcode is done through a MUD client. As is
-such, it is not a formatted language. Each softcode function is a single
-line of varying size. Some functions can be a half of a page long due to
-this, which is obviously not very readable. The lack of formatting is
-one of the big reasons Evennia exists today. Bigger projects tend to
-choke under their own weight after time unless your entire staff has a
-good understanding of functional programming practices.
+Writing and installing softcode is done through a MUD client. Thus it is
+not a formatted language. Each softcode function is a single line of
+varying size. Some functions can be a half of a page long due to this,
+which is obviously not very readable. The lack of formatting is one of
+the big reasons Evennia exists today. Bigger projects tend to choke
+under their own weight after time unless your entire staff has a good
+understanding of functional programming practices.
 
 Examples of Softcode
 --------------------
@@ -79,43 +79,43 @@ or eight years ago, they can still stutter under the weight of the more
 complex systems if not designed properly.
 
 To further illustrate the lack of readability for building larger
-systems in softcode, here is another example, !PennMush softcode this
+systems in softcode, here is another example, PennMush softcode this
 time, for implementing an “+info” command (it allows you to store pages
 of extra character info that is later confirmed by admins and can be
 viewed by other players):
 
 ::
 
-    &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
-    u(ifo)/INC`FILENAME;@assert strlen(%q<filename>)=@nspemit \
-    %#=announce(INFO)%BERROR: Info file name empty.;@switch/inline \
-    gt(strlen(setr(attr,u(u(ifo)/FUN`FINDFILE,%q<target>,%q<filename>))),0)=1,{@assert \
-    or(isadmin(%#),strmatch(%q<target>,%#))=@nspemit \
-    %#=announce(INFO)%BERROR: You may not change another's Info \
-    files.;@switch/inline \
-    or(getstat(%q<target>/%q<attr>`FLAGS,Hidden),getstat(%q<target>/%q<attr>`FLAGS,Approved))=1,{@assert \
-    isadmin(%#)=@nspemit %#=announce(INFO)%BERROR: That Info File may not \
-    be changed by you.}},0,{@break gt(strlen(%q<filename>),18)=@nspemit \
-    %#=ERROR: Info names are limited to 18 characters or less.;@break \
-    regmatchi(%q<filename>,\\|)=@nspemit %#=ERROR: Pipe symbols are not \
-    allowed in info names.;@break regmatchi(%q<filename>,\/)=@nspemit \
-    %#=ERROR: Slashes symbols are not allowed in info names.;@assert \
-    strlen(%1)=ERROR: Text field empty. To delete an +info file, use \
-    +info/delete.};&[strfirstof(%q<attr>,setr(attr,D`INFOFILE`[nextslot(%q<target>,D`INFOFILE)]))] \
-    %q<target>=%q<filename>;&%q<attr>`CONTENTS %q<target>=%1;th \
-    setstat(%q<target>/%q<attr>`FLAGS,SetBy,%#);th \
-    setstat(%q<target>/%q<attr>`FLAGS,SetOn,secs());@switch/inline \
-    strmatch(%#,%q<target>)=1,{@nspemit %#=announce(INFO)%BYou set your \
-    %q<filename> Info File},{@nspemit %#=announce(INFO)%BYou set \
-    [name(%q<target>)]'s %q<filename> Info File!;@nspemit \
-    %q<target>=announce(INFO)%B%n set your %q<filename> Info File!}
+        &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
+        u(ifo)/INC`FILENAME;@assert strlen(%q<filename>)=@nspemit \
+        %#=announce(INFO)%BERROR: Info file name empty.;@switch/inline \
+        gt(strlen(setr(attr,u(u(ifo)/FUN`FINDFILE,%q<target>,%q<filename>))),0)=1,{@assert \
+        or(isadmin(%#),strmatch(%q<target>,%#))=@nspemit \
+        %#=announce(INFO)%BERROR: You may not change another's Info \
+        files.;@switch/inline \
+        or(getstat(%q<target>/%q<attr>`FLAGS,Hidden),getstat(%q<target>/%q<attr>`FLAGS,Approved))=1,{@assert \
+        isadmin(%#)=@nspemit %#=announce(INFO)%BERROR: That Info File may not \
+        be changed by you.}},0,{@break gt(strlen(%q<filename>),18)=@nspemit \
+        %#=ERROR: Info names are limited to 18 characters or less.;@break \
+        regmatchi(%q<filename>,\\|)=@nspemit %#=ERROR: Pipe symbols are not \
+        allowed in info names.;@break regmatchi(%q<filename>,\/)=@nspemit \
+        %#=ERROR: Slashes symbols are not allowed in info names.;@assert \
+        strlen(%1)=ERROR: Text field empty. To delete an +info file, use \
+        +info/delete.};&[strfirstof(%q<attr>,setr(attr,D`INFOFILE`[nextslot(%q<target>,D`INFOFILE)]))] \
+        %q<target>=%q<filename>;&%q<attr>`CONTENTS %q<target>=%1;th \
+        setstat(%q<target>/%q<attr>`FLAGS,SetBy,%#);th \
+        setstat(%q<target>/%q<attr>`FLAGS,SetOn,secs());@switch/inline \
+        strmatch(%#,%q<target>)=1,{@nspemit %#=announce(INFO)%BYou set your \
+        %q<filename> Info File},{@nspemit %#=announce(INFO)%BYou set \
+        [name(%q<target>)]'s %q<filename> Info File!;@nspemit \
+        %q<target>=announce(INFO)%B%n set your %q<filename> Info File!}
 
 (Note that the softcode is actually all one line, it was split to be
 viewable on this wiki). Below is the rough Evennia equivalent
 functionality as an Evennia command method, written by the same softcode
 author after a week of learning Evennia:
 
-::
+.. code:: python
 
     def switch_set(self,target,files,rhs,isadmin):
         if self.caller is not target and not isadmin:
@@ -141,8 +141,8 @@ author after a week of learning Evennia:
                 target.db.infofiles = dict(self.files)
         return
 
-The details of the implementation are unimportant, the difference in
-readability is the main point here.
+The details of the implementation are unimportant, the main point is the
+difference in readability (and, by extension, maintainability).
 
 Changing Times
 --------------

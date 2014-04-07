@@ -32,7 +32,7 @@ There are 83 entries in the wiki.
 - [Communications](Communications) - How to code with Channels, Messages and other systems for sending info to others.
 - [Connection screen](Connection-Screen) - Describes how to change the connection screen you see when first logging on.
 - [Contributing](Contributing) - How to help out in the development of Evennia.
-- [Default command help](Default-Command-Help) - Auto-generated list of default Evennia commands.
+- [Default command help](Default-Command-Help) - Auto-generated list of default Evennia commands
 - [Default exit errors](Default-Exit-Errors) - A tutorial for changing what error you get when walking in a non-existing direction.
 - [Developer central](Developer-Central) - Main hub for all technical developer and coding information.
 - [Directory overview](Directory-Overview) - Shows where everything is in the codebase.
@@ -61,12 +61,12 @@ There are 83 entries in the wiki.
 - [Oob](OOB) - Unfinished.
 - [Players](Players) - This stores passwords and acts as the 'account' that controls in-game characters.
 - [Portal and server](Portal-And-Server) - The two processes that make up the running Evennia server are described.
+- [Portal sessions and protocols](Portal-Sessions-and-Protocols) - Implementing new server protocols (advanced).
 - [Quirks](Quirks) - Some less-than-intuitive things we know people have trouble getting their heads around.
 - [Rss](RSS) - How to connect your game to an external RSS feed.
 - [Screenshot](Screenshot) - A screenshot of Evennia running.
 - [Scripts](Scripts) - Controls time and can store data that has no in-game existence.
 - [Server conf](Server-Conf) - Some things to remember when dealing with the settings.py file.
-- [Session protocols](Session-Protocols) - Implementing new server protocols (advanced).
 - [Sessions](Sessions) - Unfinished.
 - [Soft code](Soft-Code) - Details Evennia's position on using Softcode along with some history.
 - [Start stop reload](Start-Stop-Reload) - How to control the Server and Portal process from the terminal and inside the game.

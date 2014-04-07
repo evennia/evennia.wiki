@@ -101,7 +101,7 @@ Let’s say we want to change Rooms to use our new typeclass ``MyRoom``.
 #. Once you are sure the new class works as it should, edit
    ``game/settings.py`` and add
    ``BASE_ROOM_TYPECLASS="game.gamesrc.objects.myroom.MyRoom"``.
-#. Reload Evennia.
+#. Reload Evennia (noone will be disconnected by doing this).
 
 For example the ``@dig`` and ``@tunnel`` commands will henceforth use
 this new default when digging new rooms whenever you don’t give a
@@ -137,7 +137,7 @@ customize, do the following:
 #. In your ``settings.py`` file, add and define
    ``BASE_CHARACTER_TYPECLASS``, ``BASE_ROOM_TYPECLASS`` and
    ``BASE_EXIT_TYPECLASS`` to point to your new typeclasses.
-#. Reload Evennia.
+#. Reload Evennia (noone will be disconnected by doing this).
 
 This will give you maximum flexibility with creating and expanding your
 own types of rooms, characters and exit objects (or not). Below is an

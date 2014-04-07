@@ -183,9 +183,15 @@ possible to also invoke manually)
    internal state. Timers etc are restored to what they were before
    pause. The server automatically un-pauses all paused scripts after a
    server reload.
+-  ``force_repeat()`` - this will forcibly step the script, regardless
+   of when it would otherwise have fired. The timer will reset and the
+   ``at_repeat()`` hook is called as normal. This also counts towards
+   the total number of repeats, if limited.
 -  ``time_until_next_repeat()`` - for timed scripts, this returns the
    time in seconds until it next fires. Returns ``None`` if
    ``interval==0``.
+-  ``remaining_repeast()`` - if the Script should run a limited amount
+   of times, this tells us how many are currently left.
 
 Defining new Scripts
 --------------------
