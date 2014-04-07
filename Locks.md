@@ -324,7 +324,7 @@ a customized error message. Sounds good! Let's start by setting that on the box:
 Next we need to craft a Lock of type *get* on our box. We want it to only be passed if 
 the accessing object has the attribute *strength* of the right value. For this we would
 need to create a lock function that checks if attributes have a value greater than a given
-value. Luckily there is already such a one included in evennia (see `src/permissions/lockfuncs.py`), 
+value. Luckily there is already such a one included in evennia (see `src/locks/lockfuncs.py`), 
 called `attr_gt`. 
 
 So the lock string will look like this: `get:attr_gt(strength, 50)`. We put this
