@@ -29,8 +29,8 @@ Below is a simple command example for adding a duration for a command to finish.
              handler process will not happen until the deferred has fired.
             """
             self.caller.msg("You shout '%s' and wait for an echo ..." % self.args
-            # this wraps a deferred that waits non-blocking for 10 seconds
-            return utils.delay(10, callback=self.echo) # delay 10 seconds
+            # this waits non-blocking for 10 seconds
+            utils.delay(10, callback=self.echo) # call echo after 10 seconds
     
         def echo(self):
             "Called after 10 seconds"
@@ -48,9 +48,9 @@ Import this new echo command into the default command set and reload the server.
 
 *(setting `retval` and not `callback` is only of limited use; you need then to put the delay inside a Twisted [inlineCallbacks](http://twistedmatrix.com/documents/13.2.0/api/twisted.internet.defer.html#inlineCallbacks) `yield` call. See Twisted manuals if you want to go down that rabbit hole).*
 
-Looking at it you might think that `utils.delay(10)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is not the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).  
+Looking at it you might think that `utils.delay(10)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is *not* the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).  
 
-The point to remember here is that you could *not* just put `delay()` in your code and expect it to pause there and continue where it left off after the given time. This is not how it works - in fact the lines after the `delay()` call will execute right away. What you must do is to tell it which function to call after the time has passed (its "callback"). This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
+The point to remember here is that the `delay()` call will not "pause" at that point when it is called. The lines after the `delay()` call will actually execute right away. What you must do is to tell it which function to call after the time has passed (its "callback"). This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
 
 ```python
     from ev import default_cmds, utils
@@ -69,15 +69,13 @@ The point to remember here is that you could *not* just put `delay()` in your co
     
         def func(self):
             "This sets off the chain of delayed calls"
-            # set the echoes 
-            self.func_parts = (self.echo1, self.echo2, self.echo3)
-    
-            self.caller.msg("You shout '%s', waiting for an echo ..." % self.args        
-    
+               
+            self.caller.msg("You shout '%s', waiting for an echo ..." % self.args            
+
             # wait 2 seconds before first return
             utils.delay(2, callback=self.echo1)
     
-        # chained methods, will be stored in self.func_parts
+        # callback chain, started above
         def echo1(self):
             "First echo"
             self.caller.msg("... %s" % self.args.upper())
@@ -95,11 +93,16 @@ The point to remember here is that you could *not* just put `delay()` in your co
 
 The above version will have the echoes arrive one after another, each separated by a few seconds delay. 
 
+    > echo Hello!
+    ... HELLO!
+    ... Hello!
+    ... hello! ...
+
 ## Blocking commands
 
 A great thing about the delay introduced by `utils.delay()` is that it does not block. It just goes on in the background and you are free to play normally in the interim. In some cases this is not what you want however. Some commands should simply "block" other commands while they are running - if you are in the process of crafting a helmet you shouldn't be able to also start crafting a shield at the same time, or if you just completed a wide swing with your weapon you should not be able to do it again immediately. 
 
-The simplest way of implementing blocking is to use a technique similar to that covered on the CommandCooldown page, most of those techniques work here too. 
+The simplest way of implementing blocking is to use a technique similar to that covered on the [Command Cooldown](Command Cooldown) page, most of those techniques work here too. 
 
 Here is an example using an attribute on the calling character: 
 
