@@ -28,8 +28,10 @@ This little recipe will limit how often a particular command can be run. Since C
             "Implement the spell"
     
             # check cooldown (5 minute cooldown)
-            if hasattr(self, "lastcast") and time.time()-self.lastcast < 5*60:
-                self.caller.msg("You need to wait before casting this spell again.")
+            if hasattr(self, "lastcast") and \
+                          time.time() - self.lastcast < 5 * 60:
+                mess = "You need to wait before casting this spell again."
+                self.caller.msg(mess)
                 return 
     
             #[the spell effect is implemented]
@@ -45,17 +47,20 @@ We just check the `lastcast` flag, and update it if everything works out. Simple
 This is essentially the same mechanism as the simple one above, except we use the database to store the information which means the cooldown will survive a server reload/reboot. Since commands themselves have no representation in the database, you need to use the caster for the storage.
 
 ```python
-            #[...]
-            # check cooldown (5 minute cooldown)
-            lastcall = self.caller.db.firestorm_lastcast # returns None if not exist yet
-            if lastcast and time.time() - lastcast < 5*60:
-                self.caller.msg("You need to wait before casting this spell again.")
-                return      
+    #[...]
+    # check cooldown (5 minute cooldown)
+            
+    lastcast = self.caller.db.firestorm_lastcast 
+            
+    if lastcast and time.time() - lastcast < 5 * 60:
+        mess = "You need to wait before casting this spell again."
+        self.caller.msg(mess)
+        return      
       
-            #[the spell effect is implemented]
+    #[the spell effect is implemented]
     
-            # if the spell was successfully cast, store the casting time
-            self.caller.db.firestorm_lastcast = time.time()
+    # if the spell was successfully cast, store the casting time
+    self.caller.db.firestorm_lastcast = time.time()
 ```
 
 Since we are storing as an [Attribute](Attributes), we need to identify the variable as `firestorm_lastcast` so we are sure we get the right one (we'll likely have other skills with cooldowns after all). But this method of using cooldowns also has the advantage of working *between* commands - you can for example let all fire-related spells check the same cooldown to make sure the casting of *Firestorm* blocks all fire-related spells for a while. Or, in the case of taking that big swing with the sword, this could now block all other types of attacks for a while before the warrior can recover. 
