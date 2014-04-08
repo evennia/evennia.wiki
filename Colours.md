@@ -9,7 +9,7 @@ To see what colours your client support, use the default `@color` command. This 
 
 ## ANSI colours
 
-Evennia supports the `ANSI` standard for displaying text. This is by far the most supported standard, available in all but the most ancient mud clients. The ANSI colours are **r**ed, **g**reen, **y**ellow, **b**lue, **m**agenta, **c**yan, **w**hite and black. They are abbreviated by their first letter except for black which is abbreviated with the letter **x**. In ANSI there are "bright" and "normal" versions of each color, adding up to a total of 16 colours to use for foreground text. There are also 8 "background" colours. These have no bright alternative. 
+Evennia supports the `ANSI` standard for displaying text. This is by far the most supported standard, available in all but the most ancient mud clients. The ANSI colours are <b>r</b>ed, <b>g</b>reen, <b>y</b>ellow, <b>b</b>lue, <b>m</b>agenta, <b>c</b>yan, <b>w</b>hite and black. They are abbreviated by their first letter except for black which is abbreviated with the letter **x**. In ANSI there are "bright" and "normal" versions of each color, adding up to a total of 16 colours to use for foreground text. There are also 8 "background" colours. These have no bright alternative. 
 
 To colour your text you put special markers in it. Evennia will translate this to the correct ANSI sequences behind the scenes and send it. If the user's client/console/display supports those markers, they will see the text in the specified colour. This works also for non-terminal clients, such as the webclient. For the webclient, Evennia will translate the codes to HTML colors.
 
@@ -25,9 +25,10 @@ Adding ANSI colour to in-game text is easy. You just put special markers in your
 
 There are a few additional ANSI codes supported: 
 
+- `{n` Normal/reset. This returns coloured text to its default colour.
 - `{/` This is a line break. You cannot put the normal Python `\n` line break in text entered inside the game (Evennia will filter this for security reasons). Use the `{/` marker to format text from inside the game.
 - `{-` This will translate into a `TAB` character.
-- `{_` This is a space. You can usually use the normal space for this, but if the space is at the end of the line, Evennia may crop it. This will always result in a space. 
+- `{_` This is a space. You can usually use the normal space for this, but if the space is at the end of the line, Evennia may crop it. This on the other hand §will always result in a space. 
 - `{*` This will invert the current text/background colours. Can be useful to mark things.  
 
 Remember that whereas there is, for example, one special marker meaning "yellow", exactly *which* hue of yellow is actually displayed on the user's screen depends on the settings of their particular mud client/viewer. They could even swap around the colours displayed if they wanted to, or turn them off altogether. So don't rely on a specific hue to relay critical information. 
@@ -36,7 +37,7 @@ Use the command
 
     @color ansi 
 
-got get a list of all supported ANSI colours and the tags used to produce them.
+to get a list of all supported ANSI colours and the tags used to produce them.
 
 ## Xterm256 
 
