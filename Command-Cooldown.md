@@ -3,7 +3,7 @@ Some types of games want to limit how often a command can be run. If a character
 
 Evennia allows for many ways to implement cooldowns (another idea, using asynchronous timers, is found [here](Command Duration#Blocking-Commands)). Here are some ideas. 
 
-## Simplest way - single-command, non-persistent cooldown
+## Non-persistent cooldown
 
 This little recipe will limit how often a particular command can be run. Since Commands are class instances, and those are cached in memory, a command instance will remember things you store on it. So just store the current time of execution! Next time the command is run, it just needs to check if it has that time stored, and compare it with the current time to see if a desired delay has passed. 
 
