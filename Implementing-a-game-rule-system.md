@@ -45,8 +45,8 @@ There are also a slew of other things that fall under "Coded systems", including
 Here is a simple example of a rule module. This is what we assume about our simple example game:
 - Characters have only four numerical values:
  - Their `level`, which starts at 1.
- - A skill `combat`, which determines how good they are at hitting things. Between 1 and 100. 
- - Their Strength, `STR`, which determine how much damage they do. Between 1 and 100.
+ - A skill `combat`, which determines how good they are at hitting things. Starts between 1 and 10.
+ - Their Strength, `STR`, which determine how much damage they do. Starts between 1 and 10.
  - Their Health points, `HP`, which starts at 100.
 - When a Character reaches HP 0, they are presumed "defeated". Their HP is reset and they get a failure message (as a stand-in for death code).  
 - Abilities are stored as simple Attributes on the Character.
