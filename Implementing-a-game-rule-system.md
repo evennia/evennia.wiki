@@ -94,7 +94,7 @@ from src.random import randint
 def check_defeat(character):
     "Checks if a character is 'defeated'."
     if character.db.HP <= 0:
-       character.msg("You fall down, defeated! The battle is lost!")
+       character.msg("You fall down, defeated!")
        character.db.HP = 100
 
 def add_XP(character, amount):
@@ -104,7 +104,7 @@ def add_XP(character, amount):
         character.db.level += 1
         character.db.STR += 1
         character.db.combat += 2
-        character.msg("You gain a level (now level %i)!" % character.db.level)
+        character.msg("You are now level %i!" % character.db.level)
         
 def skill_combat(*args):
     """
@@ -138,7 +138,7 @@ def skill_combat(*args):
         char1.msg(drawtext)
         char2.msg(drawtext)    
 
-SKILLS = {"combat", skill_combat}
+SKILLS = {"combat": skill_combat}
 
 def roll_challenge(character1, character2, skillname):
     """
