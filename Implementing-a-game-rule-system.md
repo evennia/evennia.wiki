@@ -92,9 +92,11 @@ This is a module `game/gamesrc/world/rules.py`.
 from src.random import randint
 
 def roll_hit():
+    "Roll 1d100"
     return randint(1, 100)
 
 def roll_dmg():
+    "Roll 1d6"
     return randint(1, 6)
 
 def check_defeat(character):
