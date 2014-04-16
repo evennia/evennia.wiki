@@ -91,6 +91,12 @@ This is a module `game/gamesrc/world/rules.py`.
 ```python
 from src.random import randint
 
+def roll_hit():
+    return randint(1, 100)
+
+def roll_dmg():
+    return randint(1, 6)
+
 def check_defeat(character):
     "Checks if a character is 'defeated'."
     if character.db.HP <= 0:
@@ -113,12 +119,12 @@ def skill_combat(*args):
     their opponent's roll hits. 
     """     
     char1, char2 = args
-    roll1, roll2 = randint(1, 100), randint(1, 100)        
+    roll1, roll2 = roll_hit(), roll_hit()        
     failtext = "You are hit by %s for %i damage!"
     wintext = "You hit %s for %i damage!"
     if char1.db.combat >= roll1 > roll2:
         # char 1 hits
-        dmg = char1.db.STR + randint(1, 6)
+        dmg = roll_dmg() + char1.db.STR
         char1.msg(wintext % (char2, dmg))
         add_XP(char1, 1)
         char2.msg(failtext % (char1, dmg))
@@ -126,7 +132,7 @@ def skill_combat(*args):
         check_defeat(char2) 
     elif char2.db.combat >= roll2 > roll1:
         # char 2 hits
-        dmg = char2.db.STR + randint(1,6)
+        dmg = roll_dmg() + char2.db.STR
         char1.msg(failtext % (char2, dmg))
         char1.db.HP -= dmg
         check_defeat(char1)
@@ -134,7 +140,7 @@ def skill_combat(*args):
         add_XP(char2, 1) 
     else:
         # a draw
-        drawtext = "You dance around each other."
+        drawtext = "Neither of you can find an opening."
         char1.msg(drawtext)
         char2.msg(drawtext)    
 
