@@ -8,7 +8,7 @@ The advantage of a coded system is that as long as the rules are fair the comput
 
 Finally, on the other end of the scale are less- or no-roleplay games, where game mechanics (and thus player fairness) is the most important aspect. In such games the only events with in-game value are those  resulting from code. Such games are very common and include everything from hack-and-slash MUDs to various tactical simulations. 
 
-So your first decision needs to be just what type of system you are aiming for. This tutorial will try to give some ideas for how to organize the "coded" part of your system, however big that may be. 
+So your first decision needs to be just what type of system you are aiming for. This page will try to give some ideas for how to organize the "coded" part of your system, however big that may be. 
 
 ## Overall system infrastructure
 
