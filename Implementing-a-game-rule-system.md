@@ -6,7 +6,7 @@ Many games, even the most roleplay-dedicated, thus tend to allow for players to 
 
 The advantage of a coded system is that as long as the rules are fair the computer is too - it makes no judgement calls and holds no personal grudges (and cannot be accused of holding any). Also, the computer doesn't need to sleep and can always be online regardless of when a player logs on. The drawback is that a coded system is not flexible and won't adapt to the unprogrammed actions human players may come up with in role play. For this reason many roleplay-heavy MUDs do a hybrid variation - they use coded systems for things like combat and skill progression but leave role play to be mostly freeform, overseen by staff game masters.
 
-Finally, on the other end of the scale are less- or no-roleplay games, where game mechanics (and thus player fairness) is the most important aspect. In such games the only events that has an actual in-game value are the results of code. Such games are very common and include everything from hack-and-slash MUDs to various tactical simulations. 
+Finally, on the other end of the scale are less- or no-roleplay games, where game mechanics (and thus player fairness) is the most important aspect. In such games the only events with in-game value are those  resulting from code. Such games are very common and include everything from hack-and-slash MUDs to various tactical simulations. 
 
 So your first decision needs to be just what type of system you are aiming for. This tutorial will try to give some ideas for how to organize the "coded" part of your system, however big that may be. 
 
