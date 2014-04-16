@@ -16,20 +16,23 @@ So your first decision needs to be just what type of rule system you are aiming 
 
 ## Overall system infrastructure
 
-We strongly recommend that you code your rule system as stand-alone as possible. That is, don't spread your skills, race bonuses, die modifiers or what have you all over your game.
+We strongly recommend that you code your rule system as stand-alone as possible. That is, don't spread your skill check code, race bonus calculation, die modifiers or what have you all over your game.
 
-- Put everything that you would need to look up in a rule book into a module. Hide away as much of the actual rules as you can. Think of it as a black box, or a representation of an all-knowing game master.Doing it this way makes it easier to change and update things in one place later.
-- Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store only that on the Character. 
-- Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check, and which then spits back out the result. If you make this access clear you can easily tweak things behind the scenes later without having to modify 
+- Put everything that you would need to look up in a rule book into a module in `game/gamesrc/world`. Hide away as much of the actual rules as you can. Think of it as a black box, or a representation of an all-knowing game master.Doing it this way makes it easier to change and update things in one place later.
+- Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store only that on the Character. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR` and `character.db.Hunting_skill`, or you can use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Which is the better depends on your game and the complexity of your systems. 
+- Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check, and which then spits back out the result. That is, you want something similar to this: 
+        
+    ```python
+        from game.gamesrc.world import rules
+        result = rules.roll_skill(character, "hunting")
+        result = rules.roll_challenge(character1, character2, "swords")
+    ```
 
-
-
- Create input/output functions that allows you to query the rules in various ways. For example, let your module 
-
+You might need to make these functions more or less complex depending on your game. For example the properties of the room might matter to the outcome of a roll (if the room is dark, burning etc). Establishing just what you need to send into your game mechanic module is a great way to also get a feel for what you need to add to your engine. 
 
 ## Coded systems
 
-Coded systems come in two main flavors:
+Coded systems (that is, the stuff inside your "black box") come in two main flavors:
 
  1. Rule *resolution* mechanics. This usually means the computer equivalence of "die rolls" and how they are compared with skills or against other rolls.
  1. Rule *enforcement* mechanics. These use the resolution mechanics to actually follow the rules - that is a successful "hit roll" actually leads to the target taking damage, you gaining experience and your weapon getting worn down - all happening automatically without any human intervention. Same enforcement may decide that you are too weak to lift a stone, too clumsy to open a lock but handsome enough to get a discount from the store clerk. 
@@ -38,9 +41,43 @@ Coded systems come in two main flavors:
 
 Inspired by tabletop roleplaying games, most game systems mimic some sort of die mechanic. To this end Evennia offers a full and generic [dice roller](https://github.com/evennia/evennia/blob/master/contrib/dice.py) in its `contrib` folder. For custom implementations, Python offers many ways to randomize a result using its in-built `random` module. No matter how it's implemented we will in this text refer to the action of determining an outcome as a "roll". 
 
-
-
-
 ### Rule enforcement
 
-In a freeform system, the result of the roll is just compared with values and people (or only the game master) just agree on what it means. In a coded system the result now needs to handled. 
+In a freeform system, the result of the roll is just compared with values and people (or the game master) just agree on what it means. In a coded system the result now needs to handled. There are many things that may happen as a result of rule enforcement: 
+
+- Health may be added or deducted. This may effect the character in various ways.
+- Experience may need to be added, and if a level-based system is used, the player might need to be informed they have increased a level.
+- Room-wide effects need to be reported to the room, possibly affecting everyone in the room.
+
+
+## Example of Rule module
+
+Here is a simple example of a rule module. This is what we assume about our simple example game:
+- Characters have only three numerical values:
+ - Their `level`, which starts at 1.
+ - A skill `combat`, which determines how good they are at hitting things. Between 1 and 100. 
+ - Their Strength, `STR`, which determine how much damage they do. Between 1 and 100.
+- Abilities are stored as simple Attributes on the Character.
+- "Rolls" are done by rolling a 100-sided dice. If the result is below the `combat` value, it's a success and damage is rolled. Damage is rolled as a six-sided dice + the value of `STR` (for this example we ignore weapons and assume `STR` is all that matters).
+- Every successful `combat` roll gives 10 experience points (`XP`). Every time the number of `XP` reaches `(level + 1) * 10`, `combat` goes up by 2 points and `STR` by one (this is a stand-in for a real progression system). 
+
+### Character
+
+The Character typeclass is simple. 
+
+```python
+from random import randint
+from ev import Character as BaseCharacter
+
+class Character(BaseCharacter):
+    """
+    Custom rule-restricted character. We randomize
+    the initial skill and ability values bettween 1-10.
+    """
+    def at_object_creation(self):
+        "Called only when first created"
+        self.db.level = 1 
+        self.db.STR = randint(1, 10)
+        self.db.combat = randint(1, 10)
+```
+
