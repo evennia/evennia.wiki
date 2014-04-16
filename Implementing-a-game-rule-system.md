@@ -28,22 +28,15 @@ You might need to make these functions more or less complex depending on your ga
 
 ## Coded systems
 
-Coded systems (that is, the stuff inside your "black box") come in two main flavors:
-
- 1. Rule *resolution* mechanics. This usually means the computer equivalence of "die rolls" and how they are compared with skills or against other rolls.
- 1. Rule *enforcement* mechanics. These use the resolution mechanics to actually follow the rules - that is a successful "hit roll" actually leads to the target taking damage, you gaining experience and your weapon getting worn down - all happening automatically without any human intervention. Same enforcement may decide that you are too weak to lift a stone, too clumsy to open a lock but handsome enough to get a discount from the store clerk. 
-
-### Rule resolution 
-
 Inspired by tabletop roleplaying games, most game systems mimic some sort of die mechanic. To this end Evennia offers a full and generic [dice roller](https://github.com/evennia/evennia/blob/master/contrib/dice.py) in its `contrib` folder. For custom implementations, Python offers many ways to randomize a result using its in-built `random` module. No matter how it's implemented we will in this text refer to the action of determining an outcome as a "roll". 
-
-### Rule enforcement
 
 In a freeform system, the result of the roll is just compared with values and people (or the game master) just agree on what it means. In a coded system the result now needs to handled. There are many things that may happen as a result of rule enforcement: 
 
 - Health may be added or deducted. This may effect the character in various ways.
 - Experience may need to be added, and if a level-based system is used, the player might need to be informed they have increased a level.
 - Room-wide effects need to be reported to the room, possibly affecting everyone in the room.
+
+There are also a slew of other things that fall under "Coded systems", including things like weather, NPC artificial intelligence and game economy. Basically everything about the world that a Game master would control in a tabletop roleplaying game can be mimicked to some level by coded systems. 
 
 
 ## Example of Rule module
