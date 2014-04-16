@@ -1,6 +1,6 @@
 [](Tutorial giving ideas about creating a game rule system)
 
-* NOTE: This page is work in progress. * 
+*NOTE: This page is work in progress.* 
 
 Most Evennia games will want to implement some sort of rule system. 
 
