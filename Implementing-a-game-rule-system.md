@@ -53,13 +53,15 @@ In a freeform system, the result of the roll is just compared with values and pe
 ## Example of Rule module
 
 Here is a simple example of a rule module. This is what we assume about our simple example game:
-- Characters have only three numerical values:
+- Characters have only four numerical values:
  - Their `level`, which starts at 1.
  - A skill `combat`, which determines how good they are at hitting things. Between 1 and 100. 
  - Their Strength, `STR`, which determine how much damage they do. Between 1 and 100.
+ - Their Health points, `HP`, which starts at 100.
+- When a Character reaches HP 0, they are presumed "defeated". Their HP is reset and they get a failure message (as a stand-in for death code).  
 - Abilities are stored as simple Attributes on the Character.
-- "Rolls" are done by rolling a 100-sided dice. If the result is below the `combat` value, it's a success and damage is rolled. Damage is rolled as a six-sided dice + the value of `STR` (for this example we ignore weapons and assume `STR` is all that matters).
-- Every successful `combat` roll gives 10 experience points (`XP`). Every time the number of `XP` reaches `(level + 1) * 10`, `combat` goes up by 2 points and `STR` by one (this is a stand-in for a real progression system). 
+- "Rolls" are done by rolling a 100-sided die. If the result is below the `combat` value, it's a success and damage is rolled. Damage is rolled as a six-sided die + the value of `STR` (for this example we ignore weapons and assume `STR` is all that matters).
+- Every successful `attack` roll gives 1 experience point (`XP`). Every time the number of `XP` reaches `(level + 1) ** 2`, `attack` goes up by 2 points and `STR` by one (this is a stand-in for a real progression system). 
 
 ### Character
 
@@ -77,7 +79,109 @@ class Character(BaseCharacter):
     def at_object_creation(self):
         "Called only when first created"
         self.db.level = 1 
+        self.db.HP = 100
         self.db.STR = randint(1, 10)
         self.db.combat = randint(1, 10)
 ```
 
+### Rule module
+
+This is a module `game/gamesrc/world/rules.py`. 
+
+```python
+from src.random import randint
+
+def check_defeat(character):
+    "Checks if a character is 'defeated'."
+    if character.db.HP <= 0:
+       character.msg("You fall down, defeated! The battle is lost!")
+       character.db.HP = 100
+
+def add_XP(character, amount):
+    "Add XP to character, tracking level increases."
+    character.db.XP += amount
+    if character.db.XP >= (character.db.level + 1) ** 2:
+        character.db.level += 1
+        character.db.STR += 1
+        character.db.combat += 2
+        character.msg("You gain a level (now level %i)!" % character.db.level)
+        
+def skill_combat(*args):
+    """
+    This determines outcome of combat. The one who
+    rolls under their combat skill AND higher than
+    their opponent's roll hits. 
+    """     
+    char1, char2 = args
+    roll1, roll2 = randint(1, 100), randint(1, 100)        
+    failtext = "You are hit by %s for %i damage!"
+    wintext = "You hit %s for %i damage!"
+    if char1.db.combat >= roll1 > roll2:
+        # char 1 hits
+        dmg = char1.db.STR + randint(1, 6)
+        char1.msg(wintext % (char2, dmg))
+        add_XP(char1, 1)
+        char2.msg(failtext % (char1, dmg))
+        char2.db.HP -= dmg
+        check_defeat(char2) 
+    elif char2.db.combat >= roll2 > roll1:
+        # char 2 hits
+        dmg = char2.db.STR + randint(1,6)
+        char1.msg(failtext % (char2, dmg))
+        char1.db.HP -= dmg
+        check_defeat(char1)
+        char2.msg(wintext % (char1, dmg))       
+        add_XP(char2, 1) 
+    else:
+        # a draw
+        drawtext = "You dance around each other."
+        char1.msg(drawtext)
+        char2.msg(drawtext)    
+
+SKILLS = {"combat", skill_combat}
+
+def roll_challenge(character1, character2, skillname):
+    """
+    Determine the outcome of a skill challenge between
+    two characters based on the skillname given. 
+    """
+    if skillname in SKILLS:
+        SKILLS.get(skillname)(character1, character2)
+    else: 
+        raise RunTimeError("Skillname %s not found." % skillname)
+```
+
+These few functions implement the entirety of our simple rule system. We have a function to check the "defeat" condition and reset the `HP` back to 100 again. We define a generic "skill" function. Multiple skills could all be added with the same signature; our `SKILLS` dictionary makes it easy to look up the skills regardless of what their actual functions are called. Finally, the access function `roll_challenge` just picks the skill and gets the result. 
+
+In this example, the skill function actually does a lot - it not only rolls results, it also informs everyone of their results via `character.msg()` calls. 
+
+Here is an example of usage in a game command: 
+
+```python
+from ev import Command
+from game.gamesrc.world import rules
+
+class CmdAttack(Command):
+    """
+    attack an opponent
+    
+    Usage:
+      attack <target>
+
+    This will attack a target in the same room, dealing 
+    damage with your bare hands. 
+    """
+    def func(self):
+        "Implementing combat"
+
+        if not self.args:
+            caller = self.caller
+            caller.msg("You need to pick a target to attack.")
+            return
+
+        character1 = caller
+        character2 = caller.search(self.args)
+
+        rules.roll_challenge(character1, character2, "combat")
+```
+Note how simple the command becomes and how generic you can make it. It becomes simple to offer any number of Combat commands by just extending this functionality. And if you ever decided to, say, roll some other dice to determine hit chance, you don't have to change anything in your commands, but only inside your rules module. 
