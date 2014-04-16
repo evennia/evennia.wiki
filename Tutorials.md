@@ -32,5 +32,6 @@ These tutorials answers some often asked how-to questions and known stumbling bl
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
+- [Hints: Implementing a game rule system](Implementing a game rule system)
 - [Hints: Implementing cooldowns for commands](Command Cooldown)
 - [Hints: Designing commands that take time to finish](Command Duration)
