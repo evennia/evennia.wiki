@@ -1,16 +1,12 @@
 [](Tutorial giving ideas about creating a game rule system)
 
-*NOTE: This page is work in progress.* 
+The simplest way to create an online roleplaying game (at least from a code perspective) is to simply grab a paperback RPG rule book, get a staff of game masters together and start to run scenes with whomever logs in. Game masters can roll their dice in front of their computers and tell the players the results. This works fine as long as you have staff willing to stay online to service people with enthusiasm all the time. 
 
-Most Evennia games will want to implement some sort of rule system. 
-
-The simplest way to create an online roleplaying game (at least from a code perspective) is to simply grab a paperback RPG rule book, get a staff of game masters together and start to run scenes with players logging in. They can roll their dice in front of their computers and tell the players their results. This works fine as long as you have staff willing to stay online to service people with enthusiasm all the time. 
-
-In reality you will probably need to also add some *coded systems*, that is, let the computer do some of the heavy lifting. A first thing is to add an online dice-roller so everyone can see that rolls are made fairly (this also allows players to roll without any risk of cheating). Somewhere at this level you find the most bare-bones MUSHes.
+In reality you will probably need to also add some *coded systems*, that is, let the computer do some of the heavy lifting. A first thing is to add an online dice-roller so everyone can see that rolls are made fairly (this also allows players to roll without any risk of cheating). Somewhere at this level you find the most bare-bones roleplaying MUSHes.
 
 The advantage of a coded system is that if the rules are fair, the computer is too - it makes no judgement calls and holds no personal grudges (and cannot be accused of holding any). Also, the computer doesn't need to sleep and can always be online regardless of when a player logs on. The drawback is that it is not flexible and won't understand most things that humans may come up with in role play. So many roleplay-heavy MUDs combine the two - they add coded systems for mechanics-heavy things like combat but leave roleplay mostly to freeform, overseen by staff-gamemasters.
 
-On the far other side of the scale are finally less/no roleplay-focused games, where game mechanics (and thus player fairness) is forefront and all things that matter are coded systems. These are everything from hack-and-slash muds to various tactical simulations. 
+Finally, on the other edge of the scale are less- or no-roleplay games, where game mechanics (and thus player fairness) is forefront and all things that matter are coded systems. These are everything from hack-and-slash MUDs to various tactical simulations. 
 
 So your first decision needs to be just what type of rule system you are aiming for. This tutorial will try to give some ideas for how to organize the "coded" part of your system, however big that may be. 
 
@@ -18,9 +14,9 @@ So your first decision needs to be just what type of rule system you are aiming 
 
 We strongly recommend that you code your rule system as stand-alone as possible. That is, don't spread your skill check code, race bonus calculation, die modifiers or what have you all over your game.
 
-- Put everything that you would need to look up in a rule book into a module in `game/gamesrc/world`. Hide away as much of the actual rules as you can. Think of it as a black box, or a representation of an all-knowing game master.Doing it this way makes it easier to change and update things in one place later.
-- Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store only that on the Character. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR` and `character.db.Hunting_skill`, or you can use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Which is the better depends on your game and the complexity of your systems. 
-- Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check, and which then spits back out the result. That is, you want something similar to this: 
+- Put everything that you would need to look up in a rule book into a module in `game/gamesrc/world`. Hide away as much of the actual rules as you can. Think of it as a black box, or a representation of an all-knowing game master. Doing it this way makes it easier to change and update things in one place later.
+- Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store those things on the Character - don't store how to roll or change them. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`, or you can use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Which is the better depends on your game and the complexity of your system. 
+- Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check. That is, you want something similar to this: 
         
     ```python
         from game.gamesrc.world import rules
