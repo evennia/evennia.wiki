@@ -15,9 +15,9 @@ Since it's not recommended to edit files in `src/` directly, we need to devise a
 1. Re-link all relevant path variables to the new location. In settings add the following lines:
      
 ```python
-        ROOT_URLCONF = "game.gamesrc.web.urls"
-        TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE))
-        MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media")
+ROOT_URLCONF = "game.gamesrc.web.urls"
+TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE))
+MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media")
 ```
 
 1. Reload the server (you want to also restart the Portal at this point to make sure it picks up the new web location).
