@@ -15,7 +15,6 @@ This page serves as a central nexus for useful information regarding coding usin
 ### Evennia Component Documentation
 
 - [ev - the flat API](ev API)
-
 - [Directory Overview](Directory Overview)
 - [Portal And Server](Portal and Server)
 - [Sessions](Sessions)
