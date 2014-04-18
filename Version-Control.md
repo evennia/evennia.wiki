@@ -67,7 +67,7 @@ git remote add upstream https://github.com/evennia/evennia.git
 
 ### Making a work branch
 
-> A _branch_ is a separate instance of your code. Changes you do to code in a branch does not affect that in other branches. One can switch between branches at will and create as many branches as one needs for a given project. The content of branches can also be merged together. This is not only a common way to organize development but also to test features without messing with existing code.
+> A _branch_ is a separate instance of your code. Changes you do to code in a branch does not affect that in other branches (so if you for example add/commit a file to one branch and then switches to another branch, that file will be gone until you switch back to the first branch again). One can switch between branches at will and create as many branches as one needs for a given project. The content of branches can also be merged together or deleted without affecting other branches. This is not only a common way to organize development but also to test features without messing with existing code.
 
 The default _branch_ of git is called the "master" branch. We will let our master branch be our "clean" Evennia install - this is a good debugging practice since it allows us to know if a bug you find is due to your changes or also visible in the core server. We'll develop our game in another branch instead, let's call it "mygame".
 
