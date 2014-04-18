@@ -33,3 +33,7 @@ The webclient uses the [jQuery](http://jquery.com/) javascript library. This is 
 (edit it to match the name of the `*.js` for the jQuery version you downloaded). 
 
 The webclient requires the webserver to be running and is then found on `http://localhost:8000/webclient`. For now it's best to follow the procedure suggested in the previous section if you want to customize it. 
+
+## More reading
+
+Evennia relies on Django for its web features. For details on expanding your web experience, the [Django documentation](https://docs.djangoproject.com/en) or the [Django Book](http://www.djangobook.com/en/2.0/index.html) are the main resources to look into.
