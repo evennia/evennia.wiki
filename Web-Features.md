@@ -3,8 +3,6 @@ Evennia is its own webserver and hosts a default website and browser webclient.
 
 <wiki:toc max_depth="3" />
 
-## Editing the Web site
-
 The Evennia website is a Django application that ties in with the MUD database. It allows you to, for example, tell website visitors how many players are logged into the game at the moment, how long the server has been up and any other database information you may want. The dynamic website application is located in `src/web/website` whereas you will find the html files in `src/web/templates/prosimii`. Static media such as images, css and javascript files are served from `src/web/media`. 
 
 You can access the website during development by going to `http://localhost:8000`. 
@@ -36,4 +34,4 @@ The webclient requires the webserver to be running and is then found on `http://
 
 ## More reading
 
-Evennia relies on Django for its web features. For details on expanding your web experience, the [Django documentation](https://docs.djangoproject.com/en) or the [Django Book](http://www.djangobook.com/en/2.0/index.html) are the main resources to look into.
+Evennia relies on Django for its web features. For details on expanding your web experience, the [Django documentation](https://docs.djangoproject.com/en) or the [Django Book](http://www.djangobook.com/en/2.0/index.html) are the main resources to look into. In Django lingo, the Evennia is a django "project" that consists of Django "applications". For the sake of web implementation, the relevant django "applications" in default Evennia are `web/website` or `web/webclient` folders (i.e. folders containing a `model.py` file).
