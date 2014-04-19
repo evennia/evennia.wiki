@@ -35,7 +35,7 @@ New objects will now be created based on these new modules (you shouldn't see an
 
 You normally don't need to change the `Object` default, this is the root for all in-game objects (including Characters, Rooms and Exits), but if you do, re-point using `BASE_OBJECT_TYPECLASS`. Note that if you want for example your own Rooms to inherit from your own custom base `Object`, you have to change the Room's class parent yourself (Evennia can't know how you want to do it).
 
-If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [Scripts](Scripts). You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder). 
+If you look at `src/settings_default.py` you will find that there is also a line pointing to the typeclass of [Scripts](Scripts). You normally don't need to change the default typeclass of Scripts, but if you do, you would follow the same procedure (but put your copied file in the `game/gamesrc/scripts` folder and point to it using ` BASE_SCRIPT_TYPECLASS` instead). 
 
 ### Prepare for modifying default commands
 
@@ -99,15 +99,16 @@ We will add some simple rpg attributes to our default Character. In the next sec
             """
             Called only at initial creation. This is a rather silly
             example since ability scores should vary from Character to
-            Character and is usually set during some character generation
-            step instead.
+            Character and is usually set during some character 
+            generation step instead.
             """
             #set persistent attributes
             self.db.strength = 5
             self.db.agility = 4
             self.db.magic = 2
+
         def get_abilities(self):
-            "simple hook to return ability scores as a tuple (str,agi,mag)"       
+            "simple hook to return ability scores as a tuple (str,agi,mag)"
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
@@ -127,7 +128,7 @@ and so on. Or directly in Python code using `@py` (as superuser/Immortal):
 
 The values should now be returned by `@py self.get_abilities()`.
 
-See the [Object Typeclass tutorial] for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
+See the [Object Typeclass tutorial](Adding Object Typeclass tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
 ## Add a new default command
 
@@ -179,7 +180,7 @@ Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one fro
 
 1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
-You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands] section for detailed documentation about the Command system.
+You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands](Commands) section for detailed documentation about the Command system.
 
 ## Make an object of a new Typeclass
 
@@ -190,25 +191,26 @@ Let's test to make a new type of object. This example is an object that returns 
 1. Make a new class inheriting from `Object`. Overload hooks on it to add new functionality. Here is an example of how the file could look:
  
     ```python
-        from random import choice
-        from ev import Object
+    from random import choice
+    from ev import Object
          
-        class WiseObject(Object):
-            "An object speaking when someone looks at it"
-            def at_object_creation(self):
-                "Called when object is first created"
-                self.db.wise_texts = ["Stones have feelings too.",
-                                      "To live like a stone is to not have lived at all.",
-                                      "The world is like a rock of chocolate."]
-            def return_appearance(self, looker):
-                "Called by the look command"
-                string = super(WiseObject, self).return_appearance(looker)
-                wisewords = "\n\n%s looks back at you and says: '%s'" 
-                wisewords = wisewords % (self.key, choice(self.db.wise_texts))
-                return string + wisewords
+    class WiseObject(Object):
+        "An object speaking when someone looks at it"
+        def at_object_creation(self):
+            "Called when object is first created"
+            self.db.wise_texts = ["Stones have feelings too.",
+                                  "To live like a stone is to not have lived at all.",
+                                  "The world is like a rock of chocolate."]
+        
+        def return_appearance(self, looker):
+            "Called by the look command"
+            string = super(WiseObject, self).return_appearance(looker)
+            wisewords = "\n\n%s looks back at you and says: '%s'" 
+            wisewords = wisewords % (self.key, choice(self.db.wise_texts))
+            return string + wisewords
     ```
        
-1. Check your code for bugs. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload) (noone will be disconnected by doing this).
+1. Check your code for bugs. Tracebacks will appear on your command line or log. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload) (noone will be disconnected by doing this).
 1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the @create command spits out a warning or cannot find the typeclass (it will tell you which paths it searched), re-check your code for bugs and that you gave the correct path. The `@create` command starts looking for Typeclasses in `game/gamesrc/objects/`. 
 1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message of stony wisdom. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
 
