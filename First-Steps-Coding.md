@@ -198,9 +198,10 @@ Let's test to make a new type of object. This example is an object that returns 
         "An object speaking when someone looks at it"
         def at_object_creation(self):
             "Called when object is first created"
-            self.db.wise_texts = ["Stones have feelings too.",
-                                  "To live like a stone is to not have lived at all.",
-                                  "The world is like a rock of chocolate."]
+            self.db.wise_texts = \
+                   ["Stones have feelings too.",
+                    "To live like a stone is to not have lived at all.",
+                    "The world is like a rock of chocolate."]
         
         def return_appearance(self, looker):
             "Called by the look command"
