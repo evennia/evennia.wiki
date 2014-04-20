@@ -115,6 +115,6 @@ All new objects of this typeclass will now start with this cmdset.
 *Note:* An important caveat with this is that `at_object_creation` is only called *once*, when the object is first created. This means that if you already have existing objects in your databases using that typeclass, they will not have been initiated the same way. There are many ways to update them; since it's a one-time update you can usually just simply loop through them. As superuser, try the following: 
 
      @py [obj.cmdset.add("cmdset.MyCmdSet") for obj in 
-          ev.managers.typeclass_search("game.gamesrc.objects.objects.mytypeclass.MyTypeClass"]
+          ev.managers.typeclass_search("game.gamesrc.objects.objects.mytypeclass.MyTypeClass")]
 
 This goes through all objects in your database having the right typeclass, adding the new cmdset to each. The good news is that you only have to do this if you want to post-add cmdsets. If you just want to add a new command, you can just add that command to the cmdset's `at_cmdset_creation` and @reload.
