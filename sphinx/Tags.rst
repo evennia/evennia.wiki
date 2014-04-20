@@ -1,0 +1,112 @@
+A common task of a game designer is to organize and find groups of
+objects and do operations on them. A classic example is to have a
+weather script affect all outside rooms. Another would be for a player
+casting a magic spell that affects every location in the dungeon, but
+not those outside. Another would be to quickly find everyone joined with
+a particular guild or everyone currently dead.
+
+*Tags* are database entities intended just for the task of marking
+(“tagging”) objects in order to organize them.
+
+Properties of Tags
+------------------
+
+Tags are *unique*. This means that there is only ever one Tag object
+with a given key and category. When Tags are assigned to game entities,
+these entities are actually sharing the same Tag. This makes Tags more
+limited from e.g. `Attributes`_ which are created anew for each object.
+It does however make them very quick to lookup in the database, which is
+their entire purpose.
+
+Tags have the following properties, stored in the database:
+
+-  **key** - the name of the Tag. This is the main property to search
+   when looking up a Tag.
+-  **category** - this category allows for retrieving only specific
+   subsets of tags used for different purposes. An example is how
+   Evennia handles object aliases - these are simply Tags, with the
+   category “alias”.
+-  **data** - this is an optional text field with information about the
+   tag. Remember that Tags are shared between entities, so this field
+   cannot hold any object-specific information. Usually it would be used
+   to hold info about the group of entities the Tag is tagging. It is
+   not used by default.
+
+There are also two special properties. These should usually not need to
+be changed or set, it is used internally by Evennia to implement that
+various other uses it makes of the ``Tag`` object:
+
+-  **model** - this holds a *natural-key* description of the model
+   object that this tag deals with, on the form
+   *application.modelclass*, for example ``objects.objectdb``. It used
+   by the TagHandler of each entity type for organizing the data behind
+   the scenes.
+-  **tagtype** - this is a “category” of sorts for the inbuilt children
+   of Tags, *Aliases* and *Permissions*. The Taghandlers using this
+   special field is especially intended to free up the *category*
+   property for any use you desire.
+
+Using Tags
+----------
+
+You can tag `Objects`_, `Players`_, `Scripts`_ and `Channels`_. General
+tags are added by the *Taghandler*. This is simply a property ``tags``
+on the relevant entity:
+
+.. code:: python
+
+         mychair.tags.add("furniture")
+         myroom.tags.add("dungeon#01")
+         myscript.tags.add("weather", category="climate")
+         myplayer.tags.add("guestaccount")
+
+The taghandler allows you to ``add``, ``remove`` and ``clear`` the tags
+on the respective object. You can also use the default ``@tag`` command:
+
+::
+
+     @tag mychair = furniture
+
+This will creates a Tag behind the scenes, or re-use an existing one.
+
+You can retrieve all objects with a given Tag like this in code:
+
+.. code:: python
+
+         import ev
+         objs = ev.search_tag("furniture")
+
+or
+
+::
+
+     @tag/search furniture
+
+Other Tag handlers
+------------------
+
+The Tag is a very useful thing and as such they are used under the hood
+to implement *Aliases* and *Permissions*. These are accessed via their
+own versons of taghandlers, named logically ``aliases`` and
+``permissions``. The only difference between them and what the handler
+``tags`` does is that they use the ``tagattr`` database field to
+separate these from other Tags.
+
+Using Tag categories
+--------------------
+
+Generally, tags are enough on their own for grouping objects. Having no
+tag category is perfectly fine and the normal operation. Simply adding a
+new Tag for grouping objects is often better than making a new category.
+So think hard on if you really need to categorize your Tags.
+
+That said, tag categories can be useful if you build some game system
+that uses tags and you want to make sure to *only* find those tags when
+searching. An example of this is found in the `Zones tutorial`_.
+
+.. _Attributes: Attributes.html
+.. _Objects: Objects.html
+.. _Players: Players.html
+.. _Scripts: Scripts.html
+.. _Channels: Comms
+.. _Zones tutorial: Zones.html

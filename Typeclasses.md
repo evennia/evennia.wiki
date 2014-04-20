@@ -22,7 +22,6 @@ It's easy to work with Typeclasses - just create a new class inheriting from one
         # this defines what 'furniture' is
 ```
 
-
 ### Properties available to all typeclassed entities (Players, Objects, Scripts, Channels)
 
 All typeclassed entities share a few very useful properties and methods. 
