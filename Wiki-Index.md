@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 83 entries in the wiki.
+There are 84 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized.
@@ -48,6 +48,7 @@ There are 83 entries in the wiki.
 - [Home](Home) - Wiki front page.
 - [How to get and give help](How-To-Get-And-Give-Help) - Summing up how to best get help or give it.
 - [Imc2](IMC2) - Connecting your game to an external InterMud channel.
+- [Implementing a game rule system](Implementing-a-game-rule-system) - Tutorial giving ideas about creating a game rule system
 - [Internationalization](Internationalization) - How to modify Evennia's core strings to use another language than English.
 - [Irc](IRC) - Connecting your game to an external IRC channel.
 - [Licensing](Licensing) - Tells you how free you are to use Evennia to your personal whims - yes really.

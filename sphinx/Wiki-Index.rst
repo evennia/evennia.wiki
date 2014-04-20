@@ -4,7 +4,7 @@ will be lost.*
 A-Z
 ---
 
-There are 83 entries in the wiki.
+There are 84 entries in the wiki.
 
 -  `Adding command tutorial`_ - First configuration and steps for
    changing commands.
@@ -80,6 +80,8 @@ There are 83 entries in the wiki.
 -  `How to get and give help`_ - Summing up how to best get help or give
    it.
 -  `Imc2`_ - Connecting your game to an external InterMud channel.
+-  `Implementing a game rule system`_ - Tutorial giving ideas about
+   creating a game rule system
 -  `Internationalization`_ - How to modify Evennia’s core strings to use
    another language than English.
 -  `Irc`_ - Connecting your game to an external IRC channel.
@@ -191,6 +193,7 @@ There are 83 entries in the wiki.
 .. _Home: Home.html
 .. _How to get and give help: How-To-Get-And-Give-Help.html
 .. _Imc2: IMC2.html
+.. _Implementing a game rule system: Implementing-a-game-rule-system.html
 .. _Internationalization: Internationalization.html
 .. _Irc: IRC.html
 .. _Licensing: Licensing.html

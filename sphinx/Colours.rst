@@ -23,13 +23,12 @@ ANSI colours
 
 Evennia supports the ``ANSI`` standard for displaying text. This is by
 far the most supported standard, available in all but the most ancient
-mud clients. The ANSI colours are **r**\ ed, **g**\ reen, **y**\ ellow,
-**b**\ lue, **m**\ agenta, **c**\ yan, **w**\ hite and black. They are
-abbreviated by their first letter except for black which is abbreviated
-with the letter **x**. In ANSI there are “bright” and “normal” versions
-of each color, adding up to a total of 16 colours to use for foreground
-text. There are also 8 “background” colours. These have no bright
-alternative.
+mud clients. The ANSI colours are red, green, yellow, blue, magenta,
+cyan, white and black. They are abbreviated by their first letter except
+for black which is abbreviated with the letter **x**. In ANSI there are
+“bright” and “normal” versions of each color, adding up to a total of 16
+colours to use for foreground text. There are also 8 “background”
+colours. These have no bright alternative.
 
 To colour your text you put special markers in it. Evennia will
 translate this to the correct ANSI sequences behind the scenes and send
@@ -64,6 +63,8 @@ upper-case for the darker (normal) color.
 
 There are a few additional ANSI codes supported:
 
+-  ``{n`` Normal/reset. This returns coloured text to its default
+   colour.
 -  ``{/`` This is a line break. You cannot put the normal Python ``\n``
    line break in text entered inside the game (Evennia will filter this
    for security reasons). Use the ``{/`` marker to format text from
@@ -71,7 +72,7 @@ There are a few additional ANSI codes supported:
 -  ``{-`` This will translate into a ``TAB`` character.
 -  ``{_`` This is a space. You can usually use the normal space for
    this, but if the space is at the end of the line, Evennia may crop
-   it. This will always result in a space.
+   it. This on the other hand §will always result in a space.
 -  ``{*`` This will invert the current text/background colours. Can be
    useful to mark things.
 
@@ -88,8 +89,8 @@ Use the command
 
     @color ansi 
 
-got get a list of all supported ANSI colours and the tags used to
-produce them.
+to get a list of all supported ANSI colours and the tags used to produce
+them.
 
 Xterm256
 --------

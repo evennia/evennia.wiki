@@ -49,6 +49,7 @@ refer to the `Developer Central`_ to lookup unfamiliar concepts.
 -  `Tutorial: Letting players manually configure colour settings`_
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
+-  `Hints: Implementing a game rule system`_
 -  `Hints: Implementing cooldowns for commands`_
 -  `Hints: Designing commands that take time to finish`_
 
@@ -67,5 +68,6 @@ refer to the `Developer Central`_ to lookup unfamiliar concepts.
 .. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
+.. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Hints: Implementing cooldowns for commands`: Command-Cooldown.html
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html

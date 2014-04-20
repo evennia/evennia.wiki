@@ -22,7 +22,6 @@ Evennia Component Documentation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `ev - the flat API`_
-
 -  `Directory Overview`_
 -  `Portal And Server`_
 -  `Sessions`_

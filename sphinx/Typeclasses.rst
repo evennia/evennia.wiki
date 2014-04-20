@@ -74,6 +74,9 @@ There are three further properties that warrant special mention:
 -  ``ndb`` (NotDataBase) - this is equivalent to the functionality of
    ``db`` but is used to store *non-peristent* data (i.e. data that will
    be lost on server restart).
+-  ``typeclass`` - this is a self-reference to the typeclass. You can
+   always use it to make sure that the object you have is the typeclass
+   and not the database object.
 -  ``dbobj`` - this is a reference to the *Database object* connected to
    this typeclass (reversely, ``dbobj.typeclass`` is a reference back to
    this very typeclass).
@@ -81,6 +84,31 @@ There are three further properties that warrant special mention:
 As said, each of the typeclassed entities then extend this list with
 their own properties. Go to the pages for `Objects`_, `Scripts`_ and
 `Players`_ respectively for more info.
+
+Overloading hooks
+~~~~~~~~~~~~~~~~~
+
+There are two types of hook methods that users may overload on
+typeclassed entities. Most of Evennia’s hooks are defined only on the
+typeclass level, such as ``at_traverse()``. There are also a few
+important underlying hooks (especially hooks that call other hooks) that
+are defined directly on the database models, such as ``objectdb.msg()``.
+To avoid confusion, this is how this overloading works (for these
+examples, ``object`` is an instantiated typeclass and ``dbobject`` is
+the database model):
+
+-  For hooks *only* existing on the typeclass (such as ``at_traverse``),
+   doing ``dbobject.at_traverse()`` is the same thing as doing
+   ``object.at_traverse()``. This is the most common case.
+-  A method like ``msg()`` is originally defined on the database object.
+   If you overload ``msg()`` on the typeclass, doing ``object.msg()``
+   will access your overloaded version. However, doing
+   ``dbobject.msg()`` will still return the database-version of
+   ``msg()``. This is usually not an problem unless you are unsure about
+   what object type you have (typeclass or database model). In that case
+   you may want to make a habit of explicitly using
+   ``obj.typeclass.msg()`` or ``obj.dbobj.msg()`` to guarantee which
+   version of ``msg()`` you get.
 
 Things to remember when using TypeClasses
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

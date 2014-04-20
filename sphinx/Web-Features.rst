@@ -1,9 +1,6 @@
 Evennia is its own webserver and hosts a default website and browser
 webclient.
 
-Editing the Web site
---------------------
-
 The Evennia website is a Django application that ties in with the MUD
 database. It allows you to, for example, tell website visitors how many
 players are logged into the game at the moment, how long the server has
@@ -27,11 +24,11 @@ easiest course of action is as follows:
 #. Re-link all relevant path variables to the new location. In settings
    add the following lines:
 
-   ::
+.. code:: python
 
-       ROOT_URLCONF = "game.gamesrc.web.urls"
-       TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE),)
-       MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media"`). 
+    ROOT_URLCONF = "game.gamesrc.web.urls"
+    TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE))
+    MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media")
 
 #. Reload the server (you want to also restart the Portal at this point
    to make sure it picks up the new web location).
@@ -65,4 +62,17 @@ The webclient requires the webserver to be running and is then found on
 ``http://localhost:8000/webclient``. For now it’s best to follow the
 procedure suggested in the previous section if you want to customize it.
 
+More reading
+------------
+
+Evennia relies on Django for its web features. For details on expanding
+your web experience, the `Django documentation`_ or the `Django Book`_
+are the main resources to look into. In Django lingo, the Evennia is a
+django “project” that consists of Django “applications”. For the sake of
+web implementation, the relevant django “applications” in default
+Evennia are ``web/website`` or ``web/webclient`` folders (i.e. folders
+containing a ``model.py`` file).
+
 .. _jQuery: http://jquery.com/
+.. _Django documentation: https://docs.djangoproject.com/en
+.. _Django Book: http://www.djangobook.com/en/2.0/index.html

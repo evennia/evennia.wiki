@@ -498,7 +498,7 @@ For this we would
 | need to create a lock function that checks if attributes have a value
 greater than a given
 | value. Luckily there is already such a one included in evennia (see
-``src/permissions/lockfuncs.py``),
+``src/locks/lockfuncs.py``),
 | called ``attr_gt``.
 
 | So the lock string will look like this: ``get:attr_gt(strength, 50)``.

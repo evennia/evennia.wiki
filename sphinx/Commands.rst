@@ -178,7 +178,7 @@ Beyond the properties Evennia always assigns to the command at run-time
    have done to it) will be stored by the system and can be accessed by
    the next command by retrieving ``self.caller.ndb.last_cmd``. The next
    run command will either clear or replace the storage.
--  ‘arg\_regex’ (optional raw string): This should be given as a `raw
+-  ``arg_regex`` (optional raw string): This should be given as a `raw
    regular expression string`_. The regex will be compiled by the system
    at runtime. This allows you to customize how the part *immediately
    following* the command name (or alias) must look in order for the
@@ -188,7 +188,7 @@ Beyond the properties Evennia always assigns to the command at run-time
    self). So ``"lookme"`` will be parsed as the command ``"look"``
    followed by the argument ``"me"``. By using ``arg_regex`` you could
    for example force the parser to require a space to follow the command
-   name (regex string for this would be ``r"\s.**?|$"``). In that case,
+   name (regex string for this would be ``r"\s.*?|$"``). In that case,
    only ``"look me"`` will work whereas ``"lookme"`` will lead to an
    “command not found” error.
 -  ``auto_help`` (optional boolean). Defaults to ``True``. This allows

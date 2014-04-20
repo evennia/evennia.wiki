@@ -119,10 +119,13 @@ Making a work branch
 ~~~~~~~~~~~~~~~~~~~~
 
     A *branch* is a separate instance of your code. Changes you do to
-    code in a branch does not affect that in other branches. One can
-    switch between branches at will and create as many branches as one
-    needs for a given project. The content of branches can also be
-    merged together. This is not only a common way to organize
+    code in a branch does not affect that in other branches (so if you
+    for example add/commit a file to one branch and then switches to
+    another branch, that file will be gone until you switch back to the
+    first branch again). One can switch between branches at will and
+    create as many branches as one needs for a given project. The
+    content of branches can also be merged together or deleted without
+    affecting other branches. This is not only a common way to organize
     development but also to test features without messing with existing
     code.
 

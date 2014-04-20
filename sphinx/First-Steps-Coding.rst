@@ -68,7 +68,8 @@ If you look at ``src/settings_default.py`` you will find that there is
 also a line pointing to the typeclass of `Scripts`_. You normally don’t
 need to change the default typeclass of Scripts, but if you do, you
 would follow the same procedure (but put your copied file in the
-``game/gamesrc/scripts`` folder).
+``game/gamesrc/scripts`` folder and point to it using
+``BASE_SCRIPT_TYPECLASS`` instead).
 
 Prepare for modifying default commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -167,15 +168,16 @@ attributes.
                """
                Called only at initial creation. This is a rather silly
                example since ability scores should vary from Character to
-               Character and is usually set during some character generation
-               step instead.
+               Character and is usually set during some character 
+               generation step instead.
                """
                #set persistent attributes
                self.db.strength = 5
                self.db.agility = 4
                self.db.magic = 2
+
            def get_abilities(self):
-               "simple hook to return ability scores as a tuple (str,agi,mag)"       
+               "simple hook to return ability scores as a tuple (str,agi,mag)"
                return self.db.strength, self.db.agility, self.db.magic
 
 #. `Reload`_ the server (noone will be disconnected by doing this).
@@ -210,9 +212,9 @@ superuser/Immortal):
 
 The values should now be returned by ``@py self.get_abilities()``.
 
-See the [Object Typeclass tutorial] for more help and the `Typeclasses`_
-and `Attributes`_ page for detailed documentation about Typeclasses and
-Attributes.
+See the `Object Typeclass tutorial`_ for more help and the
+`Typeclasses`_ and `Attributes`_ page for detailed documentation about
+Typeclasses and Attributes.
 
 Add a new default command
 -------------------------
@@ -272,7 +274,7 @@ now).
 
 You should now be able to use ``abilities`` (or its alias ``abi``) as
 part of your normal commands. See the `Adding a Command tutorial`_ for
-more examples and the [Commands] section for detailed documentation
+more examples and the `Commands`_ section for detailed documentation
 about the Command system.
 
 Make an object of a new Typeclass
@@ -291,27 +293,30 @@ returns some random comment when you look at it.
 
    .. code:: python
 
-           from random import choice
-           from ev import Object
+       from random import choice
+       from ev import Object
 
-           class WiseObject(Object):
-               "An object speaking when someone looks at it"
-               def at_object_creation(self):
-                   "Called when object is first created"
-                   self.db.wise_texts = ["Stones have feelings too.",
-                                         "To live like a stone is to not have lived at all.",
-                                         "The world is like a rock of chocolate."]
-               def return_appearance(self, looker):
-                   "Called by the look command"
-                   string = super(WiseObject, self).return_appearance(looker)
-                   wisewords = "\n\n%s looks back at you and says: '%s'" 
-                   wisewords = wisewords % (self.key, choice(self.db.wise_texts))
-                   return string + wisewords
+       class WiseObject(Object):
+           "An object speaking when someone looks at it"
+           def at_object_creation(self):
+               "Called when object is first created"
+               self.db.wise_texts = \
+                      ["Stones have feelings too.",
+                       "To live like a stone is to not have lived at all.",
+                       "The world is like a rock of chocolate."]
 
-#. Check your code for bugs. If you have a grave Syntax Error in your
-   code, the source file itself will fail to load which can cause issues
-   with the entire cmdset. If so, fix your bug and `reload the server
-   from the command line`_ (noone will be disconnected by doing this).
+           def return_appearance(self, looker):
+               "Called by the look command"
+               string = super(WiseObject, self).return_appearance(looker)
+               wisewords = "\n\n%s looks back at you and says: '%s'" 
+               wisewords = wisewords % (self.key, choice(self.db.wise_texts))
+               return string + wisewords
+
+#. Check your code for bugs. Tracebacks will appear on your command line
+   or log. If you have a grave Syntax Error in your code, the source
+   file itself will fail to load which can cause issues with the entire
+   cmdset. If so, fix your bug and `reload the server from the command
+   line`_ (noone will be disconnected by doing this).
 #. Use ``@create/drop stone:wiseobject.WiseObject`` to create a
    talkative stone. If the @create command spits out a warning or cannot
    find the typeclass (it will tell you which paths it searched),
@@ -340,9 +345,11 @@ MUSHes per se. A good idea is to also get onto the `IRC chat`_ and the
 .. _reset your database: Updating-Your-Game.html
 .. _Tutorials: Tutorials.html
 .. _Attributes: Attributes.html
+.. _Object Typeclass tutorial: Adding%20Object%20Typeclass%20tutorial
 .. _Typeclasses: Typeclasses.html
 .. _command: Commands.html
 .. _Adding a Command tutorial: Adding-Command-Tutorial.html
+.. _Commands: Commands.html
 .. _reload the server from the command line: Start-Stop-Reload.html
 .. _Builder Docs: Builder-Docs.html
 .. _whole little MUSH-like game: Tutorial-for-basic-MUSH-like-game.html
