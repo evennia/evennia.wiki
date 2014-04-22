@@ -88,7 +88,7 @@ What we need are the following:
  
 ### The +setpower command
 
-In `game/gamesrc/commands/examples/` there is a template file named `commands.py`. Copy this up one level (to `game/gamesrc/commands`. Rename it `mushcommands.py` for clarity. We will add all our commands to the end of this file. 
+In `game/gamesrc/commands/examples/` there is a template file named `command.py`. Copy this up one level (to `game/gamesrc/commands`. Rename it `mushcommands.py` for clarity. We will add all our commands to the end of this file. 
 
 For this tutorial character generation will only consist of one [Command](Commands) on the following MUSH-like form: 
 
