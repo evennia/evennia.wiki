@@ -31,7 +31,7 @@ For the first few commands in this simple example, the default Character of Even
 
 We will however go one step further here and introduce the concept of [Typeclasses](Typeclasses) just to open the possibility for more advanced changes down the line (we will use it to modify `look` later). Using a Typeclass will also mean the Character will start with a default Power Attribute and Combat score from the start. A more advanced character generation system might want to adjust the default up/down rather than to set it as a single call. 
 
-How to change the default typeclass is defined in the [Object Typeclass Tutorial](https://code.google.com/p/evennia/wiki/AddingObjectTypeclassTutorial), so refer to that for details. Here is a summary (you only need to do this once). 
+How to change the default typeclass is defined in the [Object Typeclass Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Object%20Typeclass%20Tutorial), so refer to that for details. Here is a summary (you only need to do this once). 
 
 1. Go to `game/gamesrc/objects/examples`
 1. There should be a template file `character.py` here. *Copy* this file up one level (so it is in `game/gamesrc/objects/`)
