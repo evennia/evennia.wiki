@@ -226,9 +226,9 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
     
             # announce
             message = "%s +attack%s with a combat score of %s!"
-            caller.msg(message % ("You", "", power))
+            caller.msg(message % ("You", "", combat_score))
             caller.location.msg_contents(message % 
-                                         (caller.key, "s", power),
+                                         (caller.key, "s", combat_score),
                                          exclude=caller)
 ```            
 What we do here is simply to generate a "combat score" using Python's inbuilt `random.randint()` function. We then store that and echo the result to everyone
