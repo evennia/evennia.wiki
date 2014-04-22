@@ -99,7 +99,8 @@ Open your new `mushcommands.py` file. It contains documented empty templates for
 Add the following to the end of the `mushcommands.py` file: 
 ```python
     # end of mushcommands.py
-    
+    from ev import Command    
+
     class CmdSetPower(Command):
         """
         set the power of a character
