@@ -244,17 +244,17 @@ Scroll down to the `CharacterCmdSet` class and at the correct place add this lin
 
 ### Have "look" show combat scores
 
-Next we want to display all `combat_score`s in the current room. To do this we want our normal `look` to show them, like this: 
+Next we want to be able to display the combat score of a given Character just by looking at them. 
 
-     >  look
-    You are in a combat arena.
-    You see: Tom (cs:45), Eve (cs:3), Conan (cs:78)
+     >  look Tom
+    Tom (combat score: 3)
+    This is a a great warrior.
 
-(where "cs" supposedly means combat score). 
+We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. 
+So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
-We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
+Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. The default implementation of `return appearance` is found in  `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L784)). If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
 
-Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. Next we will simply copy the default implementation of `return appearance` in there and add the tiny modification we want. You can find the default in `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L784)). Copy & paste it into your own custom class, like this: 
 ```python
     class Character(DefaultCharacter):
         """
@@ -265,31 +265,23 @@ Go back to your custom Character typeclass in `game/gamesrc/objects/character.py
             self.db.power = 1         
             self.db.combat_score = 1
     
-        def return_appearance(self):
-           # [...]
+        def return_appearance(self, looker):
+           """
+           The return from this method is what 
+           looker sees when looking at this object.
+           """
+           text = super(Character, self).return_appearance(looker):
+           first_line, rest = text.split("\n", 1) 
+           first_line + " (combat score: %s)" % self.db.combat_score)
+           return first_line + "\n" + rest
 ```
-The default `return_appearance` method displays the current room's `desc` attribute, then gathers all characters, objects and exits in the room and displays those as a list at the end. We want to keep all this, we just want to modify how the characters are displayed. 
+What we do is to simply let the default `return_appearance` do its thing (`super` will call
+the parent's version of the same method). We then split out the first line of this text,
+append our `combat_score` and put it back together again. 
 
-Find the lines:
-```python
-    for con in visible:
-        key = con.key
-        if con.destination:
-            exits.append(key)
-        elif con.has_player:
-             users.append("{c%s{n" % key)
-        else:
-            things.append(key)
-```
-The line
-```python
-     users.append("{c%s{n" % key) 
-```
-is what we want, it's responsible for showing character names (The `{c` and `{n` are just [ANSI color markers](Colours) to make the character names bright cyan). Change this line to
-```python
-     users.append("{c%s{n (cs:%s)" % (key, con.db.combat_score))
-```
-`@reload` the server and you should be able to see other characters with their latest combat scores displayed for all to see. 
+`@reload` the server and you should be able to look at other Characters and see their current combat scores.
+
+*Note: A potentially more useful way to do this would be to overload the entire `return_appearance` of the `Room`s of your mush and change how they list their contents; in that way one could see all combat scores of all present Characters at the same time as lookin at the room. We lave this as an exercise.*
 
 ## NPC system
 
