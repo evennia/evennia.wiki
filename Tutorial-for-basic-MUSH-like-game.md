@@ -281,7 +281,7 @@ append our `combat_score` and put it back together again.
 
 `@reload` the server and you should be able to look at other Characters and see their current combat scores.
 
-*Note: A potentially more useful way to do this would be to overload the entire `return_appearance` of the `Room`s of your mush and change how they list their contents; in that way one could see all combat scores of all present Characters at the same time as lookin at the room. We lave this as an exercise.*
+*Note: A potentially more useful way to do this would be to overload the entire `return_appearance` of the `Room`s of your mush and change how they list their contents; in that way one could see all combat scores of all present Characters at the same time as looking at the room. We leave this as an exercise.*
 
 ## NPC system
 
