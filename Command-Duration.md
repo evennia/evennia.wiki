@@ -70,7 +70,7 @@ The point to remember here is that the `delay()` call will not "pause" at that p
         def func(self):
             "This sets off the chain of delayed calls"
                
-            self.caller.msg("You shout '%s', waiting for an echo ..." % self.args            
+            self.caller.msg("You shout '%s', waiting for an echo ...") % self.args            
 
             # wait 2 seconds before first return
             utils.delay(2, callback=self.echo1)
