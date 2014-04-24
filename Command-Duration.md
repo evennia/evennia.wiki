@@ -28,7 +28,7 @@ Below is a simple command example for adding a duration for a command to finish.
              If we return a deferred from this the execution of the command
              handler process will not happen until the deferred has fired.
             """
-            self.caller.msg("You shout '%s' and wait for an echo ..." % self.args
+            self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
             # this waits non-blocking for 10 seconds
             utils.delay(10, callback=self.echo) # call echo after 10 seconds
     
