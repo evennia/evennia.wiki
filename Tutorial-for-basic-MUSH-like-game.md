@@ -271,9 +271,15 @@ Go back to your custom Character typeclass in `game/gamesrc/objects/character.py
             looker sees when looking at this object.
             """
             text = super(Character, self).return_appearance(looker)
-            first_line, rest = text.split("\n", 1)
-            first_line += " (combat score: %s)" % self.db.combat_score
-            return first_line + "\n" + rest
+            cscore = " (combat score: %s)" % self.db.combat_score
+            if "\n" in text:
+                # text is multi-line, add score after first line
+                first_line, rest = text.split("\n", 1)
+                text = first_line + cscore + "\n" + rest
+            else:
+                # text is only one line; add score to end
+                text += cscore
+            return text
 ```
 What we do is to simply let the default `return_appearance` do its thing (`super` will call
 the parent's version of the same method). We then split out the first line of this text,
