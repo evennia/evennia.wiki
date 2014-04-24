@@ -253,7 +253,7 @@ Next we want to be able to display the combat score of a given Character just by
 We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. 
 So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
-Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. The default implementation of `return appearance` is found in  `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L784)). If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
+Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. The default implementation of `return appearance` is found in  `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L823)). If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
 
 ```python
     class Character(DefaultCharacter):
@@ -266,14 +266,14 @@ Go back to your custom Character typeclass in `game/gamesrc/objects/character.py
             self.db.combat_score = 1
     
         def return_appearance(self, looker):
-           """
-           The return from this method is what 
-           looker sees when looking at this object.
-           """
-           text = super(Character, self).return_appearance(looker):
-           first_line, rest = text.split("\n", 1) 
-           first_line + " (combat score: %s)" % self.db.combat_score)
-           return first_line + "\n" + rest
+            """
+            The return from this method is what
+            looker sees when looking at this object.
+            """
+            text = super(Character, self).return_appearance(looker)
+            first_line, rest = text.split("\n", 1)
+            first_line += " (combat score: %s)" % self.db.combat_score
+            return first_line + "\n" + rest
 ```
 What we do is to simply let the default `return_appearance` do its thing (`super` will call
 the parent's version of the same method). We then split out the first line of this text,
