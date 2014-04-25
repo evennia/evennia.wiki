@@ -427,6 +427,8 @@ This command example shows off the use of more advanced parsing but otherwise it
 
 Add this to the default command set like before and you should be able to try it out. 
 
+_Note: If you wanted a player to use this command to change an on-object property like the NPC's name (the `key` property), you'd need to modify the command since "key" is not an Attribute (it is not retrievable via `npc.attributes.get` but directly via `npc.key`). We leave this as an optional exercise._
+
 ### Making the NPC do stuff - the +npc command
 
 Finally, we will make a command to order our NPC around. For now, we will limit this command to only be usable by those having the "edit" permission on the NPC. This can be changed if it's possible for anyone to use the NPC. 
