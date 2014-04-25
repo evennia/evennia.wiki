@@ -415,7 +415,8 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
                     output += "\n %s = %s" % (propname, propvalue)
                 caller.msg(output)
             elif self.propname not in allowed_propnames: 
-                caller.msg("You may only change %s." % ", ".join(allowed_propnames))
+                caller.msg("You may only change %s." % 
+                                  ", ".join(allowed_propnames))
             elif self.propval:
                 # assigning a new propvalue
                 npc.attributes.add(self.propname, self.propval) 
