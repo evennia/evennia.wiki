@@ -362,13 +362,12 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
         edit an existing NPC
     
         Usage: 
-          +editnpc <name>[/<property> [= value]]
+          +editnpc <name>[/<attribute> [= value]]
          
         Examples:
           +editnpc mynpc/power = 5
-          +editnpc mynpc/name = Conan
           +editnpc mynpc/power    - displays power value
-          +editnpc mynpc          - shows all editable properties and values
+          +editnpc mynpc          - shows all editable attributes and values
     
         This command edits an existing NPC. You must have permission to edit the NPC to use this.
         """
@@ -394,7 +393,7 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
         def func(self):
             "do the editing"
     
-            allowed_propnames = ("name", "power")
+            allowed_propnames = ("combat_score", "power")
      
             caller = self.caller
             if not self.args or not self.name:
