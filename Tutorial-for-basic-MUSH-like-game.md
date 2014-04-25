@@ -367,9 +367,11 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
         Examples:
           +editnpc mynpc/power = 5
           +editnpc mynpc/power    - displays power value
-          +editnpc mynpc          - shows all editable attributes and values
+          +editnpc mynpc          - shows all editable 
+                                    attributes and values
     
-        This command edits an existing NPC. You must have permission to edit the NPC to use this.
+        This command edits an existing NPC. You must have 
+        permission to edit the NPC to use this.
         """
         key = "+editnpc"
         aliases = ["+editNPC"]
@@ -417,11 +419,13 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
             elif self.propval:
                 # assigning a new propvalue
                 npc.attributes.add(self.propname, self.propval) 
-                caller.msg("Set %s's property '%s' to %s" % (npc.key, self.propname, self.propval))
+                caller.msg("Set %s's property '%s' to %s" %
+                             (npc.key, self.propname, self.propval))
             else:
                 # propname set, but not propval - show current value
-                caller.msg("%s has property %s = %s" % (npc.key, self.propname, 
-                                                        npc.attributes.get(propname, default="N/A"))
+                caller.msg("%s has property %s = %s" % 
+                                 (npc.key, self.propname, 
+                                  npc.attributes.get(propname, default="N/A"))
 ```
 This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
 
