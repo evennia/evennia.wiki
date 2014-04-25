@@ -493,4 +493,4 @@ From here on you could build a few more ChargenRooms and link that to a bigger g
 
 The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack´ could be made to target a specific player (or npc) and automatically compare the two's relevant attributes to determine a result.  
 
-To continue from here, see the [other tutorials](Tutorials) as well as the [Developer Central](Developer Central).
+To continue from here, you can take a look at the [Tutorial World][Tutorial World Introduction]. For more specific ideas, see the [other tutorials and hints](Tutorials) as well as the [Developer Central](Developer Central).
