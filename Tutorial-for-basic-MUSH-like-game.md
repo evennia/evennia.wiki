@@ -393,7 +393,7 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
         def func(self):
             "do the editing"
     
-            allowed_propnames = ("combat_score", "power")
+            allowed_propnames = ("power", "attribute1, attribute2")
      
             caller = self.caller
             if not self.args or not self.name:
