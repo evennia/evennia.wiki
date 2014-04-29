@@ -48,7 +48,7 @@ Here is a simple example of a rule module. This is what we assume about our simp
  - A skill `combat`, which determines how good they are at hitting things. Starts between 5 and 10.
  - Their Strength, `STR`, which determine how much damage they do. Starts between 1 and 10.
  - Their Health points, `HP`, which starts at 100.
-- When a Character reaches HP 0, they are presumed "defeated". Their HP is reset and they get a failure message (as a stand-in for death code).  
+- When a Character reaches `HP` 0, they are presumed "defeated". Their HP is reset and they get a failure message (as a stand-in for death code).  
 - Abilities are stored as simple Attributes on the Character.
 - "Rolls" are done by rolling a 100-sided die. If the result is below the `combat` value, it's a success and damage is rolled. Damage is rolled as a six-sided die + the value of `STR` (for this example we ignore weapons and assume `STR` is all that matters).
 - Every successful `attack` roll gives 1-3 experience points (`XP`). Every time the number of `XP` reaches `(level + 1) ** 2`, the Character levels up. When leveling up, the Character's `combat` value goes up by 2 points and `STR` by one (this is a stand-in for a real progression system). 
