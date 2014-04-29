@@ -45,13 +45,13 @@ There are also a slew of other things that fall under "Coded systems", including
 Here is a simple example of a rule module. This is what we assume about our simple example game:
 - Characters have only four numerical values:
  - Their `level`, which starts at 1.
- - A skill `combat`, which determines how good they are at hitting things. Starts between 1 and 10.
+ - A skill `combat`, which determines how good they are at hitting things. Starts between 5 and 10.
  - Their Strength, `STR`, which determine how much damage they do. Starts between 1 and 10.
  - Their Health points, `HP`, which starts at 100.
 - When a Character reaches HP 0, they are presumed "defeated". Their HP is reset and they get a failure message (as a stand-in for death code).  
 - Abilities are stored as simple Attributes on the Character.
 - "Rolls" are done by rolling a 100-sided die. If the result is below the `combat` value, it's a success and damage is rolled. Damage is rolled as a six-sided die + the value of `STR` (for this example we ignore weapons and assume `STR` is all that matters).
-- Every successful `attack` roll gives 1 experience point (`XP`). Every time the number of `XP` reaches `(level + 1) ** 2`, the Character levels up. When leveling up, the Character's `attack` value goes up by 2 points and `STR` by one (this is a stand-in for a real progression system). 
+- Every successful `attack` roll gives 1-3 experience points (`XP`). Every time the number of `XP` reaches `(level + 1) ** 2`, the Character levels up. When leveling up, the Character's `combat` value goes up by 2 points and `STR` by one (this is a stand-in for a real progression system). 
 
 ### Character
 
@@ -70,8 +70,9 @@ class Character(BaseCharacter):
         "Called only when first created"
         self.db.level = 1 
         self.db.HP = 100
+        self.db.XP = 0
         self.db.STR = randint(1, 10)
-        self.db.combat = randint(1, 10)
+        self.db.combat = randint(5, 10)
 ```
 
 ### Rule module
@@ -93,7 +94,7 @@ def check_defeat(character):
     "Checks if a character is 'defeated'."
     if character.db.HP <= 0:
        character.msg("You fall down, defeated!")
-       character.db.HP = 100
+       character.db.HP = 100   # reset
 
 def add_XP(character, amount):
     "Add XP to character, tracking level increases."
@@ -114,11 +115,12 @@ def skill_combat(*args):
     roll1, roll2 = roll_hit(), roll_hit()        
     failtext = "You are hit by %s for %i damage!"
     wintext = "You hit %s for %i damage!"
+    xp_gain = randint(1, 3)
     if char1.db.combat >= roll1 > roll2:
         # char 1 hits
         dmg = roll_dmg() + char1.db.STR
-        char1.msg(wintext % (char2, dmg))
-        add_XP(char1, 1)
+        char1.msg(wintext % (char2, dmg))        
+        add_XP(char1, xp_gain)
         char2.msg(failtext % (char1, dmg))
         char2.db.HP -= dmg
         check_defeat(char2) 
@@ -129,7 +131,7 @@ def skill_combat(*args):
         char1.db.HP -= dmg
         check_defeat(char1)
         char2.msg(wintext % (char1, dmg))       
-        add_XP(char2, 1) 
+        add_XP(char2, xp_gain) 
     else:
         # a draw
         drawtext = "Neither of you can find an opening."
