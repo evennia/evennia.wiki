@@ -1,5 +1,5 @@
 [](Describes how to change the connection screen you see when first logging on.)
-When you first connect to your game you are greeted by Evennia's default connection screen. It welcomes you, gives you the server version and tells you how to connect. 
+When you first connect to your game you are greeted by Evennia's default connection screen. 
 
     
     ==============================================================
@@ -16,15 +16,13 @@ When you first connect to your game you are greeted by Evennia's default connect
 
 Effective, but not very exciting. You will most likely want to change this to be more unique for your game. 
 
-You can customize the connection screen easily. 
-
 If you want to keep the default screen but just want to change the name from the default "Evennia": 
 
 1. Edit `game/settings.py` and add 
 
         `SERVERNAME = "YourGameName"`
 
-1. [Reload](Start Stop Reload) Evennia.
+1. [Reload](Start Stop Reload) the server.
 
 If you want the ability to change the entire connection screen: 
 
@@ -35,9 +33,9 @@ If you want the ability to change the entire connection screen:
 
 1. [Reload](Start Stop Reload) Evennia. Note that if you didn't change the module, nothing should have changed.
 
-Evennia will look into this module and locate all *globally defined strings* (only). These strings are used as the text in your connection screen and shown to the user at startup. If more than one such string/screen is defined in the module, a random screen will be picked from among those available.
+Evennia will look into this module and locate all *globally defined strings* in it. These strings are used as the text in your connection screen and are shown to the user at startup. If more than one such string/screen is defined in the module, a random screen will be picked from among those available.
 
-Evennia's default screen is imported as `DEFAULT_SCREEN` from `src.commands.connection_screen`. Remove the import at the top or redefine `DEFAULT_SCREEN` to get rid of the default. There is a commented-out example screen in the module that you can start from. You can define and import things as normal into the module, but remember that *all* global strings will be picked up and potentially used as a connection screen. 
+Evennia's default screen is imported as `DEFAULT_SCREEN` from `src.commands.connection_screen`. Remove the import at the top or redefine the `DEFAULT_SCREEN` variable to get rid of the default. There is a commented-out example screen in the module that you can start from. You can define and import things as normal into the module, but remember that *all* global strings will be picked up and potentially used as a connection screen. 
 
 ### Further configuration
 
