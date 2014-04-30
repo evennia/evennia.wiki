@@ -20,7 +20,7 @@ You can customize the connection screen easily.
 
 If you want to keep the default screen but just want to change the name from the default "Evennia": 
 
-1. If you want to use the default screen but just want to change the name, you can just change the name of the server. Edit `game/settings.py` and add `SERVERNAME = "YourGameName"`.
+1. Edit `game/settings.py` and add `SERVERNAME = "YourGameName"`.
 1. [Reload](Start Stop Reload) Evennia.
 
 If you want the ability to change the entire connection screen: 
