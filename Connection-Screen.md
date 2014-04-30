@@ -20,13 +20,19 @@ You can customize the connection screen easily.
 
 If you want to keep the default screen but just want to change the name from the default "Evennia": 
 
-1. Edit `game/settings.py` and add `SERVERNAME = "YourGameName"`.
+1. Edit `game/settings.py` and add 
+
+        `SERVERNAME = "YourGameName"`
+
 1. [Reload](Start Stop Reload) Evennia.
 
 If you want the ability to change the entire connection screen: 
 
 1. Find `game/gamesrc/conf/examples/connection_screens.py`. *Copy* this module *up* one level (to `game/gamesrc/conf/`).
-1. Change `game/settings.py` and add the line `CONNECTION_SCREEN_MODULE="game.gamesrc.conf.connection_screens"`. This will tell Evennia to use your newly copied module instead of the default.
+1. Next we need to tell Evennia to use your copied file instead of the default one. Edit `game/settings.py` and add the line  
+        
+        `CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"`
+
 1. [Reload](Start Stop Reload) Evennia. Note that if you didn't change the module, nothing should have changed.
 
 Evennia will look into this module and locate all *globally defined strings* (only). These strings are used as the text in your connection screen and shown to the user at startup. If more than one such string/screen is defined in the module, a random screen will be picked from among those available.
