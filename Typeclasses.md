@@ -29,15 +29,15 @@ All typeclassed entities share a few very useful properties and methods.
 
 - `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'. `name` is an alias that can also be used.
 - `date_created` - time stamp when this object was created.
-- `locks` - the [lockhandler](Locks) that manages access restrictsions. Use locks.add(), locks.get() etc.
+- `locks` - the [lockhandler](Locks) that manages access restrictions. Use locks.add(), locks.get() etc.
 - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
-- `is_typeclass(typeclass, exact=False)` - Checks if this object has a typeclass mathing the one given. If exact is False, it will accept parents matching as well.
+- `is_typeclass(typeclass, exact=False)` - Checks if this object has a typeclass matching the one given. If exact is False, it will accept parents matching as well.
 - `delete()` - Deletes the object
 - `swap_typeclass(new_typeclass, clean_attributes=False, no_default=True)` - this will swap the object to another typeclass. You may choose to clean out all attributes (this may be necessary if the new typeclass is very different from the old one). The `no_default` dictates what happens if the swap fails - if set it will revert back to the pre-swap typeclass, otherwise it will fall back to the default class as defined in your settings file.
  
 There are three further properties that warrant special mention: 
 - `db` (DataBase) - this is the interface to the [Attribute system](Attributes), allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
-- `ndb` (NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-peristent* data (i.e. data that will be lost on server restart).
+- `ndb` (NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-persistent* data (i.e. data that will be lost on server restart).
 - `typeclass` - this is a self-reference to the typeclass. You can always use it to make sure that the object you have is the typeclass and not the database object. 
 - `dbobj` - this is a reference to the *Database object* connected to this typeclass (reversely, `dbobj.typeclass` is a reference back to this very typeclass).
 
@@ -55,7 +55,7 @@ There are two types of hook methods that users may overload on typeclassed entit
 Typeclasses *mostly* behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
 - Create new instances of typeclasses using `ev.create_*` instead of just initializing the typeclass. So use `ev.create_object(MyTypeclass, ...)` to create a new object of the type `MyTypeclass`. Doing `obj = MyTypeclass()` will not work.
-- Evennia will look for and call especially named *hook methods* on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the resepective base modules in `game/gamesrc/`.
+- Evennia will look for and call especially named *hook methods* on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the respective base modules in `game/gamesrc/`.
 - Don't use the normal `__init__()` to set up your typeclass. It is used by Evennia to set up the mechanics of the Typeclass system. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
 - Don't re-implement the python special class methods `__setattr__()`,  `__getattribute__()` and `__delattr__()`. These are used extensively by the Typeclass system.
 - Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are *id*, *dbobj*, *db*, *ndb*, *objects*, *typeclass*, *attr*, *save* and *delete*.
