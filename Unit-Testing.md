@@ -17,23 +17,18 @@ A temporary database will be instantiated to manage the tests. If everything wor
 
 ## Writing new tests
 
-Evennia's test suite makes use of Django unit test system, which in turn relies on Python's *unittest* module. Evennia's test modules are always named `tests.py` and should be located in different sub folders of `src/` depending on which system they are testing. You can find an example of a testing module in `src/objects/tests.py`.
+Evennia's test suite makes use of Django unit test system, which in turn relies on Python's *unittest* module. 
 
-Inside the `tests.py` module you create classes inheriting from `django.test.TestCase` (later versions of Django will use `django.utils.unittest.TestCase` instead). A `TestCase` class is used to test a single aspect or component in various ways. Each test case contains one ore more *test methods* - these define the actual tests to run. You can name the test methods anything you want as long as  the name starts with "`test_`". Your `TestCase` class can also have a method !SetUp(). This is run before each test, setting up whatever preparations the test methods need. 
+The main evennia test package is located in `src/tests/` (there are some others in `src/objects/tests.py and commands/default/tests.py). In `src/tests/` are a multitude of files that test evennia subsystems. These are currently mostly empty templates; more tests will be added gradually. 
+
+A `unittest.TestCase` class is used to test a single aspect or component in various ways. Each test case contains one ore more *test methods* - these define the actual tests to run. You can name the test methods anything you want as long as  the name starts with "`test_`". Your `TestCase` class can also have a method `SetUp()`. This is run before each test, setting up and storing whatever preparations the test methods need. 
 
 To test the results, you use special methods of the `TestCase` class. Many of those start with "`assert`", such as `assertEqual` or `assertTrue`.
 
-Example of a `TestCase` class (inside a file `tests.py`):
+Example of a `TestCase` class:
     
 ```python
-    # testing a simple funcion
-    
-    try:
-       # this is an optimized version only available in later Django versions
-       from django.utils.unittest import TestCase
-    except ImportError:
-       # if the first fail, we use the old version
-       from django.test import TestCase
+    import unittest
     
     # the function we want to test
     from mypath import myfunc
@@ -76,3 +71,14 @@ Each command tested should have its own `TestCase` class. Inherit this class fro
 ## A note on adding new tests
 
 Having an extensive tests suite is very important for avoiding code degradation as Evennia is developed. Only a small fraction of the Evennia codebase is covered by test suites at this point. Writing new tests is not hard, it's more a matter of finding the time to do so. So adding new tests is really an area where everyone can contribute, also with only limited Python skills. 
+
+If you want to help, start by expanding the empty templates in `src/tests/`. Here are a rundown of the types of tests, in order of knowledge required: 
+
+1. `src/tests/test_utils_utils.py` - these are probably the easiest to write tests for since the utility functions are all pretty much stand-alone, with well-defined input and output. 
+1. `src/tests/test_utils_*` - are generally among the easier to write unittests for. Exception might be the `logger.py` module which is hard to test without a running twisted server.
+1. `src/tests/test_locks_*` - generally has pretty well-defined states to test. 
+1. `src/tests/test_commands_*` - is also relatively easy to test. An exception might be the cmdhandler which asynchronous and uses twisted deferreds. Also note that there already exists separate tests for the default commands. 
+1. `src/tests/test_comms_*` - the channel system requires you to create test channels and do operations on them.
+1. `src/tests/test_players_*` - tests concerning Player creation and deletion. Probably not too hard. 
+1. `src/tests/test_objects_*` - create test objects and change them around. To test things like locations and destinations you might need to make a small nested hierarchy of objects when testing (this can be done with the `SetUp()` method of the `TestCase` class in question). 
+1. `src/tests/test_server_*` - probably the most involved test cases, since some of these modules require setting up a server instance and session objects to test protocols.
