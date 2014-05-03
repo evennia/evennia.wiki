@@ -50,7 +50,7 @@ Example of a `TestCase` class:
            self.assertEqual(expected_return, actual_return)    
 ```
 
-The above example is very simplistic, but you should get the idea. Look at `src/objects/tests.py` for more realistic examples of tests. You might also want to read the [documentation for the unittest module](http://docs.python.org/library/unittest.html).
+The above example is very simplistic, but you should get the idea. Look at `src/tests/test_utils_utils.py` for an example of tests. You might also want to read the [documentation for the unittest module](http://docs.python.org/library/unittest.html).
 
 ## Testing in-game Commands
 
