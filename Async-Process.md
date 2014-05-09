@@ -94,7 +94,7 @@ The Process Pool makes several additional options available to `run_async`. The 
 
 In addition to feeding a single callable to `run_async`, the first argument may also be a source string. This is a piece of python source code that will be executed in a subprocess via `ProcPool`. Any extra keyword arguments to `run_async` that are not one of the reserved ones will be used to specify what will be available in the execution environment.
 
-There is one special variable used in the remove execution: `_return`. This is a function, and all data fed to `_return` will be returned from the execution environment and appear as input to your `at_return` callback (if it is defined). You can call `_return` multiple times in your code - the return value will then be a list. 
+There is one special variable used in the remote execution: `_return`. This is a function, and all data fed to `_return` will be returned from the execution environment and appear as input to your `at_return` callback (if it is defined). You can call `_return` multiple times in your code - the return value will then be a list. 
 
 Example:
 
