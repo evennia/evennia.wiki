@@ -17,11 +17,11 @@ Consider this piece of code:
 
 When run, this will print `"before call ..."`, after which the `long_running_function` gets to work for however long time. Only once that is done, the system prints `"after call ..."`. Easy and logical to follow. Most of Evennia work in this way. Most of the time we want to make sure that commands get executed in strict order after when they where entered. 
 
-The main problem is that Evennia is a multi-user server. It swiftly switches between dealing with player input in the order it is sent to it. So if one user, say, run a command containing that `long_running_function`, *all* other players are effectively forced to wait until it finishes ... hardly an ideal solution.
+The main problem is that Evennia is a multi-user server. It swiftly switches between dealing with player input in the order it is sent to it. So if one user, say, runs a command containing that `long_running_function`, *all* other players are effectively forced to wait until it finishes ... hardly an ideal solution.
 
 Now, it should be said that on a modern computer system this is rarely an issue. Very few commands run so long that other users notice it. And as mentioned, most of the time you *want* to enforce all commands to occur in strict sequence. 
 
-When delays do become noticeable and you don't care which order the command actually completes, you can run it *asynchronously*. This makes use of the `run_async()` function in `src/utils/utils.py`.
+When delays do become noticeable and you don't care in which order the command actually completes, you can run it *asynchronously*. This makes use of the `run_async()` function in `src/utils/utils.py`.
 
 ```python
     from ev import utils
@@ -30,7 +30,7 @@ When delays do become noticeable and you don't care which order the command actu
     print "after call ..."
 ```
 
-Now, when running this you will find that the program will not wait around for `long_running_function` to finish. Infact you will see `"before call ..."` and `"after call ..."` printed out right away. The long-running function will run in the background and you (and other users) can go on as normal.  
+Now, when running this you will find that the program will not wait around for `long_running_function` to finish. In fact you will see `"before call ..."` and `"after call ..."` printed out right away. The long-running function will run in the background and you (and other users) can go on as normal.  
 
 ## Customizing asynchronous operation
 
@@ -145,7 +145,7 @@ This will delay the execution of the callback for 10 seconds. This function is e
 
 Note that the `run_async` will try to launch a separate thread behind the scenes. Some databases, notably our default database SQLite3, does *not* allow concurrent read/writes. So if you do a lot of database access (like saving to an Attribute) in your function, your code might actually run *slower* using this functionality if you are not careful. Extensive real-world testing is your friend here.  
 
-Overall, be careful with choosing when to use asynchronous calls. It is mainly useful for large administration operations that has no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to potentially invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
+Overall, be careful with choosing when to use asynchronous calls. It is mainly useful for large administration operations that have no direct influence on the game world (imports and backup operations come to mind). Since there is no telling exactly when an asynchronous call actually ends, using them for in-game commands is to potentially invite confusion and inconsistencies (and very hard-to-reproduce bugs). 
 
 The very first synchronous example above is not *really* correct in the case of Twisted, which is inherently an asynchronous server. Notably you might find that you will *not* see the first `before call ...` text being printed out right away. Instead all texts could end up being delayed until after the long-running process finishes. So all commands will retain their relative order as expected, but they may appear with delays or in groups. 
 
