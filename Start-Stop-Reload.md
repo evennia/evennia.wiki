@@ -57,3 +57,33 @@ From command line you do
      python.py evennia.py stop
 
 You will see messages of both Server and Portal closing down. All players will see the shutdown message and then be disconnected. 
+
+## Advanced handling of Evennia processes
+
+If you should need to manually manage Evennia's processors (or view them in a task manager program such as Linux' `top` or the more advanced `htop`), you will find the following processes to be related to Evennia:
+
+* 2 x `runner.py` - These are two processes started by the `evennia.py` launcher. The `runner.py` watches the Server and Portal processes respectively and makes sure to auto-restart one or both of them whenever they shut down. The arguments visible to this process will be different depending on what arguments you start Evennia with (interactive/daemon mode etc). 
+* 2 x `twistd ... server.py` - One of these processes manages Evennia's Server component, the main game. The second process (with the same name but different process id) handle's Evennia's internal web server. You can look at `game/server.pid` to determine which is the main process of the two.  
+* 2 x `twistd ... portal.py` - One of these processes maintains the Portal component and all external-facing protocols. The second process (with the same name but a different process id) handles the AMP client that communicates data between the Portal and the Server. You can look at `game/portal.pid` to determine which is the main process of two. 
+
+### Syntax errors during live development 
+
+During development, you will usually modify code and then reloading the server to see your changes. This is done by Evennia re-importing your custom modules from disk. Usually bugs in a module will just have you see a traceback in the game or in the log or on the command line. For some really serious syntax errors though, your module might not even be recognized as valid Python and Evennia may fail to restart correctly. 
+
+From inside the game you see an image of the Server restarting followed by an ever growing list of "...". If you see this, it means the Portal is still running (you are still connected to the game) but the Server-component of Evennia failed to restart (that is, it is in a shut-down state). Look at the log/command line to see what the problem is. 
+
+Fix your bug then run 
+
+    python evennia.py -i start
+
+Assuming the bug was fixed, this will start the Server manually (while not restarting the Portal). In-game you should get a message that the Server has successfully restarted. 
+
+### Recovering from critical shutdowns
+
+If your server died unexpectedly it may not have had time to clean up after itself correctly. This can happen if you shut down your computer with Evennia running or force-killing the process (such as with `killall -9 twistd` under Linux). What then happens is that two small files that should have been deleted remain behind. These are `game/server.pid` and `game/portal.pid`. 
+
+You notice this by Evennia telling you that the Server/Portal is "already running" despite it clearly does not. Try to stop it manually: 
+
+    python evennia.py stop
+
+If there is a problem Evennia will tell you it cannot signal the system to close and that the pid files are stale. Fixing this is simple - just delete `game/portal.pid` and `game/server.pid` and start the server anew. 
