@@ -334,7 +334,7 @@ class CmdCreateNPC(Command):
                                locks="edit:id(%i) and perm(Builders)" % caller.id)
         # announce 
         message = "%s created the NPC '%s'."
-        caller.msg(message % (You, name)) 
+        caller.msg(message % (caller.key, name)) 
         caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
 ```
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone *not* having the `nonpcs` "[permission](Locks#Permissions)" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
