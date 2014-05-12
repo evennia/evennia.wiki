@@ -131,10 +131,10 @@ git checkout master
 Pull the latest changes from upstream:
 
 ```
-git pull upstream
+git pull upstream master
 ```
 
-This should update your master branch to the latest Evennia version. Now we go back to our own work-branch and _merge_ the updated master into our branch.
+This should sync your local master branch with upstream Evennia's master branch (where our development happens). Now we go back to our own work-branch and _merge_ the updated master into our branch.
 
 ```
 git checkout mygame
