@@ -14,7 +14,8 @@ Since it's not recommended to edit files in `src/` directly, we need to devise a
      
 ```python
 ROOT_URLCONF = "game.gamesrc.web.urls"
-TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE))
+TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE),
+                 os.path.join(GAME_DIR, "gamesrc", "web", "templates"))
 MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media")
 ```
 
