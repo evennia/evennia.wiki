@@ -19,7 +19,7 @@ TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TE
 MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media")
 ```
 
-1. Reload the server (you want to also restart the Portal at this point to make sure it picks up the new web location).
+1. [Reload](Start Stop Reload) the server (you want to also restart the Portal at this point to make sure it picks up the new web location).
 
 You should now have a separate website you can edit as you like. Be aware that updates we do to `src/web` will not transfer automatically to your copy, so you'll need to apply updates manually.
 
