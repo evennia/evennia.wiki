@@ -133,8 +133,11 @@ This function takes a number of seconds as input and converts it to a nice text 
 
 ### text conversion()
 
-Evennia supplies two utility functions for converting text to the correct encodings. `to_str()` and `to_unicode()`. The difference from Python's in-built `str()` and `unicode()` operators are that the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to never raise a traceback but instead echo errors through logging. See TextEncodings for more info. 
+Evennia supplies two utility functions for converting text to the correct encodings. `to_str()` and `to_unicode()`. The difference from Python's in-built `str()` and `unicode()` operators are that the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to never raise a traceback but instead echo errors through logging. See [here](Text Encodings) for more info. 
 
 ### Making ascii tables
 
-The third-party [PrettyTable](https://code.google.com/p/prettytable/) module is included in Evennia. It can be found in `src/utils/prettytable/`. Evennia's version has some local modifications to handle [ANSI colour codes](Colours). See prettytable's homepage above for instructions on how to use prettytable.
+The EvTable class (`src/utils/evtable.py`) can be used to create correctly formatted text tables. 
+There is also EvForm (`src/utils/evform.py`). This reads a fixed-format text template from a file in order to create any level of sophisticated ascii layout. Both evtable and evform have lots of options and inputs so see the header of each module for help.
+
+The third-party [PrettyTable](https://code.google.com/p/prettytable/) module is also included in Evennia. PrettyTable is considered deprecated in favor of EvTable since the former cannot handle ANSI colour as well. PrettyTable can be found in `src/utils/prettytable/`. See its homepage above for instructions.
