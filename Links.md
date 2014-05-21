@@ -71,3 +71,4 @@ This is a list of resources that may be useful for Evennia users and developers.
  - [Tutorial](http://docs.python.org/tut/tut.html)
  - [Library Reference](http://docs.python.org/lib/lib.html)
  - [Language Reference](http://docs.python.org/ref/ref.html)
+ - [Python tips and tricks](http://www.siafoo.net/article/52)
