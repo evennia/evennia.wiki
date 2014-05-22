@@ -3,9 +3,25 @@ This page serves as a changelog of the various bigger updates of Evennia over ti
 
 <wiki:toc max_depth="1" />
 
-# Status as of January 2014
+# Status as of May 2014
 
-All clones have merged. We are in the process of cleaning up and fixing bugs after the latest feature merges.
+We are in a stretch of fixing bugs and optimizing. There is work ongoing of limiting the memory footprint of Evennia, this has not yet merged with master.
+
+# ANSIString/Evtable/Evform push of Feb-April 2014
+
+This saw a series of work by contributor Kelketek on implementing a subclass of strings that can handle ANSI markers in a transparent way. Once this merged, the EvTable and EvForm modules became more generally useful and is now slowly replacing the old third-party PrettyTable (although prettytable will likely remain as a backup). 
+
+# Github move in January 2014
+
+*Text copied from original mailing list announcement from Jan 26. See also [The Devblog post](http://evennia.blogspot.se/2014/02/moving-from-google-code-to-github.html) for a detailed account of the move. 
+
+As of today, Evennia's code, documentation and issue handling has officially moved over to GitHub, to http://github/evennia/evennia. 
+
+All links and feeds on the main evennia.com page has been changed to point to the new location. Mailing list and blog are not affected but the Commit mailing list is currently not working, if you are finding the Commit mailing list indispensable, reply here if I should put work into coercing github to send to it. 
+
+Practically, this means that Google Code's mercurial repository and wiki will no longer be updated. So to get updates you need to use the new github host. See our new GettingStarted page for updated info on how to get Evennia. 
+
+There were some cleanup of the Mercurial repository to make it convert cleanly over to GIT. So using conversion tools on your own repos may be a painful experience. If you followed guidelines and only made your local changes in game/gamesrc, the fastest and cleanest way for you to get going is to do make a new fresh clone of Evennia from github (or even better, fork it on Github), then just manually copy & paste your gamesrc changes (as well as game/settings.py and the database file game/evennia.db3 if you use SQLite3). Things should work normally from there. See our new Version Control wiki page for more info on using GIT and contributing to Evennia.
 
 # Devel-clone as of October 2013
 
