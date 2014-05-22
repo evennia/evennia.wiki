@@ -23,6 +23,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 ### Administrating the running game
 
 - [Banning](Banning) and deleting users
+- [Profiling](Profiling) performance of a running game
 
 ### Working with Evennia
 
