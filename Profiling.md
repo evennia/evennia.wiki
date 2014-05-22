@@ -34,15 +34,19 @@ Once the server have shut down you will find a new file `game/server.prof` that 
 
 ## Analyzing the profile
 
-The `server.prof` file is a binary file. There are many ways to analyze and display its contents. A common one is to use the [Runsnake](http://www.vrplumber.com/programming/runsnakerun/) visualizer to see the processor usage of different processes in a graphical form. For more detailed listing of usage time, you can use [KCachegrind](http://kcachegrind.sourceforge.net/html/Home.html) along with the wrapper script `pyprof2calltree`. The latter you can install with `pip`, the former you need to install via your normal package management (Linux).
+The `server.prof` file is a binary file. There are many ways to analyze and display its contents, all of which has only been tested in Linux (If you are a Windows/Mac user, let us know what works). 
 
-How to analyze and interpret profiling data is not a trivial issue and depends on what you are aiming for. Ask on the mailing list if you need help and be ready to be able to supply your `server.prof` file for comparison, along with the exact conditions under which it was obtained. 
+We recommend the [Runsnake](http://www.vrplumber.com/programming/runsnakerun/) visualizer to see the processor usage of different processes in a graphical form. For more detailed listing of usage time, you can use [KCachegrind](http://kcachegrind.sourceforge.net/html/Home.html). To make KCachegrind work with Python profiles you also need the wrapper script [pyprof2calltree](https://pypi.python.org/pypi/pyprof2calltree/). You can get pyprof2calltree via `pip` whereas KCacheGrind is something you need to get via your package manager or their homepage.
+
+How to analyze and interpret profiling data is not a trivial issue and depends on what you profiling for. Ask on the mailing list if you need help and be ready to be able to supply your `server.prof` file for comparison, along with the exact conditions under which it was obtained. 
 
 ## The dummyrunner
 
-Evennia comes with a way to have simulated players ("bots" or "dummies") log into your game. This called the *Dummyrunner* system and sits in `src/utils/dummyrunner/.
+It is difficult to test "actual" game performance without having players in your game. Evennia comes with a way to have simulated players ("bots" or "dummies") log into your game. This called the *Dummyrunner* system and sits in `src/utils/dummyrunner/`.
 
-The dummyrunner is a separate program that spawns a number of fake players and have them log into the game on whichever port you define. Once logged in, they will start to randomly perform various tasks. Just what "profile" of player you want to emulate is defined in `src/utils/dummyrunner/dummyrunner_actions.py`. There are a range of them, comment out the one desired. See the header of `dummyrunner_actions.py` for information. You can make your own custom `dummyrunner_actions" by defining `settings.DUMMYRUNNER_ACTIONS_MODULE` to point to your own module. 
+The dummyrunner is a separate program that spawns a number of fake players and has them log into the game on whichever port you define. Once logged in, they will start to randomly perform various actions. Just what "profile" of player you want to emulate is defined in `src/utils/dummyrunner/dummyrunner_actions.py`. There are a range of them, comment out the one desired. See the header of `dummyrunner_actions.py` for information. You can make your own custom `dummyrunner_actions" module by defining `settings.DUMMYRUNNER_ACTIONS_MODULE` to point to your own module. 
+
+Here is how to use the dummyrunner: 
 
 1. Make sure you are not running on a production system. There will be a lot of spammy new objects created in the database. Use an empty- or testing database.
 1. Make sure all players have `Builders` permission by default by adding `PERMISSION_PLAYER_DEFAULT = "Builders"` to your `game/settings.py` file. 
