@@ -44,7 +44,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Running and writing unit tests for Evennia](Unit Testing)
 - [Running processes asynchronously](Async Process)
 - [Expanding Evennia with new database models](New Models)
-- [Profiling](Profiling performance of a running game)
+- [Profiling performance of a running game](Profiling) 
 
 ### Developer brainstorms and whitepages
 
