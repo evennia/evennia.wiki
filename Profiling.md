@@ -1,4 +1,6 @@
-When developing a game it may be relevant to profile its performance. Evennia offers several ways to test your server. 
+*This is considered an advanced topic mainly of interest to server developers.*
+
+Evennia offers several ways to test the performance of the server. 
 
 ## Simple timer tests
 
@@ -54,6 +56,8 @@ Here is how to use the dummyrunner:
 1. Run `python dummyrunner.py 20` to start a game with 20 players.
 1. Use `Ctrl-C` (on Linux) to kill the dummyrunner when finished using it. 
 
-Each dummy player will log in to the game and immediately build a new room to which it teleports. This allows us to keep the default login location (*Limbo* by default) uncluttered. It also means that if you try to connect many dummy players at the same time you *will* notice a slowdown as all players are created and log in at exactly the same time. This is usually not really representative of real usage. 
+Each dummy player will create a new account and log in. Each player will then immediately build a new room to which it teleports. From there on their actions become more random as defined by the dummyrunner_actions module. This connection sequence allows us to keep the default login location (*Limbo* by default) uncluttered. But it also means that if you try to connect more than a hundred dummy players you *will* probably notice a slowdown as all players are created and log in *at exactly the same time*. This is usually not really representative of real-world usage.
+
+As a benchmark, vanilla Evennia has been tested with up to 1000 "normal-usage" dummy players. After the inevitable initial slowdown (while all those players connect), the game is usually fully playable. Remember that most MUD games will realistically never see more than 20-50 online players at the same time, so take this into account for your testing. 
 
 Generally, the dummyrunner system makes for a decent test of general performance; but it is of course hard to actually mimic actual user behavior. For this actual real-game testing is required. 
