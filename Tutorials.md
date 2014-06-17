@@ -25,7 +25,7 @@ Other basic tutorials:
 
 ### Specific Implementation ideas
 
-These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who knows to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
+These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who know to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
 
 - [Different message when trying a non-existent exit](Default Exit Errors)
 - [Tutorial: Rooms with Weather](Weather Tutorial)
