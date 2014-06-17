@@ -9,7 +9,7 @@ The Server and Portal are glued together via an AMP (Asynchronous Messaging Prot
 
 ## Portal and Server Sessions
 
-*note: This is not really necessary to understand if you are new to Evennia.*
+Main article: [Sessions](Sessions).
 
 New Player connections are listened for and handled by the Portal using the [protocols](Session Protocols) it understands (such as telnet, ssh, webclient etc). When a new connection is established, a *Portal Session* is created on the Portal side. This session object looks different depending on which protocol is used to connect, but all still have a minimum set of attributes that are generic to all sessions. 
 
