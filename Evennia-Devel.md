@@ -3,6 +3,30 @@ This page serves as a changelog of the various bigger updates of Evennia over ti
 
 <wiki:toc max_depth="1" />
 
+# Memory optimizations of June 2014
+
+*Text from original announcement*. See also the [Devblog post](http://evennia.blogspot.com/2014/06/bringing-back-python-memory.html)
+
+To understand what was done, here is a little background. Python keeps tracks of all objects (from variables to classes and everything in between) via a memory reference. When other objects reference that object it tracks that too. Some objects don't need to be in memory (because noone can access them any more), so Python's garbage collector goes through them and cleans such objects up so memory can be used for other things. The garbage collector will not do so however if some other object (which will not be garbage-collected) still has a reference to the object. This is what you want - you don't want existing objects to stop working because an object they rely on is suddenly not there.
+
+Evennia uses something called the idmapper. This is a cache mechanism that allows objects to only be loaded from database once and be reused when later accessed. The speedup achieved from this is significant, but it is also a critical part of the typeclass system - if the memory representation changed all the time we could not store things like non-persistent attributes and would have to re-initialize all cmdhandlers, attributehandlers, lockhandlers and what have you every time you accessed an object.
+
+The tradeoff of speed and utility is memory usage. Since the idmapper keeps those references, memory usage of Evennia could rise rapidly with an increasing number of objects.
+
+Whereas some objects (with temporary attributes) should indeed not be garbage collected, in a working game there is likely to be objects without such volatile data that are not used some of the time - simply because players or the game don't go there for the moment. For such objects it may be okay to re-load them on demand rather than keep them in memory when not needed.
+
+When looking into this I found that simply flushing the idmapper did not clean up all objects from memory. The reason for this has to do with Evennia holding other references.
+
+
+So I went through a rather prolonged spree of cleanups where I gradually (and carefully) cleaned up Evennia's object referencing to a point where the only external reference to most objects were the idmapper cache reference. Removing that will now make the object possible to garbage-collect.
+
+This is how the reference map used to look for an ObjectDB object before. Note the several references into the ObjectDB and the cyclic references for all handlers.
+This is how the reference map looks now. The __instance__ cache is the idmapper reference. There are also no more cyclic references for handlers (the diplay don't even pick up on them for this depth of display). Just removing that single link will now garbage-collect ObjectDB and its typeclass (ignore the g reference, that is just the variable holding the object ipython). We also see that the dbobj.typeclass <-> typeclass.dbobj references keep each other alive and when one goes the other one does too.
+
+What will generally not be cleaned currently are objects with cmdsets on them. This is a forest of references that I might look into straightening at some point, but many such objects, like Characters and Players, should never be garbage collected anyway. Assigning a non-persistent Attribute via the ndb handler will make sure this object will not be cleaned out.
+
+There are two ways to flush the idmapper cache in the latest push: manually or automatically. Manually it can be done via @server/flushmem. There is now a new global Script that will check the memory usage every 5 minutes and flush the cache if it exceeds a given value. The flush limit for this is defined by settings.IDMAPPER_CACHE_MAXSIZE. The value you need to set for this depends very much on the size of your game and the kind of usage you expect (notably how many players and how often objects need to be in memory). src/settings_defaul.py has a table listing the suggested size for holding various numbers of objects in cache. You probably won't need to mess with this until you run a production server.
+
 # Status as of May 2014
 
 We are in a stretch of fixing bugs and optimizing. There is work ongoing of limiting the memory footprint of Evennia, this has not yet merged with master.
