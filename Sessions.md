@@ -1,7 +1,5 @@
 [](Summarizes the use of Sessions.)
 
-## (Client-) Sessions
-
 An Evennia *Session* represents one single connection a person establishes to the server. It is possible for a person to connect multiple times, for example using different clients in multiple windows. Each such connection is represented by a Session object. 
 
 A Session object has its own [cmdset](Command Sets), usually the "Unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in Evennia lingo) read initial help and to log into the game with an existing account. 
