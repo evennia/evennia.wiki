@@ -5,7 +5,7 @@ This page serves as a changelog of the various bigger updates of Evennia over ti
 
 # Memory optimizations of June 2014
 
-*Text from original announcement*. See also the [Devblog post](http://evennia.blogspot.com/2014/06/bringing-back-python-memory.html)
+*Text from original announcement*. See also the [Devblog post](http://evennia.blogspot.com/2014/06/bringing-back-python-memory.html).
 
 To understand what was done, here is a little background. Python keeps tracks of all objects (from variables to classes and everything in between) via a memory reference. When other objects reference that object it tracks that too. Some objects don't need to be in memory (because noone can access them any more), so Python's garbage collector goes through them and cleans such objects up so memory can be used for other things. The garbage collector will not do so however if some other object (which will not be garbage-collected) still has a reference to the object. This is what you want - you don't want existing objects to stop working because an object they rely on is suddenly not there.
 
