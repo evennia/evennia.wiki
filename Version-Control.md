@@ -96,6 +96,22 @@ git add <filename>
 
 You can check the current status of version control with `git status`. This will show if you have any modified, added or otherwise changed files. Some files, like database files, logs and temporary PID files are usually *not* tracked in version control. These should have a question mark in front of them. 
 
+### Controlling tracking
+
+In order to not track system settings so that you and/or your team can pull without worries of directory structure it is recommended to append your `.gitignore` file located in the root directory `evennia`.
+
+Open `.gitignore`, which is a hidden file (note the period at the beginning of the file name). At the end of the file add the following:
+
+```
+# Custom
+settings.py
+*.log
+*.log.old
+src
+```
+
+Now you can pull and install without having to edit the files for system-specific data.
+
 ### Committing your Code
 
 > Committing means storing the current snapshot of your code within git. This creates a "save point" or "history" of your development process. You can later jump back and forth in your history, for example to figure out just when a bug was introduced or see what results the code used to produce compared to now. 
