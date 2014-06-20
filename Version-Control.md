@@ -110,7 +110,7 @@ settings.py
 src
 ```
 
-Now you can pull and install without having to edit the files for system-specific data.
+Now you can pull and install without having to edit the files for system-specific data. If `settings.py` does need to be modified, simply share with your team what needs to be edited. The reason for ignoring it is because different servers may need different settings, especially if you are working in a team and have a remote server to worry about.
 
 ### Committing your Code
 
