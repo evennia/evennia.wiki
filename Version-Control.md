@@ -100,7 +100,7 @@ You can check the current status of version control with `git status`. This will
 
 In order to not track system settings so that you and/or your team can pull without worries of directory structure it is recommended to append your `.gitignore` file located in the root directory `evennia`.
 
-Open `.gitignore`, which is a hidden file (note the period at the beginning of the file name). At the end of the file add the following:
+Be sure that you are NOT in the branch `master` when appending this file or updates will not download due to the folder `src` being ignored. Open `.gitignore`, which is a hidden file (note the period at the beginning of the file name). At the end of the file add the following:
 
 ```
 # Custom
