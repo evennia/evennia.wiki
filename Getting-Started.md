@@ -93,7 +93,7 @@ All interaction is done from a terminal window. You might need to get the [Xcode
 
 **Windows** users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/).
 
-*Note: Currently (March 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment best off using a virtual environment or installing the individual packages separately from their homepages rather than using ActivePython.*
+*Note: Currently (June 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment best off using a virtual environment or installing the individual packages separately from their homepages rather than using ActivePython.*
 
 Windows users may want to install [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `easy_install`/`pip` above.  This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
