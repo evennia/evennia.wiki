@@ -36,3 +36,21 @@ The default web application is in `src/web/`. We can see that there is a `static
 Since our `static_overrides` folder is treated like a `static` folder, we only have to worry about the back end of that path: `evennia_general/images/evennia_logo.png`.
 
 So, to change the logo, we need to create the folder path `evennia_general/images/` in `static_overrides` and place a file named `evennia_logo.png` in it. The final path for this file would be: `game/gamesrc/web/static_overrides/evennia_general/images/evennia_logo.png`.
+
+To get this file pulled in, change to the `game` directory and run:
+
+`python evennia.py reload`
+
+This will reload the configuration and bring in the new file. For the Django saavy, you could also run:
+
+`python manage.py collectstatic`
+
+...to make sure only to copy the new static files, and not reload the website configuration.
+
+## Changing the Front Page's Text
+
+The default front page for Evennia contains information about the Evennia project. You'll probably want to replace this information with information about your own project. Changing a template is done very similarly to how you change a file, like in the logo section above.
+
+Like static files, Django looks through a series of template folders to find the file it wants. The difference is that Django does not copy all of the template files into one place, it just searches through the template folders until it finds a template that matches what it's looking for. This means that when you edit a template, the changes are instant. You don't have to reload the server or run any extra commands to see these changes.
+
+To replace the index page's text, we'll need to find the template for it. We'll go into more detail about how to determine which template is used for rendering a page when we create our own page later. For now, you should know that the template is stored in `src/web/templates/evennia_general/index.html`.
