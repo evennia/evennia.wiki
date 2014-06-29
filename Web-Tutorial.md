@@ -55,5 +55,15 @@ Like static files, Django looks through a series of template folders to find the
 
 To replace the index page's text, we'll need to find the template for it. We'll go into more detail about how to determine which template is used for rendering a page when we create our own page later. For now, you should know that the template is stored in `src/web/templates/evennia_general/index.html`.
 
-To replace this template file, you will want to find the `game/gamesrc/web/template_overrides/` directory. Much like with replacing the logo, you'll want the final file to be: `game/gamesrc/web/template_overrides/evennia_general/index.html`. **HINT**: It's usually easier to just copy the template over, and edit it in place. You'll find the text for the index page in that file waiting to be edited with all the proper markup and tags around it.
+To replace this template file, you will want to find the `game/gamesrc/web/templates/` directory. Much like with replacing the logo, you'll want the final file to be: `game/gamesrc/web/templates/evennia_general/index.html`. **HINT**: It's usually easier to just copy the template over, and edit it in place. You'll find the text for the index page in that file waiting to be edited with all the proper markup and tags around it.
+
+## Creating Your Own Web App and Pages
+
+Let's say you want to do something a little more complicated. You want to create a page that displays the stats of a character. For this, and all other pages we want to make specific to our game, we'll need to create our own Django app. To do this, we'll create a folder with several sub-files in the `game/gamesrc/web` folder. To generate the basic files we need, go into the `game` directory. We'll call our app `character`, since it will be dealing with character information.
+
+    python manage.py startapp character
+
+This will create a directory named `character` with the required basic files. Move this directory into `game.gamesrc.web`. We'll be leaving several of these files blank, as their use is outside the scope of this tutorial.
+
+The first thing we need to do is create a view. A view is a function that generates the web page that a visitor wants to see. Here's the view we'll make:
 
