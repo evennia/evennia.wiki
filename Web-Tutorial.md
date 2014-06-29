@@ -54,3 +54,6 @@ The default front page for Evennia contains information about the Evennia projec
 Like static files, Django looks through a series of template folders to find the file it wants. The difference is that Django does not copy all of the template files into one place, it just searches through the template folders until it finds a template that matches what it's looking for. This means that when you edit a template, the changes are instant. You don't have to reload the server or run any extra commands to see these changes.
 
 To replace the index page's text, we'll need to find the template for it. We'll go into more detail about how to determine which template is used for rendering a page when we create our own page later. For now, you should know that the template is stored in `src/web/templates/evennia_general/index.html`.
+
+To replace this template file, you will want to find the `game/gamesrc/web/template_overrides/` directory. Much like with replacing the logo, you'll want the final file to be: `game/gamesrc/web/template_overrides/evennia_general/index.html`. **HINT**: It's usually easier to just copy the template over, and edit it in place. You'll find the text for the index page in that file waiting to be edited with all the proper markup and tags around it.
+
