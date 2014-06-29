@@ -7,16 +7,7 @@ The Evennia website is a Django application that ties in with the MUD database. 
 
 You can access the website during development by going to `http://localhost:8000`. 
 
-Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. To do this:
-
-1. Copy the `urls.py` from `game/gamesrc/web/examples/` to `game/gamesrc/web/`.
-1. Add the following line to your `game/settings.py` file:
-
-```ROOT_URLCONF = 'game.gamesrc.web.urls'```
-
-From here, you now have a configuration where you can begin adding your own pages to the web site, or edit the templates.
-
-For a more full tutorial on how to do this, see [Creating Your Own Web Page](Web Tutorial).
+For a more full tutorial on how to customize the website, see [Creating Your Own Web Page](Web Tutorial).
 
 ## Web client
 
