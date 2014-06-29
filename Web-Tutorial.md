@@ -65,5 +65,117 @@ Let's say you want to do something a little more complicated. You want to create
 
 This will create a directory named `character` with the required basic files. Move this directory into `game.gamesrc.web`. We'll be leaving several of these files blank, as their use is outside the scope of this tutorial.
 
-The first thing we need to do is create a view. A view is a function that generates the web page that a visitor wants to see. Here's the view we'll make:
+In order for Django to find our new web app, we'll need to add it to the `INSTALLED_APPS` setting. Evennia's default installed apps are already set, so in `game/settings.py`, we'll just extend them:
 
+```python
+INSTALLED_APPS += ('game.gamesrc.web.character',)
+```
+
+**Note**: That comma is important. It makes sure that Python interprets the addition as a tuple instead of a string.
+
+The first thing we need to do is create a view and a URL pattern to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern both lets Django know what URL should trigger the view and provides some context. Here's the `views.py` we'll make:
+
+```python
+from django.http import Http404
+from django.shortcuts import render
+from django.conf import settings
+
+from src.utils.search import object_search
+from src.utils.utils import inherits_from
+
+def sheet(request, object_id):
+    object_id = '#' + object_id
+    try:
+        character = object_search(object_id)[0]
+    except IndexError:
+        raise Http404("I couldn't find a character with that ID.")
+    if not inherits_from(character, settings.BASE_CHARACTER_TYPECLASS):
+        raise Http404("I couldn't find a character with that ID. "
+                      "Found something else instead.")
+    return render(request, 'character/sheet.html', {'character': character})
+```
+
+...And here's the `urls.py` (**Note**: you may have to create this file if a blank one wasn't generated for you):
+
+```python
+from django.conf.urls import url
+from game.gamesrc.web.character.views import sheet
+
+urlpatterns = [
+    url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
+```
+
+First, let's look at `urls.py`. This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*, which are outside of the scope of this tutorial. However, briefly, regular expressions are a mini-language for specifying patterns that strings may be matched against. [You can learn more about Python's regular expressions here](https://docs.python.org/2/howto/regex.html). For now, just know that this regular expression requires that the visitor's URL look something like:
+
+`sheet/123/`
+
+...in order to view the page, and not:
+
+`sheet/stuff/`
+
+...or something completely unrelated. It stores the ID number in a variable called `object_id`, which is passed to the view. The view function is the second argument of the URL pattern. The third argument is the `name` argument. You should always name your URL patterns, so that they can be easily referred to in templates later using the `{% url %}` tag, though the `{% url %}` tag's use will not be covered in this tutorial.
+
+In the view function, `sheet`, we look up the character by the object_id that the URL passes us. We make sure that such an object exists, and is a character. The view function is also handed a request object, which gives us information about the request, such as if a logged in user viewed it, but we won't be using it for this tutorial.
+
+On the last line, we call the `render` function. The render function takes the request for a bit of context, a path to a template it will use to render, and any extra information you want to pass the template. You'll notice that we have not yet made the template. We shall do so now.
+
+You will create this file at `game/gamesrc/web/character/templates/character/sheet.html`. You may have to create `template` and its subfolder `character`. Here's the template we shall make:
+
+```
+{% extends "base.html" %}
+{% block content %}
+
+    <h1>{{ character.name }}</h1>
+
+    <p>{{ character.db.desc }}</p>
+
+    <h2>Stats</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Stat</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Strength</td>
+          <td>{{ character.db.str }}</td>
+        </tr>
+        <tr>
+          <td>Intelligence</td>
+          <td>{{ character.db.int }}</td>
+        </tr>
+        <tr>
+          <td>Speed</td>
+          <td>{{ character.db.spd }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Skills</h2>
+    <ul>
+      {% for skill in character.db.skills %}
+        <li>{{ skill }}</li>
+      {% empty %}
+        <li>This character has no skills yet.</li>
+      {% endfor %}
+    </ul>
+
+    {% if character.db.approved %}
+      <p class="success">This character has been approved!</p>
+    {% else %}
+      <p class="warning">This character has not yet been approved!</p>
+    {% endif %}
+{% endblock %}
+```
+
+The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the the theme `prosimii`, and you can find it, and `base.html` in `src/web/templates/prosimii`. Like other templates, these can be overwritten.
+
+The next line is `{% block content %}`. The `base.html` file has `block`s, which are placeholders that templates which extend it can fill. The main block is named `content`, which we fill here with the following code.
+
+We can access the `character` variable anywhere in the template because we passed it in the `render` call at the end of the view. That means we also have access to its db attributes, much like you would in normal Python code. You don't have the ability to call functions with arguments in the template-- in fact, if you need to do any complicated logic, you should do it in the view and pass more variables to the template, but you have a great deal of flexibility in how you display that data.
+
+We can do a little bit of logic here as well. We use the `{% for %}` and `{% if %}` tags to change how the template renders depending on how many skills the user has, or if the user is approved.
+
+The final thing we need to do is to update the master URLs file to include the URLs from our new app.
