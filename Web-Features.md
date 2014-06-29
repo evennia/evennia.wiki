@@ -7,25 +7,20 @@ The Evennia website is a Django application that ties in with the MUD database. 
 
 You can access the website during development by going to `http://localhost:8000`. 
 
-Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. This is not really finalized at the current time so for now, your easiest course of action is as follows:
+Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. To do this:
 
-1. Copy the entire `src/web` directory into `game/gamesrc/` and do your modifications to the copy. Make sure to retain permissions so the server can access the directory (in linux you can do this with something like `cp -ra src/web game/gamesrc/`)
-1. Re-link all relevant path variables to the new location. In your `game/settings.py` file, add the following lines:
-     
-```python
-ROOT_URLCONF = "game.gamesrc.web.urls"
-TEMPLATE_DIRS = (os.path.join(GAME_DIR, "gamesrc", "web", "templates", ACTIVE_TEMPLATE),
-                 os.path.join(GAME_DIR, "gamesrc", "web", "templates"))
-MEDIA_ROOT = os.path.join(GAME_DIR, "gamesrc", "web", "media")
-```
+1. Copy the `urls.py` from `game/gamesrc/web/examples/` to `game/gamesrc/web/`.
+1. Add the following line to your `game/settings.py` file:
 
-1. [Reload](Start Stop Reload) the server (you want to also restart the Portal at this point to make sure it picks up the new web location).
+```ROOT_URLCONF = 'game.gamesrc.web.urls'```
 
-You should now have a separate website you can edit as you like. Be aware that updates we do to `src/web` will not transfer automatically to your copy, so you'll need to apply updates manually.
+From here, you now have a configuration where you can begin adding your own pages to the web site, or edit the templates.
+
+For a more full tutorial on how to do this, see Creating Your Own Web Page.
 
 ## Web client
 
-Evennia comes with a MUD client accessible from a normal web browser. It is technically a javascript client polling an asynchronous webserver through long-polling (this is also known as a *COMET* setup). The webclient server is defined in `src/server/webclient` and is not something that should normally need to be edited unless you are creating a custom client. The client javascript, html and css files are located under the respective folders of `src/web/`. 
+Evennia comes with a MUD client accessible from a normal web browser. By default, Evennia's web client uses websockets, with the ability to fall back to a javascript client long-polling the asynchronous webserver (this is also known as a *COMET* setup). The webclient server is defined in `src/server/webclient` and is not something that should normally need to be edited unless you are creating a custom client. The client javascript, html and css files are located under the respective folders of `src/web/`. 
 
 The webclient uses the [jQuery](http://jquery.com/) javascript library. This is imported automatically over the internet when running the server. If you want to run the client without an internet connection, you need to download the library from the jQuery homepage and put it in `src/web/media/javascript`. Then edit `src/web/templates/prosimii/webclient.html` and uncomment the line:
     <script src="/media/javascript/jquery-1.4.4.js" type="text/javascript" charset="utf-8"></script>
