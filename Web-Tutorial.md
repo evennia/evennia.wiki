@@ -55,7 +55,7 @@ Like static files, Django looks through a series of template folders to find the
 
 To replace the index page's text, we'll need to find the template for it. We'll go into more detail about how to determine which template is used for rendering a page when we create our own page later. For now, you should know that the template is stored in `src/web/templates/evennia_general/index.html`.
 
-To replace this template file, you will want to find the `game/gamesrc/web/templates/` directory. Much like with replacing the logo, you'll want the final file to be: `game/gamesrc/web/templates/evennia_general/index.html`. **HINT**: It's usually easier to just copy the template over, and edit it in place. You'll find the text for the index page in that file waiting to be edited with all the proper markup and tags around it.
+To replace this template file, you will want to find the `game/gamesrc/web/template_overrides/` directory. Much like with replacing the logo, you'll want the final file to be: `game/gamesrc/web/template_overrides/evennia_general/index.html`. **HINT**: It's usually easier to just copy the template over, and edit it in place. You'll find the text for the index page in that file waiting to be edited with all the proper markup and tags around it.
 
 ## Creating Your Own Web App and Pages
 
@@ -182,9 +182,15 @@ The last file we need to edit is the master URLs file to include the URLs from o
 
 ```python
 patterns = [
-    url(r'^/character/', include('game.gamesrc.web.character.urls',
-                                 namespace='character', app_name='character')),
+    url(r'^character/', include('game.gamesrc.web.character.urls',
+                                namespace='character', app_name='character')),
 ]
 ```
 
-Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character #1 at [http://localhost:8000/character/sheet/1/].
+Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character #1 at [http://localhost:8000/character/sheet/1/](http://localhost:8000/character/sheet/1/).
+
+Try updating the stats in-game and refreshing the page. The result should be instantaneous.
+
+## Further Reading
+
+Now that you've made a basic page and app with Django, you may want to read the full Django tutorial to get a better idea of what it can do. [You can find Django's tutorial here](https://docs.djangoproject.com/en/1.6/intro/tutorial01/).
