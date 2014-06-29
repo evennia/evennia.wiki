@@ -16,7 +16,7 @@ Since it's not recommended to edit files in `src/` directly, we need to devise a
 
 From here, you now have a configuration where you can begin adding your own pages to the web site, or edit the templates.
 
-For a more full tutorial on how to do this, see Creating Your Own Web Page.
+For a more full tutorial on how to do this, see [Creating Your Own Web Page](Web Tutorial).
 
 ## Web client
 
