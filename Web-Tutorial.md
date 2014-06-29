@@ -178,4 +178,13 @@ We can access the `character` variable anywhere in the template because we passe
 
 We can do a little bit of logic here as well. We use the `{% for %}` and `{% if %}` tags to change how the template renders depending on how many skills the user has, or if the user is approved.
 
-The final thing we need to do is to update the master URLs file to include the URLs from our new app.
+The last file we need to edit is the master URLs file to include the URLs from our new app. Find the file `game/gamesrc/web/urls.py`, which you should have set up at the very beginning of this tutorial page, and update `patterns` to:
+
+```python
+patterns = [
+    url(r'^/character/', include('game.gamesrc.web.character.urls',
+                                 namespace='character', app_name='character')),
+]
+```
+
+Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character #1 at [http://localhost:8000/character/sheet/1/].
