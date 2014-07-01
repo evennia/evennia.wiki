@@ -59,7 +59,7 @@ Here is a [screenshot](Screenshot) of Evennia.
 - ANSI, xterm256 colours
 - SSH
 - SSL
-- TCP/Comet, JavaScript browser webclient included
+- TCP/websocket browser web client, with ajax/comet fallback for older browsers
 - HTTP - Website served by in-built webserver and connected to same database as game.
 - IRC/IMC2 - external IRC and/or IMC2 channels can be connected to in-game chat channels
 - RSS feeds can be echoed to in-game channels
