@@ -35,7 +35,7 @@ To have some example prototypes to inherit from, do the following:
     ````python
         PROTOTYPE_MODULES = ["game.gamesrc.world.prototypes"]
     ````
-You can add prototypes from any number of modules in this way (they are added from left to right). All *globally defined dictionaries* in these modules (that is, all dictionaries assigned to variables in the outermost scope of the module) will be read in and interpreted as a prototype.
+You can add prototypes from any number of modules in this way (they are added from left to right). All *globally defined dictionaries* in these modules (that is, all dictionaries assigned to variables in the outermost scope of the module) will be read in and interpreted as prototypes. They can be accessed as if their variable names were strings. 
 
 In a module the prototype dictionary can be more advanced since you are not limited to input on the command line. Instead of just giving `#dbrefs` you could import and assign objects directly if you wanted to. Each value can also be a callable to allow for dynamic allocation and look-up. The callable takes no argument and should return the value to use for the slot. It will be called every time the prototype is used. 
 
