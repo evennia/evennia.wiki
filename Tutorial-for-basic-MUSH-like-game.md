@@ -419,7 +419,9 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
                                   ", ".join(allowed_propnames))
             elif self.propval:
                 # assigning a new propvalue
-                npc.attributes.add(self.propname, self.propval) 
+                # in this example, the properties are all integers...
+                intpropval = int(self.propval)  
+                npc.attributes.add(self.propname, intpropval) 
                 caller.msg("Set %s's property '%s' to %s" %
                              (npc.key, self.propname, self.propval))
             else:
