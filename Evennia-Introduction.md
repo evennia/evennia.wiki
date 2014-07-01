@@ -36,14 +36,15 @@ Here is a [screenshot](Screenshot) of Evennia.
 - Game development is done by the server importing your normal Python modules. Specific server features are implemented by overloading hooks that the engine calls appropriately.
 - All game entities are simply Python classes that handle database negotiations behind the scenes without you needing to worry.
 - Command sets are stored on individual objects (including characters) to offer unique functionality and object-specific commands. Sets can be updated and modified on the fly to expand/limit player input options during play.
-- Scripts are used to offer asynchronous/timed execution abilities. Scripts can also be persistent. There are easy mechanisms to thread particularly long-running processes.
+- Scripts are used to offer asynchronous/timed execution abilities. Scripts can also be persistent. There are easy mechanisms to thread particularly long-running processes and built-in ways to start "tickers" for games that wants them.
 - In-game communication channels are modular and can be modified to any functionality, including mailing systems and full logging of all messages.
 - Server can be fully rebooted/reloaded without users disconnecting.
 - A Player can freely connect/disconnect from game-objects, offering an easy way to implement multi-character systems and puppeting.
 - Each Player can optionally control multiple Characters/Objects at the same time using the same login information.
-- Tagging can be used to implement zones and object groupings
+- Spawning of individual objects via a prototypes-like system.
+- Tagging can be used to implement zones and object groupings.
 - All source code is extensively documented.
-- Unit-testing suite, including tests of default commands and plugins
+- Unit-testing suite, including tests of default commands and plugins.
 
 ### Default content
 
