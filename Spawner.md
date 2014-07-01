@@ -77,7 +77,15 @@ TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "TROLL_SHAMAN"),
 ````
 See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins.
 
-You don't have to use `@spawn` to use the spawner. You can also do so in code by accessing `src.utils.spawner` directly. This module holds the `spawn` module, which takes the prototype and eventual parents as input. It will output a list of spawned objects.
+## Using src.utils.spawner()
+
+In code you access the spawner mechanism directly via the call
+
+````python
+    # note: API has no stabilized, so don't rely on this call signature yet!
+    from game.gamesrc.world.prototypes import GHOST, WRAITH
+    new_objects = src.utils.spawner.spawn(GHOST, WRAITH) 
+````
 
 *...To be finalized when src.utils.spawner API stabilizes.*
 
