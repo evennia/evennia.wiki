@@ -15,19 +15,20 @@ be a valid Python dictionary. We refer to this as a "prototype" containing named
 
 The prototype dictionary allows the following (optional) keys and corresponding values:
 
- - "key" - string, the main object identifier. Defaults to `Spawned Object X`, where X is a random integer.
- - "typeclass" - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`
+ - "key" - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
+ - "typeclass" - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`.
  - "location" - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. 
  - "home" - a valid `#dbref. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist. 
  - "destination" - a valid `#dbref`. Only used by exits.
  - "permissions" - string or list of permission strings, like `["Players", "may_use_red_door"]`
- - "locks" - a [lock-string](Locks)
- - "aliases" - string or list of strings for use as aliases
+ - "locks" - a [lock-string](Locks).
+ - "aliases" - string or list of strings for use as aliases,
  - "prototype" - points to the name of a parent prototype dictionary. The parent slots are used if not overloaded in this prototype. Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
  - "ndb_<name>" - sets the value of a non-persistent attribute ("ndb_" is stripped from the name).
  - any other keywords are interpreted as [Attributes](Attributes) and their values.
 
-To define some example prototypes do the following:
+To have some example prototypes to inherit from, do the following:
+
  - Copy `game/gamesrc/world/examples/prototypes.py` up one level, to `game/gamesrc/world/`.
  - Add the following to `game/settings.py`:
 
@@ -36,7 +37,7 @@ To define some example prototypes do the following:
     ````
 You can add prototypes from any number of modules in this way (they are added from left to right). All *globally defined dictionaries* in these modules (that is, all dictionaries assigned to variables in the outermost scope of the module) will be read in and interpreted as a prototype.
 
-In a module the prototype dictionary can be more advanced since you are not limited to input on the command line. Instead of just giving `#dbrefs` you could import and assign objects directly if you wanted to. Each value can also be a callable to allow for dynamic allocation and look-up. The callable takes no argument and should return to value to use for the slot. It will be called every time the prototype is used. 
+In a module the prototype dictionary can be more advanced since you are not limited to input on the command line. Instead of just giving `#dbrefs` you could import and assign objects directly if you wanted to. Each value can also be a callable to allow for dynamic allocation and look-up. The callable takes no argument and should return the value to use for the slot. It will be called every time the prototype is used. 
 
  Below is an example of a prototype module (we assume there exists a `Troll` typeclass already):
 
@@ -72,7 +73,7 @@ SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
                "key": "Master shaman"}
 
 # Shaman with a club
-TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "TROLL_SHAMAN"),
+TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "SHAMAN_BOSS"),
                         "key": "Grunt the bone crusher"}
 ````
 See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins.
