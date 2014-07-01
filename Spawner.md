@@ -76,7 +76,13 @@ SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
 TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "SHAMAN_BOSS"),
                         "key": "Grunt the bone crusher"}
 ````
-See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins.
+See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. With the above prototypes loaded you could then use `@spawn` to easily add a custom troll shaman:
+
+    @spawn {"prototype":"TROLL_SHAMAN", key:"Ufgu the wise"}
+
+This would spawn a new troll in the same location. It would get the custom key but otherwise be initialized with all the properties associated with a `TROLL_SHAMAN` (and, by inheritance, that of a `TROLL` as well). 
+
+If you wanted you could easily expand the `@spawn` command idea to give your builders custom create-commands based on various prototypes. 
 
 ## Using src.utils.spawner()
 
@@ -96,5 +102,4 @@ The main way to create a custom object in Evennia is to make a [Typeclass](Typec
 
 But what if all we wanted were small variations to be base Troll? Say we want grey-skinned and green-skinned trolls or trolls that can cast spells? Or maybe we just want individual trolls to have different weapons? We *could* make subclasses of `Troll`, like `GreySkinnedTroll` and `TrollWieldingClub` but that seems a bit excessive (and a lot of code for every little thing. Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear. 
 
-This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet still not identical. 
-
+This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet are still not identical. You could easily set up prototype modules for easily creating objects.
