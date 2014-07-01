@@ -34,6 +34,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Caches](Caches)
 - [Web Features](Web features)
 - [TickerHandler](TickerHandler)
+- [Spawner](Spawner)
 - [Out-of-band communication](OOB)
 - [Configuration and module plugins](Server Conf)
 
