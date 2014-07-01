@@ -1,0 +1,91 @@
+[](Describing how to create objects with the spawner.)
+The *spawner* is a system for defining and creating individual objects from a base template. 
+
+## Using @spawn
+
+The spawner can be used from inside the game by use of the Builder-only `@spawn` command:
+
+    @spawn {"key":"Orc shaman", \
+            "typeclass": "game.gamesrc.commands.monsters.Orc", \
+            "weapon": "wooden staff", \
+            "health": 20}
+
+(The command is all on one line, it's split here for readability). The dictionary should
+be a valid Python dictionary. We refer to this as a "prototype" containing named "slots". Each slot is parsed and used to create the object, much like a blueprint. 
+
+The prototype dictionary allows the following (optional) keys and corresponding values:
+
+ - "key" - string, the main object identifier. Defaults to `Spawned Object X`, where X is a random integer.
+ - "typeclass" - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`
+ - "location" - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. 
+ - "home" - a valid `#dbref. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist. 
+ - "destination" - a valid `#dbref`. Only used by exits.
+ - "permissions" - string or list of permission strings, like `["Players", "may_use_red_door"]`
+ - "locks" - a [lock-string](Locks)
+ - "aliases" - string or list of strings for use as aliases
+ - "prototype" - points to the name of a parent prototype dictionary. The parent slots are used if not overloaded in this prototype. Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
+ - "ndb_<name>" - sets the value of a non-persistent attribute ("ndb_" is stripped from the name).
+ - any other keywords are interpreted as [Attributes](Attributes) and their values.
+
+To define some example prototypes do the following:
+ - Copy `game/gamesrc/world/examples/prototypes.py` up one level, to `game/gamesrc/world/`.
+ - Add the following to `game/settings.py`:
+
+    ````python
+        PROTOTYPE_MODULES = ["game.gamesrc.world.prototypes"]
+    ````
+You can add prototypes from any number of modules in this way (they are added from left to right). All *globally defined dictionaries* in these modules (that is, all dictionaries assigned to variables in the outermost scope of the module) will be read in and interpreted as a prototype.
+
+In a module the prototype dictionary can be more advanced since you are not limited to input on the command line. Instead of just giving `#dbrefs` you could import and assign objects directly if you wanted to. Each value can also be a callable to allow for dynamic allocation and look-up. The callable takes no argument and should return to value to use for the slot. It will be called every time the prototype is used. 
+
+ Below is an example of a prototype module (we assume there exists a `Troll` typeclass already):
+
+````python
+# a file my_prototypes.py
+
+from random import randint
+
+# a base troll creature
+TROLL = {"key": "Troll warrior",
+         "typeclass": "game.gamesrc.objects.monsters.Troll",
+         "health": randint(20, 40) # random value between 20-40
+         "attacks": ["fists"]
+         "resists": ["poison", "cold"]
+         "weaknesses": ["fire", "light"],
+         "regeneration_speed": 1}
+
+# A troll with a different weapon
+TROLL_SMASHER = {"prototype": "TROLL",
+                 "key": "Troll smasher",               
+                 "attacks": ["giant club"]}
+
+# Troll magic user
+TROLL_SHAMAN = {"prototype": "TROLL",
+                "key": "Troll shaman",
+                "spells": ["ice cone", "poison dart"]}
+# Boss creature
+ELITE_TROLL = {"health": randint(40-50),
+               "attacks": ["fists", "charge"],
+               "regeneration_speed": 2}
+# Magical boss
+SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
+               "key": "Master shaman"}
+
+# Shaman with a club
+TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "TROLL_SHAMAN"),
+                        "key": "Grunt the bone crusher"}
+````
+See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins.
+
+You don't have to use `@spawn` to use the spawner. You can also do so in code by accessing `src.utils.spawner` directly. This module holds the `spawn` module, which takes the prototype and eventual parents as input. It will output a list of spawned objects.
+
+*...To be finalized when src.utils.spawner API stabilizes.*
+
+## Spawning versus Typeclasses - a discussion
+
+The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Troll" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Troll` class inheriting from `Mobile`. The `Troll` class expands on the Mobile with special stuff like stomping, shape-shifting code, regeneration or whatever trolls need.
+
+But what if all we wanted were small variations to be base Troll? Say we want grey-skinned and green-skinned trolls or trolls that can cast spells? Or maybe we just want individual trolls to have different weapons? We *could* make subclasses of `Troll`, like `GreySkinnedTroll` and `TrollWieldingClub` but that seems a bit excessive (and a lot of code for every little thing. Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear. 
+
+This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet still not identical. 
+
