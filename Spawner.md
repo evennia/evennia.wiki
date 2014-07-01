@@ -78,9 +78,13 @@ SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
 TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "SHAMAN_BOSS"),
                         "key": "Grunt the bone crusher"}
 ````
-See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. With the above prototypes loaded you could then use `@spawn` to easily add a custom troll shaman:
+See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. With the above prototypes loaded you could then use `@spawn` to easily add troll shaman from the prototype:
 
-    @spawn {"prototype":"TROLL_SHAMAN", key:"Ufgu the wise"}
+    @spawn TROLL_SHAMAN
+
+You could also customize the prototype directly on the command line: 
+
+    @spawn {"prototype":"TROLL_SHAMAN", key:"Gorat the wise"}
 
 This would spawn a new troll in the same location. It would get the custom key but otherwise be initialized with all the properties associated with a `TROLL_SHAMAN` (and, by inheritance, that of a `TROLL` as well). 
 
@@ -91,12 +95,12 @@ If you wanted you could easily expand the `@spawn` command idea to give your bui
 In code you access the spawner mechanism directly via the call
 
 ````python
-    # note: API has no stabilized, so don't rely on this call signature yet!
-    from game.gamesrc.world.prototypes import GHOST, WRAITH
-    new_objects = src.utils.spawner.spawn(GHOST, WRAITH) 
+    new_objects = src.utils.spawner.spawn(*prototype)
 ````
 
-*...To be finalized when src.utils.spawner API stabilizes.*
+All arguments are prototype dictionaries. The function will return a matching list of created objects. 
+
+By default the spawner looks to `settings.PROTOTYPE_MODULES` to determine which parents are available to use. If you want you can instead use the `prototype_modules` keyword to give a list of modules to use instead. Finally, calling `spawn(return_prototypes=True)` will only return a dictionary of all the available prototypes from all modules (no objects will be created, this is useful for information purposes).
 
 ## Spawning versus Typeclasses - a discussion
 
