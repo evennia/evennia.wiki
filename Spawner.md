@@ -1,5 +1,5 @@
 [](Describing how to create objects with the spawner.)
-The *spawner* is a system for defining and creating individual objects from a base template. 
+The *spawner* is a system for defining and creating individual objects from a base template. It is only designed for use with in-game [Objects](Objects), not any other type of entity.
 
 ## Using @spawn
 
@@ -100,6 +100,6 @@ In code you access the spawner mechanism directly via the call
 
 The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Troll" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Troll` class inheriting from `Mobile`. The `Troll` class expands on the Mobile with special stuff like stomping, shape-shifting code, regeneration or whatever trolls need.
 
-But what if all we wanted were small variations to be base Troll? Say we want grey-skinned and green-skinned trolls or trolls that can cast spells? Or maybe we just want individual trolls to have different weapons? We *could* make subclasses of `Troll`, like `GreySkinnedTroll` and `TrollWieldingClub` but that seems a bit excessive (and a lot of code for every little thing. Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear. 
+But what if all we wanted were small variations to be base Troll? Say we want grey-skinned and green-skinned trolls or trolls that can cast spells? Or maybe we just want individual trolls to have different weapons? We *could* make subclasses of `Troll`, like `GreySkinnedTroll` and `TrollWieldingClub` but that seems a bit excessive (and a lot of code for every little thing). Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear? 
 
-This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet are still not identical. You could easily set up prototype modules for easily creating objects.
+This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet are still not identical. You could easily set up prototype modules for creating a wide range of different object instances.
