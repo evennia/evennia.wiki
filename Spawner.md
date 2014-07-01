@@ -49,7 +49,7 @@ from random import randint
 # a base troll creature
 TROLL = {"key": "Troll warrior",
          "typeclass": "game.gamesrc.objects.monsters.Troll",
-         "health": randint(20, 40) # random value between 20-40
+         "health": lambda:randint(20, 40) # random value between 20-40
          "attacks": ["fists"]
          "resists": ["poison", "cold"]
          "weaknesses": ["fire", "light"],
