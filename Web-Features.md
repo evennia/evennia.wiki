@@ -1,23 +1,25 @@
 [](Gets you started on using Evennia's web integration abilities.)
 Evennia is its own webserver and hosts a default website and browser webclient. 
 
-<wiki:toc max_depth="3" />
-
 The Evennia website is a Django application that ties in with the MUD database. It allows you to, for example, tell website visitors how many players are logged into the game at the moment, how long the server has been up and any other database information you may want. The dynamic website application is located in `src/web/website` whereas you will find the html files in `src/web/templates/prosimii`. Static media such as images, css and javascript files are served from `src/web/media`. 
 
 You can access the website during development by going to `http://localhost:8000`. 
 
-For a more full tutorial on how to customize the website, see [Creating Your Own Web Page](Web Tutorial).
+The detailed description on how to customize the website is best described in tutorial form. See the [Web Tutorial](Web Tutorial) for more information.
 
 ## Web client
 
-Evennia comes with a MUD client accessible from a normal web browser. By default, Evennia's web client uses websockets, with the ability to fall back to a javascript client long-polling the asynchronous webserver (this is also known as a *COMET* setup). The webclient server is defined in `src/server/webclient` and is not something that should normally need to be edited unless you are creating a custom client. The client javascript, html and css files are located under the respective folders of `src/web/`. 
+Evennia comes with a MUD client accessible from a normal web browser. By default, Evennia's web client uses websockets, with the ability to fall back to a javascript client long-polling the asynchronous webserver (this is also known as a *COMET* setup). The server-side component for the webclient server is defined in `src/server/websocket_client.py` and `webclient.py` for the websocket- and comet clients respectively. The server-side is not something that should normally need to be edited. The client-side javascript, html and css files are located under the respective folders of `src/web/webclient/`. 
 
-The webclient uses the [jQuery](http://jquery.com/) javascript library. This is imported automatically over the internet when running the server. If you want to run the client without an internet connection, you need to download the library from the jQuery homepage and put it in `src/web/media/javascript`. Then edit `src/web/templates/prosimii/webclient.html` and uncomment the line:
+The webclient uses the [jQuery](http://jquery.com/) javascript library. This is imported automatically over the internet when running the server. If you want to run the client without an internet connection, you need to download the library from the jQuery homepage and put it in your media directory. Then edit `webclient/templates/prosimii/webclient.html` and uncomment the line:
+
     <script src="/media/javascript/jquery-1.4.4.js" type="text/javascript" charset="utf-8"></script>
-(edit it to match the name of the `*.js` for the jQuery version you downloaded). 
 
-The webclient requires the webserver to be running and is then found on `http://localhost:8000/webclient`. For now it's best to follow the procedure suggested in the previous section if you want to customize it. 
+Edit it to match the name of the `*.js` file for the jQuery version you downloaded.
+
+The webclient requires the webserver to be running and by default you find it by pointing the browser to `http://localhost:8000/webclient`. 
+
+See the [Web Tutorial](Web Tutorial) for more on how to customize the webclient.
 
 ## More reading
 
