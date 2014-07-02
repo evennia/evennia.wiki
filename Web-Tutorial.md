@@ -87,21 +87,21 @@ Here is the `urls.py` file (**Note**: you may have to create this file if a blan
 
 ```python
 from django.conf.urls import url
-from game.gamesrc.web.character.views import sheet
+from game.gamesrc.web.character.views import sheet 
 
 urlpatterns = [
     url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
 ```
 
-This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*. Regular expressions are patterns for matching strings, written in a special syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like this:
+This file contains all of the URL patterns for the application. The `url` function defined in the `urlpatterns` list are given three arguments. The first argument is a pattern-string used to identify which URLs are valid. Patterns are specified as *regular expressions*. Regular expressions are used to match strings and are written in a special, very compact, syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like this:
 
 ````
 sheet/123/
 ````
 
-That is, `sheet/` followed by a number, rather than some other possible URL pattern. The number we will interpret as an object ID. The pattern recognizer stores this in a variable called `object_id` and passes it to the view. We import and add the view function (`sheet`) as the second argument to `url` in the `urlpatterns` list. The third argument is the `name` argument. You should always name your URL patterns, this makes them easy to refer to in html templates using the `{% url %}` tag (but we won't get more into that in this tutorial).
+That is, `sheet/` followed by a number, rather than some other possible URL pattern. The number we will interpret as an object ID. Thanks to how the regular expression is formulated, the pattern recognizer stores the number in a variable called `object_id`. This will be passed to the view (see below). We add the imported view function (`sheet`) in the second argument. We also add the `name` keyword to identify the URL pattern itself. You should always name your URL patterns, this makes them easy to refer to in html templates using the `{% url %}` tag (but we won't get more into that in this tutorial).
 
-Next we look at `views.py`, the view file `urls.py` refers to.
+Next we create `views.py`, the view file that `urls.py` refers to.
 
 ```python
 from django.http import Http404
@@ -123,11 +123,11 @@ def sheet(request, object_id):
     return render(request, 'character/sheet.html', {'character': character})
 ```
 
-As explained above, the view function (`sheet`) is passed `object_id` by the URL pattern parser. We do a database search for the object using this number. We also makes sure such an object exists and that is is actually a Character. The view function is also handed a `request` object. This gives us information about the request, such as if a logged-in user viewed it. It is useful but we won't be using it for this tutorial.
+As explained earlier, the URL pattern parser in `urls.py` parses the URL and passes `object_id` to our view function `sheet`. We do a database search for the object using this number. We also makes sure such an object exists and that it is actually a Character. The view function is also handed a `request` object. This gives us information about the request, such as if a logged-in user viewed it - we won't use that information here but it is good to keep in mind. 
 
-On the last line, we call the `render` function. The render function takes a path to a template it will use to render and a dictionary with extra data you want to pass into the html template. Here we pass the Character object we just found. In the template it will be available as the variable "character". 
+On the last line, we call the `render` function. Apart from the `request` object, the `render` function takes a path to an html template to render and a dictionary with extra data you want to pass into said template. As extra data we pass the Character object we just found. In the template it will be available as the variable "character". 
 
-The html template is created in your `character` app folder, as `templates/character/sheet.html`. You may have to create both `template` and its subfolder `character`. Here's the template we shall make:
+The html template is created in your `character` app folder, as `templates/character/sheet.html`. You may have to manually create both `template` and its subfolder `character`. Here's the template to create:
 
 ````html
 {% extends "base.html" %}
@@ -178,7 +178,7 @@ The html template is created in your `character` app folder, as `templates/chara
 {% endblock %}
 ````
 
-In Django templates, `{% ... %}` denotes special in-template "functions" that Django understands. The `{{ ... }}` blocks instead work as "slots". They are replaced with whatever value the code inside the block returns.
+In Django templates, `{% ... %}` denotes special in-template "functions" that Django understands. The `{{ ... }}` blocks work as "slots". They are replaced with whatever value the code inside the block returns.
 
 The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the open-source third-party theme `prosimii`. You can find it and its `base.html` in `src/web/templates/prosimii`. Like other templates, these can be overwritten.
 
@@ -188,7 +188,7 @@ We can access the `character` variable anywhere in the template because we passe
 
 We can do a little bit of logic here as well. We use the `{% for %} ... {% endfor %}` and `{% if %} ... {% else %} ... {% endif %}` structures to change how the template renders depending on how many skills the user has, or if the user is approved (assuming your game has an approval system).
 
-The last file we need to edit is the master URLs file. This is needed in order to smoothly integrate the URLs from your new `character` app with the URLs from Evennia's existing pages. Find the file `game/gamesrc/web/urls.py` and update `patterns` to:
+The last file we need to edit is the master URLs file. This is needed in order to smoothly integrate the URLs from your new `character` app with the URLs from Evennia's existing pages. Find the file `game/gamesrc/web/urls.py` and update its `patterns` list as follows:
 
 ```python
 patterns = [
@@ -197,7 +197,7 @@ patterns = [
 ]
 ```
 
-Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
+Now, reload the server with `python evennia.py reload` and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
 
 Try updating the stats in-game and refresh the page in your browser. The results should show immediately.
 
