@@ -2,11 +2,13 @@
 
 *Before doing this tutorial you should have finished the steps in the [Basic Web tutorial](Web Tutorial).*
 
-In this tutorial we will create a web page that displays the stats of a game character. For this, and all other pages we want to make specific to our game, we'll need to create our own Django app. To do this, we'll create a folder with several sub-files in the `game/gamesrc/web` folder. To generate the basic files we need, go into the `game` directory. We'll call our app `character`, since it will be dealing with character information.
+In this tutorial we will create a web page that displays the stats of a game character. For this, and all other pages we want to make specific to our game, we'll need to create our own Django "app"
+
+We'll call our app `character`, since it will be dealing with character information.
 
     python manage.py startapp character
 
-This will create a directory named `character` containing the required basic files. Move this directory into `game.gamesrc.web`. Several of those generated files we will not touch at all. Their use is outside the scope of this tutorial.
+This will create a directory named `character` containing all basic files that a Django app needs. Move this directory into `game.gamesrc.web`. We will not be using everything for now - several of the generated files are outside the scope of this tutorial.
 
 In order for Django to find our new web app, we'll need to add it to the `INSTALLED_APPS` setting. Evennia's default installed apps are already set, so in `game/settings.py`, we'll just extend them:
 
