@@ -136,6 +136,4 @@ Now, reload the server with `python evennia.py reload` and visit the page in you
 
 Try updating the stats in-game and refresh the page in your browser. The results should show immediately.
 
-## Further Reading
-
-Now that you've made a basic page and app with Django, you may want to read the full Django tutorial to get a better idea of what it can do. [You can find Django's tutorial here](https://docs.djangoproject.com/en/1.6/intro/tutorial01/).
+*Now that you've made a basic page and app with Django, you may want to read the full Django tutorial to get a better idea of what it can do. [You can find Django's tutorial here](https://docs.djangoproject.com/en/1.6/intro/tutorial01/).*
