@@ -71,7 +71,7 @@ Let's say you want to do something a little more complicated. You want to create
 
     python manage.py startapp character
 
-This will create a directory named `character` with the required basic files. Move this directory into `game.gamesrc.web`. We'll be leaving several of these files blank, as their use is outside the scope of this tutorial.
+This will create a directory named `character` containing the required basic files. Move this directory into `game.gamesrc.web`. Several of those generated files we will not touch at all. Their use is outside the scope of this tutorial.
 
 In order for Django to find our new web app, we'll need to add it to the `INSTALLED_APPS` setting. Evennia's default installed apps are already set, so in `game/settings.py`, we'll just extend them:
 
@@ -79,9 +79,29 @@ In order for Django to find our new web app, we'll need to add it to the `INSTAL
 INSTALLED_APPS += ('game.gamesrc.web.character',)
 ```
 
-**Note**: That comma is important. It makes sure that Python interprets the addition as a tuple instead of a string.
+**Note**: That end comma is important. It makes sure that Python interprets the addition as a tuple instead of a string.
 
-The first thing we need to do is create a view and a URL pattern to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern both lets Django know what URL should trigger the view and provides some context. Here's the `views.py` we'll make:
+The first thing we need to do is create a view and a URL pattern to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern both lets Django know what URL should trigger the view and provides some context. 
+
+Here is the `urls.py` file (**Note**: you may have to create this file if a blank one wasn't generated for you):
+
+```python
+from django.conf.urls import url
+from game.gamesrc.web.character.views import sheet
+
+urlpatterns = [
+    url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
+```
+
+This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*. Regular expressions are patterns for matching strings, written in a special syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like this:
+
+````
+sheet/123/
+````
+
+That is, `sheet/` followed by a number, rather than some other possible URL pattern. The number we will interpret as an object ID. The pattern recognizer stores this in a variable called `object_id` and passes it to the view. We import and add the view function (`sheet`) as the second argument to `url` in the `urlpatterns` list. The third argument is the `name` argument. You should always name your URL patterns, this makes them easy to refer to in html templates using the `{% url %}` tag (but we won't get more into that in this tutorial).
+
+Next we look at `views.py`, the view file `urls.py` refers to.
 
 ```python
 from django.http import Http404
@@ -103,35 +123,11 @@ def sheet(request, object_id):
     return render(request, 'character/sheet.html', {'character': character})
 ```
 
-Below is the `urls.py` (**Note**: you may have to create this file if a blank one wasn't generated for you):
+As explained above, the view function (`sheet`) is passed `object_id` by the URL pattern parser. We do a database search for the object using this number. We also makes sure such an object exists and that is is actually a Character. The view function is also handed a `request` object. This gives us information about the request, such as if a logged-in user viewed it. It is useful but we won't be using it for this tutorial.
 
-```python
-from django.conf.urls import url
-from game.gamesrc.web.character.views import sheet
+On the last line, we call the `render` function. The render function takes a path to a template it will use to render and a dictionary with extra data you want to pass into the html template. Here we pass the Character object we just found. In the template it will be available as the variable "character". 
 
-urlpatterns = [
-    url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
-```
-
-First, let's look at `urls.py`. This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*. Regular expressions are patterns for matching strings, written in a special syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like:
-
-````
-sheet/123/
-````
-
-...in order to view the page, and not:
-
-````
-sheet/stuff/
-````
-
-...or something completely unrelated. It stores the ID number in a variable called `object_id`, which is passed to the view. The view function is the second argument of the URL pattern. The third argument is the `name` argument. You should always name your URL patterns, so that they can be easily referred to in templates later using the `{% url %}` tag, though the `{% url %}` tag's use will not be covered in this tutorial.
-
-In the view function, `sheet`, we look up the character by the object_id that the URL passes us. We make sure that such an object exists, and is a character. The view function is also handed a request object, which gives us information about the request, such as if a logged in user viewed it, but we won't be using it for this tutorial.
-
-On the last line, we call the `render` function. The render function takes the request for a bit of context, a path to a template it will use to render, and any extra information you want to pass the template. You'll notice that we have not yet made the template. We shall do so now.
-
-You will create this file at `game/gamesrc/web/character/templates/character/sheet.html`. You may have to create `template` and its subfolder `character`. Here's the template we shall make:
+The html template is created in your `character` app folder, as `templates/character/sheet.html`. You may have to create both `template` and its subfolder `character`. Here's the template we shall make:
 
 ````html
 {% extends "base.html" %}
@@ -182,15 +178,17 @@ You will create this file at `game/gamesrc/web/character/templates/character/she
 {% endblock %}
 ````
 
-The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the the theme `prosimii`, and you can find it, and `base.html` in `src/web/templates/prosimii`. Like other templates, these can be overwritten.
+In Django templates, `{% ... %}` denotes special in-template "functions" that Django understands. The `{{ ... }}` blocks instead work as "slots". They are replaced with whatever value the code inside the block returns.
 
-The next line is `{% block content %}`. The `base.html` file has `block`s, which are placeholders that templates which extend it can fill. The main block is named `content`, which we fill here with the following code.
+The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the open-source third-party theme `prosimii`. You can find it and its `base.html` in `src/web/templates/prosimii`. Like other templates, these can be overwritten.
 
-We can access the `character` variable anywhere in the template because we passed it in the `render` call at the end of the view. That means we also have access to its db attributes, much like you would in normal Python code. You don't have the ability to call functions with arguments in the template-- in fact, if you need to do any complicated logic, you should do it in the view and pass more variables to the template, but you have a great deal of flexibility in how you display that data.
+The next line is `{% block content %}`. The `base.html` file has `block`s, which are placeholders that templates can extend. The main block, and the one we use, is named `content`.
 
-We can do a little bit of logic here as well. We use the `{% for %}` and `{% if %}` tags to change how the template renders depending on how many skills the user has, or if the user is approved.
+We can access the `character` variable anywhere in the template because we passed it in the `render` call at the end of `view.py`. That means we also have access to the Character's `db` attributes, much like you would in normal Python code. You don't have the ability to call functions with arguments in the template-- in fact, if you need to do any complicated logic, you should do it in `view.py` and pass the results as more variables to the template. But you still have a great deal of flexibility in how you display the data.
 
-The last file we need to edit is the master URLs file to include the URLs from our new app. Find the file `game/gamesrc/web/urls.py`, which you should have set up at the very beginning of this tutorial page, and update `patterns` to:
+We can do a little bit of logic here as well. We use the `{% for %} ... {% endfor %}` and `{% if %} ... {% else %} ... {% endif %}` structures to change how the template renders depending on how many skills the user has, or if the user is approved (assuming your game has an approval system).
+
+The last file we need to edit is the master URLs file. This is needed in order to smoothly integrate the URLs from your new `character` app with the URLs from Evennia's existing pages. Find the file `game/gamesrc/web/urls.py` and update `patterns` to:
 
 ```python
 patterns = [
@@ -201,7 +199,7 @@ patterns = [
 
 Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
 
-Try updating the stats in-game and refreshing the page. The result should be instantaneous.
+Try updating the stats in-game and refresh the page in your browser. The results should show immediately.
 
 ## Further Reading
 
