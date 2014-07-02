@@ -8,7 +8,7 @@ We'll call our app `character`, since it will be dealing with character informat
 
     python manage.py startapp character
 
-This will create a directory named `character` containing all basic files that a Django app needs. Move this directory into `game.gamesrc.web`. We will not be using everything for now - several of the generated files are outside the scope of this tutorial.
+This will create a directory named `character` containing all basic files that a Django app needs. Move this directory into `game.gamesrc.web`. Note that we will not edit all files in this new directory, many of the generated files are outside the scope of this tutorial.
 
 In order for Django to find our new web app, we'll need to add it to the `INSTALLED_APPS` setting. Evennia's default installed apps are already set, so in `game/settings.py`, we'll just extend them:
 
@@ -18,11 +18,13 @@ INSTALLED_APPS += ('game.gamesrc.web.character',)
 
 **Note**: That end comma is important. It makes sure that Python interprets the addition as a tuple instead of a string.
 
-The first thing we need to do is create a view and a URL pattern to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern both lets Django know what URL should trigger the view and provides some context. 
+The first thing we need to do is to create a *view* and an *URL pattern* to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern lets Django know what URL should trigger the view. The pattern may also provide some information of its own as we shall see.
 
-Here is the `urls.py` file (**Note**: you may have to create this file if a blank one wasn't generated for you):
+Here is our `urls.py` file (**Note**: you may have to create this file if a blank one wasn't generated for you):
 
 ```python
+# urls.py
+
 from django.conf.urls import url
 from game.gamesrc.web.character.views import sheet 
 
@@ -30,17 +32,19 @@ urlpatterns = [
     url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
 ```
 
-This file contains all of the URL patterns for the application. The `url` function defined in the `urlpatterns` list are given three arguments. The first argument is a pattern-string used to identify which URLs are valid. Patterns are specified as *regular expressions*. Regular expressions are used to match strings and are written in a special, very compact, syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like this:
+This file contains all of the URL patterns for the application. The `url` function in the `urlpatterns` list are given three arguments. The first argument is a pattern-string used to identify which URLs are valid. Patterns are specified as *regular expressions*. Regular expressions are used to match strings and are written in a special, very compact, syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like this:
 
 ````
 sheet/123/
 ````
 
-That is, `sheet/` followed by a number, rather than some other possible URL pattern. The number we will interpret as an object ID. Thanks to how the regular expression is formulated, the pattern recognizer stores the number in a variable called `object_id`. This will be passed to the view (see below). We add the imported view function (`sheet`) in the second argument. We also add the `name` keyword to identify the URL pattern itself. You should always name your URL patterns, this makes them easy to refer to in html templates using the `{% url %}` tag (but we won't get more into that in this tutorial).
+That is, `sheet/` followed by a number, rather than some other possible URL pattern. We will interpret this number as object ID. Thanks to how the regular expression is formulated, the pattern recognizer stores the number in a variable called `object_id`. This will be passed to the view (see below). We add the imported view function (`sheet`) in the second argument. We also add the `name` keyword to identify the URL pattern itself. You should always name your URL patterns, this makes them easy to refer to in html templates using the `{% url %}` tag (but we won't get more into that in this tutorial).
 
 Next we create `views.py`, the view file that `urls.py` refers to.
 
 ```python
+# views.py
+
 from django.http import Http404
 from django.shortcuts import render
 from django.conf import settings
@@ -60,11 +64,11 @@ def sheet(request, object_id):
     return render(request, 'character/sheet.html', {'character': character})
 ```
 
-As explained earlier, the URL pattern parser in `urls.py` parses the URL and passes `object_id` to our view function `sheet`. We do a database search for the object using this number. We also makes sure such an object exists and that it is actually a Character. The view function is also handed a `request` object. This gives us information about the request, such as if a logged-in user viewed it - we won't use that information here but it is good to keep in mind. 
+As explained earlier, the URL pattern parser in `urls.py` parses the URL and passes `object_id` to our view function `sheet`. We do a database search for the object using this number. We also make sure such an object exists and that it is actually a Character. The view function is also handed a `request` object. This gives us information about the request, such as if a logged-in user viewed it - we won't use that information here but it is good to keep in mind. 
 
-On the last line, we call the `render` function. Apart from the `request` object, the `render` function takes a path to an html template to render and a dictionary with extra data you want to pass into said template. As extra data we pass the Character object we just found. In the template it will be available as the variable "character". 
+On the last line, we call the `render` function. Apart from the `request` object, the `render` function takes a path to an html template and a dictionary with extra data you want to pass into said template. As extra data we pass the Character object we just found. In the template it will be available as the variable "character". 
 
-The html template is created in your `character` app folder, as `templates/character/sheet.html`. You may have to manually create both `template` and its subfolder `character`. Here's the template to create:
+The html template is created as `templates/character/sheet.html` under your `character` app folder. You may have to manually create both `template` and its subfolder `character`. Here's the template to create:
 
 ````html
 {% extends "base.html" %}
@@ -128,13 +132,15 @@ We can do a little bit of logic here as well. We use the `{% for %} ... {% endfo
 The last file we need to edit is the master URLs file. This is needed in order to smoothly integrate the URLs from your new `character` app with the URLs from Evennia's existing pages. Find the file `game/gamesrc/web/urls.py` and update its `patterns` list as follows:
 
 ```python
+# game/gamesrc/web/urls.py
+
 patterns = [
     url(r'^character/', include('game.gamesrc.web.character.urls',
                                 namespace='character', app_name='character')),
-]
+    ]
 ```
 
-Now, reload the server with `python evennia.py reload` and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
+Now reload the server with `python evennia.py reload` and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
 
 Try updating the stats in-game and refresh the page in your browser. The results should show immediately.
 
