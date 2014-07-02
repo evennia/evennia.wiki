@@ -10,7 +10,7 @@ The main resource for coders is the [Developer Central](Developer Central) - ref
 
 ### Coding basics
 
-These instructions go into specific details are how to set things up, code and use some basic features. Both of the following works as a first dive into Evennia, which you start with depends on the learning style you prefer. 
+These instructions go into specific details about how to set things up, code and use some basic features. Both of the following tutorials work as a first dive into Evennia, which you start with depends on the learning style you prefer. 
 
 - [Tutorial: First Steps Coding](First Steps Coding) - learn each basic feature on their own through step-by-step instruction. 
 - [Tutorial: A small first game](Tutorial for basic MUSH like game) - learn basic features step-by-step while building a small game from scratch.
@@ -19,6 +19,7 @@ Other basic tutorials:
 
 - [Tutorial: Adding a new default command](Adding Command Tutorial) - reiterates the First Steps tutorial with alternate examples.
 - [Tutorial: Adding new Object typeclasses and defaults](Adding Object Typeclass Tutorial) - reiterates the First Steps tutorial with alternate examples. 
+- [Tutorial: Website customization](Web Tutorial) - learn how to start customizing your game's web presence. 
 - [The Tutorial World](Tutorial World Introduction) is a full (if small) solo-adventure game that comes with the Evennia distribution.
 - See also the `contrib/` folder and the `example/` subdirectories inside the various folders of `game/gamesrc/`.
 
@@ -32,7 +33,7 @@ These tutorials answers some often asked how-to questions and known stumbling bl
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
-- [Tutorial: Creating Your Own Web Page](Web Tutorial)
+- [Tutorial: Build a web page displaying a game character](Web Character View Tutorial)
 - [Hints: Implementing a game rule system](Implementing a game rule system)
 - [Hints: Implementing cooldowns for commands](Command Cooldown)
 - [Hints: Designing commands that take time to finish](Command Duration)
