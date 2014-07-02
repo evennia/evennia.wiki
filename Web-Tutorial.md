@@ -9,7 +9,7 @@ Evennia's website code and configuration files are located in `src/web`. Since i
 1. Copy the `urls.py` from `game/gamesrc/web/examples/` to `game/gamesrc/web/`.
 1. Add the following line to your `game/settings.py` file:
 
-```ROOT_URLCONF = 'game.gamesrc.web.urls'```
+    ```ROOT_URLCONF = 'game.gamesrc.web.urls'```
 
 The example urls.py file automatically imports the default web page information but allows you to override it by changing the `patterns` list in this file. We shall do this later in the tutorial.
 
@@ -19,7 +19,7 @@ Django is a web framework. It gives you a set of development tools for building 
 
 Django projects are split up into apps, and these apps all contribute to one project. For instance, you might have an app for conducting polls, or an app for showing news posts, or, like us, one for creating a web client.
 
-Each of these applications has a `urls.py` file, which specifies what URLs are used by the app, a `views.py` file for the code that the URLs activate, a `templates` directory for displaying the results of that code in `html` for the user, and a `static` folder that holds assets like CSS, Javascript, and Image files. Django applications may also have a `models.py` file for storing information in the database, however we will not go into models for this tutorial.
+Each of these applications has a `urls.py` file, which specifies what [URL](http://en.wikipedia.org/wiki/Uniform_resource_locator)s are used by the app, a `views.py` file for the code that the URLs activate, a `templates` directory for displaying the results of that code in [HTML](http://en.wikipedia.org/wiki/Html) for the user, and a `static` folder that holds assets like [CSS](http://en.wikipedia.org/wiki/CSS), [Javascript](http://en.wikipedia.org/wiki/Javascript), and Image files. Django applications may also have a `models.py` file for storing information in the database, however we will not go into models for this tutorial.
 
 ## Changing the logo on the front page
 
@@ -27,21 +27,21 @@ Evennia's default logo is a fun little googly-eyed snake wrapped around a gear g
 
 Django web apps all have static assets: CSS files, Javascript files, and Image files. In order to make sure the final project has all the static files it needs, it collects the files from every app's `static` folder and places it in the `STATIC_ROOT` defined in `settings.py`. By default, the Evennia `STATIC_ROOT` is `game/gamesrc/web/static`.
 
-Because it pulls files from all of those separate place and puts them in one folder, it's possible for one file to overwrite another. Django projects usually make the folder inside of their `static` folder unique to prevent doing this accidentally. But since we're looking to overwrite the logo, we shall do it on purpose.
+Because it pulls files from all of those separate place and puts them in one folder, it's possible for one file to overwrite another. We will use this to plug in our own files without having to change anything in `src/`. 
 
-By default, Evennia is configured to pull files from `game/gamesrc/web/static_overrides` after all other static files so that they will overwrite any other files that were collected with the same name. To figure out what we should name our logo file, we need to look at the default web application.
+By default, Evennia is configured to pull files from `game/gamesrc/web/static_overrides` *after* all other static files. That means that files in `static_overrides` folder will overwrite any previously loaded files *having the same path within its static folder*.
 
-The default web application is in `src/web/`. We can see that there is a `static` folder here, which contains a folder named `evennia_general`. If we browse down, we'll eventually find the full path to the logo file: `src/web/static/evennia_general/images/evennia_logo.png`.
+The default web application is in `src/web/`. We can see that there is a `static` folder here. If we browse down, we'll eventually find the full path to the logo file: `src/web/static/evennia_general/images/evennia_logo.png`.
 
-Since our `static_overrides` folder is treated like a `static` folder, we only have to worry about the back end of that path: `evennia_general/images/evennia_logo.png`.
+Since our `static_overrides` folder is treated like a `static` folder, we only have to worry about the part of the path inside the `static` folder: `evennia_general/images/evennia_logo.png`.
 
-So, to change the logo, we need to create the folder path `evennia_general/images/` in `static_overrides` and place a file named `evennia_logo.png` in it. The final path for this file would be: `game/gamesrc/web/static_overrides/evennia_general/images/evennia_logo.png`.
+So, to change the logo, we need to create the folder path `evennia_general/images/` in `static_overrides`. We then rename our own logo file to `evennia_logo.png` and copy it there. The final path for this file would thus be: `game/gamesrc/web/static_overrides/evennia_general/images/evennia_logo.png`.
 
 To get this file pulled in, change to the `game` directory and run:
 
 `python evennia.py reload`
 
-This will reload the configuration and bring in the new file. For the Django saavy, you could also run:
+This will reload the configuration and bring in the new file. For the Django savvy, you could also run:
 
 `python manage.py collectstatic`
 
