@@ -45,13 +45,13 @@ To get this file pulled in, change to the `game` directory and run:
 python evennia.py reload
 ````
 
-This will reload the configuration and bring in the new file. For the Django savvy, you could also run:
+This will reload the configuration and bring in the new static file(s). If you didn't want to reload the server you could instead use
 
 ````
 python manage.py collectstatic
 ````
 
-...to make sure only to copy the new static files, and not reload the website configuration.
+to only update the static files without any other changes.
 
 ## Changing the Front Page's Text
 
