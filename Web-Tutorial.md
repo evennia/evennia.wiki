@@ -13,7 +13,7 @@ Evennia's website code and configuration files are located in `src/web`. Since i
     ROOT_URLCONF = 'game.gamesrc.web.urls'
     ````
 
-The example urls.py file automatically imports the default web page information but allows you to override it by changing the `patterns` list in this file. We shall do this later in the tutorial.
+The example `urls.py` file automatically imports the default web page information but allows you to override it by changing the `patterns` list in this file. We shall do this later in the tutorial.
 
 ## A Basic Overview
 
@@ -103,7 +103,7 @@ def sheet(request, object_id):
     return render(request, 'character/sheet.html', {'character': character})
 ```
 
-...And here's the `urls.py` (**Note**: you may have to create this file if a blank one wasn't generated for you):
+Below is the `urls.py` (**Note**: you may have to create this file if a blank one wasn't generated for you):
 
 ```python
 from django.conf.urls import url
@@ -113,7 +113,7 @@ urlpatterns = [
     url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
 ```
 
-First, let's look at `urls.py`. This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*, which are outside of the scope of this tutorial. However, briefly, regular expressions are a mini-language for specifying patterns that strings may be matched against. [You can learn more about Python's regular expressions here](https://docs.python.org/2/howto/regex.html). For now, just know that this regular expression requires that the visitor's URL look something like:
+First, let's look at `urls.py`. This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*. Regular expressions are patterns for matching strings, written in a special syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like:
 
 ````
 sheet/123/
