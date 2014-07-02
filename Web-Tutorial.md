@@ -57,13 +57,13 @@ to only update the static files without any other changes.
 
 The default front page for Evennia contains information about the Evennia project. You'll probably want to replace this information with information about your own project. Changing a template is done very similarly to how you change a file, like in the logo section above.
 
-Like static files, Django looks through a series of template folders to find the file it wants. The difference is that Django does not copy all of the template files into one place, it just searches through the template folders until it finds a template that matches what it's looking for. This means that when you edit a template, the changes are instant. You don't have to reload the server or run any extra commands to see these changes.
+Like static files, Django looks through a series of template folders to find the file it wants. The difference is that Django does not copy all of the template files into one place, it just searches through the template folders until it finds a template that matches what it's looking for. This means that when you edit a template, the changes are instant. You don't have to reload the server or run any extra commands to see these changes - reloading the web page in your browser is enough.
 
 To replace the index page's text, we'll need to find the template for it. We'll go into more detail about how to determine which template is used for rendering a page when we create our own page later. For now, you should know that the template is stored in `src/web/templates/evennia_general/index.html`.
 
 To replace this template file, you will want to find the `game/gamesrc/web/template_overrides/` directory. Much like with replacing the logo, you'll want the final file to be: `game/gamesrc/web/template_overrides/evennia_general/index.html`. 
 
-**HINT**: It's usually easier to just copy the template over, and edit it in place. The index page in the file already has all the markup and and tags, ready for editing.
+**HINT**: It's usually easier to just copy the original template over and edit it in place. The original file already has all the markup and tags, ready for editing.
 
 ## Creating Your Own Web App and Pages
 
