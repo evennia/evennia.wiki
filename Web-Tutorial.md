@@ -9,7 +9,9 @@ Evennia's website code and configuration files are located in `src/web`. Since i
 1. Copy the `urls.py` from `game/gamesrc/web/examples/` to `game/gamesrc/web/`.
 1. Add the following line to your `game/settings.py` file:
 
-    ```ROOT_URLCONF = 'game.gamesrc.web.urls'```
+    ````python
+    ROOT_URLCONF = 'game.gamesrc.web.urls'
+    ````
 
 The example urls.py file automatically imports the default web page information but allows you to override it by changing the `patterns` list in this file. We shall do this later in the tutorial.
 
@@ -39,11 +41,15 @@ So, to change the logo, we need to create the folder path `evennia_general/image
 
 To get this file pulled in, change to the `game` directory and run:
 
-`python evennia.py reload`
+````
+python evennia.py reload
+````
 
 This will reload the configuration and bring in the new file. For the Django savvy, you could also run:
 
-`python manage.py collectstatic`
+````
+python manage.py collectstatic
+````
 
 ...to make sure only to copy the new static files, and not reload the website configuration.
 
@@ -109,11 +115,15 @@ urlpatterns = [
 
 First, let's look at `urls.py`. This file contains all of the URL patterns for the application. Patterns are specified as *regular expressions*, which are outside of the scope of this tutorial. However, briefly, regular expressions are a mini-language for specifying patterns that strings may be matched against. [You can learn more about Python's regular expressions here](https://docs.python.org/2/howto/regex.html). For now, just know that this regular expression requires that the visitor's URL look something like:
 
-`sheet/123/`
+````
+sheet/123/
+````
 
 ...in order to view the page, and not:
 
-`sheet/stuff/`
+````
+sheet/stuff/
+````
 
 ...or something completely unrelated. It stores the ID number in a variable called `object_id`, which is passed to the view. The view function is the second argument of the URL pattern. The third argument is the `name` argument. You should always name your URL patterns, so that they can be easily referred to in templates later using the `{% url %}` tag, though the `{% url %}` tag's use will not be covered in this tutorial.
 
@@ -123,7 +133,7 @@ On the last line, we call the `render` function. The render function takes the r
 
 You will create this file at `game/gamesrc/web/character/templates/character/sheet.html`. You may have to create `template` and its subfolder `character`. Here's the template we shall make:
 
-```
+````html
 {% extends "base.html" %}
 {% block content %}
 
@@ -170,7 +180,7 @@ You will create this file at `game/gamesrc/web/character/templates/character/she
       <p class="warning">This character has not yet been approved!</p>
     {% endif %}
 {% endblock %}
-```
+````
 
 The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the the theme `prosimii`, and you can find it, and `base.html` in `src/web/templates/prosimii`. Like other templates, these can be overwritten.
 
@@ -189,7 +199,7 @@ patterns = [
 ]
 ```
 
-Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character #1 at [http://localhost:8000/character/sheet/1/](http://localhost:8000/character/sheet/1/).
+Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character #1 at `http://localhost:8000/character/sheet/1/`
 
 Try updating the stats in-game and refreshing the page. The result should be instantaneous.
 
