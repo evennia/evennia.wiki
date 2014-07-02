@@ -25,7 +25,8 @@ Here's how to define a new Object typeclass in code:
         """    
         def at_object_creation(self):
             "this is called only once, when object is first created"
-            # add a persistent attribute 'desc' to object (this is pretty silly).
+            # add a persistent attribute 'desc' 
+            # to object (silly example).
             self.db.desc = "This is a pretty rose with thorns."     
 ```
    
