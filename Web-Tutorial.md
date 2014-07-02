@@ -65,4 +65,5 @@ To replace this template file, you will want to find the `game/gamesrc/web/templ
 
 **HINT**: It's usually easier to just copy the original template over and edit it in place. The original file already has all the markup and tags, ready for editing.
 
-For further hints on working with the web presence, you could not continue to the [Web-based Character view Tutorial](Web Character View Tutorial) where you learn to make a web page that displays in-game character stats. You can also look at [Django's own tutorial](https://docs.djangoproject.com/en/1.6/intro/tutorial01/) to get more insight in how Django works and what possibilities exist.
+
+*For further hints on working with the web presence, you could now continue to the [Web-based Character view Tutorial](Web Character View Tutorial) where you learn to make a web page that displays in-game character stats. You can also look at [Django's own tutorial](https://docs.djangoproject.com/en/1.6/intro/tutorial01/) to get more insight in how Django works and what possibilities exist.*
