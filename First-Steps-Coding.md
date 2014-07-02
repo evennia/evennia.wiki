@@ -118,7 +118,7 @@ Note that the new [Attributes](Attributes) will only be stored on *newly* create
 
 To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). From this character you should be able to use `@py self.get_abilities()` and get your abilities displayed back to you.
 
-Alternatively you can add the needed Attributes on your existing Character object using the `@set` command (as Builder): 
+Alternatively you can add the needed Attributes on your existing Character object using the `@set` command.
  
     @set self/strength = 2
 
