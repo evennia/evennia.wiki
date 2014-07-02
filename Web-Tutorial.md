@@ -199,7 +199,7 @@ patterns = [
 ]
 ```
 
-Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character #1 at `http://localhost:8000/character/sheet/1/`
+Now, reload the server with `python evennia.py reload`, and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
 
 Try updating the stats in-game and refreshing the page. The result should be instantaneous.
 
