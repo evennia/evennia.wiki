@@ -74,7 +74,7 @@ The connection screen is now taken from this new module (you shouldn't see any d
 
 The *pluggable modules* section of `src/settings_default.py` lists all the pluggable modules Evennia looks for. Most (not all) have templates in `game/gamesrc/conf/examples/` and installing them follows the same principle. 
 
-## Caveat on changing already created objects
+### Caveat on changing already created objects
 
 If you do the above changes -after- you have added data to your database, you may not see the effects on already created objects. This is due to the object storing the path it needs at creation and not knowing it has been updated. 
 
@@ -82,11 +82,11 @@ Evennia actually tries to convert existing objects once the default changes, but
 
 If you don't want to reset the database, you need to manually loop over your objects (for example using the `@py` command] and update things. It is not difficult (and only needs to be done once) but it requires some Django knowledge. Ask on the mailing list or on IRC if you have trouble. 
 
-# Your first changes
+## Your first changes
 
 Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [Tutorials](Tutorials) for more step-by-step help and special cases. 
 
-## Tweak default Character
+### Tweak default Character
 
 We will add some simple rpg attributes to our default Character. In the next section we will follow up with a new command to view those attributes.
 
@@ -130,7 +130,7 @@ The values should now be returned by `@py self.get_abilities()`.
 
 See the [Object Typeclass tutorial](Adding Object Typeclass tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
-## Add a new default command
+### Add a new default command
 
 The `@py` command is only available to privileged users. Let's add a new [command](Commands) to list the abilities we added in the previous section. 
 
@@ -182,7 +182,7 @@ Next edit `game/gamesrc/commands/cmdset.py` (you should have copied this one fro
 
 You should now be able to use `abilities` (or its alias `abi`) as part of your normal commands. See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands](Commands) section for detailed documentation about the Command system.
 
-## Make an object of a new Typeclass
+### Make an object of a new Typeclass
 
 Let's test to make a new type of object. This example is an object that returns some random comment when you look at it. 
 

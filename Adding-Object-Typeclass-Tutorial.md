@@ -49,7 +49,7 @@ That's it. Below is a `Heavy` Typeclass that you could try. Note that the [Locks
            # expand the default cmdset with your own custom set (defined elsewhere)
            self.cmdset.add(HeavySet)
 ```
-## Change Default Rooms, Exits, Character Typeclass
+### Change Default Rooms, Exits, Character Typeclass
 
 This is only slightly more complex than creating any other Typeclass. In fact it only includes one extra step - telling Evennia to use the new default.
 
@@ -61,7 +61,7 @@ Let's say we want to change Rooms to use our new typeclass `MyRoom`.
 
 For example the `@dig` and `@tunnel` commands will henceforth use this new default when digging new rooms whenever you don't give a typeclass explicitly. For the other sub-types, change `BASE_CHARACTER_TYPECLASS` (used by character creation commands) and `BASE_EXIT_TYPECLASS` (used by `@dig`/`@tunnel` etc) respectively. 
 
-## Change the default Object Typeclass
+### Change the default Object Typeclass
 
 Changing the root `Object` class works identically to changing the `Character`, `Room` or `Exit` typeclass. After having created your new typeclass, set `settings.BASE_OBJECT_TYPECLASS` to point to your new class. Let's say you call your new default `Object` class `MyObject`. 
 
@@ -85,7 +85,7 @@ This will give you maximum flexibility with creating and expanding your own type
         "My own expandable room class"
         pass
 ```
-# Updating existing objects
+## Updating existing objects
 
 Let's say you have already created a slew of objects (Characters, Rooms, what have you). Now you change the default typeclass for that type of object (as described above). Unfortunately those old objects will not know about this yet. If you want to update them you have to do this manually. Luckily you only have to do this once, but it's a good case for planning your game and its base typeclasses *before* starting to build stuff.
 
@@ -112,7 +112,7 @@ For larger changes, you are best off to do the change using code. Typeclassed ob
 ```    
 Above we use one of the Django database managers to query the database. We are looking for the main thing typeclasses store in the database, namely the full python path to the typeclass. We find all objects still using the old typeclass and swap them to the new on. For more on Django database access, see the Django manual and/or peruse `ev.managers`.
 
-# Notes
+## Notes
 
 All above examples puts each class in its own module. This makes it easy to find, but it is really up to you how you organize things. There is nothing stopping you from putting all base classes into one module, for example. 
 

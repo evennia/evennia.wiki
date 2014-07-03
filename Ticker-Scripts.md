@@ -11,7 +11,7 @@ Rather than checking over and over on the off-chance that something changed, con
 
 So, in summary, if you consider a ticker script that will fire very often but which you expect to do nothing 99% of the time, ponder if you can handle things some other way. A self-reporting solution is usually cheaper also for fast-updating properties. The main reason you do need a ticker is rather when the timing itself is important. 
 
-# Ticker example - night/day system
+## Ticker example - night/day system
 
 Let's take the example of a night/day system. The way we want to use this is to have all outdoor rooms echo time-related messages to the room. Things like "The sun sets", "The church bells strike midnight" and so on. 
 
@@ -88,7 +88,7 @@ Here's the more efficient example (only showing the new stuff).
 
 Note that this ticker is unconnected to Evennia's default global in-game time script, and will thus be out of sync with that. A more advanced example would entail this script checking the current game time (in `at_script_creation()` or in `at_start()`) so it can pick a matching starting point in its cycle. 
 
-## Testing the night/day ticker
+### Testing the night/day ticker
 
 Tickers are really intended to be created and handled from your custom commands or in other coded systems. An "outdoor" room typeclass would probably subscribe to the ticker itself from its `at_object_creation()` hook. Same would be true for mobs and other objects that could respond to outside stimuli (such as the presence of a player) in order to subscribe/unsubscribe. 
 

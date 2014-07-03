@@ -6,8 +6,7 @@ The `@py` command supplied with the default command set of Evennia allows you to
     @py 1+2 
     <<< 3
 
-## Available variables
-
+## Available variables 
 A few local variables are made available when running `@py`. These offer entry into the running system.
 
 - **self** / **me** - the calling object (i.e. you)
@@ -74,7 +73,7 @@ In doing so however, keep in mind the difference between [Typeclasses Database O
     @py ev.managers.objects.get(id=1).__class__
     <<< <class 'src.objects.models.ObjectDB'>
 
-# Testing code outside the game
+## Testing code outside the game
 
 `@py` has the advantage of operating inside a running server (sharing the same process), where you can test things in real time. Much of this *can* be done from the outside too though. 
 
