@@ -26,7 +26,7 @@ You can connect IRC to any Evennia channel (so you could connect it to the defau
 
 You will automatically join the new channel.
 
-Next we will create a connection to an external IRC network and channel. There are many, many IRC nets. [Here](http://www.irchelp.org/irchelp/networks/popular.html) is a list of some of the biggest ones, the one you choose is not really very important unless you want to connect to a particular channel (also make sure that the network allows for "bots" to connect).
+Next we will create a connection to an external IRC network and channel. There are many, many IRC nets. [Here is a list](http://www.irchelp.org/irchelp/networks/popular.html) of some of the biggest ones, the one you choose is not really very important unless you want to connect to a particular channel (also make sure that the network allows for "bots" to connect).
 
 For testing, we choose the *Freenode* network, `irc.freenode.net`. We will connect to a test channel, let's call it *#myevennia-test* (an IRC channel always begins with `#`). It's best if you pick an obscure channel name that didn't exist previously - if it didn't exist it will be created for you. *Don't* connect to `#evennia` for testing and debugging, that is Evennia's official chat channel!
 
@@ -61,4 +61,4 @@ Your Evennia gamers can now chat with users on external IRC channels!
 
 ## Talking between IRC and IMC
 
-You can easily connect IRC and IMC by simply connecting them to the same Evennia channel. IMC connections are described [here](IMC2).
+You can easily connect IRC and IMC by simply connecting them to the same Evennia channel. IMC connections are described on the [IMC2](IMC2) page.
