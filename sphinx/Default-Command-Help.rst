@@ -8,7 +8,7 @@ lost.*
 commands in 9 source files.
 | Our policy for adding default commands is outlined `here`_. More
 information about how
-| commands work can be found in the `Command`_ documentation.
+| commands work can be found in the documentation for `Commands`_.
 
 A-Z
 ---
@@ -2689,7 +2689,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 `open source (unloggedin.py)`_
 
 .. _here: Using%20Mux%20as%20a%20Standard
-.. _Command: Commands.html
+.. _Commands: Commands.html
 .. _@about: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-about-cmdabout
 .. _@alias: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-alias-cmdsetobjalias
 .. _@ban: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ban-cmdban

@@ -44,7 +44,7 @@ a new channel ``irc``.
 You will automatically join the new channel.
 
 Next we will create a connection to an external IRC network and channel.
-There are many, many IRC nets. `Here`_ is a list of some of the biggest
+There are many, many IRC nets. `Here is a list`_ of some of the biggest
 ones, the one you choose is not really very important unless you want to
 connect to a particular channel (also make sure that the network allows
 for “bots” to connect).
@@ -112,10 +112,10 @@ Talking between IRC and IMC
 ---------------------------
 
 You can easily connect IRC and IMC by simply connecting them to the same
-Evennia channel. IMC connections are described `here`_.
+Evennia channel. IMC connections are described on the `IMC2`_ page.
 
 .. _IRC (Internet Relay Chat): http://en.wikipedia.org/wiki/Internet_Relay_Chat
 .. _Channels: Communications.html
 .. _twisted.words: http://twistedmatrix.com/trac/wiki/TwistedWords
-.. _Here: http://www.irchelp.org/irchelp/networks/popular.html
-.. _here: IMC2.html
+.. _Here is a list: http://www.irchelp.org/irchelp/networks/popular.html
+.. _IMC2: IMC2.html

@@ -81,7 +81,11 @@ need to do this once).
    eventual bugs.
 #. When you are sure your new class works okay, add the following line
    to ``game/settings.py``:
-    ``BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"``
+
+   .. code:: python
+
+       BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"
+
 #. ``@reload`` Evennia (this will not kick anyone from the game).
 
 Here is the simple change to the ``character.py`` file:
