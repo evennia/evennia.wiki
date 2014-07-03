@@ -92,7 +92,8 @@ All interaction is done from a terminal window. You might need to get the [Xcode
 
 Windows users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/).
 
-**Windows ActivePython**
+##### Windows ActivePython
+
 *Note: Currently (June 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment not recommended to use ActivePython.*
 
 Windows users have the option of using [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. This has the advantage of easier pre-compiled Windows packages. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `pip` above. This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
@@ -103,10 +104,12 @@ After installing ActivePython you may need to restart the terminal/DOS window to
 
 This installs almost everything you need in one go. You then just need to get GIT. Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/). 
 
-**Windows Virtual environment** 
+##### Windows Virtual environment 
+
 This works the same as for other operating systems. It may be that Twisted fails to install due to requiring compilation. If so you may need to look into setting up a C compiler like [MinGW](http://sourceforge.net/projects/mingw/files/MSYS/Extension/). If this feels too cumbersome you probably just want to install Twisted from its normal Windows installer as mentioned in the next section.
 
-**Windows separate install of packages**
+##### Windows separate install of packages
+
 You can also manually download and install all the Python packages individually. You also need to separately get each package's dependencies as listed above. This is straight forward and just takes a little more time. Most libraries have normal Windows installers: Just download, run them and follow the instructions. In some cases there may not be a clickable installer but instead a `setup.py` file. Just use the Windows command line to `cd` to the downloaded (and unpacked) folder on your hard drive. Enter `python setup.py install` to install it - that's it. 
 
 ### Step 1: Obtaining the Server
@@ -121,9 +124,7 @@ If you have ssh keys set up in github you might want to use
 
      git clone git@github.com:evennia/evennia.git
 
-instead. 
-
-In the future, you do  
+instead. In the future, you do  
 
      git pull     
 
