@@ -58,8 +58,7 @@ Here is the simple change to the `character.py` file:
             self.db.power = 1         
             self.db.combat_score = 1
 ```
-We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. 
-Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it). To update yourself, run 
+We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it). To update yourself, run 
 
      @typeclass/force/reset self=game.gamesrc.objects.character.Character
 
@@ -235,8 +234,7 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
                                          (caller.key, "s", combat_score),
                                          exclude=caller)
 ```            
-What we do here is simply to generate a "combat score" using Python's inbuilt `random.randint()` function. We then store that and echo the result to everyone
-involved. 
+What we do here is simply to generate a "combat score" using Python's inbuilt `random.randint()` function. We then store that and echo the result to everyone involved. 
 
 To make the `+attack` command available to you in game, go back to `game/gamesrc/commands/cmdset.py`. You should already be importing `mushcommands` at the top from when you added your `+setpower` command.
 
@@ -254,8 +252,7 @@ Next we want to be able to display the combat score of a given Character just by
     Tom (combat score: 3)
     This is a a great warrior.
 
-We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. 
-So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
+We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns.  So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
 Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. The default implementation of `return appearance` is found in  `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L823)). If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
 
@@ -285,9 +282,7 @@ Go back to your custom Character typeclass in `game/gamesrc/objects/character.py
                 text += cscore
             return text
 ```
-What we do is to simply let the default `return_appearance` do its thing (`super` will call
-the parent's version of the same method). We then split out the first line of this text,
-append our `combat_score` and put it back together again. 
+What we do is to simply let the default `return_appearance` do its thing (`super` will call the parent's version of the same method). We then split out the first line of this text, append our `combat_score` and put it back together again. 
 
 `@reload` the server and you should be able to look at other Characters and see their current combat scores.
 

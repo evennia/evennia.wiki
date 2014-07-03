@@ -1,10 +1,10 @@
 [](How to use and add help files to the game.)
-An important part of Evennia is the online help system. This allows the players and staff alike to learn how to use the game's commands as well as other information pertinent to the game. The help system has many different aspects, from the normal editing of help entries from inside the game, to auto-generated help entries during code development using the *auto-help system*. 
-<wiki:toc max_depth="3" />
+
+An important part of Evennia is the online help system. This allows the players and staff alike to learn how to use the game's commands as well as other information pertinent to the game. The help system has many different aspects, from the normal editing of help entries from inside the game, to auto-generated help entries during code development using the *auto-help system*.
 
 ## Viewing the help database
 
-The main command is `help`. 
+The main command is `help`: 
 
      help [searchstring]
 
@@ -17,6 +17,7 @@ One important use of the help system is to teach the use of in-game commands. Ev
 The auto-help system uses the `__doc__` strings of your command definitions and formats this to a nice-looking help entry. This makes for a very easy way to keep the help updated - just document your commands well abd updating the help file is just a `@reload` away. There is no need to manually create and maintain help database entries for commands; as long as you keep the docstrings updated your help will be dynamically updated for you as well.
 
 Example (from a module with command definitions): 
+
 ```python
     class CmdMyCmd(Command):
        """
@@ -37,6 +38,7 @@ Example (from a module with command definitions):
        help_category = "Building"
         ...
 ```
+
 The text at the very top of the command class definition is the class' `__doc__`-string and will be shown to users looking for help. Try to use a consistent format - all default commands are using the structure shown above. You should also supply the `help_category` class property if you can; this helps to group help entries together for easier finding (if you don't supply a help_category, "General" will be assumed). 
 
 ## Other help entries (entries stored in database)

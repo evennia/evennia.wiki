@@ -13,8 +13,7 @@ From left to right, these show `MULTISESSION_MODE` 0, 1 and 2. In all cases the 
 - In mode 1 (middle), each Player can hold any number of sessions but they are all treated equal. This means all giving a command in one client is doing exactly the same thing as doing so in any other connected client. All sessions will see the same output and e.g. giving the `@quit` command will kill all sessions.
 - In mode 2 (right) each Player can hold any number of sessions and they are kept separate from one another. This allows a single player to puppet any number of Characters and Objects.
 
-Apart from storing login information and other account-specific data, the Player object is what is chatting on [Channels](Communications). It is also a good place to store [Permissions](Locks) to be consistent 
-between different in-game characters as well as configuration options. Players are [Typeclassed](Typeclasses) entities defaulting to use `settings.BASE_PLAYER_TYPECLASS`. They also hold a [Command Set](Command Sets) defaulting to the set defined by `settings.CMDSET_PLAYER`.
+Apart from storing login information and other account-specific data, the Player object is what is chatting on [Channels](Communications). It is also a good place to store [Permissions](Locks) to be consistent between different in-game characters as well as configuration options. Players are [Typeclassed](Typeclasses) entities defaulting to use `settings.BASE_PLAYER_TYPECLASS`. They also hold a [Command Set](Command Sets) defaulting to the set defined by `settings.CMDSET_PLAYER`.
 
 Logged into default Evennia, you can use the `@ooc` command to leave your current [Character](Objects) and go into OOC mode. You are quite limited in this mode, basically it works like a simple chat program. It acts as a staging area for switching between Characters (if your game supports that) or as a safety mode if your Character gets deleted. Use `@ic` to attempt to puppet a Character. 
 
@@ -24,12 +23,11 @@ Note that the Player object can and often do have a different set of [Permission
 
 You will usually not want more than one Player typeclass for all new players (but you could in principle create a system that changes a player's typeclass dynamically). 
 
-An Evennia Player is, per definition, a Python class that includes 
-`src.players.player.Player` among its parents (if you are aware 
-of how [Typeclasses](Typeclasses) work, this is a typeclass linked to the 
-`PlayerDB` database model). You can also inherit from `ev.Player` which is a shortcut.
+An Evennia Player is, per definition, a Python class that includes `src.players.player.Player` among its parents (if you are aware of how [Typeclasses](Typeclasses) work, this is a typeclass linked to the `PlayerDB` database model). You can also inherit from `ev.Player` which is a shortcut.
 
 Here's how to define a new Player typeclass in code: 
+
+```python
     from ev import Player
     class ConfigPlayer(Player):
         """
@@ -43,12 +41,12 @@ Here's how to define a new Player typeclass in code:
             self.db.config_2 = False      #       "
             self.db.config_3 = 1          #       "
             # ... whatever else our game needs to know
+```
 There is no pre-made folder in `game/gamesrc` to store custom player typeclasses. Make your own folder or store it in `gamesrc/objects` (remember that if you make your own folder you need to add an empty `__init__.py` file so that you can import the file later). To change which object becomes the Player object for new players, set the variable `BASE_PLAYER_TYPECLASS` in your `settings.py` file. 
 
 ## Properties on Players
 
-Beyond those properties assigned to all typeclassed objects (see [Typeclasses](Typeclasses)), the Player
-also has the following custom properties: 
+Beyond those properties assigned to all typeclassed objects (see [Typeclasses](Typeclasses)), the Player also has the following custom properties: 
 
 - `user` - a unique link to a `User` Django object, representing the logged-in user.
 - `obj` - an alias for `character`.

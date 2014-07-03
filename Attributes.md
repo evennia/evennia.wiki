@@ -3,8 +3,7 @@
 
 When performing actions in Evennia it is often important that you store data for later. If you write a menu system, you have to keep track of the current location in the menu tree so that the player can give correct subsequent commands. If you are writing a combat system, you might have a combattant's next roll get easier dependent on if their opponent failed. Your characters will probably need to store roleplaying-attributes like strength and agility. And so on.
 
-[Typeclassed](Typeclasses) game entities ([Players](Players), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications)) always have *Attributes* associated with them.
-Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python *list* to the `key` property no matter how hard you tried). `Attributes` come into play when you want to assign arbitrary data to arbitrary names.
+[Typeclassed](Typeclasses) game entities ([Players](Players), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications)) always have *Attributes* associated with them.  Attributes are used to store any type of data 'on' such entities. This is different from storing data in properties already defined on entities (such as `key` or `location`) - these have very specific names and require very specific types of data (for example you couldn't assign a python *list* to the `key` property no matter how hard you tried). `Attributes` come into play when you want to assign arbitrary data to arbitrary names.  
 
 ## Saving and Retrieving data
 
