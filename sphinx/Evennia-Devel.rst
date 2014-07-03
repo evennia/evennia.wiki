@@ -5,7 +5,7 @@ This page serves as a changelog of the various bigger updates of Evennia
 over time.
 
 Memory optimizations of June 2014
-=================================
+---------------------------------
 
 *Text from original announcement*. See also the `Devblog post`_.
 
@@ -82,14 +82,14 @@ cache. You probably won’t need to mess with this until you run a
 production server.
 
 Status as of May 2014
-=====================
+---------------------
 
 We are in a stretch of fixing bugs and optimizing. There is work ongoing
 of limiting the memory footprint of Evennia, this has not yet merged
 with master.
 
 ANSIString/Evtable/Evform push of Feb-April 2014
-================================================
+------------------------------------------------
 
 This saw a series of work by contributor Kelketek on implementing a
 subclass of strings that can handle ANSI markers in a transparent way.
@@ -98,7 +98,7 @@ useful and is now slowly replacing the old third-party PrettyTable
 (although prettytable will likely remain as a backup).
 
 Github move in January 2014
-===========================
+---------------------------
 
 \*Text copied from original mailing list announcement from Jan 26. See
 also `The Devblog post`_ for a detailed account of the move.
@@ -129,7 +129,7 @@ there. See our new Version Control wiki page for more info on using GIT
 and contributing to Evennia.
 
 Devel-clone as of October 2013
-==============================
+------------------------------
 
 *This update focused on moving the webserver into Server as well as
 functioning OOB and reworked Attributes and Tags. Channels became
@@ -139,7 +139,7 @@ Typeclassed.*
 the mailing list post.*
 
 New features
-------------
+~~~~~~~~~~~~
 
 These are features that either don’t affect existing APIs or introduce
 new, non-colliding ones.
@@ -192,7 +192,7 @@ new, non-colliding ones.
 -  New, reworked cache system.
 
 Deprecations
-------------
+~~~~~~~~~~~~
 
 These are features that have changed but where the old way still works -
 for now.
@@ -226,7 +226,7 @@ for now.
    this purpose.
 
 Incompatibilities
------------------
+~~~~~~~~~~~~~~~~~
 
 These are features/APIs that have changed to behave differently from
 before. Using the old way will lead to errors.
@@ -272,7 +272,7 @@ before. Using the old way will lead to errors.
    core dev), the APIs of that has changed a lot. See that module.
 
 Known Issues
-------------
+~~~~~~~~~~~~
 
 -  Whereas this merge will resolve a number of Issues from the list,
    most fixed ones will be feature requests up to this point. There are
@@ -284,7 +284,7 @@ Known Issues
    IRC.
 
 Devel clone as of May 2013
-==========================
+--------------------------
 
 *This update centered around making a player able to control multiple
 characters at the same time (the multplayer*\ mode=2 feature).\*
@@ -293,7 +293,7 @@ characters at the same time (the multplayer*\ mode=2 feature).\*
    mailing list post.\_
 
 Things you have to update manually:
------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you have partially overloaded and import the default cmdsets into
 game/gamesrc, you have to update to their new names and locations:
@@ -363,7 +363,7 @@ your hooks:
    MULTISESSION\_MODE which can have a value of 0, 1 or 2.
 
 Other Changes to be aware of
-----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Many-Characters-per-Player multisession mode. See the previous post
    here.
@@ -426,7 +426,7 @@ Other Changes to be aware of
    old src.utils.format\_table (which is still around)
 
 Other changes
--------------
+~~~~~~~~~~~~~
 
 -  New internal Attribute storage, using PickledFields rather than a
    custom solution; this now also allows transparent lookups of
@@ -440,7 +440,7 @@ Other changes
 -  Updated all examples in game/gamesrc and the various APIs
 
 Status update as of December 2012
-=================================
+---------------------------------
 
 *Mostly bug fixes and various cleanup this update. This is copied from
 the mailing list post.*
@@ -480,7 +480,7 @@ were this is useful, they will be updated as I come across them or
 people report it.
 
 Status update as of October 2011
-================================
+--------------------------------
 
 *This was an update related to the changes to persistence and other
 things on the docket. This text is copied from the mailing list post.*
@@ -536,7 +536,7 @@ efforts towards defining at least one of those protocols behind the
 scenes, but time will tell what comes of it.
 
 Devel branch as of September 2011
-=================================
+---------------------------------
 
 *This update concerned the creation of the Server/Portal structure.*
 
@@ -572,7 +572,7 @@ mailing list post.*
 -  Wiki was updated to further explain the new features.
 
 Update as of May 2011
-=====================
+---------------------
 
 *This update marks the creation of the ‘contrib’ folder and some first
 contribs. The text is copied from the original mailing list post.*
@@ -629,7 +629,7 @@ you can identify commands also if they are missing following whitespace
 understand “look me” as well as “lookme”, for example.
 
 Update as of April 2011
-=======================
+-----------------------
 
 *This update adds the ability to disconnect from one’s puppet and go
 OOC.*
@@ -683,7 +683,7 @@ that’s the point. For your own game, the ooc state would be a great
 place for a Character selection/creation screen, for example.
 
 Update as of March 2011
-=======================
+-----------------------
 
 *This update introduced the new lock/permission system, replacing an old
 one where lock and permission where used interchangeably (most
@@ -730,7 +730,7 @@ myobject.access(caller, ‘delete’). The lockhandler looks up a lock with
 the access type “delete” and returns a True of False.
 
 Permissions
------------
+~~~~~~~~~~~
 
 Only Objects and Players have a “permissions” property anymore, and this
 is now only used for key strings. A permission has no special standing
@@ -746,7 +746,7 @@ though.
    permissions of those below.
 
 General fixes
--------------
+~~~~~~~~~~~~~
 
 As part of testing and debugging the new lock system I fixed a few other
 issues:
@@ -767,7 +767,7 @@ doing things. Fix it if you see it. And as usual, report bugs to the
 issue tracker.
 
 Devel branch as of September 2010
-=================================
+---------------------------------
 
 *This update added the twisted webserver and webclient. It also moved
 the default cmdset to src/.*
@@ -831,7 +831,7 @@ the default command set. The basecmd.py and basecmdset.py have been
 updated to clearer explain how to extend things.
 
 Devel branch as of August 2010
-==============================
+------------------------------
 
 *This update was a major rewrite of the orginal Evennia, introducing
 Typeclasses and Scripts as well as Commands, CmdSets and many other
@@ -841,7 +841,7 @@ features.*
 you are new to Evennia, this page is of no real interest to you.*
 
 Introduction
-------------
+~~~~~~~~~~~~
 
 | The Evennia that has been growing in trunk for the last few years is a
 wonderful piece of software, with which you can do very nice coding
@@ -872,10 +872,10 @@ report bugs, you can get it from the *griatch* branch with
 ``svn checkout http://evennia.googlecode.com/svn/branches/griatch evennia-devel``
 
 Concepts changed from trunk to devel
-------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Script parent -> Typeclasses
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 | The biggest change is probably that script parents have been replaced
 by *typeclasses*. Both handle the abstraction of in-game objects without
@@ -909,7 +909,7 @@ instantiating the model class; this so that the rather complex
 relationships can be instantiated safely behind the scenes.
 
 Command functions + !StateCommands-> Command classes + !CmdSets
----------------------------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 In trunk, there was one default group of commands in a list
 GLOBAL\_CMD\_TABLE. Every player in game used this. There was a second
@@ -957,7 +957,7 @@ with this at all!).
 |  self.caller.msg(“This is the test!”)
 
 Events + States -> Scripts
---------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The Event system of Evennia used to be a non-persistent affair; python
 objects that needed to be explicitly called from code when starting.
@@ -979,7 +979,7 @@ Oh, and Scripts have typeclasses too, just like Objects, and carries all
 the same flexibility of the Typeclass system.
 
 User + player -> User + Player + character
-------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 | In trunk there is no clear separation between the User (which is the
 django model representing the player connecting to the mud) and the
@@ -1017,7 +1017,7 @@ each other through attributes. This makes implementing multi-character
 game types much easier and less contrived than in the old system.
 
 Help database -> command help + help database
----------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Trunk stores all help entries in the database, including those created
 dynamically from the command’s doc strings. This forced a system where
@@ -1033,7 +1033,7 @@ as you like, the help command will look through both sources of help
 entries to match your query.
 
 django-perms + locks -> permission/locks
-----------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 | Trunk relies on Django’s user-permissions. These are powerful but have
 the disadvantage of being ‘app-centric’ in a way that makes sense for a
@@ -1048,7 +1048,7 @@ The permission system is working on a fundamental level, but the default
 setup probably needs some refinements still.
 
 Mux-like comms -> Generic comms
--------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The trunk comm system is decidedly MUX-like. This is fine, but the
 problem is that much of that mux-likeness is hard-coded in the engine.
@@ -1066,7 +1066,7 @@ like in/out box for every player. The default setup is still mux-like
 though.
 
 Hard-coded parsing -> user customized parsing
----------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 | Essentially all parts of parsing a command from the command line can
 be customized. The main parser can be replaced, as well as error
@@ -1076,7 +1076,7 @@ messages for multiple-search matches.
 with the same mechanisms as any command (almost any, anyway).
 
 Aliases -> Nicks
-----------------
+^^^^^^^^^^^^^^^^
 
 Aliases (that is, you choosing to for yourself rename something without
 actually changing the object itself) used to be a separate database
@@ -1087,7 +1087,7 @@ character can have its own aliases (making this a suitable start for a
 recog system too, coincidentally).
 
 Attributes -> properties
-------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^
 
 To store data persistently in trunk requires you to call the methods
 ``get_attribute_value(attr)`` and ``set_attribute(attr, value)``. This
@@ -1117,7 +1117,7 @@ anymore; indeed you should ideally not need to know the actual Field
 names.
 
 Always full persistence -> Semi/Full persistence
-------------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 | In Evennia trunk, everything has to be saved back/from the database at
 all times, also if you just need a temporary storage that you’ll use
@@ -1144,7 +1144,7 @@ persistence (but all of the engine explicitly put out ``db`` and ``ndb``
 making it work the same with both).
 
 Commonly used functions/concept that changed names
---------------------------------------------------
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 There used to be that sending data to a player object used a method
 ``emit_to()``, whereas sending data to a session used a method
@@ -1163,7 +1163,7 @@ emit\_to\_contents() -> msg\_to\_contents().
 you should just use ``obj.db.attr`` to access your attribute).
 
 How hard is it to convert from trunk to devel?
-----------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 It depends. Any game logic game modules you have written (AI codes,
 whatever) should ideally not do much more than take input/output from
@@ -1192,7 +1192,7 @@ See the examples in the ``gamesrc/scripts/`` for some ideas.
 Better docs on all of this will be forthcoming.
 
 Things not working/not implemented in devel (Aug 2010)
-------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 | All features planned to go into Devel are finished. There are a few
 | features available in Trunk that is not going to work in Devel until

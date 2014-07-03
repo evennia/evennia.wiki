@@ -20,7 +20,7 @@ in the release. For easy testing of content, rcaskey’s SMAUG importer
 will be used.
 
 TODO, first prototype
-=====================
+---------------------
 
 The first stage serves to establish a prototype implementation -
 something that shows the parts hanging together, but with only a subset
@@ -46,7 +46,7 @@ of the functionality.
 #. Import of small data set, testing.
 
 SMAUG specifics
-===============
+---------------
 
 Code Availability By Lvl
 ~~~~~~~~~~~~~~~~~~~~~~~~

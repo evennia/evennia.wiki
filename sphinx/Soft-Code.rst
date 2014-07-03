@@ -165,7 +165,7 @@ the issue of shell access and stepping on each other’s toes is a lot
 less.
 
 Our Solution
-============
+------------
 
 For the hobbyist who would like the option to use a full-featured
 language, we created Evennia. We are no longer bound to single lines of
@@ -186,7 +186,7 @@ using
 anyway.
 
 Your Solution
-=============
+-------------
 
 Adding advanced and flexible building commands to your game is easy and
 will probably be enough to satisfy most creative builders. However, if
