@@ -34,6 +34,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Caches](Caches)
 - [Web Features](Web features)
 - [TickerHandler](TickerHandler)
+- [Spawner](Spawner)
 - [Out-of-band communication](OOB)
 - [Configuration and module plugins](Server Conf)
 
@@ -44,6 +45,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Running and writing unit tests for Evennia](Unit Testing)
 - [Running processes asynchronously](Async Process)
 - [Expanding Evennia with new database models](New Models)
+- [Profiling performance of a running game](Profiling) 
 
 ### Developer brainstorms and whitepages
 

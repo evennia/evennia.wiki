@@ -66,12 +66,11 @@ Formally, a lockstring has the following syntax:
 
 where `[]` marks optional parts. `AND`, `OR` and `NOT` are not case sensitive and excess spaces are ignored. `lockfunc1, lockfunc2` etc are special _lock functions_ available to the lock system. 
 
-So, a lockstring consists of the type of restriction (the `access_type`), a colon (`:`) and then a list of function calls that determine
-what is needed to pass the lock. Each function returns either `True` or `False`. `AND`, `OR` and `NOT` work as they do normally in Python. If the total result is `True`, the lock is passed. 
+So, a lockstring consists of the type of restriction (the `access_type`), a colon (`:`) and then an expression involving function calls that determine what is needed to pass the lock. Each function returns either `True` or `False`. `AND`, `OR` and `NOT` work as they do normally in Python. If the total result is `True`, the lock is passed. 
 
-You can create several lock types one after the other by separating them with a semicolon (`;`) in the lockstring. The string below is identical to the first two rows of the previous example: 
+You can create several lock types one after the other by separating them with a semicolon (`;`) in the lockstring. The string below yields the same result as the previous example: 
 
-    delete:id(34);edit:all()
+    delete:id(34);edit:all();get: not attr(very_weak) or perm(Wizard) 
 
 ### Valid access_types
 

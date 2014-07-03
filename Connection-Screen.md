@@ -1,5 +1,5 @@
 [](Describes how to change the connection screen you see when first logging on.)
-When you first connect to your game you are greeted by Evennia's default connection screen. It welcomes you, gives you the server version and tells you how to connect. 
+When you first connect to your game you are greeted by Evennia's default connection screen. 
 
     
     ==============================================================
@@ -16,10 +16,27 @@ When you first connect to your game you are greeted by Evennia's default connect
 
 Effective, but not very exciting. You will most likely want to change this to be more unique for your game. 
 
-You can customize the connection screen easily. If you look in `game/gamesrc/conf/examples/` you will find a module named `connection_screens.py`. Copy this module up one level (to `game/gamesrc/conf/`) and set `settings.CONNECTION_SCREEN_MODULE` to point to your new module. 
+If you want to keep the default screen but just want to change the name from the default "Evennia": 
 
-Evennia looks into this module for globally defined strings (only). These strings are used as connection screens and shown to the user at startup. If more than one screen is defined in the module, a random screen will be picked from among those available.
+1. Edit `game/settings.py` and add 
 
-Evennia's default screen is imported as `DEFAULT_SCREEN` from `src.commands.connection_screen`. Remove the import at the top or redefine `DEFAULT_SCREEN` to get rid of the default. There is a commented-out example screen in the module that you can start from. You can define and import things as normal into the module, but remember that *all* global strings will be picked up and potentially used as a connection screen. 
+        `SERVERNAME = "YourGameName"`
 
-You can also customize the [Commands](commands) available during the connection screen (`connect`, `create` etc). These commands are a bit special since when the screen is running the player is not yet logged in. A command is made available at the login screen by adding them to the command set specified by settings.CMDSET_UNLOGGEDIN. The default commands are found in `src/commands/default/unloggedin.py`.
+1. [Reload](Start Stop Reload) the server.
+
+If you want the ability to change the entire connection screen: 
+
+1. Find `game/gamesrc/conf/examples/connection_screens.py`. *Copy* this module *up* one level (to `game/gamesrc/conf/`).
+1. Next we need to tell Evennia to use your copied file instead of the default one. Edit `game/settings.py` and add the line  
+        
+        `CONNECTION_SCREEN_MODULE = "game.gamesrc.conf.connection_screens"`
+
+1. [Reload](Start Stop Reload) Evennia. Note that if you didn't change the module, nothing should have changed.
+
+Evennia will look into this module and locate all *globally defined strings* in it. These strings are used as the text in your connection screen and are shown to the user at startup. If more than one such string/screen is defined in the module, a random screen will be picked from among those available.
+
+Evennia's default screen is imported as `DEFAULT_SCREEN` from `src.commands.connection_screen`. Remove the import at the top or redefine the `DEFAULT_SCREEN` variable to get rid of the default. There is a commented-out example screen in the module that you can start from. You can define and import things as normal into the module, but remember that *all* global strings will be picked up and potentially used as a connection screen. 
+
+### Further configuration
+
+You can also customize the [Commands](Commands) available to use while the connection screen is shown (`connect`, `create` etc). These commands are a bit special since when the screen is running the player is not yet logged in. A command is made available at the login screen by adding them to the command set specified by `settings.CMDSET_UNLOGGEDIN`. The default commands are found in `src/commands/default/unloggedin.py`. See [Commands](Commands) and the tutorial section on how to add new commands to a default command set.

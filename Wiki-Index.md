@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 84 entries in the wiki.
+There are 88 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized.
@@ -63,13 +63,15 @@ There are 84 entries in the wiki.
 - [Players](Players) - This stores passwords and acts as the 'account' that controls in-game characters.
 - [Portal and server](Portal-And-Server) - The two processes that make up the running Evennia server are described.
 - [Portal sessions and protocols](Portal-Sessions-and-Protocols) - Implementing new server protocols (advanced).
+- [Profiling](Profiling) - A page about Profiling.
 - [Quirks](Quirks) - Some less-than-intuitive things we know people have trouble getting their heads around.
 - [Rss](RSS) - How to connect your game to an external RSS feed.
 - [Screenshot](Screenshot) - A screenshot of Evennia running.
 - [Scripts](Scripts) - Controls time and can store data that has no in-game existence.
 - [Server conf](Server-Conf) - Some things to remember when dealing with the settings.py file.
-- [Sessions](Sessions) - Unfinished.
+- [Sessions](Sessions) - Summarizes the use of Sessions.
 - [Soft code](Soft-Code) - Details Evennia's position on using Softcode along with some history.
+- [Spawner](Spawner) - Describing how to create objects with the spawner.
 - [Start stop reload](Start-Stop-Reload) - How to control the Server and Portal process from the terminal and inside the game.
 - [Tags](Tags) - These are used to quickly group and later retrieve game entities.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
@@ -85,7 +87,9 @@ There are 84 entries in the wiki.
 - [Using mux as a standard](Using-MUX-as-a-Standard) - A policy discussion about how why the default commands look the way they do.
 - [Version control](Version-Control) - A tutorial on using version control for your own sanity and safety.
 - [Weather tutorial](Weather-Tutorial) - A tutorial on using tickers to make days go by.
+- [Web character view tutorial](Web-Character-View-Tutorial) - Create a new web page displaying character info
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
+- [Web tutorial](Web-Tutorial) - Give some examples on how to edit the web interface.
 - [Wiki index](Wiki-Index) - This very index.
 - [Workshop](Workshop) - A discontinued project by an old dev.
 - [Workshop default game](Workshop-Default-Game) - A discontinued project by an old dev.

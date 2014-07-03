@@ -46,7 +46,11 @@ Here is how you add a new database table:
 1. A new folder `myapp` is created where you currently stand. It contains a few empty default files. What we are interested in for now is `models.py`.
 1. In `models.py` you define your model(s). Each model will be a table in the database. See the next section.
 1. To your `game/settings.py`file, add this line:
-  INSTALLED_APPS = INSTALLED_APPS + ("gamesrc.myapp", )
+
+    ```
+    INSTALLED_APPS = INSTALLED_APPS + ("gamesrc.myapp", )
+    ```
+
 1. Run
   
         python manage.py syncdb

@@ -28,33 +28,36 @@ All typeclassed entities share a few very useful properties and methods.
 
 - `key` - the main identifier for the entity, say 'Rose', 'myscript' or 'Paul'. `name` is an alias that can also be used.
 - `date_created` - time stamp when this object was created.
-- `locks` - the [lockhandler](Locks) that manages access restrictsions. Use locks.add(), locks.get() etc.
+- `locks` - the [LockHandler](Locks) that manages access restrictions. Use `locks.add()`, `locks.get()` etc.
+- `tags` - the [TagHandler](Tags) that handles tagging. Use `tags.add()? , `tags.get()` etc.
+- `attributes` - the [AttributeHandler](Attributes) that manages Attributes on the object. Use `attributes.add()` etc.
+- `nattributes` - the [Non-peristent AttributeHandler](Attributes)` for attributes not saved in the database.
 - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
-- `is_typeclass(typeclass, exact=False)` - Checks if this object has a typeclass mathing the one given. If exact is False, it will accept parents matching as well.
+- `is_typeclass(typeclass, exact=False)` - Checks if this object has a typeclass matching the one given. If exact is False, it will accept parents matching as well.
 - `delete()` - Deletes the object
 - `swap_typeclass(new_typeclass, clean_attributes=False, no_default=True)` - this will swap the object to another typeclass. You may choose to clean out all attributes (this may be necessary if the new typeclass is very different from the old one). The `no_default` dictates what happens if the swap fails - if set it will revert back to the pre-swap typeclass, otherwise it will fall back to the default class as defined in your settings file.
  
 There are three further properties that warrant special mention: 
-- `db` (DataBase) - this is the interface to the [Attribute system](Attributes), allowing for *persistently* storing your own custom data on the entity (i.e. data that will survive a server restart).
-- `ndb` (NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-peristent* data (i.e. data that will be lost on server restart).
+- `db` (DataBase) - this is a shortcut to the [AttributeHandler](Attributes), allowing you to save new attributes using the convenient form `obj.db.attrname = attrvalue`.
+- `ndb` (NotDataBase) - this is equivalent to the functionality of `db` but is used to store *non-persistent* data using the Non-persistent AttributeHandler. (i.e. data that will be lost on server restart).
 - `typeclass` - this is a self-reference to the typeclass. You can always use it to make sure that the object you have is the typeclass and not the database object. 
 - `dbobj` - this is a reference to the *Database object* connected to this typeclass (reversely, `dbobj.typeclass` is a reference back to this very typeclass).
 
-As said, each of the typeclassed entities then extend this list with their own properties. Go to the pages for [Objects](Objects), [Scripts](Scripts) and [Players](Players) respectively for more info.  
+Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Players](Players) and [Channels](Comms) for more info.  
 
 ### Overloading hooks
 
 There are two types of hook methods that users may overload on typeclassed entities. Most of Evennia's hooks are defined only on the typeclass level, such as `at_traverse()`. There are also a few important underlying hooks (especially hooks that call other hooks) that are defined directly on the database models, such as `objectdb.msg()`. To avoid confusion, this is how this overloading works (for these examples, `object` is an instantiated typeclass and `dbobject` is the database model): 
 
  - For hooks *only* existing on the typeclass (such as `at_traverse`), doing `dbobject.at_traverse()` is the same thing as doing `object.at_traverse()`. This is the most common case.
- - A method like `msg()` is originally defined on the database object. If you overload `msg()` on the typeclass, doing `object.msg()` will access your overloaded version. However, doing `dbobject.msg()` will still return the database-version of `msg()`. This is usually not an problem unless you are unsure about what object type you have (typeclass or database model). In that case you may want to make a habit of explicitly using `obj.typeclass.msg()` or `obj.dbobj.msg()` to guarantee which version of `msg()` you get. 
+ - For method like `msg()` which are originally defined on the database object, you need to be a little more careful. If you overload `msg()` on the typeclass, doing `object.msg()` will access your overloaded version. However, doing `dbobject.msg()` will access the original database-model version of `msg()` and not the overloaded one. This is usually not an problem unless you are unsure about what object type you have (typeclass or database model). In that case you may want to make a habit of explicitly using `obj.typeclass.msg()` or `obj.dbobj.msg()` to guarantee which version of `msg()` you get. 
 
 ### Things to remember when using TypeClasses
 
 Typeclasses *mostly* behave like normal Python classes - you can add/overload custom methods and inherit your own classes from them - most things you'd expect to be able to do with a Python class. There are a few things that you need to remember however:
 
 - Create new instances of typeclasses using `ev.create_*` instead of just initializing the typeclass. So use `ev.create_object(MyTypeclass, ...)` to create a new object of the type `MyTypeclass`. Doing `obj = MyTypeclass()` will not work.
-- Evennia will look for and call especially named *hook methods* on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the resepective base modules in `game/gamesrc/`.
+- Evennia will look for and call especially named *hook methods* on the typeclass in different situations. Just define a new method on the class named correctly and Evennia will call it appropriately. Hooks are your main way to interact with the server. Available hook methods are listed in the respective base modules in `game/gamesrc/`.
 - Don't use the normal `__init__()` to set up your typeclass. It is used by Evennia to set up the mechanics of the Typeclass system. Use the designated hook method instead, such as `at_object_creation()`, `at_player_creation()` or `at_script_creation()`.
 - Don't re-implement the python special class methods `__setattr__()`,  `__getattribute__()` and `__delattr__()`. These are used extensively by the Typeclass system.
 - Some property names cannot be assigned to a Typeclassed entity due to being used for internal Typeclass operations. If you try, you will get an error. These property names are *id*, *dbobj*, *db*, *ndb*, *objects*, *typeclass*, *attr*, *save* and *delete*.

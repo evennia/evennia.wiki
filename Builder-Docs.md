@@ -14,6 +14,7 @@ This section contains information useful to world builders.
 - [Overview of batch processors](Batch Processors)
  - [Batch-command processor](Batch Command Processor)
  - [Batch-code processor](Batch Code Processor)
+- [Using the Spawner for individualizing objects](Spawner)
 - [Adding Zones](Zones)
 
 ### The Tutorial world

@@ -31,7 +31,7 @@ For the first few commands in this simple example, the default Character of Even
 
 We will however go one step further here and introduce the concept of [Typeclasses](Typeclasses) just to open the possibility for more advanced changes down the line (we will use it to modify `look` later). Using a Typeclass will also mean the Character will start with a default Power Attribute and Combat score from the start. A more advanced character generation system might want to adjust the default up/down rather than to set it as a single call. 
 
-How to change the default typeclass is defined in the [Object Typeclass Tutorial](https://code.google.com/p/evennia/wiki/AddingObjectTypeclassTutorial), so refer to that for details. Here is a summary (you only need to do this once). 
+How to change the default typeclass is defined in the [Object Typeclass Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Object%20Typeclass%20Tutorial), so refer to that for details. Here is a summary (you only need to do this once). 
 
 1. Go to `game/gamesrc/objects/examples`
 1. There should be a template file `character.py` here. *Copy* this file up one level (so it is in `game/gamesrc/objects/`)
@@ -88,7 +88,7 @@ What we need are the following:
  
 ### The +setpower command
 
-In `game/gamesrc/commands/examples/` there is a template file named `commands.py`. Copy this up one level (to `game/gamesrc/commands`. Rename it `mushcommands.py` for clarity. We will add all our commands to the end of this file. 
+In `game/gamesrc/commands/examples/` there is a template file named `command.py`. Copy this up one level (to `game/gamesrc/commands`. Rename it `mushcommands.py` for clarity. We will add all our commands to the end of this file. 
 
 For this tutorial character generation will only consist of one [Command](Commands) on the following MUSH-like form: 
 
@@ -99,7 +99,8 @@ Open your new `mushcommands.py` file. It contains documented empty templates for
 Add the following to the end of the `mushcommands.py` file: 
 ```python
     # end of mushcommands.py
-    
+    from ev import Command    
+
     class CmdSetPower(Command):
         """
         set the power of a character
@@ -225,9 +226,9 @@ Go back to `game/gamesrc/commands/mushcommands.py` and add the command to the en
     
             # announce
             message = "%s +attack%s with a combat score of %s!"
-            caller.msg(message % ("You", "", power))
+            caller.msg(message % ("You", "", combat_score))
             caller.location.msg_contents(message % 
-                                         (caller.key, "s", power),
+                                         (caller.key, "s", combat_score),
                                          exclude=caller)
 ```            
 What we do here is simply to generate a "combat score" using Python's inbuilt `random.randint()` function. We then store that and echo the result to everyone
@@ -243,17 +244,17 @@ Scroll down to the `CharacterCmdSet` class and at the correct place add this lin
 
 ### Have "look" show combat scores
 
-Next we want to display all `combat_score`s in the current room. To do this we want our normal `look` to show them, like this: 
+Next we want to be able to display the combat score of a given Character just by looking at them. 
 
-     >  look
-    You are in a combat arena.
-    You see: Tom (cs:45), Eve (cs:3), Conan (cs:78)
+     >  look Tom
+    Tom (combat score: 3)
+    This is a a great warrior.
 
-(where "cs" supposedly means combat score). 
+We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. 
+So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
-We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `src/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/src/commands/default/general.py#L43)). You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns. So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
+Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. The default implementation of `return appearance` is found in  `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L823)). If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
 
-Go back to your custom Character typeclass in `game/gamesrc/objects/character.py`. Next we will simply copy the default implementation of `return appearance` in there and add the tiny modification we want. You can find the default in `src/objects/objects.py` (or online [here](https://github.com/evennia/evennia/blob/master/src/objects/objects.py#L784)). Copy & paste it into your own custom class, like this: 
 ```python
     class Character(DefaultCharacter):
         """
@@ -264,31 +265,29 @@ Go back to your custom Character typeclass in `game/gamesrc/objects/character.py
             self.db.power = 1         
             self.db.combat_score = 1
     
-        def return_appearance(self):
-           # [...]
+        def return_appearance(self, looker):
+            """
+            The return from this method is what
+            looker sees when looking at this object.
+            """
+            text = super(Character, self).return_appearance(looker)
+            cscore = " (combat score: %s)" % self.db.combat_score
+            if "\n" in text:
+                # text is multi-line, add score after first line
+                first_line, rest = text.split("\n", 1)
+                text = first_line + cscore + "\n" + rest
+            else:
+                # text is only one line; add score to end
+                text += cscore
+            return text
 ```
-The default `return_appearance` method displays the current room's `desc` attribute, then gathers all characters, objects and exits in the room and displays those as a list at the end. We want to keep all this, we just want to modify how the characters are displayed. 
+What we do is to simply let the default `return_appearance` do its thing (`super` will call
+the parent's version of the same method). We then split out the first line of this text,
+append our `combat_score` and put it back together again. 
 
-Find the lines:
-```python
-    for con in visible:
-        key = con.key
-        if con.destination:
-            exits.append(key)
-        elif con.has_player:
-             users.append("{c%s{n" % key)
-        else:
-            things.append(key)
-```
-The line
-```python
-     users.append("{c%s{n" % key) 
-```
-is what we want, it's responsible for showing character names (The `{c` and `{n` are just [ANSI color markers](Colours) to make the character names bright cyan). Change this line to
-```python
-     users.append("{c%s{n (cs:%s)" % (key, con.db.combat_score))
-```
-`@reload` the server and you should be able to see other characters with their latest combat scores displayed for all to see. 
+`@reload` the server and you should be able to look at other Characters and see their current combat scores.
+
+*Note: A potentially more useful way to do this would be to overload the entire `return_appearance` of the `Room`s of your mush and change how they list their contents; in that way one could see all combat scores of all present Characters at the same time as looking at the room. We leave this as an exercise.*
 
 ## NPC system
 
@@ -335,7 +334,7 @@ class CmdCreateNPC(Command):
                                locks="edit:id(%i) and perm(Builders)" % caller.id)
         # announce 
         message = "%s created the NPC '%s'."
-        caller.msg(message % (You, name)) 
+        caller.msg(message % ("You", name)) 
         caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
 ```
 Here we define a `+createnpc` (`+createNPC` works too) that is callable by everyone *not* having the `nonpcs` "[permission](Locks#Permissions)" (in Evennia, a "permission" can just as well be used to block access, it depends on the lock we define). We create the NPC object in the caller's current location, using our custom `Character` typeclass to do so. 
@@ -363,15 +362,16 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
         edit an existing NPC
     
         Usage: 
-          +editnpc <name>[/<property> [= value]]
+          +editnpc <name>[/<attribute> [= value]]
          
         Examples:
           +editnpc mynpc/power = 5
-          +editnpc mynpc/name = Conan
           +editnpc mynpc/power    - displays power value
-          +editnpc mynpc          - shows all editable properties and values
+          +editnpc mynpc          - shows all editable 
+                                    attributes and values
     
-        This command edits an existing NPC. You must have permission to edit the NPC to use this.
+        This command edits an existing NPC. You must have 
+        permission to edit the NPC to use this.
         """
         key = "+editnpc"
         aliases = ["+editNPC"]
@@ -395,7 +395,7 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
         def func(self):
             "do the editing"
     
-            allowed_propnames = ("name", "power")
+            allowed_propnames = ("power", "attribute1", "attribute2")
      
             caller = self.caller
             if not self.args or not self.name:
@@ -415,19 +415,26 @@ This is a slightly more complex command. It goes at the end of your `mushcommand
                     output += "\n %s = %s" % (propname, propvalue)
                 caller.msg(output)
             elif self.propname not in allowed_propnames: 
-                caller.msg("You may only change %s." % ", ".join(allowed_propnames))
+                caller.msg("You may only change %s." % 
+                                  ", ".join(allowed_propnames))
             elif self.propval:
                 # assigning a new propvalue
-                npc.attributes.add(self.propname, self.propval) 
-                caller.msg("Set %s's property '%s' to %s" % (npc.key, self.propname, self.propval))
+                # in this example, the properties are all integers...
+                intpropval = int(self.propval)  
+                npc.attributes.add(self.propname, intpropval) 
+                caller.msg("Set %s's property '%s' to %s" %
+                             (npc.key, self.propname, self.propval))
             else:
                 # propname set, but not propval - show current value
-                caller.msg("%s has property %s = %s" % (npc.key, self.propname, 
-                                                        npc.attributes.get(propname, default="N/A"))
+                caller.msg("%s has property %s = %s" % 
+                                 (npc.key, self.propname, 
+                                  npc.attributes.get(propname, default="N/A")))
 ```
 This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.
 
 Add this to the default command set like before and you should be able to try it out. 
+
+_Note: If you wanted a player to use this command to change an on-object property like the NPC's name (the `key` property), you'd need to modify the command since "key" is not an Attribute (it is not retrievable via `npc.attributes.get` but directly via `npc.key`). We leave this as an optional exercise._
 
 ### Making the NPC do stuff - the +npc command
 
@@ -488,4 +495,4 @@ From here on you could build a few more ChargenRooms and link that to a bigger g
 
 The simple "Power" game mechanic should be easily expandable to something more full-fledged and useful, same is true for the combat score principle. The `+attack´ could be made to target a specific player (or npc) and automatically compare the two's relevant attributes to determine a result.  
 
-To continue from here, see the [other tutorials](Tutorials) as well as the [Developer Central](Developer Central).
+To continue from here, you can take a look at the [Tutorial World](Tutorial World Introduction). For more specific ideas, see the [other tutorials and hints](Tutorials) as well as the [Developer Central](Developer Central).

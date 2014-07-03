@@ -75,12 +75,12 @@ The default _branch_ of git is called the "master" branch. We will let our maste
 git checkout -b mygame
 ``` 
 
-This command will checkout and automatically create the new branch `mygame` on your machine. You can see which branch you are on with `git branch` and change between different branches with `git checkout <branchname>`. On your own branch you now code away, adding and editing things to your heart's content to make your dream game.
+This command will checkout and automatically create the new branch `mygame` on your machine. You can see which branch you are on with `git branch` and change between different branches with `git checkout <branchname>`.
 
 ### Making a branch for Evennia-fixes
 
 If you want to contribute fixes to Evennia itself, it's a good idea to keep those separate from
-your own game implementation. This makes it easier for Evennia developers to later pull in only the changes that are relevant. We just create a "myfixes" branch:
+your own game implementation. This makes it easier for Evennia developers to later pull in only the changes that are relevant. Get back to the master branch (`git checkout master`) and create a new "myfixes" branch:
 
 ```
 git checkout -b myfixes
@@ -88,21 +88,40 @@ git checkout -b myfixes
 
 ### Tracking files
 
-When working on your code (in your local branches) you are likely to want to define new commands, economic systems, create batchfiles or what have you. If you do create any new files, you must tell Git to track them by using the add command: 
+When working on your code or fix bugs in your local branches you may end up creating new files. If you do you must tell Git to track them by using the add command: 
 
 ```
 git add <filename>
 ```
 
-You can check the current status of version control with `git status`. This will show if you have any modified, added or otherwise changed files. Some files, like database files, logs and temporary PID files are usually *not* tracked in version control. These will have a question mark in front of them. 
+You can check the current status of version control with `git status`. This will show if you have any modified, added or otherwise changed files. Some files, like database files, logs and temporary PID files are usually *not* tracked in version control. These should have a question mark in front of them. 
 
-### Commiting your Code
+### Controlling tracking
 
-It's usually a good idea to commit your changes often. Committing is fast and local only - you will never commit anything online at this point. This gives you a "saved" snapshot of your work that you can get back to at any time. To commit your changes, use
+In order to not track system settings so that you and/or your team can pull without worries of directory structure it is recommended to append your `.gitignore` file located in the root directory `evennia`.
+
+Be sure that you are NOT in the branch `master` when appending this file or updates will not download due to the folder `src` being ignored. Open `.gitignore`, which is a hidden file (note the period at the beginning of the file name). At the end of the file add the following:
+
+```
+# Custom
+settings.py
+*.log
+*.log.old
+src
+```
+
+Now you can pull and install without having to edit the files for system-specific data. If `settings.py` does need to be modified, simply share with your team what needs to be edited. The reason for ignoring it is because different servers may need different settings, especially if you are working in a team and have a remote server to worry about.
+
+### Committing your Code
+
+> Committing means storing the current snapshot of your code within git. This creates a "save point" or "history" of your development process. You can later jump back and forth in your history, for example to figure out just when a bug was introduced or see what results the code used to produce compared to now. 
+
+It's usually a good idea to commit your changes often. Committing is fast and local only - you will never commit anything online at this point. To commit your changes, use
 
 ```
 git commit --all 
 ```  
+
 This will save all changes you made since last commit. The command will open a text editor where you can add a message detailing the changes you've made. Make it brief but informative. You can see the history of commits with `git log`. If you don't want to use the editor you can set the message directly by using the `-m` flag:
 
 ```
@@ -117,7 +136,7 @@ If you have non-committed changes that you realize you want to throw away, you c
 git checkout <file to revert>
 ```
 
-This will revert the file to the state it was in at your last `commit`, throwing away the changes you did to it since. If you do ` git checkout .` you will throw away _all_ changes since the last commit. 
+This will revert the file to the state it was in at your last `commit`, throwing away the changes you did to it since. It's a good way to make wild experiments without having to remember just what you changed. If you do ` git checkout .` you will throw away _all_ changes since the last commit. 
 
 ### Updating with upstream changes
 
@@ -131,10 +150,10 @@ git checkout master
 Pull the latest changes from upstream:
 
 ```
-git pull upstream
+git pull upstream master
 ```
 
-This should update your master branch to the latest Evennia version. Now we go back to our own work-branch and _merge_ the updated master into our branch.
+This should sync your local master branch with upstream Evennia's master branch (where our development happens). Now we go back to our own work-branch and _merge_ the updated master into our branch.
 
 ```
 git checkout mygame
@@ -152,7 +171,7 @@ Use `git log` to see what has changed. You may need to restart the server or run
 
 ## Sharing your Code Publicly
 
-Up to this point your `mygame` and `myfixes` branches only exist on your local computer. Noone else can see them. If you want a copy of those branches to also appear in your online fork on github, make sure to have checked out your "mygame" branch and then run the following:
+Up to this point your `mygame` and `myfixes` branches only exist on your local computer. No one else can see them. If you want a copy of those branches to also appear in your online fork on github, make sure to have checked out your "mygame" branch and then run the following:
 
 ```
 git push -u mygame
@@ -179,7 +198,7 @@ Now you fix and test things in your "myfixes" branch, committing as you go:
 git commit --all -m "This fixes issue #124."
 ```
 
-Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. You can do any number of commits as you work. Once you are at a stage where you want to show what you did to the world, you push all the so-far committed changes to your online clone, in a new remote branch:
+Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
 
 ```
 git push -u myfixes

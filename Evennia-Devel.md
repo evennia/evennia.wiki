@@ -3,9 +3,49 @@ This page serves as a changelog of the various bigger updates of Evennia over ti
 
 <wiki:toc max_depth="1" />
 
-# Status as of January 2014
+# Memory optimizations of June 2014
 
-All clones have merged. We are in the process of cleaning up and fixing bugs after the latest feature merges.
+*Text from original announcement*. See also the [Devblog post](http://evennia.blogspot.com/2014/06/bringing-back-python-memory.html).
+
+To understand what was done, here is a little background. Python keeps tracks of all objects (from variables to classes and everything in between) via a memory reference. When other objects reference that object it tracks that too. Some objects don't need to be in memory (because noone can access them any more), so Python's garbage collector goes through them and cleans such objects up so memory can be used for other things. The garbage collector will not do so however if some other object (which will not be garbage-collected) still has a reference to the object. This is what you want - you don't want existing objects to stop working because an object they rely on is suddenly not there.
+
+Evennia uses something called the idmapper. This is a cache mechanism that allows objects to only be loaded from database once and be reused when later accessed. The speedup achieved from this is significant, but it is also a critical part of the typeclass system - if the memory representation changed all the time we could not store things like non-persistent attributes and would have to re-initialize all cmdhandlers, attributehandlers, lockhandlers and what have you every time you accessed an object.
+
+The tradeoff of speed and utility is memory usage. Since the idmapper keeps those references, memory usage of Evennia could rise rapidly with an increasing number of objects.
+
+Whereas some objects (with temporary attributes) should indeed not be garbage collected, in a working game there is likely to be objects without such volatile data that are not used some of the time - simply because players or the game don't go there for the moment. For such objects it may be okay to re-load them on demand rather than keep them in memory when not needed.
+
+When looking into this I found that simply flushing the idmapper did not clean up all objects from memory. The reason for this has to do with Evennia holding other references.
+
+
+So I went through a rather prolonged spree of cleanups where I gradually (and carefully) cleaned up Evennia's object referencing to a point where the only external reference to most objects were the idmapper cache reference. Removing that will now make the object possible to garbage-collect.
+
+This is how the reference map used to look for an ObjectDB object before. Note the several references into the ObjectDB and the cyclic references for all handlers.
+This is how the reference map looks now. The __instance__ cache is the idmapper reference. There are also no more cyclic references for handlers (the diplay don't even pick up on them for this depth of display). Just removing that single link will now garbage-collect ObjectDB and its typeclass (ignore the g reference, that is just the variable holding the object ipython). We also see that the dbobj.typeclass <-> typeclass.dbobj references keep each other alive and when one goes the other one does too.
+
+What will generally not be cleaned currently are objects with cmdsets on them. This is a forest of references that I might look into straightening at some point, but many such objects, like Characters and Players, should never be garbage collected anyway. Assigning a non-persistent Attribute via the ndb handler will make sure this object will not be cleaned out.
+
+There are two ways to flush the idmapper cache in the latest push: manually or automatically. Manually it can be done via @server/flushmem. There is now a new global Script that will check the memory usage every 5 minutes and flush the cache if it exceeds a given value. The flush limit for this is defined by settings.IDMAPPER_CACHE_MAXSIZE. The value you need to set for this depends very much on the size of your game and the kind of usage you expect (notably how many players and how often objects need to be in memory). src/settings_defaul.py has a table listing the suggested size for holding various numbers of objects in cache. You probably won't need to mess with this until you run a production server.
+
+# Status as of May 2014
+
+We are in a stretch of fixing bugs and optimizing. There is work ongoing of limiting the memory footprint of Evennia, this has not yet merged with master.
+
+# ANSIString/Evtable/Evform push of Feb-April 2014
+
+This saw a series of work by contributor Kelketek on implementing a subclass of strings that can handle ANSI markers in a transparent way. Once this merged, the EvTable and EvForm modules became more generally useful and is now slowly replacing the old third-party PrettyTable (although prettytable will likely remain as a backup). 
+
+# Github move in January 2014
+
+*Text copied from original mailing list announcement from Jan 26. See also [The Devblog post](http://evennia.blogspot.se/2014/02/moving-from-google-code-to-github.html) for a detailed account of the move. 
+
+As of today, Evennia's code, documentation and issue handling has officially moved over to GitHub, to http://github/evennia/evennia. 
+
+All links and feeds on the main evennia.com page has been changed to point to the new location. Mailing list and blog are not affected but the Commit mailing list is currently not working, if you are finding the Commit mailing list indispensable, reply here if I should put work into coercing github to send to it. 
+
+Practically, this means that Google Code's mercurial repository and wiki will no longer be updated. So to get updates you need to use the new github host. See our new GettingStarted page for updated info on how to get Evennia. 
+
+There were some cleanup of the Mercurial repository to make it convert cleanly over to GIT. So using conversion tools on your own repos may be a painful experience. If you followed guidelines and only made your local changes in game/gamesrc, the fastest and cleanest way for you to get going is to do make a new fresh clone of Evennia from github (or even better, fork it on Github), then just manually copy & paste your gamesrc changes (as well as game/settings.py and the database file game/evennia.db3 if you use SQLite3). Things should work normally from there. See our new Version Control wiki page for more info on using GIT and contributing to Evennia.
 
 # Devel-clone as of October 2013
 

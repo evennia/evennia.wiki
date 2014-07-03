@@ -70,7 +70,7 @@ Evennia allows changing which modules are loaded for a range of different functi
     
 1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
-The connection screen is now taken from this new module (you shouldn't see any difference unless you changed it).
+The connection screen is now taken from this new module (you shouldn't see any difference unless you changed it). See the [Connection Screen](Connection Screen) page for more details. 
 
 The *pluggable modules* section of `src/settings_default.py` lists all the pluggable modules Evennia looks for. Most (not all) have templates in `game/gamesrc/conf/examples/` and installing them follows the same principle. 
 
@@ -118,7 +118,7 @@ Note that the new [Attributes](Attributes) will only be stored on *newly* create
 
 To have something to test with for next section, you can create a new character with `@charcreate <charname>` (you then change to it with `@ic <charname>`). From this character you should be able to use `@py self.get_abilities()` and get your abilities displayed back to you.
 
-Alternatively you can add the needed Attributes on your existing Character object using the `@set` command (as Builder): 
+Alternatively you can add the needed Attributes on your existing Character object using the `@set` command.
  
     @set self/strength = 2
 
