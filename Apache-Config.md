@@ -45,8 +45,7 @@ If you are not running in daemon mode or want to force the issue, simply restart
 
 If you get strange (and usually uninformative) `Permission denied` errors from Apache, make sure that your `evennia` directory is located in a place the webserver may actually access. For example, some Linux distributions may default to very restrictive access permissions on a user's `/home` directory. 
 
-One user commented that they had to add the following to their 
-Apache config to get things to work. Not confirmed, but worth trying if there are trouble.
+One user commented that they had to add the following to their Apache config to get things to work. Not confirmed, but worth trying if there are trouble.
 
     <Directory "/home/<yourname>/evennia/game/web">
                     Options +ExecCGI
