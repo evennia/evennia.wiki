@@ -1,5 +1,5 @@
 [](The first introduction to what Evennia is. You should have read this already.)
-> *A MUD (originally Multi-User Dungeon, with later variants Multi-User Dimension and Multi-User Domain),  pronounced /ˈmud/, is a multiplayer real-time virtual world described primarily in text. MUDs combine elements of role-playing games, hack and slash, player versus player, interactive fiction, and online chat. Players can read or view descriptions of rooms, objects, other players, non-player characters, and actions performed in the virtual world. Players typically interact with each other and the world by typing commands that resemble a natural language.*" - [Wikipedia](http://en.wikipedia.org/wiki/MUD)
+> *A MUD (originally Multi-User Dungeon, with later variants Multi-User Dimension and Multi-User Domain),  pronounced /ˈmʌd/, is a multiplayer real-time virtual world described primarily in text. MUDs combine elements of role-playing games, hack and slash, player versus player, interactive fiction, and online chat. Players can read or view descriptions of rooms, objects, other players, non-player characters, and actions performed in the virtual world. Players typically interact with each other and the world by typing commands that resemble a natural language.* - [Wikipedia](http://en.wikipedia.org/wiki/MUD)
 
 <wiki:toc max_depth="1" />
 
