@@ -425,8 +425,8 @@ Other Changes to be aware of
    recommended way to output good-looking ASCII tables over using the
    old src.utils.format\_table (which is still around)
 
-   Other changes
-   -------------
+Other changes
+-------------
 
 -  New internal Attribute storage, using PickledFields rather than a
    custom solution; this now also allows transparent lookups of
