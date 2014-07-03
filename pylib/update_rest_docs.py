@@ -246,9 +246,9 @@ def md2rst():
                 # convert from markdown to reST
                 rest_text = call_pandoc(markdown_text)
 
-            if name == "Evennia-Introduction":
-                # remove wikipedia intro, it has some sort of unicode mess
-                rest_text = "\n".join(rest_text.split("\n")[:3] + rest_text.split("\n")[13:])
+            #if name == "Evennia-Introduction":
+            #    # remove wikipedia intro, it has some sort of unicode mess
+            #    rest_text = "\n".join(rest_text.split("\n")[:3] + rest_text.split("\n")[13:])
 
             with open(outfile, "w") as f:
                 f.write(rest_text)
