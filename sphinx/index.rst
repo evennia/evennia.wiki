@@ -84,6 +84,7 @@ This chapter outline the technical components of Evennia.
 
    ev-API
    Directory-Overview
+   Server-Conf
    Portal-And-Server
    Sessions
    Session-Protocols
@@ -107,7 +108,6 @@ This chapter outline the technical components of Evennia.
    TickerHandler
    Spawner
    OOB
-   Server-Conf
 
 
 Coding utilities
@@ -157,6 +157,5 @@ Appendix
 
    Links
    Default-Command-Help
-   Wiki-Index
    Evennia-Devel
     
