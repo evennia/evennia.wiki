@@ -57,10 +57,9 @@ characters. They are created using the ``@create`` command:
 
     > @create box
 
-| This created a new ‘box’ (of the default object type) in your
-inventory. Use the command ``inventory`` (or ``i``) to see it.
-| Now, ‘box’ is a rather short name, let’s rename it and tack on a few
-aliases.
+This created a new ‘box’ (of the default object type) in your inventory.
+Use the command ``inventory`` (or ``i``) to see it. Now, ‘box’ is a
+rather short name, let’s rename it and tack on a few aliases.
 
 ::
 
@@ -115,11 +114,10 @@ box was dropped in the room, then try this:
 
     > @lock box = get:false()
 
-| Locks are a rather `big topic`_, but for now that will do what we
-want. This will lock the box
-| so noone can lift it. The exception is superusers, they override all
-locks and will pick it up anyway. Make sure you are quelling your
-superuser powers and try to get the box now:
+Locks are a rather `big topic`_, but for now that will do what we want.
+This will lock the box so noone can lift it. The exception is
+superusers, they override all locks and will pick it up anyway. Make
+sure you are quelling your superuser powers and try to get the box now:
 
 ::
 
@@ -175,13 +173,12 @@ When you are tired of your character’s “insights”, kill the script with
 Pushing your buttons
 --------------------
 
-| If we get back to the box we made, there is only so much fun you can
-do with it at this point. It’s just a dumb generic object. If you
-renamed it to ``stone`` and changed its description noone would be the
-wiser.
-| However, with the combined use of custom `Typeclasses`_, `Scripts`_
-and object-based `Commands`_, you could expand it and other items to be
-as unique, complex and interactive as you want.
+If we get back to the box we made, there is only so much fun you can do
+with it at this point. It’s just a dumb generic object. If you renamed
+it to ``stone`` and changed its description noone would be the wiser.
+However, with the combined use of custom `Typeclasses`_, `Scripts`_ and
+object-based `Commands`_, you could expand it and other items to be as
+unique, complex and interactive as you want.
 
 Let’s take an example. So far we have only created objects that use the
 default object typeclass named simply ``Object``. Let’s create an object

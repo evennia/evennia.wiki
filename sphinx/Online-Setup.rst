@@ -121,7 +121,7 @@ so it kicks into gear whenever your computer starts.
 Remote hosting
 --------------
 
-| Your normal “web hotel” will probably not be enough to run Evennia. A
+Your normal “web hotel” will probably not be enough to run Evennia. A
 web hotel is normally aimed at a very specific usage - delivering web
 pages, at the most with some dynamic content. The “Python scripts” they
 refer to on their home pages are usually only intended to be CGI-like
@@ -129,9 +129,9 @@ scripts launched by their webserver. Even if they allow you shell access
 (so you can install the Evennia dependencies in the first place),
 resource usage will likely be very restricted. Running a full-fledged
 game server like Evennia will probably be shunned upon or be outright
-impossible.
-| If you are unsure, contact your web hotel and ask about their policy
-on you running third-party servers that will want to open custom ports.
+impossible. If you are unsure, contact your web hotel and ask about
+their policy on you running third-party servers that will want to open
+custom ports.
 
 The options you probably need to look for are *shell account services*
 or *VPS:es*. A “Shell account” service means that you get a shell

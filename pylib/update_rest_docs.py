@@ -56,7 +56,7 @@ This chapter helps with installing and managing the server itself as well as fig
 Admin Documentation
 -------------------
 
-   The following pages are aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
+   This chapter is aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
 
 .. toctree::
 
@@ -76,7 +76,6 @@ This chapter contains information useful to world builders.
 .. toctree::
 
    Building-Quickstart
-   Default-Command-Help
    Colours
    Connection-Screen
    Batch-Processors
@@ -102,7 +101,7 @@ This chapter details the inner workings of Evennia. It is useful both for game d
 Server Components
 -----------------
 
-Here we outline the technical components of Evennia.
+This chapter outline the technical components of Evennia.
 
 .. toctree::
 
@@ -137,6 +136,8 @@ Here we outline the technical components of Evennia.
 Coding utilities
 ----------------
 
+This chapter holds various coding utilities useful for working with Evennia.
+
 .. toctree ::
 
    New-Models
@@ -149,6 +150,8 @@ Coding utilities
 
 Tutorials
 ---------
+
+This chapter holds tutorials and step-by-step instructions on various Evennia topics.
 
 .. toctree::
 
@@ -176,6 +179,7 @@ Appendix
 .. toctree::
 
    Links
+   Default-Command-Help
    Wiki-Index
    Evennia-Devel
     """

@@ -158,8 +158,10 @@ and you will get the Windows command line interface. There are plenty of
 online tutorials on using the Windows command line, one example is found
 `here <http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/>`__.
 
-| **Windows ActivePython**
-| *Note: Currently (June 2014), ActivePython is offering old versions of
+Windows ActivePython
+''''''''''''''''''''
+
+*Note: Currently (June 2014), ActivePython is offering old versions of
 Django and a buggy version of South in its repository. So Windows users
 are for the moment not recommended to use ActivePython.*
 
@@ -183,15 +185,19 @@ write:
 This installs almost everything you need in one go. You then just need
 to get GIT. Windows users are recommended to use `GIT for Windows`_.
 
-| **Windows Virtual environment**
-| This works the same as for other operating systems. It may be that
+Windows Virtual environment
+'''''''''''''''''''''''''''
+
+This works the same as for other operating systems. It may be that
 Twisted fails to install due to requiring compilation. If so you may
 need to look into setting up a C compiler like `MinGW`_. If this feels
 too cumbersome you probably just want to install Twisted from its normal
 Windows installer as mentioned in the next section.
 
-| **Windows separate install of packages**
-| You can also manually download and install all the Python packages
+Windows separate install of packages
+''''''''''''''''''''''''''''''''''''
+
+You can also manually download and install all the Python packages
 individually. You also need to separately get each package’s
 dependencies as listed above. This is straight forward and just takes a
 little more time. Most libraries have normal Windows installers: Just
@@ -221,9 +227,7 @@ If you have ssh keys set up in github you might want to use
 
      git clone git@github.com:evennia/evennia.git
 
-instead.
-
-In the future, you do
+instead. In the future, you do
 
 ::
 

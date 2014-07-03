@@ -155,7 +155,7 @@ you are not willing to do at least *some* coding.
 I know basic Python, or I am willing to learn
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| Evennia’s source code is extensively documented and `viewable
+| Evennia’s source code is extensively documented and is `viewable
 online`_. We also have a comprehensive `online manual`_ with lots of
 examples. But while Python is considered a very easy programming
 language to get into, you do have a learning curve to climb if you are
