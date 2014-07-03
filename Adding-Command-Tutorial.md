@@ -45,7 +45,7 @@ Evennia will now look for default commands in the `CharacterCmdSet` class of you
                 if not self.args:
                     self.caller.msg("You didn't enter anything!")           
                 else:
-                    self.caller.msg("You gave the string: '%s'" % self.args)        
+                    self.caller.msg("You gave the string: '%s'" % self.args)
 ```
 
 ## Adding the Command to a default Cmdset
