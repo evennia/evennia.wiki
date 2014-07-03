@@ -154,7 +154,5 @@ Appendix
 
    Links
    Wiki-Index
-   Workshop-Default-Game
-   Workshop
    Evennia-Devel
     
