@@ -160,7 +160,7 @@ be named exactly like this):
    ``data_out`` is often called with the alias ``msg`` instead.
 
 Assorted notes
-==============
+--------------
 
 To take two examples, Evennia supports the *telnet* protocol as well as
 *webclient*, a custom ajax protocol. You’ll find that whereas telnet is

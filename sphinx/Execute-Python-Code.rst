@@ -127,7 +127,7 @@ situations.
     <<< <class 'src.objects.models.ObjectDB'>
 
 Testing code outside the game
-=============================
+-----------------------------
 
 ``@py`` has the advantage of operating inside a running server (sharing
 the same process), where you can test things in real time. Much of this

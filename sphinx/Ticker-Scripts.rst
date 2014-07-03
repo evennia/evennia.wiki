@@ -42,7 +42,7 @@ cheaper also for fast-updating properties. The main reason you do need a
 ticker is rather when the timing itself is important.
 
 Ticker example - night/day system
-=================================
+---------------------------------
 
 Let’s take the example of a night/day system. The way we want to use
 this is to have all outdoor rooms echo time-related messages to the
@@ -142,7 +142,7 @@ example would entail this script checking the current game time (in
 starting point in its cycle.
 
 Testing the night/day ticker
-----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Tickers are really intended to be created and handled from your custom
 commands or in other coded systems. An “outdoor” room typeclass would

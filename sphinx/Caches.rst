@@ -1,11 +1,6 @@
 Caches
 ======
 
-# the various caches used in Evennia
-
-Caches
-======
-
 *Note: This is an advanced topic. You might want to skip it on a first
 read-through.*
 
@@ -97,30 +92,6 @@ for ``db_key``, not ``key``. Only the former is known by django, the
 latter will give an invalid-field error.
 | If you use Evennia’s own search methods you don’t need to worry about
 this, they look for the right things behind the scenes for you.
-
-Content cache
-~~~~~~~~~~~~~
-
-A special case of on-object caching is the *content* cache. Finding the
-“contents” of a particular location turns out to be a very common and
-pretty expensive operation. Whenever a person moves, says something or
-does other things, “everyone else” in a given location must be informed.
-This means a database search for which objects share the location.
-
-``obj.contents`` is a convenient container that at every moment contains
-a cached list of all objects “inside” that particular object. It is
-updated by the ``location`` property. So ``obj1.location = obj2`` will
-update ``obj2.contents`` on the fly to contain ``obj1``. It will also
-remove ``obj1`` from the ``contents`` list of its previous location.
-Testing shows that when moving from one room to another, finding and
-messaging everyone in the room took up as much as *25%* of the total
-computer time needed for the operation. After caching ``contents``,
-messaging now takes up *0.25%* instead …
-
-The contents cache should be used at all times. The main thing to
-remember is that if you were to somehow bypass the ``location`` handler
-(such as by setting the ``db_location`` field manually), you will bring
-the cache and database out of sync until you reload the server.
 
 Typeclass cache
 ~~~~~~~~~~~~~~~

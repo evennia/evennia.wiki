@@ -127,7 +127,7 @@ in ``game/gamesrc/conf/examples/`` and installing them follows the same
 principle.
 
 Caveat on changing already created objects
-------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you do the above changes -after- you have added data to your
 database, you may not see the effects on already created objects. This
@@ -148,14 +148,14 @@ some Django knowledge. Ask on the mailing list or on IRC if you have
 trouble.
 
 Your first changes
-==================
+------------------
 
 Below are some first things to try with your new custom modules. You can
 test these to get a feel for the system. See also `Tutorials`_ for more
 step-by-step help and special cases.
 
 Tweak default Character
------------------------
+~~~~~~~~~~~~~~~~~~~~~~~
 
 We will add some simple rpg attributes to our default Character. In the
 next section we will follow up with a new command to view those
@@ -221,7 +221,7 @@ See the `Object Typeclass tutorial`_ for more help and the
 Typeclasses and Attributes.
 
 Add a new default command
--------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The ``@py`` command is only available to privileged users. Let’s add a
 new `command`_ to list the abilities we added in the previous section.
@@ -282,7 +282,7 @@ more examples and the `Commands`_ section for detailed documentation
 about the Command system.
 
 Make an object of a new Typeclass
----------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Let’s test to make a new type of object. This example is an object that
 returns some random comment when you look at it.

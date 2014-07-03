@@ -395,7 +395,7 @@ superuser can quell their powers this way, making them affectable by
 locks.
 
 More Lock definition examples
-=============================
+-----------------------------
 
 ::
 
@@ -446,7 +446,7 @@ examine the object whereas only
 | Wizards and the creator may delete it. Everyone can pick it up.
 
 A complete example of setting locks on an object
-================================================
+------------------------------------------------
 
 | Assume we have two objects - one is ourselves (not superuser) and the
 other
@@ -537,7 +537,7 @@ like this:
         # one heavy box, ready to withstand all but the strongest...
 
 On Django’s permission system
-=============================
+-----------------------------
 
 | Django also implements a comprehensive permission/security system of
 its own.

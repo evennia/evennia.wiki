@@ -298,7 +298,7 @@ in ``game/gamesrc``, re-link the right settings in your settings file
 and edit things from there.
 
 Assorted notes
-==============
+--------------
 
 | Whereas ``game/gamesrc/`` contains a set of directories already, you
 might find that another structure suits your development better. For

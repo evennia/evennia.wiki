@@ -9,7 +9,7 @@ primarily aimed at a lone hobby designer or a small team developing a
 game in their free time.
 
 Phases of Evennia game development
-==================================
+----------------------------------
 
 Below are some minimal steps for getting the first version of a new game
 world going with players. It’s worth to at least make the attempt to do
@@ -33,7 +33,7 @@ features gradually over the course of years - it’s often part of the
 fun!
 
 1: Planning
------------
+~~~~~~~~~~~
 
 This is what you do before having coded a single line or built a single
 room. Many prospective game developers are very good at *parts* of this
@@ -130,7 +130,7 @@ for your first release. Make a list. Keep future expansions in mind but
 limit yourself.
 
 2: Coding
----------
+~~~~~~~~~
 
 This is the actual work of creating the “game” part of your game. Many
 “game-designer” types tend to gloss over this bit and jump directly to
@@ -166,7 +166,7 @@ backed up at all times. `Here`_ are instructions for setting up a sane
 developer environment with proper version control.
 
 “Tech Demo” Building
-~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^
 
 This is an integral part of your Coding. It might seem obvious to
 experienced coders, but it cannot be emphasized enough that you should
@@ -189,7 +189,7 @@ your co-coders to see. The more testing you do on this small scale, the
 less headaches you will have in the next phase.
 
 3: World Building
------------------
+~~~~~~~~~~~~~~~~~
 
 Up until this point we’ve only had a few tech-demo objects in the
 database. This step is the act of populating the database with a larger,
@@ -224,7 +224,7 @@ to hear if some things are hard to understand or non-intuitive. Make
 sure to respond to this feedback.
 
 Alpha Release
--------------
+~~~~~~~~~~~~~
 
 As mentioned, don’t hold onto your world more than necessary. *Get it
 out there* with a huge *Alpha* flag and let people try it! Call upon
@@ -236,7 +236,7 @@ people who you can pester to give proper feedback and bug reports (there
 instructions for `Online Setup`_ to make your game visible online.
 
 Beta Release/Perpetual Beta
----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Once things stabilize in Alpha you can move to *Beta* and let more
 people in. Many MUDs are in `perpetual beta`_, meaning they are never

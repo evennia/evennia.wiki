@@ -137,14 +137,6 @@ Properties defined on ``Channel``
 -  ``locks`` - A `lock definition`_. Channels normally use the
    access\_types ``send, admin`` and ``listen``.
 
-External Connections
-====================
-
-Channels may also communicate through what is called an *External
-Connection*. Whereas normal users send messages through in-game Evennia
-commands, an external connection instead takes data from a remote
-location (`IRC`_ and `IMC2`_ connections make use of this).
-
 .. _Player: Players.html
 .. _Objects: Objects.html
 .. _lock definition: Locks.html
@@ -152,5 +144,3 @@ location (`IRC`_ and `IMC2`_ connections make use of this).
 .. _Locks: Locks.html
 .. _System Command: Commands.html
 .. _Commands: Commands.html
-.. _IRC: IRC.html
-.. _IMC2: IMC2.html

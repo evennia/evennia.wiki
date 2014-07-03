@@ -1,11 +1,6 @@
 Nicks
 =====
 
-# Using nicknames
-
-Nicks
-=====
-
 *Nicks*, short for *Nicknames* is a system allowing an object (usually a
 `Player`_) to assign custom replacement names for other game entities.
 

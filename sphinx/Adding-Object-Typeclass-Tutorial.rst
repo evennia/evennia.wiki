@@ -89,7 +89,7 @@ example. We also add a custom `Command set`_ to it.
                self.cmdset.add(HeavySet)
 
 Change Default Rooms, Exits, Character Typeclass
-------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This is only slightly more complex than creating any other Typeclass. In
 fact it only includes one extra step - telling Evennia to use the new
@@ -113,7 +113,7 @@ typeclass explicitly. For the other sub-types, change
 ``BASE_EXIT_TYPECLASS`` (used by ``@dig``/``@tunnel`` etc) respectively.
 
 Change the default Object Typeclass
------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Changing the root ``Object`` class works identically to changing the
 ``Character``, ``Room`` or ``Exit`` typeclass. After having created your
@@ -159,7 +159,7 @@ example of a new ``myroom.py``:
             pass
 
 Updating existing objects
-=========================
+-------------------------
 
 Let’s say you have already created a slew of objects (Characters, Rooms,
 what have you). Now you change the default typeclass for that type of
@@ -209,7 +209,7 @@ using the old typeclass and swap them to the new on. For more on Django
 database access, see the Django manual and/or peruse ``ev.managers``.
 
 Notes
-=====
+-----
 
 All above examples puts each class in its own module. This makes it easy
 to find, but it is really up to you how you organize things. There is
