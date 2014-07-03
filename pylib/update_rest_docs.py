@@ -15,15 +15,165 @@ PANDOC_EXE = "pandoc"
 OUTDIR = ".." + sep + "sphinx"
 WIKI_DIR = ".."
 
-INDEX = \
-"""
+def create_index():
+    """
+    Build index file
+    """
+
+    index = \
+    """
+Introduction
+------------
 
 .. toctree::
    :hidden:
    :glob:
 
-   *
-"""
+    Home
+    Evennia-Introduction
+    Getting-Help
+    Getting-Started
+    How-To-Get-And-Give-Help
+    Screenshot
+    Soft-Code
+
+
+Admin Documentation
+-------------------
+
+.. toctree::
+   :hidden:
+   :glob:
+
+   Administrative-Docs
+   Apache-Config
+   Banning
+   Choosing-An-SQL-Server
+    Connection-Screen
+    Contributing
+    IMC2
+    Internationalization
+    IRC
+    Online-Setup
+    RSS
+    Start-Stop-Reload
+    Text-Encodings
+    The-Settings-File
+    Updating-Your-Game
+
+
+Builder Documentation
+---------------------
+
+.. toctree::
+   :hidden:
+   :glob:
+
+   Batch-Code-Processor
+   Batch-Command-Processor
+   Batch-Processors
+   Builder-Docs
+   Building-Permissions
+   Building-Quickstart
+    Default-Command-Help
+
+
+Developer Documentation
+-----------------------
+
+.. toctree::
+   :hidden:
+   :glob:
+
+
+   Async-Process
+   Attributes
+   Caches
+   Coding-Introduction
+   Coding-Utils
+   Colours
+    Command-Sets
+    Commands
+    Communications
+    Developer-Central
+    Directory-Overview
+    ev-API
+    Evennia-Devel
+    Execute-Python-Code
+    Game-Planning
+    Help-System
+    Licensing
+    Locks
+    New-Models
+    Nicks
+    Objects
+    OOB
+    Players
+    Portal-And-Server
+    Portal-Sessions-and-Protocols
+    Profiling
+    Quirks
+    Scripts
+    Server-Conf
+    Session-Protocols
+    Sessions
+    Spawner
+    Tags
+    TickerHandler
+    Typeclasses
+    Unit-Testing
+    Using-MUX-as-a-Standard
+    Version-Control
+    Web-Features
+
+Tutorials
+---------
+
+.. toctree::
+   :hidden:
+   :glob:
+
+   Adding-Command-Tutorial
+   Adding-Object-Typeclass-Tutorial
+   Command-Cooldown
+   Command-Duration
+   Command-Prompt
+    Default-Exit-Errors
+    F-Steps-Coding
+    Implementing-a-game-rule-system
+    Manually-Configuring-Colour
+    Ticker-Scripts
+    Tutorial-for-basic-MUSH-like-game
+    Tutorials
+    Tutorial-World-Introduction
+    Weather-Tutorial
+    Web-Character-View-Tutorial
+    Web-Tutorial
+    Zones
+
+Appendix
+--------
+
+.. toctree::
+   :hidden:
+   :glob:
+
+    Links
+    Wiki-Index
+    Workshop-Default-Game
+    Workshop
+    """
+    return index
+
+#INDEX = \
+#"""
+#
+#.. toctree::
+#   :hidden:
+#   :glob:
+#
+#   *
+#"""
 
 # find the link
 RE_LINK = re.compile(r"\[(.+?)\]\((.+?)\)", re.MULTILINE)
@@ -66,7 +216,6 @@ def add_title(markdown_text, title):
     title = title.replace("-", " ")
     return "# %s \n\n %s" % (title, markdown_text)
 
-
 def call_pandoc(markdownstring):
     "Start pandoc and feed it data"
     proc = subprocess.Popen([PANDOC_EXE, '--from=markdown_github', '--to=rst', '--reference-links','--smart','--toc'],
@@ -87,6 +236,8 @@ def md2rst():
     toctree = sorted(toctree)
     toctree = "\n".join("   %s" % name for name in toctree)
 
+    with open("%s%sindex.rst" % (OUTDIR, sep), "w") as f:
+        f.write(create_index())
     for filename in glob.glob(WIKI_DIR + sep + "*.md"):
         name = filename.rsplit(".", 1)[0].rsplit(sep)[-1]
         if not name.startswith("_"):
@@ -108,10 +259,10 @@ def md2rst():
             # make a special conversion of Home.md, renaming
             # it index.rst and adding the rst-needed toctree
             # to the end of it
-            if name == "Home":
-                print "      Home.md -> index.rst"
-                outfile = "%s%s%s" % (OUTDIR, sep, "index.rst")
-                rest_text = rest_text + INDEX
+            #if name == "Home":
+            #    print "      Home.md -> index.rst"
+            #    outfile = "%s%s%s" % (OUTDIR, sep, "index.rst")
+            #    rest_text = rest_text + INDEX
 
             with open(outfile, "w") as f:
                 f.write(rest_text)
