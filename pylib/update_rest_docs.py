@@ -1,3 +1,6 @@
+#!/usr/bin/python
+# -*- coding: utf-8 -*-
+
 """
 Converts the markdown-files in the repo ro ReST
 format, for use by e.g. ReadTheDocs or for
