@@ -33,7 +33,6 @@ Introduction
    Evennia-Introduction
    How-To-Get-And-Give-Help
    Contributing
-   Screenshot
    Soft-Code
    Using-MUX-as-a-Standard
 
@@ -101,6 +100,7 @@ This chapter details the inner workings of Evennia. It is useful both for game d
 
 
 Server Components
+-----------------
 
 Here we outline the technical components of Evennia.
 
@@ -189,6 +189,7 @@ Appendix
 # Builder-Docs
 # Developer-Central
 # Tutorials
+# Screenshot
 
 
 # find the link
