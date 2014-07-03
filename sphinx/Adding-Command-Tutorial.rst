@@ -67,8 +67,8 @@ Creating a custom command
                    else:
                        self.caller.msg("You gave the string: '%s'" % self.args)        
 
-   Adding the Command to a default Cmdset
-   --------------------------------------
+Adding the Command to a default Cmdset
+--------------------------------------
 
 The command is not available to use until it is part of a Command Set.
 In this example we will go the easiest route and add it to the default
