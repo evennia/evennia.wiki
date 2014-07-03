@@ -103,7 +103,7 @@ Now that starting text-based games is easy and an option for even the most techn
 
 Softcode is great in that it allows a mid to large sized staff all work on the same game without stepping on one another's toes. As mentioned before, shell access is not necessary to develop a MUX or a MUSH. However, now that we are seeing a lot more small, one or two-man shops, the issue of shell access and stepping on each other's toes is a lot less.
 
-# Our Solution
+## Our Solution
 
 For the hobbyist who would like the option to use a full-featured language, we created Evennia. We are no longer bound to single lines of softcode. Game developers now have access to the entire library of Python modules out there in the wild. Our complex systems may be organized neatly into modules, sub-modules, or even broken out into entire Python packages.
 
@@ -112,7 +112,7 @@ Advanced coding in Evennia is primarily intended to be done outside the game, in
 full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using 
 a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
-# Your Solution
+## Your Solution
 
 Adding advanced and flexible building commands to your game is easy and will probably be enough to satisfy most creative builders. However, if you really, *really* want to offer online coding there is of course nothing stopping you from adding that to Evennia, no matter our recommendations. You could even re-implement MUX' softcode in Python should you be very ambitious. 
 
