@@ -4,7 +4,7 @@
 
 The full set of default Evennia commands currently contains 88 commands in 9 source files.
 Our policy for adding default commands is outlined [here](Using Mux as a Standard). More information about how
-commands work can be found in the [Command](Commands) documentation.
+commands work can be found in the documentation for [Commands](Commands).
 
 <wiki:toc max_depth="3" />
 
