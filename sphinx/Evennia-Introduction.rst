@@ -9,7 +9,7 @@ Evennia Introduction
     read or view descriptions of rooms, objects, other players,
     non-player characters, and actions performed in the virtual world.
     Players typically interact with each other and the world by typing
-    commands that resemble a natural language.* - `Wikipedia`_
+    commands that resemble a natural language.*  - `Wikipedia`_
 
 | If you are reading this, it’s quite likely you are dreaming of
 creating and running a text-based massively-multiplayer game
