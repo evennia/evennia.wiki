@@ -70,8 +70,7 @@ There is one special property:
 
 - `obj` - the [Object](Objects) this script is attached to (if any). You should not need to set this manually. If you add the script to the Object with `myobj.scripts.add(myscriptpath)` or give `myobj` as an argument to the `utils.create.create_script` function, the `obj` property will be set to `myobj` for you.
 
-It's also imperative to know the hook functions. Normally, overriding these are all the customization
-you'll need to do in Scripts. You can find longer descriptions of these in `src/scripts/scripts.py`.
+It's also imperative to know the hook functions. Normally, overriding these are all the customization you'll need to do in Scripts. You can find longer descriptions of these in `src/scripts/scripts.py`.
 
 - `at_script_creation()` - this is usually where the script class sets things like `interval` and `repeats`; things that control how the script runs. It is only called once - when the script is first created.
 - `is_valid()` - determines if the script should still be running or not. This is called when running `obj.scripts.validate()`, which you can run manually, but which also Evennia calls during certain situations such as reloads. This is also useful for using scripts as state managers. If the method returns `False`, the script is stopped and cleanly removed.
@@ -116,7 +115,7 @@ There are two ways to create a new Script type:
             if rand < 0.5:
                 weather = "A faint breeze is felt."
             elif rand < 0.7:
-                weather = "Clouds sweep across the sky."                          
+                weather = "Clouds sweep across the sky." 
             else:
                 weather = "There is a light drizzle of rain."
             # send this message to everyone inside the object this

@@ -94,7 +94,7 @@ For a quick tutorial on setting up things more permanently  read the [Step by st
 
 ### Properties on command sets
 
-There are a few extra flags one can set on !CmdSets in order to modify how they work. All are optional and will be set to defaults otherwise. Since many of these relate to *merging* cmdsets you might want to read up on [next section](Commands#Adding_and_merging_command_sets) for some of these to make sense.
+There are a few extra flags one can set on CmdSets in order to modify how they work. All are optional and will be set to defaults otherwise. Since many of these relate to *merging* cmdsets you might want to read up on [next section](Commands#Adding_and_merging_command_sets) for some of these to make sense.
 
 - `key` (string) - an identifier for the cmdset. This is optional but should be unique; it is used for display in lists but also to identify special merging behaviours using the `key_mergetype' dictionary below.
 - `mergetype` (string) - one of "*Union*", "*Intersect*", "*Replace*" or "*Remove*".
@@ -116,10 +116,9 @@ There are a few extra flags one can set on !CmdSets in order to modify how they 
 
 ## Adding and merging command sets
 
-*Note: This is an advanced topic. It's useful to know about, but you might want to skip it if this is your first time learning about commands.*
+*Note: This is an advanced topic. It's very useful to know about, but you might want to skip it if this is your first time learning about commands.*
 
-CmdSets have the special ability that they can be *merged* together
-into new sets. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` on an object that already had a command set defined on it. The two sets will be evaluated and a temporary, *merged set* will be created out of the commands in both sets. Only the commands in this merged set is from that point available to use.
+CmdSets have the special ability that they can be *merged* together into new sets. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` on an object that already had a command set defined on it. The two sets will be evaluated and a temporary, *merged set* will be created out of the commands in both sets. Only the commands in this merged set is from that point available to use.
 
 Which of the ingoing commands end up in the merged set is defined by the *merge rule* and the relative *priorities* of the two sets. Removing the latest added set will restore things back to the way it was before the addition.
 
@@ -127,9 +126,7 @@ CmdSets are non-destructively stored in a stack inside the cmdset handler on the
 
 The very first cmdset in this stack is called the *Default cmdset* and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
 
-!CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine
-for example a player entering a dark room. You don't want the player to be able to find everything in the room at a glance - maybe you even want them to have a hard time to find stuff in their backpack! You can
-then define a different CmdSet with commands that override the normal ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot see anything! Another example would be to offer special combat commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets.
+CmdSet merging is an advanced feature useful for implementing powerful game effects. Imagine for example a player entering a dark room. You don't want the player to be able to find everything in the room at a glance - maybe you even want them to have a hard time to find stuff in their backpack! You can then define a different CmdSet with commands that override the normal ones. While they are in the dark room, maybe the `look` and `inv` commands now just tell the player they cannot see anything! Another example would be to offer special combat commands only when the player is in combat. Or when being on a boat. Or when having taken the super power-up. All this can be done on the fly by merging command sets.
 
 ### Merge rules
 

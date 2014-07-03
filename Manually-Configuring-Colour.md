@@ -36,12 +36,14 @@ Let's make sure that new characters are created of this type. Edit your `game/se
 
 ## Overload the `msg()` method
 
-Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function. 
-The `msg` method call is found in `src/objects/objects.py' and is called like this: 
+Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function.  The `msg` method call is found in `src/objects/objects.py' and is called like this: 
+
 ```python
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
 ```
+
 As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
+
 ```python    
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
         "our custom msg()"        
@@ -49,6 +51,7 @@ As long as we define a method on our custom object with the same name and keep t
             kwargs["ansi"] = self.db.config_colour
         self.dbobj.msg(message, from_obj=from_obj, sessid=sessid, **kwargs)
 ``` 
+
 Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument into the main `msg()` method. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). 
 
 Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
@@ -63,7 +66,7 @@ For completeness, let's add a custom command so users can turn off their colour 
 
 In `game/gamesrc/commands`, reate a new file, call it for example  `configcmds.py` (it's likely that you'll want to add other commands for configuration down the line). You can also copy/rename the command template 
 ```python
-    from `game/gamesrc/commands/examples`.
+    from game/gamesrc/commands/examples.
 
     from ev import default_cmds
     class ConfigColourCmd(default_cmds.MuxCommand):

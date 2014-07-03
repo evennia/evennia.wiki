@@ -2,18 +2,9 @@
 
 Commands are intimately linked to [Command Sets](Command Sets) and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 
 
-<wiki:toc max_depth="3" />
+The basic way for users to communicate with the game is through *Commands*. These can be commands directly related to the game world such as *look*, *get*, *drop* and so on, or administrative commands such as *examine* or *@dig*. 
 
-The basic way for users to communicate with the game is through
-*Commands*. These can be commands directly related to the game world
-such as *look*, *get*, *drop* and so on, or administrative commands
-such as *examine* or *@dig*. 
-
-The [default commands](Default Command Help) coming with Evennia are 'MUX-like' in that they
-use @ for admin commands, support things like switches, syntax with the '=' symbol etc, but
-there is nothing that prevents you from implementing a completely
-different command scheme for your game. You can find the default
-commands in `src/commands/default`. You should not edit these directly - they will be updated by the Evennia team as new features are added. Rather you should look to them for inspiration and inherit your own designs from them. 
+The [default commands](Default Command Help) coming with Evennia are 'MUX-like' in that they use @ for admin commands, support things like switches, syntax with the '=' symbol etc, but there is nothing that prevents you from implementing a completely different command scheme for your game. You can find the default commands in `src/commands/default`. You should not edit these directly - they will be updated by the Evennia team as new features are added. Rather you should look to them for inspiration and inherit your own designs from them.  
 
 There are two components to having a command running - the *Command* class and the [Command Set](Command Sets) (command sets were split into a separate wiki page for ease of reading).  
 
@@ -153,10 +144,7 @@ Before you can actually use the command in your game, you must now store it with
 
 *Note: This is an advanced topic. Skip it if this is your first time learning about commands.*
 
-There are several command-situations that are exceptional in the eyes
-of the server. What happens if the player enters an empty string? What
-if the 'command' given is infact the name of a channel the user wants 
-to send a message to? Or if there are multiple command possibilities?
+There are several command-situations that are exceptional in the eyes of the server. What happens if the player enters an empty string? What if the 'command' given is infact the name of a channel the user wants to send a message to? Or if there are multiple command possibilities?  
 
 Such 'special cases' are handled by what's called  *system commands*. A system command is defined in the same way as other commands, except that their name (key) must be set to one reserved by the engine (the names are defined at the top of `src/commands/cmdhandler.py`). You can find (unused) implementations of the system commands in `src/commands/default/system_commands.py`. Since these are not (by default) included in any `CmdSet` they are not actually used, they are just there for show. When the special situation occurs, Evennia will look through all valid `CmdSet`s for your custom system command. Only after that will it resort to its own, hard-coded implementation. 
 
@@ -226,7 +214,7 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
  - The caller's own currently active CmdSet.
  - CmdSets defined on the current player, if caller is a puppeted object.
  - CmdSets defined on the Session itself.
- - The active !CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
+ - The active CmdSets of eventual objects in the same location (if any). This includes commands on [Exits](Objects#Exits).
  - Sets of dynamically created *System commands* representing available [Communications](Channels).
 1. All !CmdSets *of the same priority* are merged together in groups. Grouping avoids order-dependent issues of merging multiple same-prio sets onto lower ones.
 1. All the grouped !CmdSets are *merged* in reverse priority into one combined !CmdSet according to each set's merge rules.

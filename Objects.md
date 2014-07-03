@@ -1,18 +1,11 @@
 [](Describes the basic Object typeclass - the base for all in-game things.)
 <wiki:toc max_depth="3" />
 
-All in-game objects in Evennia, be it characters, chairs, monsters,
-rooms or hand grenades are represented by an Evennia
-*Object*. Objects form the core of Evennia and is probably what you'll
-spend most time working with. Objects are [Typeclassed](Typeclasses) entities.
+All in-game objects in Evennia, be it characters, chairs, monsters, rooms or hand grenades are represented by an Evennia *Object*. Objects form the core of Evennia and is probably what you'll spend most time working with. Objects are [Typeclassed](Typeclasses) entities.
 
 ## How to create your own object types
 
-An Evennia Object is, per definition, a Python class that includes 
-`src.objects.objects.Object` among its parents (if you are aware 
-of how typeclasses work, this is a typeclass linked to the 
-`ObjectDB` database model). In your code you can however conveniently 
-refer to `ev.Object` instead.
+An Evennia Object is, per definition, a Python class that includes `src.objects.objects.Object` among its parents (if you are aware of how typeclasses work, this is a typeclass linked to the `ObjectDB` database model). In your code you can however conveniently refer to `ev.Object` instead.
 
 Here's how to define a new Object typeclass in code: 
 
@@ -82,9 +75,7 @@ The Object Typeclass defines many more *hook methods* beyond `at_object_creation
  
 ## Subclasses of *Object*
 
-There are three special subclasses of *Object* in default Evennia - 
-*Characters*, *Rooms* and *Exits*. The reason they
-are separated is because these particular object types are fundamental, something you will always need and in some cases requires some extra attention in order to be recognized by the game engine (there is nothing stopping you from redefining them though). In practice they are all pretty similar to the base Object.  
+There are three special subclasses of *Object* in default Evennia - *Characters*, *Rooms* and *Exits*. The reason they are separated is because these particular object types are fundamental, something you will always need and in some cases requires some extra attention in order to be recognized by the game engine (there is nothing stopping you from redefining them though). In practice they are all pretty similar to the base Object.  
 
 ### Characters
 

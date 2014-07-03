@@ -75,15 +75,15 @@ All typeclassed entities actually consist of two (three) parts:
 - The *Database model* (Django model)
 - ([Attributes](Attributes))
 
-The *Typeclass* is an almost normal Python class, and holds all the flexibility of such a class.
-This is what makes the class special, some of which was already mentioned above:
+The *Typeclass* is an almost normal Python class, and holds all the flexibility of such a class.  This is what makes the class special, some of which was already mentioned above:
+
 - It inherits from `src.typeclasses.typeclass.TypeClass`.
 - `__init__()` is reserved for various custom startup procedures.
 - It always initiates a property `dbobj` that points to a *Database model*.
 - It redefines python's normal `__getattribute__()`, `__setattr__()` and `__delattr__` on itself to relay all data on itself to/from `dbobj` (i.e. to/from the database model).
 
-The related *Database model* in turn communicates data in and out of the the database. 
-The Database model holds the following (typeclass-related) features:  
+The related *Database model* in turn communicates data in and out of the the database. The Database model holds the following (typeclass-related) features:  
+
 - It inherits from `src.typeclasses.models.TypedObject` (this actually implements a [idmapper](http://github.com/dcramer/django-idmapper)-type model. If that doesn't mean anything to you, never mind).
 - It has a field `typelclass_path` that gives the python path to the *Typeclass* associated with this particular model instance.
 - It has a property *typeclass* that dynamically imports and loads the *Typeclass* from `typeclass_path`, and assigns itself to the Typeclass' `dbobj` property.
@@ -93,22 +93,9 @@ The *Attributes* are not really part of the typeclass scheme per se, but are ver
 
 ### Why split it like this?
 
-The *Database model* (Django model) allows for saving data to the database and is a great place for
-storing persistent data an object might need during and between sessions. But it is not suitable
-for representing all the various objects a game needs. You *don't* want to have to redefine a new
-database representation just because a `CarObject` needs to look and behave differently than 
-a `ChairObject`. So instead we keep the database model pretty "generic", and 
-only put database Fields on it that we know that *all* objects would need (or that require fast and regular database searches). Examples of such fields are "key" and  "location". 
+The *Database model* (Django model) allows for saving data to the database and is a great place for storing persistent data an object might need during and between sessions. But it is not suitable for representing all the various objects a game needs. You *don't* want to have to redefine a new database representation just because a `CarObject` needs to look and behave differently than a `ChairObject`. So instead we keep the database model pretty "generic", and only put database Fields on it that we know that *all* objects would need (or that require fast and regular database searches). Examples of such fields are "key" and  "location". 
 
-Enter the *Typeclass*. For lack of a better word, a typeclass
-"decorates" a Django database model. Through the re-definition of the
-class' get/set methods, the typeclass constantly communicates behind
-the scenes with the Django model. The beauty of it is that this is all hidden from you, the
-coder. As long as you don't overwrite the few magic methods listed above you can deal with the 
-typeclass almost as you would any normal Python
-class. You can extend it, inherit from it, and so on, mostly without caring that it is 
-infact hiding a full persistent database representation. So you can now create a typeclass-class *Flowers* and then inherit a bunch of other typeclass-classes from that one, like *Rose*, *Tulip*, *Sunflower*. As your classes are instantiated they will each secretly carry a reference to a database model to which all data *actually* goes. We, however, can treat the two as if they where one. 
-
+Enter the *Typeclass*. For lack of a better word, a typeclass "decorates" a Django database model. Through the re-definition of the class' get/set methods, the typeclass constantly communicates behind the scenes with the Django model. The beauty of it is that this is all hidden from you, the coder. As long as you don't overwrite the few magic methods listed above you can deal with the typeclass almost as you would any normal Python class. You can extend it, inherit from it, and so on, mostly without caring that it is infact hiding a full persistent database representation. So you can now create a typeclass-class *Flowers* and then inherit a bunch of other typeclass-classes from that one, like *Rose*, *Tulip*, *Sunflower*. As your classes are instantiated they will each secretly carry a reference to a database model to which all data *actually* goes. We, however, can treat the two as if they where one. 
 
 Below is a schematic of the database/typeclass structure. 
 
