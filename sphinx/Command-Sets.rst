@@ -175,7 +175,7 @@ by using ``self.cmdset.add()`` or ``self.cmdset.add_default()``.
 Properties on command sets
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-There are a few extra flags one can set on !CmdSets in order to modify
+There are a few extra flags one can set on CmdSets in order to modify
 how they work. All are optional and will be set to defaults otherwise.
 Since many of these relate to *merging* cmdsets you might want to read
 up on `next section`_ for some of these to make sense.
@@ -240,12 +240,12 @@ up on `next section`_ for some of these to make sense.
 Adding and merging command sets
 -------------------------------
 
-*Note: This is an advanced topic. It’s useful to know about, but you
-might want to skip it if this is your first time learning about
+*Note: This is an advanced topic. It’s very useful to know about, but
+you might want to skip it if this is your first time learning about
 commands.*
 
-| CmdSets have the special ability that they can be *merged* together
-| into new sets. This would happen if you, for example, did
+CmdSets have the special ability that they can be *merged* together into
+new sets. This would happen if you, for example, did
 ``object.cmdset.add(MyCmdSet)`` on an object that already had a command
 set defined on it. The two sets will be evaluated and a temporary,
 *merged set* will be created out of the commands in both sets. Only the
@@ -274,17 +274,17 @@ top of the default to “hide” it, as described below. Use the special
 ``obj.cmdset.delete_default()`` only if you really know what you are
 doing.
 
-| !CmdSet merging is an advanced feature useful for implementing
-powerful game effects. Imagine
-| for example a player entering a dark room. You don’t want the player
-to be able to find everything in the room at a glance - maybe you even
-want them to have a hard time to find stuff in their backpack! You can
-| then define a different CmdSet with commands that override the normal
-ones. While they are in the dark room, maybe the ``look`` and ``inv``
-commands now just tell the player they cannot see anything! Another
-example would be to offer special combat commands only when the player
-is in combat. Or when being on a boat. Or when having taken the super
-power-up. All this can be done on the fly by merging command sets.
+CmdSet merging is an advanced feature useful for implementing powerful
+game effects. Imagine for example a player entering a dark room. You
+don’t want the player to be able to find everything in the room at a
+glance - maybe you even want them to have a hard time to find stuff in
+their backpack! You can then define a different CmdSet with commands
+that override the normal ones. While they are in the dark room, maybe
+the ``look`` and ``inv`` commands now just tell the player they cannot
+see anything! Another example would be to offer special combat commands
+only when the player is in combat. Or when being on a boat. Or when
+having taken the super power-up. All this can be done on the fly by
+merging command sets.
 
 Merge rules
 ~~~~~~~~~~~

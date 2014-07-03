@@ -11,23 +11,20 @@ Directory Overview
       locale/ 
       src/ 
 
-| Evennia’s main directory (``evennia``) is divided into five sub
+Evennia’s main directory (``evennia``) is divided into five sub
 directories - ``src/``, ``game/``, ``contrib/`` , ``locale`` and
 ``doc/``. The first two are the most important ones. ``game/`` is the
-| place where you will create your own game, whereas ``src/`` is the
-home of the Evennia server itself. Your code should usually
-| just import resources from ``src/`` and not change anything in there.
+place where you will create your own game, whereas ``src/`` is the home
+of the Evennia server itself. Your code should usually just import
+resources from ``src/`` and not change anything in there.
 
-| All directories contain files ending in ``.py``. These are Python
-| *modules* and are the basic units of Python code. The roots of
-directories
-| also have empty files named ``__init__.py``. These are required by
-| Python so as to be able to find and import modules in other
-directories. When you
-| have run Evennia at least once you will find that there will also be
-| ``.pyc`` files appearing, these are pre-compiled binary versions of
-the ``.py``
-| files to speed up execution.
+All directories contain files ending in ``.py``. These are Python
+*modules* and are the basic units of Python code. The roots of
+directories also have empty files named ``__init__.py``. These are
+required by Python so as to be able to find and import modules in other
+directories. When you have run Evennia at least once you will find that
+there will also be ``.pyc`` files appearing, these are pre-compiled
+binary versions of the ``.py`` files to speed up execution.
 
 The file ``ev.py`` is important to remember. This is the home of
 Evennia’s flat API, essentially a set of shortcuts to various important
@@ -200,10 +197,10 @@ add/edit/delete objects through your browser. Finally, the
 They are used by ``south`` to seamlessly migrate the database schema
 when it changes (you shouldn’t need to mess with this).
 
-| In the root of the ``src`` directory lies the ``settings_defaults.py``
-| file. This is the main configuration file of Evennia. You should
-| copy&paste entries from this file to your ``game/settings.py`` file if
-| you want to customize any setting.
+In the root of the ``src`` directory lies the ``settings_defaults.py``
+file. This is the main configuration file of Evennia. You should
+copy&paste entries from this file to your ``game/settings.py`` file if
+you want to customize any setting.
 
 ``src/commands/``
 ~~~~~~~~~~~~~~~~~
@@ -240,9 +237,9 @@ and handled in the database.
 ``src/locks/``
 ~~~~~~~~~~~~~~
 
-| This directory defines the powerful `lock system`_ of Evennia, a
-system that serves to restrict access to objects.
-| The default lock functions are found here.
+This directory defines the powerful `lock system`_ of Evennia, a system
+that serves to restrict access to objects. The default lock functions
+are found here.
 
 ``src/players/``
 ~~~~~~~~~~~~~~~~
@@ -300,18 +297,18 @@ and edit things from there.
 Assorted notes
 --------------
 
-| Whereas ``game/gamesrc/`` contains a set of directories already, you
+Whereas ``game/gamesrc/`` contains a set of directories already, you
 might find that another structure suits your development better. For
 example, it could sometimes be easier to put all the commands and
 scripts a certain object needs in the same module as that object, rather
 than slavishly split them out into their respective directories and
-import. Don’t be shy to define your own directory structure as needed.
-| A basic rule of thumb should nevertheless be to avoid
-code-duplication. So if a certain script or command could be useful for
-other objects, break it out into its own module and import from it.
-Don’t forget that if you add a new directory, it must contain an
-``__init__.py`` file (it can be empty) in order for Python to recognize
-it as a place it can import modules from.
+import. Don’t be shy to define your own directory structure as needed. A
+basic rule of thumb should nevertheless be to avoid code-duplication. So
+if a certain script or command could be useful for other objects, break
+it out into its own module and import from it. Don’t forget that if you
+add a new directory, it must contain an ``__init__.py`` file (it can be
+empty) in order for Python to recognize it as a place it can import
+modules from.
 
 .. _Internationalization: Internationalization.html
 .. _Tutorial World: Tutorial-World-Introduction.html

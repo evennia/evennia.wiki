@@ -29,13 +29,13 @@ protocols Evennia supports.
    they are kept separate from one another. This allows a single player
    to puppet any number of Characters and Objects.
 
-| Apart from storing login information and other account-specific data,
+Apart from storing login information and other account-specific data,
 the Player object is what is chatting on `Channels`_. It is also a good
-place to store `Permissions`_ to be consistent
-| between different in-game characters as well as configuration options.
-Players are `Typeclassed`_ entities defaulting to use
-``settings.BASE_PLAYER_TYPECLASS``. They also hold a `Command Set`_
-defaulting to the set defined by ``settings.CMDSET_PLAYER``.
+place to store `Permissions`_ to be consistent between different in-game
+characters as well as configuration options. Players are `Typeclassed`_
+entities defaulting to use ``settings.BASE_PLAYER_TYPECLASS``. They also
+hold a `Command Set`_ defaulting to the set defined by
+``settings.CMDSET_PLAYER``.
 
 Logged into default Evennia, you can use the ``@ooc`` command to leave
 your current `Character`_ and go into OOC mode. You are quite limited in
@@ -57,27 +57,31 @@ You will usually not want more than one Player typeclass for all new
 players (but you could in principle create a system that changes a
 player’s typeclass dynamically).
 
-| An Evennia Player is, per definition, a Python class that includes
-| ``src.players.player.Player`` among its parents (if you are aware
-| of how `Typeclasses`_ work, this is a typeclass linked to the
-| ``PlayerDB`` database model). You can also inherit from ``ev.Player``
-which is a shortcut.
+An Evennia Player is, per definition, a Python class that includes
+``src.players.player.Player`` among its parents (if you are aware of how
+`Typeclasses`_ work, this is a typeclass linked to the ``PlayerDB``
+database model). You can also inherit from ``ev.Player`` which is a
+shortcut.
 
-| Here’s how to define a new Player typeclass in code:
-|  from ev import Player
-|  class ConfigPlayer(Player):
-|  “”"
-|  This creates a Player with some configuration options
-|  “”"
-|  at\_player\_creation(self):
-|  “this is called only once, when player is first created”
-|  self.db.real\_name = None # this is set later
-|  self.db.real\_address = None # "
-|  self.db.config\_1 = True # default config
-|  self.db.config\_2 = False # "
-|  self.db.config\_3 = 1 # "
-|  # … whatever else our game needs to know
-| There is no pre-made folder in ``game/gamesrc`` to store custom player
+Here’s how to define a new Player typeclass in code:
+
+.. code:: python
+
+        from ev import Player
+        class ConfigPlayer(Player):
+            """
+            This creates a Player with some configuration options
+            """        
+            at_player_creation(self):
+                "this is called only once, when player is first created"
+                self.db.real_name = None      # this is set later
+                self.db.real_address = None   #       "
+                self.db.config_1 = True       # default config
+                self.db.config_2 = False      #       "
+                self.db.config_3 = 1          #       "
+                # ... whatever else our game needs to know
+
+There is no pre-made folder in ``game/gamesrc`` to store custom player
 typeclasses. Make your own folder or store it in ``gamesrc/objects``
 (remember that if you make your own folder you need to add an empty
 ``__init__.py`` file so that you can import the file later). To change
@@ -87,9 +91,8 @@ which object becomes the Player object for new players, set the variable
 Properties on Players
 ---------------------
 
-| Beyond those properties assigned to all typeclassed objects (see
-`Typeclasses`_), the Player
-| also has the following custom properties:
+Beyond those properties assigned to all typeclassed objects (see
+`Typeclasses`_), the Player also has the following custom properties:
 
 -  ``user`` - a unique link to a ``User`` Django object, representing
    the logged-in user.

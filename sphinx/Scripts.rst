@@ -136,10 +136,9 @@ There is one special property:
    an argument to the ``utils.create.create_script`` function, the
    ``obj`` property will be set to ``myobj`` for you.
 
-| It’s also imperative to know the hook functions. Normally, overriding
-these are all the customization
-| you’ll need to do in Scripts. You can find longer descriptions of
-these in ``src/scripts/scripts.py``.
+It’s also imperative to know the hook functions. Normally, overriding
+these are all the customization you’ll need to do in Scripts. You can
+find longer descriptions of these in ``src/scripts/scripts.py``.
 
 -  ``at_script_creation()`` - this is usually where the script class
    sets things like ``interval`` and ``repeats``; things that control
@@ -230,7 +229,7 @@ There are two ways to create a new Script type:
                 if rand < 0.5:
                     weather = "A faint breeze is felt."
                 elif rand < 0.7:
-                    weather = "Clouds sweep across the sky."                          
+                    weather = "Clouds sweep across the sky." 
                 else:
                     weather = "There is a light drizzle of rain."
                 # send this message to everyone inside the object this

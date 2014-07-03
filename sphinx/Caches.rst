@@ -85,13 +85,13 @@ will not only assign (and cache) the string “Peter” in the database
 field ``obj.db_key``, it will also call ``obj.save()`` for you in order
 to update the database.
 
-| Hiding away the model fields presents one complication for developers,
+Hiding away the model fields presents one complication for developers,
 and that is searching using normal django methods. Basically, if you
 search using e.g. the standard django ``filter`` method, you must search
 for ``db_key``, not ``key``. Only the former is known by django, the
-latter will give an invalid-field error.
-| If you use Evennia’s own search methods you don’t need to worry about
-this, they look for the right things behind the scenes for you.
+latter will give an invalid-field error. If you use Evennia’s own search
+methods you don’t need to worry about this, they look for the right
+things behind the scenes for you.
 
 Typeclass cache
 ~~~~~~~~~~~~~~~

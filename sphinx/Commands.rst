@@ -5,18 +5,16 @@ Commands are intimately linked to `Command Sets`_ and you need to read
 that page too to be familiar with how the command system works. The two
 pages where split in two for easy reading.
 
-| The basic way for users to communicate with the game is through
-| *Commands*. These can be commands directly related to the game world
-| such as *look*, *get*, *drop* and so on, or administrative commands
-| such as *examine* or *@dig*.
+The basic way for users to communicate with the game is through
+*Commands*. These can be commands directly related to the game world
+such as *look*, *get*, *drop* and so on, or administrative commands such
+as *examine* or *@dig*.
 
-| The `default commands`_ coming with Evennia are ‘MUX-like’ in that
-they
-| use @ for admin commands, support things like switches, syntax with
-the ‘=’ symbol etc, but
-| there is nothing that prevents you from implementing a completely
-| different command scheme for your game. You can find the default
-| commands in ``src/commands/default``. You should not edit these
+The `default commands`_ coming with Evennia are ‘MUX-like’ in that they
+use @ for admin commands, support things like switches, syntax with the
+‘=’ symbol etc, but there is nothing that prevents you from implementing
+a completely different command scheme for your game. You can find the
+default commands in ``src/commands/default``. You should not edit these
 directly - they will be updated by the Evennia team as new features are
 added. Rather you should look to them for inspiration and inherit your
 own designs from them.
@@ -292,10 +290,10 @@ System commands
 *Note: This is an advanced topic. Skip it if this is your first time
 learning about commands.*
 
-| There are several command-situations that are exceptional in the eyes
-| of the server. What happens if the player enters an empty string? What
-| if the ‘command’ given is infact the name of a channel the user wants
-| to send a message to? Or if there are multiple command possibilities?
+There are several command-situations that are exceptional in the eyes of
+the server. What happens if the player enters an empty string? What if
+the ‘command’ given is infact the name of a channel the user wants to
+send a message to? Or if there are multiple command possibilities?
 
 Such ‘special cases’ are handled by what’s called *system commands*. A
 system command is defined in the same way as other commands, except that
@@ -429,8 +427,8 @@ command handler sequence looks for a logged-in user:
 -  CmdSets defined on the current player, if caller is a puppeted
    object.
 -  CmdSets defined on the Session itself.
--  The active !CmdSets of eventual objects in the same location (if
-   any). This includes commands on `Exits <Objects#Exits>`__.
+-  The active CmdSets of eventual objects in the same location (if any).
+   This includes commands on `Exits <Objects#Exits>`__.
 -  Sets of dynamically created *System commands* representing available
    `Communications`_.
 

@@ -82,27 +82,36 @@ Some highlights
 To remember when importing from ``ev``
 --------------------------------------
 
-| Properties on ``ev`` are *not* modules in their own right. They are
-just shortcut properties stored in the ``ev.py`` module. That means that
-you cannot use dot-notation to ``import`` nested module-names over
-``ev``. The rule of thumb is that you cannot use ``import`` for more
-than one level down. Hence you can do
-|  import ev
-|  print ev.default\_cmds.CmdLook
-| or import one level down
-|  from ev import default\_cmds
-|  print default\_cmds.CmdLook
-| but you *cannot* import two levels down
-|  from ev.default\_cmds import CmdLook # error!
-| This will give you an ``ImportError`` telling you that the module
+Properties on ``ev`` are *not* modules in their own right. They are just
+shortcut properties stored in the ``ev.py`` module. That means that you
+cannot use dot-notation to ``import`` nested module-names over ``ev``.
+The rule of thumb is that you cannot use ``import`` for more than one
+level down. Hence you can do
+
+.. code:: python
+
+    import ev print ev.default_cmds.CmdLook 
+
+or import one level down
+
+.. code:: python
+
+         from ev import default_cmds
+         print default_cmds.CmdLook
+
+but you *cannot* import two levels down
+
+::
+
+         from ev.default_cmds import CmdLook # error!
+
+This will give you an ``ImportError`` telling you that the module
 ``default_cmds`` cannot be found. This is not so strange -
 ``default_cmds`` is just a variable name in the ``ev.py`` module, it
-does not exist outside of it.
-
-As long as you keep this in mind, you should be fine. If you really want
-full control over which level of package you import you can always
-bypass ``ev`` and import directly from ``src/``. If so, look at
-``ev.py`` to see where it imports from.
+does not exist outside of it. As long as you keep this in mind, you
+should be fine. If you really want full control over which level of
+package you import you can always bypass ``ev`` and import directly from
+``src/``. If so, look at ``ev.py`` to see where it imports from.
 
 .. _Typeclass: Typeclasses.html
 .. _ipython: http://ipython.org/

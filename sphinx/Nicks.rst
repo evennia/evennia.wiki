@@ -57,14 +57,17 @@ This is useful for commands searching for players explicitly:
 
      @find *tom 
 
-| One can use nicks to speed up input. Below we add ourselves a quicker
+One can use nicks to speed up input. Below we add ourselves a quicker
 way to build red buttons. In the future just writing *rb* will be enough
-to execute that whole long string.
-|  nick rb = @create button:examples.red\_button.RedButton
+to execute that whole long string. nick rb = @create
+button:examples.red\_button.RedButton
 
-| Nicks could also be used as the start for building a “recog” system
+Nicks could also be used as the start for building a “recog” system
 suitable for an RP mud.
-|  nick/player Arnold = The mysterious hooded man
+
+::
+
+     nick/player Arnold = The mysterious hooded man
 
 Coding with nicks
 -----------------

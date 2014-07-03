@@ -48,14 +48,15 @@ methods you will always get typeclasses back.
 Create
 ------
 
-| Apart from the in-game build commands (``@create`` etc), you can also
+Apart from the in-game build commands (``@create`` etc), you can also
 build all of Evennia’s game entities directly in code (for example when
 defining new create commands). This *must* be done using
 ``src.utils.create`` or their shortcuts ``ev.create_*``- these functions
 are responsible for setting up all the background intricacies of the
 typeclass system and other things. Creating database instances using raw
 Django will *not* work.
-| Examples:
+
+Examples:
 
 .. code:: python
 
@@ -90,11 +91,9 @@ log file otherwise.
          logger.log_infomsg("This is normal information")
          logger.log_depmsg("This feature is deprecated")
 
-| There is also a special log-message type, ``log_trace()`` that is
-intended
-| to be called from inside a traceback - this can be very useful for
-relaying the traceback message back to log without having it kill the
-server.
+There is a special log-message type, ``log_trace()`` that is intended to
+be called from inside a traceback - this can be very useful for relaying
+the traceback message back to log without having it kill the server.
 
 .. code:: python
 
@@ -102,6 +101,19 @@ server.
            # [some code that may fail...]
          except Exception:
            logger.log_trace("This text will be appended to the traceback info")
+
+The ``log_file`` logger, finally, is a very useful logger for outputting
+arbitrary logs. This is an asynchronous log mechanism using threading to
+avoid overhead. So you should be able to use it for very heavy logging
+if you so desire
+
+.. code:: python
+
+     logger.log_file(message, filename="mylog.log") 
+
+The log will appear in the ``game/logs`` directory. New calls will
+append to this file. If a filename is not specified, output will be
+written to a file ``game.log``.
 
 inherits\_from()
 ----------------
@@ -222,12 +234,12 @@ logging. See `here`_ for more info.
 Making ascii tables
 ~~~~~~~~~~~~~~~~~~~
 
-| The EvTable class (``src/utils/evtable.py``) can be used to create
-correctly formatted text tables.
-| There is also EvForm (``src/utils/evform.py``). This reads a
-fixed-format text template from a file in order to create any level of
-sophisticated ascii layout. Both evtable and evform have lots of options
-and inputs so see the header of each module for help.
+The EvTable class (``src/utils/evtable.py``) can be used to create
+correctly formatted text tables. There is also EvForm
+(``src/utils/evform.py``). This reads a fixed-format text template from
+a file in order to create any level of sophisticated ascii layout. Both
+evtable and evform have lots of options and inputs so see the header of
+each module for help.
 
 The third-party `PrettyTable`_ module is also included in Evennia.
 PrettyTable is considered deprecated in favor of EvTable since the

@@ -121,12 +121,11 @@ new typeclass, set ``settings.BASE_OBJECT_TYPECLASS`` to point to your
 new class. Let’s say you call your new default ``Object`` class
 ``MyObject``.
 
-| There however one important further thing to remember: ``Characters``,
-``Rooms`` and ``Exits`` will still inherit from the *old* ``Object`` at
-this point (not ``MyObject``).
-| This is by design - depending on your type of game, you may not need
-some or all of these subclasses to inherit any of the new stuff you put
-in ``MyObject``.
+There is however one important further thing to remember:
+``Characters``, ``Rooms`` and ``Exits`` will still inherit from the
+*old* ``Object`` at this point (not ``MyObject``). This is by design -
+depending on your type of game, you may not need some or all of these
+subclasses to inherit any of the new stuff you put in ``MyObject``.
 
 If you do want that however, you need to also overload these subclasses.
 For each of the ``Character``, ``Room`` and ``Exit`` you want to
