@@ -37,8 +37,12 @@ How to change the default typeclass is defined in the [Object Typeclass Tutorial
 1. There should be a template file `character.py` here. *Copy* this file up one level (so it is in `game/gamesrc/objects/`)
 1. Edit your copied `character.py` file to add the "Power" attribute. See below.
 1. Create a new object of this typeclass to test, using `@create/drop npc:game.gamesrc.objects.character.Character`. Fix eventual bugs.
-1. When you are sure your new class works okay, add the following line to `game/settings.py`:
-   `BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"`
+1. When you are sure your new class works okay, add the following line to `game/settings.py`: 
+
+    ```python
+        BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"`
+    ```
+
 1. `@reload` Evennia (this will not kick anyone from the game).
  
 Here is the simple change to the `character.py` file: 
