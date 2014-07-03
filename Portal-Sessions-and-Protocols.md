@@ -84,6 +84,6 @@ The Session class must implement the following method hooks (which must be named
 - `data_in(text=None **kwargs)` - data from player to Evennia. This is usually just a wrapper for whatever input method the protocol actually uses but keeps the protocol consistent. It usually sends its data on to `self.sessionhandler.data_in`.
 - `data_out(text=None, **kwargs)` - data from Evennia to player. This method should handle any protocol-specific processing before relaying data on to a send-method like `self.sendLine()` mentioned above. The optional keyword arguments can be used to relay options etc to the protocol. In the example of telnet the keywords are flags for how the text should be parsed for ANSI sequences. From inside Evennia, `data_out` is often called with the alias `msg` instead.
 
-# Assorted notes
+## Assorted notes
 
 To take two examples, Evennia supports the *telnet* protocol as well as *webclient*, a custom ajax protocol. You'll find that whereas telnet is a textbook example of a Twisted protocol as seen above, the ajax client protocol looks quite different due to how it interacts with the webserver through long-polling (comet) style requests. All the necessary parts mentioned above are still there, but implemented in very different ways. 

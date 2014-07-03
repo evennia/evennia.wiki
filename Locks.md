@@ -256,7 +256,7 @@ character so your locks get tested correctly.
 The `@quell` command can be used to enforce the `perm()` lockfunc to ignore permissions on the Player and instead use the permissions on the Character only. This can be used e.g. by staff to test out things with a lower permission level. Return to the normal operation with `@unquell`. 
 Note that quelling will use the smallest of any hierarchical permission on the Player or Character, so one cannot escalate one's Player permission by quelling to a high-permission Character. Also the superuser can quell their powers this way, making them affectable by locks.
 
-# More Lock definition examples
+## More Lock definition examples
 
     examine: attr(eyesight, excellent) or perm(Builders)
 
@@ -287,7 +287,7 @@ This is how the `@create` command sets up new objects. In sequence, this permiss
 this object be the creator (the one  running `@create`). Builders may examine the object whereas only 
 Wizards and the creator may delete it. Everyone can pick it up.
 
-# A complete example of setting locks on an object
+## A complete example of setting locks on an object
 
 Assume we have two objects - one is ourselves (not superuser) and the other
 is an [Object](Objects) called `box`. 
@@ -352,7 +352,7 @@ If you wanted to set this up in python code, it would look something like this:
     # one heavy box, ready to withstand all but the strongest...
 ```
 
-# On Django's permission system
+## On Django's permission system
 
 Django also implements a comprehensive permission/security system of its own. 
 The reason we don't use that is because it is app-centric (app in the Django sense). 

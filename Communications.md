@@ -75,6 +75,3 @@ On a more advanced note, when a player enters something like `ooc Hello!` (where
 - `keep_log` (bool) - if the channel should store messages (default)
 - `locks` - A [lock definition](Locks). Channels normally use the access_types `send, admin` and `listen`.
 
-# External Connections
-
-Channels may also communicate through what is called an *External Connection*. Whereas normal users send messages through in-game Evennia commands, an external connection instead takes data from a remote location ([IRC](IRC) and [IMC2](IMC2) connections make use of this).  
