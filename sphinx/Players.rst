@@ -1,3 +1,6 @@
+Players
+=======
+
 All *gamers* (real people) that opens a game `Session`_ on Evennia are
 doing so through an object called *Player*. The Player object has no
 in-game representation, it represents the account the gamer has on the

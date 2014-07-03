@@ -1,11 +1,17 @@
-| The ``@py`` command supplied with the default command set of Evennia
+Execute Python Code
+===================
+
+The ``@py`` command supplied with the default command set of Evennia
 allows you to execute Python commands directly from inside the game. An
 alias to ``@py`` is simply “``!``”. *Access to the ``@py`` command
 should be severely restricted*. This is no joke - being able to execute
 arbitrary Python code on the server is not something you should entrust
 to just anybody.
-|  @py 1+2
-|  <<< 3
+
+::
+
+    @py 1+2 
+    <<< 3
 
 Available variables
 -------------------
@@ -18,6 +24,10 @@ offer entry into the running system.
 -  **obj** - a dummy `Object`_ instance
 -  **ev** - Evennia’s flat API - through this you can access all of
    Evennia.
+
+For accessing other objects in the same room you need to use
+``self.search(name)``. For objects in other locations, use one of the
+``ev.search_*`` methods. See `below`_.
 
 Returning output
 ----------------
@@ -89,16 +99,19 @@ defined in each manager.
     @py ev.managers.scripts.script_search("sys_game_time")
     <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 
-| The managers are useful for all sorts of database studies.
-|  @py ev.managers.configvalues.all()
-|  <<< [<ConfigValue: default\_home]>, , …]
+The managers are useful for all sorts of database studies.
+
+::
+
+    @py ev.managers.configvalues.all()
+    <<< [<ConfigValue: default_home]>, <ConfigValue:site_name>, ...]
 
 In doing so however, keep in mind the difference between `Typeclasses
 Database Objects`_: Using the search commands in the managers will
-return *!TypeClasses*. Using Django’s default search methods (``get``,
+return *TypeClasses*. Using Django’s default search methods (``get``,
 ``filter`` etc) will return *Database objects*. This distinction can
 often be disregarded, but as a convention you should try to stick with
-the manager search functions and work with !TypeClasses in most
+the manager search functions and work with TypeClasses in most
 situations.
 
 ::
@@ -113,12 +126,12 @@ situations.
     @py ev.managers.objects.get(id=1).__class__
     <<< <class 'src.objects.models.ObjectDB'>
 
-Running a Python Parser outside the game
-========================================
+Testing code outside the game
+=============================
 
-``@py`` has the advantage of operating inside a running server, where
-you can test things in real time. Much of this *can* be done from the
-outside too though.
+``@py`` has the advantage of operating inside a running server (sharing
+the same process), where you can test things in real time. Much of this
+*can* be done from the outside too though.
 
 Go to the ``game`` directory and get into a new terminal.
 
@@ -126,15 +139,15 @@ Go to the ``game`` directory and get into a new terminal.
 
     python manage.py shell
 
-Your default Python intrepeter will start up, configured to be able to
+Your default Python interpreter will start up, configured to be able to
 work with and import all modules of your Evennia installation. From here
 you can explore the database and test-run individual modules as desired.
 Most of the time you can get by with just the `ev module`_ though.
 
 It’s recommended that you get a more fully featured Python interpreter
 like `iPython`_. If you use a virtual environment, you can just get it
-with ``pip install iptyhon``. IPython allows you to work over several
-lines, and also has a lot of other editing features, such as
+with ``pip install ipython``. IPython allows you to better work over
+several lines, and also has a lot of other editing features, such as
 tab-completion and ``__doc__``-string reading.
 
 ::
@@ -162,6 +175,7 @@ Things to try in IPython:
 See the page about the `ev API`_ for more things to explore.
 
 .. _Object: Objects.html
+.. _below: https://github.com/evennia/evennia/wiki/Execute%20Python%20Code#finding-objects
 .. _Typeclasses Database Objects: Typeclasses.html
 .. _ev module: evAPI
 .. _iPython: http://ipython.scipy.org/moin/

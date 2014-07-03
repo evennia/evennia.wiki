@@ -1,3 +1,6 @@
+First Steps Coding
+==================
+
 This section gives a brief step-by-step introduction on how to set up
 Evennia for the first time so you can modify and overload the defaults
 easily. You should only need to do these steps once. It also walks
@@ -115,7 +118,8 @@ different functions. Here we use the example of the login screen.
 #. `Reload`_ the server (noone will be disconnected by doing this).
 
 The connection screen is now taken from this new module (you shouldn’t
-see any difference unless you changed it).
+see any difference unless you changed it). See the `Connection Screen`_
+page for more details.
 
 The *pluggable modules* section of ``src/settings_default.py`` lists all
 the pluggable modules Evennia looks for. Most (not all) have templates
@@ -197,7 +201,7 @@ character with ``@charcreate <charname>`` (you then change to it with
 you.
 
 Alternatively you can add the needed Attributes on your existing
-Character object using the ``@set`` command (as Builder):
+Character object using the ``@set`` command.
 
 ::
 
@@ -342,6 +346,7 @@ MUSHes per se. A good idea is to also get onto the `IRC chat`_ and the
 .. _Reload: Start-Stop-Reload.html
 .. _Scripts: Scripts.html
 .. _command set: Command-Sets.html
+.. _Connection Screen: Connection-Screen.html
 .. _reset your database: Updating-Your-Game.html
 .. _Tutorials: Tutorials.html
 .. _Attributes: Attributes.html

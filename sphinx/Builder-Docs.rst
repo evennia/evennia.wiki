@@ -1,3 +1,6 @@
+Builder Docs
+============
+
 This section contains information useful to world builders.
 
 Building basics
@@ -15,6 +18,7 @@ Advanced building and World building
 -  `Overview of batch processors`_
 -  `Batch-command processor`_
 -  `Batch-code processor`_
+-  `Using the Spawner for individualizing objects`_
 -  `Adding Zones`_
 
 The Tutorial world
@@ -30,5 +34,6 @@ The Tutorial world
 .. _Overview of batch processors: Batch-Processors.html
 .. _Batch-command processor: Batch-Command-Processor.html
 .. _Batch-code processor: Batch-Code-Processor.html
+.. _Using the Spawner for individualizing objects: Spawner.html
 .. _Adding Zones: Zones.html
 .. _Introduction and setup: Tutorial-World-Introduction.html

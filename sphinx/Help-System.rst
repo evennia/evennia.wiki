@@ -1,3 +1,6 @@
+Help System
+===========
+
 | An important part of Evennia is the online help system. This allows
 the players and staff alike to learn how to use the game’s commands as
 well as other information pertinent to the game. The help system has

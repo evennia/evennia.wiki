@@ -1,3 +1,6 @@
+Links
+=====
+
 This is a list of resources that may be useful for Evennia users and
 developers.
 
@@ -13,6 +16,7 @@ Third-party Evennia links
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Evennia’s manual on ReadTheDocs`_ (also convert to PDF)
+-  `Evennia’s docs in Chinese`_ (work in progress. Announcement `here`_)
 -  `Hosting Evennia on Webfaction`_
 -  `Evennia on Ohloh`_
 -  `Evennia on OpenHatch`_
@@ -40,8 +44,10 @@ General mud/game development ideas and discussions
 -  `Imaginary Realities`_ is a recently restarted e-magazine on game and
    MUD design. It was very influential back during its first run
    1998-2001 (an archive of older issues (still relevant!) can be found
-   `here`_).
+   `here <http://disinterest.org/resource/imaginary-realities/>`__).
 -  `Mud-dev wiki`_ is a slowly growing resource on MUD creation
+-  `Mud Tech’s fun/cool but …`_ Greg Taylor gives good advice on mud
+   design.
 -  `Nick Gammon’s hints thread`_ holds a very useful list of things to
    think about when starting your new MUD.
 -  `Lost Garden`_ is a game development blog with long and interesting
@@ -100,12 +106,15 @@ Python Info
 -  `Tutorial`_
 -  `Library Reference`_
 -  `Language Reference`_
+-  `Python tips and tricks`_
 
 .. _Evennia’s main portal page: http://www.evennia.com
 .. _Evennia github page: https://github.com/evennia/evennia
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
+.. _Evennia’s docs in Chinese: http://www.evenniacn.com/
+.. _here: https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA
 .. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
 .. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
 .. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
@@ -124,8 +133,8 @@ Python Info
 .. _mirror1: http://nilgiri.net/MUD-Dev-archive/
 .. _mirror2: http://www.disinterest.org/resource/MUD-Dev/
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
-.. _here: http://disinterest.org/resource/imaginary-realities/
 .. _Mud-dev wiki: http://mud-dev.wikidot.com/
+.. _Mud Tech’s fun/cool but …: http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/
 .. _Nick Gammon’s hints thread: http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959
 .. _Lost Garden: http://www.lostgarden.com/
 .. _What Games Are: http://whatgamesare.com/
@@ -145,3 +154,4 @@ Python Info
 .. _Tutorial: http://docs.python.org/tut/tut.html
 .. _Library Reference: http://docs.python.org/lib/lib.html
 .. _Language Reference: http://docs.python.org/ref/ref.html
+.. _Python tips and tricks: http://www.siafoo.net/article/52

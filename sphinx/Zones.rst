@@ -1,3 +1,6 @@
+Zones
+=====
+
 Say you create a room named *Meadow* in your nice big forest MUD. That’s
 all nice and dandy, but what if you, in the other end of that forest
 want another *Meadow*? As a game creator, this can cause all sorts of

@@ -1,3 +1,6 @@
+Building Quickstart
+===================
+
 The `default command`_ definitions coming with Evennia follows a style
 `similar`_ to that of MUX, so the commands should be familiar if you
 used any such code bases before. If you haven’t, you might be confused

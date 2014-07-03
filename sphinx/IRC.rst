@@ -1,3 +1,6 @@
+IRC
+===
+
 `IRC (Internet Relay Chat)`_ is a long standing chat protocol used by
 many open-source projects for communicating in real time. By connecting
 one of Evennia’s `Channels`_ to an IRC channel you can communicate also

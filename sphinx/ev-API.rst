@@ -1,3 +1,6 @@
+ev API
+======
+
 Evennia consists of many components, some of which interact in rather
 complex ways. One such example is the `Typeclass`_ system which is
 implemented across four different folders in ``src/``. This is for

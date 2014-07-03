@@ -1,3 +1,6 @@
+Developer Central
+=================
+
 This page serves as a central nexus for useful information regarding
 coding using the Evennia codebase or developing the codebase itself.
 Everyone is welcome to `help out`_! If you have any questions, please
@@ -41,6 +44,7 @@ Evennia Component Documentation
 -  `Caches`_
 -  `Web Features`_
 -  `TickerHandler`_
+-  `Spawner`_
 -  `Out-of-band communication`_
 -  `Configuration and module plugins`_
 
@@ -52,6 +56,7 @@ Programming Evennia
 -  `Running and writing unit tests for Evennia`_
 -  `Running processes asynchronously`_
 -  `Expanding Evennia with new database models`_
+-  `Profiling performance of a running game`_
 
 Developer brainstorms and whitepages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -98,6 +103,7 @@ the road.*
 .. _Caches: Caches.html
 .. _Web Features: Web%20features
 .. _TickerHandler: TickerHandler.html
+.. _Spawner: Spawner.html
 .. _Out-of-band communication: OOB.html
 .. _Configuration and module plugins: Server-Conf.html
 .. _Running and Testing Python code from inside the game: Execute-Python-Code.html
@@ -105,6 +111,7 @@ the road.*
 .. _Running and writing unit tests for Evennia: Unit-Testing.html
 .. _Running processes asynchronously: Async-Process.html
 .. _Expanding Evennia with new database models: New-Models.html
+.. _Profiling performance of a running game: Profiling.html
 .. _Basic game system implementation: Workshop-Default-Game.html
 .. _Rtclient protocol: Workshop.html
 .. _Change log: Evennia-Devel.html

@@ -1,3 +1,6 @@
+Contributing
+============
+
 Wanna help out? Great! Here’s how.
 
 Spreading the word
@@ -39,7 +42,7 @@ detailed instructions.
 Once you have a fork set up, you can not only work on your own game in a
 separate branch, you can also commit your fixes to Evennia itself. If
 you have a change that you think is suitable for the main Evennia
-reposity, you issue a `Pull Request`_. This will let Evennia devs know
+repository, you issue a `Pull Request`_. This will let Evennia devs know
 you have stuff to share.
 
 Contributing with Patches

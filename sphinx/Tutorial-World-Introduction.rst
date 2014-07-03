@@ -1,9 +1,13 @@
-The *Tutorial World* is, quite simply, a small example of Evennia usage
-for you to learn from. It’s also a functioning (if small) game - a
-single-player quest area with some 20 rooms that you can explore on your
-quest to find a mythical weapon.
+Tutorial World Introduction
+===========================
 
-The source code is fully documented and you can find the whole thing in
+The *Tutorial World* is a small and functioning MUD-style game world. It
+is intended to be deconstructed and used as a way to learn Evennia. The
+game consists of a single-player quest and has some 20 rooms that you
+can explore as you seek to discover the whereabouts of a mythical
+weapon.
+
+The source code is fully documented. You can find the whole thing in
 ``contrib/tutorial_world``.
 
 Some features exemplified by the tutorial world:

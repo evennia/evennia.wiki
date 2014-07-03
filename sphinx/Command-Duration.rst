@@ -1,3 +1,6 @@
+Command Duration
+================
+
 *Note: This is an advanced tutorial, don’t try it until you well
 understand how `Commands`_ work.*
 
@@ -33,7 +36,7 @@ finish.
                  If we return a deferred from this the execution of the command
                  handler process will not happen until the deferred has fired.
                 """
-                self.caller.msg("You shout '%s' and wait for an echo ..." % self.args
+                self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
                 # this waits non-blocking for 10 seconds
                 utils.delay(10, callback=self.echo) # call echo after 10 seconds
         
@@ -96,7 +99,7 @@ systems. You can also link such calls together as seen below:
             def func(self):
                 "This sets off the chain of delayed calls"
                    
-                self.caller.msg("You shout '%s', waiting for an echo ..." % self.args            
+                self.caller.msg("You shout '%s', waiting for an echo ..." % self.args)            
 
                 # wait 2 seconds before first return
                 utils.delay(2, callback=self.echo1)

@@ -1,3 +1,6 @@
+Commands
+========
+
 Commands are intimately linked to `Command Sets`_ and you need to read
 that page too to be familiar with how the command system works. The two
 pages where split in two for easy reading.

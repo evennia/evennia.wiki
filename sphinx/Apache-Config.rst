@@ -1,3 +1,6 @@
+Apache Config
+=============
+
 This is an optional section only relevant for advanced users preferring
 to use a third-party web server to power Evennia’s front-end. If you
 don’t already know a compelling reason for why you need this, you

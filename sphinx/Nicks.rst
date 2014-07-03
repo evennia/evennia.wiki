@@ -1,5 +1,7 @@
-Using nicknames
-===============
+Nicks
+=====
+
+# Using nicknames
 
 Nicks
 =====

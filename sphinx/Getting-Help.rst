@@ -1,6 +1,8 @@
 Getting Help
 ============
 
+# Getting Help
+
 The best way to get help is via our `Google Group`_. Simply post a
 message with a clear question and you are more than likely to receive a
 response. This way issues can be tracked over time too.

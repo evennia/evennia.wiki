@@ -1,3 +1,6 @@
+Licensing
+=========
+
 Evennia is licensed under the very friendly `BSD`_ (3-clause) license.
 You can find the license as ``LICENSE.txt`` in the Evennia root
 directory. You can also read the full license file `here`_ (it’s not

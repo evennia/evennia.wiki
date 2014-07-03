@@ -1,3 +1,6 @@
+Default Exit Errors
+===================
+
 Evennia allows for exits to have any name. The command “kitchen” is a
 valid exit name as well as “jump out the window” or “north”. An exit
 actually consists of two parts: an `Exit Object`_ and an `Exit Command`_

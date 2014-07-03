@@ -1,3 +1,6 @@
+Tutorials
+=========
+
 This is a summary of Evennia documentation available on a step-by-step
 or tutorial-like format. Before continuing (and especially before you
 start to code or build) it’s strongly recommended that you read the
@@ -16,10 +19,10 @@ Building
 Coding basics
 ~~~~~~~~~~~~~
 
-These instructions go into specific details are how to set things up,
-code and use some basic features. Both of the following works as a first
-dive into Evennia, which you start with depends on the learning style
-you prefer.
+These instructions go into specific details about how to set things up,
+code and use some basic features. Both of the following tutorials work
+as a first dive into Evennia, which you start with depends on the
+learning style you prefer.
 
 -  `Tutorial: First Steps Coding`_ - learn each basic feature on their
    own through step-by-step instruction.
@@ -32,6 +35,8 @@ Other basic tutorials:
    Steps tutorial with alternate examples.
 -  `Tutorial: Adding new Object typeclasses and defaults`_ - reiterates
    the First Steps tutorial with alternate examples.
+-  `Tutorial: Website customization`_ - learn how to start customizing
+   your game’s web presence.
 -  `The Tutorial World`_ is a full (if small) solo-adventure game that
    comes with the Evennia distribution.
 -  See also the ``contrib/`` folder and the ``example/`` subdirectories
@@ -41,7 +46,7 @@ Specific Implementation ideas
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 These tutorials answers some often asked how-to questions and known
-stumbling blocks. Some of these are for more advanced users who knows to
+stumbling blocks. Some of these are for more advanced users who know to
 refer to the `Developer Central`_ to lookup unfamiliar concepts.
 
 -  `Different message when trying a non-existent exit`_
@@ -49,6 +54,7 @@ refer to the `Developer Central`_ to lookup unfamiliar concepts.
 -  `Tutorial: Letting players manually configure colour settings`_
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
+-  `Tutorial: Build a web page displaying a game character`_
 -  `Hints: Implementing a game rule system`_
 -  `Hints: Implementing cooldowns for commands`_
 -  `Hints: Designing commands that take time to finish`_
@@ -62,12 +68,14 @@ refer to the `Developer Central`_ to lookup unfamiliar concepts.
 .. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
 .. _`Tutorial: Adding a new default command`: Adding-Command-Tutorial.html
 .. _`Tutorial: Adding new Object typeclasses and defaults`: Adding-Object-Typeclass-Tutorial.html
+.. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _The Tutorial World: Tutorial-World-Introduction.html
 .. _Different message when trying a non-existent exit: Default-Exit-Errors.html
 .. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html
 .. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
+.. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
 .. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Hints: Implementing cooldowns for commands`: Command-Cooldown.html
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html

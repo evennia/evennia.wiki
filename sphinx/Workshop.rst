@@ -1,5 +1,7 @@
-rtclient protocol
-=================
+Workshop
+========
+
+# rtclient protocol
 
 *Note: Most functionality of a webcliebnt implementation is already
 added to trunk as of Nov 2010. That implementation does however not use

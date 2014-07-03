@@ -1,3 +1,6 @@
+Portal And Server
+=================
+
 Evennia consists of two processes, known as *Portal* and *Server*. They
 can be controlled from inside the game or from the command line as
 described `here`_.
@@ -16,8 +19,7 @@ communicate seamlessly.
 Portal and Server Sessions
 --------------------------
 
-*note: This is not really necessary to understand if you are new to
-Evennia.*
+Main article: `Sessions`_.
 
 New Player connections are listened for and handled by the Portal using
 the `protocols`_ it understands (such as telnet, ssh, webclient etc).
@@ -64,6 +66,7 @@ they can relay data. See `protocols`_ for more info on building new
 protocols.
 
 .. _here: Start-Stop-Reload.html
+.. _Sessions: Sessions.html
 .. _protocols: Session%20Protocols
 
 .. |portal and server layout| image:: http://tinyurl.com/qarlgnh

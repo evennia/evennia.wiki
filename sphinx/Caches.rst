@@ -1,5 +1,7 @@
-the various caches used in Evennia
-==================================
+Caches
+======
+
+# the various caches used in Evennia
 
 Caches
 ======

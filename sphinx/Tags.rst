@@ -1,3 +1,6 @@
+Tags
+====
+
 A common task of a game designer is to organize and find groups of
 objects and do operations on them. A classic example is to have a
 weather script affect all outside rooms. Another would be for a player

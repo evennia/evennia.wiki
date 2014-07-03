@@ -1,10 +1,13 @@
+Wiki Index
+==========
+
 *This wiki index is automatically generated. Do not modify, your changes
 will be lost.*
 
 A-Z
 ---
 
-There are 84 entries in the wiki.
+There are 88 entries in the wiki.
 
 -  `Adding command tutorial`_ - First configuration and steps for
    changing commands.
@@ -107,6 +110,7 @@ There are 84 entries in the wiki.
    Evennia server are described.
 -  `Portal sessions and protocols`_ - Implementing new server protocols
    (advanced).
+-  `Profiling`_ - A page about Profiling.
 -  `Quirks`_ - Some less-than-intuitive things we know people have
    trouble getting their heads around.
 -  `Rss`_ - How to connect your game to an external RSS feed.
@@ -115,9 +119,10 @@ There are 84 entries in the wiki.
    existence.
 -  `Server conf`_ - Some things to remember when dealing with the
    settings.py file.
--  `Sessions`_ - Unfinished.
+-  `Sessions`_ - Summarizes the use of Sessions.
 -  `Soft code`_ - Details Evennia’s position on using Softcode along
    with some history.
+-  `Spawner`_ - Describing how to create objects with the spawner.
 -  `Start stop reload`_ - How to control the Server and Portal process
    from the terminal and inside the game.
 -  `Tags`_ - These are used to quickly group and later retrieve game
@@ -144,8 +149,12 @@ There are 84 entries in the wiki.
 -  `Version control`_ - A tutorial on using version control for your own
    sanity and safety.
 -  `Weather tutorial`_ - A tutorial on using tickers to make days go by.
+-  `Web character view tutorial`_ - Create a new web page displaying
+   character info
 -  `Web features`_ - Gets you started on using Evennia’s web integration
    abilities.
+-  `Web tutorial`_ - Give some examples on how to edit the web
+   interface.
 -  `Wiki index`_ - This very index.
 -  `Workshop`_ - A discontinued project by an old dev.
 -  `Workshop default game`_ - A discontinued project by an old dev.
@@ -208,6 +217,7 @@ There are 84 entries in the wiki.
 .. _Players: Players.html
 .. _Portal and server: Portal-And-Server.html
 .. _Portal sessions and protocols: Portal-Sessions-and-Protocols.html
+.. _Profiling: Profiling.html
 .. _Quirks: Quirks.html
 .. _Rss: RSS.html
 .. _Screenshot: Screenshot.html
@@ -215,6 +225,7 @@ There are 84 entries in the wiki.
 .. _Server conf: Server-Conf.html
 .. _Sessions: Sessions.html
 .. _Soft code: Soft-Code.html
+.. _Spawner: Spawner.html
 .. _Start stop reload: Start-Stop-Reload.html
 .. _Tags: Tags.html
 .. _Text encodings: Text-Encodings.html
@@ -230,7 +241,9 @@ There are 84 entries in the wiki.
 .. _Using mux as a standard: Using-MUX-as-a-Standard.html
 .. _Version control: Version-Control.html
 .. _Weather tutorial: Weather-Tutorial.html
+.. _Web character view tutorial: Web-Character-View-Tutorial.html
 .. _Web features: Web-Features.html
+.. _Web tutorial: Web-Tutorial.html
 .. _Wiki index: Wiki-Index.html
 .. _Workshop: Workshop.html
 .. _Workshop default game: Workshop-Default-Game.html

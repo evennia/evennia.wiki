@@ -1,3 +1,6 @@
+Scripts
+=======
+
 *Scripts* are the out-of-character siblings to the in-character
 `Objects`_. The name “Script” might suggest that they can only be used
 to script the game but this is only part of their usefulness (in the end

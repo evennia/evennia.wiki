@@ -54,6 +54,16 @@ def relink_references(markdown_text):
         return "[%s](%s)" % (match.group(1), html)
     return RE_LINK.sub(repl, markdown_text)
 
+def add_title(markdown_text, title):
+    """
+    The wiki is not using top-level sections since it looks bad with the title. But this
+    messes up sphinx, where the title is NOT displayed. So we add the title as a top-level
+    section header, removing - separators as we go.
+    """
+    title = title.replace("-", " ")
+    return "# %s \n\n %s" % (title, markdown_text)
+
+
 def call_pandoc(markdownstring):
     "Start pandoc and feed it data"
     proc = subprocess.Popen([PANDOC_EXE, '--from=markdown_github', '--to=rst', '--reference-links','--smart','--toc'],
@@ -85,6 +95,9 @@ def md2rst():
                     markdown_text = "\n".join(markdown_text.split("\n")[1:])
                 # fix references
                 markdown_text = relink_references(markdown_text)
+
+                # put a title at the front
+                markdown_text = add_title(markdown_text, name)
 
                 # convert from markdown to reST
                 rest_text = call_pandoc(markdown_text)

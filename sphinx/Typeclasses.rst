@@ -1,3 +1,6 @@
+Typeclasses
+===========
+
 How do you represent different objects in a game? What makes a bear
 different from a stone, a character different from a house or a AI
 script different from a script handling light and darkness? How do you
@@ -50,12 +53,18 @@ All typeclassed entities share a few very useful properties and methods.
 -  ``key`` - the main identifier for the entity, say ‘Rose’, ‘myscript’
    or ‘Paul’. ``name`` is an alias that can also be used.
 -  ``date_created`` - time stamp when this object was created.
--  ``locks`` - the `lockhandler`_ that manages access restrictsions. Use
-   locks.add(), locks.get() etc.
+-  ``locks`` - the `LockHandler`_ that manages access restrictions. Use
+   ``locks.add()``, ``locks.get()`` etc.
+-  ``tags`` - the `TagHandler`_ that handles tagging. Use
+   ``tags.add()? ,``\ tags.get()\` etc.
+-  ``attributes`` - the `AttributeHandler`_ that manages Attributes on
+   the object. Use ``attributes.add()`` etc.
+-  ``nattributes`` - the `Non-peristent AttributeHandler`_\ \` for
+   attributes not saved in the database.
 -  ``dbref`` - the database id (database ref) of the object. This is a
    unique integer. You can usually also use ``id``.
 -  ``is_typeclass(typeclass, exact=False)`` - Checks if this object has
-   a typeclass mathing the one given. If exact is False, it will accept
+   a typeclass matching the one given. If exact is False, it will accept
    parents matching as well.
 -  ``delete()`` - Deletes the object
 -  ``swap_typeclass(new_typeclass, clean_attributes=False, no_default=True)``
@@ -68,12 +77,13 @@ All typeclassed entities share a few very useful properties and methods.
 
 There are three further properties that warrant special mention:
 
--  ``db`` (DataBase) - this is the interface to the `Attribute system`_,
-   allowing for *persistently* storing your own custom data on the
-   entity (i.e. data that will survive a server restart).
+-  ``db`` (DataBase) - this is a shortcut to the `AttributeHandler`_,
+   allowing you to save new attributes using the convenient form
+   ``obj.db.attrname = attrvalue``.
 -  ``ndb`` (NotDataBase) - this is equivalent to the functionality of
-   ``db`` but is used to store *non-peristent* data (i.e. data that will
-   be lost on server restart).
+   ``db`` but is used to store *non-persistent* data using the
+   Non-persistent AttributeHandler. (i.e. data that will be lost on
+   server restart).
 -  ``typeclass`` - this is a self-reference to the typeclass. You can
    always use it to make sure that the object you have is the typeclass
    and not the database object.
@@ -81,9 +91,9 @@ There are three further properties that warrant special mention:
    this typeclass (reversely, ``dbobj.typeclass`` is a reference back to
    this very typeclass).
 
-As said, each of the typeclassed entities then extend this list with
-their own properties. Go to the pages for `Objects`_, `Scripts`_ and
-`Players`_ respectively for more info.
+Each of the typeclassed entities then extend this list with their own
+properties. Go to the respective pages for `Objects`_, `Scripts`_,
+`Players`_ and `Channels <Comms>`__ for more info.
 
 Overloading hooks
 ~~~~~~~~~~~~~~~~~
@@ -100,13 +110,14 @@ the database model):
 -  For hooks *only* existing on the typeclass (such as ``at_traverse``),
    doing ``dbobject.at_traverse()`` is the same thing as doing
    ``object.at_traverse()``. This is the most common case.
--  A method like ``msg()`` is originally defined on the database object.
-   If you overload ``msg()`` on the typeclass, doing ``object.msg()``
-   will access your overloaded version. However, doing
-   ``dbobject.msg()`` will still return the database-version of
-   ``msg()``. This is usually not an problem unless you are unsure about
-   what object type you have (typeclass or database model). In that case
-   you may want to make a habit of explicitly using
+-  For method like ``msg()`` which are originally defined on the
+   database object, you need to be a little more careful. If you
+   overload ``msg()`` on the typeclass, doing ``object.msg()`` will
+   access your overloaded version. However, doing ``dbobject.msg()``
+   will access the original database-model version of ``msg()`` and not
+   the overloaded one. This is usually not an problem unless you are
+   unsure about what object type you have (typeclass or database model).
+   In that case you may want to make a habit of explicitly using
    ``obj.typeclass.msg()`` or ``obj.dbobj.msg()`` to guarantee which
    version of ``msg()`` you get.
 
@@ -126,7 +137,7 @@ a few things that you need to remember however:
    typeclass in different situations. Just define a new method on the
    class named correctly and Evennia will call it appropriately. Hooks
    are your main way to interact with the server. Available hook methods
-   are listed in the resepective base modules in ``game/gamesrc/``.
+   are listed in the respective base modules in ``game/gamesrc/``.
 -  Don’t use the normal ``__init__()`` to set up your typeclass. It is
    used by Evennia to set up the mechanics of the Typeclass system. Use
    the designated hook method instead, such as ``at_object_creation()``,
@@ -334,8 +345,10 @@ see which database access methods are available.
 .. _Objects: Objects.html
 .. _Scripts: Scripts.html
 .. _Channels: Communications#Channels
-.. _lockhandler: Locks.html
-.. _Attribute system: Attributes.html
+.. _LockHandler: Locks.html
+.. _TagHandler: Tags.html
+.. _AttributeHandler: Attributes.html
+.. _Non-peristent AttributeHandler: Attributes.html
 .. _Attributes: Attributes.html
 .. _idmapper: http://github.com/dcramer/django-idmapper
 .. _here: Attributes.html

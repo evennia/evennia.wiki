@@ -1,3 +1,6 @@
+Quirks
+======
+
 This is a list of various quirks or common stumbling blocks that people
 often ask about or report when using (or trying to use) Evennia. They
 are not Evennia bugs.

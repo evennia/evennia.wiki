@@ -1,3 +1,6 @@
+Attributes
+==========
+
 When performing actions in Evennia it is often important that you store
 data for later. If you write a menu system, you have to keep track of
 the current location in the menu tree so that the player can give

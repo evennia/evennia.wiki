@@ -1,5 +1,7 @@
-Evennia Documentation
-=====================
+Home
+====
+
+# Evennia Documentation
 
 This is the manual of `Evennia`_, the open source Python MU\* creation
 system. You should hopefully find all you need to know about coding

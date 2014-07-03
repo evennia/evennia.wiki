@@ -1,3 +1,6 @@
+Manually Configuring Colour
+===========================
+
 This is a small tutorial for customizing your character objects, using
 the example of letting users turn on and off ANSI colour parsing.
 

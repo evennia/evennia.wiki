@@ -1,3 +1,6 @@
+Game Planning
+=============
+
 | So you have Evennia up and running. You have a great game idea in
 mind. Now it’s time to start cracking!
 | But where to start? Here are some ideas for a workflow. Note that the

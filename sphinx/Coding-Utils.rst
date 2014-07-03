@@ -1,3 +1,6 @@
+Coding Utils
+============
+
 Evennia comes with many utilities to help with common coding tasks. Some
 of these are part of the command interface but most can be found in the
 ``src/utils/`` folder. They are used all over the server, but offer help
@@ -214,18 +217,25 @@ correct encodings. ``to_str()`` and ``to_unicode()``. The difference
 from Python’s in-built ``str()`` and ``unicode()`` operators are that
 the Evennia ones makes use of the ``ENCODINGS`` setting and will try
 very hard to never raise a traceback but instead echo errors through
-logging. See TextEncodings for more info.
+logging. See `here`_ for more info.
 
 Making ascii tables
 ~~~~~~~~~~~~~~~~~~~
 
-The third-party `PrettyTable`_ module is included in Evennia. It can be
-found in ``src/utils/prettytable/``. Evennia’s version has some local
-modifications to handle `ANSI colour codes`_. See prettytable’s homepage
-above for instructions on how to use prettytable.
+| The EvTable class (``src/utils/evtable.py``) can be used to create
+correctly formatted text tables.
+| There is also EvForm (``src/utils/evform.py``). This reads a
+fixed-format text template from a file in order to create any level of
+sophisticated ascii layout. Both evtable and evform have lots of options
+and inputs so see the header of each module for help.
+
+The third-party `PrettyTable`_ module is also included in Evennia.
+PrettyTable is considered deprecated in favor of EvTable since the
+former cannot handle ANSI colour as well. PrettyTable can be found in
+``src/utils/prettytable/``. See its homepage above for instructions.
 
 .. _duck typing: http://en.wikipedia.org/wiki/Duck_typing
 .. _Typeclass: Typeclasses.html
 .. _Scripts: Script
+.. _here: Text-Encodings.html
 .. _PrettyTable: https://code.google.com/p/prettytable/
-.. _ANSI colour codes: Colours.html

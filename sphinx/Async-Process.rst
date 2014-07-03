@@ -1,3 +1,6 @@
+Async Process
+=============
+
 *This is considered an advanced topic.*
 
 Synchronous versus Asynchronous
@@ -26,7 +29,7 @@ where entered.
 
 The main problem is that Evennia is a multi-user server. It swiftly
 switches between dealing with player input in the order it is sent to
-it. So if one user, say, run a command containing that
+it. So if one user, say, runs a command containing that
 ``long_running_function``, *all* other players are effectively forced to
 wait until it finishes … hardly an ideal solution.
 
@@ -35,7 +38,7 @@ an issue. Very few commands run so long that other users notice it. And
 as mentioned, most of the time you *want* to enforce all commands to
 occur in strict sequence.
 
-When delays do become noticeable and you don’t care which order the
+When delays do become noticeable and you don’t care in which order the
 command actually completes, you can run it *asynchronously*. This makes
 use of the ``run_async()`` function in ``src/utils/utils.py``.
 
@@ -47,7 +50,7 @@ use of the ``run_async()`` function in ``src/utils/utils.py``.
         print "after call ..."
 
 Now, when running this you will find that the program will not wait
-around for ``long_running_function`` to finish. Infact you will see
+around for ``long_running_function`` to finish. In fact you will see
 ``"before call ..."`` and ``"after call ..."`` printed out right away.
 The long-running function will run in the background and you (and other
 users) can go on as normal.
@@ -155,7 +158,7 @@ keyword arguments to ``run_async`` that are not one of the reserved ones
 will be used to specify what will be available in the execution
 environment.
 
-There is one special variable used in the remove execution: ``_return``.
+There is one special variable used in the remote execution: ``_return``.
 This is a function, and all data fed to ``_return`` will be returned
 from the execution environment and appear as input to your ``at_return``
 callback (if it is defined). You can call ``_return`` multiple times in
@@ -230,7 +233,7 @@ actually run *slower* using this functionality if you are not careful.
 Extensive real-world testing is your friend here.
 
 Overall, be careful with choosing when to use asynchronous calls. It is
-mainly useful for large administration operations that has no direct
+mainly useful for large administration operations that have no direct
 influence on the game world (imports and backup operations come to
 mind). Since there is no telling exactly when an asynchronous call
 actually ends, using them for in-game commands is to potentially invite

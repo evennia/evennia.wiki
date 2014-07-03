@@ -1,3 +1,6 @@
+The Settings File
+=================
+
 The main settings file for your game is ``game/settings.py``. It is
 created automatically the first time you run the ``manage.py`` step when
 `Getting Started`_.

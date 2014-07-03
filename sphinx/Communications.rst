@@ -1,3 +1,6 @@
+Communications
+==============
+
 Apart from moving around in the game world and talking, players might
 need other forms of communication. This is offered by Evennia’s ``Comm``
 system. Stock evennia implements a ‘MUX-like’ system of channels, but

@@ -1,3 +1,6 @@
+How To Get And Give Help
+========================
+
 How to *get* Help
 ~~~~~~~~~~~~~~~~~
 

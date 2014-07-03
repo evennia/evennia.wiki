@@ -1,7 +1,10 @@
+Default Command Help
+====================
+
 *This wiki page is auto-generated. Do not modify, your changes will be
 lost.*
 
-| The full set of default Evennia commands currently contains 87
+| The full set of default Evennia commands currently contains 88
 commands in 9 source files.
 | Our policy for adding default commands is outlined `here`_. More
 information about how
@@ -64,6 +67,7 @@ A-Z
 -  `@sessions`_ - check your connected session(s)
 -  `@set`_ - set attribute on an object or player
 -  `@shutdown`_ - stop the server completely
+-  `@spawn`_ - spawn objects from prototype
 -  `@tag`_ - handles the tags of an object
 -  `@tel`_ - teleport object to another location
 -  `@time`_ - show server time statistics
@@ -86,14 +90,14 @@ A-Z
 -  `drop`_ - drop something
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - view help or a list of topics
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
-   - get help when in unconnected-in state
+-  `help`_ - get help when in unconnected-in state
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
+   - view help or a list of topics
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look while out-of-character
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
-   - look at location or object
+-  `look`_ - look at location or object
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
+   - look while out-of-character
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -965,6 +969,54 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Remember that if you use Python primitives like this, you must
         write proper Python syntax too - notably you must include quotes
         around your strings or you will get an error.
+
+`open source (building.py)`_
+
+@spawn (CmdSpawn)
+^^^^^^^^^^^^^^^^^
+
+Belongs to the `cmdset`_ (``_).
+
+-  key = `"@spawn`_"
+-  aliases = [‘spawn’]
+-  `locks`_ = “cmd:perm(spawn) or perm(Builders)”
+-  `help\_category`_ = “Building”
+-  ``__doc__`` string (`auto-help`_):
+
+::
+
+        spawn objects from prototype
+
+        Usage:
+          @spawn
+          @spawn[/switch] prototype_name
+          @spawn[/switch] {prototype dictionary}
+
+        Switch:
+          noloc - allow location to be None if not specified explicitly. Otherwise,
+                  location will default to caller's current location.
+
+        Example:
+          @spawn GOBLIN
+          @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
+
+        Dictionary keys:
+          {wprototype  {n - name of parent prototype to use. Can be a list for
+                            multiple inheritance (inherits left to right)
+          {wkey        {n - string, the main object identifier
+          {wtypeclass  {n - string, if not set, will use settings.BASE_OBJECT_TYPECLASS
+          {wlocation   {n - this should be a valid object or #dbref
+          {whome       {n - valid object or #dbref
+          {wdestination{n - only valid for exits (object or dbref)
+          {wpermissions{n - string or list of permission strings
+          {wlocks      {n - a lock-string
+          {waliases    {n - string or list of strings
+          {wndb_{n<name>  - value of a nattribute (ndb_ is stripped)
+          any other keywords are interpreted as Attributes and their values.
+
+        The available prototypes are defined globally in modules set in
+        settings.PROTOTYPE_MODULES. If @spawn is used without arguments it
+        displays a list of available prototypes.
 
 `open source (building.py)`_
 
@@ -2395,10 +2447,15 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         show server load and memory statistics
 
         Usage:
-           @serverload
+           @server[/mem]
+
+        Switch:
+            mem - return only a string of the current memory usage
+            flushmem - flush the idmapper cache
 
         This command shows server load statistics and dynamic memory
-        usage.
+        usage. It also allows to flush the cache of accessed database
+        objects.
 
         Some Important statistics in the table:
 
@@ -2413,9 +2470,12 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         loaded by use of the idmapper functionality. This allows Evennia
         to maintain the same instances of an entity and allowing
         non-persistent storage schemes. The total amount of cached objects
-        are displayed plus a breakdown of database object types. Finally,
-        {wAttributes{n are cached on-demand for speed. The total amount of
-        memory used for this type of cache is also displayed.
+        are displayed plus a breakdown of database object types.
+
+        The {wflushmem{n switch allows to flush the object cache. Please
+        note that due to how Python's memory management works, releasing
+        caches may not show you a lower Residual/Virtual memory footprint,
+        the released memory will instead be re-used by the program.
 
 `open source (system.py)`_
 
@@ -2684,6 +2744,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@sessions: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-sessions-cmdsessions
 .. _@set: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-set-cmdsetattribute
 .. _@shutdown: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-shutdown-cmdshutdown
+.. _@spawn: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-spawn-cmdspawn
 .. _@tag: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tag-cmdtag
 .. _@tel: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-tel-cmdteleport
 .. _@time: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-time-cmdtime
@@ -2705,10 +2766,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose
@@ -2753,13 +2814,14 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@open: mailto:"@open
 .. _"@script: mailto:"@script
 .. _"@set: mailto:"@set
+.. _: https://github.com/evennia/evennia/tree/master/src/commands/default/
+.. _"@spawn: mailto:"@spawn
 .. _"@tag: mailto:"@tag
 .. _"@tel: mailto:"@tel
 .. _"@tunnel: mailto:"@tunnel
 .. _"@typeclass: mailto:"@typeclass
 .. _"@unlink: mailto:"@unlink
 .. _"@wipe: mailto:"@wipe
-.. _: https://github.com/evennia/evennia/tree/master/src/commands/default/
 .. _"@cboot: mailto:"@cboot
 .. _open source (comms.py): https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py
 .. _"@ccreate: mailto:"@ccreate

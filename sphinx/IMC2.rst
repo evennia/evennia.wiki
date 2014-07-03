@@ -1,3 +1,6 @@
+IMC2
+====
+
 *Note: Due to difficulty in testing (MUDBytes’ talon mud referential mud
 is down), the imc2 implementation may currently be buggy or even
 non-working.*

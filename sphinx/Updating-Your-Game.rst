@@ -1,3 +1,6 @@
+Updating Your Game
+==================
+
 Fortunately, it’s extremely easy to keep your Evennia server up-to-date
 via GIT. If you haven’t already, see the `Getting Started guide`_ and
 get everything running. There are many ways to get told when to update:

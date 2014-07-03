@@ -1,3 +1,6 @@
+Using MUX as a Standard
+=======================
+
 Evennia is a highly customizable codebase. Among many things, its
 command structure and indeed the very way that commands look can all be
 changed by you. If you like the way, say, DikuMUDs handle things, you

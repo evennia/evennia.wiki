@@ -1,3 +1,6 @@
+Weather Tutorial
+================
+
 This tutorial will have us create a simple weather system for our MUD.
 The way we want to use this is to have all outdoor rooms echo
 weather-related messages to the room at regular and semi-random

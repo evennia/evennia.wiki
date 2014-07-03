@@ -1,3 +1,6 @@
+Online Setup
+============
+
 Evennia development can be made also without any internet connection
 (except to download updates). At some point however, you are likely to
 want to make your game visible online, either as part of making it

@@ -1,3 +1,6 @@
+Text Encodings
+==============
+
 Evennia is a text-based game server. This makes it important to
 understand how it actually deals with data in the form of text.
 

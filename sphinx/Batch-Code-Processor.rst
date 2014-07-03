@@ -1,3 +1,6 @@
+Batch Code Processor
+====================
+
 For an introduction and motivation to using batch processors, see
 `here`_. This page describes the Batch-\ *code* processor. The
 Batch-\ *command* one is covered

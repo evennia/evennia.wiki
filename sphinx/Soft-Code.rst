@@ -1,3 +1,6 @@
+Soft Code
+=========
+
 Evennia was originally created in order to provide a MUX/MUSH-style
 development environment without the kludgery of softcode. Although it
 has since grown to be adaptable to any style of MU\*, it still ships

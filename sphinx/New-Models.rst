@@ -1,3 +1,6 @@
+New Models
+==========
+
 *Note: This is considered an advanced topic.*
 
 Evennia offers many convenient ways to store object data, such as via
@@ -73,7 +76,11 @@ Here is how you add a new database table:
 #. In ``models.py`` you define your model(s). Each model will be a table
    in the database. See the next section.
 #. To your ``game/settings.py``\ file, add this line:
-    INSTALLED\_APPS = INSTALLED\_APPS + (“gamesrc.myapp”, )
+
+   ::
+
+       INSTALLED_APPS = INSTALLED_APPS + ("gamesrc.myapp", )
+
 #. Run
 
    ::

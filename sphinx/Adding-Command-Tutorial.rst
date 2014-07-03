@@ -1,3 +1,6 @@
+Adding Command Tutorial
+=======================
+
 This is a quick first-time tutorial expanding on the `Commands`_
 documentation.
 
@@ -41,12 +44,12 @@ Creating a custom command
 
    .. code:: python
 
-               # file game/gamesrc/commands/command.py
-               #[...]
-               from ev import default_cmds
-               class CmdEcho(default_cmds.MuxCommand):
-                   """
-                   Simple command example
+           # file game/gamesrc/commands/command.py
+           #[...]
+           from ev import default_cmds
+           class CmdEcho(default_cmds.MuxCommand):
+               """
+               Simple command example
 
                Usage: 
                  echo <text>
@@ -81,11 +84,11 @@ Character command set we already prepared.
 
    .. code:: python
 
-               # file gamesrc/commands/cmdset.py
-               #[...]
-               from game.gamesrc.commands.command import CmdEcho
-               #[...]
-               class CharacterCmdSet(default_cmds.CharacterCmdSet):
+           # file gamesrc/commands/cmdset.py
+           #[...]
+           from game.gamesrc.commands.command import CmdEcho
+           #[...]
+           class CharacterCmdSet(default_cmds.CharacterCmdSet):
 
                key = DefaultCharacter
 
@@ -177,7 +180,7 @@ just simply loop through them. As superuser, try the following:
 ::
 
      @py [obj.cmdset.add("cmdset.MyCmdSet") for obj in 
-          ev.managers.typeclass_search("game.gamesrc.objects.objects.mytypeclass.MyTypeClass"]
+          ev.managers.typeclass_search("game.gamesrc.objects.objects.mytypeclass.MyTypeClass")]
 
 This goes through all objects in your database having the right
 typeclass, adding the new cmdset to each. The good news is that you only

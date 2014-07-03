@@ -1,5 +1,8 @@
+Evennia Introduction
+====================
+
     *A MUD (originally Multi-User Dungeon, with later variants
-    Multi-User Dimension and Multi-User Domain), pronounced /ˈmʌd/, is a
+    Multi-User Dimension and Multi-User Domain), pronounced /ˈmud/, is a
     multiplayer real-time virtual world described primarily in text.
     MUDs combine elements of role-playing games, hack and slash, player
     versus player, interactive fiction, and online chat. Players can
@@ -82,7 +85,7 @@ Technical
 -  Game development is done by the server importing your normal Python
    modules. Specific server features are implemented by overloading
    hooks that the engine calls appropriately.
--  All game entities are simply Python classes that handles database
+-  All game entities are simply Python classes that handle database
    negotiations behind the scenes without you needing to worry.
 -  Command sets are stored on individual objects (including characters)
    to offer unique functionality and object-specific commands. Sets can
@@ -90,7 +93,8 @@ Technical
    options during play.
 -  Scripts are used to offer asynchronous/timed execution abilities.
    Scripts can also be persistent. There are easy mechanisms to thread
-   particularly long-running processes.
+   particularly long-running processes and built-in ways to start
+   “tickers” for games that wants them.
 -  In-game communication channels are modular and can be modified to any
    functionality, including mailing systems and full logging of all
    messages.
@@ -99,14 +103,15 @@ Technical
    easy way to implement multi-character systems and puppeting.
 -  Each Player can optionally control multiple Characters/Objects at the
    same time using the same login information.
--  Tagging can be used to implement zones and object groupings
+-  Spawning of individual objects via a prototypes-like system.
+-  Tagging can be used to implement zones and object groupings.
 -  All source code is extensively documented.
--  Unit-testing suite, including tests of default commands and plugins
+-  Unit-testing suite, including tests of default commands and plugins.
 
 Default content
 ~~~~~~~~~~~~~~~
 
--  Basic classes for Objects, Characers, Rooms and Exits
+-  Basic classes for Objects, Characters, Rooms and Exits
 -  Basic login system, using the Player’s login name as their in-game
    Character’s name for simplicity
 -  “MUX-like” command set with administration, building, puppeting,
@@ -123,16 +128,16 @@ Standards/Protocols supported
 -  ANSI, xterm256 colours
 -  SSH
 -  SSL
--  TCP/Comet, JavaScript browser webclient included
+-  TCP/websocket browser web client, with ajax/comet fallback for older
+   browsers
 -  HTTP - Website served by in-built webserver and connected to same
    database as game.
 -  IRC/IMC2 - external IRC and/or IMC2 channels can be connected to
    in-game chat channels
 -  RSS feeds can be echoed to in-game channels
--  Several different databases supported (SQLite3, MySQL, …)
+-  Several different databases supported (SQLite3, MySQL, PostgreSQL, …)
 
-For more extensive feature information, see
-`here <Developer-Central.html>`__.
+For more extensive feature information, see the `Developer Central`_.
 
 What you need to know to work with Evennia
 ------------------------------------------
@@ -191,13 +196,12 @@ I know my Python stuff and I am willing to use it!
 | Even if you started out as a Python beginner, you will likely get to
 this point after working on your game for a while.
 | With more general knowledge in Python the full power of Evennia opens
-| up for you. Apart from modifying commands, objects and scripts, you
-| can develop everything from advanced mob AI and economic
-| systems, through sophisticated combat and social minigames, to
-| redefining how commands, players, rooms or channels themselves work.
-Since you code your game
-| by importing normal Python modules, there are few limits to what you
-can accomplish.
+up for you. Apart from modifying commands, objects and scripts, you can
+develop everything from advanced mob AI and economic
+| systems, through sophisticated combat and social mini games, to
+redefining how commands, players, rooms or channels themselves work.
+Since you code your game by importing normal Python modules, there are
+few limits to what you can accomplish.
 
 If you *also* happen to know some web programming (HTML, CSS,
 Javascript) there is also a web presence (a website and an mud web
@@ -218,6 +222,7 @@ also a longer article about Evennia in Volume 5, Issue 1 of the
 .. _MSSP: http://tintin.sourceforge.net/mssp/
 .. _TTYPE: http://tintin.sourceforge.net/mtts/
 .. _MSDP: http://tintin.sourceforge.net/msdp/
+.. _Developer Central: Developer-Central.html
 .. _quick start instructions: Getting-Started.html
 .. _viewable online: https://github.com/evennia/evennia
 .. _online manual: https://github.com/evennia/evennia/wiki

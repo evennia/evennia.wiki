@@ -1,3 +1,6 @@
+RSS
+===
+
 `RSS`_ is a format for easily tracking updates on websites. The
 principle is simple - whenever a site is updated, a small text file is
 updated. An RSS reader can then regularly go online, check this file for

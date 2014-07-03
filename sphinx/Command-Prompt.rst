@@ -1,3 +1,6 @@
+Command Prompt
+==============
+
 A *prompt* is quite common in MUDs. The prompt display useful details
 about your character that you are likely to want to keep tabs on at all
 times, such as health, magical power etc. It might also show things like

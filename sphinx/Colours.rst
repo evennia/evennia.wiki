@@ -1,3 +1,6 @@
+Colours
+=======
+
 *Note that the Documentation does not display colour the way it would
 look on the screen.*
 

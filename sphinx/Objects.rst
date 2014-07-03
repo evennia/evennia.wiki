@@ -1,3 +1,6 @@
+Objects
+=======
+
 | All in-game objects in Evennia, be it characters, chairs, monsters,
 | rooms or hand grenades are represented by an Evennia
 | *Object*. Objects form the core of Evennia and is probably what you’ll
@@ -25,7 +28,8 @@ Here’s how to define a new Object typeclass in code:
             """    
             def at_object_creation(self):
                 "this is called only once, when object is first created"
-                # add a persistent attribute 'desc' to object (this is pretty silly).
+                # add a persistent attribute 'desc' 
+                # to object (silly example).
                 self.db.desc = "This is a pretty rose with thorns."     
 
 Save your class to a module under ``game/gamesrc/objects``, say
@@ -34,11 +38,12 @@ Save your class to a module under ``game/gamesrc/objects``, say
 
 ::
 
-     > @create/drop MyRose:flowers.Rose
+     @create/drop MyRose:flowers.Rose
 
 What the ``@create`` command actually *does* is to use
 ``ev.create_object`` (a shortcut to
-src.utils.create.create\_object()\`):
+src.utils.create.create\_object()\`). You can do the same thing yourself
+in code:
 
 .. code:: python
 
@@ -49,15 +54,15 @@ src.utils.create.create\_object()\`):
 typeclass, if you enter the call manually you have to give the full path
 to the class. The ``create.create_object`` function is powerful and
 should be used for all coded object creating (so this is what you use
-when definig your own building commands). Check out the ``ev.create_*``
+when defining your own building commands). Check out the ``ev.create_*``
 functions for how to build other entities like `Scripts`_).
 
 This particular Rose class doesn’t really do much, all it does it make
 sure the attribute ``desc``\ (which is what the ``look`` command looks
 for) is pre-set, which is pretty pointless since you will usually want
-to change this at build time (using the ``@desc`` command). The
-``Object`` typeclass offers many more hooks that is available to use
-though - see next section.
+to change this at build time (using the ``@desc`` command or using the
+`Spawner`_). The ``Object`` typeclass offers many more hooks that is
+available to use though - see next section.
 
 If you define a new Object class (inheriting from the base one), and
 wants the default create command (``@create``) to default to that
@@ -67,13 +72,13 @@ your new class.
 Properties and functions on Objects
 -----------------------------------
 
-Beyond those properties assigned to all `typeclassed`_ objects, the
-Object also has the following custom properties:
+Beyond the properties assigned to all `typeclassed`_ objects (see that
+page for a list of those), the Object also has the following custom
+properties:
 
--  ``aliases`` - a list of alternative names for the object. Aliases are
-   stored in the database and can be searched for very fast. The
-   ``aliases`` property receives and returns lists - so assign to it
-   like normal, e.g. ``obj.aliases=['red blossom']('flower',)``
+-  ``aliases`` - a handler that allows you to add and remove aliases
+   from this object. Use ``aliases.add()`` to add a new alias and
+   ``aliases.remove()`` to remove one.
 -  ``location`` - a reference to the object currently containing this
    object.
 -  ``home`` is a backup location. The main motivation is to have a safe
@@ -86,10 +91,7 @@ Object also has the following custom properties:
    nickname replacement for a real name, word or sequence, only valid
    for this object. This mainly makes sense if the Object is used as a
    game character - it can then store briefer shorts, example so as to
-   quickly reference game commands or other characters. Nicks are stored
-   in the database and are a bit more complex than aliases since they
-   have a *type* that defines where Evennia tries to do the substituion.
-   In code, use nicks.get(alias, type) to get a nick, or
+   quickly reference game commands or other characters.or
    nicks.add(alias, realname) to add a new one.
 -  ``player`` - this holds a reference to a connected `Player`_
    controlling this object (if any). Note that this is set also if the
@@ -99,8 +101,6 @@ Object also has the following custom properties:
    this is a list of all active sessions (server connections) to contact
    them through (it may be more than one if multiple connections are
    allowed in settings).
--  ``permissions`` - a list of `permission strings`_ for defining access
-   rights for this Object.
 -  ``has_player`` - a shorthand for checking if an *online* player is
    currently connected to this object.
 -  ``contents`` - this returns a list referencing all objects ‘inside’
@@ -212,11 +212,11 @@ For a more advanced example of a customized object class, see
 
 .. _Typeclassed: Typeclasses.html
 .. _Scripts: Scripts.html
+.. _Spawner: Spawner.html
 .. _typeclassed: Typeclasses.html
 .. _Exits: Objects#Exits
 .. _Nick: Nicks.html
 .. _Player: Players.html
-.. _permission strings: Locks.html
 .. _command sets: Commands#Command_Sets
 .. _Players: Players.html
 .. _Default Commandset: Commands#Command_Sets
