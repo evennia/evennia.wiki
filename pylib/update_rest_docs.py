@@ -177,8 +177,6 @@ Appendix
 
    Links
    Wiki-Index
-   Workshop-Default-Game
-   Workshop
    Evennia-Devel
     """
     return index
@@ -190,6 +188,8 @@ Appendix
 # Developer-Central
 # Tutorials
 # Screenshot
+# Workshop-Default-Game
+# Workshop
 
 
 # find the link
