@@ -118,5 +118,3 @@ a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 ## Your Solution
 
 Adding advanced and flexible building commands to your game is easy and will probably be enough to satisfy most creative builders. However, if you really, *really* want to offer online coding there is of course nothing stopping you from adding that to Evennia, no matter our recommendations. You could even re-implement MUX' softcode in Python should you be very ambitious. 
-
-There is an experimental restricted python environment named *Evlang* to be found in our *contrib* folder. Being in this folder means it's not a part of the core server and is completely optional to use. Evlang could serve as a starting point if you want to go down the route of simple online player coding.
