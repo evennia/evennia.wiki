@@ -6,7 +6,7 @@
 
 This is(was?) an initiative to create a "base" game system to be shipped with Evennia in a "contrib" folder. The game is an independent re-implementation of the basic stuff of the [SMAUG](http://www.smaug.org) system. No code from the original will be used, and no licensed content will be included in the release. For easy testing of content, rcaskey's SMAUG importer will be used. 
 
-# TODO, first prototype
+## TODO, first prototype
 
 The first stage serves to establish a prototype implementation - something that shows the parts hanging together, but with only a subset of the functionality. 
 
@@ -23,7 +23,7 @@ The first stage serves to establish a prototype implementation - something that 
 - Base combat system
 1. Import of small data set, testing.
 
-# SMAUG specifics
+## SMAUG specifics
 
 ### Code Availability By Lvl
 
