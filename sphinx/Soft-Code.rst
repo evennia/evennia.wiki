@@ -95,8 +95,8 @@ viewed by other players):
         gt(strlen(setr(attr,u(u(ifo)/FUN`FINDFILE,%q<target>,%q<filename>))),0)=1,{@assert \
         or(isadmin(%#),strmatch(%q<target>,%#))=@nspemit \
         %#=announce(INFO)%BERROR: You may not change another's Info \
-        files.;@switch/inline \
-        or(getstat(%q<target>/%q<attr>`FLAGS,Hidden),getstat(%q<target>/%q<attr>`FLAGS,Approved))=1,{@assert \
+        files.;@switch/inline or(getstat(%q<target>/%q<attr>`FLAGS,Hidden),\
+        getstat(%q<target>/%q<attr> `FLAGS,Approved))=1,{@assert \
         isadmin(%#)=@nspemit %#=announce(INFO)%BERROR: That Info File may not \
         be changed by you.}},0,{@break gt(strlen(%q<filename>),18)=@nspemit \
         %#=ERROR: Info names are limited to 18 characters or less.;@break \
@@ -104,8 +104,8 @@ viewed by other players):
         allowed in info names.;@break regmatchi(%q<filename>,\/)=@nspemit \
         %#=ERROR: Slashes symbols are not allowed in info names.;@assert \
         strlen(%1)=ERROR: Text field empty. To delete an +info file, use \
-        +info/delete.};&[strfirstof(%q<attr>,setr(attr,D`INFOFILE`[nextslot(%q<target>,D`INFOFILE)]))] \
-        %q<target>=%q<filename>;&%q<attr>`CONTENTS %q<target>=%1;th \
+        +info/delete.};&[strfirstof(%q<attr>,setr(attr,D`INFOFILE`[nextslot(%q<target>,\
+        D`INFOFILE)]))] %q<target>=%q<filename>;&%q<attr>`CONTENTS %q<target>=%1;th \
         setstat(%q<target>/%q<attr>`FLAGS,SetBy,%#);th \
         setstat(%q<target>/%q<attr>`FLAGS,SetOn,secs());@switch/inline \
         strmatch(%#,%q<target>)=1,{@nspemit %#=announce(INFO)%BYou set your \
@@ -130,19 +130,22 @@ author after a week of learning Evennia:
         for info in files:
             if not re.match('^[\w-]+$', info.lower().strip()):
                 self.caller.msg("ERROR: File '" + info + \
-                 "' could not be set: may only use alphanumeric characters, -, and spaces in info names.")
-            elif self.files.get(info.lower().strip(),{}).get("approved",None) is True:
-                self.caller.msg("ERROR: File '" + info.strip() + "' could not be set: file is approved.")
+                    "' could not be set: may only use alphanumeric " \
+                    "characters, -, and spaces in info names.")
+            elif self.files.get(info.lower().strip(), {}).get("approved", None):
+                self.caller.msg("ERROR: File '" + info.strip() + \
+                                "' could not be set: file is approved.")
             else:
-                self.files[info.lower().strip()] = {"contents":rhs, "setby":self.caller,
-                                                    "seton":"timestamp", "displayname":info.strip()}
+                self.files[info.lower().strip()] = \
+                            {"contents":rhs, "setby":self.caller,
+                            "seton":"timestamp", "displayname":info.strip()}
                 if target is self.caller:
                     self.caller.msg("Info File '" + info.strip() + "' set!")
                 else:
                     self.caller.msg("Info File '" + info.strip() + "' set!")
-                    target.caller.msg(self.caller.key + " set your '" + info.strip() + "' info file!")
+                    target.caller.msg(self.caller.key + " set your '" +
+                                      iinfo.strip() + "' info file!")
                 target.db.infofiles = dict(self.files)
-        return
 
 The details of the implementation are unimportant, the main point is the
 difference in readability (and, by extension, maintainability).
