@@ -1,6 +1,6 @@
 [](A screenshot of Evennia running.)
 
-![screenshot of Evennia](http://s23.postimg.org/e7234ujxl/evennia_screenshot3.png)
+![screenshot of Evennia](http://s27.postimg.org/ti9gbjti9/evennia_screenshot3.png)
 
 This (somewhat crowded) screenshot shows a vanilla [install](Getting Started) of the just started Evennia MUD server. In the bottom window we can see the log messages from the running server. 
 
