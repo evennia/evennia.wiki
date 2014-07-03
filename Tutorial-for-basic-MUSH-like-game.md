@@ -40,7 +40,7 @@ How to change the default typeclass is defined in the [Object Typeclass Tutorial
 1. When you are sure your new class works okay, add the following line to `game/settings.py`: 
 
     ```python
-        BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"`
+    BASE_CHARACTER_TYPECLASS="game.gamesrc.objects.character.Character"
     ```
 
 1. `@reload` Evennia (this will not kick anyone from the game).
