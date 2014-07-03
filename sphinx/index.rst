@@ -4,129 +4,153 @@ Introduction
 
 .. toctree::
 
-    Home
-    Evennia-Introduction
-    Getting-Help
-    Getting-Started
-    How-To-Get-And-Give-Help
-    Screenshot
-    Soft-Code
+   Welcome to Evennia's Documentation.
+
+   Home
+   Evennia-Introduction
+   How-To-Get-And-Give-Help
+   Contributing
+   Screenshot
+   Soft-Code
+   Using-MUX-as-a-Standard
+
+Installation and setup
+----------------------
+
+This chapter helps with installing and managing the server itself as well as figuring out where things go.
+
+.. toctree::
+
+   Getting-Started
+   Start-Stop-Reload
+   Choosing-An-SQL-Server
+   Apache-Config
+   Updating-Your-Game
+   The-Settings-File
+   Online-Setup
 
 
 Admin Documentation
 -------------------
 
+   The following pages are aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
+
 .. toctree::
 
-   Administrative-Docs
-   Apache-Config
    Banning
-   Choosing-An-SQL-Server
-   Connection-Screen
-   Contributing
-   IMC2
-   Internationalization
    IRC
-   Online-Setup
+   IMC2
    RSS
-   Start-Stop-Reload
    Text-Encodings
-   The-Settings-File
-   Updating-Your-Game
+   Internationalization
 
 
 Builder Documentation
 ---------------------
 
-   :glob:
+This chapter contains information useful to world builders.
 
-   Batch-Code-Processor
-   Batch-Command-Processor
-   Batch-Processors
-   Builder-Docs
-   Building-Permissions
+.. toctree::
+
    Building-Quickstart
    Default-Command-Help
+   Colours
+   Connection-Screen
+   Batch-Processors
+   Batch-Code-Processor
+   Batch-Command-Procjessor
+   Building-Permissions
 
 
 Developer Documentation
 -----------------------
 
+This chapter details the inner workings of Evennia. It is useful both for game developers and for developers working on Evennia itself.
+
 .. toctree::
 
-
-   Async-Process
-   Attributes
-   Caches
    Coding-Introduction
-   Coding-Utils
-   Colours
-   Command-Sets
-   Commands
-   Communications
-   Developer-Central
-   Directory-Overview
-   ev-API
-   Evennia-Devel
-   Execute-Python-Code
    Game-Planning
-   Help-System
-   Licensing
-   Locks
-   New-Models
-   Nicks
-   Objects
-   OOB
-   Players
-   Portal-And-Server
-   Portal-Sessions-and-Protocols
-   Profiling
-   Quirks
-   Scripts
-   Server-Conf
-   Session-Protocols
-   Sessions
-   Spawner
-   Tags
-   TickerHandler
-   Typeclasses
-   Unit-Testing
-   Using-MUX-as-a-Standard
    Version-Control
+   Quirks
+   Licensing
+
+
+Server Components
+
+Here we outline the technical components of Evennia.
+
+.. toctree::
+
+   ev-API
+   Directory-Overview
+   Portal-And-Server
+   Sessions
+   Session-Protocols
+   Commands
+   Command-Sets
+
+   Typeclasses
+   Objects
+   Scripts
+   Players
+   Communications
+   Attributes
+
+   Locks
+   Help-System
+   Nicks
+   Tags
+   Portal-Sessions-and-Protocols
+   Caches
    Web-Features
+   TickerHandler
+   Spawner
+   OOB
+   Server-Conf
+
+Coding utilities
+----------------
+
+.. toctree ::
+
+   New-Models
+   Execute-Python-Code
+   Profiling
+   Unit-Testing
+   Coding-Utils
+   Async-Process
 
 Tutorials
 ---------
 
 .. toctree::
 
+   First-Steps-Coding
+   Tutorial-for-basic-MUSH-like-game
+
    Adding-Command-Tutorial
    Adding-Object-Typeclass-Tutorial
-   Command-Cooldown
+   Tutorial-World-Introduction
    Command-Duration
    Command-Prompt
    Default-Exit-Errors
-   F-Steps-Coding
    Implementing-a-game-rule-system
    Manually-Configuring-Colour
    Ticker-Scripts
-   Tutorial-for-basic-MUSH-like-game
-   Tutorials
-   Tutorial-World-Introduction
    Weather-Tutorial
-   Web-Character-View-Tutorial
-   Web-Tutorial
    Zones
+   Web-Tutorial
+   Web-Character-View-Tutorial
 
 Appendix
 --------
 
 .. toctree::
-   :hidden:
-   :glob:
 
    Links
    Wiki-Index
    Workshop-Default-Game
    Workshop
+   Evennia-Devel
     
