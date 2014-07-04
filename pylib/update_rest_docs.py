@@ -21,7 +21,7 @@ def create_index():
     Build index file
     """
 
-    now = time.strftime("on %A %B %d, at %H:%M")
+    now = time.strftime("on %A %B %d, at %H:%M (GMT+1)")
     index = \
     """
 Introduction
