@@ -177,16 +177,13 @@ Python modules out there in the wild. Our complex systems may be
 organized neatly into modules, sub-modules, or even broken out into
 entire Python packages.
 
-| So what is *not* included in Evennia proper is a MUX/MOO-like online
-player coding system.
-| Advanced coding in Evennia is primarily intended to be done outside
-the game, in
-| full-fledged Python modules. Advanced building is best handled by
-extending Evennia’s command system with your own sophisticated building
-commands. We feel that with a small development team you are better off
-using
-| a professional source-control system (svn, git, bazaar, mercurial etc)
-anyway.
+So what is *not* included in Evennia proper is a MUX/MOO-like online
+player coding system. Advanced coding in Evennia is primarily intended
+to be done outside the game, in full-fledged Python modules. Advanced
+building is best handled by extending Evennia’s command system with your
+own sophisticated building commands. We feel that with a small
+development team you are better off using a professional source-control
+system (svn, git, bazaar, mercurial etc) anyway.
 
 Your Solution
 -------------
