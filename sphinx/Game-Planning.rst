@@ -200,7 +200,7 @@ any game play or even a theme to your tests, this is only for you and
 your co-coders to see. The more testing you do on this small scale, the
 less headaches you will have in the next phase.
 
-World Buildins (step 3)
+World Building (step 3)
 -----------------------
 
 Up until this point we’ve only had a few tech-demo objects in the
