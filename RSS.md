@@ -5,7 +5,7 @@ Evennia allows for connecting any number of RSS feeds to any number of in-game c
 
 <wiki:toc max_depth="3" />
 
-# Configuring RSS
+## Configuring RSS
 
 To use RSS, you first need to install the [feedparser](http://code.google.com/p/feedparser/) python module. It should be easily available through most distributions as *python-feedparser*, otherwise you can download it directly. 
 
@@ -15,7 +15,7 @@ Start/reload Evennia as a privileged user. You should now have a new command ava
 
      @rss2chan <evennia_channel> = <rss_url>
 
-## Setting up RSS, step by step
+### Setting up RSS, step by step
 
 You can connect RSS to any Evennia channel, but for testing, let's set up a new channel "rss".
 

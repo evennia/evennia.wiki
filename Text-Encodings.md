@@ -7,7 +7,7 @@ In contrast to the byte encoding is the *unicode representation*. The unicode is
 
 The problem is that when receiving a string of bytes from a user it's impossible for Evennia to guess which encoding was used - it's just a bunch of bytes! Evennia must know the encoding in order to convert back and from the correct unicode representation. 
 
-# How to customize encodings
+## How to customize encodings
 
 As long as you stick to the standard ASCII character set (which means the normal English characters, basically) you should not have to worry much about this section.
 

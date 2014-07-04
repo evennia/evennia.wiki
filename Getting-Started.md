@@ -84,7 +84,7 @@ Distributions quite often lag behind and may ship packages too old or unsupporte
 
 #### Mac
 
-Mac users should use a [virtual environment](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) to avoid conflicts with any Twisted versios insinstalled by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
+Mac users should use a [virtual environment](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) to avoid conflicts with any Twisted versions installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install some packages (like Twisted) that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
 
