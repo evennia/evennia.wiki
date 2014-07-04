@@ -110,10 +110,7 @@ Softcode is great in that it allows a mid to large sized staff all work on the s
 
 For the hobbyist who would like the option to use a full-featured language, we created Evennia. We are no longer bound to single lines of softcode. Game developers now have access to the entire library of Python modules out there in the wild. Our complex systems may be organized neatly into modules, sub-modules, or even broken out into entire Python packages.
 
-So what is *not* included in Evennia proper is a MUX/MOO-like online player coding system. 
-Advanced coding in Evennia is primarily intended to be done outside the game, in
-full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using 
-a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
+So what is *not* included in Evennia proper is a MUX/MOO-like online player coding system.  Advanced coding in Evennia is primarily intended to be done outside the game, in full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
 ## Your Solution
 
