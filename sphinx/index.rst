@@ -5,7 +5,7 @@ Introduction
 This is the manual of `Evennia`_, the open source Python MU\* creation system. You should hopefully find all you need to know about coding with, extending and using the code base among these pages.
 If you have further questions you are welcome to ask them in the `Developer online chat`_ or, if you don't have time to hang around for an answer, on the `Mailing list`_.
 
-Please note that this ReadTheDocs version of the documentation is auto-converted from the original documentation found in the `Evennia wiki`_. It represents the wiki as it looked *on Friday July 04, at 12:25 (GMT+1)*.
+Please note that this ReadTheDocs version of the documentation is auto-converted from the original documentation found in the `Evennia wiki`_. It represents the wiki as it looked *on Friday July 04, at 12:35 (GMT+1)*.
 
 The converted version is supplied as a service for those wanting to have access to the documentation in an offline format, on their tablet or printed on paper. The conversion unfortunately means that there are occational conversion artifacts. Notably inter-documentation links and images may not work. This should hopefully not affect readability or understanding, but is something to keep in mind.
 
@@ -23,6 +23,7 @@ The converted version is supplied as a service for those wanting to have access 
    Contributing
    Soft-Code
    Using-MUX-as-a-Standard
+   Game-Planning
 
 
 
@@ -45,7 +46,7 @@ This chapter helps with installing and managing the server itself as well as fig
 Admin Documentation
 -------------------
 
-   This chapter is aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
+This chapter is aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
 
 .. toctree::
 
@@ -60,7 +61,7 @@ Admin Documentation
 Builder Documentation
 ---------------------
 
-This chapter contains information useful to world builders.
+This chapter contains information useful to world builders and designers.
 
 .. toctree::
 
@@ -73,15 +74,14 @@ This chapter contains information useful to world builders.
    Building-Permissions
 
 
-Developer Documentation
------------------------
+Developer Basics
+----------------
 
-This chapter details the inner workings of Evennia. It is useful both for game developers and for developers working on Evennia itself.
+This chapter gives an introduction to coding with Evennia.
 
 .. toctree::
 
    Coding-Introduction
-   Game-Planning
    Version-Control
    Quirks
    Licensing
@@ -90,7 +90,8 @@ This chapter details the inner workings of Evennia. It is useful both for game d
 Server Components
 -----------------
 
-This chapter outline the technical components of Evennia.
+This chapter details the inner workings of Evennia. It is useful both for game developers and for developers working on Evennia itself.
+
 
 .. toctree::
 
@@ -125,7 +126,7 @@ This chapter outline the technical components of Evennia.
 Coding utilities
 ----------------
 
-This chapter holds various coding utilities useful for working with Evennia.
+This chapter explains various coding utilities and coding practices useful for working with Evennia.
 
 .. toctree ::
 
@@ -165,9 +166,12 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
 Appendix
 --------
 
+This chapter groups various extra resources and pieces of information.
+
 .. toctree::
 
    Links
    Default-Command-Help
    Evennia-Devel
+
     

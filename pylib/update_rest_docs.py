@@ -48,6 +48,7 @@ The converted version is supplied as a service for those wanting to have access 
    Contributing
    Soft-Code
    Using-MUX-as-a-Standard
+   Game-Planning
 
 
 
@@ -70,7 +71,7 @@ This chapter helps with installing and managing the server itself as well as fig
 Admin Documentation
 -------------------
 
-   This chapter is aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
+This chapter is aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
 
 .. toctree::
 
@@ -85,7 +86,7 @@ Admin Documentation
 Builder Documentation
 ---------------------
 
-This chapter contains information useful to world builders.
+This chapter contains information useful to world builders and designers.
 
 .. toctree::
 
@@ -98,15 +99,14 @@ This chapter contains information useful to world builders.
    Building-Permissions
 
 
-Developer Documentation
------------------------
+Developer Basics
+----------------
 
-This chapter details the inner workings of Evennia. It is useful both for game developers and for developers working on Evennia itself.
+This chapter gives an introduction to coding with Evennia.
 
 .. toctree::
 
    Coding-Introduction
-   Game-Planning
    Version-Control
    Quirks
    Licensing
@@ -115,7 +115,8 @@ This chapter details the inner workings of Evennia. It is useful both for game d
 Server Components
 -----------------
 
-This chapter outline the technical components of Evennia.
+This chapter details the inner workings of Evennia. It is useful both for game developers and for developers working on Evennia itself.
+
 
 .. toctree::
 
@@ -150,7 +151,7 @@ This chapter outline the technical components of Evennia.
 Coding utilities
 ----------------
 
-This chapter holds various coding utilities useful for working with Evennia.
+This chapter explains various coding utilities and coding practices useful for working with Evennia.
 
 .. toctree ::
 
@@ -190,12 +191,16 @@ This chapter holds tutorials and step-by-step instructions on various Evennia to
 Appendix
 --------
 
+This chapter groups various extra resources and pieces of information.
+
 .. toctree::
 
    Links
    Default-Command-Help
    Evennia-Devel
+
     """.format(now=now)
+
     return index
 
 
