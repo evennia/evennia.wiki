@@ -2,20 +2,15 @@
 Introduction
 ------------
 
-This is the manual of `Evennia`_, the open source Python MU\* creation
-system. You should hopefully find all you need to know about coding
-with, extending and using the code base among these pages. You can
-`Search`_ the documentation as well as browse all pages alphabetically
-in the `Index`_. If you have trouble with unclear documentation, please
-get in contact on our mailing list, over `IRC`_ or by filling in our
-quick `online form`_ and tell us so - maybe more details or a new
-tutorial is needed!
+This is the manual of `Evennia`_, the open source Python MU\* creation system. You should hopefully find all you need to know about coding with, extending and using the code base among these pages.
 
-The documentation is divided into several main categories. If you are
-new, it might be an idea to browse the sections in the order they are
-listed or to jump right on to the `Tutorials`_. If you get stuck or feel
-the urge to help improve things, see the section on `How To Get And Give
-Help`_.
+Please note that this ReadTheDocs version of the documentation is auto-converted version from the original documentation found in the `Evennia Wiki`_. It represents the wiki as it looked *on Friday July 04, at 11:58*.
+
+The converted version is supplied for those wanting to have access to the documentation in an offline format, on their tablet or printed on paper. The conversion unfortunately means that there are occationally conversion artifacts.  Notably inter-documentation links and some media like images may not work.
+
+.. _Evennia: http://www.evennia.com
+.. _Evennia Wiki: https://github.com/evennia/evennia/wiki
+
 
 .. toctree::
 
@@ -25,11 +20,6 @@ Help`_.
    Soft-Code
    Using-MUX-as-a-Standard
 
-.. _Evennia: http://www.evennia.com
-.. _Search: Search|https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je
-.. _Index: Wiki-Index.html
-.. _mailing list: https://groups.google.com/forum/#%21forum/evennia
-.. _IRC: http://tinyurl.com/p22oofg
 
 
 Installation and setup
