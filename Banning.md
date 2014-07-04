@@ -3,11 +3,11 @@
 
 Whether due to abuse, blatant breaking of your rules, or some other reason you will eventually find no other recourse but to kick out a particularly troublesome player. The default command set has admin tools to handle this, primarily `@ban, @unban` and `@boot`. 
 
-# Creating a ban
+## Creating a ban
 
 Say we have a troublesome player "YouSuck" - this is a guy that refuse common courtesy - an abusive and spammy account that is clearly created by some bored internet hooligan only to cause grief. You have tried to be nice. Now you just want this troll gone. 
 
-## Name ban
+### Name ban
 
 The easiest is to block the account YouSuck from ever connecting again. 
 
@@ -25,7 +25,7 @@ If you are sure this is just a spam account, you might even consider deleting th
 
 Generally banning the name is the easier and safer way to stop the use of an account -- if you change your mind you can always remove the block later whereas a deletion is permanent. 
 
-## IP ban
+### IP ban
 
 Just because you block YouSuck's name might not mean the trolling human behind that account gives up. They can just create a new account YouSuckMore and be back at it. One way to make things harder for them is to tell the server to not allow connections from their particular IP address. 
 
@@ -46,7 +46,7 @@ You should combine the IP ban with a name-ban too of course, so the account YouS
 
 Be careful with too general IP bans however (more asterisks above). If you are unlucky you could be blocking out innocent players who just happen to connect from the same subnet as the offender. 
 
-# Booting
+## Booting
 
 YouSuck is not really noticing all this banning yet though - and won't until having logged out and tries to log back in again. Let's help the troll along. 
 
@@ -56,7 +56,7 @@ Good riddance. You can give a reason for booting too (to be echoed to the player
 
      @boot YouSuck:Go troll somewhere else.
 
-# Lifting a ban
+### Lifting a ban
 
 Give the `@unban` (or `@ban`) command without any arguments and you will see a list of all currently active bans: 
 
