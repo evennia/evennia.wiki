@@ -1,15 +1,11 @@
 Game Planning
 =============
 
-| So you have Evennia up and running. You have a great game idea in
-mind. Now it’s time to start cracking!
-| But where to start? Here are some ideas for a workflow. Note that the
-suggestions on this page are just that - suggestions. Also, they are
-primarily aimed at a lone hobby designer or a small team developing a
-game in their free time.
-
-Phases of Evennia game development
-----------------------------------
+So you have Evennia up and running. You have a great game idea in mind.
+Now it’s time to start cracking! But where to start? Here are some ideas
+for a workflow. Note that the suggestions on this page are just that -
+suggestions. Also, they are primarily aimed at a lone hobby designer or
+a small team developing a game in their free time.
 
 Below are some minimal steps for getting the first version of a new game
 world going with players. It’s worth to at least make the attempt to do
@@ -32,8 +28,8 @@ mean you are going to be “finished” with the game - most MUDs add
 features gradually over the course of years - it’s often part of the
 fun!
 
-1: Planning
-~~~~~~~~~~~
+Planning (step 1)
+-----------------
 
 This is what you do before having coded a single line or built a single
 room. Many prospective game developers are very good at *parts* of this
@@ -49,9 +45,12 @@ game and what they need to be able to do. Below are a far-from-complete
 list of examples (and for your first version you should definitely try
 for a much shorter list):
 
--  **Systems** - These are the behind-the-scenes features that exist in
-   your game, often without being represented by a specific in-game
-   object.
+Systems
+~~~~~~~
+
+These are the behind-the-scenes features that exist in your game, often
+without being represented by a specific in-game object.
+
 -  Should your game rules be enforced by coded systems or are you
    planning for human game masters to run and arbitrate rules?
 -  What are the actual mechanical game rules? That is how do you decide
@@ -72,7 +71,12 @@ for a much shorter list):
 -  What should a Builder be able to build and what commands do they need
    in order to do that?
 -  etc.
--  **Rooms** - consider the most basic room in your game.
+
+Rooms
+~~~~~
+
+Consider the most basic room in your game.
+
 -  Is a simple description enough or should the description be able to
    change (such as with time, by light conditions, weather or season)?
 -  Should the room have different statuses? Can it have smells, sounds?
@@ -83,8 +87,12 @@ for a much shorter list):
    things hidden until you look for it?
 -  Can objects be hidden in the room? Can a person hide in the room?
 -  etc.
--  **Objects** - consider the most basic (non-player-controlled) object
-   in your game.
+
+Objects
+~~~~~~~
+
+Consider the most basic (non-player-controlled) object in your game.
+
 -  How numerous are your objects - do you want large loot-lists or are
    objects just role playing props created on demand?
 -  Does the game use money? If so, is each coin a separate object or do
@@ -101,8 +109,12 @@ for a much shorter list):
 -  NPCs/mobs are also objects. Should they just stand around or should
    they have some sort of AI?
 -  etc.
--  **Characters** - these are the objects controlled directly by
-   Players.
+
+Characters
+~~~~~~~~~~
+
+These are the objects controlled directly by Players.
+
 -  Can players have more than one Character active at a time? Are they
    allowed to multi-play several characters at the same time? Or can
    they only have one active at a time?
@@ -129,8 +141,8 @@ identify the basic things that “make” your game and focus *only* on them
 for your first release. Make a list. Keep future expansions in mind but
 limit yourself.
 
-2: Coding
-~~~~~~~~~
+Coding (step 2)
+---------------
 
 This is the actual work of creating the “game” part of your game. Many
 “game-designer” types tend to gloss over this bit and jump directly to
@@ -166,7 +178,7 @@ backed up at all times. `Here`_ are instructions for setting up a sane
 developer environment with proper version control.
 
 “Tech Demo” Building
-^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~
 
 This is an integral part of your Coding. It might seem obvious to
 experienced coders, but it cannot be emphasized enough that you should
@@ -188,8 +200,8 @@ any game play or even a theme to your tests, this is only for you and
 your co-coders to see. The more testing you do on this small scale, the
 less headaches you will have in the next phase.
 
-3: World Building
-~~~~~~~~~~~~~~~~~
+World Buildins (step 3)
+-----------------------
 
 Up until this point we’ve only had a few tech-demo objects in the
 database. This step is the act of populating the database with a larger,
@@ -224,7 +236,7 @@ to hear if some things are hard to understand or non-intuitive. Make
 sure to respond to this feedback.
 
 Alpha Release
-~~~~~~~~~~~~~
+-------------
 
 As mentioned, don’t hold onto your world more than necessary. *Get it
 out there* with a huge *Alpha* flag and let people try it! Call upon
@@ -236,7 +248,7 @@ people who you can pester to give proper feedback and bug reports (there
 instructions for `Online Setup`_ to make your game visible online.
 
 Beta Release/Perpetual Beta
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---------------------------
 
 Once things stabilize in Alpha you can move to *Beta* and let more
 people in. Many MUDs are in `perpetual beta`_, meaning they are never
