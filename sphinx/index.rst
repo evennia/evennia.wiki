@@ -56,8 +56,8 @@ This chapter contains information useful to world builders.
    Colours
    Connection-Screen
    Batch-Processors
+   Batch-Command-Processor
    Batch-Code-Processor
-   Batch-Command-Procjessor
    Building-Permissions
 
 

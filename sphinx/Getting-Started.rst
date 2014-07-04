@@ -138,7 +138,7 @@ Mac
 ^^^
 
 Mac users should use a `virtual environment`_ to avoid conflicts with
-any Twisted versios insinstalled by the system. GIT can be obtained with
+any Twisted versions installed by the system. GIT can be obtained with
 `git-osx-installer`_ or otherwise via MacPorts as described `here`_.
 
 All interaction is done from a terminal window. You might need to get

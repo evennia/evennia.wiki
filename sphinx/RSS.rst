@@ -15,7 +15,7 @@ to let everyone know you updated your dev blog. Admins might also want
 to track the latest Evennia updates through our own RSS feed `here`_.
 
 Configuring RSS
-===============
+---------------
 
 To use RSS, you first need to install the `feedparser`_ python module.
 It should be easily available through most distributions as
@@ -32,7 +32,7 @@ command available, ``@rss2chan``:
      @rss2chan <evennia_channel> = <rss_url>
 
 Setting up RSS, step by step
-----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You can connect RSS to any Evennia channel, but for testing, let’s set
 up a new channel “rss”.

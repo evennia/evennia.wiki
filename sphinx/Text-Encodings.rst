@@ -28,7 +28,7 @@ bunch of bytes! Evennia must know the encoding in order to convert back
 and from the correct unicode representation.
 
 How to customize encodings
-==========================
+--------------------------
 
 As long as you stick to the standard ASCII character set (which means
 the normal English characters, basically) you should not have to worry

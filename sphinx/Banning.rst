@@ -7,7 +7,7 @@ particularly troublesome player. The default command set has admin tools
 to handle this, primarily ``@ban, @unban`` and ``@boot``.
 
 Creating a ban
-==============
+--------------
 
 Say we have a troublesome player “YouSuck” - this is a guy that refuse
 common courtesy - an abusive and spammy account that is clearly created
@@ -15,7 +15,7 @@ by some bored internet hooligan only to cause grief. You have tried to
 be nice. Now you just want this troll gone.
 
 Name ban
---------
+~~~~~~~~
 
 The easiest is to block the account YouSuck from ever connecting again.
 
@@ -46,7 +46,7 @@ of an account – if you change your mind you can always remove the block
 later whereas a deletion is permanent.
 
 IP ban
-------
+~~~~~~
 
 Just because you block YouSuck’s name might not mean the trolling human
 behind that account gives up. They can just create a new account
@@ -92,7 +92,7 @@ you are unlucky you could be blocking out innocent players who just
 happen to connect from the same subnet as the offender.
 
 Booting
-=======
+-------
 
 YouSuck is not really noticing all this banning yet though - and won’t
 until having logged out and tries to log back in again. Let’s help the
@@ -110,7 +110,7 @@ the player before getting kicked out).
      @boot YouSuck:Go troll somewhere else.
 
 Lifting a ban
-=============
+~~~~~~~~~~~~~
 
 Give the ``@unban`` (or ``@ban``) command without any arguments and you
 will see a list of all currently active bans:
