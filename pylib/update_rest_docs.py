@@ -42,6 +42,7 @@ The converted version is supplied as a service for those wanting to have access 
 
 
 .. toctree::
+   :maxdepth: 2
 
    Evennia-Introduction
    How-To-Get-And-Give-Help
@@ -58,6 +59,7 @@ Installation and setup
 This chapter helps with installing and managing the server itself as well as figuring out where things go.
 
 .. toctree::
+   :maxdepth: 2
 
    Getting-Started
    Start-Stop-Reload
@@ -74,6 +76,7 @@ Admin Documentation
 This chapter is aimed at game administrators – the higher-ups that possess shell access and are responsible for managing the game.
 
 .. toctree::
+   :maxdepth: 2
 
    Banning
    IRC
@@ -89,6 +92,7 @@ Builder Documentation
 This chapter contains information useful to world builders and designers.
 
 .. toctree::
+   :maxdepth: 2
 
    Building-Quickstart
    Colours
@@ -105,6 +109,7 @@ Developer Basics
 This chapter gives an introduction to coding with Evennia.
 
 .. toctree::
+   :maxdepth: 2
 
    Coding-Introduction
    Version-Control
@@ -119,6 +124,7 @@ This chapter details the inner workings of Evennia. It is useful both for game d
 
 
 .. toctree::
+   :maxdepth: 2
 
    ev-API
    Directory-Overview
@@ -154,6 +160,7 @@ Coding utilities
 This chapter explains various coding utilities and coding practices useful for working with Evennia.
 
 .. toctree ::
+   :maxdepth: 2
 
    New-Models
    Execute-Python-Code
@@ -169,6 +176,7 @@ Tutorials
 This chapter holds tutorials and step-by-step instructions on various Evennia topics.
 
 .. toctree::
+   :maxdepth: 2
 
    First-Steps-Coding
    Tutorial-for-basic-MUSH-like-game
@@ -194,6 +202,7 @@ Appendix
 This chapter groups various extra resources and pieces of information.
 
 .. toctree::
+   :maxdepth: 2
 
    Links
    Default-Command-Help
