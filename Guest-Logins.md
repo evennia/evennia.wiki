@@ -1,4 +1,4 @@
-Evennia supports *guest logins* out of the box. A guest login is an anonymous, low-access account and can be useful if you want users to have a chance to look at your game without committing to creating a real account. 
+Evennia supports *guest logins* out of the box. A guest login is an anonymous, low-access account and can be useful if you want users to have a chance to try out your game without committing to creating a real account.
 
 Guest accounts are turned off by default. To activate, add this to your `game/settings.py` file:
 
