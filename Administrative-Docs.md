@@ -16,6 +16,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Apache webserver configuration](Apache Config) (optional)
 - [Changing text encodings used by the server](Text Encodings)
 - [The Connection Screen](Connection Screen)
+- [Guest Logins](Guest Logins)
 - [How to connect Evennia to IRC channels](IRC)
 - [How to connect Evennia to an IMC2 network](IMC2)
 - [How to connect Evennia to RSS feeds](RSS)
