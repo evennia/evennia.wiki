@@ -111,7 +111,8 @@ class CombatHandler(Script):
         "Add combatant to handler"
         self.db.characters[character.id] = character        
         self.db.action_count[character.id] = 0
-        self.db.turn_actions[character.id] = [("defend", None), ("defend", None)]
+        self.db.turn_actions[character.id] = [("defend", character, None),
+                                              ("defend", character, None)]
         self._init_character(character)
        
     def remove_character(self, character):
@@ -161,15 +162,16 @@ class CombatHandler(Script):
         resolve_combat(self.db.turn_actions)
 
         # reset counters before next turn
-        for dbref in self.db.characters:
+        for (dbref, character) in self.db.characters.items():
             self.db.action_count[dbref] = 0
-            self.db.turn_actions[dbref] = [("defend", None), ("defend", None)] 
+            self.db.turn_actions[dbref] = [("defend", character, None), 
+                                           ("defend", character, None)] 
 
 ```
 
 This implements all the useful properties of the combat handler. This Script will survive a reboot and will automatically re-assert itself when it comes back online. Even the current state of the combat should be unaffected since it is saved in Attributes at every turn. An important part to note is the use of the Script's standard `at_repeat` hook and the `force_repeat` method to end each turn. This allows for everything to go through the same mechanisms with minimal repetition of code.  
 
-What is not present in this handler is a way for players to change their actions once they have been added (but before the last one has added theirs). 
+What is not present in this handler is a way for players to view the actions they set or to change their actions once they have been added (but before the last one has added theirs). We leave this as an exercise.
 
 ## Combat commands
 
@@ -201,14 +203,16 @@ class CmdHit(Command):
         target = self.search(self.args)
         if not target:
             return
-        ok = self.caller.ndb.combat_handler.add_action("hit", self.caller, target) 
+        ok = self.caller.ndb.combat_handler.add_action("hit", 
+                                                       self.caller, 
+                                                       target) 
         if ok:
             self.caller.msg("You add 'hit' to the combat queue")
         else:
             self.caller.msg("You can only queue two actions per turn!")
 ```
 
-The other commands `CmdParry`, `CmdFeint`, "CmdDefend" and `CmdDisengage` look basically the same. We should also add a custom `help` command list all the available combat commands and what they do. 
+The other commands `CmdParry`, `CmdFeint`, "CmdDefend" and `CmdDisengage` look basically the same. We should also add a custom `help` command to list all the available combat commands and what they do. 
 
 We just need to put them all in a cmdset. We do this at the end of the same module:
 
@@ -252,6 +256,18 @@ Our rock-paper-scissor setup works like this:
 
 ```python
 # game/gamesrc/world/rules.py
+
+import random
+
+
+
+def resolve_combat(actiondict):
+    """
+    This is called by the combat handler
+    actiondict is a dictionary with a list of two actions
+    for each character:
+    {char.id:[(action1, char, target), (action2, char, target)], ...}
+    """
 
 [...]
 
