@@ -22,7 +22,7 @@ For creating the combat system we will need the following components:
 
 - A combat handler. This is the main mechanic of the system. This is a global [Script](Scripts) object that is created for each combat. It shared by the combating characters and handle all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
 - A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
-- A rule resolution system. This is described in the [rule system tutorial](Implementing a game rule system). We assume we can access this by importing `rules` and using `rules.roll_skill` and `rules.roll_challenge`.
+- A rule resolution system. The basics of making such a module is described in the [rule system tutorial](Implementing a game rule system). We will only sketch such a module here for our end-turn combat resolution.
 - An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. It will also assign the combat command set to the characters. 
 
 == The combat handler ==
@@ -33,16 +33,22 @@ The reason we don't store this Script "on" any specific character is because any
 
 _Note: Another way to implement a combat handler would be to use a normal Python object and handle time-keeping with the [TickerHandler](TickerHandler). This would require either adding custom hook methods on the character or to implement a custom child of the TickerHandler class to track turns. Whereas the TickerHandler is easy to use, a Script offers more power in this case._
 
-Here is the first template of our combat handler:
+Here is the first template of our combat handler. We store it in `game/gamesrc/scripts/combat_handler.py`:
 
 ```python
+# game/gamesrc/scripts/combat_handler.py
+
 import random
 from ev import Script
+from game.gamesrc.world.rules import resolve_combat
 
 class CombatHandler(Script):
     """
     This implements the combat handler.
     """
+
+    # standard Script hooks 
+
     def at_script_creation(self):
         "Called when script is first created"
 
@@ -54,32 +60,74 @@ class CombatHandler(Script):
 
         # store all combatants
         self.db.characters = {}
-        # store all commands for each turn
-        self.db.turn_commands = {}
+        # store all actions for each turn
+        self.db.turn_actions = {}
+        # number of actions entered per combatant
+        self.db.action_count = {}  
+
+    def _init_character(self, character):
+        "This initializes handler back-reference and combat cmdset on a character"
+        character.ndb.combat_handler = self
+        character.cmdset.add("game.gamesrc.commands.combat.CombatCmdSet")
+
+    def at_start(self):
+        """
+        This is called on first start but also when the script is restarted
+        after a server reboot. We need to re-assign this combat handler to 
+        all characters as well as re-assign the cmdset.
+        """
+        for character in self.db.characters.values:
+            self._init_character(character)
 
     def at_repeat(self):
-        "This force-ends the turn"
-        self.end_turn(force=True)
+        """
+        This is called every self.interval seconds or when force_repeat 
+        is called (because everyone has entered their commands).
+        self.end_turn()
+
+    # Combat-handler methods
 
     def add_character(self, character):
         "Add combatant to handler"
-        self.db.characters[character.id] = character
-        self.db.turn_commands[character.id] = []
-        # add back-reference to this handler
-        character.db._command_handler = self
-
+        self.db.characters[character.id] = character        
+        self.db.action_count[character.id] = 0
+        self.db.turn_actions[character.id] = [("defend", None), ("defend", None)]
+        self._init_character(character)
+       
     def remove_character(self, character):
         "Remove combatant from handler"
         if character.id in self.db.characters:
             del self.db.characters[character.id]
-            del self.db.turn_commands[character.id]
+            del self.db.turn_actions[character.id]
+            del self.db.action_count[character.id]
 
     def msg_all(self, message):
         "Send message to all combatants"
         for character in self.db.characters:
             character.msg(message)
 
-    def end_turn(self, force=False):
+    def add_action(self, action, character, target):
+        """
+        Called by combat commands to register an action with the handler.
+
+         action - string identifying the action, like "hit" or "parry"
+         character - the character performing the action
+         target - the target character or None
+
+        actions are stored in a dictionary keyed to each character, each
+        of which holds a list of max 2 actions. An action is stored as 
+        a tuple (action, target). 
+        """
+        dbref = character.id
+        count = self.action_count[dbref]
+        if 0 <= count <= 1: # only allow 2 actions            
+            self.db.turn_actions[dbref][count] = (action, target)      
+        # check if everyone has added all their actions; if so
+        # it's time to resolve the turn
+        if all(count == 1 for count in self.action_count.values()):
+            self.force_repeat()
+
+    def end_turn(self):
         "This resolves all actions at the end of the turn"
         pass
 
