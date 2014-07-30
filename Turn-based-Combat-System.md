@@ -10,8 +10,8 @@ This tutorial will implement the slightly more complex turn-based combat system.
 
 - Combat is initiated with `attack <targets>`, this initiates the combat mode.
 - Characters may join an ongoing battle using `attack <target>` against a character already in combat.
-- Each turn every combating character will get to enter two commands, their internal order matters and they are compared in the order.
-- The commands are (in our example) simple; they can either `hit <target>`, `feint <target>` or `parry <target>`. They can also `defend`, a generic passive defense. Finally they may choose to `disengage/flee`.
+- Each turn every combating character will get to enter two commands, their internal order matters and they are compared in the order. Use of `say` and `pose` is free. 
+- The commands are (in our example) simple; they can either `hit <target>`, `feint <target>` or `parry <target>`. They can also `defend`, a generic passive defense. Finally they may choose to `disengage/flee`. 
 - `hit` is countered by `parry` which is countered by `feint` which is defeated by `hit`. 
 - The `<target>` can also be a list of enemies or `all` to defend against all with a lower chance of success. 
 - `disengage/flee` must be entered two times in a row and will only succeed if there is no `hit` against them in that time. If so they will leave combat mode.
@@ -20,11 +20,10 @@ This tutorial will implement the slightly more complex turn-based combat system.
 
 For creating the combat system we will need the following components:
 
-
-- A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
 - A combat handler. This is the main mechanic of the system. This is a global [Script](Scripts) object that is created for each combat. It shared by the combating characters and handle all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
+- A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
 - A rule resolution system. This is described in the [rule system tutorial](Implementing a game rule system). We assume we can access this by importing `rules` and using `rules.roll_skill` and `rules.roll_challenge`.
-- An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. 
+- An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. It will also assign the combat command set to the characters. 
 
 == The combat handler ==
 
@@ -34,11 +33,56 @@ The reason we don't store this Script "on" any specific character is because any
 
 _Note: Another way to implement a combat handler would be to use a normal Python object and handle time-keeping with the [TickerHandler](TickerHandler). This would require either adding custom hook methods on the character or to implement a custom child of the TickerHandler class to track turns. Whereas the TickerHandler is easy to use, a Script offers more power in this case._
 
-```python
+Here is the first template of our combat handler:
 
+```python
+import random
+from ev import Script
+
+class CombatHandler(Script):
+    """
+    This implements the combat handler.
+    """
+    def at_script_creation(self):
+        "Called when script is first created"
+
+        self.key = "combat_handler_%i" % random.randint(1000)
+        self.desc = "handles combat"
+        self.interval = 60 * 2  # two minute timeout
+        self.start_delay = True
+        self.persistent = True   
+
+        # store all combatants
+        self.db.characters = {}
+        # store all commands for each turn
+        self.db.turn_commands = {}
+
+    def at_repeat(self):
+        "This force-ends the turn"
+        self.end_turn(force=True)
+
+    def add_character(self, character):
+        "Add combatant to handler"
+        self.db.characters[character.id] = character
+        self.db.turn_commands[character.id] = []
+        # add back-reference to this handler
+        character.db._command_handler = self
+
+    def remove_character(self, character):
+        "Remove combatant from handler"
+        if character.id in self.db.characters:
+            del self.db.characters[character.id]
+            del self.db.turn_commands[character.id]
+
+    def msg_all(self, message):
+        "Send message to all combatants"
+        for character in self.db.characters:
+            character.msg(message)
+
+    def end_turn(self, force=False):
+        "This resolves all actions at the end of the turn"
+        pass
 
 ```
 
-_To be continued ... _
-
-== Initiating combat ==
+_To be continued_ ...
