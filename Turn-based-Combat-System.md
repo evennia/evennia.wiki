@@ -1,3 +1,5 @@
+*Note: This page is not yet complete or tested.*
+
 Most MUDs will use some sort of combat system. There are several main variations:
 
 - _Freeform_ - the simplest form of combat to implement, common to MUSH-style roleplaying games. This means the system only supplies dice rollers or maybe commands to compare skills and spit out the result. Dice rolls are done to resolve combat according to the rules of the game and to direct the scene. A game master may be required to resolve rule disputes. 
@@ -5,6 +7,8 @@ Most MUDs will use some sort of combat system. There are several main variations
 - _Turn-based_ - a turn based system means that the system pauses to make sure all combatants can choose their actions before continuing. In some systems, such entered actions then happen immediately (like twitch-based) whereas in others the resolution happens simultaneously at the end of the turn. The disadvantage of a turn-based system is that the game must switch to a "combat mode" and one also needs to take special care of how to handle combatants and the passage of time. The advantage is that success is not dependent on typing speed or of setting up client macros. It also allows for emoting as part of combat which is an advantage for roleplay-heavy games. 
 
 To implement a freeform combat system all you need is a dice roller and a roleplaying rulebook. See [contrib/dice.py](https://github.com/evennia/evennia/blob/master/contrib/dice.py) for an example dice roller. To implement at twitch-based system you basically need a few combat [commands](Commands), possibly ones with a [cooldown](Command Cooldown). You also need a [game rule module](Implementing a game rule system) that makes use of it. 
+
+## Tutorial overview
 
 This tutorial will implement the slightly more complex turn-based combat system. Our example has the following properties: 
 
@@ -25,7 +29,7 @@ For creating the combat system we will need the following components:
 - A rule resolution system. The basics of making such a module is described in the [rule system tutorial](Implementing a game rule system). We will only sketch such a module here for our end-turn combat resolution.
 - An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. It will also assign the combat command set to the characters. 
 
-== The combat handler ==
+## The combat handler
 
 The _combat handler_ is implemented as a global [Script](Scripts). This Script is created by the first player to attack another and is deleted when no one is fighting anymore. Each handler represents one instance of combat and one combat only. Each instance of combat can hold any number of characters but each character can only be part of one combat at a time (a player would need to disengage from the first combat before they could join another). 
 
@@ -70,19 +74,35 @@ class CombatHandler(Script):
         character.ndb.combat_handler = self
         character.cmdset.add("game.gamesrc.commands.combat.CombatCmdSet")
 
+    def _cleanup_character(self, character):
+        "Remove character from handler and clean it of the back-reference and cmdset"
+        dbref = character.id 
+        del self.db.characters[dbref]
+        del self.db.turn_actions[dbref]
+        del self.db.action_count[dbref]        
+        del character.ndb.combat_handler
+        character.cmdset.remove("game.gamesrc.commands.combat.CombatCmdSet")
+
     def at_start(self):
         """
         This is called on first start but also when the script is restarted
         after a server reboot. We need to re-assign this combat handler to 
         all characters as well as re-assign the cmdset.
         """
-        for character in self.db.characters.values:
+        for character in self.db.characters.values():
             self._init_character(character)
+
+    def at_stop(self):
+        "Called just before the script is stopped/destroyed."
+        for character in list(self.db.characters.values()):
+            # note: the list() call above disconnects listing from database
+            self._cleanup_character(character)
 
     def at_repeat(self):
         """
         This is called every self.interval seconds or when force_repeat 
         is called (because everyone has entered their commands).
+        """
         self.end_turn()
 
     # Combat-handler methods
@@ -97,9 +117,7 @@ class CombatHandler(Script):
     def remove_character(self, character):
         "Remove combatant from handler"
         if character.id in self.db.characters:
-            del self.db.characters[character.id]
-            del self.db.turn_actions[character.id]
-            del self.db.action_count[character.id]
+        
 
     def msg_all(self, message):
         "Send message to all combatants"
@@ -130,7 +148,9 @@ class CombatHandler(Script):
     def end_turn(self):
         "This resolves all actions at the end of the turn"
         pass
-
 ```
+
+This implements all the useful properties of the combat handler except for the actual action-resolution. This Script will survive a reboot and will automatically re-assert itself when it comes back online. Even the current state of the combat should be unaffected since it is saved in Attributes at every turn. An important part to note is the use of the Script's standard `at_repeat` hook and the `force_repeat` method to end each turn. This allows for everything to go through the same mechanisms with minimal repetition of code.  
+
 
 _To be continued_ ...
