@@ -250,3 +250,11 @@ Our rock-paper-scissor setup works like this:
 - `feint' beats `parry` and is then counted as a `hit`.
 - `flee/disengage` must succeed two times in a row (i.e. not beaten by a `hit` once during the turn). If so the character leaves combat.
 
+```python
+# game/gamesrc/world/rules.py
+
+[...]
+
+```
+
+*To be continued*
