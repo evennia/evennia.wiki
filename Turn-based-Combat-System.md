@@ -1,0 +1,44 @@
+Most MUDs will use some sort of combat system. There are several main variations:
+
+- _Freeform_ - the simplest form of combat to implement, common to MUSH-style roleplaying games. This means the system only supplies dice rollers or maybe commands to compare skills and spit out the result. Dice rolls are done to resolve combat according to the rules of the game and to direct the scene. A game master may be required to resolve rule disputes. 
+- _Twitch_ - This is the traditional hack&slash style combat. In a twitch system there is often no difference between your normal "move-around-and-explore mode" and the "combat mode". You enter an attack command and the system will calculate if the attack hits and how much damage was caused. Normally attack commands have some sort of timeout or notion of recovery/balance to reduce the advantage of spamming or client scripting. Whereas the simplest systems just means entering `kill <target>` over and over, more sophisticated twitch systems include anything from defensive stances to positioning. 
+- _Turn-based_ - a turn based system means that the system pauses to make sure all combatants can choose their actions before continuing. In some systems, such entered actions then happen immediately (like twitch-based) whereas in others the resolution happens simultaneously at the end of the turn. The disadvantage of a turn-based system is that the game must switch to a "combat mode" and one also needs to take special care of how to handle combatants and the passage of time. The advantage is that success is not dependent on typing speed or of setting up client macros. It also allows for emoting as part of combat which is an advantage for roleplay-heavy games. 
+
+To implement a freeform combat system all you need is a dice roller and a roleplaying rulebook. See [contrib/dice.py](https://github.com/evennia/evennia/blob/master/contrib/dice.py) for an example dice roller. To implement at twitch-based system you basically need a few combat [commands](Commands), possibly ones with a [cooldown](Command Cooldown). You also need a [game rule module](Implementing a game rule system) that makes use of it. 
+
+This tutorial will implement the slightly more complex turn-based combat system. Our example has the following properties: 
+
+- Combat is initiated with `attack <targets>`, this initiates the combat mode.
+- Characters may join an ongoing battle using `attack <target>` against a character already in combat.
+- Each turn every combating character will get to enter two commands, their internal order matters and they are compared in the order.
+- The commands are (in our example) simple; they can either `hit <target>`, `feint <target>` or `parry <target>`. They can also `defend`, a generic passive defense. Finally they may choose to `disengage/flee`.
+- `hit` is countered by `parry` which is countered by `feint` which is defeated by `hit`. 
+- The `<target>` can also be a list of enemies or `all` to defend against all with a lower chance of success. 
+- `disengage/flee` must be entered two times in a row and will only succeed if there is no `hit` against them in that time. If so they will leave combat mode.
+- Once every player has entered two commands, all commands are resolved simultaneously and the result is reported. A new turn then begins.
+- If players are too slow the turn will time out and any unset commands will be set to `defend`. 
+
+For creating the combat system we will need the following components:
+
+
+- A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
+- A combat handler. This is the main mechanic of the system. This is a global [Script](Scripts) object that is created for each combat. It shared by the combating characters and handle all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
+- A rule resolution system. This is described in the [rule system tutorial](Implementing a game rule system). We assume we can access this by importing `rules` and using `rules.roll_skill` and `rules.roll_challenge`.
+- An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. 
+
+== The combat handler ==
+
+The _combat handler_ is implemented as a global [Script](Scripts). This Script is created by the first player to attack another and is deleted when no one is fighting anymore. Each handler represents one instance of combat and one combat only. Each instance of combat can hold any number of characters but each character can only be part of one combat at a time (a player would need to disengage from the first combat before they could join another). 
+
+The reason we don't store this Script "on" any specific character is because any character may leave the combat at any time. Instead the script holds references to all characters involved in the combat. Vice-versa, all characters holds a back-reference to the current combat handler. This allows the combat commands on the characters to access and update the combat handler state. 
+
+_Note: Another way to implement a combat handler would be to use a normal Python object and handle time-keeping with the [TickerHandler](TickerHandler). This would require either adding custom hook methods on the character or to implement a custom child of the TickerHandler class to track turns. Whereas the TickerHandler is easy to use, a Script offers more power in this case._
+
+```python
+
+
+```
+
+_To be continued ... _
+
+== Initiating combat ==
