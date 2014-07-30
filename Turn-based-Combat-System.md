@@ -117,7 +117,10 @@ class CombatHandler(Script):
     def remove_character(self, character):
         "Remove combatant from handler"
         if character.id in self.db.characters:
-        
+            self._cleanup_character()
+        if not self.db.characters:
+            # if we have no more characters in the battle, kill this handler
+            self.stop()
 
     def msg_all(self, message):
         "Send message to all combatants"
@@ -134,23 +137,116 @@ class CombatHandler(Script):
 
         actions are stored in a dictionary keyed to each character, each
         of which holds a list of max 2 actions. An action is stored as 
-        a tuple (action, target). 
+        a tuple (character, action, target). 
         """
         dbref = character.id
-        count = self.action_count[dbref]
+        count = self.db.action_count[dbref]
         if 0 <= count <= 1: # only allow 2 actions            
-            self.db.turn_actions[dbref][count] = (action, target)      
+            self.db.turn_actions[dbref][count] = (character, action, target)      
+        else:        
+            # report if we already used too many actions
+            return False
+        self.db.action_count += 1
         # check if everyone has added all their actions; if so
         # it's time to resolve the turn
-        if all(count == 1 for count in self.action_count.values()):
+        if all(count > 1 for count in self.action_count.values()):
             self.force_repeat()
+        return True
 
     def end_turn(self):
-        "This resolves all actions at the end of the turn"
-        pass
+        """
+        This resolves all actions by calling the rules module. 
+        It then resets everything and starts the next turn.
+        """        
+        resolve_combat(self.db.turn_actions)
+
+        # reset counters before next turn
+        for dbref in self.db.characters:
+            self.db.action_count[dbref] = 0
+            self.db.turn_actions[dbref] = [("defend", None), ("defend", None)] 
+
 ```
 
-This implements all the useful properties of the combat handler except for the actual action-resolution. This Script will survive a reboot and will automatically re-assert itself when it comes back online. Even the current state of the combat should be unaffected since it is saved in Attributes at every turn. An important part to note is the use of the Script's standard `at_repeat` hook and the `force_repeat` method to end each turn. This allows for everything to go through the same mechanisms with minimal repetition of code.  
+This implements all the useful properties of the combat handler. This Script will survive a reboot and will automatically re-assert itself when it comes back online. Even the current state of the combat should be unaffected since it is saved in Attributes at every turn. An important part to note is the use of the Script's standard `at_repeat` hook and the `force_repeat` method to end each turn. This allows for everything to go through the same mechanisms with minimal repetition of code.  
 
+What is not present in this handler is a way for players to change their actions once they have been added (but before the last one has added theirs). 
 
-_To be continued_ ...
+## Combat commands
+
+Our combat commands - the commands that are to be available to us during the combat - are (in our example) very simple. We create them in `game/gamesrc/commands/combat.py`.
+
+```python
+# /game/gamesrc/commands/combat.py
+
+from ev import Command
+
+class CmdHit(Command):
+    """
+    hit an enemy
+
+    Usage:
+      hit <target>
+
+    Strikes the given enemy with your current weapon.
+    """
+    key = "hit"
+    aliases = ["strike", "slash"]
+    help_category = "combat"
+
+    def func(self):
+        "Implements the command"
+        if not self.args:
+            self.caller.msg("Usage: hit <target>")
+            return 
+        target = self.search(self.args)
+        if not target:
+            return
+        ok = self.caller.ndb.combat_handler.add_action("hit", self.caller, target) 
+        if ok:
+            self.caller.msg("You add 'hit' to the combat queue")
+        else:
+            self.caller.msg("You can only queue two actions per turn!")
+```
+
+The other commands `CmdParry`, `CmdFeint`, "CmdDefend" and `CmdDisengage` look basically the same. We should also add a custom `help` command list all the available combat commands and what they do. 
+
+We just need to put them all in a cmdset. We do this at the end of the same module:
+
+```python
+# game/gamesrc/commands/combat.py
+
+from ev import CmdSet
+from ev import default_cmds
+
+class CombatCmdSet(CmdSet):
+    key = "combat_cmdset"
+    mergetype = "Replace"
+    priority = 10 
+    no_exits = True
+
+    def at_cmdset_creation(self):
+        self.add(CmdHit())
+        self.add(CmdParry())
+        self.add(CmdFeint())
+        self.add(CmdDefend())
+        self.add(CmdDisengage())    
+        self.add(CmdHelp())
+        self.add(default_cmds.CmdPose())
+        self.add(default_cmds.CmdSay())
+```
+
+## Rules module
+
+A general way to implement a rule module is found in the [rule system tutorial](Implementing a game rule system). Proper resolution would likely require us to change our Characters to store things like strength, weapon skills and so on. So for this example we will settle for a very simplistic rock-paper-scissors kind of setup with some randomness thrown in. 
+
+Within each turn, there are "sub-turns", each consisting of one action per character. The actions within each sub-turn happens simultaneously and only once they have all been resolved we move on to the next sub-turn (or end the full turn). 
+
+*Note: In our simple example the sub-turns don't affect each other (except for `disengage/flee`), nor do any effects carry over between turns). The real power of a turn-based system would be to add real tactical possibilities here though; For example if your hit got parried you could be out of balance and your next action would be at a disadvantage. A successful feint would open up for a subsequent attack and so on ...* 
+
+Our rock-paper-scissor setup works like this: 
+
+- `hit` beats `feint` and `flee/disengage`. It gives lower damage against `defend`. 
+- `parry` beats `hit`.
+- `feint' beats `parry` and is then counted as a `hit`.
+- `flee/disengage` must succeed two times in a row (i.e. not beaten by a `hit` once during the turn). If so the character leaves combat.
+
