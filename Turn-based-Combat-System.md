@@ -1,4 +1,10 @@
-*Note: This page is not yet complete or tested.*
+[](Describes how to build a combat system from scratch)
+
+This tutorial gives an example of a full, if simplified, combat system for Evennia. It was inspired by the discussions held on the [mailing list](https://groups.google.com/forum/#!msg/evennia/wnJNM2sXSfs/-dbLRrgWnYMJ).
+
+**_Note: This tutorial is not tested nor debugged; feedback and testing help is appreciated._**
+
+## Overview of combat system concepts
 
 Most MUDs will use some sort of combat system. There are several main variations:
 
@@ -103,6 +109,7 @@ class CombatHandler(Script):
         This is called every self.interval seconds or when force_repeat 
         is called (because everyone has entered their commands).
         """
+        self.msg_all("Turn timed out. Continuing ...")
         self.end_turn()
 
     # Combat-handler methods
@@ -347,17 +354,39 @@ This is the last component we need, a command to initiate combat. This will tie 
 ```python
 # file game/gamesrc/commands/combat.py
 
+from ev import create_script
+
 class CmdAttack(Command):
     """
-    
-    """
+    initiates combat
 
+    Usage:
+      attack <target>
+
+    This will initiate combat with <target>. If <target is
+    already in combat, you will join the combat. 
+    """
+    key = "attack"
+    help_category = "General"
+
+    def func(self):
+        "Handle command"
+        if not self.args:
+            msg = "Usage: attack <target>"
+            return
+        target = self.caller.search(self.args)
+        if not target:
+            return
+        # set up combat
+        chandler = create_script("game.gamesrc.combat_handler.CombatHandler")
+        chandler.add_character(self.caller)
+        chandler.add_character(target)
+        self.caller.msg("You attack %s! You are in combat." % target)
+        target.msg("%s attacks you! You are in combat." % self.caller)       
 ```
 
+The `attack` command will not go into the combat cmdset but rather into the default cmdset. See e.g. the [Adding Command Tutorial](Adding Command Tutorial) if you are unsure about how to do this. 
 
+## Expanding the example
 
- but it will not go into the combat cmdset but rather into the default cmdset (see the basic tutorials for how to add 
-
-
-
-*To be continued*
+At this point you should have a simple but flexible turn-based combat system. We have taken several shortcuts and simplifications in this example. The output to the players is likely too verbose during combat and too limited when it comes to informing about things surrounding it. Methods for changing your commands or list them, view who is in combat etc is likely needed - this will require play testing for each game and style. There is also currently no information displayed for other people happening to be in the same room as the combat - some less detailed information should probably be echoed to the room to show others what's going on.
