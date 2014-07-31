@@ -35,5 +35,6 @@ These tutorials answers some often asked how-to questions and known stumbling bl
 - [Tutorial: Creating a Zoning system](Zones)
 - [Tutorial: Build a web page displaying a game character](Web Character View Tutorial)
 - [Hints: Implementing a game rule system](Implementing a game rule system)
+- [Tutorial: Implementing a Combat system](Turn based Combat System)
 - [Hints: Implementing cooldowns for commands](Command Cooldown)
 - [Hints: Designing commands that take time to finish](Command Duration)
