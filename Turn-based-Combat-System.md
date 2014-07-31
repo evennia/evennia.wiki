@@ -9,16 +9,16 @@ This tutorial gives an example of a full, if simplified, combat system for Evenn
 Most MUDs will use some sort of combat system. There are several main variations:
 
 - _Freeform_ - the simplest form of combat to implement, common to MUSH-style roleplaying games. This means the system only supplies dice rollers or maybe commands to compare skills and spit out the result. Dice rolls are done to resolve combat according to the rules of the game and to direct the scene. A game master may be required to resolve rule disputes. 
-- _Twitch_ - This is the traditional hack&slash style combat. In a twitch system there is often no difference between your normal "move-around-and-explore mode" and the "combat mode". You enter an attack command and the system will calculate if the attack hits and how much damage was caused. Normally attack commands have some sort of timeout or notion of recovery/balance to reduce the advantage of spamming or client scripting. Whereas the simplest systems just means entering `kill <target>` over and over, more sophisticated twitch systems include anything from defensive stances to positioning. 
-- _Turn-based_ - a turn based system means that the system pauses to make sure all combatants can choose their actions before continuing. In some systems, such entered actions then happen immediately (like twitch-based) whereas in others the resolution happens simultaneously at the end of the turn. The disadvantage of a turn-based system is that the game must switch to a "combat mode" and one also needs to take special care of how to handle combatants and the passage of time. The advantage is that success is not dependent on typing speed or of setting up client macros. It also allows for emoting as part of combat which is an advantage for roleplay-heavy games. 
+- _Twitch_ - This is the traditional MUD hack&slash style combat. In a twitch system there is often no difference between your normal "move-around-and-explore mode" and the "combat mode". You enter an attack command and the system will calculate if the attack hits and how much damage was caused. Normally attack commands have some sort of timeout or notion of recovery/balance to reduce the advantage of spamming or client scripting. Whereas the simplest systems just means entering `kill <target>` over and over, more sophisticated twitch systems include anything from defensive stances to tactical positioning. 
+- _Turn-based_ - a turn based system means that the system pauses to make sure all combatants can choose their actions before continuing. In some systems, such entered actions happen immediately (like twitch-based) whereas in others the resolution happens simultaneously at the end of the turn. The disadvantage of a turn-based system is that the game must switch to a "combat mode" and one also needs to take special care of how to handle new combatants and the passage of time. The advantage is that success is not dependent on typing speed or of setting up quick client macros. This potentially allows for emoting as part of combat which is an advantage for roleplay-heavy games. 
 
-To implement a freeform combat system all you need is a dice roller and a roleplaying rulebook. See [contrib/dice.py](https://github.com/evennia/evennia/blob/master/contrib/dice.py) for an example dice roller. To implement at twitch-based system you basically need a few combat [commands](Commands), possibly ones with a [cooldown](Command Cooldown). You also need a [game rule module](Implementing a game rule system) that makes use of it. 
+To implement a freeform combat system all you need is a dice roller and a roleplaying rulebook. See [contrib/dice.py](https://github.com/evennia/evennia/blob/master/contrib/dice.py) for an example dice roller. To implement at twitch-based system you basically need a few combat [commands](Commands), possibly ones with a [cooldown](Command Cooldown). You also need a [game rule module](Implementing a game rule system) that makes use of it. We will focus on the turn-based variety here. 
 
 ## Tutorial overview
 
 This tutorial will implement the slightly more complex turn-based combat system. Our example has the following properties: 
 
-- Combat is initiated with `attack <targets>`, this initiates the combat mode.
+- Combat is initiated with `attack <target>`, this initiates the combat mode.
 - Characters may join an ongoing battle using `attack <target>` against a character already in combat.
 - Each turn every combating character will get to enter two commands, their internal order matters and they are compared in the order. Use of `say` and `pose` is free. 
 - The commands are (in our example) simple; they can either `hit <target>`, `feint <target>` or `parry <target>`. They can also `defend`, a generic passive defense. Finally they may choose to `disengage/flee`. 
@@ -377,11 +377,17 @@ class CmdAttack(Command):
         if not target:
             return
         # set up combat
-        chandler = create_script("game.gamesrc.combat_handler.CombatHandler")
-        chandler.add_character(self.caller)
-        chandler.add_character(target)
-        self.caller.msg("You attack %s! You are in combat." % target)
-        target.msg("%s attacks you! You are in combat." % self.caller)       
+        if target.db.combat_handler:
+            # target is already in combat - join it            
+            target.db.combat_handler.add_character(self.caller)
+            target.db.combat_handler.msg_all("%s joins combat!" % self.caller)
+        else:
+            # create a new combat handler
+            chandler = create_script("game.gamesrc.combat_handler.CombatHandler")
+            chandler.add_character(self.caller)
+            chandler.add_character(target)
+            self.caller.msg("You attack %s! You are in combat." % target)
+            target.msg("%s attacks you! You are in combat." % self.caller)       
 ```
 
 The `attack` command will not go into the combat cmdset but rather into the default cmdset. See e.g. the [Adding Command Tutorial](Adding Command Tutorial) if you are unsure about how to do this. 
