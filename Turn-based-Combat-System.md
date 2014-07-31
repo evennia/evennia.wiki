@@ -29,7 +29,7 @@ This tutorial will implement the slightly more complex turn-based combat system.
 
 For creating the combat system we will need the following components:
 
-- A combat handler. This is the main mechanic of the system. This is a global [Script](Scripts) object that is created for each combat. It shared by the combating characters and handle all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
+- A combat handler. This is the main mechanic of the system. This is a global [Script](Scripts) object that is created for each combat. It shared by the combating characters and handles all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
 - A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
 - A rule resolution system. The basics of making such a module is described in the [rule system tutorial](Implementing a game rule system). We will only sketch such a module here for our end-turn combat resolution.
 - An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. It will also assign the combat command set to the characters. 
@@ -38,11 +38,11 @@ For creating the combat system we will need the following components:
 
 The _combat handler_ is implemented as a global [Script](Scripts). This Script is created by the first player to attack another and is deleted when no one is fighting anymore. Each handler represents one instance of combat and one combat only. Each instance of combat can hold any number of characters but each character can only be part of one combat at a time (a player would need to disengage from the first combat before they could join another). 
 
-The reason we don't store this Script "on" any specific character is because any character may leave the combat at any time. Instead the script holds references to all characters involved in the combat. Vice-versa, all characters holds a back-reference to the current combat handler. This allows the combat commands on the characters to access and update the combat handler state. 
+The reason we don't store this Script "on" any specific character is because any character may leave the combat at any time. Instead the script holds references to all characters involved in the combat. Vice-versa, all characters holds a back-reference to the current combat handler. While we don't use this very much here this might allow the combat commands on the characters to access and update the combat handler state directly. 
 
 _Note: Another way to implement a combat handler would be to use a normal Python object and handle time-keeping with the [TickerHandler](TickerHandler). This would require either adding custom hook methods on the character or to implement a custom child of the TickerHandler class to track turns. Whereas the TickerHandler is easy to use, a Script offers more power in this case._
 
-Here is the first template of our combat handler. We store it in `game/gamesrc/scripts/combat_handler.py`:
+Here is a basic combat handler. We store it in `game/gamesrc/scripts/combat_handler.py`:
 
 ```python
 # game/gamesrc/scripts/combat_handler.py
