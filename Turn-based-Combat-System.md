@@ -159,7 +159,7 @@ class CombatHandler(Script):
         This resolves all actions by calling the rules module. 
         It then resets everything and starts the next turn.
         """        
-        resolve_combat(self.db.turn_actions)
+        resolve_combat(self, self.db.turn_actions)
 
         # reset counters before next turn
         for (dbref, character) in self.db.characters.items():
@@ -175,7 +175,9 @@ What is not present in this handler is a way for players to view the actions the
 
 ## Combat commands
 
-Our combat commands - the commands that are to be available to us during the combat - are (in our example) very simple. We create them in `game/gamesrc/commands/combat.py`.
+Our combat commands - the commands that are to be available to us during the combat - are (in our example) very simple. In a full implementation the commands available might be determined by the weapon(s) held by the player or by which skills they know. 
+
+We create them in `game/gamesrc/commands/combat.py`.
 
 ```python
 # /game/gamesrc/commands/combat.py
@@ -241,7 +243,7 @@ class CombatCmdSet(CmdSet):
 
 ## Rules module
 
-A general way to implement a rule module is found in the [rule system tutorial](Implementing a game rule system). Proper resolution would likely require us to change our Characters to store things like strength, weapon skills and so on. So for this example we will settle for a very simplistic rock-paper-scissors kind of setup with some randomness thrown in. 
+A general way to implement a rule module is found in the [rule system tutorial](Implementing a game rule system). Proper resolution would likely require us to change our Characters to store things like strength, weapon skills and so on. So for this example we will settle for a very simplistic rock-paper-scissors kind of setup with some randomness thrown in. We will not deal with damage here but just announce the results of each turn. In a real system the Character objects would hold stats to affect their skills, their chosen weapon affect the choices, they would be able to lose health etc.
 
 Within each turn, there are "sub-turns", each consisting of one action per character. The actions within each sub-turn happens simultaneously and only once they have all been resolved we move on to the next sub-turn (or end the full turn). 
 
@@ -249,28 +251,113 @@ Within each turn, there are "sub-turns", each consisting of one action per chara
 
 Our rock-paper-scissor setup works like this: 
 
-- `hit` beats `feint` and `flee/disengage`. It gives lower damage against `defend`. 
+- `hit` beats `feint` and `flee/disengage`. It has a random chance to fail against `defend`. 
 - `parry` beats `hit`.
 - `feint' beats `parry` and is then counted as a `hit`.
+- `defend` does nothing but has a chance to beat `hit´.
 - `flee/disengage` must succeed two times in a row (i.e. not beaten by a `hit` once during the turn). If so the character leaves combat.
+
 
 ```python
 # game/gamesrc/world/rules.py
 
 import random
 
+# messages 
 
-
-def resolve_combat(actiondict):
+def resolve_combat(combat_handler, actiondict):
     """
     This is called by the combat handler
     actiondict is a dictionary with a list of two actions
     for each character:
     {char.id:[(action1, char, target), (action2, char, target)], ...}
     """
+    flee = {} # track number of flee commands per character
+    for isub in range(2):
+         # loop over sub-turns
+         messages = []
+         for subturn in (sub[isub] for sub in actiondict.values()):
+             # for each character, resolve the sub-turn
+             action, char, target = subturn
+             if target: 
+                 taction, tchar, ttarget = actiondict[target.id][isub]
+             if action == "hit":
+                 if taction = "parry" and ttarget == char:
+                    msg = "%s tries to hit %s, but %s parries the attack!" 
+                    messages.append(msg % (char, tchar, tchar))
+                 elif taction = "defend" and random < 0.5:
+                     msg = "%s defends against the attack by %s."
+                     messages.append(msg % (tchar, char))
+                 elif tacton == "flee":
+                     msg = "%s stops %s from disengaging, with a hit!"
+                     flee[tchar] = -2
+                     messages.append(msg % (char, tchar))
+                 else:
+                     msg = "%s hits %s, bypassing their %s!"
+                     messages.append(HIT % (char, tchar, taction))
+              elif action == "parry":
+                  if taction == "hit":
+                      msg = "%s parries the attack by %s."
+                      messages.append(msg % (char, tchar))                
+                  elif taction == "feint":
+                      msg = "%s tries to parry, but %s feints and hits!"
+                      messages.append(msg % (char, tchar))
+                  else:
+                      msg = "%s parries to no avail."
+                      messages.append(msg % char)
+              elif action == "feint":
+                  if taction == "parry":
+                      msg = "%s feints past %s's parry, landing a hit!"
+                      messages.append(msg % (char, tchar))
+                  elif taction == "hit":
+                      msg = "%s feints but is defeated by %s hit!"
+                      messages.append(msg % (char, tchar))
+                  else:
+                      msg = "%s feints to no avail."
+                      messages.append(msg % char)
+              elif action == "defend":
+                  msg = "%s defends."
+                  messages.append(msg % char)
+              elif action == "flee":
+                  if char.id in flee:
+                      flee[char] += 1
+                  else:
+                      flee[char] = 1
+                  msg = "%s tries to disengage (two subsequent turns needed")
+                  messages.append(msg % char)
 
-[...]
+        # echo results of each subturn
+        combat_handler.msg_all("\n".join(messages))
+             
+    # at the end of both sub-turns, test if anyone fled
+    msg = "%s withdraws from combat."
+    for char, fleevalue in flee:
+        if fleevalue == 2:
+            combat_handler.msg_all(msg % char)
+            combat_handler.remove_character(char)
+                  
+```
+
+To make it simple (and to save space), this example rule module actually resolves each interchange twice - first when it gets to each character and then again when handling the target. Also, since we use the combat handler's `msg_all` method here, the system will get pretty spammy. To clean it up, one could imagine tracking all the possible interactions to make sure each pair is only handled and reported once.
+
+## Combat initiator command
+
+This is the last component we need, a command to initiate combat. This will tie everything together. We store this with the other combat commands.
+
+```python
+# file game/gamesrc/commands/combat.py
+
+class CmdAttack(Command):
+    """
+    
+    """
 
 ```
+
+
+
+ but it will not go into the combat cmdset but rather into the default cmdset (see the basic tutorials for how to add 
+
+
 
 *To be continued*
