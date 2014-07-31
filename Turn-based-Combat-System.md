@@ -23,9 +23,8 @@ This tutorial will implement the slightly more complex turn-based combat system.
 - Each turn every combating character will get to enter two commands, their internal order matters and they are compared in the order. Use of `say` and `pose` is free. 
 - The commands are (in our example) simple; they can either `hit <target>`, `feint <target>` or `parry <target>`. They can also `defend`, a generic passive defense. Finally they may choose to `disengage/flee`. 
 - `hit` is countered by `parry` which is countered by `feint` which is defeated by `hit`. 
-- The `<target>` can also be a list of enemies or `all` to defend against all with a lower chance of success. 
 - `disengage/flee` must be entered two times in a row and will only succeed if there is no `hit` against them in that time. If so they will leave combat mode.
-- Once every player has entered two commands, all commands are resolved simultaneously and the result is reported. A new turn then begins.
+- Once every player has entered two commands, all commands are resolved in order and the result is reported. A new turn then begins.
 - If players are too slow the turn will time out and any unset commands will be set to `defend`. 
 
 For creating the combat system we will need the following components:
