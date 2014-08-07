@@ -227,7 +227,7 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 1. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
 1. Assign several useful variables to the command instance (see previous sections).
 1. Call `at_pre_command()` on the command instance.
-1. Call `parse()` on the command instance. This is is fed the remainder of the string, after the name of the command. It's intended to pre-parse the string int a form useful for the `func()` method.
+1. Call `parse()` on the command instance. This is the remainder of the string, after the name of the command. It's intended to pre-parse the string into a form useful for the `func()` method.
 1. Call `func()` on the command instance. This is the functional body of the command, actually doing useful things.
 1. Call `at_post_command()` on the command instance.
 
