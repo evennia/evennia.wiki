@@ -112,7 +112,7 @@ There are a few extra flags one can set on CmdSets in order to modify how they w
 - `no_exits` - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from exits.
 - `is_exit` (bool) - this marks the cmdset as being used for an in-game exit. This allows the cmdhandler to easily disregard this cmdset when other cmdsets have their `no_exits` flag set. It is set directly by the Exit object as part of initializing its cmdset.
 - `no_channels` (bool) - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from available in-game channels.
-- `is_channel` (bool)- this marks the cmdset as being used for an in-game exit. It allows the cmdhandler to easily disregard this cmdset when other cmdsets have their `no_channels` flag set. It is set directly by the Channel object as part of initializing its cmdset.
+- `is_channel` (bool)- this marks the cmdset as being used for an in-game channel. It allows the cmdhandler to easily disregard this cmdset when other cmdsets have their `no_channels` flag set. It is set directly by the Channel object as part of initializing its cmdset.
 
 ## Adding and merging command sets
 
