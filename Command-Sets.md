@@ -130,7 +130,7 @@ CmdSet merging is an advanced feature useful for implementing powerful game effe
 
 ### Merge rules
 
-Basic rule is that command sets are merged in *reverse priority order*. That is, lower-prio sets are merged first and higher prio set sare merged "on top" of them. Think of it like a layered cake with the highest priority on top. 
+Basic rule is that command sets are merged in *reverse priority order*. That is, lower-prio sets are merged first and higher prio sets are merged "on top" of them. Think of it like a layered cake with the highest priority on top. 
 
 To further understand how sets merge, we need to define a little lingo. Let's call the first command set **A** and the second **B**. We will merge **A** onto **B**, so in code terms the command would be `object.cdmset.add(A)`, where we assume **B** was already the active cmdset on `object` since earlier.
 
