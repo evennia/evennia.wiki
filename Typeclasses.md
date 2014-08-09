@@ -108,7 +108,7 @@ Let's see how object creation looks like in an example.
 1. A new database model is created and given the key *!RedRose*. Since this is an [Objects](Object) typeclass (rather than a Script or Player), the database model used is `src.objects.models.ObjectDB`, which inherits directly from `src.typeclasses.models.TypedObject`).
 1. This new Django-model instance receives the python-path to the *Rose* typeclass and stores it as a string on itself (in a database field `typeclass_path`). When the server restarts in the future, the database model will restart from this point.
 1. The database model next *imports* the Typeclass from its stored path and creates a new instance of it in memory. It stores a reference to this instance of *Rose* (*!RedRose*)in a property called `typeclass`.
-1. As *Rose* is instantiated, its `__init__()` method is called. What this does it to make sure to store the back-reference to the Django model on our new *Rose* instance. This back-reference is called `dbobj`.
+1. As *Rose* is instantiated, its `__init__()` method is called. What this does is to make sure to store the back-reference to the Django model on our new *Rose* instance. This back-reference is called `dbobj`.
 1. The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`.
 
 Using the `.db` operator of Typeclasses will store Attributes of the right type in the database. So `RedRose.db.thorns = True` will create a new Attribute named "thorns" where the boolean value `True` will be stored.
