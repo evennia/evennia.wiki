@@ -11,9 +11,9 @@ There are strictly speaking two types of users in Evennia, the *super user* and 
 
 Whereas permissions can be used for anything, those put in `settings.PERMISSION_HIERARCHY` will have a ranking relative each other as well. We refer to these types of permissions as *hierarchical permissions*. When building locks to check these permissions, the `perm()` [lock function](Locks) is used. By default Evennia creates the following hierarchy (spelled exactly like this):
 
-1. **Immortals** - these basically have all the same access as superusers (except that they do not sidestep the Permission system). Assign only to really trusted server-admin staff.
-1. **Wizards** can do everything except affecting the server functions itself. So a wizard couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive.
-1. **Builders** has all the build commands, but cannot affect other players or mess with the server.
+1. **Immortals** basically have the same access as superusers except that they do *not* sidestep the Permission system. Assign only to really trusted server-admin staff since this level gives access both to server reload/shutdown functionality as well as (and this may be more critical) gives access to the all-powerful `@py` command that allows the execution of arbitrary Python code on the command line.
+1. **Wizards** can do everything *except* affecting the server functions themselves. So a wizard couldn't reload or shutdown the server for example. They also cannot execute arbitrary Python code on the console or import files from the hard drive.
+1. **Builders** - have all the build commands, but cannot affect other players or mess with the server.
 1. **PlayerHelpers** are almost like a normal *Player*, but they can also add help files to the database.
 1. **Players** is the default group that new players end up in. A new player have permission to use tells and to use and create new channels.
 
