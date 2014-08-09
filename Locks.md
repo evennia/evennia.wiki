@@ -228,7 +228,7 @@ The `@quell` command can be used to enforce the `perm()` lockfunc to ignore perm
 
     examine: attr(eyesight, excellent) or perm(Builders)
 
-You are only allowed to do *examine* on this object if you have 'excellent' eyesight or is a Builder. 
+You are only allowed to do *examine* on this object if you have 'excellent' eyesight (that is, has an Attribute `eyesight` with the value `excellent` defined on yourself) or if you have the "Builders" permission string assigned to you. 
 
     open: holds('the green key') or perm(Builder) 
 
@@ -236,7 +236,7 @@ This could be called by the `open` command on a "door" object. The check is pass
 
     cmd: perm(Builders)
 
-Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even call upon a particular command or not. When you define a command, this is the kind of lock you must set. See the default command set for lots of examples. 
+Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even call upon a particular command or not. When you define a command, this is the kind of lock you must set. See the default command set for lots of examples. If a character/player don't pass the `cmd` lock type the command will not even appear in their `help` list.
 
     cmd: not perm(no_tell)
 
