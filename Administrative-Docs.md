@@ -23,7 +23,9 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ### Administrating the running game
 
+- [Changing Permissions](Building Permissions) of users
 - [Banning](Banning) and deleting users
+
 
 ### Working with Evennia
 
