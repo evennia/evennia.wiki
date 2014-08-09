@@ -157,7 +157,7 @@ Let's say we have a `red_key` object. We also have red chests that we want to un
 
 This gives the `red_key` object the permission "unlocks_red_chests". Next we lock our red chests:
 
-    @lock unlock:perm(unlocks_red_chests)
+    @lock red chest = unlock:perm(unlocks_red_chests)
 
 What this lock will expect is to the fed the actual key object. The `perm()` lock function will check the permissions set on the key and only return true if the permission is the one given. 
 
