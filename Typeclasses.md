@@ -103,7 +103,7 @@ Below is a schematic of the database/typeclass structure.
 
 Let's see how object creation looks like in an example. 
 
-1. We have defined a Typeclass called *Rose* in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object`, which is a grandchild of `src.typeclasses.typeclass.TypeClass`. So the rose a typeclassed object, just as it should be.
+1. We have defined a Typeclass called *Rose* in `game.gamesrc.objects.flower.Rose`. It inherits from `game.gamesrc.objects.baseobjects.Object`, which is a grandchild of `src.typeclasses.typeclass.TypeClass`. So the rose is a typeclassed object, just as it should be.
 1. Using a command we create a new *Rose* instance *!RedRose* (e.g. with `@create redrose:flowers.Rose`).
 1. A new database model is created and given the key *!RedRose*. Since this is an [Objects](Object) typeclass (rather than a Script or Player), the database model used is `src.objects.models.ObjectDB`, which inherits directly from `src.typeclasses.models.TypedObject`).
 1. This new Django-model instance receives the python-path to the *Rose* typeclass and stores it as a string on itself (in a database field `typeclass_path`). When the server restarts in the future, the database model will restart from this point.
