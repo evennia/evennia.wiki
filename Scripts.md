@@ -33,7 +33,7 @@ This should cause some random messages to appear at random intervals.
 
 This will kill the script again. You can use the `@scripts` command to list all active scripts in the game. Evennia also creates a few default ones. 
 
-Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`. 
+Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit scripts from `ev.Script`. 
 
 If you add scripts to [Objects](Objects) the script can then manipulate the object as desired. The script is added to the object's *script handler*, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
 
@@ -88,7 +88,7 @@ Running methods (usually called automatically by the engine, but possible to als
 - `unpause()` - resumes a previously paused script. The `at_start()` hook *will* be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server automatically un-pauses all paused scripts after a server reload.
 - `force_repeat()` - this will forcibly step the script, regardless of when it would otherwise have fired. The timer will reset and the `at_repeat()` hook is called as normal. This also counts towards the total number of repeats, if limited. 
 - `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`.
-- `remaining_repeast()` - if the Script should run a limited amount of times, this tells us how many are currently left.  
+- `remaining_repeats()` - if the Script should run a limited amount of times, this tells us how many are currently left.  
 
 ## Defining new Scripts
 
