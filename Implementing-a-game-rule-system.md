@@ -80,7 +80,7 @@ class Character(BaseCharacter):
 This is a module `game/gamesrc/world/rules.py`. 
 
 ```python
-from src.random import randint
+from random import randint
 
 def roll_hit():
     "Roll 1d100"
