@@ -179,8 +179,8 @@ class CmdAttack(Command):
             caller.msg("You need to pick a target to attack.")
             return
 
-        character1 = caller
-        character2 = caller.search(self.args)
+        character1 = self.caller
+        character2 = self.caller.search(self.args)
 
         rules.roll_challenge(character1, character2, "combat")
 ```
