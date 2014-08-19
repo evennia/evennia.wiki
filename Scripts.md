@@ -94,7 +94,7 @@ Running methods (usually called automatically by the engine, but possible to als
 
 There are two ways to create a new Script type:
 
-1. Creating a Script instance using `ev.create_script()`. This function takes all the important script parameters (`interval`, `locks`, `start_delay` etc) as keyword arguments. It will return a newly instanced (and started) script object. If you set the keyword `persistent=True`, the returned Script will survive a reload too. 
+1. Creating a Script instance using `ev.create_script()`. This function takes all the important script parameters (`interval`, `locks`, `start_delay` etc) as keyword arguments. It will return a newly instanced (and started) script object. If you set the keyword `persistent=True`, the returned Script will survive a server reset/reboot too. 
 1. Define a new Script [Typeclass](Typeclasses). This you do in a file in `game/gamesrc/scripts` (copy the script template from the `examples/` folder so you have something to start from). Below is an example Script Typeclass.
 
 ```python
@@ -140,10 +140,10 @@ Note that if you were to give a keyword argument to `create_script`, that would 
 
 ```python
     create_script('game.gamesrc.scripts.weather.Weather', obj=myroom, 
-                   permanent=False, interval=10*60)
+                   persistent=False, interval=10*60)
 ```
 
-This particular instance of the Weather Script would run with a 10 minute interval. It would also not survive a server reload. 
+This particular instance of the Weather Script would run with a 10 minute interval. It would also not survive a server reset/reboot. 
 
 From in-game you can use the `@script` command as usual to get to your Typeclass:
 
