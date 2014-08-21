@@ -59,7 +59,7 @@ Special handlers:
 - `nicks` - This stores and handles [Nicks](Nicks), in the same way as nicks it works on Objects. For Players, nicks are primarily used to store custom aliases for [Channels](Communications#Channels).
  
 Selection of special methods (see `src.player.models` for details):
-- `get_puppet` - get a currently puppeted object connected to the Player and a given given session id, if any.
+- `get_puppet` - get a currently puppeted object connected to the Player and a given session id, if any.
 - `puppet_object` - connect a session to a puppetable Object.
 - `unpuppet_object` - disconnect a session from a puppetable Object.
 - `msg` - send text to the Player
