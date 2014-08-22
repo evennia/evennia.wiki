@@ -32,7 +32,7 @@ You create new messages in code using `ev.create_message` (or `src.utils.create.
 
 Channels are [Typeclassed](Typeclasses) entities, which mean they can be easily extended and their functionality modified. To change which channel typeclass Evennia uses, change settings.BASE_CHANNEL_TYPECLASS.
 
-Channels act as generic distributors of messages. Think of them as "switch boards" redistributing `Msg` objects. Internally they hold a list of "listening" objects and any `Msg` (or `TempMsg` sent to the channel will be distributed out to all channel listeners. Channels have [Locks](Locks) to limit who may listen and/or send messages through them. 
+Channels act as generic distributors of messages. Think of them as "switch boards" redistributing `Msg` objects. Internally they hold a list of "listening" objects and any `Msg` (or `TempMsg`) sent to the channel will be distributed out to all channel listeners. Channels have [Locks](Locks) to limit who may listen and/or send messages through them. 
 
 There are three default channels created in stock Evennia - `MUDinfo`, `MUDconnections` and `Public`.  Two first ones are server-related messages meant for Admins, the last one is open to everyone to chat on (all new players are automatically joined to it when logging in, useful for asking questions). The default channels created are defined by `settings.CHANNEL_PUBLIC`, `settings.CHANNEL_MUDINFO` and `settings.CHANNEL_CONNECTINFO`. 
 
