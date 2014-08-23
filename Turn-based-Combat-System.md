@@ -253,14 +253,14 @@ A general way to implement a rule module is found in the [rule system tutorial](
 
 Within each turn, there are "sub-turns", each consisting of one action per character. The actions within each sub-turn happens simultaneously and only once they have all been resolved we move on to the next sub-turn (or end the full turn). 
 
-*Note: In our simple example the sub-turns don't affect each other (except for `disengage/flee`), nor do any effects carry over between turns). The real power of a turn-based system would be to add real tactical possibilities here though; For example if your hit got parried you could be out of balance and your next action would be at a disadvantage. A successful feint would open up for a subsequent attack and so on ...* 
+*Note: In our simple example the sub-turns don't affect each other (except for `disengage/flee`), nor do any effects carry over between turns. The real power of a turn-based system would be to add real tactical possibilities here though; For example if your hit got parried you could be out of balance and your next action would be at a disadvantage. A successful feint would open up for a subsequent attack and so on ...* 
 
 Our rock-paper-scissor setup works like this: 
 
 - `hit` beats `feint` and `flee/disengage`. It has a random chance to fail against `defend`. 
 - `parry` beats `hit`.
-- `feint' beats `parry` and is then counted as a `hit`.
-- `defend` does nothing but has a chance to beat `hit´.
+- `feint` beats `parry` and is then counted as a `hit`.
+- `defend` does nothing but has a chance to beat `hit`.
 - `flee/disengage` must succeed two times in a row (i.e. not beaten by a `hit` once during the turn). If so the character leaves combat.
 
 
