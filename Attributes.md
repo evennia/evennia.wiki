@@ -64,7 +64,7 @@ An Attribute object is stored in the database. It has the following properties:
 - `key` - the name of the Attribute. When doing e.g. `obj.db.attrname = value`, this property is set to `attrname`.
 - `value` - this is the value of the Attribute. This value can be anything which can be pickled - objects, lists, numbers or what have you (see [this section](Attributes#What_types_of_data_can_I_save_in_an_Attribute) for more info). In the example `obj.db.attrname = value`, the `value` is stored here.
 - `category` - this is an optional property that is set to None for most Attributes. Setting this allows to use Attributes for different functionality. This is usually not needed unless you want to use Attributes for very different functionality ([Nicks](Nicks) is an example of using Attributes in this way). To modify this property you need to use the [Attribute Handler](Attributes#The_Attribute_Handler).
-- `strvalue` - this is a separate value field that only accepts strings. This severaly limits the data possible to store, but allows for easier database lookups. This property is usually not used except when re-using Attributes for some other purpose ([Nicks](Nicks) use it). It is only accessible via the [Attribute Handler](Attributes#The_Attribute_Handler).
+- `strvalue` - this is a separate value field that only accepts strings. This severely limits the data possible to store, but allows for easier database lookups. This property is usually not used except when re-using Attributes for some other purpose ([Nicks](Nicks) use it). It is only accessible via the [Attribute Handler](Attributes#The_Attribute_Handler).
 
 There are also two special properties:
 
