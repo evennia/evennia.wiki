@@ -16,7 +16,7 @@ The prototype dictionary allows the following (optional) keys and corresponding 
 
  - "key" - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
  - "typeclass" - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`.
- - "location" - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. 
+ - "location" - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. Note that if you use the spawner functionality in code (see below), no `location` will be set by default.
  - "home" - a valid `#dbref. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist. 
  - "destination" - a valid `#dbref`. Only used by exits.
  - "permissions" - string or list of permission strings, like `["Players", "may_use_red_door"]`
@@ -95,7 +95,7 @@ In code you access the spawner mechanism directly via the call
     new_objects = src.utils.spawner.spawn(*prototype)
 ````
 
-All arguments are prototype dictionaries. The function will return a matching list of created objects. 
+All arguments are prototype dictionaries. The function will return a matching list of created objects. Note that no `location` will be set automatically when using `src.utils.spawner.spawn()`, you have to specify `location` explicitly. 
 
 By default the spawner looks to `settings.PROTOTYPE_MODULES` to determine which parents are available to use. If you want you can instead use the `prototype_modules` keyword to give a list of modules to use instead. Finally, calling `spawn(return_prototypes=True)` will only return a dictionary of all the available prototypes from all modules (no objects will be created, this is useful for information purposes).
 
