@@ -17,6 +17,7 @@ By far the simplest and probably cheapest option. Evennia will run on your own h
 - You need a good internet connection, ideally without any upload/download limits/costs.
 - If you want to run a full game this way, your computer needs to always be on. It could be noisy, and as mentioned, the electrical bill must be considered.
 - No support or safety - if your house burns down, so will your game. Also, you are yourself responsible for doing regular backups.
+- Potentially not as easy if you don't know how open ports in your firewall or router.
 - Home IP numbers are often dynamically allocated, so for permanent online time you need to set up a DNS to always re-point to the right place (see below).
 
 ### Setting up your own machine as a server
