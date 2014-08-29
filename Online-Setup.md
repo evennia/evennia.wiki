@@ -21,12 +21,12 @@ By far the simplest and probably cheapest option. Evennia will run on your own, 
 
 ### Setting up your own machine as a server
 
-Making Evennia available from your own machine is mainly a matter of configuring eventual firewalls to let Evennia's ports through. With Evennia running, note which ports it is using (defaults are 4000 for telnet and 8000 for webclient, we assume them below). 
+Making Evennia available from your own machine is mainly a matter of configuring eventual firewalls to let Evennia's communication through. With Evennia running, note which outgoing ports it is using. Default ports are 4000 for telnet, 8000 for the website and port 8001 for the websocket-based client. Note that if the websocket port is not open, Evennia will fall back to the website port and use a less able version of the client. We assume the defaults below.
 
 1. Go to http://www.whatismyip.com/ (or similar site). They should tell you which IP address you are connecting from, e.g. `230.450.0.222`.
-1. In your web browser, go to `http://230.450.0.222:8000`, where the last `:8000` is the webclient port Evennia uses. If you see Evennia's website and can connect to the webclient - -congrats, that's it! Try to connect with a traditional MUD-client to the telnet port too, just to make sure.
+1. In your web browser, go to `http://230.450.0.222:8000`, where the last `:8000` is the webclient port Evennia uses. If you see Evennia's website and can connect to the webclient - -congrats, that's it for the website! Go to the webclient. If it says at the top that it is connecting via websockets, then the websocket port is open (if it just says that it has connected you are using the fallback client). Next try to connect with a traditional MUD-client to the telnet port.
 1. Most likely you won't see the Evennia website right away though. This is probably because you have a firewall blocking the ports we need. There could also be a hardware-router between your computer and the Internet - in that case the IP address we see "from the outside" is actually the router's IP, not that of your computer on your local network.
-- You need to let Evennia data out through your router/firewall. How you do that varies with manufacturer and software. But in principle you should look for something called "Port forwarding" or similar. You want to route port 8000/4000 from your computer to an "outgoing port" that the world can see. That latter port does *not* have to have the same number as the internal port! For example, you might want to connect port 8000 to an outgoing port 80 - this is the port HTTP requests use and web browsers automatically look for. If you use port 80 you won't have to specify the port number in the url of your browser. If you run other web servers on your machine, that could be an issue though.
+- You need to let Evennia data out through an eventual router/firewall. Here we assume your router is a separate piece of hardware, with its own IP and ports. How you configure it that varies with manufacturer and software. But in principle you should look for something called "Port forwarding" or maybe "Virtual server". You want to route Evennia's outgoing ports 4000/8000/8001 from your computer to equivalent "router outgoing ports" that the world can see. The router's outgoing ports do *not* have to have to have the same port numbers as evennia's outgoing ports! For example, you might want to connect evennia's outgoing port 8000 to an outgoing router port 80 - this is the port HTTP requests use and web browsers automatically look for. If you use port 80 you won't have to specify the port number in the url of your browser. This would collide with any other web services you are running through this router.
 - For some routers you have to reboot the router for the firewall changes to to take effect, so worth trying if you still cannot get to the Evennia website through your browser.
 1. At this point you should be able to invite people to play your game on `http://230.450.0.222:8000` or via telnet to `230.450.0.222` on port `4000`.
 
@@ -51,7 +51,7 @@ The options you probably need to look for are *shell account services* or *VPS:e
 - Shell accounts/VPS offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
 - Usually runs a Linux flavor, making it easy to install Evennia.
 - Support. You don't need to maintain the server hardware. If your house burns down, at least your game stays online. Many services guarantee a certain level of up-time and might also do regular backups for you (this varies).
-- Gives a fixed domain name, so no need to mess with IP addresses.
+- Usually offers a fixed domain name, so no need to mess with IP addresses.
 
 **Disadvantages**
 - Might be pretty expensive (more so than a web hotel)
