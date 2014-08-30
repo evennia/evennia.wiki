@@ -137,7 +137,7 @@ Sometimes you don't really need to look up a certain lock, you just want to chec
 ```python
      # inside command definition
      if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)"):
-         self.caller.msg("You must be Wizard or higher to do this!"
+         self.caller.msg("You must be Wizard or higher to do this!")
          return
 ```
 
