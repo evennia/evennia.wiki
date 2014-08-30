@@ -249,7 +249,9 @@ Evennia's command handler looks for a lock of type `cmd` to determine if a user 
     new_obj.locks.add(lockstring)
 ```
 
-This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Wizards and the creator may delete it. Everyone can pick it up.  ## A complete example of setting locks on an object
+This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Wizards and the creator may delete it. Everyone can pick it up.  
+
+## A complete example of setting locks on an object
 
 Assume we have two objects - one is ourselves (not superuser) and the other is an [Object](Objects) called `box`. 
 
