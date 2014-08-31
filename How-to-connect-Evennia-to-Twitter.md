@@ -43,7 +43,7 @@ class CmdTweet(Command):
         api.PostUpdate(self.args)
 ```
 
-If you're not sure how to add this command, please read [Adding Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial)  Be sure to substitute your API/Access keys and secrets into the appropriate places.
+If you're not sure how to add this command, please read [Adding Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).  Be sure to substitute your API/Access keys and secrets into the appropriate places.
 
 ## Tweet Away
 
