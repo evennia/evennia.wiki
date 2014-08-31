@@ -15,6 +15,12 @@ Once you do so, you will need both API and Access Tokens/Secrets
 In your dev environment, run pip install python-twitter
 
 ## The basic tweet command in a nutshell
+Ensure you add this to your imports at the top of the file you're adding the command into
+```python
+import twitter
+```
+
+Then add your command in:
 
 ```python
 class CmdTweet(Command):
@@ -43,7 +49,7 @@ class CmdTweet(Command):
         api.PostUpdate(self.args)
 ```
 
-If you're not sure how to add this command, please read [Adding Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).  Be sure to substitute your API/Access keys and secrets into the appropriate places.
+If you're not sure how to add this command to your players/characters, please read [Adding Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).  Be sure to substitute your API/Access keys and secrets into the appropriate places.
 
 ## Tweet Away
 
