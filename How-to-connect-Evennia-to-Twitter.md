@@ -3,19 +3,23 @@
 
 ## Configuring Twitter
 
-You first must first have a Twitter account. Next, log in to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/). Make sure you enable access to at least "write" tweets!
+You must first have a Twitter account. Log in to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/). Make sure you enable access to at least "write" tweets!
 
 To tweet from Evennia you will need both the "API Token" and the "API secret" strings as well as the "Access Token" and "Access Secret" strings.
 
 ## Install the twitter python module
 
-To use Twitter you must install the [Twitter](https://pypi.python.org/pypi/twitter) Python module. If you are on Linux you can probably find it as the `python-twitter` package. If you are in a virtual environment or are using `pip` globally you can also get it directly with the command `pip install python-twitter`.
+To use Twitter you must install the [Twitter](https://pypi.python.org/pypi/twitter) Python module. If you are on Linux you can probably find it as the `python-twitter` package. If you are in a virtual environment or are using `pip` globally you can also get it directly with
+
+```
+pip install python-twitter
+```
 
 ## The basic tweet command in a nutshell
 
-Since Evennia doesn't have any Twitter command out of the box you need to write your own little [Command](Commands) to use it. If you are unsure how commands work and how to add them, it can be an idea to go through the [Adding a Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).
+Since Evennia doesn't have a Twitter command out of the box you need to write your own little [Command](Commands) in order to tweet. If you are unsure about how commands work and how to add them, it can be an idea to go through the [Adding a Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).
 
-You can create this in a separate command module (in `game/gamesrc/commands`) or together with other custom commands you like.  
+You can create the command in a separate command module (in `game/gamesrc/commands`) or together with other of your custom commands, as you prefer.  
 
 This is how it can look: 
 
@@ -60,7 +64,7 @@ class CmdTweet(Command):
         api.PostUpdate(self.args)
 ```
 
-We default to limiting Tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate (changing it to `Players` if you want everyone to be able to tweet, for example). Be sure to substitute your API/Access keys and secrets into the appropriate places. 
+We default to limiting Tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate (changing it to `Players` if you want everyone to be able to tweet, for example). Be sure to substitute your own actual API/Access keys and secrets in the appropriate places. 
 Now add this command to your default command set (see the command tutorial if you are unusure how). 
 
 ## Tweet Away
