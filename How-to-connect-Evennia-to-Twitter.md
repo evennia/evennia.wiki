@@ -1,65 +1,77 @@
 [](Connecting your game to a twitter account.)
-[Twitter](http://en.wikipedia.org/wiki/twitter) is an online social networking service that enables users to send and read short 140-character messages called "tweets". Following is a short tutorial explaining how to enable a command in Evennia to Tweet to an existing Twitter account.
-
-<wiki:toc max_depth="3" />
-
+[Twitter](http://en.wikipedia.org/wiki/twitter) is an online social networking service that enables users to send and read short 140-character messages called "tweets". Following is a short tutorial explaining how to enable users to Tweet to an existing Twitter account. 
 
 ## Configuring Twitter
 
-To configure Twitter, you will need to login to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/).  Make sure you enable access to at least write tweets!
+You first must first have a Twitter account. Next, log in to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/).  Make sure you enable access to at least "write" tweets!
 
-Once you do so, you will need both API and Access Tokens/Secrets
+Once you do so, you will need both API and Access Tokens/Secrets.
 
-## Getting the Environment Ready
+## Install the twitter python module
 
-In your dev environment, run pip install python-twitter
+To use Twitter you must install the [Twitter](https://pypi.python.org/pypi/twitter) Python module. If you are on Linux you can probably find it as the `python-twitter´ package. If you are in a virtual environment or are using `pip` globally you can also get it directly with the command `pip install python-twitter`.
 
 ## The basic tweet command in a nutshell
-Ensure you add this to your imports at the top of the file you're adding the command into
+
+Since Evennia doesn't have any Twitter command out of the box you need to write your own little [Command](Commands) to use it. If you are unsure how commands work and how to add them, it can be an idea to go through the [Adding a Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).
+
+You can create this in a separate command module (in `game/gamesrc/commands`) or together with other custom commands you like.  
+
+This is how it can look: 
+
 ```python
 import twitter
-```
+from ev import Command
 
-Then add your command in:
-
-```python
 class CmdTweet(Command):
     """
-    Tweets a message under the MU* registered twitter account
+    Tweet a message
+
     Usage: 
       tweet <message>
-          
+
+    This will send a Twitter tweet to a pre-configured Twitter account.
+    A tweet has a maximum length of 140 characters. 
     """
 
     key = "tweet"
-    help_category = "mush"
+    locks = "cmd:perm(Immortals)"
+    help_category = "Comms"
 
     def func(self):
-        "This performs the actual command"
-        errmsg = "You must supply a tweet."
+        "This performs the tweet"
+ 
+        caller = self.caller
         if not self.args:
-            self.caller.msg(errmsg)      
+            caller.msg("Usage: tweet <message>")      
             return
-            
+ 
+        mlen = len(self.args)
+        if mlen > 140:
+            caller.msg("Your tweet was %i chars long (max 140)." % mlen)
+            return
+
+        # here you insert your unique Twitter information
         api = twitter.Api(consumer_key='api_key',
-                          consumer_secret='apy_secret',
+                          consumer_secret='api_secret',
                           access_token_key='access_token_key',
                           access_token_secret='access_token_secret')
-        
+        # send the tweet        
         api.PostUpdate(self.args)
 ```
 
-If you're not sure how to add this command to your players/characters, please read [Adding Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).  Be sure to substitute your API/Access keys and secrets into the appropriate places.
+We default to limiting Tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate. Be sure to substitute your API/Access keys and secrets into the appropriate places. 
+Now add this command to your default command set (see the command tutorial if you are unusure how). 
 
 ## Tweet Away
 
-Simply tweet <message> and you will find it posted onto your Twitter account
+Simply use `tweet <message>` and you will find it posted in your Twitter account.
 
 ## Next Steps
 
 This shows only a basic tweet setup, other things to do could be:
-* Limiting the number of characters
-* Adding the character name to the tweet
-* Adding locks to limit tweet access
+
+* Auto-Adding the character name to the tweet
+* Changing locks to made tweeting open to more people
 * Error checking logins/posting
 * etc.
