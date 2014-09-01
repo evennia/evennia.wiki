@@ -3,7 +3,7 @@
 
 ## Configuring Twitter
 
-You first must first have a Twitter account. Next, log in to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/).  Make sure you enable access to at least "write" tweets!
+You first must first have a Twitter account. Next, log in to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/). Make sure you enable access to at least "write" tweets!
 
 To tweet from Evennia you will need both the "API Token" and the "API secret" strings as well as the "Access Token" and "Access Secret" strings.
 
