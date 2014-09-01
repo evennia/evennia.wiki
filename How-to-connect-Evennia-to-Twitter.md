@@ -9,7 +9,7 @@ Once you do so, you will need both API and Access Tokens/Secrets.
 
 ## Install the twitter python module
 
-To use Twitter you must install the [Twitter](https://pypi.python.org/pypi/twitter) Python module. If you are on Linux you can probably find it as the `python-twitter´ package. If you are in a virtual environment or are using `pip` globally you can also get it directly with the command `pip install python-twitter`.
+To use Twitter you must install the [Twitter](https://pypi.python.org/pypi/twitter) Python module. If you are on Linux you can probably find it as the `python-twitter` package. If you are in a virtual environment or are using `pip` globally you can also get it directly with the command `pip install python-twitter`.
 
 ## The basic tweet command in a nutshell
 
