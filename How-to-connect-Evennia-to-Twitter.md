@@ -60,7 +60,7 @@ class CmdTweet(Command):
         api.PostUpdate(self.args)
 ```
 
-We default to limiting Tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate. Be sure to substitute your API/Access keys and secrets into the appropriate places. 
+We default to limiting Tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate (changing it to `Players` if you want everyone to be able to tweet, for example). Be sure to substitute your API/Access keys and secrets into the appropriate places. 
 Now add this command to your default command set (see the command tutorial if you are unusure how). 
 
 ## Tweet Away
