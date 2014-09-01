@@ -1,9 +1,9 @@
 [](Connecting your game to a twitter account.)
-[Twitter](http://en.wikipedia.org/wiki/twitter) is an online social networking service that enables users to send and read short 140-character messages called "tweets". Following is a short tutorial explaining how to enable users to Tweet to an existing Twitter account. 
+[Twitter](http://en.wikipedia.org/wiki/twitter) is an online social networking service that enables users to send and read short 140-character messages called "tweets". Following is a short tutorial explaining how to enable users to send tweets from inside Evennia.
 
 ## Configuring Twitter
 
-You must first have a Twitter account. Log in to twitter and register an App at the [Twitter Dev Site](https://apps.twitter.com/). Make sure you enable access to at least "write" tweets!
+You must first have a Twitter account. Log in and register an App at the [Twitter Dev Site](https://apps.twitter.com/). Make sure you enable access to "write" tweets!
 
 To tweet from Evennia you will need both the "API Token" and the "API secret" strings as well as the "Access Token" and "Access Secret" strings.
 
@@ -15,17 +15,24 @@ To use Twitter you must install the [Twitter](https://pypi.python.org/pypi/twitt
 pip install python-twitter
 ```
 
-## The basic tweet command in a nutshell
+## A basic tweet command
 
-Since Evennia doesn't have a Twitter command out of the box you need to write your own little [Command](Commands) in order to tweet. If you are unsure about how commands work and how to add them, it can be an idea to go through the [Adding a Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial).
+Evennia doesn't have a `tweet` command out of the box so you need to write your own little [Command](Commands) in order to tweet. If you are unsure about how commands work and how to add them, it can be an idea to go through the [Adding a Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial) before continuing.
 
-You can create the command in a separate command module (in `game/gamesrc/commands`) or together with other of your custom commands, as you prefer.  
+You can create the command in a separate command module (something like `game/gamesrc/commands/tweet.py`) or together with your other custom commands, as you prefer.  
 
 This is how it can look: 
 
 ```python
 import twitter
 from ev import Command
+
+# here you insert your unique App tokens
+# from the Twitter dev site
+TWITTER_API = twitter.Api(consumer_key='api_key',
+                          consumer_secret='api_secret',
+                          access_token_key='access_token_key',
+                          access_token_secret='access_token_secret')
 
 class CmdTweet(Command):
     """
@@ -46,30 +53,26 @@ class CmdTweet(Command):
         "This performs the tweet"
  
         caller = self.caller
-        if not self.args:
+        tweet = self.args
+
+        if not tweet:
             caller.msg("Usage: tweet <message>")      
             return
  
-        mlen = len(self.args)
-        if mlen > 140:
-            caller.msg("Your tweet was %i chars long (max 140)." % mlen)
+        tlen = len(tweet)
+        if tlen > 140:
+            caller.msg("Your tweet was %i chars long (max 140)." % tlen)
             return
 
-        # here you insert your unique Twitter information
-        api = twitter.Api(consumer_key='api_key',
-                          consumer_secret='api_secret',
-                          access_token_key='access_token_key',
-                          access_token_secret='access_token_secret')
-        # send the tweet        
-        api.PostUpdate(self.args)
+        # post the tweet        
+        TWITTER_API.PostUpdate(tweet)
+
+        caller.msg("You tweeted:\n%s" % tweet)
 ```
 
-We default to limiting Tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate (changing it to `Players` if you want everyone to be able to tweet, for example). Be sure to substitute your own actual API/Access keys and secrets in the appropriate places. 
-Now add this command to your default command set (see the command tutorial if you are unusure how). 
+Be sure to substitute your own actual API/Access keys and secrets in the appropriate places. We default to limiting tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate (changing it to `Players` if you want everyone to be able to tweet, for example). 
 
-## Tweet Away
-
-Simply use `tweet <message>` and you will find it posted in your Twitter account.
+Now add this command to your default command set (see the command tutorial if you are unusure how). From now on those with access can simply use `tweet <message>` to see the tweet posted using the preset Twitter account.
 
 ## Next Steps
 
