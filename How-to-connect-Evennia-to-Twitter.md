@@ -73,5 +73,6 @@ This shows only a basic tweet setup, other things to do could be:
 
 * Auto-Adding the character name to the tweet
 * Changing locks to made tweeting open to more people
+* Echo your tweets to an in-game channel
 * Error checking logins/posting
 * etc.
