@@ -33,12 +33,19 @@ Example (from a module with command definitions):
        This is my own command that does this and that.
     
        """
-       ...
-       help_category = "Building"
-        ...
+       # [...]
+
+       help_category = "General"    # default
+       auto_help = True             # default
+       
+       # [...]
 ```
 
-The text at the very top of the command class definition is the class' `__doc__`-string and will be shown to users looking for help. Try to use a consistent format - all default commands are using the structure shown above. You should also supply the `help_category` class property if you can; this helps to group help entries together for easier finding (if you don't supply a help_category, "General" will be assumed). 
+The text at the very top of the command class definition is the class' `__doc__`-string and will be shown to users looking for help. Try to use a consistent format - all default commands are using the structure shown above. 
+
+You should also supply the `help_category` class property if you can; this helps to group help entries together for people to more easily find them. See the `help` command in-game to see the default categories. If you don't specify the category, "General" is assumed. 
+
+If you don't want your command to be picked up by the auto-help system at all (like if you want to write its docs manually using the info in the next section or you use a [cmdset](Command Sets) that has its own help functionality) you can explicitly set `auto_help` class property to `False` in your command definition.
 
 ## Other help entries (entries stored in database)
 
