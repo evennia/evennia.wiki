@@ -59,12 +59,14 @@ A help entry consists of four parts:
 - locks - a [lock definition](Locks). This can be used to limit access to this help entry, maybe because it's staff-only or otherwise meant to be restricted. Help commands check for `access_type`s `view` and `edit`. An example of a lock string would be `view:perm(Builders)`.
 
 You can create new help entries in code by using `src.utils.create.create_help_entry()`:
+
 ```python
 from src.utils import create 
 entry = create.create_help_entry("emote", 
                   "Emoting is important because ...", 
                   category="Roleplaying", locks="view:all()")
 ```
+
 From inside the game those with the right permissions can use the `@sethelp` command to add and modify help entries. 
 
     > @sethelp/add emote = The emote command is ...
