@@ -30,8 +30,7 @@ Example (from a module with command definitions):
          test - test the command
          run  - do something else
     
-       This is my own command that does things to you when you
-       supply it with arguments. 
+       This is my own command that does this and that.
     
        """
        ...
@@ -54,10 +53,10 @@ A help entry consists of four parts:
 
 You can create new help entries in code by using `src.utils.create.create_help_entry()`:
 ```python
-    from src.utils import create 
-    entry = create.create_help_entry("emote", 
-                                     "Emoting is important because ...", 
-                                     category="Roleplaying", locks="view:all()")
+from src.utils import create 
+entry = create.create_help_entry("emote", 
+                  "Emoting is important because ...", 
+                  category="Roleplaying", locks="view:all()")
 ```
 From inside the game those with the right permissions can use the `@sethelp` command to add and modify help entries. 
 
@@ -71,4 +70,4 @@ If the category *Roleplaying* did not already exist, it is created and will appe
 
 You can, finally, define a lock for the help entry by following the category with a [lock definition](Locks): 
 
-    > @sethelp/add emote, Roleplaying, view:all() = Emoting is important because ...
+    > @sethelp/add emote, Roleplaying, view:all() = Emoting is ... 
