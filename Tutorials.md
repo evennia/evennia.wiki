@@ -38,3 +38,4 @@ These tutorials answers some often asked how-to questions and known stumbling bl
 - [Tutorial: Implementing a Combat system](Turn based Combat System)
 - [Hints: Implementing cooldowns for commands](Command Cooldown)
 - [Hints: Designing commands that take time to finish](Command Duration)
+- [Tutorial: Automatic Tweets of Game Statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
