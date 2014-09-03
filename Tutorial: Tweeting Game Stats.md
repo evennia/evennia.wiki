@@ -45,7 +45,7 @@ class TweetStats(Script):
         TweetOutput = randint(1, numberTweetOutputs)
 
         if TweetOutput == 1:
-        ##Game Chars, NPCs, Rooms, Objects taken from @stats command
+        ##Game Chars, Rooms, Objects taken from @stats command
             nobjs = ObjectDB.objects.count()
             base_char_typeclass = settings.BASE_CHARACTER_TYPECLASS
             nchars = ObjectDB.objects.filter(db_typeclass_path=base_char_typeclass).count()
@@ -53,7 +53,6 @@ class TweetStats(Script):
             nexits = ObjectDB.objects.filter(db_location__isnull=False, db_destination__isnull=False).count()
             nother = nobjs - nchars - nrooms - nexits
             tweet = "Chars: %s, Rooms: %s, Objects: %s" %(nchars, nrooms, nother)
-        ##Game Object Prototypes
         else: 
             if TweetOutput == 2: ##Number of prototypes and 3 random keys - taken from @spawn command
                 prototypes = spawner.spawn(return_prototypes=True)
