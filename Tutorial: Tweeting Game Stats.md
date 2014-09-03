@@ -7,13 +7,13 @@ The script could be expanded to cover a variety of statistics you might wish to 
 ```python
 # game/gamesrc/scripts/tweet_stats.py
 
+import twitter
 from random import randint
-from ev import Script
 from django.conf import settings
 from src.objects.models import ObjectDB
-import twitter
 from src.utils import spawner
 from ev import logger
+from ev import Script
 
 class TweetStats(Script):
     """
@@ -40,11 +40,11 @@ class TweetStats(Script):
           access_token_key='access_token_key',
           access_token_secret='access_token_secret')
         
-        numberTweetOutputs = 2
+        number_tweet_outputs = 2
 
-        TweetOutput = randint(1, numberTweetOutputs)
+        tweet_output = randint(1, number_tweet_outputs)
 
-        if TweetOutput == 1:
+        if tweet_output == 1:
         ##Game Chars, Rooms, Objects taken from @stats command
             nobjs = ObjectDB.objects.count()
             base_char_typeclass = settings.BASE_CHARACTER_TYPECLASS
@@ -54,17 +54,16 @@ class TweetStats(Script):
             nother = nobjs - nchars - nrooms - nexits
             tweet = "Chars: %s, Rooms: %s, Objects: %s" %(nchars, nrooms, nother)
         else: 
-            if TweetOutput == 2: ##Number of prototypes and 3 random keys - taken from @spawn command
+            if tweet_output == 2: ##Number of prototypes and 3 random keys - taken from @spawn command
                 prototypes = spawner.spawn(return_prototypes=True)
             
                 keys = prototypes.keys()
                 nprots = len(prototypes)
                 tweet = "Prototype Count: %s  Random Keys: " % nprots
-                i=randint(0,len(keys)-1)
-                tweet += " %s" % keys[i]
+
+                tweet += " %s" % keys[randint(0,len(keys)-1)]
                 for x in range(0,2): ##tweet 3
-                    i=randint(0,len(keys)-1)
-                    tweet += ", %s" % keys[i]
+                    tweet += ", %s" % keys[randint(0,len(keys)-1)]
         # post the tweet 
         try:
             response = api.PostUpdate(tweet)
