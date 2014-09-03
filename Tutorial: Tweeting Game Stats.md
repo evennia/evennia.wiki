@@ -1,8 +1,8 @@
 [](A tutorial on tweeting game stats automatically.)
 
-This tutorial will create a simple script that will send a tweet to your already configured twitter account Please see: [How to connect Evennia to Twitter](https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter) if you haven't already done so.
+This tutorial will create a simple script that will send a tweet to your already configured twitter account. Please see: [How to connect Evennia to Twitter](https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter) if you haven't already done so.
 
-The script could be expanded to cover a variety of statistics you might wish to tweet about regularly, from player deaths to how much currency is in the economy.
+The script could be expanded to cover a variety of statistics you might wish to tweet about regularly, from player deaths to how much currency is in the economy etc.
 
 ```python
 # game/gamesrc/scripts/tweet_stats.py
