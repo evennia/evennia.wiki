@@ -76,7 +76,7 @@ In the `at_script_creation` method, we configure the script to fire immediately 
 
 In the `at_repeat` method (which is called immediately and then at interval seconds later) we setup the Twitter API (just like in the initial configuration of twitter).  numberTweetOutputs is used to show how many different types of outputs we have (in this case 2).  We then build the tweet based on randomly choosing between these outputs.
 
-1: Shows the number of Player Characters, Rooms and Other/Objects
-2: Shows the number of prototypes currently in the game and then selects 3 random keys to show 
+1. Shows the number of Player Characters, Rooms and Other/Objects
+2. Shows the number of prototypes currently in the game and then selects 3 random keys to show 
 
 [Scripts Information](https://github.com/evennia/evennia/wiki/Scripts) will show you how to add it as a Global script, however, for testing it may be useful to start/stop it quickly from within the game.  Assuming that you create the file as `game/gamesrc/scripts/tweet_stats.py` it can be started by using the following command `@script Here = game.gamesrc.scripts.tweet_stats.TweetStats` 
