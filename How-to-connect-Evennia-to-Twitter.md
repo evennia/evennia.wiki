@@ -7,7 +7,7 @@ You must first have a Twitter account. Log in and register an App at the [Twitte
 
 To tweet from Evennia you will need both the "API Token" and the "API secret" strings as well as the "Access Token" and "Access Secret" strings.
 
-Twitter changed their requirements to require a Mobile number on the Twitter account to register new apps.  If you're unable to do this, please see [this Dev post](https://dev.twitter.com/notifications/new-apps-registration) which describes how to get around it.
+Twitter changed their requirements to require a Mobile number on the Twitter account to register new apps with write access.  If you're unable to do this, please see [this Dev post](https://dev.twitter.com/notifications/new-apps-registration) which describes how to get around it.
 
 ## Install the twitter python module
 
