@@ -217,7 +217,7 @@ Alternatively, if you already have Python and have downloaded Evennia, the packa
 
      pip install -r requirements.txt 
 
-Note that if you get an error `fatal error: Python.h: No such file or directory` it means the Python headers are not installed. Twisted requires this to build its core components. If so you need to globally install the `python-dev` package under Linux. Under Windows the Python.h is usually a part of the python install but you may instead maybe be required to set up a C compiler like the free [MinGW](http://www.mingw.org/).
+Note that if you get an error `fatal error: Python.h: No such file or directory` it means the Python headers are not installed. Twisted requires this to build its core components. If so you need to globally install the `python-dev` package under Linux. Under Windows `Python.h` is usually a part of the python install but you may instead maybe be required to set up a C compiler like the free [MinGW](http://www.mingw.org/).
 
 These newly installed packages are *only* localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. Use the `deactivate` command to turn off the virtual environment. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
 
