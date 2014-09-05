@@ -84,4 +84,5 @@ This shows only a basic tweet setup, other things to do could be:
 * Changing locks to made tweeting open to more people
 * Echo your tweets to an in-game channel
 * Error checking logins/posting
-* etc.
+
+Rather than using an explicit command you can set up a Script to send automatic tweets, for example to post updated game stats. See the [Tweeting Game Stats tutorial](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats) for help.
