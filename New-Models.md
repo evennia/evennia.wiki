@@ -90,7 +90,7 @@ To create a new row in your table, you instantiate the model and then call its `
      new_datastore.save()
 ```
 
-_Note that Typeclassed Evennia database models (Players, Scripts, Channels and Objects) cannot be instantiated like this_ but must be created via `ev.create_object()` etc in order to properly set up the Typeclass system behind the scenes. 
+(Note that Typeclassed Evennia database models - Players, Scripts, Channels and Objects - cannot be instantiated like this_ but must be created via `ev.create_object()` etc in order to properly set up the Typeclass system behind the scenes.) 
 
 When you update an existing object with some new field value, remember that you have to save the object afterwards, otherwise the database will not update:
 
