@@ -74,7 +74,7 @@ We won't describe all aspects of Django models here, for that we refer to the va
          db_text = models.TextField(null=True, blank=True)
 ```
 
-We create three fields: two character fields of limited length and one text field which has no maximum length. You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do, partly for clarity and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
+We create three fields: two character fields of limited length and one text field which has no maximum length. You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
 
 ## Creating a new model instance
 
