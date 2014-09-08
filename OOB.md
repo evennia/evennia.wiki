@@ -3,12 +3,33 @@
 
 *Out-of-band communication* (OOB) is data being sent to and fro the player's client and the server on the protocol level, often due to the request of the player's client software rather than any sort of active input by the player. 
 
+Evennia currently supports OOB communication with the following MU* clients: 
+
+- Telnet clients supporting the [MSDP](http://tintin.sourceforge.net/msdp/) telnet extension protocol.
+- Evennia's own websocket-based webclient (using straight-up JSON objects). 
+
+In both cases the client will need to be configured or, in the case of the web client, modified to handle the OOB communication you want for your game.  
+
 OOB can be used for many different things. A classic example is the client being informed by the server that a health value has dropped and can thus make sure to update a graphical health bar. The server can also send different texts via different OOB calls to allow the client to display things in different windows. The server could also tell the client to play music or display an image. Conversely the client could also request special information from the server via some other means than entering a game command (like when pressing a button). With OOB the game experience can be expanded considerably beyond the normal text terminal input. 
 
 There are two main types of OOB calls: 
 
-- Data requested by the client to which the server responds immediately. This could for example be data that should go into a window that the client just opened up.
-- Data the server sends to the client to keep it up-to-date. A common example of this is something like a graphical health bar - *whenever* the character's health status changes the server sends this data to the client so it can update the bar graphic. This sending could also be done on a timer, for example updating a weather map regularly.
+1. Data sent directly to the client by Evennia, without any earlier request. This could be data to a custom client or custom formatting information (like "send this data to the client window with the given ID"). This is the simplest case; you trigger an OOB message from the server and the client must understand it and handle it correctly. 
+1. Data requested by the client. This could for example be data that should go into a window that the client just opened up. For this to work the client must be able to send OOB commands to Evennia. Evennia must be informed how it should identify and respond to such commands. Note that this type of OOB call need not get a response immediately. Such a call might for example instruct Evennia to "watch" changes in some particular game property (like a `health` Attribute) and only reports when it changes. Whenever Evennia returns, it will usually do so via OOB messaging. 
+
+# Designing your own direct OOB call
+
+It is easy to send an OOB call from Evennia. 
+
+```python
+    obj.msg(oob=oobcmd)
+    obj.msg(oob=(oobcmd, arg1, arg2)
+    obj.msg(oob=((oobcmd1, arg1, arg2), (oobcmd2, arg1, arg2))
+```
+
+Here the `cmdname` is an OOB command with arguments. This will immediately be sent out to all sessions connected to the object (or non, if it is an un-puppeted object). Each [session](Sessions) protocol is expected to translate the instruction into a form their resepective clients understand (like MSDP or JSON). 
+
+# Client OOB support 
 
 To communicate to the client, there are a range of protocols available for MUDs, supported by different clients, such as MSDP and GMCP. They basically implements custom telnet negotiation sequences and goes into a custom Evennia Portal protocol so Evennia can understand it. 
 
