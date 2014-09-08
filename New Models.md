@@ -64,14 +64,14 @@ A Django *model* is the Python representation of a database table. It can be han
 We won't describe all aspects of Django models here, for that we refer to the vast [Django documentation](https://docs.djangoproject.com/en/1.5/topics/db/models/) on the subject. Here is a (very) brief example: 
 
 ```python
-     from django.db import models
+from django.db import models
     
-     class MyDataStore(models.Model):
-         "A simple model for storing some data"
+class MyDataStore(models.Model):
+    "A simple model for storing some data"
     
-         db_key = models.CharField(max_length=80, db_index=True)
-         db_category = models.CharField(max_length=80, null=True, blank=True)
-         db_text = models.TextField(null=True, blank=True)
+    db_key = models.CharField(max_length=80, db_index=True)
+    db_category = models.CharField(max_length=80, null=True, blank=True)
+    db_text = models.TextField(null=True, blank=True)
 ```
 
 We create three fields: two character fields of limited length and one text field which has no maximum length. You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
@@ -126,7 +126,7 @@ The outcome of that last print statement is undefined. It could randomly work bu
 
 Evennia depends heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models uses `SharedMemoryModel`, which levies something called `idmapper`. This caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
 
-Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or knows that you will create new objects all the time yet rarely access them again (like for a log system), `idmapper` should not be used. 
+Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or know that you will create new objects all the time yet rarely access them again (like for a log system), `idmapper` should not be used. 
 
 Another advantage of inheriting from `SharedMemoryModel` is that as long as you named your fields `db_*`, Evennia will automatically create field wrappers for them. This happens in the model's [Metaclass](http://en.wikibooks.org/wiki/Python_Programming/Metaclasses) so there is no speed penalty for this. The name of the wrapper will be the same name as the field, minus the `db_` prefix. So the `db_key` field will have a wrapper property named `key`. You can then do:
 
@@ -139,13 +139,13 @@ and don't have to explicitly call `save()` afterwards. If you were to manually a
 If you feel you need it, it is easy for you to make your models support `idmapper` and field-wrap functionality. You just have to have your model classes inherit from `src.utils.idmapper.models.SharedMemoryModel` instead of from the default `django.db.models.Model`:
 
 ```python
-    from src.utils.idmapper.models import SharedMemoryModel
+from src.utils.idmapper.models import SharedMemoryModel
     
-     class MyDataStore(SharedMemoryModel):
-         # the rest is the same as before ...
-         db_key = models.CharField(max_length=80, db_index=True)
-         db_category = models.CharField(max_length=80, null=True, blank=True)
-         db_text = models.TextField(null=True, blank=True)         
+class MyDataStore(SharedMemoryModel):
+    # the rest is the same as before, but db_* is important  ...
+    db_key = models.CharField(max_length=80, db_index=True)
+    db_category = models.CharField(max_length=80, null=True, blank=True)
+    db_text = models.TextField(null=True, blank=True)         
 ```
 
 ## Searching for your models
