@@ -39,7 +39,7 @@ Evennia uses [Django](https://docs.djangoproject.com), which abstracts away the 
 Here is how you add a new database table: 
 
 1. Change directory to where you want to write your new code (this is *not* where the database data will be stored, just where you define the new table). Someplace under `game/gamesrc/` is recommended.
-1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have run the steps in [Getting Started](Getting Started) first):
+1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have a working Evennia running before you do this, so make sure you have run the steps in [Getting Started](Getting Started) first):
   
         python <path to game folder>/manage.py startapp myapp
   
