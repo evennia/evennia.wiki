@@ -39,11 +39,13 @@ from game.gamesrc.objects.npc import Npc
         if utils.inherits_from(obj, Npc): #an NPC has entered
             pass
         else:
-            if utils.inherits_from(obj, Character): #A PC has entered, NPC is caught above and should not get here
+            if utils.inherits_from(obj, Character): 
+                #A PC has entered, NPC is caught above and should not get here
                 self.execute_cmd('look')
                 already_here = self.contents
                 for item in already_here:
-                    if utils.inherits_from(item, Npc): #An NPC is in the room
+                    if utils.inherits_from(item, Npc): 
+                        #An NPC is in the room
                         item.char_entered(obj)
 ```
 
@@ -57,7 +59,8 @@ You'll also see that I have added a 'look' into this code, this is because by de
 #game/gamesrc/objects/character.py
 
     def at_after_move(self, source_location):
-        "Default is to look around after a move NOTE:  This has been moved to room.at_object_receive"
+        "Default is to look around after a move 
+        NOTE:  This has been moved to room.at_object_receive"
         #self.execute_cmd('look')
         pass
 ```
