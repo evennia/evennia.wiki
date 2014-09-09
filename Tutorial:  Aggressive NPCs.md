@@ -22,7 +22,7 @@ class Npc(Character):
     """
     A NPC typeclass which extends the player class.
     """
-    def char_entered(self, character):
+    def at_char_entered(self, character):
         """
          A simple is_aggressive check. 
          Can be expanded upon later.
@@ -33,7 +33,7 @@ class Npc(Character):
             self.execute_cmd("say Greetings, %s!"% character)
 ```
 
-We will define our custom `Character` typeclass below. This new `char_entered` method we will make sure to call by the room that the NPC is in when a player enters.  You'll notice that right now, the NPC merely speaks. You can expand this part as you like and trigger all sorts of effects here (like combat code, fleeing, bartering or quest-giving) as your game design dictates.
+We will define our custom `Character` typeclass below. This new `at_char_entered` method we will make sure to call by the room that the NPC is in when a player enters.  You'll notice that right now, the NPC merely speaks. You can expand this part as you like and trigger all sorts of effects here (like combat code, fleeing, bartering or quest-giving) as your game design dictates.
 
 Now your room typeclass needs to have the following added:
 
@@ -56,14 +56,14 @@ from game.gamesrc.objects.npc import Npc
                 for item in self.contents:
                     if utils.inherits_from(item, Npc): 
                         #An NPC is in the room
-                        item.char_entered(obj)
+                        item.at_char_entered(obj)
 ```
 
-Take particular note of the inherits at the top of this section, you'll need to ensure that they correctly point to your default Character class as well as the newly created Npc.
+Take particular note of the inherits at the top of this section, you'll need to ensure that they correctly point to your default `Character` class as well as the newly created `Npc` class.
 
-What this code does, is ignore other NPCs entering, then if it is a character that has entered (and not another object that may have been dropped) it will search through all the objects in it's contents.  If it finds an NPC, it will call char_entered on the NPC which we create above.
+This room checks the typeclass of objects entering it (using `utils.inherits_from` and responds to `Character`s, ignoring other NPCs or objects.  When triggered the room will look through its contents and inform any `Npc`s inside by calling their `at_char_entered` method.
 
-You'll also see that I have added a 'look' into this code, this is because by default, the at_object_receive is carried out before the characters at_after_move which, we will now overload.  This meant that a character entering would see the NPC perform it's actions before the 'look' command.
+You'll also see that we have added a 'look' into this code, this is because by default the `at_object_receive` is carried out *before* the characters' `at_after_move` which, we will now overload.  This meant that a character entering would see the NPC perform its actions before the 'look' command. So we deactivate the look in our default `Character` class: 
 
 ```python
 #game/gamesrc/objects/character.py
