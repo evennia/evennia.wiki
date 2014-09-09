@@ -52,7 +52,7 @@ from game.gamesrc.objects.npc import Npc
             if utils.inherits_from(obj, Character): 
                 #A PC has entered, NPC is caught above
                 # cause the character to look around
-                self.execute_cmd('look')
+                obj.execute_cmd('look')
                 for item in self.contents:
                     if utils.inherits_from(item, Npc): 
                         #An NPC is in the room
