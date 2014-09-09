@@ -82,7 +82,7 @@ Now that's done, let's create an NPC and make it aggressive.
 @create/drop Orc:game.gamesrc.objects.npc.Npc
 ```
 
-Now when you enter the aggressive NPC's location, it will perform its non-aggressive action.
+When you enter the aggressive NPC's location, it will default to using its peaceful action.
 
 ```
 Orc says, "Greetings, <your name>!"
@@ -91,7 +91,7 @@ Orc says, "Greetings, <your name>!"
 Now we turn on the aggressive mode (we do it manually but it could also be triggered by some sort of AI code). 
 
 ```
-@set aggronpc/is_aggressive = True
+@set orc/is_aggressive = True
 ```
 
 Now it will perform it's aggressive action whenever a character enters.
