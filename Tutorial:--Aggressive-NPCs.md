@@ -9,7 +9,7 @@ It is assumed that you have already created custom room and character typeclasse
 To begin with, we need to create an NPC typeclass
 
 ```python
-#game/gamesrc/objects/npc
+#game/gamesrc/objects/npc.py
 
 from game.gamesrc.objects.character import Character as PlayerCharacter
 
@@ -29,7 +29,7 @@ The NPC's char_entered is called by the room that the NPC is in when a player en
 Now your room typeclass needs to have the following added:
 
 ```python
-#game/gamesrc/objects/room
+#game/gamesrc/objects/room.py
 
 from ev import utils
 from game.gamesrc.objects.character import Character
@@ -54,7 +54,7 @@ What this code does, is ignore NPCs entering, then if it is a character that has
 You'll also see that I have added a 'look' into this code, this is because by default, the at_object_receive is carried out before the characters at_after_move which, we will now overload.  This meant that a character entering would see the NPC perform it's actions before the 'look' command.
 
 ```python
-#game/gamesrc/objects/character
+#game/gamesrc/objects/character.py
 
     def at_after_move(self, source_location):
         "Default is to look around after a move NOTE:  This has been moved to room.at_object_receive"
@@ -64,6 +64,7 @@ You'll also see that I have added a 'look' into this code, this is because by de
 
 Now that's done, let's spawn an NPC and make it aggressive.
 ```
+@reload
 @create/drop aggronpc:game.gamesrc.objects.npc.Npc
 ```
 
