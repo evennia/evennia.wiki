@@ -40,7 +40,7 @@ from game.gamesrc.objects.npc import Npc
             pass
         else:
             if utils.inherits_from(obj, Character): 
-                #A PC has entered, NPC is caught above and should not get here
+                #A PC has entered, NPC is caught above
                 self.execute_cmd('look')
                 already_here = self.contents
                 for item in already_here:
