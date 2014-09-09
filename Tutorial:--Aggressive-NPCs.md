@@ -61,7 +61,7 @@ from game.gamesrc.objects.npc import Npc
 
 Take particular note of the inherits at the top of this section, you'll need to ensure that they correctly point to your default `Character` class as well as the newly created `Npc` class.
 
-This room checks the typeclass of objects entering it (using `utils.inherits_from` and responds to `Character`s, ignoring other NPCs or objects.  When triggered the room will look through its contents and inform any `Npc`s inside by calling their `at_char_entered` method.
+This room checks the typeclass of objects entering it (using `utils.inherits_from` and responds to `Characters`, ignoring other NPCs or objects.  When triggered the room will look through its contents and inform any `Npc`s inside by calling their `at_char_entered` method.
 
 You'll also see that we have added a 'look' into this code, this is because by default the `at_object_receive` is carried out *before* the characters' `at_after_move` which, we will now overload.  This meant that a character entering would see the NPC perform its actions before the 'look' command. So we deactivate the look in our default `Character` class: 
 
