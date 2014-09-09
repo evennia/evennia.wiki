@@ -1,8 +1,8 @@
 [](A tutorial on making NPC's do things (like attack) when a character enters.)
 
-This tutorial shows a few small additions that can be made to make NPC's aggressive or to do other things when a character enters the same location.
+This tutorial shows a few small additions that can be made to make NPC's aggressive or do other things when a character enters the same location.
 
-Instead of having each NPC running a script which is constantly on the lookout for a Character, it instead uses a couple of existing hooks to have the NPC informed when a Character is nearby.
+Instead of having each NPC running a script which is constantly on the lookout for a Character, it instead uses a couple of existing hooks to have the NPC informed when a Character enters.
 
 It is assumed that you have already created custom room and character typeclasses, please see [Tutorial: Basic Game](https://github.com/evennia/evennia/wiki/Tutorial%20for%20basic%20MUSH%20like%20game) if you haven't already done this.
 
@@ -49,7 +49,7 @@ from game.gamesrc.objects.npc import Npc
 
 Take particular note of the inherits at the top of this section, you'll need to ensure that they correctly point to your DefaultCharacter class as well as the newly created Npc.
 
-What this code does, is ignore NPCs entering, then if it is a character that has entered (and not another object that may have been dropped) it will search through all the objects in it's contents.  If it finds an NPC, it will call char_entered which we create above.
+What this code does, is ignore other NPCs entering, then if it is a character that has entered (and not another object that may have been dropped) it will search through all the objects in it's contents.  If it finds an NPC, it will call char_entered on the NPC which we create above.
 
 You'll also see that I have added a 'look' into this code, this is because by default, the at_object_receive is carried out before the characters at_after_move which, we will now overload.  This meant that a character entering would see the NPC perform it's actions before the 'look' command.
 
@@ -62,7 +62,7 @@ You'll also see that I have added a 'look' into this code, this is because by de
         pass
 ```
 
-Now that's done, let's spawn an NPC and make it aggressive.
+Now that's done, let's create an NPC and make it aggressive.
 ```
 @reload
 @create/drop aggronpc:game.gamesrc.objects.npc.Npc
