@@ -33,7 +33,7 @@ class Npc(Character):
             self.execute_cmd("say Greetings, %s!"% character)
 ```
 
-We will define our custom `Character` typeclass below. This new `char_entered` method we will make sure to call by the room that the NPC is in when a player enters.  You'll notice that right now, the NPC merely speaks. You can expand this part as you like and trigger all sorts of effects here (like combat code, fleeing, barter) here as befits for your game.
+We will define our custom `Character` typeclass below. This new `char_entered` method we will make sure to call by the room that the NPC is in when a player enters.  You'll notice that right now, the NPC merely speaks. You can expand this part as you like and trigger all sorts of effects here (like combat code, fleeing, bartering or quest-giving) as your game design dictates.
 
 Now your room typeclass needs to have the following added:
 
