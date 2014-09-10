@@ -64,7 +64,7 @@ TROLL_SHAMAN = {"prototype": "TROLL",
                 "key": "Troll shaman",
                 "spells": ["ice cone", "poison dart"]}
 # Boss creature
-ELITE_TROLL = {"health": randint(40-50),
+ELITE_TROLL = {"health": randint(40, 50),
                "attacks": ["fists", "charge"],
                "regeneration_speed": 2}
 # Magical boss
