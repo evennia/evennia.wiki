@@ -34,7 +34,7 @@ If you use `ipython` we can now enter for example `ev?` to read the API's help t
 Properties on `ev` are *not* modules in their own right. They are just  shortcut properties stored in the `ev.py` module. That means that you cannot use dot-notation to `import` nested module-names over `ev`. The rule of thumb is that you cannot use `import` for more than one level down. Hence you can do 
 
 ```python
-import ev
+    import ev
     print ev.default_cmds.CmdLook 
 ```
 
@@ -47,7 +47,7 @@ or import one level down
 
 but you *cannot* import two levels down
 
-```
+```python
      from ev.default_cmds import CmdLook # error!
 ```
 
