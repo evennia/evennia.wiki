@@ -75,7 +75,11 @@ SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
 TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "SHAMAN_BOSS"),
                         "key": "Grunt the bone crusher"}
 ````
-See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. With the above prototypes loaded you could then use `@spawn` to easily add troll shaman from the prototype:
+See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. 
+
+(Note how in this example `ELITE_TROLL` has no `prototype` of its own. This still makes `ELITE_TROLL` useful in order to decorate other prototypes (like we do for the shaman boss). But if you wanted to create an `ELITE_TROLL` on its own you would get a normal Object and not a Troll since `prototype` is not set to point back to a prototype where the `Troll` typeclass is defined.)
+
+With the above prototypes loaded you could then use `@spawn` to easily add troll shaman from the prototype:
 
     @spawn TROLL_SHAMAN
 
