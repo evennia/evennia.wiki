@@ -163,13 +163,14 @@ class CombatHandler(Script):
         # check if everyone has added all their actions; if so
         # it's time to resolve the turn
         if all(count > 1 for count in self.action_count.values()):
-            self.force_repeat()
+            self.force_repeat() # this triggers self.end_turn()
         return True
 
     def end_turn(self):
         """
         This resolves all actions by calling the rules module. 
-        It then resets everything and starts the next turn.
+        It then resets everything and starts the next turn. It
+        is called by at_repeat().
         """        
         resolve_combat(self, self.db.turn_actions)
 
@@ -226,7 +227,7 @@ class CmdHit(Command):
             self.caller.msg("You can only queue two actions per turn!")
 ```
 
-The other commands `CmdParry`, `CmdFeint`, "CmdDefend" and `CmdDisengage` look basically the same. We should also add a custom `help` command to list all the available combat commands and what they do. 
+The other commands `CmdParry`, `CmdFeint`, `CmdDefend` and `CmdDisengage` look basically the same. We should also add a custom `help` command to list all the available combat commands and what they do. 
 
 We just need to put them all in a cmdset. We do this at the end of the same module:
 
