@@ -8,7 +8,7 @@ With a few exceptions, caching are primarily motivated by speed and to minimize 
 
 The price for extended caching is memory consumption and added complexity. This page tries to explain the various cache strategies in place. Most users should not have to worry about them, but if you ever try to "bang the metal" with Evennia, you should know what you are seeing. 
 
-All caching schemes except Idmapper is centralized in `src/server.caches/py`. You can turn off all caches handled by that module by use of the `GAME_CACHE_TYPE` setting. 
+All caching schemes except Idmapper is centralized in `src/server/caches.py`. You can turn off all caches handled by that module by use of the `GAME_CACHE_TYPE` setting. 
 
 The default `@server` command will give a brief listing of the memory usage of most relevant caches. 
 
