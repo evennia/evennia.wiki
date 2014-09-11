@@ -111,7 +111,7 @@ class CombatHandler(Script):
 
     def at_repeat(self):
         """
-        This is called every self.interval seconds or when force_repeat 
+        This is called every self.interval seconds or when force_repeat
         is called (because everyone has entered their commands).
         """
         self.msg_all("Turn timed out. Continuing ...")
@@ -155,7 +155,7 @@ class CombatHandler(Script):
         dbref = character.id
         count = self.db.action_count[dbref]
         if 0 <= count <= 1: # only allow 2 actions            
-            self.db.turn_actions[dbref][count] = (character, action, target)      
+            self.db.turn_actions[dbref][count] = (character, action, target)
         else:        
             # report if we already used too many actions
             return False
