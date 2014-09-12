@@ -179,6 +179,13 @@ git push -u mygame
 
 This will create a new _remote branch_ named "mygame" in your online repository. Henceforth you can just use `git push` from your mygame branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at Github everyone will be able to browse and download your code (same way as you can with Evennia itself). 
 
+If you hadn't setup a public key on GitHub or aren't asked for a username/password, you will get a 403: Forbidden Access. In that case, the simplest workaround is to store your credentials in a $HOME/.netrc file:
+```
+machine github.com
+login <myusername>
+password <mypassword>
+```
+
 ## Committing fixes to Evennia
 
 Let's say you found a bug in Evennia and want to contribute with a fix. We will assume you have set up your local repository as outlined in the previous sections. We will assume you do your fixing in the "myfixes" branch (but you might as well consider having a new branch named appropriately for every feature you want to contribute). 
