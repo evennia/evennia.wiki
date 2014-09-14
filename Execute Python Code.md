@@ -81,7 +81,7 @@ Go to the `game` directory and get into a new terminal.
 
     python manage.py shell
 
-Your default Python interpreter will start up, configured to be able to work with and import all modules of your Evennia installation. From here you can explore the database and test-run individual modules as desired. Most of the time you can get by with just the [ev module](evAPI) though. 
+Your default Python interpreter will start up, configured to be able to work with and import all modules of your Evennia installation. From here you can explore the database and test-run individual modules as desired. Most of the time you can get by with just the [ev module](ev API) though. 
 
 It's recommended that you get a more fully featured Python interpreter like [iPython](http://ipython.scipy.org/moin/). If you use a virtual environment, you can just get it with `pip install ipython`. IPython allows you to better work over several lines, and also has a lot of other editing features, such as tab-completion and `__doc__`-string reading.  
 
@@ -96,7 +96,7 @@ It's recommended that you get a more fully featured Python interpreter like [iPy
 
 Things to try in IPython: 
 
-- `ev. <tab>` - where `<tab` means that you are hitting the Tab key on your keyboard. Tab completion works all over IPython and will both complete partially entered text and offer lists of possible completions. This example will list all the contents of `ev`.
+- `ev. <tab>` - where `<tab>` means that you are hitting the Tab key on your keyboard. Tab completion works all over IPython and will both complete partially entered text and offer lists of possible completions. This example will list all the contents of `ev`.
 - `ev.Objects?` - putting a question mark will show the help info (the `__doc__` string) about the object.
 - `ev.default_cmds.CmdLook??` - double question marks will show you the full source code of, in this case, the `look` command.
 
