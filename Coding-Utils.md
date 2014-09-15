@@ -22,7 +22,7 @@ If you need to search for objects in a code module you can use the functions in 
 
 `utils.search` contains properties to the relevant database search method. They are really just shortcuts to the django-database search methods, like `ObjectDB.objects.search()`. 
 
-**Note:** If you are a Django whiz, you might be tempted to use Django's database search functions directly (using `filter`, `get` etc). Just remember that such operations will return _django models_ whereas Evennia's manager methods will return their _typeclasses_. It's easy to convert between them with `dbobj.typeclass` and ´typeclass.dbobj´, but you should remember this distinction. If you stick with Evennia's search methods you will always get typeclasses back. 
+**Note:** If you are a Django whiz, you might be tempted to use Django's database search functions directly (using `filter`, `get` etc). Just remember that such operations will return _django models_ whereas Evennia's manager methods will return their _typeclasses_. It's easy to convert between them with `dbobj.typeclass` and `typeclass.dbobj`, but you should remember this distinction. If you stick with Evennia's search methods you will always get typeclasses back. 
 
 ## Create
 
