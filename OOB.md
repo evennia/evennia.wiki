@@ -14,12 +14,16 @@ OOB can be used for many different things. A classic example is the client being
 
 There are two main types of OOB calls: 
 
-1. Data sent directly to the client by Evennia, without any earlier request. This could be data to a custom client or custom formatting information (like "send this data to the client window with the given ID"). This is the simplest case; you trigger an OOB message from the server and the client must understand it and handle it correctly. 
-1. Data requested by the client. This could for example be data that should go into a window that the client just opened up. For this to work the client must be able to send OOB commands to Evennia. Evennia must be informed how it should identify and respond to such commands. Note that this type of OOB call need not get a response immediately. Such a call might for example instruct Evennia to "watch" changes in some particular game property (like a `health` Attribute) and only reports when it changes. Whenever Evennia returns, it will usually do so via OOB messaging. 
+1. Data sent directly by Evennia to the client, without any earlier request. This could be data to a custom client or custom formatting information (like "send this data to the client window with the given ID"). This is the simplest case; you trigger an OOB message from the server and the client must understand it and handle it correctly. 
+1. Data requested by the client. This could for example be data that should go into a window that the client just opened up. For this to work the client must be able to send OOB commands to Evennia. Evennia must be informed how it should identify and respond to such commands. Note that this type of OOB call need not get a response immediately. Such a call might for example instruct Evennia to "watch" changes in some particular game property (like a `health` Attribute) and only report when it changes. Whenever Evennia returns, it will usually do so via OOB messaging (but it could theoretically trigger any sort of message). 
 
-# Designing your own direct OOB call
+## Server-side OOB
 
-It is easy to send an OOB call from Evennia. 
+We will start by discussing how to configure Evennia to use OOB communication. For this section we will assume the client is aware of OOB and can handle such calls appropriately. 
+
+### Designing your own direct OOB call
+
+In the simplest case, you can send a raw OOB call directly from Evennia. This requires no special configuration and uses the normal `msg()` method together with the `oob` keyword.
 
 ```python
     obj.msg(oob=oobcmd)
@@ -29,8 +33,5 @@ It is easy to send an OOB call from Evennia.
 
 Here the `cmdname` is an OOB command with arguments. This will immediately be sent out to all sessions connected to the object (or non, if it is an un-puppeted object). Each [session](Sessions) protocol is expected to translate the instruction into a form their resepective clients understand (like MSDP or JSON). 
 
-# Client OOB support 
-
-To communicate to the client, there are a range of protocols available for MUDs, supported by different clients, such as MSDP and GMCP. They basically implements custom telnet negotiation sequences and goes into a custom Evennia Portal protocol so Evennia can understand it. 
 
 *To be continued ...*
