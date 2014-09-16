@@ -1,10 +1,8 @@
-[](Give some examples on how to edit the web interface.)
-
-<wiki:toc max_depth="3" />
+[](Gives examples on how to customize the the web interface.)
 
 Evennia uses the [Django](https://www.djangoproject.com/) web framework as the basis of both its database configuration and the website it provides. While a full understanding of Django requires reading the Django documentation, we have provided this tutorial to get you running with the basics and how they pertain to Evennia. This text details getting everything set up. The [Web-based Character view Tutorial](Web Character View Tutorial) gives a more explicit example of making a custom web page connected to your game. 
 
-Evennia's website code and configuration files are located in `src/web`. Since it's not recommended to edit files in `src/` directly, we need to devise a way to allow website customization from `game/gamesrc`. To do this:
+Evennia's website code and configuration files are located in `src/web`. Since it's not recommended to edit files in `src/` directly, we need to set things up to allow website customization from `game/gamesrc`.
 
 1. Copy the `urls.py` from `game/gamesrc/web/examples/` to `game/gamesrc/web/`.
 1. Add the following line to your `game/settings.py` file:
