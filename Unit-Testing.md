@@ -19,7 +19,7 @@ A temporary database will be instantiated to manage the tests. If everything wor
 
 Evennia's test suite makes use of Django unit test system, which in turn relies on Python's *unittest* module. 
 
-The main evennia test package is built from `src/server/tests.py`. If you see the imports of that module you will find that most tests are located in `src/tests/` (there are also some others such as in `commands/default/tests.py). In `src/tests/` are a multitude of files that test evennia subsystems. These are currently mostly empty templates; more tests will be added gradually. 
+The main evennia test package is built from `src/server/tests.py`. If you see the imports of that module you will find that most tests are located in `src/tests/` (there are also some others such as in `commands/default/tests.py`). In `src/tests/` are a multitude of files that test evennia subsystems. These are currently mostly empty templates; more tests will be added gradually. 
 
 A `unittest.TestCase` class is used to test a single aspect or component in various ways. Each test case contains one ore more *test methods* - these define the actual tests to run. You can name the test methods anything you want as long as  the name starts with "`test_`". Your `TestCase` class can also have a method `SetUp()`. This is run before each test, setting up and storing whatever preparations the test methods need. 
 
