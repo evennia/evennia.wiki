@@ -10,12 +10,11 @@ This will help you download, install and start Evennia for the first time.
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
 
-1. Get the pre-requisites (Python, Django, Twisted, South and GIT).
+1. Get the pre-requisites (Python, Django, Twisted and GIT).
 1. Start a command terminal/dos prompt and change directory to where you want to have your `evennia` folder appear.
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
 1. `cd evennia/game`
 1. `python manage.py`
-1. `python manage.py syncdb`
 1. `python manage.py migrate`
 1. `python evennia.py -i start`
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
@@ -40,8 +39,6 @@ You'll need the following packages and minimum versions in order to run Evennia:
  - Windows users might also need [pywin32](http://sourceforge.net/projects/pywin32).
 - [Django](http://www.djangoproject.com) (v1.5+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
-- [South](http://south.aeracode.org/) (v0.8.4+)
- - South is used to track and apply changes to the database's structure.
 
 To download/update Evennia:
 - [GIT](http://git-scm.com/)
@@ -76,7 +73,7 @@ See [A separate installation environment with virtualenv](https://github.com/eve
 
 Linux package managers usually handle everything for you. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
 
-     apt-get install python python-django python-twisted python-django-south git
+     apt-get install python python-django python-twisted git
 
 *Gentoo (and maybe other distros?) seems to distribute Twisted in multiple packages. Beyond the main `twisted` package you will need to get at least `twisted-conch` and `twisted-web`.* 
 
@@ -100,7 +97,7 @@ Windows users have the option of using [ActivePython](http://www.activestate.com
 
 After installing ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line. Then write: 
 
-     pypm install Django Twisted Pillow South
+     pypm install Django Twisted Pillow
 
 This installs almost everything you need in one go. You then just need to get GIT. Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/). 
 
@@ -148,15 +145,9 @@ If you would like to use something other than the default SQLite3 setup (which w
 
 Next, enter the following command in a terminal or shell to create the database file (in the case of SQLite3) and populate the database with the tables Evennia needs:
 
-     python manage.py syncdb
-
-You will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
-
-Finally you migrate the database to the current revision (this is using the `South` migration system):
-
      python manage.py migrate
 
-The migration can take a while and will output even more text. Warnings shown are usually benign and can be ignored. If there is an actual error (so the migration stops prematurely), first and foremost check your installed version of `South` (`django-south`) as well as `Django`.
+You will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
 
 When we make changes to the database schema in the future you just need to re-run the `manage.py migrate` command to have your existing database updated for you. We announce schema updates on the [mailing list](https://groups.google.com/forum/#!forum/evennia). The mailing list is also viewable from the evennia homepage.
 
