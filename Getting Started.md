@@ -32,12 +32,12 @@ If you run into problems, or have success running Evennia on another platform, p
 
 You'll need the following packages and minimum versions in order to run Evennia:
 
-- [Python](http://www.python.org) (v2.6+, not supporting v3.x).
+- [Python](http://www.python.org) (v2.7+, not supporting v3.x).
  - Windows users are recommended to use [ActivePython](http://www.activestate.com/activepython/downloads) instead (but that may have issues with outdated packages, see notes under Windows installation).
-- [Twisted](http://twistedmatrix.com) (v11.0+)
+- [Twisted](http://twistedmatrix.com) (v12.0+)
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
  - Windows users might also need [pywin32](http://sourceforge.net/projects/pywin32).
-- [Django](http://www.djangoproject.com) (v1.5+, be warned that latest dev version is usually untested with Evennia)
+- [Django](http://www.djangoproject.com) (v1.7+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 To download/update Evennia:
