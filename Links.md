@@ -33,6 +33,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
 - [Imaginary Realities](http://journal.imaginary-realities.com/) is a recently restarted e-magazine on game and MUD design. It was very influential back during its first run 1998-2001 (an archive of older issues (still relevant!) can be found [here](http://disinterest.org/resource/imaginary-realities/)).
 - [Mud-dev wiki](http://mud-dev.wikidot.com/) is a slowly growing resource on MUD creation
+- [Mud Client/Server Interaction](http://cryosphere.net/mud-protocol.html) is a page on classic MUD telnet protocols.
 - [Mud Tech's fun/cool but ...](http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/) Greg Taylor gives good advice on mud design.
 - [Nick Gammon's hints thread](http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959) holds a very useful list of things to think about when starting your new MUD.
 - [Lost Garden](http://www.lostgarden.com/) is a game development blog with long and interesting articles (not MUD-specific)
