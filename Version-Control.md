@@ -203,10 +203,12 @@ git merge master
 Now you fix and test things in your "myfixes" branch, committing as you go:
 
 ```
-git commit --all -m "This fixes issue #124."
+git commit --all -m "Fixed a strange bug with the look command. Resolves #123."
 ```
 
-Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
+Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to issue number 123, write `#123`, it will turn to a link on github. If you include the text "Resolves #123", that issue will be auto-closed if your commit gets merged into main Evennia. Also please put commands starting with `@` within backticks \`, for example \`@examine\`. The reason for this is because github uses `@username` to refer to github users, so if you forget the ticks, any user happening to be named `examine` will get a notification. 
+
+If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
 
 ```
 git push -u myfixes
