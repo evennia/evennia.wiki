@@ -24,7 +24,7 @@ This concerns development of the Evennia web presence.
 1. [#533](https://github.com/evennia/evennia/issues/533) Make a more convenient Player/Character creation web interface 
 1. Expand the web client with a customizable UI
 
-## `contrib/` cleanup
+## `contrib/` cleanup milestone
 
  * **Add unittests to all contribs** - this is maybe even more important than doing it for core, since contribs are not used regularly and may thus drift out of sync with core development. 
  *  [#588](https://github.com/evennia/evennia/issues/588) **Rework the Tutorial world** into using the latest Evennia features. While a contrib, the TutorialWorld is recommended from the default Limbo desc and is something new users will commonly try out first. Keeping it in good working condition and in sync with modern Evennia is important.
