@@ -8,7 +8,7 @@ Listed here are large features planned to supplement Evennia's core functionalit
 
 This concerns development towards an Evennia Pypi package, to allow for (eventually) `pip install evennia`.
 
- 1. #529 **Refactor Attribute/Tag handlers** - this is an internal structure change that leads to more logical code.  
+ 1. [#529](#529) **Refactor Attribute/Tag handlers** - this is an internal structure change that leads to more logical code.  
  1. #208 **Add GMCP** - OOB protocol, to supplement the already supported MSDP.
  1. #207 **Add MXP/inline text format** - telnet text decoration protocol. Note that there is also a suggestion for a more extensive dynamic text formatting protocol (see #502); it may be that MXP could in principle support this as well but it would need to be examined just how "modern" MXP actually is for a Python implementation not limited to telnet. 
  1. #206 **Add MSP** - backwards support for music/sounds. This should normally be handled by GMCP/MSDP but MSP is a common backwards compatible backup. 
