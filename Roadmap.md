@@ -13,8 +13,8 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. [#207](https://github.com/evennia/evennia/issues/207) **Add MXP/inline text format** - telnet text decoration protocol. Note that there is also a suggestion for a more extensive dynamic text formatting protocol (see #502); it may be that MXP could in principle support this as well but it would need to be examined just how "modern" MXP actually is for a Python implementation not limited to telnet. 
  1. [#206](https://github.com/evennia/evennia/issues/206) **Add MSP** - backwards support for music/sounds. This should normally be handled by GMCP/MSDP but MSP is a common backwards compatible backup. 
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for *at least* the main packages in `src/`
- 1 Move to a dev/stable release cycle, using two GIT branches. Versioning scheme is not determined at this point. 
- 1 A Pypi release package for "stable" releases. 
+ 1. Move to a dev/stable release cycle, using two GIT branches. Versioning scheme is not determined at this point. 
+ 1. A Pypi release package for "stable" releases. 
 
 ## Web expansion milestone
 
