@@ -65,7 +65,7 @@ Virtualenv is a command line program:
     virtualenv mudenv
     source mudenv/bin/activate # linux/mac 
     <path_to_this_place>mudenv\Scripts\activate.bat  # Windows
-    pip install django twisted south pillow
+    pip install django twisted pillow
 ```
 See [A separate installation environment with virtualenv](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) for more detailed instructions.
 
@@ -202,7 +202,7 @@ You should usually see `(mudenv)` appear next to your command prompt. Things wil
 
 Next we get all the requirements with *pip*, which is included with virtualenv (as long as the virtual environment is active you don't even need to go to the `mudenv` folder for this):
 
-    pip install django twisted south pillow
+    pip install django twisted pillow
 
 Alternatively, if you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install all dependencies to the required versions. This is useful for automated build systems:
 
