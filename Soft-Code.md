@@ -86,7 +86,7 @@ def switch_set(self, target, files, rhs, isadmin):
                        "and spaces in info names." % info)            
         elif self.files.get(inf, {}).get("approved", None):
             caller.msg("ERROR: File '%s' could not be set: "
-                            "file is approved." % info)
+                       "file is approved." % info)
         else:
             self.files[inf] = {"contents":rhs, 
                                "setby":caller,
