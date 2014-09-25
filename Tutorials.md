@@ -28,12 +28,12 @@ Other basic tutorials:
 
 These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who know to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
 
-- [Different message when trying a non-existent exit](Default Exit Errors)
 - [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
 - [Tutorial: Build a web page displaying a game character](Web Character View Tutorial)
+- [Hints: Different message when trying a non-existent exit](Default Exit Errors)
 - [Hints: Implementing a game rule system](Implementing a game rule system)
 - [Tutorial: Implementing a Combat system](Turn based Combat System)
 - [Hints: Implementing cooldowns for commands](Command Cooldown)
