@@ -67,7 +67,7 @@ To further illustrate the lack of readability for building larger systems in sof
     %q<target>=announce(INFO)%B%n set your %q<filename> Info File!}
 ```
 
-(Note that the softcode is actually all one line, it was split to be viewable on this wiki). Below is the rough Evennia equivalent functionality as an Evennia command method, written by the same softcode author after a week of learning Evennia: 
+(Note that the softcode is actually all one line, it was split to be viewable on this wiki). Below is the rough Evennia equivalent functionality as an Evennia command method, originally written by the same softcode author after a week of learning Evennia: 
 
 ```python
 def switch_set(self, target, files, rhs, isadmin):
