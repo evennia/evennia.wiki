@@ -96,8 +96,8 @@ def switch_set(self, target, files, rhs, isadmin):
                 caller.msg("Info File '%s' set!" % info)
             else:
                 caller.msg("Info File '%s' set!" % info)                
-                target.msg("%s set your %s info "
-                           "file!" % (caller.key, info) 
+                target.msg("%s set your %s info file!" % \
+                                         (caller.key, info) 
             target.db.infofiles = dict(self.files)
 ```
 
