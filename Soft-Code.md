@@ -71,32 +71,33 @@ To further illustrate the lack of readability for building larger systems in sof
 
 ```python
 def switch_set(self, target, files, rhs, isadmin):
-    if self.caller is not target and not isadmin:
-        self.caller.msg("ERROR: You may not set that person's files.")
+    caller = self.caller
+    if caller is not target and not isadmin:
+        caller.msg("ERROR: You may not set that person's files.")
         return
     if not self.rhs:
-        self.caller.msg("ERROR: No info file contents entered to set.")
+        caller.msg("ERROR: No info file contents entered to set.")
         return
     for info in files:
-        infol = info.lower().strip()
-        if not re.match('^[\w-]+$', infol):
-            self.caller.msg("ERROR: File '%s' could not be set: " 
-                            "may only use alphanumeric characters, " 
-                            "-, and spaces in info names." % info)            
-        elif self.files.get(infol, {}).get("approved", None):
-            self.caller.msg("ERROR: File '%s' could not be set: "
+        inf = info.lower().strip()
+        if not re.match('^[\w-]+$', inf):
+            caller.msg("ERROR: File '%s' could not be set: " 
+                       "may only use alphanumeric characters, -," 
+                       "and spaces in info names." % info)            
+        elif self.files.get(inf, {}).get("approved", None):
+            caller.msg("ERROR: File '%s' could not be set: "
                             "file is approved." % info)
         else:
-            self.files[info] = {"contents":rhs, 
-                                "setby":self.caller,
-                                "seton":"timestamp", 
-                                "displayname":info}
-            if target is self.caller:
-                self.caller.msg("Info File '%s' set!" % info)
+            self.files[inf] = {"contents":rhs, 
+                               "setby":caller,
+                               "seton":"timestamp", 
+                               "displayname":info}
+            if target is caller:
+                caller.msg("Info File '%s' set!" % info)
             else:
-                self.caller.msg("Info File '%s' set!" % info)                
-                target.caller.msg("%s set your %s info "
-                                  "file!" % (self.caller.key, info) 
+                caller.msg("Info File '%s' set!" % info)                
+                target.msg("%s set your %s info "
+                           "file!" % (caller.key, info) 
             target.db.infofiles = dict(self.files)
 ```
 
