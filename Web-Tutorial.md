@@ -19,7 +19,7 @@ Django is a web framework. It gives you a set of development tools for building 
 
 Django projects are split up into *apps* and these apps all contribute to one project. For instance, you might have an app for conducting polls, or an app for showing news posts or, like us, one for creating a web client.
 
-Each of these applications has a `urls.py` file, which specifies what [URL](http://en.wikipedia.org/wiki/Uniform_resource_locator)s are used by the app, a `views.py` file for the code that the URLs activate, a `templates` directory for displaying the results of that code in [HTML](http://en.wikipedia.org/wiki/Html) for the user, and a `static` folder that holds assets like [CSS](http://en.wikipedia.org/wiki/CSS), [Javascript](http://en.wikipedia.org/wiki/Javascript), and Image files. Django applications may also have a `models.py` file for storing information in the database. We will not change any models here, take a look at the [New Models](https://github.com/evennia/evennia/wiki/New%20Models) page (as well as the [Django docs](https://docs.djangoproject.com/en/1.6/topics/db/models/) on models) if you are interested. 
+Each of these applications has a `urls.py` file, which specifies what [URL](http://en.wikipedia.org/wiki/Uniform_resource_locator)s are used by the app, a `views.py` file for the code that the URLs activate, a `templates` directory for displaying the results of that code in [HTML](http://en.wikipedia.org/wiki/Html) for the user, and a `static` folder that holds assets like [CSS](http://en.wikipedia.org/wiki/CSS), [Javascript](http://en.wikipedia.org/wiki/Javascript), and Image files. Django applications may also have a `models.py` file for storing information in the database. We will not change any models here, take a look at the [New Models](https://github.com/evennia/evennia/wiki/New%20Models) page (as well as the [Django docs](https://docs.djangoproject.com/en/1.7/topics/db/models/) on models) if you are interested. 
 
 ## Changing the logo on the front page
 
@@ -65,4 +65,4 @@ Note that it is usually easier to just copy the original template over and edit 
 
 ## Further reading
 
-For further hints on working with the web presence, you could now continue to the [Web-based Character view Tutorial](Web Character View Tutorial) where you learn to make a web page that displays in-game character stats. You can also look at [Django's own tutorial](https://docs.djangoproject.com/en/1.6/intro/tutorial01/) to get more insight in how Django works and what possibilities exist.
+For further hints on working with the web presence, you could now continue to the [Web-based Character view Tutorial](Web Character View Tutorial) where you learn to make a web page that displays in-game character stats. You can also look at [Django's own tutorial](https://docs.djangoproject.com/en/1.7/intro/tutorial01/) to get more insight in how Django works and what possibilities exist.
