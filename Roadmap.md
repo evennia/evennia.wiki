@@ -8,7 +8,7 @@ Listed here are large features planned to supplement Evennia's core functionalit
 
 This concerns development of the Evennia web presence. 
  
-1. [#553](https://github.com/evennia/evennia/issues/553) Resolve web customization issues
+1. ~~[#553](https://github.com/evennia/evennia/issues/553) Resolve web customization issues~~
 1. [#533](https://github.com/evennia/evennia/issues/533) Make a more convenient Player/Character creation web interface 
 1. Expand the web client with a customizable UI
 
