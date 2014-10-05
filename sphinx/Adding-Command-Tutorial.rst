@@ -44,12 +44,12 @@ Creating a custom command
 
    .. code:: python
 
-           # file game/gamesrc/commands/command.py
-           #[...]
-           from ev import default_cmds
-           class CmdEcho(default_cmds.MuxCommand):
-               """
-               Simple command example
+               # file game/gamesrc/commands/command.py
+               #[...]
+               from ev import default_cmds
+               class CmdEcho(default_cmds.MuxCommand):
+                   """
+                   Simple command example
 
                Usage: 
                  echo <text>
@@ -84,11 +84,11 @@ Character command set we already prepared.
 
    .. code:: python
 
-           # file gamesrc/commands/cmdset.py
-           #[...]
-           from game.gamesrc.commands.command import CmdEcho
-           #[...]
-           class CharacterCmdSet(default_cmds.CharacterCmdSet):
+               # file gamesrc/commands/cmdset.py
+               #[...]
+               from game.gamesrc.commands.command import CmdEcho
+               #[...]
+               class CharacterCmdSet(default_cmds.CharacterCmdSet):
 
                key = DefaultCharacter
 

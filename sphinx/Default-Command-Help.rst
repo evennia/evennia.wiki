@@ -90,14 +90,14 @@ A-Z
 -  `drop`_ - drop something
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - get help when in unconnected-in state
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
-   - view help or a list of topics
+-  `help`_ - view help or a list of topics
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
+   - get help when in unconnected-in state
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look at location or object
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
-   - look while out-of-character
+-  `look`_ - look while out-of-character
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
+   - look at location or object
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -558,13 +558,13 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Creates one or more new objects. If typeclass is given, the object
         is created as a child of this typeclass. The typeclass script is
-        assumed to be located under game/gamesrc/types and any further
+        assumed to be located under game/gamesrc/objects and any further
         directory structure is given in Python notation. So if you have a
-        correct typeclass object defined in
-        game/gamesrc/types/examples/red_button.py, you could create a new
+        correct typeclass 'RedButton' defined in
+        game/gamesrc/objects/examples/red_button.py, you could create a new
         object of this type like this:
 
-           @create button;red : examples.red_button.RedButton
+           @create/drop button;red : examples.red_button.RedButton
 
 `open source (building.py)`_
 
@@ -710,11 +710,12 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           room - only look for rooms (location=None)
           exit - only look for exits (destination!=None)
           char - only look for characters (BASE_CHARACTER_TYPECLASS)
+          exact- only exact matches are returned.
 
-        Searches the database for an object of a particular name or dbref.
+        Searches the database for an object of a particular name or exact #dbref.
         Use *playername to search for a player. The switches allows for
         limiting object matches to certain game entities. Dbrefmin and dbrefmax
-        limits matches to within the given dbrefs, or above/below if only
+        limits matches to within the given dbrefs range, or above/below if only
         one is given.
 
 `open source (building.py)`_
@@ -975,7 +976,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 @spawn (CmdSpawn)
 ^^^^^^^^^^^^^^^^^
 
-Belongs to the `cmdset`_ (``_).
+Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@spawn`_"
 -  aliases = [‘spawn’]
@@ -1295,7 +1296,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@ccreate`_"
 -  aliases = [‘channelcreate’]
--  `locks`_ = “cmd:not pperm(channel\_banned)”
+-  `locks`_ = “cmd:not pperm(channel\_banned) and pperm(Players)”
 -  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -1362,7 +1363,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@cemit`_"
 -  aliases = ['@cmsg'\ ]
--  `locks`_ = “cmd: not pperm(channel\_banned)”
+-  `locks`_ = “cmd: not pperm(channel\_banned) and pperm(Players)”
 -  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -1473,12 +1474,13 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
         Usage:
           @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
           @irc2chan/list
-          @irc2chan/delete botname|dbid
+          @irc2chan/delete botname|#dbid
 
         Switches:
-          /disconnect - this will delete the bot and remove the irc connection
+          /delete     - this will delete the bot and remove the irc connection
                         to the channel.
-          /remove     -                                 "
+          /remove     -        "
+          /disconnect -        "
           /list       - show all irc<->evennia mappings
 
         Example:
@@ -1979,7 +1981,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@charcreate`_"
 -  aliases = []
--  `locks`_ = “cmd:all()”
+-  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -2095,7 +2097,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@ooc`_"
 -  aliases = ['@unpuppet'\ ]
--  `locks`_ = “cmd:all()”
+-  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -2119,7 +2121,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@password`_"
 -  aliases = []
--  `locks`_ = “cmd:all()”
+-  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -2141,7 +2143,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@quell`_"
 -  aliases = ['@unquell'\ ]
--  `locks`_ = “cmd:all()”
+-  `locks`_ = “cmd:pperm(Players)”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -2766,10 +2768,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose
@@ -2814,7 +2816,6 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@open: mailto:"@open
 .. _"@script: mailto:"@script
 .. _"@set: mailto:"@set
-.. _: https://github.com/evennia/evennia/tree/master/src/commands/default/
 .. _"@spawn: mailto:"@spawn
 .. _"@tag: mailto:"@tag
 .. _"@tel: mailto:"@tel
@@ -2822,6 +2823,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@typeclass: mailto:"@typeclass
 .. _"@unlink: mailto:"@unlink
 .. _"@wipe: mailto:"@wipe
+.. _: https://github.com/evennia/evennia/tree/master/src/commands/default/
 .. _"@cboot: mailto:"@cboot
 .. _open source (comms.py): https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py
 .. _"@ccreate: mailto:"@ccreate
