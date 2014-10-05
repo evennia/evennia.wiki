@@ -86,12 +86,12 @@ commands work can be found in the documentation for [Commands](Commands).
 - [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop something
 - [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - pick up something
 - [give](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive) - give away something to someone
-- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - get help when in unconnected-in state
 - [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - view help or a list of topics
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - get help when in unconnected-in state
 - [home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome) - move to your character's home location
 - [inventory](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory) - view inventory
-- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look at location or object
 - [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook) - look while out-of-character
+- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look at location or object
 - [nick](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick) - define a personal alias/nick
 - [page](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage) - send a private message to another player
 - [pose](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose) - strike a pose
@@ -531,13 +531,13 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 
     Creates one or more new objects. If typeclass is given, the object
     is created as a child of this typeclass. The typeclass script is
-    assumed to be located under game/gamesrc/types and any further
+    assumed to be located under game/gamesrc/objects and any further
     directory structure is given in Python notation. So if you have a
-    correct typeclass object defined in
-    game/gamesrc/types/examples/red_button.py, you could create a new
+    correct typeclass 'RedButton' defined in
+    game/gamesrc/objects/examples/red_button.py, you could create a new
     object of this type like this:
 
-       @create button;red : examples.red_button.RedButton
+       @create/drop button;red : examples.red_button.RedButton
 ```
 [open source (building.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/building.py)
 
@@ -678,11 +678,12 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
       room - only look for rooms (location=None)
       exit - only look for exits (destination!=None)
       char - only look for characters (BASE_CHARACTER_TYPECLASS)
+      exact- only exact matches are returned.
 
-    Searches the database for an object of a particular name or dbref.
+    Searches the database for an object of a particular name or exact #dbref.
     Use *playername to search for a player. The switches allows for
     limiting object matches to certain game entities. Dbrefmin and dbrefmax
-    limits matches to within the given dbrefs, or above/below if only
+    limits matches to within the given dbrefs range, or above/below if only
     one is given.
 ```
 [open source (building.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/building.py)
@@ -934,7 +935,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 
 #### @spawn (CmdSpawn)
 
-Belongs to the [cmdset](Command Sets) <Unknown> ([<Unknown>](https://github.com/evennia/evennia/tree/master/src/commands/default/)).
+Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py)).
 
 
 - key = "@spawn"
@@ -1244,7 +1245,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 - key = "@ccreate"
 - aliases = ['channelcreate']
-- [locks](Locks) = "cmd:not pperm(channel_banned)"
+- [locks](Locks) = "cmd:not pperm(channel_banned) and pperm(Players)"
 - [help_category](Help System) = "Comms"
 - `__doc__` string ([auto-help](Help System)):
 
@@ -1308,7 +1309,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 - key = "@cemit"
 - aliases = ['@cmsg']
-- [locks](Locks) = "cmd: not pperm(channel_banned)"
+- [locks](Locks) = "cmd: not pperm(channel_banned) and pperm(Players)"
 - [help_category](Help System) = "Comms"
 - `__doc__` string ([auto-help](Help System)):
 
@@ -1413,12 +1414,13 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     Usage:
       @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
       @irc2chan/list
-      @irc2chan/delete botname|dbid
+      @irc2chan/delete botname|#dbid
 
     Switches:
-      /disconnect - this will delete the bot and remove the irc connection
+      /delete     - this will delete the bot and remove the irc connection
                     to the channel.
-      /remove     -                                 "
+      /remove     -        "
+      /disconnect -        "
       /list       - show all irc<->evennia mappings
 
     Example:
@@ -1896,7 +1898,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 - key = "@charcreate"
 - aliases = []
-- [locks](Locks) = "cmd:all()"
+- [locks](Locks) = "cmd:pperm(Players)"
 - [help_category](Help System) = "General"
 - `__doc__` string ([auto-help](Help System)):
 
@@ -2008,7 +2010,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 - key = "@ooc"
 - aliases = ['@unpuppet']
-- [locks](Locks) = "cmd:all()"
+- [locks](Locks) = "cmd:pperm(Players)"
 - [help_category](Help System) = "General"
 - `__doc__` string ([auto-help](Help System)):
 
@@ -2031,7 +2033,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 - key = "@password"
 - aliases = []
-- [locks](Locks) = "cmd:all()"
+- [locks](Locks) = "cmd:pperm(Players)"
 - [help_category](Help System) = "General"
 - `__doc__` string ([auto-help](Help System)):
 
@@ -2052,7 +2054,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 - key = "@quell"
 - aliases = ['@unquell']
-- [locks](Locks) = "cmd:all()"
+- [locks](Locks) = "cmd:pperm(Players)"
 - [help_category](Help System) = "General"
 - `__doc__` string ([auto-help](Help System)):
 
