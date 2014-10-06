@@ -23,7 +23,7 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
 
  1. [#529](https://github.com/evennia/evennia/issues/529) **Refactor Attribute/Tag handlers** - this is an internal structure change that leads to more logical code.  
  1. [#208](https://github.com/evennia/evennia/issues/208) **Add GMCP** - OOB protocol, to supplement the already supported MSDP.
- 1. ~~[#207](https://github.com/evennia/evennia/issues/207) **Add MXP/inline text format**~~ - telnet text decoration protocol. Note that there is also a suggestion for a more extensive dynamic text formatting protocol (see #502); it may be that MXP could in principle support this as well but it would need to be examined just how "modern" MXP actually is for a Python implementation not limited to telnet. 
+ 1. ~~[#207](https://github.com/evennia/evennia/issues/207) **Add MXP/inline text format**~~ - telnet text decoration protocol. Note that there is also a suggestion for a more extensive dynamic text formatting protocol (see [#502](https://github.com/evennia/evennia/issues/502)); it may be that MXP could in principle support this as well but it would need to be examined just how "modern" MXP actually is for a Python implementation not limited to telnet. 
  1. [#206](https://github.com/evennia/evennia/issues/206) **Add MSP** - backwards support for music/sounds. This should normally be handled by GMCP/MSDP but MSP is a common backwards compatible backup. 
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for *at least* the main packages in `src/`
  1. **Move to a dev/stable release cycle**, using two GIT branches. Versioning scheme is not determined at this point. 
