@@ -29,11 +29,11 @@ In the simplest case, you can send a raw OOB call directly from Evennia. This re
 
 ```python
     obj.msg(oob=oobcmd)
-    obj.msg(oob=(oobcmd, arg1, arg2)
-    obj.msg(oob=((oobcmd1, arg1, arg2), (oobcmd2, arg1, arg2))
+    obj.msg(oob=(oobcmd, (arg1,))
+    obj.msg(oob=((oobcmd1, (arg1, arg2), oobcmd2, (arg1, arg2)))
 ```
 
-Here the `cmdname` is an OOB command with arguments. This will immediately be sent out to all sessions connected to the object (or none, if it is an un-puppeted object). Which `cmdnames` and arguments are supported depends on the OOB sc
+Here the `cmdname` is an OOB command with arguments. This will immediately be sent out to all sessions connected to the object (or none, if it is an un-puppeted object). Which `cmdnames` and arguments are supported depends on which oob functions have been defined.
 
 
 *To be continued ...*
