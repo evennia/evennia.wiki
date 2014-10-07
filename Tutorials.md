@@ -21,6 +21,7 @@ Other basic tutorials:
 - [Tutorial: Adding new Object typeclasses and defaults](Adding Object Typeclass Tutorial) - reiterates the First Steps tutorial with alternate examples. 
 - [Tutorial: Website customization](Web Tutorial) - learn how to start customizing your game's web presence. 
 - [The Tutorial World](Tutorial World Introduction) is a full (if small) solo-adventure game that comes with the Evennia distribution.
+- [The Version Control tutorial](Version Control) describes how to use GIT and how to organize your code both for your own game and for contributing to Evennia.  
 - See also the `contrib/` folder and the `example/` subdirectories inside the various folders of `game/gamesrc/`.
 
 
