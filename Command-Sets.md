@@ -24,7 +24,7 @@ The currently valid command sets are collected from the following sources:
 - The active cmdset on the Character object
 - The cmdsets of objects carried by the Character
 - The cmdset of the current location
-- The cmdset(s) of objects in the current location (this includes exits). Note that which command sets are available is determined by the `call` [lock](Locks). Character objects defaults to `call:false()` so that their command sets can only be accessed by themselves, not by other objects around them. Other common combinations are `call:inside()` (e.g. for vehicles) or `call:holds()`.
+- The cmdset(s) of objects in the current location (this includes exits). Note that an object does not need to share its commands with its surroundings. This is controlled by its `call` [lock](Locks). For example, [Character objects](Objects) defaults to `call:false()` so that their command sets can only be accessed by themselves, not by other objects around them. Another example might be `call:inside()` to only make their commands available to objects inside them, or `cmd:holds()` to make their commands available only if they are held.
 - The cmdset defined on the [Player](Players) object controlling the character
 (we use the "Character" object as an example above, but since Characters are just normal Objects, this lookup is true for any object. An NPC or a Flower pot have commands made available to them in the same way). 
 - The [channel](Communications) commandset if any channels are available
