@@ -211,7 +211,7 @@ Make sure to always make clear and descriptive commit messages so it's easy to s
 If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
 
 ```
-git push -u myfixes
+git push --set-upstream origin myfixes
 ```
 
 This only needs to be done once. If you already created the remote branch earlier, just stand in your "myfixes" branch and do `git push`.
