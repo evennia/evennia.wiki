@@ -174,10 +174,10 @@ Use `git log` to see what has changed. You may need to restart the server or run
 Up to this point your `mygame` and `myfixes` branches only exist on your local computer. No one else can see them. If you want a copy of those branches to also appear in your online fork on github, make sure to have checked out your "mygame" branch and then run the following:
 
 ```
-git push -u mygame
+git push -u origin mygame
 ```
 
-This will create a new _remote branch_ named "mygame" in your online repository. Henceforth you can just use `git push` from your mygame branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at Github everyone will be able to browse and download your code (same way as you can with Evennia itself). 
+This will create a new _remote branch_ named "mygame" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your mygame branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at Github everyone will be able to browse and download your code (same way as you can with Evennia itself). 
 
 *Note: If you hadn't setup a public key on GitHub or aren't asked for a username/password, you might get an error `403: Forbidden Access` at this stage. In that case, some users have reported that the workaround is to create a file `.netrc` under your home directory and add your credentials there:*
 
@@ -211,7 +211,7 @@ Make sure to always make clear and descriptive commit messages so it's easy to s
 If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
 
 ```
-git push --set-upstream origin myfixes
+git push -u origin myfixes
 ```
 
 This only needs to be done once. If you already created the remote branch earlier, just stand in your "myfixes" branch and do `git push`.
