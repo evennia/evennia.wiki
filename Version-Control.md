@@ -286,3 +286,5 @@ git config --global alias.diff 'diff --word-diff'
 # - search (grep) codebase for a search criterion
 git config --global alias.grep 'grep -Ii'
 ```
+
+To get a further feel for GIT there is also [a good youtube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit long but it will help you understand the underlying ideas behind GIT (which in turn makes it a lot more intuitive to use).  
