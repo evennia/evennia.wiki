@@ -128,8 +128,9 @@ A lock function must always accept at least two arguments - the *accessing objec
 - `attr_gt(attrname, value)` - checks so accessing_object has a value larger (`>`) than the given value.
 - `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for `>=`, `<`, `<=` and `!=`.
 - `holds(objid)` - checks so the accessing objects contains an object of given name or dbref.
+- `inside()` - checks so the accessing object is inside the accessed object (the inverse of `holds()`).
 - `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of *Players*, not on Characters.
-
+- `serversetting(settingname, value)` - Only returns True if Evennia has a given setting or a setting set to a given value. 
 ## Checking simple strings
 
 Sometimes you don't really need to look up a certain lock, you just want to check a lockstring. A common use is inside Commands, in order to check if a user has a certain permission. The lockhandler has a method `check_lockstring(accessing_obj, lockstring, bypass_superuser=False)` that allows this.
