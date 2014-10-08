@@ -223,3 +223,66 @@ You next need to tell the Evennia developers that they should merge your brillia
 Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
 GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
+
+## GIT tips and tricks
+
+Some of the GIT commands can feel a little long and clunky if you need to do them often. Luckily you can create aliases for those. Here are some useful commands to run:
+
+
+```
+# git st - view brief status info
+git config --global alias.st 'status -s'
+```
+
+```
+# git cl - clone
+git config --global alias.cl clone
+```
+
+```
+# git cma "commit message" 
+# - commit all changes without opening editor for message
+git config --global alias.cma 'commit -a -m'
+```
+
+```
+# git ca
+# - amend text to your latest commit message
+git config --global alias.ca 'commit --amend'
+```
+
+```
+# git fl
+# - file log; shows diffs of files in latest commits
+git config --global alias.fl 'log -u'
+```
+
+```
+# git co [branchname]
+# - checkout 
+git config --global alias.co checkout
+```
+
+```
+# git br <branchname>
+# - create branch
+git config --global alias.br branch
+```
+
+```
+# git ls
+# - view log tree
+git config --global alias.ls 'log --pretty=format:"%C(green)%h\ %C(yellow)[%ad]%Cred%d\ %Creset%s%Cblue\ [%cn]" --decorate --date=relative'
+```
+
+```
+# git diff
+# - show current uncommitted changes
+git config --global alias.diff 'diff --word-diff'
+```
+
+```
+# git grep <query>
+# - search (grep) codebase for a search criterion
+git config --global alias.grep 'grep -Ii'
+```
