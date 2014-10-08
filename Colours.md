@@ -59,6 +59,22 @@ If you have a client that supports Xterm256, you can use
 
 to get a table of all the 256 colours and the codes that produce them. You can mix ANSI and Xterm256 notation as you please. 
 
+## Clickable links
+
+Evennia also supports clickable links for clients that supports it. This marks certain text so it can be clicked by a mouse and trigger a given Evennia command. To support clickable links, Evennia requires the webclient or an third-party telnet client with [MXP](http://www.zuggsoft.com/zmud/mxp.htm) support (*Note: Evennia only supports clickable links, no other MXP features*).
+
+ - `{lc` to start the link, by defining the command to execute
+ - `{lt` to continue with the text to show to the user (the link text)
+ - `{le` to end the link text and the link definition
+
+All elements must appear and in exactly this order to make a valid link. For example, 
+    
+```
+"If you go {lcnorth{lcto the north{le you will find a cottage."
+```
+
+This will display like "If you go __to the north__ you will find a cottage." where clicking the link will execute the command `north`. If the client does not support clickable links, only the link text will be shown.
+
 ## Deprecation note
 
 There is also a deprecated alternative using `%c`:
