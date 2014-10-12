@@ -70,7 +70,7 @@ Evennia also supports clickable links for clients that supports it. This marks c
 All elements must appear and in exactly this order to make a valid link. For example, 
     
 ```
-"If you go {lcnorth{lcto the north{le you will find a cottage."
+"If you go {lcnorth{ltto the north{le you will find a cottage."
 ```
 
 This will display like "If you go __to the north__ you will find a cottage." where clicking the link will execute the command `north`. If the client does not support clickable links, only the link text will be shown.
