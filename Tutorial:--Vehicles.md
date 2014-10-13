@@ -350,7 +350,7 @@ This train is very basic and still has some flaws.
 Some things that can be improved:
 
 * Make it look like a train.
-* Make it impossible to exit the train mid-ride. This could be made by having `CmdLeaveTrain` check so the train is not moving before allowing the caller to proceed.
+* Make it impossible to exit and enter the train mid-ride. This could be made by having the enter/exit commands check so the train is not moving before allowing the caller to proceed.
 * Have a train conductor that can override the automatic start/stop.
 * Allow for in-between stops between the start- and end station
 * Have a railroad track instead of hard-coding the rooms in the train object. This could for example be a custom [Exit](Objects#exits) only traversable by trains. The train will follow the track. Some track segments can split to lead to two different rooms and a player can switch the direction to which room it goes.
