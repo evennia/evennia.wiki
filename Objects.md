@@ -93,7 +93,7 @@ The exit functionality is all defined on the Exit typeclass, so you could in pri
 
 The process of traversing an exit is as follows:
 
-1. The traversing `obj` sends a command that matches the Exit-command name on the Exit object. The [cmdhandler](Commands) detects this and triggers the command defined on the Exit. Traversal always involves the `origin` (the current location) and the `destination` (this is stored on the Exit object). 
+1. The traversing `obj` sends a command that matches the Exit-command name on the Exit object. The [cmdhandler](Commands) detects this and triggers the command defined on the Exit. Traversal always involves the "source" (the current location) and the `destination` (this is stored on the Exit object). 
 1. The Exit command triggers `at_traverse(obj, destination)` on the Exit object.
 1. In `at_traverse`, `object.move_to(destination)` is triggered. This triggers the following hooks, in order:
     1. `obj.at_before_move(destination)` - if this returns False, move is aborted.
