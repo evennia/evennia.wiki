@@ -88,9 +88,13 @@ You notice this by Evennia telling you that the Server/Portal is "already runnin
 
 If there is a problem Evennia will tell you it cannot signal the system to close and that the pid files are stale. Fixing this is simple - just delete `game/portal.pid` and `game/server.pid` and start the server anew.
 
-## Optional: init.d script (Linux Only; Advanced)
+## Optional: init.d script (Linux (Ubuntu) Only; Advanced)
 
-Note, this script has been tested on Ubuntu 14.04 only. This script makes use of a [virtual environment](../Getting-Started#optional-a-separate-installation-environment-with-virtualenv), and a separate evennia user and usergroup. You may also use pypy in place of python in the PYTHON variable.
+An init.d script is a useful thing for a few reasons. The script can be set to automatically run when your server is started. This means that if your server is restarted when you aren't available, or if you don't realize it was down, your MUD can be started without any input. Also, it gives a way to start, stop, and reload your MUD from anywhere in the file system; you don't need to be in the game directory to do so.
+
+This script makes use of a [virtual environment](Getting-Started#optional-a-separate-installation-environment-with-virtualenv), and a separate evennia [user and usergroup](https://www.linode.com/docs/tools-reference/linux-users-and-groups). You may also use pypy in place of python in the PYTHON variable.
+
+**Note: This script has only been tested on Ubuntu 14.04. It may require modification to work on your system, and may not work at all if you don't have start-stop-daemon available for your distribution.**
 
 ```bash
 #!/bin/sh
@@ -136,4 +140,4 @@ Once that's done, you can start Evennia with ```sudo service evennia start```, a
 
 ```sudo update-rc.d evennia defaults 91```
 
-A priority of 91 means it's among the last items to startup and among the first to shut down when starting and stopping the server. A full explanation of update-rc.d is beyond this guide. For a final test, ```reboot``` your server, and when it comes back up, Evennia should start on its own.
+A priority of 91 means it's among the last items to startup and among the first to shut down when starting and stopping the server. A full explanation of [update-rc.d](http://manpages.ubuntu.com/manpages/hardy/man8/update-rc.d.8.html) is beyond this guide. For a final test, ```reboot``` your server, and when it comes back up, Evennia should start on its own.
