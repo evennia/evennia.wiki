@@ -86,4 +86,54 @@ You notice this by Evennia telling you that the Server/Portal is "already runnin
 
     python evennia.py stop
 
-If there is a problem Evennia will tell you it cannot signal the system to close and that the pid files are stale. Fixing this is simple - just delete `game/portal.pid` and `game/server.pid` and start the server anew. 
+If there is a problem Evennia will tell you it cannot signal the system to close and that the pid files are stale. Fixing this is simple - just delete `game/portal.pid` and `game/server.pid` and start the server anew.
+
+## Optional: init.d script (Linux Only; Advanced)
+
+Note, this script has been tested on Ubuntu 14.04 only. This script makes use of a [virtual environment](../Getting-Started#optional-a-separate-installation-environment-with-virtualenv), and a separate evennia user and usergroup. You may also use pypy in place of python in the PYTHON variable.
+
+```bash
+#!/bin/sh
+
+DIR="/path/to/evennia/game"
+APP="$DIR/evennia.py"
+VIRTUALENV="/path/to/virtualenv"
+PYTHON="/path/to/python/bin"
+
+. $VIRTUALENV/bin/activate
+
+case $1 in
+        start)
+                echo "Starting Evennia"
+                start-stop-daemon --start --chuid "evennia:evennia" --chdir $DIR --exec $PYTHON $APP start &
+        ;;
+        stop)
+                cd $DIR
+                pypy $APP stop
+        ;;
+        reload | restart)
+                cd $DIR
+                pypy $APP reload
+        ;;
+        *)
+        # Refuse to do other commands
+        echo "Usage: /etc/init.d/evennia {start|stop|restart|reload}"
+        exit 1
+        ;;
+esac
+
+exit 0
+```
+
+What this script is doing is first enabling the virtual environment, then it's using start-stop-daemon to start the server as a particular user (evennia) rather than root. The other options are just using the standard evennia.py commands.
+
+Copy this script to /etc/init.d/evennia, and then make sure it's owned by the root user and is executable.
+
+    sudo chown root:root evennia
+    sudo chmod 755 evennia
+
+Once that's done, you can start Evennia with ```sudo service evennia start```, and make sure it's running with ```ps aux | grep evennia```. Test the other commands to make sure they're working (```sudo service evennia stop```, ```sudo service evennia reload```). Once you're sure everything is fine, you can add this to your startup scripts with update-rc.d.
+
+```sudo update-rc.d evennia defaults 91```
+
+A priority of 91 means it's among the last items to startup and among the first to shut down when starting and stopping the server. A full explanation of update-rc.d is beyond this guide. For a final test, ```reboot``` your server, and when it comes back up, Evennia should start on its own.
