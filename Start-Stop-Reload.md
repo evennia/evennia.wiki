@@ -109,11 +109,11 @@ case $1 in
         ;;
         stop)
                 cd $DIR
-                pypy $APP stop
+                $PYTHON $APP stop
         ;;
         reload | restart)
                 cd $DIR
-                pypy $APP reload
+                $PYTHON $APP reload
         ;;
         *)
         # Refuse to do other commands
