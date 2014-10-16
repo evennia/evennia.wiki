@@ -68,6 +68,7 @@ Changing the root `Object` class works identically to changing the `Character`, 
 There is however one important further thing to remember: `Characters`, `Rooms` and `Exits` will still inherit from the *old* `Object` at this point (not `MyObject`).  This is by design - depending on your type of game, you may not need some or all of these subclasses to inherit any of the new stuff you put in `MyObject`. 
 
 If you do want that however, you need to also overload these subclasses. For each of the `Character`, `Room` and `Exit` you want to customize, do the following: 
+
 1. Create a new module in `game/gamesrc/`, e.g. `mycharacter.py` etc. A good flexible solution for overloading only parts of the default is to make inheriting classes *multi-inherited* (see below). As a place-holder you can make the class empty for now (just put `pass` in it).
 1. In your `settings.py` file, add and define `BASE_CHARACTER_TYPECLASS`, `BASE_ROOM_TYPECLASS` and `BASE_EXIT_TYPECLASS` to point to your new typeclasses.
 1. Reload Evennia (noone will be disconnected by doing this).
