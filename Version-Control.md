@@ -77,15 +77,6 @@ git checkout -b mygame
 
 This command will checkout and automatically create the new branch `mygame` on your machine. You can see which branch you are on with `git branch` and change between different branches with `git checkout <branchname>`.
 
-### Making a branch for Evennia-fixes
-
-If you want to contribute fixes to Evennia itself, it's a good idea to keep those separate from
-your own game implementation. This makes it easier for Evennia developers to later pull in only the changes that are relevant. Get back to the master branch (`git checkout master`) and create a new "myfixes" branch:
-
-```
-git checkout -b myfixes
-```
-
 ### Tracking files
 
 When working on your code or fix bugs in your local branches you may end up creating new files. If you do you must tell Git to track them by using the add command: 
@@ -160,14 +151,7 @@ git checkout mygame
 git merge master
 ```
 
-If everything went well, your `mygame` branch will now have the latest version of Evennia. To update also your `myfixes` branch just do
-
-```
-git checkout myfixes
-git merge master
-```
-
-Use `git log` to see what has changed. You may need to restart the server or run `manage.py migrate` if the database schema changed (this will be seen in the commit log and on the mailing list). See the [Git manuals](http://git-scm.com/documentation) for learning more about useful day-to-day commands, and special situations such as dealing with merge collisions.
+If everything went well, your `mygame` branch will now have the latest version of Evennia. Use `git log` to see what has changed. You may need to restart the server or run `manage.py migrate` if the database schema changed (this will be seen in the commit log and on the mailing list). See the [Git manuals](http://git-scm.com/documentation) for learning more about useful day-to-day commands, and special situations such as dealing with merge collisions.
 
 ## Sharing your Code Publicly
 
@@ -189,18 +173,22 @@ password <my_github_password>
 
 ## Committing fixes to Evennia
 
-Let's say you found a bug in Evennia and want to contribute with a fix. We will assume you have set up your local repository as outlined in the previous sections. We will assume you do your fixing in the "myfixes" branch (but you might as well consider having a new branch named appropriately for every feature you want to contribute). 
+Let's say you found a bug in Evennia and want to contribute with a fix. You want to make such a fix to the "clean" Evennia, unaffected by whatever code you have changed for your own game. This makes it easier for Evennia developers to later pull in only the changes that are relevant. 
 
 First commit any changes you may have made elsewhere and then update the master branch and your "myfixes" branch to the latest evennia version:
 
 ```
 git checkout master
 git pull upstream
-git checkout myfixes
-git merge master
 ```
 
-Now you fix and test things in your "myfixes" branch, committing as you go:
+Now you create a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
+
+```
+git checkout -b fixing_strange_bug
+```
+
+It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. Now you code and test things in here, committing as you go:
 
 ```
 git commit --all -m "Fixed a strange bug with the look command. Resolves #123."
@@ -211,12 +199,21 @@ Make sure to always make clear and descriptive commit messages so it's easy to s
 If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
 
 ```
-git push -u origin myfixes
+git push -u origin fixing_strange_bug
 ```
 
-This only needs to be done once. If you already created the remote branch earlier, just stand in your "myfixes" branch and do `git push`.
+The `-u` flag is only needed the first time - this tells GIT to create a remove branch. If you already created the remote branch earlier, just stand in your "myfixes" branch and do `git push`.
 
 You next need to tell the Evennia developers that they should merge your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your myfixes branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it is deemed suitable. 
+
+Once your changes have been merged into Evennia your local `fixing_strange_bug` can be deleted (since your changes are now available in the "clean" Evennia repository). Do 
+
+```
+git branch -D fixing_strange_bug
+```
+
+To delete your work branch. Create a new branch next time you want to contribute something. 
+
 
 ## Sharing your Code Privately
 
