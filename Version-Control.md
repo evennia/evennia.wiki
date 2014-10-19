@@ -173,9 +173,11 @@ password <my_github_password>
 
 ## Committing fixes to Evennia
 
-Let's say you found a bug in Evennia and want to contribute with a fix. You want to make such a fix to the "clean" Evennia, unaffected by whatever code you have changed for your own game. This makes it easier for Evennia developers to later pull in only the changes that are relevant. 
+_Contributing_ can both bug-fixes or adding new features to Evennia. Please note that if your change is not already listed and accepted in the [Issue Tracker](https://github.com/evennia/evennia/issues), it is recommended that you first hit the developer mailing list or IRC chat to see beforehand if your feature is deemed suitable to include as a core feature in the engine. When it comes to bug-fixes, other developers may also have good input on how to go about resolving the issue.
 
-First commit any changes you may have made elsewhere and then update the master branch and your "myfixes" branch to the latest evennia version:
+You want to make your changes to the "clean" Evennia, unaffected by whatever code you have changed for your own game. This makes it easier for Evennia developers to later pull in only the changes that are relevant.
+
+First commit any changes you may have made elsewhere and then update the master branch to the latest Evennia version:
 
 ```
 git checkout master
