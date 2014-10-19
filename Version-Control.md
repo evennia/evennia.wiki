@@ -193,10 +193,10 @@ git checkout -b fixing_strange_bug
 It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. Now you code and test things in here, committing as you go:
 
 ```
-git commit --all -m "Fixed a strange bug with the look command. Resolves #123."
+git commit --all -m "Fixed strange bug in look command. Resolves #123."
 ```
 
-Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to issue number 123, write `#123`, it will turn to a link on github. If you include the text "Resolves #123", that issue will be auto-closed if your commit gets merged into main Evennia. Also please put commands starting with `@` within backticks \`, for example \`@examine\`. The reason for this is because github uses `@username` to refer to github users, so if you forget the ticks, any user happening to be named `examine` will get a notification. 
+Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to issue number 123, write `#123`, it will turn to a link on github. If you include the text "Resolves #123", that issue will be auto-closed on GitHub if your commit gets merged into main Evennia. Also please put commands starting with `@` within backticks \`, for example \`@examine\`. The reason for this is because github uses `@username` to refer to github users, so if you forget the ticks, any user happening to be named `examine` will get a notification. 
 
 If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
 
@@ -204,9 +204,9 @@ If you implement multiple separate features/bug-fixes, split them into separate 
 git push -u origin fixing_strange_bug
 ```
 
-The `-u` flag is only needed the first time - this tells GIT to create a remove branch. If you already created the remote branch earlier, just stand in your "myfixes" branch and do `git push`.
+The `-u` flag is only needed the first time - this tells GIT to create a remove branch. If you already created the remote branch earlier, just stand in your `fixing_strange_bug` branch and do `git push`.
 
-You next need to tell the Evennia developers that they should merge your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your myfixes branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it is deemed suitable. 
+You next need to tell the Evennia developers that they should merge your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your `fixing_strange_bug` branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it is deemed suitable. 
 
 Once your changes have been merged into Evennia your local `fixing_strange_bug` can be deleted (since your changes are now available in the "clean" Evennia repository). Do 
 
