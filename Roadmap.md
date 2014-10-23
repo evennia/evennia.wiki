@@ -29,5 +29,105 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. **Move to a dev/stable release cycle**, using two GIT branches. Versioning scheme is not determined at this point. 
  1. An evennia **Pypi release package** for "stable" releases. 
 
+### Details of package changes
+
+The main package would move the contents of `src/` into the package root and move all `game/gamesrc/*/examples/` content into a new folder `/game_template/`.
+
+```
+evennia/
+  |_ LICENSE.txt, README.md etc
+  |_ __init__.py
+  |_ evinit.py
+  |_ commands/
+  |_ comms/
+  |_ contrib/
+     |_ red_button_examples
+     |_ [...]
+  |_ help/
+  |_ locale/
+  |_ locks/
+  |_ objects/
+  |_ players/
+  |_ scripts/
+  |_ server/ 
+  |_ tests/
+  |_ typeclasses/
+  |_ utils/
+  |_ web/
+  |_ game_template/ 
+     |_ evennia.py
+     |_ manage.py
+     |_ runner.py
+     |_ settings.py
+     |_ default_settings.py
+     |_ logs/ 
+     |_ game/
+        |_ commands/
+           |_ default_commands.py
+           |_ default_cmdsets.py
+        |_ conf/
+           |_ connection_screens.py
+           |_ [...]
+        |_ objects/ 
+           |_ default_objects.py
+        |_ scripts/
+           |_ default_scripts.py
+        |_ web/
+           |_ urls.py
+           |_ [...]
+        |_ world/
+```
+
+When the user installs the evennia package, the root library is stored in a central library location (such as the python install, in the same way as Django/Twisted etc). The `ev` interface was integrated into the root __init__.py. 
+
+The install A new program `evinit` (or `evennia_init`, whatever), becomes available on the system `$PATH`:  
+
+```
+$ evinit /home/gamedev/mygame
+```
+
+This example will initialize a new evennia game folder at the path `/home/gamedev/mygame`. This is basically a copy of the `game_template` in the install: 
+
+```
+mygame
+  |_ evennia.py
+  |_ manage.py
+  |_ runner.py
+  |_ settings.py
+  |_ settings_default.py
+  |_ logs/ 
+  |_ game/
+     |_ commands/
+         |_ default_commands.py
+         |_ default_cmdsets.py
+     |_ conf/
+         |_ connection_screens.py
+         |_ [...]
+     |_ objects/
+         |_ default_objects.py
+     |_ scripts/
+         |_ default_scripts.py
+     |_ web/
+         |_ urls.py
+         |_ [...]
+     |_ world/
+
+```
+
+The system has set defaults for all game entities as part of the initialization. These are copied from the `templates` directory in the evennia install. The `mygame` folder has also been loaded with a pre-filled `settings.py` file that re-links all the default entities into `mygame/game/*` as appropriate. This should also intitialize to properly link to the main evennia library.
+
+From here on, the `settings.py` file can be customized as normal, and one then runs `manage.py migrate` and `evennia.py` as normal to start the game. 
+
+The actual API access would in this case look like this (assuming the `ev.py` functionality was merged into the root `__init__.py`): 
+
+```python
+# using __init__.py API
+from evennia import Object, utils 
+# loading explicitly
+from evennia.objects.objects import Object
+from evennia.utils import utils
+
+```
+
 
 *To be continued ...*
