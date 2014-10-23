@@ -78,7 +78,7 @@ evennia/
         |_ world/
 ```
 
-When the user installs the evennia package, the root library is stored in a central library location (such as the python install, in the same way as Django/Twisted etc). The `ev` interface was integrated into the root __init__.py. 
+When the user installs the evennia package, the root library is stored in a central library location (such as the python install, in the same way as Django/Twisted etc). The `ev` interface was integrated into the root `__init__.py`. 
 
 The install A new program `evinit` (or `evennia_init`, whatever), becomes available on the system `$PATH`:  
 
