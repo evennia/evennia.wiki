@@ -30,7 +30,7 @@ class CmdSpellFirestorm(default_cmds.MuxCommand):
         # check cooldown (5 minute cooldown)
         if hasattr(self, "lastcast") and \
                       time.time() - self.lastcast < 5 * 60:
-            mess = "You need to wait before casting this spell again."
+            mess = "You cannot cast this spell again yet."
             self.caller.msg(mess)
             return 
     
