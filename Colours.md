@@ -2,7 +2,7 @@
 
 This documentation details the various text tags supported by Evennia, namely *colors*, *command links* and *inline functions*. 
 
-## Colours
+## Inline Colour tags
 
 *Note that the Documentation does not display colour the way it would look on the screen.*
  
