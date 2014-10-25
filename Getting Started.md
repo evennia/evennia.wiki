@@ -49,7 +49,7 @@ Optional:
 - [virtualenv](http://pypi.python.org/pypi/virtualenv) 
  - Easily install required Python packages without affecting default system versions.
 - [PyPy](http://pypy.org) (v1.7+)
- - Optional faster implementation of Python. See [here](GettingStarted#Optional:_Running_under_PyPy) for how to run Evennia under PyPy.
+ - Optional faster implementation of Python. See [here](#optional-running-under-pypy) for how to run Evennia under PyPy.
 
 ### Installing pre-requisites
 
