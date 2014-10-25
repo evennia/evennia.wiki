@@ -90,17 +90,38 @@ This will display like "If you go __to the north__ you will find a cottage." whe
 
 Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically. 
 
+Inlinefuncs are not activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
+
 * `{funcname(args)`  - this starts the function. Any number of arguments can be given (no keywords are supported). Note also that since inline functions are given as part of strings, no quotes around strings are necessary. Example: `{pad(78,r)`
 * `{/funcname - this ends the function. This funcname must match the correcsponding starting function name. Example: `{/pad`
 
 The text between the start tag and end tag will be passed into the function along with the arguments and whatever it returns will replace the entire structure: 
 
 ```
-   > say  "This is {pad(50,c,-) a center-padded text{/pad of width 50."
-   You say, "This is -------------- a center-padded text--------------- of width 50."
+   > say  "This is {pad(30,c,-) a center-padded text{/pad of width 30."
+   You say, "This is ---- a center-padded text----- of width 30."
 ```
 
 Only certain functions are available. Since the game developer may add their own functions this may vary from game to game. Evennia itself offers the following default inline functions:
 
 * `pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
-* `crop(text, width=78, suffix='[...]')` - crops the text
+* `crop(text, width=78, suffix='[...]')` - crops the text to given width. If the text is too wide, the end of the string will show the suffix. 
+* `wrap(text, width=78, indent=0)` - safely line-wraps a text to the given width, starting with the given number of `indent` steps if desired. This may produce multiple lines of output.
+* `time(strformat="%h %d, %H:%M") - this outputs the current server wall time, optionally displaying the time using a the [time format of Python's time module](https://docs.python.org/2/library/time.html#time.strftime).
+
+### Custom inlinefuncs 
+
+Game developers can add their own inline functions. An inlinefunc must be on the following form: 
+
+```python
+def funcname(text, *args):
+    # ...
+```
+
+where `text` is the text between the starting `{funcname(...)` tag and the ending `{/funcname` tag. The inline function is expected to clean arguments and check so that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if deemed appropriate). 
+
+To add new inlinefuncs, copy the line `INLINEFUNC_MODULES` from `src/settings_default.py` to your `game/settings.py` file. This is a list with one entry pointing to the default functions. 
+
+Create a new module in `game/gamesrc/conf/` and append the path to it to the `INLINEFUNC_MODULES` list. *All globally defined functions in this module* are considered inline functions by the system. The only exception is functions whose name starts with an underscore `_`. 
+
+The `INLINEFUNC_MODULES` list is read from left to right so if you want to overload default functions you just have to name your functions the same as a default ones.
