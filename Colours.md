@@ -23,7 +23,7 @@ Adding ANSI colour to in-game text is easy. You just put special markers in your
      {rThis text is bright red.{n This is normal text.
      {RThis is a dark red text.{n This is normal text.
      {[rThis text has red background.{n This is normal text.
-     {b{[yThis text is bright blue text on a yellow background.{n This is normal text.
+     {b{[yThis is bright blue text on yellow background.{n This is normal text.
 
 - `{#`- markup works like a switch that is on until you actively turn it off with `{n` (this returns the text to your default formatting). The case defines if the text is bright or not. So `{g` is a bright green and `{G` is a darker green.
 - `{[#` is used to add a background colour to the text. There are no dark versions of ANSI backgrounds, so only lower-case letters are used for them. So `{[b` means a blue color behind normal text. Please note that if you want to combine the background with a different foreground colour, make sure to put the background marker *after* the foreground one, like this: `{r{[b'. 
