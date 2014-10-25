@@ -6,7 +6,7 @@ This section contains information useful to world builders.
 - [Default in-game commands](Default Command Help)
 - [Building Quick-start](Building Quickstart)
 - [Giving build permissions to others](Building Permissions)
-- [Adding colour](Colours)
+- [Adding colours and other text tags](Colours)
 - [Customizing the connection screen](Connection Screen)
 
 ### Advanced building and World building
