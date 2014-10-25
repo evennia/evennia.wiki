@@ -1,4 +1,9 @@
-[](Describes the markup for adding colours to text.)
+[](Describes the markup for adding colours and other tags to text.)
+
+This documentation details the various text tags supported by Evennia, namely *colors*, *command links* and *inline functions*. 
+
+## Colours
+
 *Note that the Documentation does not display colour the way it would look on the screen.*
  
 Colour can be a very useful tool for your game. It can be used to increase readability and make your game more appealing visually. But remember that MUDs are played by different people using a wide range of mud clients. Some don't even support colour - text games are also played with special reading equipment by people who are blind or have otherwise diminished eyesight. 
@@ -7,7 +12,7 @@ So a good rule of thumb is to use colour to enhance your game but don't *rely* o
 
 To see what colours your client support, use the default `@color` command. This will list all available colours for ANSI and Xterm256 along with the codes you use for them. You can find a list of all the parsed `ANSI`-colour codes in `src/utils/ansi.py`.
 
-## ANSI colours
+### ANSI colours
 
 Evennia supports the `ANSI` standard for displaying text. This is by far the most supported standard, available in all but the most ancient mud clients. The ANSI colours are <b>r</b>ed, <b>g</b>reen, <b>y</b>ellow, <b>b</b>lue, <b>m</b>agenta, <b>c</b>yan, <b>w</b>hite and black. They are abbreviated by their first letter except for black which is abbreviated with the letter **x**. In ANSI there are "bright" and "normal" versions of each color, adding up to a total of 16 colours to use for foreground text. There are also 8 "background" colours. These have no bright alternative. 
 
@@ -39,7 +44,7 @@ Use the command
 
 to get a list of all supported ANSI colours and the tags used to produce them.
 
-## Xterm256 
+### Xterm256 Colours
 
 Many modern MUD clients support the _Xterm256_ standard. This is a colour scheme that supports 256 colours for text and/or background. 
 
@@ -59,9 +64,15 @@ If you have a client that supports Xterm256, you can use
 
 to get a table of all the 256 colours and the codes that produce them. You can mix ANSI and Xterm256 notation as you please. 
 
+### Using `%c` colour notation 
+
+There is an alternative way to enter color codes, using `%c`. `%c#` - markup works like a switch that is on until you actively turn it off with `%cn`. Capital letters mean background colour, lower-case means letter-colour. So _ `%cR` means a red area behind your normal-colour text. If you combine red background with red foreground text - `%cR%cr`, you get a solid red block with no characters visible! Similarly, `%cR%cx` gives red background with black text. `%ch` 'hilights' your current text, so grey becomes white, dark yellow becomes bright yellow etc. 
+
+Whereas `%c` style color formatting is common in many traditional MU\* codebases, it has a drawback in Python. The `%` character is used in Python to create special text formatting, and combining that with colour codes easily leads to messy and unreadable code. It is thus recommended to use `{#` style code. 
+
 ## Clickable links
 
-Evennia also supports clickable links for clients that supports it. This marks certain text so it can be clicked by a mouse and trigger a given Evennia command. To support clickable links, Evennia requires the webclient or an third-party telnet client with [MXP](http://www.zuggsoft.com/zmud/mxp.htm) support (*Note: Evennia only supports clickable links, no other MXP features*).
+Evennia supports clickable links for clients that supports it. This marks certain text so it can be clicked by a mouse and trigger a given Evennia command. To support clickable links, Evennia requires the webclient or an third-party telnet client with [MXP](http://www.zuggsoft.com/zmud/mxp.htm) support (*Note: Evennia only supports clickable links, no other MXP features*).
 
  - `{lc` to start the link, by defining the command to execute
  - `{lt` to continue with the text to show to the user (the link text)
@@ -75,11 +86,21 @@ All elements must appear and in exactly this order to make a valid link. For exa
 
 This will display like "If you go __to the north__ you will find a cottage." where clicking the link will execute the command `north`. If the client does not support clickable links, only the link text will be shown.
 
-## Deprecation note
+## Inline functions
 
-There is also a deprecated alternative using `%c`:
+Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically. 
 
-`%c#` - markup works like a switch that is on until you actively turn it off with `%cn`. Capital letters mean background colour, lower-case means letter-colour. So _ `%cR` means a red area behind your normal-colour text. If you combine red background with red foreground text - `%cR%cr`, you get a solid red block with no characters visible! Similarly, `%cR%cx` gives red background with black text. `%ch` 'hilights' your current text, so grey becomes white, dark yellow becomes bright yellow etc. 
+* `{funcname(args)`  - this starts the function. Any number of arguments can be given (no keywords are supported). Note also that since inline functions are given as part of strings, no quotes around strings are necessary. Example: `{pad(78,r)`
+* `{/funcname - this ends the function. This funcname must match the correcsponding starting function name. Example: `{/pad`
 
-The drawback of the `%cs` style has to do with how Python formats strings - the `%` is used in Python to create special text formatting, and combining that with colour codes easily leads to messy and unreadable code. It is thus often better to use `{#` style code. 
+The text between the start tag and end tag will be passed into the function along with the arguments and whatever it returns will replace the entire structure: 
 
+```
+   > say  "This is {pad(50,c,-) a center-padded text{/pad of width 50."
+   You say, "This is -------------- a center-padded text--------------- of width 50."
+```
+
+Only certain functions are available. Since the game developer may add their own functions this may vary from game to game. Evennia itself offers the following default inline functions:
+
+* `pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
+* `crop(text, width=78, suffix='[...]')` - crops the text
