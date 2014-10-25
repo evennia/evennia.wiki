@@ -116,6 +116,7 @@ Game developers can add their own inline functions. An inlinefunc must be on the
 ```python
 def funcname(text, *args):
     # ...
+    return modified_text
 ```
 
 where `text` is the text between the starting `{funcname(...)` tag and the ending `{/funcname` tag. The inline function is expected to clean arguments and check so that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if deemed appropriate). 
