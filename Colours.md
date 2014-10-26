@@ -108,18 +108,21 @@ Only certain functions are available. Since the game developer may add their own
 * `crop(text, width=78, suffix='[...]')` - crops the text to given width. If the text is too wide, the end of the string will show the suffix. 
 * `wrap(text, width=78, indent=0)` - safely line-wraps a text to the given width, starting with the given number of `indent` steps if desired. This may produce multiple lines of output.
 * `time(strformat="%h %d, %H:%M")` - this outputs the current server wall time, optionally displaying the time using a the [time format of Python's time module](https://docs.python.org/2/library/time.html#time.strftime).
+* `you()` - this returns the key of any object currently being puppeted by the session being shown this string. 
 
 ### Custom inlinefuncs 
 
 Game developers can add their own inline functions. An inlinefunc must be on the following form: 
 
 ```python
-def funcname(text, *args):
+def funcname(text, *args, **kwargs):
     # ...
     return modified_text
 ```
 
-where `text` is the text between the starting `{funcname(...)` tag and the ending `{/funcname` tag. The inline function is expected to clean arguments and check so that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if deemed appropriate). 
+where `text` is the text between the starting `{funcname(*args)` tag and the ending `{/funcname` tag. The inline function is expected to clean arguments and check so that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if deemed appropriate). 
+
+Note that whereas the function should accept `**kwargs`, keyword input is *not* supported from the text input, only arguments. The `kwarg` part is intended for Evennia to be able to supply extra information. Currently Evennia sends a single keyword to every inline function and that is `session`, which holds the [serversession](Sessions) this text is being sent to. Through the session object, a lot of dynamic possibilities are opened up for your inline functions. This is showcased by the `you()` inlinefunc, where the session object is used to extract the currently puppeted object's key to make sure to show a different name depending on who sees the string. 
 
 To add new inlinefuncs, copy the line `INLINEFUNC_MODULES` from `src/settings_default.py` to your `game/settings.py` file. This is a list with one entry pointing to the default functions. 
 
