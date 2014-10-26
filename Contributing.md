@@ -5,6 +5,10 @@ Wanna help out? Great! Here's how.
 
 Even if you are not keen on working on the server code yourself, just spreading the word is a big help - it will help attract more people which leads to more feedback, motivation and interest. Rating and writing a review on places like [ohloh](http://www.ohloh.net/p/evennia), talk about what you do in a blog post or in mud forums, that kind of thing.
 
+## Donations
+
+Evennia is an un-funded, open-source project and any monetary donations you want to offer are completely voluntary (but highly appreciated!). If you do want to show your appreciation with a donation you can do so via [this PayPal form](https://www.paypal.com/se/cgi-bin/webscr?cmd=_flow&SESSION=TWy_epDPSWqNr4UJCOtVWxl-pO1X1jbKiv_-UBBFWIuVDEZxC0M_2pM6ywO&dispatch=5885d80a13c0db1f8e263663d3faee8d66f31424b43e9a70645c907a6cbd8fb4) (you don't even need a PayPal account yourself to do so). Any donations will primarily go towards paying web hosting fees for the evennia.com domain.
+
 ## Help with Documentation
 
 Evennia depends heavily on good documentation and we are always looking for extra eyes and hands to improve it. Even small things such as fixing typos are a great help!
