@@ -93,13 +93,15 @@ Evennia has its own inline text formatting language, known as *inlinefunc*. It a
 Inlinefuncs are not activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
 
 * `{funcname(args)`  - this starts the function. Any number of arguments can be given (no keywords are supported). Note also that since inline functions are given as part of strings, no quotes around strings are necessary. Example: `{pad(78,r)`
-* `{/funcname` - this ends the function. This funcname must match the correcsponding starting function name. Example: `{/pad`
+* `{/funcname` - this ends a function operating on text. This funcname must match the correcsponding starting function name. Example: `{/pad`. Any text between the end tag and its matching start tag will be sent into the function as its first argument. If no matching end tag is found, the function will be called with the empty string. 
 
-The text between the start tag and end tag will be passed into the function along with the arguments and whatever it returns will replace the entire structure: 
 
 ```
    > say  "This is {pad(30,c,-) a center-padded text{/pad of width 30."
    You say, "This is ---- a center-padded text----- of width 30."
+
+   > say The time is {time()
+   You say "The time is 
 ```
 
 Only certain functions are available. Since the game developer may add their own functions this may vary from game to game. Evennia itself offers the following default inline functions:
