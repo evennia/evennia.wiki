@@ -295,10 +295,10 @@ def resolve_combat(combat_handler, actiondict):
              if target: 
                  taction, tchar, ttarget = actiondict[target.id][isub]
              if action == "hit":
-                 if taction = "parry" and ttarget == char:
+                 if taction == "parry" and ttarget == char:
                     msg = "%s tries to hit %s, but %s parries the attack!" 
                     messages.append(msg % (char, tchar, tchar))
-                 elif taction = "defend" and random < 0.5:
+                 elif taction == "defend" and random < 0.5:
                      msg = "%s defends against the attack by %s."
                      messages.append(msg % (tchar, char))
                  elif tacton == "flee":
