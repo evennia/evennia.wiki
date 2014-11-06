@@ -215,7 +215,7 @@ class CmdHit(Command):
         if not self.args:
             self.caller.msg("Usage: hit <target>")
             return 
-        target = self.search(self.args)
+        target = self.caller.search(self.args)
         if not target:
             return
         ok = self.caller.ndb.combat_handler.add_action("hit", 
