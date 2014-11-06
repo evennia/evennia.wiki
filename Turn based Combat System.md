@@ -61,7 +61,7 @@ class CombatHandler(Script):
     def at_script_creation(self):
         "Called when script is first created"
 
-        self.key = "combat_handler_%i" % random.randint(1000)
+        self.key = "combat_handler_%i" % random.randint(1, 1000)
         self.desc = "handles combat"
         self.interval = 60 * 2  # two minute timeout
         self.start_delay = True
@@ -336,7 +336,7 @@ def resolve_combat(combat_handler, actiondict):
                       flee[char] += 1
                   else:
                       flee[char] = 1
-                  msg = "%s tries to disengage (two subsequent turns needed")
+                  msg = "%s tries to disengage (two subsequent turns needed)"
                   messages.append(msg % char)
 
         # echo results of each subturn
