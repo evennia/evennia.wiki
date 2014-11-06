@@ -384,10 +384,10 @@ class CmdAttack(Command):
         if not target:
             return
         # set up combat
-        if target.db.combat_handler:
+        if target.ndb.combat_handler:
             # target is already in combat - join it            
-            target.db.combat_handler.add_character(self.caller)
-            target.db.combat_handler.msg_all("%s joins combat!" % self.caller)
+            target.ndb.combat_handler.add_character(self.caller)
+            target.ndb.combat_handler.msg_all("%s joins combat!" % self.caller)
         else:
             # create a new combat handler
             chandler = create_script("game.gamesrc.scripts.combat_handler.CombatHandler")
