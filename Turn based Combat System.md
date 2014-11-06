@@ -390,7 +390,7 @@ class CmdAttack(Command):
             target.db.combat_handler.msg_all("%s joins combat!" % self.caller)
         else:
             # create a new combat handler
-            chandler = create_script("game.gamesrc.combat_handler.CombatHandler")
+            chandler = create_script("game.gamesrc.scripts.combat_handler.CombatHandler")
             chandler.add_character(self.caller)
             chandler.add_character(target)
             self.caller.msg("You attack %s! You are in combat." % target)
