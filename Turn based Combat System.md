@@ -162,7 +162,7 @@ class CombatHandler(Script):
         self.db.action_count += 1
         # check if everyone has added all their actions; if so
         # it's time to resolve the turn
-        if all(count > 1 for count in self.action_count.values()):
+        if all(count > 1 for count in self.db.action_count.values()):
             self.force_repeat() # this triggers self.end_turn()
         return True
 
