@@ -38,7 +38,7 @@ The main package would move the contents of `src/` into the package root and mov
 ```
 evennia/
   |_ LICENSE.txt, README.md etc
-  |_ __init__.py
+  |_ __init__.py (contains ev.py API)
   |_ bin/
      |_ evinit.py
      |_ evennia.py (merged with manage.py)
