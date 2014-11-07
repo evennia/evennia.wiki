@@ -135,7 +135,7 @@ class CombatHandler(Script):
             # if we have no more characters in battle, kill this handler
             self.stop()
 
-    def msg_all(self, message, character):
+    def msg_all(self, message):
         "Send message to all combatants"
         for character in self.db.characters:
             character.msg(message)
