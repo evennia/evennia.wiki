@@ -38,10 +38,10 @@ The main package would move the contents of `src/` into the package root and mov
 ```
 evennia/
   |_ LICENSE.txt, README.md etc
-  |_ __init__.py (contains ev.py API)
+  |_ __init__.py  *[contains ev.py API]*
   |_ bin/
      |_ evinit.py
-     |_ evennia.py (merged with manage.py)
+     |_ evennia.py  *[merged with manage.py]*
      |_ runner.py
      |_ dummyrunner.py
      |_ settings_default.py
@@ -62,7 +62,7 @@ evennia/
   |_ utils/
   |_ web/
   |_ game_template/     
-     |_ evennia.py (wrapper calling package program)
+     |_ evennia.py  *[wrapper calling package program]*
      |_ settings.py
      |_ logs/ 
      |_ game/
@@ -94,7 +94,7 @@ This example will initialize a new evennia game folder at the path `/home/gamede
 
 ```
 mygame
-  |_ evennia.py (wrapper calling package program)
+  |_ evennia.py  *[wrapper calling package program]*
   |_ settings.py
   |_ logs/ 
   |_ game/
