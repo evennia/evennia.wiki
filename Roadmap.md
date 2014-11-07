@@ -27,6 +27,7 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. [#206](https://github.com/evennia/evennia/issues/206) **Add MSP** - backwards support for music/sounds. This should normally be handled by GMCP/MSDP but MSP is a common backwards compatible backup. 
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for *at least* the main packages in `src/`
  1. [#604](https://github.com/evennia/evennia/issues/604) **Game initializer script** - this will probably merge with a general restructuring of the entire package (see next section).
+ 1. **Merge manage.py into evennia.py** for succinctness
  1. **Move to a dev/stable release cycle**, using two GIT branches. Versioning scheme is not determined at this point. 
  1. An evennia **Pypi release package** for "stable" releases. 
 
@@ -40,8 +41,7 @@ evennia/
   |_ __init__.py
   |_ bin/
      |_ evinit.py
-     |_ evennia.py
-     |_ manage.py
+     |_ evennia.py (merged with manage.py)
      |_ runner.py
      |_ dummyrunner.py
      |_ settings_default.py
@@ -62,6 +62,7 @@ evennia/
   |_ utils/
   |_ web/
   |_ game_template/     
+     |_ evennia.py (wrapper calling package program)
      |_ settings.py
      |_ logs/ 
      |_ game/
@@ -93,10 +94,7 @@ This example will initialize a new evennia game folder at the path `/home/gamede
 
 ```
 mygame
-  |_ evennia.py (symlink)
-  |_ manage.py (symlink)
-  |_ runner.py (symlink)
-  |_ settings_default.py (symlink)
+  |_ evennia.py (wrapper calling package program)
   |_ settings.py
   |_ logs/ 
   |_ game/
