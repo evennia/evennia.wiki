@@ -117,7 +117,7 @@ mygame
 
 The system has set defaults for all game entities as part of the initialization. These are copied from the `templates` directory in the evennia install. The `mygame` folder has also been loaded with a pre-filled `settings.py` file that re-links all the default entities into `mygame/game/*` as appropriate. This should also intitialize to properly link to the main evennia library.
 
-From here on, the `settings.py` file can be customized as normal, and one then runs `manage.py migrate` and `evennia.py` as normal to start the game. 
+From here on, the `settings.py` file can be customized as normal, and one then run `evennia.py migrate` (assuming `manage.py` was merged into the `evennia.py` program) and then `evennia.py -i start` etc as normal to start the game. 
 
 The actual API access would in this case look like this (assuming the `ev.py` functionality was merged into the root `__init__.py`): 
 
