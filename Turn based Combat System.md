@@ -2,8 +2,6 @@
 
 This tutorial gives an example of a full, if simplified, combat system for Evennia. It was inspired by the discussions held on the [mailing list](https://groups.google.com/forum/#!msg/evennia/wnJNM2sXSfs/-dbLRrgWnYMJ).
 
-**_Note: This tutorial is not yet tested nor debugged; feedback and testing help is appreciated._**
-
 ## Overview of combat system concepts
 
 Most MUDs will use some sort of combat system. There are several main variations:
