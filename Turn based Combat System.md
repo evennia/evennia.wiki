@@ -71,8 +71,6 @@ class CombatHandler(Script):
         self.db.turn_actions = {}
         # number of actions entered per combatant
         self.db.action_count = {}
-        # number of combatants in battle
-        self.db.char_count = 0
 
     def _init_character(self, character):
         """
@@ -121,18 +119,12 @@ class CombatHandler(Script):
         """
         Sends a message to players about next turn starting
         """
-        if self.db.char_count < 2:
-            # if we have less than 2 characters in battle, kill this handler
-            self.msg_all("Combat has ended")
-            self.stop()
-        else:
-            self.msg_all("Next Turn...")
+        self.msg_all("Next Turn...")
 
     # Combat-handler methods
 
     def add_character(self, character):
         "Add combatant to handler"
-        self.db.char_count += 1
         self.db.characters[character.id] = character        
         self.db.action_count[character.id] = 0
         self.db.turn_actions[character.id] = [("defend", character, None),
@@ -142,7 +134,6 @@ class CombatHandler(Script):
     def remove_character(self, character):
         "Remove combatant from handler"
         if character.id in self.db.characters:
-            self.db.char_count -= 1
             self._cleanup_character()
         if not self.db.characters:
             # if we have no more characters in battle, kill this handler
@@ -187,12 +178,18 @@ class CombatHandler(Script):
         """        
         resolve_combat(self, self.db.turn_actions)
 
-        # reset counters before next turn
-        for character in self.db.characters.values():
-            self.db.action_count[dbref] = 0
-            self.db.turn_actions[dbref] = [("defend", character, None), 
-                                           ("defend", character, None)]
-        self.next_turn()
+        if len(self.db.characters) < 2:
+            # if we have less than 2 characters in battle, kill this handler
+            self.msg_all("Combat has ended")
+            self.stop()
+        else:
+            # reset counters before next turn
+            for character in self.db.characters.values():
+                self.db.characters[character.id] = character
+                self.db.action_count[character.id] = 0
+                self.db.turn_actions[character.id] = [("defend", character, None),
+                                                  ("defend", character, None)]
+            self.next_turn()
 
 ```
 
