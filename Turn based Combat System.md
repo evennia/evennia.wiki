@@ -107,19 +107,18 @@ class CombatHandler(Script):
             # note: the list() call above disconnects list from database
             self._cleanup_character(character)
 
-    def at_repeat(self):
+    def at_repeat(self, *args):
         """
         This is called every self.interval seconds or when force_repeat
-        is called (because everyone has entered their commands).
-        """
-        self.msg_all("Turn timed out. Continuing ...")
-        self.end_turn()
+        is called (because everyone has entered their commands).       
 
-    def next_turn(self):
+        We let this method take optional arguments (using *args) so we can separate
+        between the timeout (no argument) and the controlled turn-end
+        where we send an argument.
         """
-        Sends a message to players about next turn starting
-        """
-        self.msg_all("Next Turn...")
+        if not args:
+            self.msg_all("Turn timer timed out. Continuing.")
+        self.end_turn()
 
     # Combat-handler methods
 
@@ -164,11 +163,17 @@ class CombatHandler(Script):
             # report if we already used too many actions
             return False
         self.db.action_count[dbref] += 1
-        # check if everyone has added all their actions; if so
-        # it's time to resolve the turn
-        if all(count > 1 for count in self.db.action_count.values()):
-            self.at_repeat() # this triggers self.end_turn()
         return True
+
+    def check_end_turn(self):
+        """
+        Called by the command to eventually trigger 
+        the resolution of the turn. We check if everyone
+        has added all their actions; if so we call self.end_turn()
+        """
+        if all(count > 1 for count in self.db.action_count.values()):
+            # this will both reset timer and trigger self.end_turn()
+            self.at_repeat("endturn") 
 
     def end_turn(self):
         """
@@ -188,9 +193,8 @@ class CombatHandler(Script):
                 self.db.characters[character.id] = character
                 self.db.action_count[character.id] = 0
                 self.db.turn_actions[character.id] = [("defend", character, None),
-                                                  ("defend", character, None)]
-            self.next_turn()
-
+                                                  ("defend", character, None)]            
+            self.msg_all("Next turn begins ...")
 ```
 
 This implements all the useful properties of the combat handler. This Script will survive a reboot and will automatically re-assert itself when it comes back online. Even the current state of the combat should be unaffected since it is saved in Attributes at every turn. An important part to note is the use of the Script's standard `at_repeat` hook and the `force_repeat` method to end each turn. This allows for everything to go through the same mechanisms with minimal repetition of code.  
@@ -236,6 +240,9 @@ class CmdHit(Command):
             self.caller.msg("You add 'hit' to the combat queue")
         else:
             self.caller.msg("You can only queue two actions per turn!")
+ 
+        # tell the handler to check if turn is over
+        self.caller.ndb.combat_handler.check_end_turn()
 ```
 
 The other commands `CmdParry`, `CmdFeint`, `CmdDefend` and `CmdDisengage` look basically the same. We should also add a custom `help` command to list all the available combat commands and what they do. 
