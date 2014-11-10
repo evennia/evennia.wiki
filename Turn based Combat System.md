@@ -376,7 +376,7 @@ class CmdAttack(Command):
     def func(self):
         "Handle command"
         if not self.args:
-            msg = "Usage: attack <target>"
+            self.caller.msg("Usage: attack <target>")            
             return
         target = self.caller.search(self.args)
         if not target:
