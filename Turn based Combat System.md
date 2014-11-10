@@ -153,7 +153,7 @@ class CombatHandler(Script):
         dbref = character.id
         count = self.db.action_count[dbref]
         if 0 <= count <= 1: # only allow 2 actions            
-            self.db.turn_actions[dbref][count] = (character, action, target)
+            self.db.turn_actions[dbref][count] = (action, character, target)
         else:        
             # report if we already used too many actions
             return False
@@ -173,7 +173,7 @@ class CombatHandler(Script):
         resolve_combat(self, self.db.turn_actions)
 
         # reset counters before next turn
-        for (dbref, character) in self.db.characters.items():
+        for character in self.db.characters.values():
             self.db.action_count[dbref] = 0
             self.db.turn_actions[dbref] = [("defend", character, None), 
                                            ("defend", character, None)] 
