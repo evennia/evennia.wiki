@@ -90,7 +90,7 @@ class CombatHandler(Script):
         del self.db.turn_actions[dbref]
         del self.db.action_count[dbref]        
         del character.ndb.combat_handler
-        character.cmdset.remove("game.gamesrc.commands.combat.CombatCmdSet")
+        character.cmdset.delete("game.gamesrc.commands.combat.CombatCmdSet")
 
     def at_start(self):
         """
