@@ -305,7 +305,7 @@ def resolve_combat(combat_handler, actiondict):
                      messages.append(msg % (char, tchar))
                  else:
                      msg = "%s hits %s, bypassing their %s!"
-                     messages.append(HIT % (char, tchar, taction))
+                     messages.append(msg % (char, tchar, taction))
               elif action == "parry":
                   if taction == "hit":
                       msg = "%s parries the attack by %s."
