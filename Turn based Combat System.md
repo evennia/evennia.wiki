@@ -157,7 +157,7 @@ class CombatHandler(Script):
         else:        
             # report if we already used too many actions
             return False
-        self.db.action_count += 1
+        self.db.action_count[dbref] += 1
         # check if everyone has added all their actions; if so
         # it's time to resolve the turn
         if all(count > 1 for count in self.db.action_count.values()):
