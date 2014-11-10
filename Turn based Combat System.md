@@ -331,9 +331,9 @@ def resolve_combat(combat_handler, actiondict):
                   messages.append(msg % char)
               elif action == "flee":
                   if char.id in flee:
-                      flee[char] += 1
+                      flee[char.id] += 1
                   else:
-                      flee[char] = 1
+                      flee[char.id] = 1
                   msg = "%s tries to disengage (two subsequent turns needed)"
                   messages.append(msg % char)
 
