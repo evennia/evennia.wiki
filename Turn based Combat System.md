@@ -342,7 +342,7 @@ def resolve_combat(combat_handler, actiondict):
              
     # at the end of both sub-turns, test if anyone fled
     msg = "%s withdraws from combat."
-    for char, fleevalue in flee:
+    for (char, fleevalue) in flee.items():
         if fleevalue == 2:
             combat_handler.msg_all(msg % char)
             combat_handler.remove_character(char)
