@@ -16,12 +16,17 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
 - [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
+- [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
+
+#### Some Evennia-powered projects
+
+Contact us if you want to be added to this list!
+
 - [Avaloria](http://code.google.com/p/avaloria/) (MUD under development, using Evennia)
 - [Winter's Oasis](http://blog.wintersoasis.com/) (MUCK under development, using Evennia)
 - [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia)
 - [ZetaCron Omega](http://zetacron-omega.webs.com/) (MUD under development, using Evennia)
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
-- [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 
 ### General mud/game development ideas and discussions
 
