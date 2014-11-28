@@ -23,7 +23,7 @@ Data sent between client and server are referred to as *OOB commands*. Both the 
 
 We will start by discussing how to configure Evennia to use OOB communication. For this section we will assume the client is aware of OOB and can handle such calls appropriately. As far as the Server is concerned it doesn't matter what client the OOB data is going to - it all looks the same on the Server side and it is up to the respective [Portal Protocol](Portal Sessions and Protocols) to correctly translate the data to something the client will understand (like MSDP or JSON). 
 
-### Direect OOB call
+### Direct OOB call
 
 In the simplest case, you can send a raw OOB call directly from Evennia. This requires no special configuration and uses the normal `msg()` method together with the `oob` keyword. Data will only be sent to active [Sessions](https://github.com/evennia/evennia/wiki/Sessions), so sending an OOB message to an Object makes no sense unless it is puppeted by a connected player, for example. 
 
