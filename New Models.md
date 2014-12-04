@@ -61,7 +61,7 @@ This will add your new database table to the database.
 
 A Django *model* is the Python representation of a database table. It can be handled like any other Python class. It defines *fields* on itself, objects of a special type. These become the "columns" of the database table. Finally, you create new instances of the model to add new rows to the database. 
 
-We won't describe all aspects of Django models here, for that we refer to the vast [Django documentation](https://docs.djangoproject.com/en/1.5/topics/db/models/) on the subject. Here is a (very) brief example: 
+We won't describe all aspects of Django models here, for that we refer to the vast [Django documentation](https://docs.djangoproject.com/en/1.7/topics/db/models/) on the subject. Here is a (very) brief example: 
 
 ```python
 from django.db import models
