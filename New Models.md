@@ -48,7 +48,7 @@ Here is how you add a new database table:
 1. To your `game/settings.py`file, add this line:
 
     ```
-    INSTALLED_APPS = INSTALLED_APPS + ("gamesrc.myapp", )
+    INSTALLED_APPS = INSTALLED_APPS + ("game.gamesrc.myapp", )
     ```
 
 1. Run
