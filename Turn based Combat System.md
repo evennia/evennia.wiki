@@ -133,7 +133,7 @@ class CombatHandler(Script):
     def remove_character(self, character):
         "Remove combatant from handler"
         if character.id in self.db.characters:
-            self._cleanup_character()
+            self._cleanup_character(character)
         if not self.db.characters:
             # if we have no more characters in battle, kill this handler
             self.stop()
