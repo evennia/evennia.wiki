@@ -140,7 +140,7 @@ class CombatHandler(Script):
 
     def msg_all(self, message):
         "Send message to all combatants"
-        for character in self.db.characters:
+        for character in self.db.characters.values():
             character.msg(message)
 
     def add_action(self, action, character, target):
