@@ -38,22 +38,27 @@ Evennia uses [Django](https://docs.djangoproject.com), which abstracts away the 
 
 Here is how you add a new database table: 
 
-1. Change directory to where you want to write your new code (this is *not* where the database data will be stored, just where you define the new table). Someplace under `game/gamesrc/` is recommended.
 1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have a working Evennia running before you do this, so make sure you have run the steps in [Getting Started](Getting Started) first):
   
-        python <path to game folder>/manage.py startapp myapp
+        cd game/
+        python manage.py startapp myapp
   
-1. A new folder `myapp` is created where you currently stand. It contains a few empty default files. What we are interested in for now is `models.py`.
-1. In `models.py` you define your model(s). Each model will be a table in the database. See the next section.
-1. To your `game/settings.py`file, add this line:
+1. A new folder `myapp` is created. You should be able to move this folder to someplace under `gamesrc/` now:
+   
+    mv myapp gamesrc/     # linux
+    move myapp gamesrc\   # windows
+
+1. The `myapp` folder contains a few empty default files. What we are interested in for now is `models.py`. In `models.py` you define your model(s). Each model will be a table in the database. See the next section and don't continue until you have added the models you want.
+1. You now need to tell Evennia that the models of your app should be a part of your database scheme. Add this line to your `game/settings.py`file (make sure to use the path where you put `myapp` and don't forget the comma at the end of the tuple):
 
     ```
     INSTALLED_APPS = INSTALLED_APPS + ("game.gamesrc.myapp", )
     ```
 
-1. Run
+1. From `game/`, run
   
-        python manage.py syncdb
+     python manage.py makemigrations
+     python manage.py migrate
   
 This will add your new database table to the database. 
 
@@ -88,6 +93,7 @@ To create a new row in your table, you instantiate the model and then call its `
                                  db_text="This is a huge weapon!")
      # this is required to actually create the row in the database!
      new_datastore.save()
+
 ```
 
 (Note that Typeclassed Evennia database models - Players, Scripts, Channels and Objects - cannot be instantiated like this_ but must be created via `ev.create_object()` etc in order to properly set up the Typeclass system behind the scenes.) 
@@ -122,11 +128,11 @@ And then later:
     print shield.cracked
 ```
  
-The outcome of that last print statement is undefined. It could randomly work but you may also get an `AttributeError` for not finding the `cracked` property. The reason is that `cracked` doesn't represent an actual field in the database. It was just added at run-time and thus Django don't care about it. When you retrieve your shield-match later there is no guarantee you will get back the *same instance* of the model where you defined `cracked`, even if you search for the same database object. 
+The outcome of that last print statement is *undefined*! It could randomly work but most often you will get an `AttributeError` for not finding the `cracked` property. The reason is that `cracked` doesn't represent an actual field in the database. It was just added at run-time and thus Django don't care about it. When you retrieve your shield-match later there is no guarantee you will get back the *same Python instance* of the model where you defined `cracked`, even if you search for the same database object. 
 
-Evennia depends heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models uses `SharedMemoryModel`, which levies something called `idmapper`. This caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
+Evennia depends heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models, Evennia uses `SharedMemoryModel`, which levies something called `idmapper`. This caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
 
-Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or know that you will create new objects all the time yet rarely access them again (like for a log system), `idmapper` should not be used. 
+Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or know that you will create new objects all the time yet rarely access them again (like for a log system), the `SharedMemoryModel` and its idmapper should not be used. 
 
 Another advantage of inheriting from `SharedMemoryModel` is that as long as you named your fields `db_*`, Evennia will automatically create field wrappers for them. This happens in the model's [Metaclass](http://en.wikibooks.org/wiki/Python_Programming/Metaclasses) so there is no speed penalty for this. The name of the wrapper will be the same name as the field, minus the `db_` prefix. So the `db_key` field will have a wrapper property named `key`. You can then do:
 
