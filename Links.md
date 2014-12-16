@@ -23,7 +23,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 Contact us if you want to be added to this list!
 
 - [Avaloria](http://code.google.com/p/avaloria/) (MUD under development, using Evennia)
-- [Winter's Oasis](http://blog.wintersoasis.com/) (MUCK under development, using Evennia)
 - [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia)
 - [ZetaCron Omega](http://zetacron-omega.webs.com/) (MUD under development, using Evennia)
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
@@ -47,7 +46,7 @@ Contact us if you want to be added to this list!
 - [What Games Are](http://whatgamesare.com/) is a blog about general game design (not MUD-specific)
 - [The Alexandrian](http://thealexandrian.net/) is a blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
 
-### Litterature
+### Literature
 
 - Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Discusses basically everything you need to think about and more.
 - Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and is very easy to follow for a modern reader. Required reading if you think of implementing a sane game economic system.
