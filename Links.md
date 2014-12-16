@@ -27,7 +27,7 @@ Contact us if you want to be added to this list!
 - [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia)
 - [ZetaCron Omega](http://zetacron-omega.webs.com/) (MUD under development, using Evennia)
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
-- [Arise and Wreak](https://anwmud.wordpress.com/) (MUd under development, using Evennia)
+- [Arise and Wreak](https://anwmud.wordpress.com/) (Mud under development, using Evennia)
 
 ### General mud/game development ideas and discussions
 
