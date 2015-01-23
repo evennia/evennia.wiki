@@ -28,6 +28,7 @@ Contact us if you want to be added to this list!
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
 - [Arise and Wreak](https://anwmud.wordpress.com/) (MUD under development, using Evennia)
 - [Ellorias](https://sites.google.com/site/elloriasgame/) (MUD under development, using Evennia)
+- [Deep Shadows](https://www.deepshadowsmush.com/) (Shadowrun MUSH under development, using Evennia)
 
 ### General mud/game development ideas and discussions
 
