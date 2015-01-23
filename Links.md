@@ -22,8 +22,8 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 Contact us if you want to be added to this list!
 
-- [Avaloria](http://code.google.com/p/avaloria/) (MUD under development, using Evennia)
-- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia)
+[](- [Avaloria](http://code.google.com/p/avaloria/) (MUD under development, using Evennia))
+[](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
 - [ZetaCron Omega](http://zetacron-omega.webs.com/) (MUD under development, using Evennia)
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
 - [Arise and Wreak](https://anwmud.wordpress.com/) (MUD under development, using Evennia)
