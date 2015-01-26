@@ -17,6 +17,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
 - [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
+- [Evennia subredit](http://www.reddit.com/r/Evennia/) (not much there yet though)
 
 #### Some Evennia-powered projects
 
