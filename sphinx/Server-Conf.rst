@@ -31,7 +31,7 @@ In code, the settings is accessed through
 
 Each setting appears as a property on the imported ``settings`` object.
 You can also explore all possible options with ``ev.settings_full``
-(this also includes advanced Django defaults that are not not touched in
+(this also includes advanced Django defaults that are not touched in
 default Evennia).
 
 It should be pointed out that when importing ``settings`` into your code

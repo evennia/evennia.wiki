@@ -73,7 +73,7 @@ typeclass Evennia uses, change settings.BASE\_CHANNEL\_TYPECLASS.
 
 Channels act as generic distributors of messages. Think of them as
 “switch boards” redistributing ``Msg`` objects. Internally they hold a
-list of “listening” objects and any ``Msg`` (or ``TempMsg`` sent to the
+list of “listening” objects and any ``Msg`` (or ``TempMsg``) sent to the
 channel will be distributed out to all channel listeners. Channels have
 `Locks`_ to limit who may listen and/or send messages through them.
 

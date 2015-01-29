@@ -210,12 +210,16 @@ default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
    ``<``, ``<=`` and ``!=``.
 -  ``holds(objid)`` - checks so the accessing objects contains an object
    of given name or dbref.
+-  ``inside()`` - checks so the accessing object is inside the accessed
+   object (the inverse of ``holds()``).
 -  ``pperm(perm)``, ``pid(num)/pdbref(num)`` - same as ``perm``,
    ``id/dbref`` but always looks for permissions and dbrefs of
    *Players*, not on Characters.
+-  ``serversetting(settingname, value)`` - Only returns True if Evennia
+   has a given setting or a setting set to a given value.
 
-Checking simple strings
------------------------
+   Checking simple strings
+   -----------------------
 
 Sometimes you don’t really need to look up a certain lock, you just want
 to check a lockstring. A common use is inside Commands, in order to
@@ -227,7 +231,7 @@ that allows this.
 
          # inside command definition
          if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)"):
-             self.caller.msg("You must be Wizard or higher to do this!"
+             self.caller.msg("You must be Wizard or higher to do this!")
              return
 
 Note here that the ``access_type`` can be left to a dummy value since
@@ -269,7 +273,7 @@ Next we lock our red chests:
 
 ::
 
-    @lock unlock:perm(unlocks_red_chests)
+    @lock red chest = unlock:perm(unlocks_red_chests)
 
 What this lock will expect is to the fed the actual key object. The
 ``perm()`` lock function will check the permissions set on the key and
@@ -394,7 +398,9 @@ More Lock definition examples
     examine: attr(eyesight, excellent) or perm(Builders)
 
 You are only allowed to do *examine* on this object if you have
-‘excellent’ eyesight or is a Builder.
+‘excellent’ eyesight (that is, has an Attribute ``eyesight`` with the
+value ``excellent`` defined on yourself) or if you have the “Builders”
+permission string assigned to you.
 
 ::
 
@@ -411,7 +417,9 @@ inventory.
 Evennia’s command handler looks for a lock of type ``cmd`` to determine
 if a user is allowed to even call upon a particular command or not. When
 you define a command, this is the kind of lock you must set. See the
-default command set for lots of examples.
+default command set for lots of examples. If a character/player don’t
+pass the ``cmd`` lock type the command will not even appear in their
+``help`` list.
 
 ::
 
@@ -433,8 +441,10 @@ particular command henceforth.
 This is how the ``@create`` command sets up new objects. In sequence,
 this permission string sets the owner of this object be the creator (the
 one running ``@create``). Builders may examine the object whereas only
-Wizards and the creator may delete it. Everyone can pick it up. ## A
-complete example of setting locks on an object
+Wizards and the creator may delete it. Everyone can pick it up.
+
+A complete example of setting locks on an object
+------------------------------------------------
 
 Assume we have two objects - one is ourselves (not superuser) and the
 other is an `Object`_ called ``box``.

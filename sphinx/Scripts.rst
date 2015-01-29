@@ -75,7 +75,7 @@ list all active scripts in the game. Evennia also creates a few default
 ones.
 
 Custom script modules are usually stored in ``game/gamesrc/scripts``. As
-a convenience you can inherit sripts from ``ev.Script``.
+a convenience you can inherit scripts from ``ev.Script``.
 
 If you add scripts to `Objects`_ the script can then manipulate the
 object as desired. The script is added to the object’s *script handler*,
@@ -192,7 +192,7 @@ possible to also invoke manually)
 -  ``time_until_next_repeat()`` - for timed scripts, this returns the
    time in seconds until it next fires. Returns ``None`` if
    ``interval==0``.
--  ``remaining_repeast()`` - if the Script should run a limited amount
+-  ``remaining_repeats()`` - if the Script should run a limited amount
    of times, this tells us how many are currently left.
 
 Defining new Scripts
@@ -204,7 +204,8 @@ There are two ways to create a new Script type:
    function takes all the important script parameters (``interval``,
    ``locks``, ``start_delay`` etc) as keyword arguments. It will return
    a newly instanced (and started) script object. If you set the keyword
-   ``persistent=True``, the returned Script will survive a reload too.
+   ``persistent=True``, the returned Script will survive a server
+   reset/reboot too.
 #. Define a new Script `Typeclass`_. This you do in a file in
    ``game/gamesrc/scripts`` (copy the script template from the
    ``examples/`` folder so you have something to start from). Below is
@@ -261,10 +262,10 @@ that would override the default value in your Typeclass. So for example:
 .. code:: python
 
         create_script('game.gamesrc.scripts.weather.Weather', obj=myroom, 
-                       permanent=False, interval=10*60)
+                       persistent=False, interval=10*60)
 
 This particular instance of the Weather Script would run with a 10
-minute interval. It would also not survive a server reload.
+minute interval. It would also not survive a server reset/reboot.
 
 From in-game you can use the ``@script`` command as usual to get to your
 Typeclass:

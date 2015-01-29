@@ -247,7 +247,7 @@ Let’s see how object creation looks like in an example.
 #. We have defined a Typeclass called *Rose* in
    ``game.gamesrc.objects.flower.Rose``. It inherits from
    ``game.gamesrc.objects.baseobjects.Object``, which is a grandchild of
-   ``src.typeclasses.typeclass.TypeClass``. So the rose a typeclassed
+   ``src.typeclasses.typeclass.TypeClass``. So the rose is a typeclassed
    object, just as it should be.
 #. Using a command we create a new *Rose* instance *!RedRose* (e.g. with
    ``@create redrose:flowers.Rose``).
@@ -264,7 +264,7 @@ Let’s see how object creation looks like in an example.
    this instance of *Rose* (*!RedRose*)in a property called
    ``typeclass``.
 #. As *Rose* is instantiated, its ``__init__()`` method is called. What
-   this does it to make sure to store the back-reference to the Django
+   this does is to make sure to store the back-reference to the Django
    model on our new *Rose* instance. This back-reference is called
    ``dbobj``.
 #. The creation method next runs the relevant startup hooks on the

@@ -109,13 +109,15 @@ If your database doesn’t contain anything critical yet it’s probably
 easiest to simply reset it and start over rather than to bother
 converting.
 
-Enter `South`_. South keeps track of changes in the database schema and
-applies them automatically for you. Basically, whenever the schema
-changes we distribute small files called “migrations” with the source.
-Those tell South exactly how to implement the change so you don’t have
-to do so manually.
+Enter *migrations*. Migrations keeps track of changes in the database
+schema and applies them automatically for you. Basically, whenever the
+schema changes we distribute small files called “migrations” with the
+source. Those tell the system exactly how to implement the change so you
+don’t have to do so manually. When a migration has been added we will
+tell you so on Evennia’s mailing lists and in commit messages - you then
+just run ``manage.py migrate`` to be up-to-date again.
 
-.. _Getting Started guide: Getting-Started.html
+.. _Getting Started guide: Getting%20Started.html
 .. _Evennia Commit Log: http://groups.google.com/group/evennia-commits/
 .. _here: http://code.google.com/p/evennia/source/list
 .. _mailing list: https://groups.google.com/forum/#!forum/evennia

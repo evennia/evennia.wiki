@@ -116,7 +116,7 @@ Special handlers:
 Selection of special methods (see ``src.player.models`` for details):
 
 -  ``get_puppet`` - get a currently puppeted object connected to the
-   Player and a given given session id, if any.
+   Player and a given session id, if any.
 -  ``puppet_object`` - connect a session to a puppetable Object.
 -  ``unpuppet_object`` - disconnect a session from a puppetable Object.
 -  ``msg`` - send text to the Player

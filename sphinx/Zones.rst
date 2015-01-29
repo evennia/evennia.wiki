@@ -52,7 +52,7 @@ Henceforth you can then easily retrieve only objects with a given tag:
 .. code:: python
 
          import ev
-         rooms = ev.search_tag("magicalforest", category="zone")
+         rooms = ev.search_object_tag("magicalforest", category="zone")
 
 Using typeclasses and inheritance for zoning
 --------------------------------------------

@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 88 entries in the wiki.
+There are 95 entries in the wiki.
 
 -  `Adding command tutorial`_ - First configuration and steps for
    changing commands.
@@ -41,12 +41,13 @@ There are 88 entries in the wiki.
    starting to use the system.
 -  `Coding utils`_ - A non-complete list of some of the useful code
    utilities in src/utils.
--  `Colours`_ - Describes the markup for adding colours to text.
+-  `Colours`_ - Describes the markup for adding colours and other tags
+   to text.
 -  `Command cooldown`_ - A tutorial for making commands that cannot be
    repeated until after a cooldown time has passed.
 -  `Command duration`_ - A tutorial for creating commands that take time
    to complete (advanced).
--  `Command prompt`_ - A tutorial for hard-coding a command prompt for
+-  `Command prompt`_ - A little hint for how to add a command prompt for
    players to see.
 -  `Command sets`_ - Containers for commands, merges to describe which
    commands are avaiable at any moment.
@@ -78,8 +79,11 @@ There are 88 entries in the wiki.
 -  `Getting help`_ - How to get help if you are stuck.
 -  `Getting started`_ - Explains how to download, install and start
    Evennia for the first time.
+-  `Guest logins`_ - A page about Guest logins.
 -  `Help system`_ - How to use and add help files to the game.
 -  `Home`_ - Wiki front page.
+-  `How to connect evennia to twitter`_ - Connecting your game to a
+   twitter account.
 -  `How to get and give help`_ - Summing up how to best get help or give
    it.
 -  `Imc2`_ - Connecting your game to an external InterMud channel.
@@ -113,6 +117,7 @@ There are 88 entries in the wiki.
 -  `Profiling`_ - A page about Profiling.
 -  `Quirks`_ - Some less-than-intuitive things we know people have
    trouble getting their heads around.
+-  `Roadmap`_ - A tentative list of future Evennia milestones
 -  `Rss`_ - How to connect your game to an external RSS feed.
 -  `Screenshot`_ - A screenshot of Evennia running.
 -  `Scripts`_ - Controls time and can store data that has no in-game
@@ -133,10 +138,17 @@ There are 88 entries in the wiki.
 -  `Ticker scripts`_ - How to set up tickers that trigger objects at
    regular intervals.
 -  `Tickerhandler`_ - A page about Tickerhandler.
+-  `Turn based combat system`_ - Describes how to build a combat system
+   from scratch
 -  `Tutorial for basic mush like game`_ - A long tutorial for building a
    simple MUSH in Evennia, from scratch.
 -  `Tutorial world introduction`_ - This is a small single-player quest
    with code you can learn from.
+-  `Tutorial: aggressive npcs`_ - A tutorial on making NPC’s do things
+   (like attack) when a character enters.
+-  `Tutorial: vehicles`_ - A page about Tutorial: vehicles.
+-  `Tutorial: tweeting game stats`_ - A tutorial on tweeting game stats
+   automatically.
 -  `Tutorials`_ - Overview of all tutorial-type documentation.
 -  `Typeclasses`_ - The main technical description of a core concept -
    how Typeclasses are used and work.
@@ -153,7 +165,7 @@ There are 88 entries in the wiki.
    character info
 -  `Web features`_ - Gets you started on using Evennia’s web integration
    abilities.
--  `Web tutorial`_ - Give some examples on how to edit the web
+-  `Web tutorial`_ - Gives examples on how to customize the the web
    interface.
 -  `Wiki index`_ - This very index.
 -  `Workshop`_ - A discontinued project by an old dev.
@@ -175,7 +187,7 @@ There are 88 entries in the wiki.
 .. _Building quickstart: Building-Quickstart.html
 .. _Caches: Caches.html
 .. _Choosing an sql server: Choosing-An-SQL-Server.html
-.. _Coding introduction: Coding-Introduction.html
+.. _Coding introduction: Coding%20Introduction.html
 .. _Coding utils: Coding-Utils.html
 .. _Colours: Colours.html
 .. _Command cooldown: Command-Cooldown.html
@@ -193,13 +205,15 @@ There are 88 entries in the wiki.
 .. _Ev api: ev-API.html
 .. _Evennia devel: Evennia-Devel.html
 .. _Evennia introduction: Evennia-Introduction.html
-.. _Execute python code: Execute-Python-Code.html
+.. _Execute python code: Execute%20Python%20Code.html
 .. _First steps coding: First-Steps-Coding.html
 .. _Game planning: Game-Planning.html
 .. _Getting help: Getting-Help.html
-.. _Getting started: Getting-Started.html
+.. _Getting started: Getting%20Started.html
+.. _Guest logins: Guest-Logins.html
 .. _Help system: Help-System.html
 .. _Home: Home.html
+.. _How to connect evennia to twitter: How-to-connect-Evennia-to-Twitter.html
 .. _How to get and give help: How-To-Get-And-Give-Help.html
 .. _Imc2: IMC2.html
 .. _Implementing a game rule system: Implementing-a-game-rule-system.html
@@ -209,7 +223,7 @@ There are 88 entries in the wiki.
 .. _Links: Links.html
 .. _Locks: Locks.html
 .. _Manually configuring colour: Manually-Configuring-Colour.html
-.. _New models: New-Models.html
+.. _New models: New%20Models.html
 .. _Nicks: Nicks.html
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
@@ -219,6 +233,7 @@ There are 88 entries in the wiki.
 .. _Portal sessions and protocols: Portal-Sessions-and-Protocols.html
 .. _Profiling: Profiling.html
 .. _Quirks: Quirks.html
+.. _Roadmap: Roadmap.html
 .. _Rss: RSS.html
 .. _Screenshot: Screenshot.html
 .. _Scripts: Scripts.html
@@ -232,8 +247,12 @@ There are 88 entries in the wiki.
 .. _The settings file: The-Settings-File.html
 .. _Ticker scripts: Ticker-Scripts.html
 .. _Tickerhandler: TickerHandler.html
+.. _Turn based combat system: Turn%20based%20Combat%20System.html
 .. _Tutorial for basic mush like game: Tutorial-for-basic-MUSH-like-game.html
 .. _Tutorial world introduction: Tutorial-World-Introduction.html
+.. _`Tutorial: aggressive npcs`: Tutorial:--Aggressive-NPCs.html
+.. _`Tutorial: vehicles`: Tutorial:--Vehicles.html
+.. _`Tutorial: tweeting game stats`: Tutorial:%20Tweeting%20Game%20Stats.html
 .. _Tutorials: Tutorials.html
 .. _Typeclasses: Typeclasses.html
 .. _Unit testing: Unit-Testing.html

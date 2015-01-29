@@ -57,9 +57,9 @@ Can I test it somewhere?
 ------------------------
 
 There is a demo install of Evennia available. You can test it directly
-in your browser by going to http://demo.evennia.com. If you prefer using
-a third-party mud client you can instead connect it to *176.58.89.89*
-using port *4444*.
+in your browser by `clicking here`_. If you prefer using a third-party
+mud client you can instead connect it to *176.58.89.89* using port
+*4444*.
 
 There are multiple Evennia-based muds under development but they are
 still not publicly available. If you do try to install Evennia (it’s not
@@ -118,7 +118,7 @@ Standards/Protocols supported
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Telnet with mud-specific extensions (`MCCP`_, `MSSP`_, `TTYPE`_,
-   `MSDP`_)
+   `MSDP`_, MXP links)
 -  ANSI, xterm256 colours
 -  SSH
 -  SSL
@@ -207,6 +207,7 @@ also a longer article about Evennia in Volume 5, Issue 1 of the
 .. _Wikipedia: http://en.wikipedia.org/wiki/MUD
 .. _MUD/MUX/MUSH: http://tinyurl.com/c5sc4bm
 .. _this: Soft-Code.html
+.. _clicking here: http://176.58.89.89:8888/
 .. _here: Tutorial-World-Introduction.html
 .. _screenshot: Screenshot.html
 .. _MCCP: http://tintin.sourceforge.net/mccp/
@@ -214,7 +215,7 @@ also a longer article about Evennia in Volume 5, Issue 1 of the
 .. _TTYPE: http://tintin.sourceforge.net/mtts/
 .. _MSDP: http://tintin.sourceforge.net/msdp/
 .. _Developer Central: Developer-Central.html
-.. _quick start instructions: Getting-Started.html
+.. _quick start instructions: Getting%20Started.html
 .. _viewable online: https://github.com/evennia/evennia
 .. _online manual: https://github.com/evennia/evennia/wiki
 .. _tutorial: http://docs.python.org/tutorial/

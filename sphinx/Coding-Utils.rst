@@ -41,9 +41,9 @@ methods, like ``ObjectDB.objects.search()``.
 database search functions directly (using ``filter``, ``get`` etc). Just
 remember that such operations will return *django models* whereas
 Evennia’s manager methods will return their *typeclasses*. It’s easy to
-convert between them with ``dbobj.typeclass`` and ´typeclass.dbobj´, but
-you should remember this distinction. If you stick with Evennia’s search
-methods you will always get typeclasses back.
+convert between them with ``dbobj.typeclass`` and ``typeclass.dbobj``,
+but you should remember this distinction. If you stick with Evennia’s
+search methods you will always get typeclasses back.
 
 Create
 ------
@@ -103,17 +103,19 @@ the traceback message back to log without having it kill the server.
            logger.log_trace("This text will be appended to the traceback info")
 
 The ``log_file`` logger, finally, is a very useful logger for outputting
-arbitrary logs. This is an asynchronous log mechanism using threading to
-avoid overhead. So you should be able to use it for very heavy logging
-if you so desire
+arbitrary log messages. This is a heavily optimized asynchronous log
+mechanism using thread to avoid overhead. So you should be able to use
+it for very heavy custom logging without fearing disk-write delays.
 
 .. code:: python
 
      logger.log_file(message, filename="mylog.log") 
 
-The log will appear in the ``game/logs`` directory. New calls will
-append to this file. If a filename is not specified, output will be
-written to a file ``game.log``.
+The log will appear in the ``game/logs`` directory. If the file already
+exists, it will be appended to. Timestamps on the same format as the
+normal Evennia logs will be automatically added to each entry. If a
+filename is not specified, output will be written to a file
+``game/logs/game.log``.
 
 inherits\_from()
 ----------------

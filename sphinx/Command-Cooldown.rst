@@ -22,36 +22,36 @@ time to see if a desired delay has passed.
 
 .. code:: python
 
-        import time 
-        from ev import default_cmds
+    import time 
+    from ev import default_cmds
         
-        class CmdSpellFirestorm(default_cmds.MuxCommand):
-            """
-            Spell - Firestorm
+    class CmdSpellFirestorm(default_cmds.MuxCommand):
+        """
+        Spell - Firestorm
+
+        Usage: 
+          cast firestorm <target>
         
-            Usage: 
-              cast firestorm <target>
-        
-            This will unleash a storm of flame. You can only release one 
-            firestorm every five minutes (assuming you have the mana). 
-            """
-            key = "cast firestorm"
-            locks = "cmd:isFireMage()"
+        This will unleash a storm of flame. You can only release one 
+        firestorm every five minutes (assuming you have the mana). 
+        """
+        key = "cast firestorm"
+        locks = "cmd:isFireMage()"
             
-            def func(self):
-                "Implement the spell"
+        def func(self):
+            "Implement the spell"
         
-                # check cooldown (5 minute cooldown)
-                if hasattr(self, "lastcast") and \
-                              time.time() - self.lastcast < 5 * 60:
-                    mess = "You need to wait before casting this spell again."
-                    self.caller.msg(mess)
-                    return 
+            # check cooldown (5 minute cooldown)
+            if hasattr(self, "lastcast") and \
+                          time.time() - self.lastcast < 5 * 60:
+                mess = "You cannot cast this spell again yet."
+                self.caller.msg(mess)
+                return 
         
-                #[the spell effect is implemented]
+            #[the spell effect is implemented]
         
-                # if the spell was successfully cast, store the casting time
-                self.lastcast = time.time() 
+            # if the spell was successfully cast, store the casting time
+            self.lastcast = time.time() 
 
 We just check the ``lastcast`` flag, and update it if everything works
 out. Simple and very effective since everything is just stored in

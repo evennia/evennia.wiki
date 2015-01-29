@@ -33,6 +33,9 @@ Here ``'en'`` should be changed to the abbreviation for one of the
 supported languages found in ``locale/``. Restart the server to activate
 i18n.
 
+*Note: If you get errors concerning ``gettext`` or ``xgettext`` on
+Windows, see the `Django documentation`_*
+
 Translating Evennia
 -------------------
 
@@ -77,3 +80,5 @@ updated.
 When you are done, send the ``**.po`` and ``*.mo`` file to the Evennia
 developer list (or push it into your own repository clone) so we can
 integrate your translation into Evennia!
+
+.. _Django documentation: https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows

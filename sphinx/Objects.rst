@@ -203,6 +203,36 @@ inherit from to make custom exit types. Change the default class used by
 e.g. ``@dig`` and ``@open`` by editing ``BASE_EXIT_TYPECLASS`` in your
 settings.
 
+The process of traversing an exit is as follows:
+
+#. The traversing ``obj`` sends a command that matches the Exit-command
+   name on the Exit object. The `cmdhandler`_ detects this and triggers
+   the command defined on the Exit. Traversal always involves the
+   “source” (the current location) and the ``destination`` (this is
+   stored on the Exit object).
+#. The Exit command checks the ``traverse`` lock on the Exit object
+#. The Exit command triggers ``at_traverse(obj, destination)`` on the
+   Exit object.
+#. In ``at_traverse``, ``object.move_to(destination)`` is triggered.
+   This triggers the following hooks, in order:
+
+   #. ``obj.at_before_move(destination)`` - if this returns False, move
+      is aborted.
+   #. ``origin.at_before_leave(obj, destination)``
+   #. ``obj.announce_move_from(destination)``
+   #. Move is performed by changing ``obj.location`` from source
+      location to ``destination``.
+   #. ``obj.announce_move_to(source)``
+   #. ``destination.at_object_receive(obj, source)``
+   #. ``obj.at_after_move(source)``
+
+#. On the Exit object, ``at_after_traverse(obj, source)`` is triggered.
+
+If the move fails for whatever reason, the Exit will look for an
+Attribute ``err_traverse`` on itself and display this as an error
+message. If this is not found, the Exit will instead call
+``at_failed_traverse(obj)`` on itself.
+
 Further notes
 -------------
 
@@ -221,3 +251,4 @@ For a more advanced example of a customized object class, see
 .. _Default Commandset: Commands#Command_Sets
 .. _Transit Command: Commands.html
 .. _locked: Locks.html
+.. _cmdhandler: Commands.html

@@ -21,13 +21,16 @@ Customizing the server
 -  `Apache webserver configuration`_ (optional)
 -  `Changing text encodings used by the server`_
 -  `The Connection Screen`_
+-  `Guest Logins`_
 -  `How to connect Evennia to IRC channels`_
 -  `How to connect Evennia to an IMC2 network`_
 -  `How to connect Evennia to RSS feeds`_
+-  `How to connect Evennia to Twitter`_
 
 Administrating the running game
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+-  `Changing Permissions`_ of users
 -  `Banning`_ and deleting users
 
 Working with Evennia
@@ -37,7 +40,7 @@ Working with Evennia
 -  `First steps coding with Evennia`_
 
 .. _Choosing an SQL Server: Choosing-An-SQL-Server.html
-.. _Getting Started - Installing Evennia: Getting-Started.html
+.. _Getting Started - Installing Evennia: Getting%20Started.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
 .. _Keeping your game up to date: Updating-Your-Game.html
 .. _Making your game available online: Online-Setup.html
@@ -46,9 +49,12 @@ Working with Evennia
 .. _Apache webserver configuration: Apache-Config.html
 .. _Changing text encodings used by the server: Text-Encodings.html
 .. _The Connection Screen: Connection-Screen.html
+.. _Guest Logins: Guest-Logins.html
 .. _How to connect Evennia to IRC channels: IRC.html
 .. _How to connect Evennia to an IMC2 network: IMC2.html
 .. _How to connect Evennia to RSS feeds: RSS.html
+.. _How to connect Evennia to Twitter: https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter
+.. _Changing Permissions: Building-Permissions.html
 .. _Banning: Banning.html
 .. _Setting up your work environment with version control: Version-Control.html
 .. _First steps coding with Evennia: First-Steps-Coding.html

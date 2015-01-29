@@ -2,7 +2,7 @@ Command Sets
 ============
 
 Command Sets are intimately linked with `Commands`_ and you should be
-familiar with Commands before reading this page. The two pages where
+familiar with Commands before reading this page. The two pages were
 split for ease of reading.
 
 A *Command Set* (often referred to as a !CmdSet or cmdset) is the basic
@@ -50,7 +50,14 @@ sources:
 -  The cmdsets of objects carried by the Character
 -  The cmdset of the current location
 -  The cmdset(s) of objects in the current location (this includes
-   exits)
+   exits). Note that an object does not need to share its commands with
+   its surroundings. This is controlled by its ``call`` `lock`_. For
+   example, `Character objects`_ defaults to ``call:false()`` so that
+   their command sets can only be accessed by themselves, not by other
+   objects around them. Another example might be ``call:inside()`` to
+   only make their commands available to objects inside them, or
+   ``cmd:holds()`` to make their commands available only if they are
+   held.
 -  The cmdset defined on the `Player`_ object controlling the character
    (we use the “Character” object as an example above, but since
    Characters are just normal Objects, this lookup is true for any
@@ -232,7 +239,7 @@ up on `next section`_ for some of these to make sense.
    builds the set of commands available at every moment. It tells the
    handler not to include cmdsets from available in-game channels.
 -  ``is_channel`` (bool)- this marks the cmdset as being used for an
-   in-game exit. It allows the cmdhandler to easily disregard this
+   in-game channel. It allows the cmdhandler to easily disregard this
    cmdset when other cmdsets have their ``no_channels`` flag set. It is
    set directly by the Channel object as part of initializing its
    cmdset.
@@ -290,7 +297,7 @@ Merge rules
 ~~~~~~~~~~~
 
 Basic rule is that command sets are merged in *reverse priority order*.
-That is, lower-prio sets are merged first and higher prio set sare
+That is, lower-prio sets are merged first and higher prio sets are
 merged “on top” of them. Think of it like a layered cake with the
 highest priority on top.
 
@@ -423,6 +430,8 @@ considered the same.
 .. _Players: Players.html
 .. _Adding Command Tutorial: Adding-Command-Tutorial.html
 .. _merged: CmdSets#Adding_and_merging_command_sets
+.. _lock: Locks.html
+.. _Character objects: Objects.html
 .. _Player: Players.html
 .. _channel: Communications.html
 .. _merge rules: Commands#Merge_rules

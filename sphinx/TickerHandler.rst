@@ -14,7 +14,7 @@ have. The “ticker recipe” is just one way of cranking the wheels.
 The most fine-grained way to manage the flow of time is of course to use
 `Scripts`_. Many types of operations (weather being the classic example)
 are however done on multiple objects in the same way at regular
-intervals, and for this storing separate Scripts on each object is
+intervals, and for this, storing separate Scripts on each object is
 inefficient. The way to do this is to use a ticker with a “subscription
 model” - let objects sign up to be triggered at the same interval,
 unsubscribing when the updating is no longer desired.
@@ -54,17 +54,27 @@ You can also direct the TickerHandler to call another hook:
 
         tickerhandler.add(obj, 10, hook_key="at_ten_seconds")
 
-*Remember that as far as the handler goes, it’s the object and the
-interval that identifies a subscription* - so you can only ever
-subscribe an object to call *one* hook in a given interval, never more
-(just make your one hook handle all the cases if you need that).
+And finally, you can identify different tickers for the same interval,
+using the ``idstring`` keyword:
 
-The hook method, which you have to define on your `Typeclass`_, has the
-form ``hookname(*args, **kwargs)`` where arguments and keywords are
-passed through from the ``tickerhhandler.add()`` call. Note that these
-arguments are stored in text form in order for the system to survive a
-reboot, so you may *not* use database objects as arguments or keywords;
-this will lead to unexpected results.
+.. code:: python
+
+        tickerhandler.add(obj, 10, idstring="ticker1")
+        tickerhandler.add(obj, 10, idstring="ticker2")
+
+Tickers are identified and stored as a combination of the ``obj``, their
+interval and their ``idstring`` (the latter of which is the empty string
+if not given explicitly. Note that the ``hook_key`` is not part of this
+identification, so if you add two tickers with the same interval and
+want to have them call different hooks, you must use ``idstring`` to
+separate them, or the second you add will overwrite the first.
+
+The hook method, which you have to manually pre-define on your
+`Typeclass`_, has the form ``hook_key(*args, **kwargs)`` where arguments
+and keywords are passed through from the ``tickerhhandler.add()`` call.
+Note that these arguments are stored in text form in order for the
+system to survive a reboot, so you may *not* use database objects as
+arguments or keywords; this will lead to unexpected results.
 
 When testing, you can stop all tickers in the entire game with
 ``tickerhandler.clear()``. You can also view the currently subscribed
@@ -87,8 +97,8 @@ to the change fast enough. Most likely nothing will have changed most of
 the time. So you are doing pointless calls (since skipping the call
 gives the same result as doing it). Making sure nothing’s changed might
 even be computationally expensive depending on the complexity of your
-system. Not to mention that you might need to run the check on every
-object in the database. Every second. Just to maintain status quo.
+system. Not to mention that you might need to run the check *on every
+object in the database*. Every second. Just to maintain status quo …
 
 Rather than checking over and over on the off-chance that something
 changed, consider a more proactive approach. Can you maybe implement

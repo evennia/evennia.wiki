@@ -59,10 +59,10 @@ process at your own pace to see what happens in detail.
 
 To play the tutorial “correctly”, you should *not* do so as superuser.
 The reason for this is that many game systems ignore the presence of a
-superuser and will thus not work as normal. Log out, then reconnect.
-From the login screen, create a new, non-superuser character for playing
-instead. As superuser you can of course examine things “under the hood”
-later if you want.
+superuser and will thus not work as normal. Use the ``@quell`` command
+to limit your powers or log out and reconnect as a different user. As
+superuser you can of course examine things “under the hood” later if you
+want.
 
 Gameplay
 --------

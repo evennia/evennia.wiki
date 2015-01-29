@@ -85,7 +85,7 @@ to find the accepted arguments.
 -  ``get(...)`` - this retrieves the given Attribute. Normally the
    ``value`` property of the Attribute is returned, but the method takes
    keywords for returning the Attribute object itself. By supplying an
-   ``accessing_object`` oto the call one can also make sure to check
+   ``accessing_object`` to the call one can also make sure to check
    permissions before modifying anything.
 -  ``add(...)`` - this adds a new Attribute to the object. An optional
    `lockstring`_ can be supplied here to restrict future access and also
@@ -125,7 +125,7 @@ properties:
    of using Attributes in this way). To modify this property you need to
    use the `Attribute Handler`_.
 -  ``strvalue`` - this is a separate value field that only accepts
-   strings. This severaly limits the data possible to store, but allows
+   strings. This severely limits the data possible to store, but allows
    for easier database lookups. This property is usually not used except
    when re-using Attributes for some other purpose (`Nicks`_ use it). It
    is only accessible via the `Attribute Handler`_.
@@ -365,4 +365,4 @@ type.
 .. _pickled: http://docs.python.org/library/pickle.html
 .. _typeclass: Typeclasses.html
 .. _Immutable: http://en.wikipedia.org/wiki/Immutable
-.. _Locks: here
+.. _Locks: Locks.html

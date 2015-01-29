@@ -5,7 +5,7 @@ Introduction
 This is the manual of `Evennia`_, the open source Python MU\* creation system. You should hopefully find all you need to know about coding with, extending and using the code base among these pages.
 If you have further questions you are welcome to ask them in the `Developer online chat`_ or, if you don't have time to hang around for an answer, on the `Mailing list`_.
 
-Please note that this ReadTheDocs version of the documentation is auto-converted from the original documentation found in the `Evennia wiki`_. It represents the wiki as it looked *on Sunday October 05, at 15:59 (GMT+1)*.
+Please note that this ReadTheDocs version of the documentation is auto-converted from the original documentation found in the `Evennia wiki`_. It represents the wiki as it looked *on Thursday January 29, at 19:31 (GMT+1)*.
 
 The converted version is supplied as a service for those wanting to have access to the documentation in an offline format, on their tablet or printed on paper. The conversion unfortunately means that there are occational conversion artifacts. Notably inter-documentation links and images may not work. This should hopefully not affect readability or understanding, but is something to keep in mind.
 

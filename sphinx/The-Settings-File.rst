@@ -34,6 +34,6 @@ setting, you might need to copy & paste both in order to change them and
 get the effect you want (for most commonly changed settings, this is not
 something you need to worry about).
 
-.. _Getting Started: Getting-Started.html
+.. _Getting Started: Getting%20Started.html
 .. _src/settings\_default.py: https://github.com/evennia/evennia/blob/master/src/settings_default.py
 .. _Start Stop Reload: Start-Stop-Reload.html

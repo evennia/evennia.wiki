@@ -21,11 +21,22 @@ Third-party Evennia links
 -  `Evennia on Ohloh`_
 -  `Evennia on OpenHatch`_
 -  `Evennia on PyPi`_
--  `Avaloria`_ (MUD under development, using Evennia)
--  `Winter’s Oasis`_ (MUCK under development, using Evennia)
--  `Latitude`_ (MUCK under development, using Evennia)
--  `The Last Republic`_ (RPMud under development, using Evennia)
 -  `notimetoplay post`_ about Evennia
+-  `Evennia subredit`_ (not much there yet though)
+
+Some Evennia-powered projects
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Contact us if you want to be added to this list!
+
+| ``_
+| ` <-%20[Latitude](https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
+
+-  `ZetaCron Omega`_ (MUD under development, using Evennia)
+-  `The Last Republic`_ (RPMud under development, using Evennia)
+-  `Arise and Wreak`_ (MUD under development, using Evennia)
+-  `Ellorias`_ (MUD under development, using Evennia)
+-  `Deep Shadows`_ (Shadowrun MUSH under development, using Evennia)
 
 General mud/game development ideas and discussions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -46,6 +57,8 @@ General mud/game development ideas and discussions
    1998-2001 (an archive of older issues (still relevant!) can be found
    `here <http://disinterest.org/resource/imaginary-realities/>`__).
 -  `Mud-dev wiki`_ is a slowly growing resource on MUD creation
+-  `Mud Client/Server Interaction`_ is a page on classic MUD telnet
+   protocols.
 -  `Mud Tech’s fun/cool but …`_ Greg Taylor gives good advice on mud
    design.
 -  `Nick Gammon’s hints thread`_ holds a very useful list of things to
@@ -58,8 +71,8 @@ General mud/game development ideas and discussions
    games, but with lots of general discussion about rule systems and
    game balance that could be applicable also for MUDs.
 
-Litterature
-~~~~~~~~~~~
+Literature
+~~~~~~~~~~
 
 -  Richard Bartle *Designing Virtual Worlds* (`amazon page`_) -
    Essential reading for the design of any persistent game world,
@@ -119,11 +132,14 @@ Python Info
 .. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
 .. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
 .. _Evennia on PyPi: http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha
-.. _Avaloria: http://code.google.com/p/avaloria/
-.. _Winter’s Oasis: http://blog.wintersoasis.com/
-.. _Latitude: https://github.com/dbenoy/latitude
-.. _The Last Republic: http://lastrepublicmud.blogspot.se/
 .. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
+.. _Evennia subredit: http://www.reddit.com/r/Evennia/
+.. _: -%20[Avaloria](http://code.google.com/p/avaloria/)%20(MUD%20under%20development,%20using%20Evennia)
+.. _ZetaCron Omega: http://zetacron-omega.webs.com/
+.. _The Last Republic: http://lastrepublicmud.blogspot.se/
+.. _Arise and Wreak: https://anwmud.wordpress.com/
+.. _Ellorias: https://sites.google.com/site/elloriasgame/
+.. _Deep Shadows: https://www.deepshadowsmush.com/
 .. _MudLab: http://mudlab.org/
 .. _MudConnector: http://www.mudconnect.com/
 .. _MudBytes: http://www.mudbytes.net/
@@ -134,6 +150,7 @@ Python Info
 .. _mirror2: http://www.disinterest.org/resource/MUD-Dev/
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _Mud-dev wiki: http://mud-dev.wikidot.com/
+.. _Mud Client/Server Interaction: http://cryosphere.net/mud-protocol.html
 .. _Mud Tech’s fun/cool but …: http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/
 .. _Nick Gammon’s hints thread: http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959
 .. _Lost Garden: http://www.lostgarden.com/

@@ -44,6 +44,7 @@ Evennia Component Documentation
 -  `Caches`_
 -  `Web Features`_
 -  `TickerHandler`_
+-  `Inlinefuncs`_
 -  `Spawner`_
 -  `Out-of-band communication`_
 -  `Configuration and module plugins`_
@@ -65,6 +66,7 @@ Developer brainstorms and whitepages
 features and ideas. Items here may or may not make it into Evennia down
 the road.*
 
+-  `Roadmap`_, a tentative list of future major features
 -  `Basic game system implementation`_ (inactive)
 -  `Rtclient protocol`_ (deprecated)
 -  `Change log`_ of big Evennia updates over time
@@ -74,7 +76,7 @@ the road.*
 .. _online form: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
 .. _Issue tracker: https://github.com/evennia/evennia/issues
 .. _Links: Links.html
-.. _Introduction to coding with Evennia: Coding-Introduction.html
+.. _Introduction to coding with Evennia: Coding%20Introduction.html
 .. _Evennia Licensing FAQ: Licensing.html
 .. _Contributing to Evennia: Contributing.html
 .. _Code Style Guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.txt
@@ -103,15 +105,17 @@ the road.*
 .. _Caches: Caches.html
 .. _Web Features: Web%20features
 .. _TickerHandler: TickerHandler.html
+.. _Inlinefuncs: Colours#inline-functions
 .. _Spawner: Spawner.html
 .. _Out-of-band communication: OOB.html
 .. _Configuration and module plugins: Server-Conf.html
-.. _Running and Testing Python code from inside the game: Execute-Python-Code.html
+.. _Running and Testing Python code from inside the game: Execute%20Python%20Code.html
 .. _Useful coding utilities: Coding-Utils.html
 .. _Running and writing unit tests for Evennia: Unit-Testing.html
 .. _Running processes asynchronously: Async-Process.html
-.. _Expanding Evennia with new database models: New-Models.html
+.. _Expanding Evennia with new database models: New%20Models.html
 .. _Profiling performance of a running game: Profiling.html
+.. _Roadmap: Roadmap.html
 .. _Basic game system implementation: Workshop-Default-Game.html
 .. _Rtclient protocol: Workshop.html
 .. _Change log: Evennia-Devel.html

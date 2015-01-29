@@ -12,6 +12,16 @@ which leads to more feedback, motivation and interest. Rating and
 writing a review on places like `ohloh`_, talk about what you do in a
 blog post or in mud forums, that kind of thing.
 
+Donations
+---------
+
+Evennia is an un-funded, open-source project and any monetary donations
+you want to offer are completely voluntary (but highly appreciated!). If
+you do want to show your appreciation with a donation you can do so via
+`this PayPal form`_ (you don’t even need a PayPal account yourself to do
+so). Any donations will primarily go towards paying web hosting fees for
+the evennia.com domain.
+
 Help with Documentation
 -----------------------
 
@@ -57,8 +67,45 @@ You can include your patch in an Issue or a Mailing list post. Please
 avoid pasting the full patch text directly in your post though, best is
 to use a site like `Pastebin`_ and just supply the link.
 
+Contributing with Contribs
+--------------------------
+
+While Evennia’s core is pretty much game-agnostic, Evennia comes with a
+``contrib/`` directory. This contains game systems that are more
+specialized or useful only to certain types of games. Users are welcome
+to contribute their own code to the ``contrib/`` directory. Such
+contributions should always happen via a Forked repository as described
+above.
+
+-  If you are unsure about if your idea/code is suitable as a contrib,
+   ask the devs before putting any work into it. This can also be a good
+   idea in order to not duplicate efforts and discuss implementation
+   details. Also be ready for eventual feedback and to make corrections
+   before it can be accepted into Evennia proper.
+-  If your code is intended *primarily* as an example or shows a
+   concept/principle rather than a working system, it is probably not
+   something for contrib. Instead we would be happy if you present this
+   code in the wiki as part of a new tutorial!
+-  The code should be contained within a single Python module if
+   possible. If your contribution is bigger and it makes sense we can
+   group multiple modules in its own subfolder.
+-  The code must be well documented, including comments as well as a
+   header describing what the user should do to include the contribution
+   into their game.
+-  The code itself should follow Evennia’s `Code style guidelines`_.
+-  Within the scope of your contribution, try to make it as general as
+   possible. Limit the amount of game-style-specific code if you can.
+   Assume your code will be applied to a very different game than you
+   had in mind when creating it.
+-  To make the licensing situation clear we assume all contributions are
+   released with the same license as Evennia (BSD). If this is not
+   possible for some reason, talk to us and we’ll handle it on a
+   case-by-case basis.
+
 .. _ohloh: http://www.ohloh.net/p/evennia
+.. _this PayPal form: https://www.paypal.com/se/cgi-bin/webscr?cmd=_flow&SESSION=TWy_epDPSWqNr4UJCOtVWxl-pO1X1jbKiv_-UBBFWIuVDEZxC0M_2pM6ywO&dispatch=5885d80a13c0db1f8e263663d3faee8d66f31424b43e9a70645c907a6cbd8fb4
 .. _Forking Evennia: https://github.com/evennia/evennia/wiki/Version-Control#wiki-forking-from-evennia
 .. _Pull Request: https://github.com/evennia/evennia/pulls
 .. _patch: https://secure.wikimedia.org/wikipedia/en/wiki/Patch_%28computing%29
 .. _Pastebin: http://pastebin.com/
+.. _Code style guidelines: https://github.com/evennia/evennia/blob/master/CODING_STYLE.txt

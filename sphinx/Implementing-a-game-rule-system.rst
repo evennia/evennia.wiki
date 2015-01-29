@@ -165,7 +165,7 @@ This is a module ``game/gamesrc/world/rules.py``.
 
 .. code:: python
 
-    from src.random import randint
+    from random import randint
 
     def roll_hit():
         "Roll 1d100"
@@ -272,8 +272,8 @@ Here is an example of usage in a game command:
                 caller.msg("You need to pick a target to attack.")
                 return
 
-            character1 = caller
-            character2 = caller.search(self.args)
+            character1 = self.caller
+            character2 = self.caller.search(self.args)
 
             rules.roll_challenge(character1, character2, "combat")
 

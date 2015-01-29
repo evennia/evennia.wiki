@@ -203,6 +203,9 @@ You should also implement at least two methods, ``parse()`` and
 ``func()`` (You could also implement ``perm()``, but that’s not needed
 unless you want to fundamentally change how access checks work).
 
+-  ``at_pre_cmd()`` is called very first on the command. If this
+   function returns anything that evaluates to ``True`` the command
+   execution is aborted at this point.
 -  ``parse()`` is intended to parse the arguments (``self.args``) of the
    function. You can do this in any way you like, then store the
    result(s) in variable(s) on the command object itself (i.e. on
@@ -215,7 +218,11 @@ unless you want to fundamentally change how access checks work).
    ``parse()`` for all child commands to use.
 -  ``func()`` is called right after ``parse()`` and should make use of
    the pre-parsed input to actually do whatever the command is supposed
-   to do. This is the main body of the command.
+   to do. This is the main body of the command. The return value from
+   this method will be returned from the execution as a Twisted
+   Deferred.
+-  ``at_post_cmd()`` is called after ``func()`` to handle eventual
+   cleanup.
 
 Finally, you should always make an informative `doc string`_
 (``__doc__``) at the top of your class. This string is dynamically read
@@ -462,9 +469,9 @@ command handler sequence looks for a logged-in user:
 #. Assign several useful variables to the command instance (see previous
    sections).
 #. Call ``at_pre_command()`` on the command instance.
-#. Call ``parse()`` on the command instance. This is is fed the
-   remainder of the string, after the name of the command. It’s intended
-   to pre-parse the string int a form useful for the ``func()`` method.
+#. Call ``parse()`` on the command instance. This is fed the remainder
+   of the string, after the name of the command. It’s intended to
+   pre-parse the string into a form useful for the ``func()`` method.
 #. Call ``func()`` on the command instance. This is the functional body
    of the command, actually doing useful things.
 #. Call ``at_post_command()`` on the command instance.

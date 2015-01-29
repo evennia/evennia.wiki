@@ -340,8 +340,8 @@ MUSH-like game`_ - that is instructive also if you have no interest in
 MUSHes per se. A good idea is to also get onto the `IRC chat`_ and the
 `mailing list`_ to get in touch with the community and other developers.
 
-.. _Getting Started: Getting-Started.html
-.. _Coding Introduction: Coding-Introduction.html
+.. _Getting Started: Getting%20Started.html
+.. _Coding Introduction: Coding%20Introduction.html
 .. _The Settings File: The-Settings-File.html
 .. _Reload: Start-Stop-Reload.html
 .. _Scripts: Scripts.html

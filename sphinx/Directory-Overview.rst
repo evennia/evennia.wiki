@@ -312,7 +312,7 @@ modules from.
 
 .. _Internationalization: Internationalization.html
 .. _Tutorial World: Tutorial-World-Introduction.html
-.. _get started: Getting-Started.html
+.. _get started: Getting%20Started.html
 .. _Object: Objects.html
 .. _Commands: Commands.html
 .. _Scripts: Scripts.html

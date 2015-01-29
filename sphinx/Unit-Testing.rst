@@ -40,7 +40,7 @@ relies on Python’s *unittest* module.
 The main evennia test package is built from ``src/server/tests.py``. If
 you see the imports of that module you will find that most tests are
 located in ``src/tests/`` (there are also some others such as in
-``commands/default/tests.py). In``\ src/tests/\` are a multitude of
+``commands/default/tests.py``). In ``src/tests/`` are a multitude of
 files that test evennia subsystems. These are currently mostly empty
 templates; more tests will be added gradually.
 

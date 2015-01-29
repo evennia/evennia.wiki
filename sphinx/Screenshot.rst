@@ -23,7 +23,7 @@ Bottom right we see a login into the stock game using a third-party MUD
 client (`Mudlet`_). This connects to the server via the telnet protocol
 on port 4000.
 
-.. _install: Getting-Started.html
+.. _install: Getting%20Started.html
 .. _Mudlet: http://www.mudlet.org
 
 .. |screenshot of Evennia| image:: https://raw.githubusercontent.com/wiki/evennia/evennia/evennia_screenshot3.png

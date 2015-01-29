@@ -9,7 +9,7 @@ Building basics
 -  `Default in-game commands`_
 -  `Building Quick-start`_
 -  `Giving build permissions to others`_
--  `Adding colour`_
+-  `Adding colours and other text tags`_
 -  `Customizing the connection screen`_
 
 Advanced building and World building
@@ -29,7 +29,7 @@ The Tutorial world
 .. _Default in-game commands: Default-Command-Help.html
 .. _Building Quick-start: Building-Quickstart.html
 .. _Giving build permissions to others: Building-Permissions.html
-.. _Adding colour: Colours.html
+.. _Adding colours and other text tags: Colours.html
 .. _Customizing the connection screen: Connection-Screen.html
 .. _Overview of batch processors: Batch-Processors.html
 .. _Batch-command processor: Batch-Command-Processor.html

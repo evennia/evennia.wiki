@@ -62,18 +62,18 @@ Some highlights
    Typeclasses work.
 -  ``managers`` - this is a container object that groups shortcuts to
    initiated versions of Evennia’s django *managers*. So
-   ``managers.objects`` is in fact equivalent to ``ObjectDB.objects``
-   and you can do ``managers.objects.all()`` to get a list of all
-   database objects. The managers allows to explore the database in
-   various ways. To use, do ``from ev import managers`` and access the
-   desired manager on the imported ``managers`` object.
+   ``managers.scripts`` is in fact equivalent to ``ScriptDB.objects``
+   and you can do ``managers.scripts.all()`` to get a list of all
+   `Scripts`_ in the database. The managers allow you to explore the
+   database in various ways. To use, do ``from ev import managers`` and
+   access the desired manager on the imported ``managers`` object.
 -  default\_cmds - this is a container on ``ev`` that groups all default
    commands and command sets under itself. Do
    ``from ev import default_cmds`` and you can then access any default
    command from the imported ``default_cmds`` object.
 -  ``utils, logger, gametime, ansi`` are various utilities. Especially
-   utils contains many useful functions described at the `Coding Utils`_
-   page.
+   ``ev.utils`` (a shortcut to the ``src.utils.utils`` module) contains
+   many useful functions described at the `Coding Utils`_ page.
 -  ``syscmdkeys`` is a container that holds all the system-command keys
    needed to define system commands. Similar to the ``managers``
    container, you import this and can then access the keys on the
@@ -90,18 +90,19 @@ level down. Hence you can do
 
 .. code:: python
 
-    import ev print ev.default_cmds.CmdLook 
+        import ev
+        print ev.default_cmds.CmdLook 
 
 or import one level down
 
 .. code:: python
 
-         from ev import default_cmds
-         print default_cmds.CmdLook
+        from ev import default_cmds
+        print default_cmds.CmdLook
 
 but you *cannot* import two levels down
 
-::
+.. code:: python
 
          from ev.default_cmds import CmdLook # error!
 
@@ -116,4 +117,5 @@ package you import you can always bypass ``ev`` and import directly from
 .. _Typeclass: Typeclasses.html
 .. _ipython: http://ipython.org/
 .. _this page: http://code.google.com/p/evennia/wiki/ExecutePythonCode#Running_a_Python_Parser_outside_the_game
+.. _Scripts: Scripts.html
 .. _Coding Utils: Coding-Utils.html

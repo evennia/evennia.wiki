@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 94 entries in the wiki.
+There are 95 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized.
@@ -23,7 +23,7 @@ There are 94 entries in the wiki.
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information about the various database systems which are supported.
 - [Coding introduction](Coding Introduction) - Some brief points to think about when starting to use the system.
 - [Coding utils](Coding-Utils) - A non-complete list of some of the useful code utilities in src/utils.
-- [Colours](Colours) - Describes the markup for adding colours to text.
+- [Colours](Colours) - Describes the markup for adding colours and other tags to text.
 - [Command cooldown](Command-Cooldown) - A tutorial for making commands that cannot be repeated until after a cooldown time has passed.
 - [Command duration](Command-Duration) - A tutorial for creating commands that take time to complete (advanced). 
 - [Command prompt](Command-Prompt) - A little hint for how to add a command prompt for players to see.
@@ -85,6 +85,7 @@ There are 94 entries in the wiki.
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
 - [Tutorial:  aggressive npcs](Tutorial:--Aggressive-NPCs) - A tutorial on making NPC's do things (like attack) when a character enters.
+- [Tutorial:  vehicles](Tutorial:--Vehicles) - A page about Tutorial:  vehicles.
 - [Tutorial: tweeting game stats](Tutorial: Tweeting Game Stats) - A tutorial on tweeting game stats automatically.
 - [Tutorials](Tutorials) - Overview of all tutorial-type documentation.
 - [Typeclasses](Typeclasses) - The main technical description of a core concept - how Typeclasses are used and work.

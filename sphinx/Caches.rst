@@ -6,7 +6,7 @@ read-through.*
 
 Evennia is a fully persistent system, which means that it will store
 things in the database whenever its state changes. Since accessing the
-database i comparably expensive, Evennia uses an extensive *caching*
+database is comparably expensive, Evennia uses an extensive *caching*
 scheme. Caching normally means that once data is read from the database,
 it is stored in memory for quick retrieval henceforth. Only when data
 changes will the database be accessed again (and the cache updated).
@@ -24,7 +24,7 @@ try to “bang the metal” with Evennia, you should know what you are
 seeing.
 
 All caching schemes except Idmapper is centralized in
-``src/server.caches/py``. You can turn off all caches handled by that
+``src/server/caches.py``. You can turn off all caches handled by that
 module by use of the ``GAME_CACHE_TYPE`` setting.
 
 The default ``@server`` command will give a brief listing of the memory
@@ -39,11 +39,11 @@ The idmapper is an external third-party system that sits in
 all database models in the game. This means that a given database object
 is represented by the same memory area whenever it is accessed.
 | This may sound trivial but it is not - in plain Django there is no
-such guarantee. Doing something like ``objdb.test = "Test"`` (were objdb
-is a django model instance) would be unsafe and most likely the ``test``
-variable would be lost next time the model is retrieved from the
-database. As Evennia ties `Typeclasses`_ to django models, this would be
-a catastophy.
+such guarantee. Doing something like ``objdb.test = "Test"`` (where
+objdb is a django model instance) would be unsafe and most likely the
+``test`` variable would be lost next time the model is retrieved from
+the database. As Evennia ties `Typeclasses`_ to django models, this
+would be a catastrophe.
 
 Idmapper is originally a memory saver for django websites. In the case
 of a website, object access is brief and fleeting - not so for us. So we
@@ -116,7 +116,7 @@ On-object Attribute cache
 the first access or assignment, ``obj.db.attrname`` is as fast as
 accessing any normal python property - this removes the necessity for
 subsequent database look-ups in order to retrieve attributes. Both
-``db`` and ``ndn`` work the same way in this regard.
+``db`` and ``ndb`` work the same way in this regard.
 
 Due to the possibility of storing objects in Attributes, the system
 cannot cache the value of data stored in the Attribute (this would allow
