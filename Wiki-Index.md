@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 88 entries in the wiki.
+There are 94 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized.
@@ -21,12 +21,12 @@ There are 88 entries in the wiki.
 - [Building quickstart](Building-Quickstart) - Introduces some basic commands and builds some example objects.
 - [Caches](Caches) - Description of the memory caching done under the hood (advanced).
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information about the various database systems which are supported.
-- [Coding introduction](Coding-Introduction) - Some brief points to think about when starting to use the system.
+- [Coding introduction](Coding Introduction) - Some brief points to think about when starting to use the system.
 - [Coding utils](Coding-Utils) - A non-complete list of some of the useful code utilities in src/utils.
 - [Colours](Colours) - Describes the markup for adding colours to text.
 - [Command cooldown](Command-Cooldown) - A tutorial for making commands that cannot be repeated until after a cooldown time has passed.
 - [Command duration](Command-Duration) - A tutorial for creating commands that take time to complete (advanced). 
-- [Command prompt](Command-Prompt) - A tutorial for hard-coding a command prompt for players to see.
+- [Command prompt](Command-Prompt) - A little hint for how to add a command prompt for players to see.
 - [Command sets](Command-Sets) - Containers for commands, merges to describe which commands are avaiable at any moment.
 - [Commands](Commands) - Main technical description of commands and how they work.
 - [Communications](Communications) - How to code with Channels, Messages and other systems for sending info to others.
@@ -39,13 +39,15 @@ There are 88 entries in the wiki.
 - [Ev api](ev-API) - An alias-module, the easiest way to access and learn what is available.
 - [Evennia devel](Evennia-Devel) - Changelog over Evennia development over the years.
 - [Evennia introduction](Evennia-Introduction) - The first introduction to what Evennia is. You should have read this already.
-- [Execute python code](Execute-Python-Code) - How to run snippets of Python code from inside the game, for testing and experimenting.
+- [Execute python code](Execute Python Code) - How to run snippets of Python code from inside the game, for testing and experimenting.
 - [First steps coding](First-Steps-Coding) - Tutorial describing the very first steps for setting everything up before you can start to code.
 - [Game planning](Game-Planning) - A list of things to think about before jumping into making your first game.
 - [Getting help](Getting-Help) - How to get help if you are stuck.
-- [Getting started](Getting-Started) - Explains how to download, install and start Evennia for the first time.
+- [Getting started](Getting Started) - Explains how to download, install and start Evennia for the first time.
+- [Guest logins](Guest-Logins) - A page about Guest logins.
 - [Help system](Help-System) - How to use and add help files to the game.
 - [Home](Home) - Wiki front page.
+- [How to connect evennia to twitter](How-to-connect-Evennia-to-Twitter) - Connecting your game to a twitter account.
 - [How to get and give help](How-To-Get-And-Give-Help) - Summing up how to best get help or give it.
 - [Imc2](IMC2) - Connecting your game to an external InterMud channel.
 - [Implementing a game rule system](Implementing-a-game-rule-system) - Tutorial giving ideas about creating a game rule system
@@ -55,7 +57,7 @@ There are 88 entries in the wiki.
 - [Links](Links) - A long list of Evennia, MUD and other game-related resources.
 - [Locks](Locks) - How to check for access and define what gives access or not.
 - [Manually configuring colour](Manually-Configuring-Colour) - A tutorial on how to make it so players can turn on and off colour in your game.
-- [New models](New-Models) - Expanding the database with new models (advanced). 
+- [New models](New Models) - Expanding the database with new models (advanced). 
 - [Nicks](Nicks) - Re-naming how to access and find other entities, without modifying them.
 - [Objects](Objects) - Describes the basic Object typeclass - the base for all in-game things.
 - [Online setup](Online-Setup) - Goes through the options for getting your game visible online and how to do it.
@@ -65,6 +67,7 @@ There are 88 entries in the wiki.
 - [Portal sessions and protocols](Portal-Sessions-and-Protocols) - Implementing new server protocols (advanced).
 - [Profiling](Profiling) - A page about Profiling.
 - [Quirks](Quirks) - Some less-than-intuitive things we know people have trouble getting their heads around.
+- [Roadmap](Roadmap) - A tentative list of future Evennia milestones
 - [Rss](RSS) - How to connect your game to an external RSS feed.
 - [Screenshot](Screenshot) - A screenshot of Evennia running.
 - [Scripts](Scripts) - Controls time and can store data that has no in-game existence.
@@ -78,8 +81,11 @@ There are 88 entries in the wiki.
 - [The settings file](The-Settings-File) - Describes the Settings file and some caveats.
 - [Ticker scripts](Ticker-Scripts) - How to set up tickers that trigger objects at regular intervals.
 - [Tickerhandler](TickerHandler) - A page about Tickerhandler.
+- [Turn based combat system](Turn based Combat System) - Describes how to build a combat system from scratch
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
+- [Tutorial:  aggressive npcs](Tutorial:--Aggressive-NPCs) - A tutorial on making NPC's do things (like attack) when a character enters.
+- [Tutorial: tweeting game stats](Tutorial: Tweeting Game Stats) - A tutorial on tweeting game stats automatically.
 - [Tutorials](Tutorials) - Overview of all tutorial-type documentation.
 - [Typeclasses](Typeclasses) - The main technical description of a core concept - how Typeclasses are used and work.
 - [Unit testing](Unit-Testing) - Describes how to expand the code with automatic testing suites.
@@ -89,7 +95,7 @@ There are 88 entries in the wiki.
 - [Weather tutorial](Weather-Tutorial) - A tutorial on using tickers to make days go by.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create a new web page displaying character info
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
-- [Web tutorial](Web-Tutorial) - Give some examples on how to edit the web interface.
+- [Web tutorial](Web-Tutorial) - Gives examples on how to customize the the web interface.
 - [Wiki index](Wiki-Index) - This very index.
 - [Workshop](Workshop) - A discontinued project by an old dev.
 - [Workshop default game](Workshop-Default-Game) - A discontinued project by an old dev.

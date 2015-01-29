@@ -34,6 +34,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Caches](Caches)
 - [Web Features](Web features)
 - [TickerHandler](TickerHandler)
+- [Inlinefuncs](Colours#inline-functions)
 - [Spawner](Spawner)
 - [Out-of-band communication](OOB)
 - [Configuration and module plugins](Server Conf)
@@ -50,6 +51,7 @@ This page serves as a central nexus for useful information regarding coding usin
 ### Developer brainstorms and whitepages
 
 *In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road.*
+- [Roadmap](Roadmap), a tentative list of future major features
 - [Basic game system implementation](Workshop Default Game) (inactive)
 - [Rtclient protocol](Workshop) (deprecated)
 - [Change log](Evennia Devel) of big Evennia updates over time

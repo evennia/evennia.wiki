@@ -91,6 +91,23 @@ Characters are objects controlled by [Players](Players). When a new Player logs 
 
 The exit functionality is all defined on the Exit typeclass, so you could in principle completely change how exits work in your game (it's not recommended though, unless you really know what you are doing). Exits are [locked](Locks) using an access_type called *traverse* and also make use of a few hook methods for giving feedback if the traversal fails.  See `ev.Exit` for more info, that is also what you should inherit from to make custom exit types. Change the default class used by e.g. `@dig` and `@open` by editing `BASE_EXIT_TYPECLASS` in your settings. 
 
+The process of traversing an exit is as follows:
+
+1. The traversing `obj` sends a command that matches the Exit-command name on the Exit object. The [cmdhandler](Commands) detects this and triggers the command defined on the Exit. Traversal always involves the "source" (the current location) and the `destination` (this is stored on the Exit object). 
+1. The Exit command checks the `traverse` lock on the Exit object
+1. The Exit command triggers `at_traverse(obj, destination)` on the Exit object.
+1. In `at_traverse`, `object.move_to(destination)` is triggered. This triggers the following hooks, in order:
+    1. `obj.at_before_move(destination)` - if this returns False, move is aborted.
+    1. `origin.at_before_leave(obj, destination)`
+    1. `obj.announce_move_from(destination)`
+    1. Move is performed by changing `obj.location` from source location to `destination`.
+    1. `obj.announce_move_to(source)`
+    1. `destination.at_object_receive(obj, source)`
+    1. `obj.at_after_move(source)`
+1. On the Exit object, `at_after_traverse(obj, source)` is triggered.
+
+If the move fails for whatever reason, the Exit will look for an Attribute `err_traverse` on itself and display this as an error message. If this is not found, the Exit will instead call `at_failed_traverse(obj)` on itself. 
+
 ## Further notes
 
 For a more advanced example of a customized object class, see `game/gamesrc/objects/examples/red_button.py`.

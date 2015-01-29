@@ -4,7 +4,7 @@
 
 *Nicks*, short for *Nicknames* is a system allowing an object (usually a [Player](Players)) to assign custom replacement names for other game entities. 
 
-Nicks are not to be confused with *Aliases*. Setting an Alias on a game entity actually changes an inherent attribute on that entity, and everyone in the game will be able to use that alias to address the entity thereafter. A *Nick* on the other hand, is an alternate name *you alone* can use to refer to that entity. The nicknamed entitity is not changed in any way. The principle is very simple - Evennia simply scans your input looking for a defined nick and replaces it with the full, "real" name before passing it on. In the default system nicks are controlled with the simple `nick` command, but the system can be expanded for other uses too. 
+Nicks are not to be confused with *Aliases*. Setting an Alias on a game entity actually changes an inherent attribute on that entity, and everyone in the game will be able to use that alias to address the entity thereafter. A *Nick* on the other hand, is an alternate name *you alone* can use to refer to that entity. The nicknamed entity is not changed in any way. The principle is very simple - Evennia simply scans your input looking for a defined nick and replaces it with the full, "real" name before passing it on. In the default system nicks are controlled with the simple `nick` command, but the system can be expanded for other uses too. 
 
 Default Evennia use Nicks in three flavours that determine when Evennia actually tries to do the substitution.
 
@@ -40,7 +40,7 @@ Nicks could also be used as the start for building a "recog" system suitable for
 
 ## Coding with nicks
 
-Nicks are are stored as the `Nick` database model and are referred from the normal Evennia [objec](Objects) through the `nicks` property - this is known as the *NickHandler*. The NickHandler offers effective error checking, searches and conversion.  
+Nicks are stored as the `Nick` database model and are referred from the normal Evennia [objec](Objects) through the `nicks` property - this is known as the *NickHandler*. The NickHandler offers effective error checking, searches and conversion.  
 
 ```python
     # A command/channel nick:

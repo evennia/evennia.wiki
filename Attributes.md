@@ -47,7 +47,7 @@ If you use `all` as the name of an attribute, this will be used instead. Later d
 You can also access Attributes through the `AttributeHandler`. This is named `attributes` and sits on all typeclassed objects (like `rose.attributes.get()`). Through this you can for example access attributes whose names were determined at run-time. [Explore the Code](https://github.com/evennia/evennia/blob/master/src/typeclasses/models.py#L199) to find the accepted arguments.
 
 - `attributes.has(...)` - this checks if the object has an Attribute with this key. This is equivalent to doing `obj.db.key`.
-- `get(...)` - this retrieves the given Attribute. Normally the `value` property of the Attribute is returned, but the method takes keywords for returning the Attribute object itself. By supplying an `accessing_object` oto the call one can also make sure to check permissions before modifying anything.
+- `get(...)` - this retrieves the given Attribute. Normally the `value` property of the Attribute is returned, but the method takes keywords for returning the Attribute object itself. By supplying an `accessing_object` to the call one can also make sure to check permissions before modifying anything.
 - `add(...)` - this adds a new Attribute to the object. An optional  [lockstring](Locks) can be supplied here to restrict future access and also the call itself may be checked against locks.
 - `remove(...)` - Remove the given Attribute. This can optionally be made to check for permission before performing the deletion.
 - `clear(...)`  - removes all Attributes from object.
@@ -64,7 +64,7 @@ An Attribute object is stored in the database. It has the following properties:
 - `key` - the name of the Attribute. When doing e.g. `obj.db.attrname = value`, this property is set to `attrname`.
 - `value` - this is the value of the Attribute. This value can be anything which can be pickled - objects, lists, numbers or what have you (see [this section](Attributes#What_types_of_data_can_I_save_in_an_Attribute) for more info). In the example `obj.db.attrname = value`, the `value` is stored here.
 - `category` - this is an optional property that is set to None for most Attributes. Setting this allows to use Attributes for different functionality. This is usually not needed unless you want to use Attributes for very different functionality ([Nicks](Nicks) is an example of using Attributes in this way). To modify this property you need to use the [Attribute Handler](Attributes#The_Attribute_Handler).
-- `strvalue` - this is a separate value field that only accepts strings. This severaly limits the data possible to store, but allows for easier database lookups. This property is usually not used except when re-using Attributes for some other purpose ([Nicks](Nicks) use it). It is only accessible via the [Attribute Handler](Attributes#The_Attribute_Handler).
+- `strvalue` - this is a separate value field that only accepts strings. This severely limits the data possible to store, but allows for easier database lookups. This property is usually not used except when re-using Attributes for some other purpose ([Nicks](Nicks) use it). It is only accessible via the [Attribute Handler](Attributes#The_Attribute_Handler).
 
 There are also two special properties:
 
@@ -172,7 +172,7 @@ Remember, this is only valid for mutable iterables - lists and dicts and combina
 
 Attributes are normally not locked down by default, but you can easily change that for individual Attributes (like those that may be game-sensitive in games with user-level building). 
 
-First you need to set a *lock string* on your Attribute. Lock strings are specified [Locks](here). The relevant lock types are 
+First you need to set a *lock string* on your Attribute. Lock strings are specified [Locks](Locks). The relevant lock types are 
 
 - `attrread` - limits who may read the value of the Attribute
 - `attredit` - limits who may set/change this Attribute

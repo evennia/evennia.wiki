@@ -19,7 +19,7 @@ In code, the settings is accessed through
     servername = settings.SERVER_NAME
 ```
 
-Each setting appears as a property on the imported `settings` object. You can also explore all possible options with `ev.settings_full` (this also includes advanced Django defaults that are not not touched in default Evennia). 
+Each setting appears as a property on the imported `settings` object. You can also explore all possible options with `ev.settings_full` (this also includes advanced Django defaults that are not touched in default Evennia). 
 
 It should be pointed out that when importing `settings` into your code like this, it will be *read only*. You cannot edit your settings in code. The only way to change an Evennia setting is to edit `game/settings.py` directly. You most often need to restart the server (possibly also the Portal) before a changed setting becomes available. 
 

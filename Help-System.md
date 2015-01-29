@@ -14,7 +14,7 @@ This will show a list of help entries, ordered after categories. You will find t
 
 One important use of the help system is to teach the use of in-game commands. Evennia offers a dynamically updated help system for all your commands, new and old, known simply as the *auto-help system*. Only commands that you and your character can actually currently use are picked up by the auto-help system. That means an admin will see a considerably larger amount of help topics than a normal player when using the `help` command. 
 
-The auto-help system uses the `__doc__` strings of your command definitions and formats this to a nice-looking help entry. This makes for a very easy way to keep the help updated - just document your commands well abd updating the help file is just a `@reload` away. There is no need to manually create and maintain help database entries for commands; as long as you keep the docstrings updated your help will be dynamically updated for you as well.
+The auto-help system uses the `__doc__` strings of your command definitions and formats this to a nice-looking help entry. This makes for a very easy way to keep the help updated - just document your commands well and updating the help file is just a `@reload` away. There is no need to manually create and maintain help database entries for commands; as long as you keep the docstrings updated your help will be dynamically updated for you as well.
 
 Example (from a module with command definitions): 
 
@@ -30,16 +30,22 @@ Example (from a module with command definitions):
          test - test the command
          run  - do something else
     
-       This is my own command that does things to you when you
-       supply it with arguments. 
+       This is my own command that does this and that.
     
        """
-       ...
-       help_category = "Building"
-        ...
+       # [...]
+
+       help_category = "General"    # default
+       auto_help = True             # default
+       
+       # [...]
 ```
 
-The text at the very top of the command class definition is the class' `__doc__`-string and will be shown to users looking for help. Try to use a consistent format - all default commands are using the structure shown above. You should also supply the `help_category` class property if you can; this helps to group help entries together for easier finding (if you don't supply a help_category, "General" will be assumed). 
+The text at the very top of the command class definition is the class' `__doc__`-string and will be shown to users looking for help. Try to use a consistent format - all default commands are using the structure shown above. 
+
+You should also supply the `help_category` class property if you can; this helps to group help entries together for people to more easily find them. See the `help` command in-game to see the default categories. If you don't specify the category, "General" is assumed. 
+
+If you don't want your command to be picked up by the auto-help system at all (like if you want to write its docs manually using the info in the next section or you use a [cmdset](Command Sets) that has its own help functionality) you can explicitly set `auto_help` class property to `False` in your command definition.
 
 ## Other help entries (entries stored in database)
 
@@ -47,18 +53,20 @@ Not all help entries concern commands. You will also probably need help entries 
 
 A help entry consists of four parts: 
 
-- The *topic*. This is the name of the help entry. This is what players search for when they are looking for help. The topic can contain spaces and also partual matches will be found.
+- The *topic*. This is the name of the help entry. This is what players search for when they are looking for help. The topic can contain spaces and also partial matches will be found.
 - The *help category*. Examples are *Administration*, *Building*, *Comms* or *General*. This is an overall grouping of similar help topics, used by the engine to give a better overview.
 - The *text* - the help text itself, of any length.
 - locks - a [lock definition](Locks). This can be used to limit access to this help entry, maybe because it's staff-only or otherwise meant to be restricted. Help commands check for `access_type`s `view` and `edit`. An example of a lock string would be `view:perm(Builders)`.
 
 You can create new help entries in code by using `src.utils.create.create_help_entry()`:
+
 ```python
-    from src.utils import create 
-    entry = create.create_help_entry("emote", 
-                                     "Emoting is important because ...", 
-                                     category="Roleplaying", locks="view:all()"):
+from src.utils import create 
+entry = create.create_help_entry("emote", 
+                  "Emoting is important because ...", 
+                  category="Roleplaying", locks="view:all()")
 ```
+
 From inside the game those with the right permissions can use the `@sethelp` command to add and modify help entries. 
 
     > @sethelp/add emote = The emote command is ...
@@ -71,4 +79,4 @@ If the category *Roleplaying* did not already exist, it is created and will appe
 
 You can, finally, define a lock for the help entry by following the category with a [lock definition](Locks): 
 
-    > @sethelp/add emote, Roleplaying, view:all() = Emoting is important because ...
+    > @sethelp/add emote, Roleplaying, view:all() = Emoting is ... 

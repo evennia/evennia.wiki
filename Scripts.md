@@ -33,7 +33,7 @@ This should cause some random messages to appear at random intervals.
 
 This will kill the script again. You can use the `@scripts` command to list all active scripts in the game. Evennia also creates a few default ones. 
 
-Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit sripts from `ev.Script`. 
+Custom script modules are usually stored in `game/gamesrc/scripts`. As a convenience you can inherit scripts from `ev.Script`. 
 
 If you add scripts to [Objects](Objects) the script can then manipulate the object as desired. The script is added to the object's *script handler*, called simply `scripts`. The handler takes care of all initialization and startup of the script for you.
 
@@ -88,13 +88,13 @@ Running methods (usually called automatically by the engine, but possible to als
 - `unpause()` - resumes a previously paused script. The `at_start()` hook *will* be called to allow it to reclaim its internal state. Timers etc are restored to what they were before pause. The server automatically un-pauses all paused scripts after a server reload.
 - `force_repeat()` - this will forcibly step the script, regardless of when it would otherwise have fired. The timer will reset and the `at_repeat()` hook is called as normal. This also counts towards the total number of repeats, if limited. 
 - `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`.
-- `remaining_repeast()` - if the Script should run a limited amount of times, this tells us how many are currently left.  
+- `remaining_repeats()` - if the Script should run a limited amount of times, this tells us how many are currently left.  
 
 ## Defining new Scripts
 
 There are two ways to create a new Script type:
 
-1. Creating a Script instance using `ev.create_script()`. This function takes all the important script parameters (`interval`, `locks`, `start_delay` etc) as keyword arguments. It will return a newly instanced (and started) script object. If you set the keyword `persistent=True`, the returned Script will survive a reload too. 
+1. Creating a Script instance using `ev.create_script()`. This function takes all the important script parameters (`interval`, `locks`, `start_delay` etc) as keyword arguments. It will return a newly instanced (and started) script object. If you set the keyword `persistent=True`, the returned Script will survive a server reset/reboot too. 
 1. Define a new Script [Typeclass](Typeclasses). This you do in a file in `game/gamesrc/scripts` (copy the script template from the `examples/` folder so you have something to start from). Below is an example Script Typeclass.
 
 ```python
@@ -140,10 +140,10 @@ Note that if you were to give a keyword argument to `create_script`, that would 
 
 ```python
     create_script('game.gamesrc.scripts.weather.Weather', obj=myroom, 
-                   permanent=False, interval=10*60)
+                   persistent=False, interval=10*60)
 ```
 
-This particular instance of the Weather Script would run with a 10 minute interval. It would also not survive a server reload. 
+This particular instance of the Weather Script would run with a 10 minute interval. It would also not survive a server reset/reboot. 
 
 From in-game you can use the `@script` command as usual to get to your Typeclass:
 

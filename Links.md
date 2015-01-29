@@ -16,11 +16,20 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
 - [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
-- [Avaloria](http://code.google.com/p/avaloria/) (MUD under development, using Evennia)
-- [Winter's Oasis](http://blog.wintersoasis.com/) (MUCK under development, using Evennia)
-- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia)
-- [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
+- [Evennia subredit](http://www.reddit.com/r/Evennia/) (not much there yet though)
+
+#### Some Evennia-powered projects
+
+Contact us if you want to be added to this list!
+
+[](- [Avaloria](http://code.google.com/p/avaloria/) (MUD under development, using Evennia))
+[](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
+- [ZetaCron Omega](http://zetacron-omega.webs.com/) (MUD under development, using Evennia)
+- [The Last Republic](http://lastrepublicmud.blogspot.se/) (RPMud under development, using Evennia)
+- [Arise and Wreak](https://anwmud.wordpress.com/) (MUD under development, using Evennia)
+- [Ellorias](https://sites.google.com/site/elloriasgame/) (MUD under development, using Evennia)
+- [Deep Shadows](https://www.deepshadowsmush.com/) (Shadowrun MUSH under development, using Evennia)
 
 ### General mud/game development ideas and discussions
 
@@ -33,13 +42,14 @@ This is a list of resources that may be useful for Evennia users and developers.
 - Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
 - [Imaginary Realities](http://journal.imaginary-realities.com/) is a recently restarted e-magazine on game and MUD design. It was very influential back during its first run 1998-2001 (an archive of older issues (still relevant!) can be found [here](http://disinterest.org/resource/imaginary-realities/)).
 - [Mud-dev wiki](http://mud-dev.wikidot.com/) is a slowly growing resource on MUD creation
+- [Mud Client/Server Interaction](http://cryosphere.net/mud-protocol.html) is a page on classic MUD telnet protocols.
 - [Mud Tech's fun/cool but ...](http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/) Greg Taylor gives good advice on mud design.
 - [Nick Gammon's hints thread](http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959) holds a very useful list of things to think about when starting your new MUD.
 - [Lost Garden](http://www.lostgarden.com/) is a game development blog with long and interesting articles (not MUD-specific)
 - [What Games Are](http://whatgamesare.com/) is a blog about general game design (not MUD-specific)
 - [The Alexandrian](http://thealexandrian.net/) is a blog about tabletop roleplaying and board games, but with lots of general discussion about rule systems and game balance that could be applicable also for MUDs.
 
-### Litterature
+### Literature
 
 - Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Discusses basically everything you need to think about and more.
 - Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and is very easy to follow for a modern reader. Required reading if you think of implementing a sane game economic system.

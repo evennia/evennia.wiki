@@ -128,8 +128,9 @@ A lock function must always accept at least two arguments - the *accessing objec
 - `attr_gt(attrname, value)` - checks so accessing_object has a value larger (`>`) than the given value.
 - `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for `>=`, `<`, `<=` and `!=`.
 - `holds(objid)` - checks so the accessing objects contains an object of given name or dbref.
+- `inside()` - checks so the accessing object is inside the accessed object (the inverse of `holds()`).
 - `pperm(perm)`, `pid(num)/pdbref(num)` - same as `perm`, `id/dbref` but always looks for permissions and dbrefs of *Players*, not on Characters.
-
+- `serversetting(settingname, value)` - Only returns True if Evennia has a given setting or a setting set to a given value. 
 ## Checking simple strings
 
 Sometimes you don't really need to look up a certain lock, you just want to check a lockstring. A common use is inside Commands, in order to check if a user has a certain permission. The lockhandler has a method `check_lockstring(accessing_obj, lockstring, bypass_superuser=False)` that allows this.
@@ -137,7 +138,7 @@ Sometimes you don't really need to look up a certain lock, you just want to chec
 ```python
      # inside command definition
      if not self.caller.locks.check_lockstring(self.caller, "dummy:perm(Wizards)"):
-         self.caller.msg("You must be Wizard or higher to do this!"
+         self.caller.msg("You must be Wizard or higher to do this!")
          return
 ```
 
@@ -157,7 +158,7 @@ Let's say we have a `red_key` object. We also have red chests that we want to un
 
 This gives the `red_key` object the permission "unlocks_red_chests". Next we lock our red chests:
 
-    @lock unlock:perm(unlocks_red_chests)
+    @lock red chest = unlock:perm(unlocks_red_chests)
 
 What this lock will expect is to the fed the actual key object. The `perm()` lock function will check the permissions set on the key and only return true if the permission is the one given. 
 
@@ -228,7 +229,7 @@ The `@quell` command can be used to enforce the `perm()` lockfunc to ignore perm
 
     examine: attr(eyesight, excellent) or perm(Builders)
 
-You are only allowed to do *examine* on this object if you have 'excellent' eyesight or is a Builder. 
+You are only allowed to do *examine* on this object if you have 'excellent' eyesight (that is, has an Attribute `eyesight` with the value `excellent` defined on yourself) or if you have the "Builders" permission string assigned to you. 
 
     open: holds('the green key') or perm(Builder) 
 
@@ -236,7 +237,7 @@ This could be called by the `open` command on a "door" object. The check is pass
 
     cmd: perm(Builders)
 
-Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even call upon a particular command or not. When you define a command, this is the kind of lock you must set. See the default command set for lots of examples. 
+Evennia's command handler looks for a lock of type `cmd` to determine if a user is allowed to even call upon a particular command or not. When you define a command, this is the kind of lock you must set. See the default command set for lots of examples. If a character/player don't pass the `cmd` lock type the command will not even appear in their `help` list.
 
     cmd: not perm(no_tell)
 
@@ -249,7 +250,9 @@ Evennia's command handler looks for a lock of type `cmd` to determine if a user 
     new_obj.locks.add(lockstring)
 ```
 
-This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Wizards and the creator may delete it. Everyone can pick it up.  ## A complete example of setting locks on an object
+This is how the `@create` command sets up new objects. In sequence, this permission string sets the owner of this object be the creator (the one  running `@create`). Builders may examine the object whereas only Wizards and the creator may delete it. Everyone can pick it up.  
+
+## A complete example of setting locks on an object
 
 Assume we have two objects - one is ourselves (not superuser) and the other is an [Object](Objects) called `box`. 
 

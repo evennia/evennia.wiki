@@ -13,7 +13,7 @@ The server ships with a default set of player commands that are similar to the M
 
 ## Can I test it somewhere?
 
-There is a demo install of Evennia available. You can test it directly in your browser by going to http://demo.evennia.com. If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
+There is a demo install of Evennia available. You can test it directly in your browser by [clicking here](http://176.58.89.89:8888/). If you prefer using a third-party mud client you can instead connect it to _176.58.89.89_ using port _4444_.
 
 There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [here](Tutorial World Introduction).
 
@@ -46,7 +46,7 @@ Here is a [screenshot](Screenshot) of Evennia.
 
 ### Standards/Protocols supported
 
-- Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/))
+- Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/), MXP links)
 - ANSI, xterm256 colours
 - SSH
 - SSL

@@ -16,7 +16,7 @@ The prototype dictionary allows the following (optional) keys and corresponding 
 
  - "key" - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
  - "typeclass" - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`.
- - "location" - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. 
+ - "location" - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. Note that if you use the spawner functionality in code (see below), no `location` will be set by default.
  - "home" - a valid `#dbref. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist. 
  - "destination" - a valid `#dbref`. Only used by exits.
  - "permissions" - string or list of permission strings, like `["Players", "may_use_red_door"]`
@@ -64,7 +64,7 @@ TROLL_SHAMAN = {"prototype": "TROLL",
                 "key": "Troll shaman",
                 "spells": ["ice cone", "poison dart"]}
 # Boss creature
-ELITE_TROLL = {"health": randint(40-50),
+ELITE_TROLL = {"health": randint(40, 50),
                "attacks": ["fists", "charge"],
                "regeneration_speed": 2}
 # Magical boss
@@ -75,7 +75,11 @@ SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
 TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "SHAMAN_BOSS"),
                         "key": "Grunt the bone crusher"}
 ````
-See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. With the above prototypes loaded you could then use `@spawn` to easily add troll shaman from the prototype:
+See `game/gamesrc/world/examples/prototypes.py` for an example involving goblins. 
+
+(Note how in this example `ELITE_TROLL` has no `prototype` of its own. This still makes `ELITE_TROLL` useful in order to decorate other prototypes (like we do for the shaman boss). But if you wanted to create an `ELITE_TROLL` on its own you would get a normal Object and not a Troll since `prototype` is not set to point back to a prototype where the `Troll` typeclass is defined.)
+
+With the above prototypes loaded you could then use `@spawn` to easily add troll shaman from the prototype:
 
     @spawn TROLL_SHAMAN
 
@@ -95,14 +99,14 @@ In code you access the spawner mechanism directly via the call
     new_objects = src.utils.spawner.spawn(*prototype)
 ````
 
-All arguments are prototype dictionaries. The function will return a matching list of created objects. 
+All arguments are prototype dictionaries. The function will return a matching list of created objects. Note that no `location` will be set automatically when using `src.utils.spawner.spawn()`, you have to specify `location` explicitly. 
 
 By default the spawner looks to `settings.PROTOTYPE_MODULES` to determine which parents are available to use. If you want you can instead use the `prototype_modules` keyword to give a list of modules to use instead. Finally, calling `spawn(return_prototypes=True)` will only return a dictionary of all the available prototypes from all modules (no objects will be created, this is useful for information purposes).
 
 ## Spawning versus Typeclasses - a discussion
 
-The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Troll" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Troll` class inheriting from `Mobile`. The `Troll` class expands on the Mobile with special stuff like stomping, shape-shifting code, regeneration or whatever trolls need.
+The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Goblin" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Troll` class inheriting from `Mobile`. The `Goblin` class expands on the Mobile with special stuff like group AI, the ability to patrol, digging or whatever functionality goblins need.
 
-But what if all we wanted were small variations to be base Troll? Say we want grey-skinned and green-skinned trolls or trolls that can cast spells? Or maybe we just want individual trolls to have different weapons? We *could* make subclasses of `Troll`, like `GreySkinnedTroll` and `TrollWieldingClub` but that seems a bit excessive (and a lot of code for every little thing). Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear? 
+But what if all we wanted were small variations to be base Goblin? Say we want grey-skinned and green-skinned goblins or goblins that can cast spells? Or maybe we just want individual goblins to have different weapons? We *could* make subclasses of `Goblin`, like `GreySkinnedGoblin` and `GoblinWieldingClub` but that seems a bit excessive (and a lot of code for every little thing). Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear? 
 
-This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet are still not identical. You could easily set up prototype modules for creating a wide range of different object instances.
+This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet are still not identical. You could easily set up prototype modules for creating a wide range of different object instances. We have only used creatures and monsters as examples here, you could of course also spawn a varied selection of flowers, cutlery or armor pieces instead. 

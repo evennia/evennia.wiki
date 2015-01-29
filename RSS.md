@@ -21,12 +21,12 @@ You can connect RSS to any Evennia channel, but for testing, let's set up a new 
 
      @ccreate rss = RSS feeds are echoed to this channel!
 
-Let's connect Evennia's code-update feed to this channel. Its full url is `http://code.google.com/feeds/p/evennia/updates/basic`.
+Let's connect Evennia's code-update feed to this channel. The RSS url for evennia updates is `https://github.com/evennia/evennia/commits/master.atom` so let's add that:
 
-     @rss2chan rss = http://code.google.com/feeds/p/evennia/updates/basic
+     @rss2chan rss = https://github.com/evennia/evennia/commits/master.atom
 
-That's it, really. New Evennia updates will now show up as a one-line title and link in the channel. Give the `@rss2chan` command on its own to show all connections. To remove a feed from a channel, you specify the connection again (see the list) but add the `/delete` switch: 
+That's it, really. New Evennia updates will now show up as a one-line title and link in the channel. Give the `@rss2chan` command on its own to show all connections. To remove a feed from a channel, you specify the connection again (use the command to see it in the list) but add the `/delete` switch: 
 
-     @rss2chan/delete rss = http://code.google.com/feeds/p/evennia/updates/basic
+     @rss2chan/delete rss = https://github.com/evennia/evennia/commits/master.atom
 
 You can connect any number of RSS feeds to a channel this way. You could also connect them to the same channels as [and/or [IMC2](IRC]) to have the feed echo to external chat channels as well. 

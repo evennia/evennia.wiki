@@ -24,9 +24,9 @@ If you use `ipython` we can now enter for example `ev?` to read the API's help t
 - `Object, Player, Script, Room, Character, Exit` - direct links to the most common base classes in Evennia.
 - `search_*` - shortcuts to the search functions in `src.utils.search`, such as `search_object()` or `search_script()`
 - `create_*` - are convenient links to all object-creation functions. Note that all Typeclassed objects *must* be created with methods such as these (or their parents in `src.utils.create`) to make Typeclasses work.
-- `managers` - this is a container object that groups shortcuts to initiated versions of Evennia's django *managers*. So `managers.objects` is in fact equivalent to `ObjectDB.objects` and you can do `managers.objects.all()` to get a list of all database objects. The managers allows to explore the database in various ways. To use, do `from ev import managers` and access the desired manager on the imported `managers` object.
+- `managers` - this is a container object that groups shortcuts to initiated versions of Evennia's django *managers*. So `managers.scripts` is in fact equivalent to `ScriptDB.objects` and you can do `managers.scripts.all()` to get a list of all [Scripts](Scripts) in the database. The managers allow you to explore the database in various ways. To use, do `from ev import managers` and access the desired manager on the imported `managers` object.
 - default_cmds - this is a container on `ev` that groups all default commands and command sets under itself. Do `from ev import default_cmds` and you can then access any default command from the imported `default_cmds` object.
-- `utils, logger, gametime, ansi` are various utilities. Especially utils contains many useful functions described at the [Coding Utils](Coding Utils) page.
+- `utils, logger, gametime, ansi` are various utilities. Especially `ev.utils` (a shortcut to the `src.utils.utils` module) contains many useful functions described at the [Coding Utils](Coding Utils) page.
 - `syscmdkeys` is a container that holds all the system-command keys needed to define system commands. Similar to the `managers` container, you import this and can then access the keys on the imported `syscmdkeys` object.
 
 ## To remember when importing from `ev`
@@ -34,19 +34,20 @@ If you use `ipython` we can now enter for example `ev?` to read the API's help t
 Properties on `ev` are *not* modules in their own right. They are just  shortcut properties stored in the `ev.py` module. That means that you cannot use dot-notation to `import` nested module-names over `ev`. The rule of thumb is that you cannot use `import` for more than one level down. Hence you can do 
 
 ```python
-import ev print ev.default_cmds.CmdLook 
+    import ev
+    print ev.default_cmds.CmdLook 
 ```
 
 or import one level down
 
 ```python
-     from ev import default_cmds
-     print default_cmds.CmdLook
+    from ev import default_cmds
+    print default_cmds.CmdLook
 ```
 
 but you *cannot* import two levels down
 
-```
+```python
      from ev.default_cmds import CmdLook # error!
 ```
 
