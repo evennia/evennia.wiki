@@ -24,7 +24,7 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. ~~[#529](https://github.com/evennia/evennia/issues/529) **Refactor Attribute/Tag handlers**~~ - this is an internal structure change that leads to more logical code.
  1. [#208](https://github.com/evennia/evennia/issues/208) **Add GMCP** - OOB protocol, to supplement the already supported MSDP.
  1. ~~[#207](https://github.com/evennia/evennia/issues/207) **Add MXP/inline text format**~~ - telnet text decoration protocol. Note that there is also a suggestion for a more extensive dynamic text formatting protocol (see [#502](https://github.com/evennia/evennia/issues/502)); it may be that MXP could in principle support this as well but it would need to be examined just how "modern" MXP actually is for a Python implementation not limited to telnet. 
- 1. [#649](https://github.com/evennia/evennia/issues/649) **Convert docs to Sphinx-apidoc compatible format**
+ 1. [#649](https://github.com/evennia/evennia/issues/649) **Convert docstrings to Sphinx-apidoc** - this means converting docs to use Google-style formatting, which is both readable in-source as well as parseable into pretty output but Sphinx.
  1. [#206](https://github.com/evennia/evennia/issues/206) **Add MSP** - backwards support for music/sounds. This should normally be handled by GMCP/MSDP but MSP is a common backwards compatible backup. 
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for *at least* the main packages in `src/`
  1. [#604](https://github.com/evennia/evennia/issues/604) **Game initializer script** - this will probably merge with a general restructuring of the entire package (see next section). (in devel)
