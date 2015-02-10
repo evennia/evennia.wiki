@@ -91,7 +91,7 @@ Windows users should first and foremost recognize that the Evennia server is run
 
 ##### Windows ActivePython
 
-*Note: Currently (June 2014), ActivePython is offering old versions of Django and a buggy version of South in its repository. So Windows users are for the moment not recommended to use ActivePython.*
+*Note: Currently (June 2014), ActivePython is offering old versions of Django in its repository. So Windows users are for the moment not recommended to use ActivePython.*
 
 Windows users have the option of using [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. This has the advantage of easier pre-compiled Windows packages. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `pip` above. This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
 
