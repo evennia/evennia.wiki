@@ -47,7 +47,7 @@ or
 
      @tag/search furniture
 
-This searches for [Object](Objects). There are also search methods for searching for the other entities, like `search_tag_channel` or `search_tag_player`. 
+This searches for [Objects](Objects). There are also search methods for searching for the other entities, like `search_tag_channel` or `search_tag_player`. 
 
 ## Other Tag handlers
 
