@@ -15,7 +15,7 @@ Once created, a `Msg` is normally not changed. It is peristently saved in the da
 ### Properties defined on `Msg`
 
 - `senders` - this is a reference to one or many [Player](Players) or [Objects](Objects) (normally *Characters*) sending the message. This could also be an *External Connection* such as a message coming in over IRC/IMC2 (see below). There is usually only one sender, but the types can also be mixed in any combination.
-- `receivers` - a list of target [Players]], [[Objects](Objects) (usually *Characters*) or *Channels* to send the message to. The types of receivers can be mixed in any combination.
+- `receivers` - a list of target [[Players]], [[Objects]] (usually *Characters*) or *Channels* to send the message to. The types of receivers can be mixed in any combination.
 - `header` - this has a max-length of 128 characters. This could be used to store mime-type information for this type of message (such as if it's a mail or a page), but depending on your game it could also instead be used for the subject line or other types of header info you want to track. Being an indexed field it can be used for quick look-ups in the database.
 - `message` - the actual text being sent.
 - `date_sent` - when message was sent (auto-created).
