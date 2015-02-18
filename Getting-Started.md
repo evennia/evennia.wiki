@@ -10,10 +10,15 @@ This will help you download, install and start Evennia for the first time.
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
 
-1. Get the pre-requisites (Python, Django, Twisted and GIT).
-1. Start a command terminal/dos prompt and change directory to where you want to have your `evennia` folder appear.
+1. Download and install Python and GIT. Start a Console/Terminal
+1. `pip install virtualenv`
+1. `cd` to some place to put your virtualenv
+1. `virtualenv pyenv`
+1. `pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
+1. `cd` to some place to put evennia
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
-1. `cd evennia/game`
+1. `cd evennia/game` (Linux, Mac), `cd evennia\game` (Windows)
+1. `pip install -r requirements.txt`
 1. `python manage.py`
 1. `python manage.py migrate`
 1. `python evennia.py -i start`
@@ -30,106 +35,128 @@ As far as operating systems go, any system with Python support should work.
 
 If you run into problems, or have success running Evennia on another platform, please let us know. 
 
-You'll need the following packages and minimum versions in order to run Evennia:
+You'll need the following packages and minimum versions in order to run Evennia (you *don't* need to install most of them manually though, read on):
 
 - [Python](http://www.python.org) (v2.7+, not supporting v3.x).
- - Windows users are recommended to use [ActivePython](http://www.activestate.com/activepython/downloads) instead (but that may have issues with outdated packages, see notes under Windows installation).
 - [Twisted](http://twistedmatrix.com) (v12.0+)
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
- - Windows users might also need [pywin32](http://sourceforge.net/projects/pywin32).
+ - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
 - [Django](http://www.djangoproject.com) (v1.7+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
-
-To download/update Evennia:
-- [GIT](http://git-scm.com/)
+ - [Pip](https://pypi.python.org/pypi/pip) (Python Installer). This is packaged with Python starting with Python2.7.9. 
+- [virtualenv](http://pypi.python.org/pypi/virtualenv) - the defacto standard way of keeping any mix of Python library versions updated on the same computer without conflicts. 
+- [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
  - Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/)
  - Mac users can use the [git-osx-installer](http://code.google.com/p/git-osx-installer/) or MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 Optional:
-- [virtualenv](http://pypi.python.org/pypi/virtualenv) 
- - Easily install required Python packages without affecting default system versions.
+
 - [PyPy](http://pypy.org) (v1.7+)
  - Optional faster implementation of Python. See [here](#optional-running-under-pypy) for how to run Evennia under PyPy.
 
-### Installing pre-requisites
+### Step 1: Installing pre-requisites
 
-#### All platforms
-
-All platforms should be able to use [virtualenv](http://pypi.python.org/pypi/virtualenv) to set up their Evennia environment. Virtualenv requires Python. GIT also needs to be installed separately.
-
-A virtualenv setup allows you to install a local version of a Python package without affecting globally installed versions you may have. This can be important for some platforms where the "official" distributions are lagging behind. For production servers a virtualenv is highly recommended in order to easily track security updates. Using a virtual environment may also be your *only* option if you don't have permission to install system-wide programs on the machine (such as when running on a remote server).
-
-Virtualenv is a command line program:
-
-``` 
-    virtualenv mudenv
-    source mudenv/bin/activate # linux/mac 
-    <path_to_this_place>mudenv\Scripts\activate.bat  # Windows
-    pip install django twisted pillow
-```
-See [A separate installation environment with virtualenv](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) for more detailed instructions.
+Generally, you only need to "manually" download and install Python and GIT, the rest is handled by Python's installers. 
 
 #### Linux
 
-Linux package managers usually handle everything for you. On Debian-derived systems (such as Ubuntu) you can do something like this (as root) to get all you need: 
+Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python. If your Python version is lower than 2.7.9 you need to install pip separately. In Debian-derived systems (like Ubuntu, Mint etc) this will work (as root): 
 
-     apt-get install python python-django python-twisted git
+```
+apt-get install python git python-pip
+```
 
-*Gentoo (and maybe other distros?) seems to distribute Twisted in multiple packages. Beyond the main `twisted` package you will need to get at least `twisted-conch` and `twisted-web`.* 
+If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. 
 
-Distributions quite often lag behind and may ship packages too old or unsupported by Evennia. They may also be slow with security fixes. So make sure to check so your distro is not installing too old versions, this may lead to later unexpected errors even if the install first appears to work. If you find your distro offers unsupported versions of dependencies, use a virtualenv instead.
+We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to host your python development: 
 
-#### Mac
+```
+cd /path/to/my/pythondevel/
+pip install virtualenv 
+virtualenv pyenv
+```
 
-Mac users should use a [virtual environment](https://github.com/evennia/evennia/wiki/Getting-Started#wiki-optional-a-separate-installation-environment-with-virtualenv) to avoid conflicts with any Twisted versions installed by the system. GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
+This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program. This allows us to install new Python packages without interfering with default packages on your system. Activate the virtual environment:
 
-All interaction is done from a terminal window. You might need to get the [Xcode](https://developer.apple.com/xcode/) development system to install some packages (like Twisted) that requires extension compiling. You can also retrieve the dependencies directly and install them through their native installers or python setups.
+```
+source pyenv/bin/activate
+```
+
+The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). We need to activate the virtual environment like this every time we start a new terminal if we want to have access to the Evennia-related environment. We don't have to be "inside" the `pyenv` folder though, as long as the environment is active we can do everything else without caring about `pyenv`. Now go to a place where you want a folder `evennia` to be created and download evennia itself: 
+
+```
+git clone https://github.com/evennia/evennia.git     
+```
+
+If you have ssh keys set up in github you might want to use this instead:
+
+```
+git clone git@github.com:evennia/evennia.git
+```
+
+Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we get Evennia's dependencies:
+
+```
+cd evennia 
+pip install -r requirements.txt 
+```
+
+Evennia and all its dependencies are now installed.
+
+#### MacOSX
+
+Users of recent MacOSX have Python 2.7 installed from the onset ([this](http://docs.python-guide.org/en/latest/starting/install/osx/) discusses how you may upgrade it). GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac). 
+
+If your Python version is lower than 2.7.9 you will need to install `pip` manually:
+
+```
+sudo easy_install pip
+```
+
+From there on, use `pip` to get virtualenv and set things up the same way as described for Linux above. 
 
 #### Windows
 
-Windows users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/).
+Windows users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/). 
 
-##### Windows ActivePython
+Install Python from the Python homepage [here](https://www.python.org/downloads/windows/). You will need to be a Windows Administrator to install packages. You want Python version 2.7+ (Evennia does not support Python3), ideally 2.7.9 or later. When installing, make sure to checkmark all install options, especially the one about making Python available on the path (this allows you to just write `python` in any console without first finding where the `python` program actually sits on your hard drive). You need to also get [GIT](http://git-scm.com/downloads) and install it.
 
-*Note: Currently (June 2014), ActivePython is offering old versions of Django in its repository. So Windows users are for the moment not recommended to use ActivePython.*
+Next `cd` to a place where you want to set up your Python development. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). 
 
-Windows users have the option of using [ActivePython](http://www.activestate.com/activepython/downloads)  instead of the usual Python. This has the advantage of easier pre-compiled Windows packages. Get the 32-bit version (it seems the 64-bit one won't let you download any packages without paying for a "Business" license). If ActivePython is installed, you can use [pypm](http://docs.activestate.com/activepython/2.6/pypm.html) in the same manner as `pip` above. This *greatly* simplifies getting started on Windows - this platform defaults to lacking sane developer tools and package management.
+```
+cd path\to\my\pythondev
+pip install virtualenv
+virtualenv pyenv
+```
 
-After installing ActivePython you may need to restart the terminal/DOS window to make the pypm command available on the command line. Then write: 
+A new folder `pyenv` will be created in your current directory. This is where we will install all our Python packages. We need to activate this "[virtual environment](https://virtualenv.pypa.io/en/latest/)" so that Python and `pip` knows to install things here: 
 
-     pypm install Django Twisted Pillow
+```
+pyenv\Scripts\activate
+```
 
-This installs almost everything you need in one go. You then just need to get GIT. Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/). 
+If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this every time we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. So, with the virtual environment active, `cd` somewhere you want to install evennia and run: 
 
-##### Windows Virtual environment 
+```
+git clone https://github.com/evennia/evennia.git     
+```
 
-This works the same as for other operating systems. It may be that Twisted fails to install due to requiring compilation. If so you may need to look into setting up a C compiler like [MinGW](http://sourceforge.net/projects/mingw/files/MSYS/Extension/). If this feels too cumbersome you probably just want to install Twisted from its normal Windows installer as mentioned in the next section.
+If you have ssh keys set up in github you might want to use this instead:
 
-##### Windows separate install of packages
+```
+git clone git@github.com:evennia/evennia.git
+```
 
-You can also manually download and install all the Python packages individually. You also need to separately get each package's dependencies as listed above. This is straight forward and just takes a little more time. Most libraries have normal Windows installers: Just download, run them and follow the instructions. In some cases there may not be a clickable installer but instead a `setup.py` file. Just use the Windows command line to `cd` to the downloaded (and unpacked) folder on your hard drive. Enter `python setup.py install` to install it - that's it. 
+A new folder `evennia` appeared. In the future, just stand in this folder and do `git pull` to get the latest updates. Now we will use `pip` to install all of Evennia's dependencies. Windows users will need to install the `pypiwin32` package in addition to the other dependencies.
 
-### Step 1: Obtaining the Server
+```
+pip install pypiwin32
+cd evennia
+pip install -r requirements.txt
+```
 
-To download Evennia you need the GIT client to grab a copy of the latest version.
+Evennia and all its dependencies are now installed. 
 
-For command-line GIT users, something like this will do the trick (first place yourself in a directory where you want a new folder `evennia` to be created):
- 
-     git clone https://github.com/evennia/evennia.git     
-
-If you have ssh keys set up in github you might want to use
-
-     git clone git@github.com:evennia/evennia.git
-
-instead. In the future, you do  
-
-     git pull     
-
-from your `evennia/` directory to automatically obtain the latest updates. 
-
-If you use a graphical GIT client, use the equivalent buttons to perform the above operations. 
-
-*Note: Once you actively decide to go ahead with developing your game and/or want to contribute to Evennia itself it is a good idea to read our [recommendations](Version Control) for setting up a sane development environment using Git.* 
 
 ### Step 2: Setting up the Server
 
@@ -177,42 +204,6 @@ If the defaults are not changed, Evennia will also start its own Twisted-based w
 
 Welcome to Evennia! Why not try [building something](Building Quickstart) next?
 
-### Optional: A separate installation environment with virtualenv
-
-You can set up a very easy self-contained Evennia install using the [virtualenv](http://pypi.python.org/pypi/virtualenv) program. To use virtualenv the only thing you need pre-installed is Python. If you are unsure of how to install the virtualenv program, just grab the [virtualenv.py](https://raw.github.com/pypa/virtualenv/master/virtualenv.py) file and run it directly in the terminal with `python virtualenv.py`.   
-
-Virtualenv sets aside a folder on your harddrive as a stand-alone Python environment. It should work both on Linux/Unix and Windows. First, install Python as normal, then get virtualenv and install it so you can run it from the command line.
-
-This is an example for storing the virtual environment data in a new folder *mudenv*:
-
-    virtualenv mudenv
-
-Or, if you grabbed `virtualenv.py` and is running it directly:
-
-    python virtualenv.py mudenv 
-
-You now have to activate the virtual environment: 
-
-    # for Linux/Unix:
-    source mudenv/bin/activate
-    # for Windows:
-    <path_to_this_place>mudenv\Scripts\activate.bat
-
-You should usually see `(mudenv)` appear next to your command prompt. Things will not seem to have changed very much, and indeed they haven't - the only difference is that when you install and run python programs under the virtual environment they will install to and look for things in the `mudenv` folder instead of system-centric locations. 
-
-Next we get all the requirements with *pip*, which is included with virtualenv (as long as the virtual environment is active you don't even need to go to the `mudenv` folder for this):
-
-    pip install django twisted pillow
-
-Alternatively, if you already have Python and have downloaded Evennia, the package comes with a `requirements.txt` file. This can be used with `pip` to install all dependencies to the required versions. This is useful for automated build systems:
-
-     pip install -r requirements.txt 
-
-Note that if you get an error `fatal error: Python.h: No such file or directory` it means the Python headers are not installed. Twisted requires this to build its core components. If so you need to globally install the `python-dev` package under Linux. Under Windows `Python.h` is usually a part of the python install but you may instead maybe be required to set up a C compiler like the free [MinGW](http://www.mingw.org/).
-
-These newly installed packages are *only* localized to the virtual environment, they do not affect the normal versions of programs you run in the rest of your system. Use the `deactivate` command to turn off the virtual environment. So you could for example experiment with bleeding-edge, unstable libraries or go back to older versions without having to worry about messing up other things. It's also very easy to uninstall the whole thing in one go - just delete your `mudenv` folder.
-
-You can now refer to **Step 1** above and continue on from there to install Evennia (you need to install GIT separately). You *don't* have to install Evennia to the `mudenv` folder. As long as you have first activated the virtual environment you can store and work wherever you want. 
 
 ### Optional: Running under PyPy
 
@@ -220,7 +211,7 @@ Evennia can also be run under [PyPy](http://pypy.org), a fast alternative implem
 
 You first need to download and install PyPy. See the [PyPy](http://pypy.org) homepage for instructions. This may be the most tricky step depending on your operating system. Read the instructions on the PyPy homepage carefully.  
 
-The easiest way to set up Evennia for running under pypy is to do so in a separate *virtualenv*. First get the virtualenv program as described in the previous section and create your virtual environment like this: 
+Next you should create a new, separate virtual environment for your pypy-powered server:
 
     virtualenv mudenv --python=/usr/bin/pypy
 
