@@ -155,7 +155,7 @@ cd evennia
 pip install -r requirements.txt
 ```
 
-Evennia and all its dependencies are now installed. 
+Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
 
 
 ### Step 2: Setting up the Server
