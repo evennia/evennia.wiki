@@ -44,6 +44,7 @@ Contact us if you want to be added to this list!
 - [Mud-dev wiki](http://mud-dev.wikidot.com/) is a slowly growing resource on MUD creation
 - [Mud Client/Server Interaction](http://cryosphere.net/mud-protocol.html) is a page on classic MUD telnet protocols.
 - [Mud Tech's fun/cool but ...](http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/) Greg Taylor gives good advice on mud design.
+- [Lost Library of MOO](http://www.hayseed.net/MOO/) - archive of scientific articles on mudding (in particular moo). 
 - [Nick Gammon's hints thread](http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959) holds a very useful list of things to think about when starting your new MUD.
 - [Lost Garden](http://www.lostgarden.com/) is a game development blog with long and interesting articles (not MUD-specific)
 - [What Games Are](http://whatgamesare.com/) is a blog about general game design (not MUD-specific)
