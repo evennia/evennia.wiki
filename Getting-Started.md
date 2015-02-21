@@ -17,8 +17,8 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
 1. `cd` to some place to put evennia
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
-1. `cd evennia/game` (Linux, Mac), `cd evennia\game` (Windows)
 1. `pip install -r requirements.txt`
+1. `cd evennia/game` (Linux, Mac), `cd evennia\game` (Windows)
 1. `python manage.py`
 1. `python manage.py migrate`
 1. `python evennia.py -i start`
