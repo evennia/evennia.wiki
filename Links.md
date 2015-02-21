@@ -10,9 +10,10 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 ### Third-party Evennia links
 
-- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) (independent 'portable' version of Evennia, with all dependencies pre-installed in a zip file (Windows only))
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) (also convert to PDF)
-- [Evennia's docs in Chinese](http://www.evenniacn.com/) (work in progress. Announcement [here](https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA))
+- [Evennia's docs in Chinese](http://www.evenniacn.com/) (work in progress. Announcement [here]
+(https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA))
+- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) (independent 'portable' version of Evennia, with all dependencies pre-installed in a zip file (Windows only))
 - [Hosting Evennia on Webfaction](http://lotek.heavy.ch/evennia#Hosting)
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
