@@ -39,7 +39,7 @@ Contact us if you want to be added to this list!
 - [MudConnector](http://www.mudconnect.com/) mud listing and forums
 - [MudBytes](http://www.mudbytes.net/) mud listing and forums
 - [Top Mud Sites](http://www.topmudsites.com/) mud listing and forums
-- [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) is an attempt at gathering protocol standards for MUD servers.
+- [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) is an attempt at gathering protocol standards for MUD servers. (no longer active!)
 - [Planet Mud-Dev](http://planet-muddev.disinterest.org/) is a blog aggregator following blogs of current MUD development (including Evennia) around the 'net.
 - Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
 - [Imaginary Realities](http://journal.imaginary-realities.com/) is a recently restarted e-magazine on game and MUD design. It was very influential back during its first run 1998-2001 (an archive of older issues (still relevant!) can be found [here](http://disinterest.org/resource/imaginary-realities/)).
