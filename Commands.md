@@ -55,7 +55,7 @@ In Evennia there are three types of objects that may call the command. It is imp
 
 ### Properties assigned to the command instance at run-time
 
-Let's say player *Bob* with a character *BigGuy* enters the command *look at sword*. After the system having successfully identified this a the "look" command and determined that BigGuy really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
+Let's say player *Bob* with a character *BigGuy* enters the command *look at sword*. After the system having successfully identified this as the "look" command and determined that BigGuy really has access to a command named `look`, it chugs the `look` command class out of storage and either loads an existing Command instance from cache or creates one. After some more checks it then assigns it the following properties:
 
 - `caller` - The character BigGuy, in this example. This is a reference to the object executing the command. The value of this depends on what type of object is calling the command; see the previous section. 
 - `session` - the [Session](Sessions) Bob uses to connect to the game and control BigGuy (see also previous section). 
