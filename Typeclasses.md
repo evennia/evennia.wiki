@@ -85,7 +85,7 @@ The *Typeclass* is an almost normal Python class, and holds all the flexibility 
 The related *Database model* in turn communicates data in and out of the the database. The Database model holds the following (typeclass-related) features:  
 
 - It inherits from `src.typeclasses.models.TypedObject` (this actually implements a [idmapper](http://github.com/dcramer/django-idmapper)-type model. If that doesn't mean anything to you, never mind).
-- It has a field `typelclass_path` that gives the python path to the *Typeclass* associated with this particular model instance.
+- It has a field `typeclass_path` that gives the python path to the *Typeclass* associated with this particular model instance.
 - It has a property *typeclass* that dynamically imports and loads the *Typeclass* from `typeclass_path`, and assigns itself to the Typeclass' `dbobj` property.
 - It redefines `__getattribute__()` to search its typeclass too, while avoiding loops. This means you can search either object and find also data stored on the other.
 
