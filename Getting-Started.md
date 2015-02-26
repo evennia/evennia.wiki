@@ -14,7 +14,7 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `pip install virtualenv`
 1. `cd` to some place to put your virtualenv
 1. `virtualenv pyenv`
-1. `pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
+1. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
 1. `cd` to some place to put evennia
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
 1. `pip install -r requirements.txt`
