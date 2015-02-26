@@ -3,10 +3,9 @@
 
 This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You can [Search](Search|https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je) the documentation as well as browse all pages alphabetically in the [Index](Wiki Index). If you have trouble with unclear documentation, please let us know on our [mailing list](https://groups.google.com/forum/#%21forum/evennia), over [IRC](http://tinyurl.com/p22oofg) or by filling in our quick [online form](http://tinyurl.com/c4tue23)!
 
-- [A lengthier Introduction](Evennia-Introduction) to what Evennia is.
-- [Getting Started](Getting Started) with downloading, installing and setting up Evennia.
+- [A lengthier Introduction](Evennia-Introduction) 
+- [Getting Started](Getting Started)
 - [How To Get And Give Help](how to get and give help) 
-- The [Index](Wiki Index) lists all wiki pages A-Z with brief explanations. You can also [Search](https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je).
 
 ## Sections
 
