@@ -103,7 +103,7 @@ There are a few extra flags one can set on CmdSets in order to modify how they w
     - SessionCmdSet: `-20`
     - PlayerCmdSet: `-10`
     - CharacterCmdSet: `0`
-    - ExitCmdSet: ` 101` (generally usually always be available)
+    - ExitCmdSet: ` 101` (generally should always be available)
     - ChannelCmdSet: `120` (should usually always be available)
 
 - `key_mergetype` (dict) - a dict of `key:mergetype` pairs. This allows this cmdset to merge differently with certain named cmdsets. If the cmdset to merge with has a `key` matching an entry in `key_mergetype`, it will not be merged according to the setting in `mergetype` but according to the mode in this dict. Please note that this is more complex than it may seem due to the [merge order](Commands#Adding_and_merging_command_sets) of command sets. Please review that section before using `key_mergetype`.
