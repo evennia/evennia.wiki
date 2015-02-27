@@ -18,7 +18,7 @@ All objects in Evennia can hold any number of [Tags](tags). Tags are short label
 ```
 You could add this manually, or automatically during creation somehow (you'd need to modify your @dig command for this, most likely). You can also use the default `@tag` command during building:
 
-     @tag forestobj = magicalforest
+     @tag forestobj = magicalforest : zone
 
 Henceforth you can then easily retrieve only objects with a given tag:
 
