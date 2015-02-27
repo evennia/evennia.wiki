@@ -11,6 +11,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Setting up a Git environment for coding](Version Control)
 - [Planning your own Evennia game](Game Planning)
 - [First steps coding Evennia](First Steps Coding)
+- [Evennia Quirks](Quirks) to keep in mind.
 
 ### Evennia Component Documentation
 
