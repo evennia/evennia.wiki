@@ -24,7 +24,7 @@ This page serves as a central nexus for useful information regarding coding usin
  - [Objects](Objects)
  - [Scripts](Scripts)
  - [Players](Players)
- - [Channels](Communications#Channels)
+ - [Channels](https://github.com/evennia/evennia/wiki/Communications#channels)
  - [Attributes](Attributes)
 - [Locks and Permissions](Locks)
 - [Communications](Communications)
