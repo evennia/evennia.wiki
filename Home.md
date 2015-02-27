@@ -5,7 +5,7 @@ This is the manual of [Evennia](http://www.evennia.com), the open source Python 
 
 There is [a lengthier introduction](Evennia-Introduction) to read. You might also want to read about [how to get and give help](how to get and give help). 
 
-| [![Getting Started][icon_new]](Getting Started)| [![Admin Docs][icon_admin]](Admin Docs) | [![Builder Docs][icon_builder]](Builder Docs) | [![Developer Central][icon_devel]](Developer Central) | [![tutorial][icon_tutorial]](Tutorials) |
+| [![Getting Started][icon_new]](Getting Started)| [![Admin Docs][icon_admin]](Administrative Docs) | [![Builder Docs][icon_builder]](Builder Docs) | [![Developer Central][icon_devel]](Developer Central) | [![tutorial][icon_tutorial]](Tutorials) |
 |-----------------|----------------------|--------------------------|----------------------|----------------------------|
 |[Getting Started](Getting Started)| [Admin Docs](Administrative Docs) | [Builder Docs](Builder Docs) | [Developer Central](Developer Central) | [Tutorials & Examples](Tutorials) |
 
