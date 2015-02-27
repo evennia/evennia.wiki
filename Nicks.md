@@ -59,7 +59,7 @@ Nicks are stored as the `Nick` database model and are referred from the normal E
      full_name = obj.nicks.get("rose", nick_type="object")
     
     # delete a previous set nick
-      object.nicks.del("rose", nick_type="object")
+      object.nicks.remove("rose", nick_type="object")
 ```
 
 In a command definition you can reach the nick handler through `self.caller.nicks`. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
