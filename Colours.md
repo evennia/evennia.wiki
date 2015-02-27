@@ -130,4 +130,4 @@ To add new inlinefuncs, copy the line `INLINEFUNC_MODULES` from `src/settings_de
 
 Create a new module in `game/gamesrc/conf/` and append the path to it to the `INLINEFUNC_MODULES` list. *All globally defined functions in this module* are considered inline functions by the system. The only exception is functions whose name starts with an underscore `_`. 
 
-The `INLINEFUNC_MODULES` list is read from left to right so if you want to overload default functions you just have to name your functions the same as a default ones.
+The `INLINEFUNC_MODULES` list is read from left to right so if you want to overload default functions you just have to put your custom module-paths later in the list and name your functions the same as default ones.
