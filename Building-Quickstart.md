@@ -27,7 +27,7 @@ Basic objects can be anything -- swords, flowers and non-player characters. They
 
     > @create box
 
-This created a new 'box' (of the default object type) in your inventory. Use the command `inventory` (or `i`) to see it. Now, 'box' is a rather short name, let's rename it and tack on a few aliases.
+This created a new 'box' (of the default object type) in your inventory . Use the command `inventory` (or `i`) to see it. Now, 'box' is a rather short name, let's rename it and tack on a few aliases.
 
     > @name box = very large box;box;very;crate
 
@@ -37,17 +37,17 @@ We are currently carrying the box. Let's drop it.
  
     > drop box 
 
-Hey presto - there it is on the ground, in all its normality (you can also create & drop in one go using the `/drop` switch, like this: `@create/drop box`).
+Hey presto - there it is on the ground, in all its normality (there is a shortcut to create and drop in one go by using the `/drop` switch like `@create/drop box`). 
 
     > examine box
 
-This will show some technical details about the box object (you can normally just write `ex` as a short for `examine`). For now we will ignore what this information means. 
+This will show some technical details about the box object. For now we will ignore what this information means. 
 
 Try to `look` at the box to see the (default) description. 
 
     > look box
 
-Let's add some flavor.
+The description you get is not very exciting. Let's add some flavor.
 
     > @describe box = This is a large and very heavy box.
 
@@ -55,7 +55,7 @@ If you try the `get` command we will pick up the box. So far so good, but if we 
 
     > @lock box = get:false()
 
-Locks are a rather [big topic](Locks), but for now that will do what we want. This will lock the box so noone can lift it. The exception is superusers, they override all locks and will pick it up anyway. Make sure you are quelling your superuser powers and try to get the box now:
+Locks represent a rather [big topic](Locks), but for now that will do what we want. This will lock the box so noone can lift it. The exception is superusers, they override all locks and will pick it up anyway. Make sure you are quelling your superuser powers and try to get the box now:
 
     > get box
     You can't get that. 
