@@ -7,7 +7,7 @@ Even if you are not keen on working on the server code yourself, just spreading 
 
 ## Donations
 
-Evennia is an un-funded, open-source project and any monetary donations you want to offer are completely voluntary (but highly appreciated!). If you do want to show your appreciation with a donation you can do so via [this PayPal form](https://www.paypal.com/se/cgi-bin/webscr?cmd=_flow&SESSION=TWy_epDPSWqNr4UJCOtVWxl-pO1X1jbKiv_-UBBFWIuVDEZxC0M_2pM6ywO&dispatch=5885d80a13c0db1f8e263663d3faee8d66f31424b43e9a70645c907a6cbd8fb4) (you don't even need a PayPal account yourself to do so). Any donations will primarily go towards paying web hosting fees for the evennia.com domain.
+Evennia is an un-funded, open-source project and any monetary donations you want to offer are completely voluntary. See it as a way of announcing that you appreciate the work done! The best way to support Evennia is to become an [Evennia patron](https://www.patreon.com/griatch). A patron donates a (usually small) sum every month to show continued support. If this is not your thing you can also show your appreciation via a [one-time donation](https://www.paypal.com/en/cgi-bin/webscr?cmd=_flow&SESSION=TWy_epDPSWqNr4UJCOtVWxl-pO1X1jbKiv_-UBBFWIuVDEZxC0M_2pM6ywO&dispatch=5885d80a13c0db1f8e263663d3faee8d66f31424b43e9a70645c907a6cbd8fb4) - this is a PayPal link but you don't need PayPal to donate. 
 
 ## Help with Documentation
 
