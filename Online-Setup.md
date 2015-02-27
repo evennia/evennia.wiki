@@ -62,9 +62,7 @@ The options you probably need to look for are *shell account services* or *VPS:e
 
 ### Setting up Evennia on a remote shell account/VPS
 
-Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. Ports might be an issue, so make sure you know which ports are available to use. 
-
-If you don't have root access in a virtual machine (but just a normal user-shell account), you will probably *not* have all resources easily available. You need root to use `apt-get` for example. In that case you should be able set up a virtualenv install instead, see the last section of [Getting Started](Getting Started) for more info.
+Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. Using `virtualenv` should allow you to install everything without actually needing to have `root` access. You only need Python pre-installed and this is pretty much standard in most server solutions (if not you should easily be able to get it installed). Ports might be an issue, so make sure you know which ports are available to use. 
 
 To find commercial solutions, just scour the web for shell access/VPS in your region. One user has for example reported some success with [Webfaction](http://www.webfaction.com/). 
 
