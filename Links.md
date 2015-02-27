@@ -85,3 +85,7 @@ Contact us if you want to be added to this list!
  - [Library Reference](http://docs.python.org/lib/lib.html)
  - [Language Reference](http://docs.python.org/ref/ref.html)
  - [Python tips and tricks](http://www.siafoo.net/article/52)
+
+### Credits
+
+ - Wiki [Home](Home) Icons made by [Freepik](http://www.freepik.com" title="Freepik">Freepik) from [flaticon.com](http://www.flaticon.com), licensed under [Creative Commons BY 3.0](http://creativecommons.org/licenses/by/3.0).
