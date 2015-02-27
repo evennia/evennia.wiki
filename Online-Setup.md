@@ -64,6 +64,4 @@ The options you probably need to look for are *shell account services* or *VPS:e
 
 Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. Using `virtualenv` should allow you to install everything without actually needing to have `root` access. You only need Python pre-installed and this is pretty much standard in most server solutions (if not you should easily be able to get it installed). Ports might be an issue, so make sure you know which ports are available to use. 
 
-To find commercial solutions, just scour the web for shell access/VPS in your region. One user has for example reported some success with [Webfaction](http://www.webfaction.com/). 
-
-Worth checking out is a free hosting offer especially aimed at MUDs [here](http://zeno.biyg.org/portal.php). An account and some activity at [MUDbytes](http://www.mudbytes.net) is required (that's a good forum to join anyway if you are interested in MUDs). On this mud-specific server you can reserve ports to use as well. From their page it's however unclear which resources are available (only gcc is listed), so one probably needs to use a virtualenv setup to get all dependencies. 
+To find commercial solutions, just scour the web for shell access/VPS in your region. There are all sorts of services available. Also cloud services may be an option to look into.
