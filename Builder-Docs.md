@@ -6,7 +6,10 @@ This section contains information useful to world builders.
 - [Default in-game commands](Default Command Help)
 - [Building Quick-start](Building Quickstart)
 - [Giving build permissions to others](Building Permissions)
-- [Adding colours and other text tags](Colours)
+- [Adding text tags](Colours)
+ - [Colored text](https://github.com/evennia/evennia/wiki/Colours#colored-text)
+ - [Clickable links](https://github.com/evennia/evennia/wiki/Colours#clickable-links)
+ - [Inline functions](https://github.com/evennia/evennia/wiki/Colours#inline-functions)
 - [Customizing the connection screen](Connection Screen)
 
 ### Advanced building and World building
