@@ -123,7 +123,7 @@ A lock function must always accept at least two arguments - the *accessing objec
 - `perm(perm)` - this tries to match a given `permission` property, on a Player firsthand, on a Character second. See [below](Locks#Permissions).
 - `perm_above(perm)` - like `perm` but requires a "higher" permission level than the one given.
 - `id(num)/dbref(num)` - checks so the access_object has a certain dbref/id.
-- `attr(attrname)` - checks if a certain [|Attribute](Attributes) exists on accessing_object.
+- `attr(attrname)` - checks if a certain [Attribute](Attributes) exists on accessing_object.
 - `attr(attrname, value)` - checks so an attribute exists on accessing_object *and* has the given value.
 - `attr_gt(attrname, value)` - checks so accessing_object has a value larger (`>`) than the given value.
 - `attr_ge, attr_lt, attr_le, attr_ne` - corresponding for `>=`, `<`, `<=` and `!=`.

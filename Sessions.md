@@ -8,7 +8,8 @@ A Session object can either be "logged in" or not. Logged in means that the user
 
 * `MULTISESSION_MODE=0`: One Session per Player. When connecting with a new Session the old one is disconneted. This is the default mode and emulates many classic mud code bases.
 * `MULTISESSION_MODE=1`: Many Sessions per Player, input from each Session is treated identically. This means that you could use any number of different clients to input something and all would see the same result back.
-* `MULTISESSION_MODE=2`: Many Sessions per Player, separate inputs. This is the full multi-playing mode where each Session may, through one Player account, individually puppet its own Object/Character without affecting that happening in other Sessions. 
+* `MULTISESSION_MODE=2`: Many Sessions per Player, one Character per Session. This is the multi-playing mode where each Session may, through one Player account, individually puppet its own Object/Character without affecting what happens in other Sessions. 
+* `MULTISESSION_MODE=3`: Many Sessions per Player *and* Character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the Player account but multiple sessions may also puppet a single Character at the same time. It is a multi-session version of `MULTISESSION_MODE=1`. This allows multiplaying of many Characters from any number of clients at once. 
 
 ## Returning data to the Session
 

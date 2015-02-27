@@ -11,7 +11,9 @@ This is a list of resources that may be useful for Evennia users and developers.
 ### Third-party Evennia links
 
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) (also convert to PDF)
-- [Evennia's docs in Chinese](http://www.evenniacn.com/) (work in progress. Announcement [here](https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA))
+- [Evennia's docs in Chinese](http://www.evenniacn.com/) (work in progress. Announcement [here]
+(https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA))
+- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) (independent 'portable' version of Evennia, with all dependencies pre-installed in a zip file (Windows only))
 - [Hosting Evennia on Webfaction](http://lotek.heavy.ch/evennia#Hosting)
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
@@ -37,13 +39,14 @@ Contact us if you want to be added to this list!
 - [MudConnector](http://www.mudconnect.com/) mud listing and forums
 - [MudBytes](http://www.mudbytes.net/) mud listing and forums
 - [Top Mud Sites](http://www.topmudsites.com/) mud listing and forums
-- [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) is an attempt at gathering protocol standards for MUD servers.
+- [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) is an attempt at gathering protocol standards for MUD servers. (no longer active!)
 - [Planet Mud-Dev](http://planet-muddev.disinterest.org/) is a blog aggregator following blogs of current MUD development (including Evennia) around the 'net.
 - Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
 - [Imaginary Realities](http://journal.imaginary-realities.com/) is a recently restarted e-magazine on game and MUD design. It was very influential back during its first run 1998-2001 (an archive of older issues (still relevant!) can be found [here](http://disinterest.org/resource/imaginary-realities/)).
 - [Mud-dev wiki](http://mud-dev.wikidot.com/) is a slowly growing resource on MUD creation
 - [Mud Client/Server Interaction](http://cryosphere.net/mud-protocol.html) is a page on classic MUD telnet protocols.
 - [Mud Tech's fun/cool but ...](http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/) Greg Taylor gives good advice on mud design.
+- [Lost Library of MOO](http://www.hayseed.net/MOO/) - archive of scientific articles on mudding (in particular moo). 
 - [Nick Gammon's hints thread](http://www.gammon.com.au/forum/bbshowpost.php?bbsubject_id=5959) holds a very useful list of things to think about when starting your new MUD.
 - [Lost Garden](http://www.lostgarden.com/) is a game development blog with long and interesting articles (not MUD-specific)
 - [What Games Are](http://whatgamesare.com/) is a blog about general game design (not MUD-specific)

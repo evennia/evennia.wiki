@@ -1,7 +1,7 @@
 [](The main technical description of a core concept - how Typeclasses are used and work.)
 <wiki:toc max_depth="3" />
 
-How do you represent different objects in a game? What makes a bear different from a stone, a character different from a house or a AI script different from a script handling light and darkness? How do you store such differences in the database? One way would be to create new database tables for each type. So a bear would have a database field "claws" and the stone would have fields specifying its weight and colour ... and you'd soon go crazy with making custom database manipulations for all infinite combinations. 
+How do you represent different objects in a game? What makes a bear different from a stone, a character different from a house or an AI script different from a script handling light and darkness? How do you store such differences in the database? One way would be to create new database tables for each type. So a bear would have a database field "claws" and the stone would have fields specifying its weight and colour ... and you'd soon go crazy with making custom database manipulations for all infinite combinations. 
 
 Evennia instead uses very generic and simple database models and "decorates" these with normal Python classes that specify their functionality. Using Python classes means you get all the flexibility of Python object management for free. 
 
@@ -84,7 +84,7 @@ The *Typeclass* is an almost normal Python class, and holds all the flexibility 
 The related *Database model* in turn communicates data in and out of the the database. The Database model holds the following (typeclass-related) features:  
 
 - It inherits from `src.typeclasses.models.TypedObject` (this actually implements a [idmapper](http://github.com/dcramer/django-idmapper)-type model. If that doesn't mean anything to you, never mind).
-- It has a field `typelclass_path` that gives the python path to the *Typeclass* associated with this particular model instance.
+- It has a field `typeclass_path` that gives the python path to the *Typeclass* associated with this particular model instance.
 - It has a property *typeclass* that dynamically imports and loads the *Typeclass* from `typeclass_path`, and assigns itself to the Typeclass' `dbobj` property.
 - It redefines `__getattribute__()` to search its typeclass too, while avoiding loops. This means you can search either object and find also data stored on the other.
 
@@ -106,7 +106,7 @@ Let's see how object creation looks like in an example.
 1. Using a command we create a new *Rose* instance *!RedRose* (e.g. with `@create redrose:flowers.Rose`).
 1. A new database model is created and given the key *!RedRose*. Since this is an [Objects](Object) typeclass (rather than a Script or Player), the database model used is `src.objects.models.ObjectDB`, which inherits directly from `src.typeclasses.models.TypedObject`).
 1. This new Django-model instance receives the python-path to the *Rose* typeclass and stores it as a string on itself (in a database field `typeclass_path`). When the server restarts in the future, the database model will restart from this point.
-1. The database model next *imports* the Typeclass from its stored path and creates a new instance of it in memory. It stores a reference to this instance of *Rose* (*!RedRose*)in a property called `typeclass`.
+1. The database model next *imports* the Typeclass from its stored path and creates a new instance of it in memory. It stores a reference to this instance of *Rose* (*!RedRose*) in a property called `typeclass`.
 1. As *Rose* is instantiated, its `__init__()` method is called. What this does is to make sure to store the back-reference to the Django model on our new *Rose* instance. This back-reference is called `dbobj`.
 1. The creation method next runs the relevant startup hooks on the typeclass, such as `at_object_creation()`.
 
