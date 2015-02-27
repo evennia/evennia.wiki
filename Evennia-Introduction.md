@@ -53,7 +53,7 @@ Here is a [screenshot](Screenshot) of Evennia.
 - TCP/websocket browser web client, with ajax/comet fallback for older browsers
 - HTTP - Website served by in-built webserver and connected to same database as game.
 - IRC/IMC2 - external IRC and/or IMC2 channels can be connected to in-game chat channels
-- RSS feeds can be echoed to in-game channels
+- RSS and Twitter feeds can be echoed to in-game channels
 - Several different databases supported (SQLite3, MySQL, PostgreSQL, ...)
 
 For more extensive feature information, see the [Developer Central](Developer Central).
