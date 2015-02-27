@@ -122,7 +122,7 @@ def funcname(text, *args, **kwargs):
     return modified_text
 ```
 
-where `text` is the text between the starting `{funcname(*args)` tag and the ending `{/funcname` tag. The inline function is expected to clean arguments and check so that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if deemed appropriate). 
+where `text` is the text between the starting `{funcname(*args)` tag and the ending `{/funcname` tag. If no `{/funcname` was given, this will be the empty string `""`. The inline function is expected to clean arguments and check so that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if deemed appropriate). 
 
 Note that whereas the function should accept `**kwargs`, keyword input is *not* supported from the text input, only arguments. The `kwarg` part is intended for Evennia to be able to supply extra information. Currently Evennia sends a single keyword to every inline function and that is `session`, which holds the [serversession](Sessions) this text is being sent to. Through the session object, a lot of dynamic possibilities are opened up for your inline functions. This is showcased by the `you()` inlinefunc, where the session object is used to extract the currently puppeted object's key to make sure to show a different name depending on who sees the string. 
 
