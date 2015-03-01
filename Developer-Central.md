@@ -60,10 +60,7 @@ Evennia resources from the [Links](Links) page.
 
 ### Developer brainstorms and whitepages
 
-*In this section, contributors may suggest, discuss and plan out new features and ideas. Items here may or may not make it into Evennia down the road.*
 - [Roadmap](Roadmap), a tentative list of future major features
-- [Basic game system implementation](Workshop Default Game) (inactive)
-- [Rtclient protocol](Workshop) (deprecated)
 - [Change log](Evennia Devel) of big Evennia updates over time
 
 
