@@ -32,7 +32,6 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Nicks](Nicks)
 - [Tags](Tags)
 - [Portal Sessions and Protocols](Portal Sessions and Protocols)
-- [Caches](Caches)
 - [Web Features](Web features)
 - [TickerHandler](TickerHandler)
 - [Inlinefuncs](Colours#inline-functions)
