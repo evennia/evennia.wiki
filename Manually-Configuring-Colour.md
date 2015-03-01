@@ -27,7 +27,7 @@ Create a new module in `mygame/typeclasses/objects` named, for example, `mychara
 
 In your new module, create a new [Typeclass](typeclasses) inheriting from `evennia.DefaultCharacter`.
 
-```pythoun
+```python
     from ev import Character
     
     class ColourableCharacter(Character):
@@ -49,17 +49,28 @@ unusable!).
 
      @typeclass/reset/force Bob = mycharacter.ColourableCharacter
 
-`@typeclass` changes Bob's typeclass and runs all its creation hooks all over again. The `/reset` switch clears all attributes and properties back to the default for the new typeclass - this is useful in this case to avoid ending up with an object having a "mixture" of properties from the old typeclass and the new one. `/force` might be needed if you edit the typeclass and want to update the object despite the actual typeclass name not having changed. 
+`@typeclass` changes Bob's typeclass and runs all its creation hooks
+all over again. The `/reset` switch clears all attributes and
+properties back to the default for the new typeclass - this is useful
+in this case to avoid ending up with an object having a "mixture" of
+properties from the old typeclass and the new one. `/force` might be
+needed if you edit the typeclass and want to update the object despite
+the actual typeclass name not having changed. 
 
 ## Overload the `msg()` method
 
-Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function.  The `msg` method call is found in `src/objects/objects.py' and is called like this: 
+Next we need to overload the `msg()` method. What we want is to check
+the configuration value before calling the main function.  The `msg`
+method call is found in `evennia/objects/objects.py` and is called like
+this: 
 
 ```python
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
 ```
 
-As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
+As long as we define a method on our custom object with the same name
+and keep the same number of arguments/keywords we will overload the
+original. Here's how it could look:
 
 ```python    
     msg(self, text=None, from_obj=None, sessid=0, **kwargs):
@@ -69,23 +80,36 @@ As long as we define a method on our custom object with the same name and keep t
         self.dbobj.msg(message, from_obj=from_obj, sessid=sessid, **kwargs)
 ``` 
 
-Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument into the main `msg()` method. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). 
+Above we create a custom version of the `msg()` method. If the
+configuration Attribute is set, it adds the "ansi" keyword argument
+into the main `msg()` method. This keyword will override whatever
+Evennia has determined the client to support (so even if your client
+supports colours, you can turn it off). 
 
-Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
+Since we put this custom `msg()` in our typeclass
+`ColourableCharacter`, it will be searched for and called rather than
+the default method on `ObjectDB` (which we now instead call manually).
 
-There we go! Just flip the attribute `config_colour` to False and your users will not see any colour. As superuser (assuming you use the Typeclass `ColourableCharacter`) you can test this with the `@py` command: 
+There we go! Just flip the attribute `config_colour` to False and your
+users will not see any colour. As superuser (assuming you use the
+Typeclass `ColourableCharacter`) you can test this with the `@py`
+command: 
 
      @py self.db.config_colour = False
 
 ## Custom colour config command
 
-For completeness, let's add a custom command so users can turn off their colour display themselves if they want.
+For completeness, let's add a custom command so users can turn off
+their colour display themselves if they want.
 
-In `game/gamesrc/commands`, reate a new file, call it for example  `configcmds.py` (it's likely that you'll want to add other commands for configuration down the line). You can also copy/rename the command template 
+In `mygame/commands`, reate a new file, call it for example
+`configcmds.py` (it's likely that you'll want to add other commands
+for configuration down the line). You can also copy/rename the command
+template 
+
 ```python
-    from game/gamesrc/commands/examples.
+    from evennia import default_cmds
 
-    from ev import default_cmds
     class ConfigColourCmd(default_cmds.MuxCommand):
         """
         Configures your colour
@@ -111,24 +135,18 @@ In `game/gamesrc/commands`, reate a new file, call it for example  `configcmds.p
                 self.caller.db.config_colour = False  
             self.caller.msg("Colour was turned %s." % self.args)
 ```
-Lastly, we make this command available to the user by adding it to the default command set. Easiest is to add it to copy the template file from `gamesrc/commands/examples`, set `settings.CMDSET_DEFAULT` to point to, and then add your module to the end of `DefaultCmdSet` in that new module.
 
-```python
-    from game.gamesrc.commands import configcmds
-    class DefaultCmdSet(cmdset_default.DefaultCmdSet):
-       
-        key = "DefaultMUX"
-        
-        def at_cmdset_creation(self):       
-            super(DefaultCmdSet, self).at_cmdset_creation()        
-            self.add(configcmds.ConfigColourCmd())             
-```
+Lastly, we make this command available to the user by adding it to the
+default `CharacterCmdSet` in in `mygame/commands/default_cmdsets.py`
+and reloading the server.
 
-When adding a new command to a cmdset like this you need to run the `@reload` command (or reboot the server). From here on out, your users should be able to turn on or off their colour as they please. 
+## More colours
 
-## More customization
-
-Apart from ANSI colours, Evennia also supports **Xterm256** colours (See [Colours](TextTags)). The `msg()` method supports the `xterm256` keyword for manually activating/deactiving xterm256. It should be easy to expand the above example to allow players to customize xterm256 regardless of if Evennia thinks their client supports it or not. 
+Apart from ANSI colours, Evennia also supports **Xterm256** colours
+(See [Colours](TextTags)). The `msg()` method supports the `xterm256`
+keyword for manually activating/deactiving xterm256. It should be easy
+to expand the above example to allow players to customize xterm256
+regardless of if Evennia thinks their client supports it or not. 
 
 To get a better understanding of how `msg()` works with keywords, you can try this as superuser: 
 
