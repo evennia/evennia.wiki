@@ -34,7 +34,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Portal Sessions and Protocols](Portal Sessions and Protocols)
 - [Web Features](Web features)
 - [TickerHandler](TickerHandler)
-- [Inlinefuncs](Colours#inline-functions)
+- [Inlinefuncs](TextTags#inline-functions)
 - [Spawner](Spawner)
 - [Out-of-band communication](OOB)
 - [Configuration and module plugins](Server Conf)

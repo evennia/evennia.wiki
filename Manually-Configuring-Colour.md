@@ -1,11 +1,19 @@
 [](A tutorial on how to make it so players can turn on and off colour in your game.)
-This is a small tutorial for customizing your character objects, using the example of letting users turn on and off ANSI colour parsing.
+This is a small tutorial for customizing your character objects, using
+the example of letting users turn on and off ANSI colour parsing.
 
-<wiki:toc max_depth="3" />
+In the Building guide's [Colors](TextTags#Colors) page you can learn
+how to add Colour to your game by using special markup. Colours
+enhance the gaming experience, but not all users want colour. Examples
+would be users working from clients that don't support colour, or
+people with various seeing disabilities that rely on screen readers to
+play your game. Also, whereas Evennia normally automatically detects
+if a client supports colour, it may get it wrong. Being able to turn
+it on manually if you know it **should** work could be a nice feature. 
 
-In the Building guide's [Colours](Colours) page you can learn how to add Colour to your game by using special markup. Colours enhance the gaming experience, but not all users want colour. Examples would be users working from clients that don't support colour, or people with various seeing disabilities that rely on screen readers to play your game. Also, whereas Evennia normally automatically detects if a client supports colour, it may get it wrong. Being able to turn it on manually if you know it **should** work could be a nice feature. 
-
-So here's how to allow those users to remove colour. It basically means you implementing a simple configuration system for your characters. This is the basic sequence: 
+So here's how to allow those users to remove colour. It basically
+means you implementing a simple configuration system for your
+characters. This is the basic sequence: 
 
 1. Define your own default character typeclass, inheriting from Evennia's default.
 1. Set an attribute on the character to control markup on/off.
@@ -15,10 +23,11 @@ So here's how to allow those users to remove colour. It basically means you impl
 
 ## Setting up a custom Typeclass
 
-Create a new module in `game/gamesrc/objects` named, for example, `mycharacter.py`. 
+Create a new module in `mygame/typeclasses/objects` named, for example, `mycharacter.py`. 
 
-In your new module, create a new [Typeclass](typeclasses) inheriting from `ev.Character`.
-```python
+In your new module, create a new [Typeclass](typeclasses) inheriting from `evennia.DefaultCharacter`.
+
+```pythoun
     from ev import Character
     
     class ColourableCharacter(Character):
@@ -26,9 +35,17 @@ In your new module, create a new [Typeclass](typeclasses) inheriting from `ev.Ch
             # set a colour config value
             self.db.config_colour = True 
 ```
+
 Above we set a simple config value as an [Attribute](Attributes). 
 
-Let's make sure that new characters are created of this type. Edit your `game/settings.py` file and add/change `BASE_CHARACTER_TYPECLASS` to point to your new character class. Observe that this will only affect *new* characters, not those already created. You have to convert already created characters to the new typeclass by using the `@typeclass` command (try on a secondary character first though, to test that everything works - you don't want to render your root user unusable!).
+Let's make sure that new characters are created of this type. Edit
+your `mygame/server/conf/settings.py` file and add/change `BASE_CHARACTER_TYPECLASS`
+to point to your new character class. Observe that this will only
+affect *new* characters, not those already created. You have to
+convert already created characters to the new typeclass by using the
+`@typeclass` command (try on a secondary character first though, to
+test that everything works - you don't want to render your root user
+unusable!).
 
      @typeclass/reset/force Bob = mycharacter.ColourableCharacter
 
@@ -111,7 +128,7 @@ When adding a new command to a cmdset like this you need to run the `@reload` co
 
 ## More customization
 
-Apart from ANSI colours, Evennia also supports **Xterm256** colours (See [Colours](Colours)). The `msg()` method supports the `xterm256` keyword for manually activating/deactiving xterm256. It should be easy to expand the above example to allow players to customize xterm256 regardless of if Evennia thinks their client supports it or not. 
+Apart from ANSI colours, Evennia also supports **Xterm256** colours (See [Colours](TextTags)). The `msg()` method supports the `xterm256` keyword for manually activating/deactiving xterm256. It should be easy to expand the above example to allow players to customize xterm256 regardless of if Evennia thinks their client supports it or not. 
 
 To get a better understanding of how `msg()` works with keywords, you can try this as superuser: 
 
