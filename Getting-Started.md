@@ -17,11 +17,13 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
 1. `cd` to some place to put evennia
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
-1. `pip install -r requirements.txt`
-1. `cd evennia/game` (Linux, Mac), `cd evennia\game` (Windows)
-1. `python manage.py`
-1. `python manage.py migrate`
-1. `python evennia.py -i start`
+1. `cd evennia` 
+1. `pip install -e .`
+1. `cd` to some place to put your game
+1. `evennia --init mygame`
+1. `cd mygame`
+1. `evennia migrate`
+1. `evennia -i start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
 
 Read on for more detailed instructions. 
@@ -76,7 +78,7 @@ pip install virtualenv
 virtualenv pyenv
 ```
 
-This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program. This allows us to install new Python packages without interfering with default packages on your system. Activate the virtual environment:
+This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program in a folder we choose to call `pyenv` for this example. This allows us to install new Python packages without interfering with default packages on your system. Activate the virtual environment:
 
 ```
 source pyenv/bin/activate
@@ -94,12 +96,14 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we get Evennia's dependencies:
+Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we install Evennia install
 
 ```
 cd evennia 
-pip install -r requirements.txt 
+pip install -e .
 ```
+
+**Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
 
 Evennia and all its dependencies are now installed.
 
@@ -151,48 +155,57 @@ A new folder `evennia` appeared. In the future, just stand in this folder and do
 
 ```
 pip install pypiwin32
-cd evennia
-pip install -r requirements.txt
 ```
+
+Next we install Evennia itself.
+
+```
+cd evennia
+pip install -e .
+```
+
+**Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
 
 Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
 
 
-### Step 2: Setting up the Server
+### Step 2: Setting up your game
 
-From within the Evennia `game` directory (`evennia/game/`, if you followed the GIT instructions above) type the following to trigger the automatic creation of an empty `settings.py` file. 
+You have now installed the Evennia library. As long as we are inside the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now `cd` to a place where you want to create your new game folder. Avoid storing your game inside the `evennia` folder to keep the two separate. You can name your game whatever you want, for now we will call it "mygame".
 
-     python manage.py
+```
+evennnia --init mygame
+```
 
-Your new `settings.py` file will just be an empty template initially. In `evennia/src/settings_default.py` you will find the settings that may be copied/pasted into your `settings.py` to override the defaults. This will be the case if you want to adjust paths or use something other than the default SQLite3 database engine. You *never* want to modify `settings_default.py` directly - as the server is developed, this file will be overwritten with new versions and features. 
+A new folder `mygame` will appear and you will get a informative text echoed to you. The `mygame` folder (or whatever you chose ot name it) is where you will create everything unique to your game. 
+The server settings file is created for you as `mygame/server/conf/settings.py`.If you want to customize Evennia's database settings you can do this now. If you are not sure you don't need to change anything, Evennia will start with sane defaults. 
 
-If you would like to use something other than the default SQLite3 setup (which works "out of the box"), you'll need to copy the `DATABASE_*` variables from `settings_defaults.py` and paste them to `settings.py`, making your modifications there.
+```
+cd mygame
+evennia migrate
+```
 
-*Note that the settings.py file is in fact a normal python module which imports the default settings. This means that all variables have been set to default values by the time you get to change things. So to customize a particular variable you have to copy&paste it to your settings file - and you have to do so also for variables that depend on that variable (if any), or the dependent variables will remain at the default values.*
+You will see the game database being created. If you are converting from an existing Evennia database you might get questions about removing certain models - answer "yes" to those questions.
+Next, enter the following command in a terminal or shell to create the database file (in the case of SQLite3) 
 
-Next, enter the following command in a terminal or shell to create the database file (in the case of SQLite3) and populate the database with the tables Evennia needs:
-
-     python manage.py migrate
-
-You will see a lot of spammy install messages. If all goes well, you're ready to continue to the next step. If not, look at the error messages and double-check your `settings.py` file.
-
-When we make changes to the database schema in the future you just need to re-run the `manage.py migrate` command to have your existing database updated for you. We announce schema updates on the [mailing list](https://groups.google.com/forum/#!forum/evennia). The mailing list is also viewable from the evennia homepage.
 
 ### Step 3: Starting and Stopping the Server
 
-To start the server, make sure you're in the directory `evennia/game` and execute `evennia.py` like this:
+To start the server, make sure you're in your `mygame` directory and run
 
-     python evennia.py -i start
+```
+     evennia -i start
+```
 
-(The `-i` flag means that the server starts in *interactive mode*, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file.)
+The `-i` flag means that the server starts in *interactive mode*, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. This is useful to easily check everything works as it should. 
 
-You should be asked to create a superuser. Make **sure** you create a superuser here when asked, this becomes your login name for the superuser (owner) account in game. It will ask for email address and password. The email address does not have to exist (evennia does not check it).
+You should be asked to create a superuser, make sure to do so. The superuser you register becomes your superuser (owner) account in the game. You will be asked for email address and password. The email address does not have to exist (evennia does not check it by default).
 
 After entering the superuser information, the server and portal will start for the first time. Evennia will quickly run some first-time configurations (notably pre-create an in-game Character with the same name as your superuser), restart once and then be running.   
 
 To stop Evennia later, do:
 
-     python evennia.py stop
+     evennia stop
 
 See [Running Evennia](Start Stop Reload) for more advanced options on controlling Evennia's processes. 
 
@@ -207,13 +220,15 @@ Welcome to Evennia! Why not try [building something](Building Quickstart) next?
 
 ### Optional: Running under PyPy
 
+*Note: This is currently not tested with current Evennia*
+
 Evennia can also be run under [PyPy](http://pypy.org), a fast alternative implementation of standard Python. Evennia under PyPy generally takes longer to start but may run faster once its up (just how much is currently untested so feel free to report your findings). 
 
 You first need to download and install PyPy. See the [PyPy](http://pypy.org) homepage for instructions. This may be the most tricky step depending on your operating system. Read the instructions on the PyPy homepage carefully.  
 
 Next you should create a new, separate virtual environment for your pypy-powered server:
 
-    virtualenv mudenv --python=/usr/bin/pypy
+    virtualenv pypyenv --python=/usr/bin/pypy
 
 Replace `/usr/bin/pypy` with the full path to your PyPy binary on your system.
 
