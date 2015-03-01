@@ -1,7 +1,9 @@
 [](Wiki front page.)
 # Evennia Documentation
 
-This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You can [Search](Search|https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je) the documentation as well as browse all pages alphabetically in the [Index](Wiki Index). If you have trouble with unclear documentation, please let us know on our [mailing list](https://groups.google.com/forum/#%21forum/evennia), over [IRC](http://tinyurl.com/p22oofg) or by filling in our quick [online form](http://tinyurl.com/c4tue23)!
+> NOTE March 2015: After the merging on Devel-branch, the documentation is currently in flux as it is being updated to the latest Evennia version. So some parts of it may refer to old usage.
+
+This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You can [Search][search] the documentation as well as browse all pages alphabetically in the [Index](Wiki Index). If you have trouble with unclear documentation, please let us know on our [mailing list][group], over [IRC][chat] or by filling in our quick [online form][form]!
 
 There is [a lengthier introduction](Evennia-Introduction) to read. You might also want to read about [how to get and give help](how to get and give help). 
 
@@ -15,6 +17,10 @@ There is [a lengthier introduction](Evennia-Introduction) to read. You might als
 - The [Developer Central](Developer Central) describes how Evennia works and is used by coders.
 - The [Tutorials & Examples](Tutorials) contains help pages on a step-by-step or tutorial format. 
 
+[search]: https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je
+[group]: https://groups.google.com/forum/#%21forum/evennia
+[chat]: http://tinyurl.com/p22oofg
+[form]: http://tinyurl.com/c4tue23
 [icon_new]: https://raw.githubusercontent.com/wiki/evennia/evennia/images/bright4.png
 [icon_admin]: https://raw.githubusercontent.com/wiki/evennia/evennia/images/speedometer26.png
 [icon_builder]: https://raw.githubusercontent.com/wiki/evennia/evennia/images/toolbox3.png
