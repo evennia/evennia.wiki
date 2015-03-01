@@ -1,7 +1,7 @@
 [](Wiki front page.)
 # Evennia Documentation
 
-> NOTE March 2015: After the merging on Devel-branch, the documentation is currently in flux as it is being updated to the latest Evennia version. So some parts of it may refer to old usage.
+> NOTE March 2015: After the merging on Devel-branch, the documentation is currently in flux as it is being updated to the latest Evennia version. So be warned some parts of it may refer to old usage until we get everything updated.
 
 This is the manual of [Evennia](http://www.evennia.com), the open source Python MU* creation system. You can [Search][search] the documentation as well as browse all pages alphabetically in the [Index](Wiki Index). If you have trouble with unclear documentation, please let us know on our [mailing list][group], over [IRC][chat] or by filling in our quick [online form][form]!
 
