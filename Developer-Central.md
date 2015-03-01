@@ -25,13 +25,15 @@ Evennia resources from the [Links](Links) page.
 
 - [evennia - the flat API](ev API)
 - [Directory Overview](Directory Overview)
-
-- [Commands](Commands) and [Command Sets](Command Sets)
 - [Server](Portal and Server)
  - [Portal Sessions and Protocols](Portal Sessions and Protocols)
  - [Sessions](Sessions)
+ - [Configuration and module plugins](Server Conf)
  - [Out-of-band communication](OOB)
  - [Profiler](Profiling) 
+- [Command System](Command System)
+ - [Commands](Commands) 
+ - [Command Sets](Command Sets)
 - [Typeclasses](Typeclasses)
  - [Attributes](Attributes)
  - [Tags](Tags)
@@ -47,15 +49,13 @@ Evennia resources from the [Links](Links) page.
 - [Web](Web features)
 - [Utils](Coding Utils)
  - [Inlinefuncs](TextTags#inline-functions)
+ - [Asynchronous execution](Async Process)
  - [Spawner](Spawner)
-
-- [Configuration and module plugins](Server Conf)
 
 ### Programming Evennia
 
 - [Running and Testing Python code from inside the game](Execute Python Code)
 - [Running and writing unit tests for Evennia](Unit Testing)
-- [Running processes asynchronously](Async Process)
 - [Expanding Evennia with new database models](New Models)
 
 ### Developer brainstorms and whitepages
