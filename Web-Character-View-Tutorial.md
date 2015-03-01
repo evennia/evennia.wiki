@@ -20,16 +20,17 @@ INSTALLED_APPS += ('web.character',)
 
 The first thing we need to do is to create a *view* and an *URL pattern* to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern lets Django know what URL should trigger the view. The pattern may also provide some information of its own as we shall see.
 
-Here is our `urls.py` file (**Note**: you may have to create this file if a blank one wasn't generated for you):
+Here is our `character/urls.py` file (**Note**: you may have to create this file if a blank one wasn't generated for you):
 
 ```python
-# urls.py
+# URL patterns for the character app
 
 from django.conf.urls import url
 from web.character.views import sheet 
 
 urlpatterns = [
-    url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
+    url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")
+]
 ```
 
 This file contains all of the URL patterns for the application. The `url` function in the `urlpatterns` list are given three arguments. The first argument is a pattern-string used to identify which URLs are valid. Patterns are specified as *regular expressions*. Regular expressions are used to match strings and are written in a special, very compact, syntax. A detailed description of regular expressions is beyond this tutorial but you can learn more about them [here](https://docs.python.org/2/howto/regex.html). For now, just accept that this regular expression requires that the visitor's URL looks something like this:
@@ -43,7 +44,7 @@ That is, `sheet/` followed by a number, rather than some other possible URL patt
 Next we create `views.py`, the view file that `urls.py` refers to.
 
 ```python
-# views.py
+# Views for our character app
 
 from django.http import Http404
 from django.shortcuts import render
@@ -121,7 +122,7 @@ The html template is created as `templates/character/sheet.html` under your `cha
 
 In Django templates, `{% ... %}` denotes special in-template "functions" that Django understands. The `{{ ... }}` blocks work as "slots". They are replaced with whatever value the code inside the block returns.
 
-The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the open-source third-party theme `prosimii`. You can find it and its `base.html` in `src/web/templates/prosimii`. Like other templates, these can be overwritten.
+The first line, `{% extends "base.html" %}`, tells Django that this template extends the base template that Evennia is using. The base template is provided by the theme. Evennia comes with the open-source third-party theme `prosimii`. You can find it and its `base.html` in `evennia/web/templates/prosimii`. Like other templates, these can be overwritten.
 
 The next line is `{% block content %}`. The `base.html` file has `block`s, which are placeholders that templates can extend. The main block, and the one we use, is named `content`.
 
@@ -140,7 +141,7 @@ patterns = [
     ]
 ```
 
-Now reload the server with `python evennia.py reload` and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
+Now reload the server with `evennia reload` and visit the page in your browser. If you haven't changed your defaults, you should be able to find the sheet for character `#1` at `http://localhost:8000/character/sheet/1/`
 
 Try updating the stats in-game and refresh the page in your browser. The results should show immediately.
 
