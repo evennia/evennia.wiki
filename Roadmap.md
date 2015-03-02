@@ -41,7 +41,7 @@ for (eventually) `pip install evennia`.
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for the main sub-packages in `evennia/`
  1. ~~[#604](https://github.com/evennia/evennia/issues/604) **Game initializer script**~~ - this will probably merge with a general restructuring of the entire package (see next section). (in devel)
  1. ~~**Merge manage.py into evennia.py**~~ for succinctness (in devel)
- 1. **Move to a dev/stable release cycle**, using two GIT branches. Versioning scheme is not determined at this point.  (in devel)
+ 1. **Move to a master/stable cycle** with formal releases (probably in a "stable" branch). Versioning scheme is not determined at this point.
  1. An evennia **Pypi release package** for "stable" releases. 
 
 *To be continued ...*
