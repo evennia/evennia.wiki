@@ -34,7 +34,7 @@ Here `'en'` should be changed to the abbreviation for one of the
 supported languages found in `locale/`. Restart the server to activate
 i18n. 
 
-*Note: If you get errors concerning `gettext` or `xgettext` on Windows, see the [Django documentation](https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows)*
+*Note: If you get errors concerning `gettext` or `xgettext` on Windows, see the [Django documentation](https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows) | A self-installing and up-to-date version of gettext for Windows (32/64-bit) is available on GitHub: [https://github.com/mlocati/gettext-iconv-windows](https://github.com/mlocati/gettext-iconv-windows)*
 
 ## Translating Evennia
 
