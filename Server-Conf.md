@@ -8,9 +8,13 @@ with your own plugins.
 The "Settings" file referenced throughout the documentation is the
 file `mygame/server/conf/settings.py`. This is automatically created
 on the first run of `manage.py syncdb` (see the GettingStarted page).
-The settings file is actually a normal Python module. It's pretty much
-empty from the start, it just imports all default values from
-`evennia/settings_default.py` into itself. 
+
+Since `mygame/server/conf/settings.py` is a normal Python module, it
+simply imports `evennia/settings_default.py` into itself at the top.
+This means that if any setting you want to change were to depend on
+some *other* default setting, you might need to copy & paste both in
+order to change them and get the effect you want (for most commonly
+changed settings, this is not something you need to worry about).
 
 You should never edit `evennia/settings_default.py`. Rather you should
 copy&paste the variables you want to change into your `settings.py` and
