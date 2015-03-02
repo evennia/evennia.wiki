@@ -1,13 +1,25 @@
 [](These are used to quickly group and later retrieve game entities.)
-<wiki:toc max_depth="3" />
 
-A common task of a game designer is to organize and find groups of objects and do operations on them. A classic example is to have a weather script affect all "outside" rooms. Another would be for a player casting a magic spell that affects every location "in the dungeon", but not those "outside". Another would be to quickly find everyone joined with a particular guild or everyone currently dead. 
+A common task of a game designer is to organize and find groups of
+objects and do operations on them. A classic example is to have a
+weather script affect all "outside" rooms. Another would be for a
+player casting a magic spell that affects every location "in the
+dungeon", but not those "outside". Another would be to quickly find
+everyone joined with a particular guild or everyone currently dead. 
 
-*Tags* are database entities intended just for the task of marking ("tagging") objects in order to organize them. 
+*Tags* are database entities intended just for the task of marking
+("tagging") objects in order to organize them. 
 
 ## Properties of Tags
 
-Tags are *unique*. This means that there is only ever one Tag object with a given key and category. When Tags are assigned to game entities, these entities are actually sharing the same Tag. You are generally not supposed to use Tags for storing information about a single object. If you find yourself using a different Tag for every object then you should consider using an [Attribute](Attributes) instead. Tags a a lot more limited than Attributes but this also makes them very quick to lookup in the database - this is the whole point.
+Tags are *unique*. This means that there is only ever one Tag object
+with a given key and category. When Tags are assigned to game
+entities, these entities are actually sharing the same Tag. You are
+generally not supposed to use Tags for storing information about a
+single object. If you find yourself using a different Tag for every
+object then you should consider using an [Attribute](Attributes)
+instead. Tags a a lot more limited than Attributes but this also makes
+them very quick to lookup in the database - this is the whole point.
 
 Tags have the following properties, stored in the database:
 
@@ -21,7 +33,9 @@ There are also two special properties. These should usually not need to be chang
 
 ## Using Tags
 
-You can tag [Objects](Objects), [Players](Players), [Scripts](Scripts) and [Channels](Comms). General tags are added by the *Taghandler*. This is simply a property `tags` on the relevant entity: 
+You can tag [Objects](Objects), [Players](Players), [Scripts](Scripts)
+and [Channels](Comms). General tags are added by the *Taghandler*.
+This is simply a property `tags` on the relevant entity: 
 
 ```python
      mychair.tags.add("furniture")
@@ -30,31 +44,49 @@ You can tag [Objects](Objects), [Players](Players), [Scripts](Scripts) and [Chan
      myplayer.tags.add("guestaccount")
 ```
 
-The taghandler allows you to `add`, `remove` the tags on the respective object using the name. The `Tag` objects are not deleted doing this, but are just disconnected from the object, making these very quick operations. The `clear` method removes (disconnects) all Tags from the object. You can also use the default `@tag` command: 
+The taghandler allows you to `add`, `remove` the tags on the
+respective object using the name. The `Tag` objects are not deleted
+doing this, but are just disconnected from the object, making these
+very quick operations. The `clear` method removes (disconnects) all
+Tags from the object. You can also use the default `@tag` command: 
 
      @tag mychair = furniture
 
 This will creates a Tag behind the scenes, or re-use an existing one. 
 
-A main use of Tag is to use it to search objects. You can retrieve all objects with a given Tag like this in code: 
+A main use of Tag is to use it to search objects. You can retrieve all
+objects with a given Tag like this in code: 
 
 ```python
-     import ev
-     objs = ev.search_tag("furniture")
+     import evennia
+     objs = evennia.search_tag("furniture")
 ```
 
 or
 
      @tag/search furniture
 
-This searches for [Objects](Objects). There are also search methods for searching for the other entities, like `search_tag_channel` or `search_tag_player`. 
+This searches for [Objects](Objects). There are also search methods
+for searching for the other entities, like `search_tag_channel` or
+`search_tag_player`. 
 
 ## Other Tag handlers
 
-The Tag is a very useful thing and as such they are used under the hood to implement *Aliases* and *Permissions*. These are accessed via their own versons of taghandlers, named logically `aliases` and `permissions`. The only difference between them and what the handler `tags` does is that they use the `tagattr` database field to separate these from other Tags.
+The Tag is a very useful thing and as such they are used under the
+hood to implement *Aliases* and *Permissions*. These are accessed via
+their own versons of taghandlers, named logically `aliases` and
+`permissions`. The only difference between them and what the handler
+`tags` does is that they use the `tagattr` database field to separate
+these from other Tags.
 
 ## Using Tag categories
 
-Generally, tags are enough on their own for grouping objects. Having no tag category is perfectly fine and the normal operation. Simply adding a new Tag for grouping objects is often better than making a new category. So think hard on if you really need to categorize your Tags. 
+Generally, tags are enough on their own for grouping objects. Having
+no tag category is perfectly fine and the normal operation. Simply
+adding a new Tag for grouping objects is often better than making a
+new category. So think hard on if you really need to categorize your
+Tags. 
 
-That said, tag categories can be useful if you build some game system that uses tags and you want to make sure to *only* find those tags when searching. An example of this is found in the [Zones tutorial](Zones). 
+That said, tag categories can be useful if you build some game system
+that uses tags and you want to make sure to *only* find those tags
+when searching. An example of this is found in the [Zones tutorial](Zones). 
