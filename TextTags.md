@@ -181,8 +181,8 @@ Inlinefuncs are not activated by default. To use them you need to add `INLINEFUN
    > say  "This is {pad(30,c,-) a center-padded text{/pad of width 30."
    You say, "This is ---- a center-padded text----- of width 30."
 
-   > say The time is {time()
-   You say "The time is 
+   > say The time is {time().
+   You say "The time is Mar 02, 18:07."
 ```
 
 Only certain functions are available. Since the game developer may add

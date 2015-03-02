@@ -26,7 +26,7 @@ Evennia resources from the [Links](Links) page.
 - [Directory Overview](Directory Overview)
 - [evennia - the flat API](Evennia-API)
  - [Running and Testing Python code](Execute Python Code)
-- [Server](Portal and Server)
+- [Server and Portal](Portal and Server)
  - [Adding new Portal/Server protocols](Custom-Protocols)
  - [Sessions](Sessions)
  - [Out-of-band communication](OOB)

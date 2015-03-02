@@ -19,7 +19,7 @@ of announcing that you appreciate the work done! The best way to
 support Evennia is to become an [Evennia patron][patron].  A patron
 donates a (usually small) sum every month to show continued support.
 If this is not your thing you can also show your appreciation via a
-[one-time donation][donation] (this is a PayPal link but you don't
+[one-time donation][donate] (this is a PayPal link but you don't
 need PayPal yourself). 
 
 ## Help with Documentation
