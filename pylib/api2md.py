@@ -20,7 +20,9 @@ import os
 import re
 import importlib
 import inspect
-from inspect import getdoc, getargspec, getsourcefile, getsourcelines, getmembers
+from inspect import (getdoc, getargspec, getsourcefile,
+                     getsourcelines, getmembers, getclasstree)
+
 
 _RE_BLOCKSTART = re.compile(r"(Args:|Arguments:|Kwargs:|Keyword Arguments:|Returns:|Notes:|Examples:)", re.IGNORECASE)
 _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
@@ -84,12 +86,60 @@ def tofile(path, outpath="."):
         path (str): Python path to module.
     """
     mod = importlib.import_module(path)
-    modname = mod.__name__
-    mdfile = "API-%s.md" % modname.replace(".","_")
+    mdfile = mdfilename(mod)
 
     with open(os.path.join(outpath, mdfile), "w") as f:
         f.write(module2md(mod, mdfile, depth=1))
     print "wrote %s." % mdfile
+
+def mdfilename(module):
+    """
+    Calculate the markdown file name from the module __name__
+    """
+    modfile = module.__name__
+    mdfile = "API-%s.md" % modfile.replace(".", "-")
+    return mdfile
+
+def clstree(module):
+    """
+    Create a class tree representation based on the classes
+    in a module
+
+    Args:
+        module (module): module storing classes going into the tree.
+
+    """
+    modname = module.__name__
+    out = []
+    indent = 1
+
+    classes = getmembers(module, inspect.isclass)
+    tree = getclasstree([t[1] for t in makeiter(classes)])
+
+    def _recursive(node, out, indent):
+        if isinstance(node, list):
+            # a nesting
+            for nod in node:
+                _recursive(nod, out, indent + 2)
+        else:
+            # a class
+            cls = node[0]
+            cname = cls.__name__
+            cfilename = cls.__module__
+            if not cfilename == "__builtin__":
+                if cls.__module__ == modname:
+                    # class is defined in this module
+                    link = "- _**[%s](%s#%s)**_"
+                else:
+                    # include but don't emphasize
+                    link = "- [%s](%s#%s)"
+                link = link % (cls.__name__, "API-%s" % (cfilename.replace(".","-")), cname)
+                out.append(" " * indent + link)
+            else:
+                out.append(" " * indent + "- %s (_builtin_)" % cname)
+    _recursive(tree, out, indent)
+
+    return "\n".join(out)
 
 def getsourcepath(obj):
     """
@@ -221,7 +271,7 @@ def class2md(cls, depth=2):
     """
 
     section = "#" * depth
-    subsection = "#" * (depth + 1)
+    subsection = "#" * (depth + 2)
     clsname = cls.__name__
     modname = cls.__module__
     header = clsname
@@ -261,11 +311,11 @@ def module2md(module, filename, depth=1):
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
     doc = doc2md(module)
     filename = filename.rsplit(".md", 1)[0]
-    tree = []
+    tree = "%s %s\n(%s)" % ("#" * (depth + 2), "module inheritance tree", "_**bold**_ classes are found in this module")
+    tree = tree + "\n\n" + clstree(module)
     classes = []
     for name, obj in getmembers(module, inspect.isclass):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
-            tree.append("\n - [%s](%s#%s)" % (name, filename, name))
             classes.append(class2md(obj))
 
     string = _MODULE.format(section=section,
@@ -276,4 +326,10 @@ def module2md(module, filename, depth=1):
                             classes="".join(classes))
     return string
 
+def package2md(package, filename):
+    """
+    Make a package page and link it to
+    sub pages representing the modules
+    in the package.
+    """
 
