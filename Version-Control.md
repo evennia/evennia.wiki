@@ -53,80 +53,29 @@ properly credited.
         git config --global user.email "your_email@example.com"
 
 
-## Forking from Evennia
+## Putting your game folder under version control
 
-### Step 1: Fork the evennia/master repository
+> Note: The game folder's version control is completely 
+separate from Evennia's repository. 
 
-> Before proceeding with the following step, make sure you have
-registered and created an account on [Github.com](https://github.com/).  This is necessary in order to
-create a fork of Evennia's master repository, and to push your commits
-to your fork either for yourself or for contributing to Evennia.
+After you have set up your game you will have created
+a new folder to host your particular game (let's call 
+this folder `mygame` for now). 
 
-A _fork_ is a clone of the master repository that you can make your
-own commits and changes to. At the top of [this
-page](https://github.com/evennia/evennia), click the "Fork" button, as
-it appears below.
- 
-![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
+This folder is *not* under version control at this point. 
 
-### Step 2: Clone your fork
+   git init mygame
 
-The fork only exists online as of yet. In a terminal, change your
-directory to the folder you wish to develop in. From this directory
-run the following command: 
+Your mygame folder is now ready for version control! Now add all the
+content and make a first commit:
 
-```
-git clone https://github.com/yourusername/evennia.git
-```
+   cd mygame
+   git add *
+   git commit -m "Initial commit"
 
-This will download your fork to your computer. It creates a new folder
-`evennia/` at your current location.
- 
-### Step 3: Configure remotes
+From now on you can 
+Read on for help on what these commands do. 
 
-A _remote_ is a repository stored on another computer, in this case on
-GitHub's server. When a repository is cloned, it has a default remote
-called `origin`. This points to your fork on GitHub, not the original
-repository it was forked from. To easily keep track of the original
-repository (that is, Evennia's official repository), you need to add
-another remote. The standard name for this remote is "upstream".
-
-Below we change the active directory to the newly cloned "evennia"
-directory and then assign the original Evennia repository to a remote
-called "upstream":
-
-```
-cd evennia
-git remote add upstream https://github.com/evennia/evennia.git
-```
-
-## Working with your fork
-
-### Making a work branch
-
-> A _branch_ is a separate instance of your code. Changes you do to
-code in a branch does not affect that in other branches (so if you for
-example add/commit a file to one branch and then switches to another
-branch, that file will be gone until you switch back to the first
-branch again). One can switch between branches at will and create as
-many branches as one needs for a given project. The content of
-branches can also be merged together or deleted without affecting
-other branches. This is not only a common way to organize development
-but also to test features without messing with existing code.
-
-The default _branch_ of git is called the "master" branch. We will let
-our master branch be our "clean" Evennia install - this is a good
-debugging practice since it allows us to know if a bug you find is due
-to your changes or also visible in the core server. We'll develop our
-game in another branch instead, let's call it "mygame".
-
-```
-git checkout -b mygame
-``` 
-
-This command will checkout and automatically create the new branch
-`mygame` on your machine. You can see which branch you are on with
-`git branch` and change between different branches with `git checkout <branchname>`.
 
 ### Tracking files
 
@@ -212,6 +161,104 @@ way to make wild experiments without having to remember just what you
 changed. If you do ` git checkout .` you will throw away _all_ changes
 since the last commit. 
 
+### Saving your code online
+
+So far your code is only located on your private machine. A good idea
+is to back it up online. The easiest way to do this is to push it to your
+own remote repository on GitHub. Github explains how to easily create your
+own online repository [here](https://help.github.com/articles/create-a-repo/). 
+
+Note that GitHub's repos are, by default publicly visible by all.
+Creating a publicly visible online clone might not be what you want
+for all parts of your development process - you may prefer a more
+private venue when sharing your revolutionary work with your team.
+
+GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your
+code on [BitBucket](https://bitbucket.org/), which offers free private
+repositories as long as your development team is [not too big](https://bitbucket.org/plans).
+
+
+## Forking Evennia
+
+This helps you set up an online *fork* of Evennia so you can easily 
+commit fixes and help with upstream development. 
+
+### Step 1: Fork the evennia/master repository
+
+> Before proceeding with the following step, make sure you have
+registered and created an account on [Github.com](https://github.com/).  This is necessary in order to
+create a fork of Evennia's master repository, and to push your commits
+to your fork either for yourself or for contributing to Evennia.
+
+A _fork_ is a clone of the master repository that you can make your
+own commits and changes to. At the top of [this
+page](https://github.com/evennia/evennia), click the "Fork" button, as
+it appears below.
+ 
+![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
+
+### Step 2: Clone your fork
+
+The fork only exists online as of yet. In a terminal, change your
+directory to the folder you wish to develop in. From this directory
+run the following command: 
+
+```
+git clone https://github.com/yourusername/evennia.git
+```
+
+This will download your fork to your computer. It creates a new folder
+`evennia/` at your current location.
+ 
+### Step 3: Configure remotes
+
+A _remote_ is a repository stored on another computer, in this case on
+GitHub's server. When a repository is cloned, it has a default remote
+called `origin`. This points to your fork on GitHub, not the original
+repository it was forked from. To easily keep track of the original
+repository (that is, Evennia's official repository), you need to add
+another remote. The standard name for this remote is "upstream".
+
+Below we change the active directory to the newly cloned "evennia"
+directory and then assign the original Evennia repository to a remote
+called "upstream":
+
+```
+cd evennia
+git remote add upstream https://github.com/evennia/evennia.git
+```
+
+## Working with your fork
+
+### Making a work branch
+
+> A _branch_ is a separate instance of your code. Changes you do to
+code in a branch does not affect that in other branches (so if you for
+example add/commit a file to one branch and then switches to another
+branch, that file will be gone until you switch back to the first
+branch again). One can switch between branches at will and create as
+many branches as one needs for a given project. The content of
+branches can also be merged together or deleted without affecting
+other branches. This is not only a common way to organize development
+but also to test features without messing with existing code.
+
+The default _branch_ of git is called the "master" branch. We will let
+our master branch be our "clean" Evennia install - this is a good
+debugging practice since it allows us to know if a bug you find is due
+to your changes or also visible in the core server. 
+
+```
+git checkout -b myfixes
+``` 
+
+This command will checkout and automatically create the new branch
+`myfixes` on your machine. You can see which branch you are on with
+`git branch` and change between different branches with `git checkout <branchname>`.
+
+Branches are fast and cheap to create and manage. It is common
+practice to create a new branch for a new bug or feature you want to
+create.
+
 ### Updating with upstream changes
 
 When Evennia's official repository updates, first make sure to commit
@@ -231,24 +278,25 @@ git pull upstream master
 
 This should sync your local master branch with upstream Evennia's
 master branch (where our development happens). Now we go back to our
-own work-branch and _merge_ the updated master into our branch.
+own work-branch (let's say it's still called "myfixes") and _merge_
+the updated master into our branch.
 
 ```
-git checkout mygame
+git checkout myfixes
 git merge master
 ```
 
-If everything went well, your `mygame` branch will now have the latest
-version of Evennia. Use `git log` to see what has changed. You may
-need to restart the server or run `manage.py migrate` if the database
-schema changed (this will be seen in the commit log and on the mailing
-list). See the [Git manuals](http://git-scm.com/documentation) for
-learning more about useful day-to-day commands, and special situations
-such as dealing with merge collisions.
+If everything went well, your `myfixes` branch will now have the
+latest version of Evennia merged with whatever changes you have done.
+Use `git log` to see what has changed. You may need to restart the
+server or run `manage.py migrate` if the database schema changed (this
+will be seen in the commit log and on the mailing list). See the [Git manuals](http://git-scm.com/documentation) for learning more about
+useful day-to-day commands, and special situations such as dealing
+with merge collisions.
 
 ## Sharing your Code Publicly
 
-Up to this point your `mygame` and `myfixes` branches only exist on
+Up to this point your `myfix` branches only exist on
 your local computer. No one else can see them. If you want a copy of
 those branches to also appear in your online fork on github, make sure
 to have checked out your "mygame" branch and then run the following:
@@ -360,15 +408,6 @@ To delete your work branch. Create a new branch next time you want to
 contribute something. 
 
 
-## Sharing your Code Privately
-
-Creating a publicly visible online clone might not be what you want
-for all parts of your development process - you may prefer a more
-private venue when sharing your revolutionary work with your team.
-
-GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your
-code on [BitBucket](https://bitbucket.org/), which offers free private
-repositories as long as your development team is [not too big](https://bitbucket.org/plans).
 
 ## GIT tips and tricks
 
