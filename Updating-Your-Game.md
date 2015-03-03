@@ -1,43 +1,67 @@
 [](Describes how to update the source from the repo and how to reset the database.)
-Fortunately, it's extremely easy to keep your Evennia server up-to-date via GIT. If you haven't already, see the [Getting Started guide](Getting Started) and get everything running. There are many ways to get told when to update: You can subscribe to the RSS feed or manually check up on the feeds from http://www.evennia.com. You can also join the [Evennia Commit Log](http://groups.google.com/group/evennia-commits/) group, which will send you an email when the server repository changes.
+Fortunately, it's extremely easy to keep your Evennia server
+up-to-date via GIT. If you haven't already, see the [Getting Started guide](Getting Started) 
+and get everything running. There are many
+ways to get told when to update: You can subscribe to the RSS feed or
+manually check up on the feeds from http://www.evennia.com. 
 
-When you're wanting to apply updates, simply `cd` to your `evennia` root directory and type:
+When you're wanting to apply updates, simply `cd` to your cloned
+`evennia` root directory and type:
 
      git pull
 
-Assuming you've got the command line client. If you're using a graphical client, you will probably want to navigate to the `evennia` directory and either right click and find your client's pull function, or use one of the menus (if applicable).
+assuming you've got the command line client. If you're using a
+graphical client, you will probably want to navigate to the `evennia`
+directory and either right click and find your client's pull function,
+or use one of the menus (if applicable).
 
 You can review the latest changes with
 
      git log
 
-or the equivalent in the graphical client. You can also see the latest changes online [here](http://code.google.com/p/evennia/source/list).
+or the equivalent in the graphical client. You can also see the latest
+changes online [here](http://code.google.com/p/evennia/source/list).
 
 ## Migrating the Database Schema
 
-Whenever we change the database layout of Evennia upstream (such as when we add new features) you will need to *migrate* your existing database. When this happens it will be clearly noted in the `git log` (it will say something to the effect of "Run migrations"). Database changes will also be announced on the Evennia [mailing list](https://groups.google.com/forum/#!forum/evennia). 
+Whenever we change the database layout of Evennia upstream (such as
+when we add new features) you will need to *migrate* your existing
+database. When this happens it will be clearly noted in the `git log`
+(it will say something to the effect of "Run migrations"). Database
+changes will also be announced on the Evennia [mailing list](https://groups.google.com/forum/#!forum/evennia). 
 
-When the database schema changes, you just go to `game/` and run
+When the database schema changes, you just go to your game folder and run
 
-     python manage.py migrate
+     evennia migrate
 
-This will use [South](http://south.aeracode.org/) to migrate your database to the new version. That's it. It is safe to run the migration also if there were no changes. 
 
 ## Resetting your database
 
-Should you ever want to start over completely from scratch, there is no need to re-download Evennia or anything like that. You just need to clear your database. Once you are done, you just rebuild it from scratch as described in step 2 of the [Getting Started guide](Getting Started).
+Should you ever want to start over completely from scratch, there is
+no need to re-download Evennia or anything like that. You just need to
+clear your database. Once you are done, you just rebuild it from
+scratch as described in step 2 of the [Getting Started guide](Getting
+Started).
 
 First stop a running server with
 
-    game/python evennia.py stop
+    evennia stop
 
-If you run the default `SQlite3` database (to change this you need to edit your `settings.py` file), the database is actually just a normal file in `game/` called `evennia.db3`. Simply delete that file - that's it.
+Then flush the database
 
-Regardless of which database system you use, you can also reset your database via `game/manage.py`. Since Evennia consists of many separate components you need to clear the data from all of them:
+    evennia flush
 
-     python manage.py reset server typeclasses objects players scripts comms help web auth
+This will flush the database. However, it will not reset the internal
+counters of the database, so you will start with higher dbref values. If this is okay, this
+is all you need. 
 
-Django also offers an easy way to start the database's own management should we want more direct control:
+If you run the default `SQlite3` database (to change this you need to
+edit your `settings.py` file), the database is actually just a normal
+file in `game/` called `evennia.db3`. Simply delete that file - that's
+it.
+
+Django also offers an easy way to start the database's own management
+should we want more direct control:
 
      python manage.py dbshell
 
@@ -48,8 +72,27 @@ In e.g. MySQL you can then do something like this (assuming your MySQL database 
 
 ## More about schema migrations
 
-If and when an Evennia update modifies the database *schema* (that is, the under-the-hood details as to how data is stored in the database), you must update your existing database correspondingly to match the change. If you don't, the updated Evennia will complain that it cannot read the database properly. Whereas schema changes should become more and more rare as Evennia matures, it may still happen from time to time.
+If and when an Evennia update modifies the database *schema* (that is,
+the under-the-hood details as to how data is stored in the database),
+you must update your existing database correspondingly to match the
+change. If you don't, the updated Evennia will complain that it cannot
+read the database properly. Whereas schema changes should become more
+and more rare as Evennia matures, it may still happen from time to
+time.
 
-One way one could handle this is to apply the changes manually to your database using the database's command line. This often means adding/removing new tables or fields as well as possibly convert existing data to match what the new Evennia version expects. It should be quite obvious that this quickly becomes cumbersome and error-prone. If your database doesn't contain anything critical yet it's probably easiest to simply reset it and start over rather than to bother converting.
+One way one could handle this is to apply the changes manually to your
+database using the database's command line. This often means
+adding/removing new tables or fields as well as possibly convert
+existing data to match what the new Evennia version expects. It should
+be quite obvious that this quickly becomes cumbersome and error-prone.
+If your database doesn't contain anything critical yet it's probably
+easiest to simply reset it and start over rather than to bother
+converting.
 
-Enter *migrations*. Migrations keeps track of changes in the database schema and applies them automatically for you. Basically, whenever the schema changes we distribute small files called "migrations" with the source. Those tell the system exactly how to implement the change so you don't have to do so manually. When a migration has been added we will tell you so on Evennia's mailing lists and in commit messages - you then just run `manage.py migrate` to be up-to-date again. 
+Enter *migrations*. Migrations keeps track of changes in the database
+schema and applies them automatically for you. Basically, whenever the
+schema changes we distribute small files called "migrations" with the
+source. Those tell the system exactly how to implement the change so
+you don't have to do so manually. When a migration has been added we
+will tell you so on Evennia's mailing lists and in commit messages -
+you then just run `manage.py migrate` to be up-to-date again. 
