@@ -1,6 +1,6 @@
+---------------
 [evennia/typeclasses/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L0) **[^up](evennia.typeclasses)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 

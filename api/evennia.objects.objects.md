@@ -1,6 +1,6 @@
+---------------
 [evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0) **[^up](evennia.objects)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 

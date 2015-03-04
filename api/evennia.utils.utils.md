@@ -1,6 +1,6 @@
+---------------
 [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L0) **[^up](evennia.utils)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 

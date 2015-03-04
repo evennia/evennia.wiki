@@ -1,6 +1,6 @@
+---------------
 [evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0) **[^up](evennia.locks)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 

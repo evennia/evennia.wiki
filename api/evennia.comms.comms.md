@@ -1,6 +1,6 @@
+---------------
 [evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0) **[^up](evennia.comms)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 

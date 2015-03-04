@@ -1,6 +1,6 @@
+---------------
 [evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L0) **[^up](evennia.help)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 

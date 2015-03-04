@@ -1,6 +1,6 @@
+---------------
 [evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0) **[^up](evennia.utils.idmapper)**
-
--------------------
+---------------
 
 (_**bold**_ classes are found in this module)
 
