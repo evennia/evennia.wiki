@@ -1,7 +1,6 @@
 
 ([evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -15,14 +14,14 @@
    - Manager
      - [HelpEntryManager](evennia.help.manager#helpentrymanager)
 
-Models for the help system.
+*Models for the help system.
 
 The database-tied help system is only half of Evennia's help
 functionality, the other one being the auto-generated command help
 that is created on the fly from each command's __doc__ string. The
 persistent database system defined here is intended for all other
 forms of help that do not concern commands, like information about the
-game world, policy info, rules and similar.
+game world, policy info, rules and similar.*
 
 
 ## HelpEntry

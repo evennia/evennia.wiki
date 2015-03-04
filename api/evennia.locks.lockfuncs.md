@@ -1,12 +1,11 @@
 
 ([evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
 
 
-This module provides a set of permission lock functions for use
+*This module provides a set of permission lock functions for use
 with Evennia's permissions system.
 
 To call these locks, make sure this module is included in the
@@ -85,7 +84,7 @@ VisibleLock:  All:            Controls object visibility when the object
   In DARK locations, the object must also be
   set LIGHT and the viewer must pass the
   VisibleLock.
-  Evennia: Room typeclass with Dark/light script
+  Evennia: Room typeclass with Dark/light script*
 
 
 

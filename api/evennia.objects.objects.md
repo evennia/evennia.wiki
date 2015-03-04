@@ -1,7 +1,6 @@
 
 ([evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -24,7 +23,7 @@
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
-This is the basis of the typeclass system.
+*This is the basis of the typeclass system.
 
 The idea is have the object as a normal class with the
 database-connection tied to itself through a property.
@@ -37,7 +36,7 @@ abstraction, just do everything on the TypeClass object.
 
 That an object is controlled by a player/user is just defined by its
 'user' property being set.  This means a user may switch which object
-they control by simply linking to a new object's user property.
+they control by simply linking to a new object's user property.*
 
 
 ## DefaultCharacter

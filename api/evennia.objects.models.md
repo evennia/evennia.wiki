@@ -1,7 +1,6 @@
 
 ([evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -15,7 +14,7 @@
    - Exception
      - ObjectDoesNotExist
 
-This module defines the database models for all in-game objects, that
+*This module defines the database models for all in-game objects, that
 is, all objects that has an actual existence in-game.
 
 Each database object is 'decorated' with a 'typeclass', a normal
@@ -27,7 +26,7 @@ object layer.
 
 Attributes are separate objects that store values persistently onto
 the database object. Like everything else, they can be accessed
-transparently through the decorating TypeClass.
+transparently through the decorating TypeClass.*
 
 
 ## ContentsHandler

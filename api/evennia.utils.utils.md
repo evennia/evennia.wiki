@@ -1,7 +1,6 @@
 
 ([evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - dict (_builtin_)
@@ -9,10 +8,10 @@
    - object (_builtin_)
      - _**[lazy_property](evennia.utils.utils#lazy_property)**_
 
-General helper functions that don't fit neatly under any given category.
+*General helper functions that don't fit neatly under any given category.
 
 They provide some useful string and conversion methods that might
-be of use when designing your own game.
+be of use when designing your own game.*
 
 
 ## lazy_property

@@ -1,7 +1,6 @@
 
 ([evennia/scripts/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - ModelAdmin
@@ -14,7 +13,7 @@
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ScriptDB](evennia.scripts.models#scriptdb)
 
-
+**
 
 
 ## ScriptAttributeInline

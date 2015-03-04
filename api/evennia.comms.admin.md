@@ -1,7 +1,6 @@
 
 ([evennia/comms/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - ModelAdmin
@@ -15,7 +14,7 @@
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ChannelDB](evennia.comms.models#channeldb)
 
-
+**
 
 
 ## ChannelAdmin

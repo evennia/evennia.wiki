@@ -1,7 +1,6 @@
 
 ([evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - Manager
@@ -17,7 +16,7 @@
    - Exception
      - _**[CommError](evennia.comms.managers#commerror)**_
 
-These managers handles the
+*These managers handles the*
 
 
 ## ChannelDBManager

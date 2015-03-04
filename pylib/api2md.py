@@ -344,9 +344,9 @@ def module2md(module, depth=1):
     modname = module.__name__
     path = getsourcepath(module)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = doc2md(module)
-    tree = "%s %s\n(%s)" % ("#" * (depth + 1), "module inheritance tree", "_**bold**_ classes are found in this module")
-    tree = tree + "\n\n" + clstree(module)
+    doc = "*%s*" % doc2md(module)
+    tree = "(_**bold**_ classes are found in this module)\n\n"
+    tree += clstree(module)
     classes = []
     for name, obj in getmembers(module, inspect.isclass):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:

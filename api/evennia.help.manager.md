@@ -1,13 +1,12 @@
 
 ([evennia/help/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - Manager
      - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
 
-Custom manager for HelpEntry objects.
+*Custom manager for HelpEntry objects.*
 
 
 ## HelpEntryManager

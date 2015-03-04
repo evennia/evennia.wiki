@@ -1,7 +1,6 @@
 
 ([evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
@@ -12,7 +11,7 @@
    - Exception
      - ObjectDoesNotExist
 
-Scripts are entities that perform some sort of action, either only
+*Scripts are entities that perform some sort of action, either only
 once or repeatedly. They can be directly linked to a particular
 Evennia Object or be stand-alonw (in the latter case it is considered
 a 'global' script). Scripts can indicate both actions related to the
@@ -34,7 +33,7 @@ Common examples of uses of Scripts:
 - Weather patterns in-game
 - merge a new cmdset with the default one for changing which
   commands are available at a particular time
-- give the player/object a time-limited bonus/effect
+- give the player/object a time-limited bonus/effect*
 
 
 ## ScriptDB

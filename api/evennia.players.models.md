@@ -1,7 +1,6 @@
 
 ([evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - AbstractBaseUser
@@ -18,7 +17,7 @@
      - [TypedObject](evennia.typeclasses.models#typedobject)
        - _**[PlayerDB](evennia.players.models#playerdb)**_
 
-Player
+*Player
 
 The player class is an extension of the default Django user class,
 and is customized for the needs of Evennia.
@@ -31,7 +30,7 @@ correctly.
 
 To make the Player model more flexible for your own game, it can also
 persistently store attributes of its own. This is ideal for extra
-account info and OOC account configuration variables etc.
+account info and OOC account configuration variables etc.*
 
 
 ## PlayerDB

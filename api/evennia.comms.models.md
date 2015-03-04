@@ -1,7 +1,6 @@
 
 ([evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -16,7 +15,7 @@
        - [TypedObject](evennia.typeclasses.models#typedobject)
          - _**[ChannelDB](evennia.comms.models#channeldb)**_
 
-Models for the comsystem. The Commsystem is intended to be
+*Models for the comsystem. The Commsystem is intended to be
 used by Players (thematic IC communication is probably
 best handled by custom commands instead).
 
@@ -33,7 +32,7 @@ any number targets, both users and channels.
 Channels are central objects that act as targets for
 Msgs. Players can connect to channels by use of a
 ChannelConnect object (this object is necessary to easily
-be able to delete connections on the fly).
+be able to delete connections on the fly).*
 
 
 ## ChannelDB

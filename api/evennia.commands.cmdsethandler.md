@@ -1,7 +1,6 @@
 
 ([evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -12,7 +11,7 @@
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)
 
-CmdSethandler
+*CmdSethandler
 
 The Cmdsethandler tracks an object's 'Current CmdSet', which is the
 current merged sum of all CmdSets added to it.
@@ -74,7 +73,7 @@ so that we are back at defaults (and can throw rocks again).
 Since any number of CommandSets can be piled on top of each other, you
 can then implement separate sets for different situations. For
 example, you can have a 'On a boat' set, onto which you then tack on
-the 'Fishing' set. Fishing from a boat? No problem!
+the 'Fishing' set. Fishing from a boat? No problem!*
 
 
 ## CmdSetHandler

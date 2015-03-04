@@ -1,14 +1,13 @@
 
 ([evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
      - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
        - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
 
-This module defines handlers for storing sessions when handles
+*This module defines handlers for storing sessions when handles
 sessions of users connecting to the server.
 
 There are two similar but separate stores of sessions:
@@ -17,7 +16,7 @@ There are two similar but separate stores of sessions:
   how they are connected to the world.
   PortalSessionHandler - this stores sessions created by
   twisted protocols. These are dumb connectors that
-  handle network communication but holds no game info.
+  handle network communication but holds no game info.*
 
 
 ## ServerSessionHandler

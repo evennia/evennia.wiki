@@ -1,7 +1,6 @@
 
 ([evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -9,7 +8,7 @@
    - Exception
      - _**[LockException](evennia.locks.lockhandler#lockexception)**_
 
-Locks
+*Locks
 
 A lock defines access to a particular subsystem or property of
 Evennia. For example, the "owner" property can be impmemented as a
@@ -111,7 +110,7 @@ Permissions are just text strings stored in a comma-separated list on
 typeclassed objects. The default perm() lock function uses them,
 taking into account settings.PERMISSION_HIERARCHY. Also, the
 restricted @perm command sets them, but otherwise they are identical
-to any other identifier you can use.
+to any other identifier you can use.*
 
 
 ## LockException

@@ -1,7 +1,6 @@
 
 ([evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - ModelAdmin
@@ -11,7 +10,7 @@
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [HelpEntry](evennia.help.models#helpentry)
 
-This defines how to edit help entries in Admin.
+*This defines how to edit help entries in Admin.*
 
 
 ## HelpEntryAdmin

@@ -1,7 +1,6 @@
 
 ([evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - UserDict
@@ -11,7 +10,7 @@
      - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
      - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
 
-Command handler
+*Command handler
 
 This module contains the infrastructure for accepting commands on the
 command line. The process is as follows:
@@ -42,7 +41,7 @@ command line. The process is as follows:
 11) At this point we have found a normal command. We assign useful variables to it that
   will be available to the command coder at run-time.
 12) We have a unique cmdobject, primed for use. Call all hooks:
-  at_pre_cmd(), cmdobj.parse(), cmdobj.func() and finally at_post_cmd().
+  at_pre_cmd(), cmdobj.parse(), cmdobj.func() and finally at_post_cmd().*
 
 
 ## ErrorReported

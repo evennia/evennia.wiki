@@ -1,7 +1,6 @@
 
 ([evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -18,9 +17,9 @@
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
-Default Typeclass for Comms.
+*Default Typeclass for Comms.
 
-See objects.objects for more information on Typeclassing.
+See objects.objects for more information on Typeclassing.*
 
 
 ## DefaultChannel

@@ -1,7 +1,6 @@
 
 ([evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -15,7 +14,7 @@
    - LoopingCall
      - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
 
-TickerHandler
+*TickerHandler
 
 This implements an efficient Ticker which uses a subscription
 model to 'tick' subscribed objects at regular intervals.
@@ -61,7 +60,7 @@ class MyTickerHandler(TickerHandler):
 
 If one wants to duplicate TICKER_HANDLER's auto-saving feature in
 a  custom handler one can make a custom AT_STARTSTOP_MODULE entry to
-call the handler's save() and restore() methods when the server reboots.
+call the handler's save() and restore() methods when the server reboots.*
 
 
 ## Ticker

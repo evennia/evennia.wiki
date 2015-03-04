@@ -1,7 +1,6 @@
 
 ([evennia/typeclasses/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L0))
 
-## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -23,7 +22,7 @@
    - Exception
      - ObjectDoesNotExist
 
-This is the *abstract* django models for many of the database objects
+*This is the *abstract* django models for many of the database objects
 in Evennia. A django abstract (obs, not the same as a Python metaclass!) is
 a model which is not actually created in the database, but which only exists
 for other models to inherit from, to avoid code duplication. Any model can
@@ -46,7 +45,7 @@ The admin should usually not have to deal directly  with the database object
 layer.
 
 This module also contains the Managers for the respective models; inherit from
-these to create custom managers.
+these to create custom managers.*
 
 
 ## TypeclassBase
