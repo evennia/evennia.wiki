@@ -206,7 +206,8 @@ to the session of the form `(SEND, fieldname, new_value)`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L276)]
 
 ```python
-oob_return_attribute_report(session, fieldname, obj=None, *args, **kwargs)
+oob_return_attribute_report(session, fieldname, obj=None, *args, \
+    **kwargs)
 ```
 
 

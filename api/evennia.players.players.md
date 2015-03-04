@@ -468,7 +468,8 @@ search(self, searchdata, return_puppet=False, nofound_string=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L448)]
 
 ```python
-swap_typeclass(self, new_typeclass, clean_attributes=False, no_default=True)
+swap_typeclass(self, new_typeclass, clean_attributes=False, \
+    no_default=True)
 ```
 
 
@@ -1017,7 +1018,8 @@ search(self, searchdata, return_puppet=False, nofound_string=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L448)]
 
 ```python
-swap_typeclass(self, new_typeclass, clean_attributes=False, no_default=True)
+swap_typeclass(self, new_typeclass, clean_attributes=False, \
+    no_default=True)
 ```
 
 

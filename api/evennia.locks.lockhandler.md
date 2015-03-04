@@ -231,8 +231,8 @@ check(self, accessing_obj, access_type, default=False, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L393)]
 
 ```python
-check_lockstring(self, accessing_obj, lockstring, no_superuser_bypass=False, \
-    default=False, access_type=None)
+check_lockstring(self, accessing_obj, lockstring, \
+    no_superuser_bypass=False, default=False, access_type=None)
 ```
 
 

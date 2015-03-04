@@ -307,7 +307,8 @@ identify_object(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L186)]
 
 ```python
-message_search(self, sender=None, receiver=None, freetext=None, dbref=None)
+message_search(self, sender=None, receiver=None, freetext=None, \
+    dbref=None)
 ```
 
 

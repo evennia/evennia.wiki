@@ -202,7 +202,8 @@ init_game_directory(path, check_db=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L537)]
 
 ```python
-kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, restart=False)
+kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, \
+    restart=False)
 ```
 
 

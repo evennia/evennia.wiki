@@ -172,8 +172,8 @@ get_alias(self, key=None, category=None, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L51)]
 
 ```python
-get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None, \
-    attrtype=None)
+get_attribute(self, key=None, category=None, value=None, strvalue=None, \
+    obj=None, attrtype=None)
 ```
 
 
@@ -278,7 +278,8 @@ get_id(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)]
 
 ```python
-get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None)
+get_nick(self, key=None, category=None, value=None, strvalue=None, \
+    obj=None)
 ```
 
 
@@ -408,8 +409,8 @@ get_alias(self, key=None, category=None, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L51)]
 
 ```python
-get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None, \
-    attrtype=None)
+get_attribute(self, key=None, category=None, value=None, strvalue=None, \
+    obj=None, attrtype=None)
 ```
 
 
@@ -503,7 +504,8 @@ get_id(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)]
 
 ```python
-get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None)
+get_nick(self, key=None, category=None, value=None, strvalue=None, \
+    obj=None)
 ```
 
 

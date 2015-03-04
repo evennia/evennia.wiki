@@ -83,8 +83,8 @@ clear_all_sessids(self)
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
-    new_home=None, new_permissions=None, new_locks=None, new_aliases=None, \
-    new_destination=None)
+    new_home=None, new_permissions=None, new_locks=None, \
+    new_aliases=None, new_destination=None)
 ```
 
 
@@ -269,8 +269,8 @@ clear_all_sessids(self)
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
-    new_home=None, new_permissions=None, new_locks=None, new_aliases=None, \
-    new_destination=None)
+    new_home=None, new_permissions=None, new_locks=None, \
+    new_aliases=None, new_destination=None)
 ```
 
 

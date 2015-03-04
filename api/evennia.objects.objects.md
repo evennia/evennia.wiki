@@ -592,8 +592,8 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L557)]
 
 ```python
-move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, \
-    to_none=False, move_hooks=True)
+move_to(self, destination, quiet=False, emit_to_obj=None, \
+    use_destination=True, to_none=False, move_hooks=True)
 ```
 
 
@@ -676,9 +676,10 @@ return_appearance(self, pobject=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L313)]
 
 ```python
-search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, \
-    location=None, attribute_name=None, quiet=False, exact=False, \
-    candidates=None, nofound_string=None, multimatch_string=None)
+search(self, searchdata, global_search=False, use_nicks=True, \
+    typeclass=None, location=None, attribute_name=None, quiet=False, \
+    exact=False, candidates=None, nofound_string=None, \
+    multimatch_string=None)
 ```
 
 
@@ -1334,8 +1335,8 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L557)]
 
 ```python
-move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, \
-    to_none=False, move_hooks=True)
+move_to(self, destination, quiet=False, emit_to_obj=None, \
+    use_destination=True, to_none=False, move_hooks=True)
 ```
 
 
@@ -1418,9 +1419,10 @@ return_appearance(self, pobject=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L313)]
 
 ```python
-search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, \
-    location=None, attribute_name=None, quiet=False, exact=False, \
-    candidates=None, nofound_string=None, multimatch_string=None)
+search(self, searchdata, global_search=False, use_nicks=True, \
+    typeclass=None, location=None, attribute_name=None, quiet=False, \
+    exact=False, candidates=None, nofound_string=None, \
+    multimatch_string=None)
 ```
 
 
@@ -2202,8 +2204,8 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L557)]
 
 ```python
-move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, \
-    to_none=False, move_hooks=True)
+move_to(self, destination, quiet=False, emit_to_obj=None, \
+    use_destination=True, to_none=False, move_hooks=True)
 ```
 
 
@@ -2286,9 +2288,10 @@ return_appearance(self, pobject=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L313)]
 
 ```python
-search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, \
-    location=None, attribute_name=None, quiet=False, exact=False, \
-    candidates=None, nofound_string=None, multimatch_string=None)
+search(self, searchdata, global_search=False, use_nicks=True, \
+    typeclass=None, location=None, attribute_name=None, quiet=False, \
+    exact=False, candidates=None, nofound_string=None, \
+    multimatch_string=None)
 ```
 
 
@@ -2924,8 +2927,8 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L557)]
 
 ```python
-move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, \
-    to_none=False, move_hooks=True)
+move_to(self, destination, quiet=False, emit_to_obj=None, \
+    use_destination=True, to_none=False, move_hooks=True)
 ```
 
 
@@ -3008,9 +3011,10 @@ return_appearance(self, pobject=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L313)]
 
 ```python
-search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, \
-    location=None, attribute_name=None, quiet=False, exact=False, \
-    candidates=None, nofound_string=None, multimatch_string=None)
+search(self, searchdata, global_search=False, use_nicks=True, \
+    typeclass=None, location=None, attribute_name=None, quiet=False, \
+    exact=False, candidates=None, nofound_string=None, \
+    multimatch_string=None)
 ```
 
 

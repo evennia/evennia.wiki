@@ -115,8 +115,8 @@ create_help_entry(key, entrytext, category="General", locks=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
 
 ```python
-create_message(senderobj, message, channels=None, receivers=None, locks=None, \
-    header=None)
+create_message(senderobj, message, channels=None, receivers=None, \
+    locks=None, header=None)
 ```
 
 
@@ -248,8 +248,8 @@ create_help_entry(key, entrytext, category="General", locks=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
 
 ```python
-create_message(senderobj, message, channels=None, receivers=None, locks=None, \
-    header=None)
+create_message(senderobj, message, channels=None, receivers=None, \
+    locks=None, header=None)
 ```
 
 

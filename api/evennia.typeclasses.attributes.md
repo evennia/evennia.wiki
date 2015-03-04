@@ -168,9 +168,9 @@ clear(self, category=None, accessing_obj=None, default_access=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L221)]
 
 ```python
-get(self, key=None, category=None, default=None, return_obj=False, strattr=False, \
-    raise_exception=False, accessing_obj=None, default_access=True, \
-    not_found_none=False)
+get(self, key=None, category=None, default=None, return_obj=False, \
+    strattr=False, raise_exception=False, accessing_obj=None, \
+    default_access=True, not_found_none=False)
 ```
 
 
@@ -204,8 +204,8 @@ has(self, key, category=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L379)]
 
 ```python
-remove(self, key, raise_exception=False, category=None, accessing_obj=None, \
-    default_access=True)
+remove(self, key, raise_exception=False, category=None, \
+    accessing_obj=None, default_access=True)
 ```
 
 

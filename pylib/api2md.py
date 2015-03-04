@@ -359,7 +359,7 @@ def func2md(func, clsname="", depth=3):
                     vkwargs = kwargsname or "")
 
     # split the function definition if it is too long
-    lmax = 70
+    lmax = 65
     if len(funcdef) > lmax:
         # wrap in the args list
         split = funcdef.split("(", 1)

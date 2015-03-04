@@ -66,7 +66,8 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L200)]
 
 ```python
-search_channel_attribute(key=None, category=None, value=None, strvalue=None)
+search_channel_attribute(key=None, category=None, value=None, \
+    strvalue=None)
 ```
 
 
@@ -88,7 +89,8 @@ search_channel_tag(key=None, category=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L194)]
 
 ```python
-search_object_attribute(key=None, category=None, value=None, strvalue=None)
+search_object_attribute(key=None, category=None, value=None, \
+    strvalue=None)
 ```
 
 
@@ -110,7 +112,8 @@ search_object_tag(key=None, category=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L196)]
 
 ```python
-search_player_attribute(key=None, category=None, value=None, strvalue=None)
+search_player_attribute(key=None, category=None, value=None, \
+    strvalue=None)
 ```
 
 
@@ -132,7 +135,8 @@ search_player_tag(key=None, category=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L198)]
 
 ```python
-search_script_attribute(key=None, category=None, value=None, strvalue=None)
+search_script_attribute(key=None, category=None, value=None, \
+    strvalue=None)
 ```
 
 

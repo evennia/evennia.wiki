@@ -306,7 +306,8 @@ format_table(table, extra_space=1)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L899)]
 
 ```python
-fuzzy_import_from_module(path, variable, default=None, defaultpaths=None)
+fuzzy_import_from_module(path, variable, default=None, \
+    defaultpaths=None)
 ```
 
 

@@ -171,7 +171,8 @@ formfield(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L264)]
 
 ```python
-get_db_prep_lookup(self, lookup_type, value, connection=None, prepared=False)
+get_db_prep_lookup(self, lookup_type, value, connection=None, \
+    prepared=False)
 ```
 
 

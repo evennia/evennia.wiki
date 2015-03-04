@@ -65,7 +65,8 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)]
 
 ```python
-copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
+copy_script(self, original_script, new_key=None, new_obj=None, \
+    new_locks=None)
 ```
 
 
@@ -138,7 +139,8 @@ script_search(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110)]
 
 ```python
-validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
+validate(self, scripts=None, obj=None, key=None, dbref=None, \
+    init_mode=False)
 ```
 
 
@@ -185,7 +187,8 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)]
 
 ```python
-copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
+copy_script(self, original_script, new_key=None, new_obj=None, \
+    new_locks=None)
 ```
 
 
@@ -258,7 +261,8 @@ script_search(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110)]
 
 ```python
-validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
+validate(self, scripts=None, obj=None, key=None, dbref=None, \
+    init_mode=False)
 ```
 
 

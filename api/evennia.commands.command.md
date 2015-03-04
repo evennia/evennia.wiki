@@ -158,8 +158,8 @@ match(self, cmdname=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)]
 
 ```python
-msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, \
-    **kwargs)
+msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
+    all_sessions=False, **kwargs)
 ```
 
 
