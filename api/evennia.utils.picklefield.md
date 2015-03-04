@@ -1,4 +1,4 @@
-[evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0) (**[^](evennia.utils)**)
+[evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0) **[^up](evennia.utils)**
 
 -------------------
 

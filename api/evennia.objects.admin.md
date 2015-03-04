@@ -1,4 +1,4 @@
-[evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) (**[^](evennia.objects)**)
+[evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) **[^up](evennia.objects)**
 
 -------------------
 

@@ -1,4 +1,4 @@
-[evennia/commands/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/__init__.py#L0) (**[^](evennia)**)
+[evennia/commands/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/__init__.py#L0) **[^up](evennia)**
 
 > This sub-package contains Evennia's command system. It handles
 > everything related to parsing input from the player, building cmdsets

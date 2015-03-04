@@ -1,4 +1,4 @@
-[evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) (**[^](evennia.commands)**)
+[evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) **[^up](evennia.commands)**
 
 -------------------
 

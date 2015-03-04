@@ -1,4 +1,4 @@
-[evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) (**[^](evennia.typeclasses)**)
+[evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) **[^up](evennia.typeclasses)**
 
 -------------------
 

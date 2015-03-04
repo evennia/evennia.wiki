@@ -1,4 +1,4 @@
-[evennia/scripts/scripthandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L0) (**[^](evennia.scripts)**)
+[evennia/scripts/scripthandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L0) **[^up](evennia.scripts)**
 
 -------------------
 

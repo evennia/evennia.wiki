@@ -1,4 +1,4 @@
-[evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) (**[^](evennia.server)**)
+[evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) **[^up](evennia.server)**
 
 -------------------
 

@@ -1,4 +1,4 @@
-[evennia/help/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/__init__.py#L0) (**[^](evennia)**)
+[evennia/help/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/__init__.py#L0) **[^up](evennia)**
 
 > This sub-package defines the help system of Evennia. It is pretty
 > simple, mainly consisting of a database model to hold help entries.
