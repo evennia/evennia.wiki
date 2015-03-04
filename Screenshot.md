@@ -1,6 +1,6 @@
 [](A screenshot of Evennia running.)
 
-![screenshot of Evennia](https://raw.githubusercontent.com/wiki/evennia/evennia/evennia_screenshot3.png)
+![screenshot of Evennia](https://raw.githubusercontent.com/wiki/evennia/evennia/images/evennia_screenshot3.png)
 *(right-click and choose your browser's equivalent of "view image" to see it full size)*
 
 This screenshot shows a vanilla [install](Getting Started) of the just started Evennia MUD server. In the bottom window we can see the log messages from the running server. 

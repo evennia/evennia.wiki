@@ -38,7 +38,7 @@ What the `@create` command actually *does* is to use `ev.create_object` (a short
 
 This particular Rose class doesn't really do much, all it does it make sure the attribute `desc`(which is what the `look` command looks for) is pre-set, which is pretty pointless since you will usually want to change this at build time (using the `@desc` command or using the [Spawner](Spawner)). The `Object` typeclass offers many more hooks that is available to use though - see next section. 
 
-If you define a new Object class (inheriting from the base one), and wants the default create command (`@create`) to default to that instead, set `BASE_OBJECT_TYPECLASS` in `settings.py` to point to your new class. 
+If you define a new Object class (inheriting from the base one), and want the default create command (`@create`) to default to that instead, set `BASE_OBJECT_TYPECLASS` in `settings.py` to point to your new class. 
 
 ## Properties and functions on Objects
 

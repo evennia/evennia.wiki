@@ -22,3 +22,7 @@ If you'd like to help develop Evennia more hands-on, here are some ways to get g
 - Send a message to our [discussion group](http://groups.google.com/group/evennia/) and/or our [IRC chat](http://webchat.freenode.net/?channels=evennia) asking about what needs doing, along with what your interests and skills are.
 - Take a look at our [issue tracker](https://github.com/evennia/evennia/issues?state=open) and see if there's something you feel like taking on.
 - Check out the [Contributing](Contributing) page on how to practically contribute with code using github.
+
+... And finally, if you want to help motivate and support development you can also drop some coins in the developer's cup: 
+
+You can make a donation here ![[tip](https://www.paypal.com/en/cgi-bin/webscr?cmd=_flow&SESSION=31d4WP3pUrdFgnow6icRN6C6hqmIg2yFpNa0PAh5b4fPRoGIx-4S_RpmDOu&dispatch=5885d80a13c0db1f8e263663d3faee8de62a88b92df045c56447d40d60b23a7c)](http://images-focus-opensocial.googleusercontent.com/gadgets/proxy?url=https://www.paypalobjects.com/en%255fUS/SE/i/btn/btn%255fdonateCC%255fLG.gif&container=focus&gadget=a&rewriteMime=image/*) or, even better, become a ![[Patreon](https://www.patreon.com/griatch)](http://www.evennia.com/_/rsrc/1424724909023/home/evennia_patreon_100x100.png) of Evennia! This is a great way to tip your hat and show that you appreciate the work done with the server!

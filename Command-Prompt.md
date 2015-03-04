@@ -12,7 +12,7 @@ A prompt is sent using the  `prompt` keyword to the `msg()` method on objects. T
 You can combine the sending of normal text with the sending (updating of the prompt):
 
 ```python
-    self.msg(This is a text", prompt="This is a prompt")
+    self.msg("This is a text", prompt="This is a prompt")
 ```
 
 You can update the prompt on demand, this is normally done using [OOB](OOB)-tracking of the relevant Attributes (like the character's health). You could also make sure that attacking commands update the prompt when they cause a change in health, for example. 
