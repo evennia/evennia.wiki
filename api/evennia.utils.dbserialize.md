@@ -1,5 +1,5 @@
 
-Source: [evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L0) | **[^up](evennia.utils)**
+**Source:** [evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -70,7 +70,7 @@ _(classes found in this module are **bold**)_
 ```python
 dbserialize(data=None)
 ```
-Source: [evennia/utils/dbserialize.py#L380](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)
+**Source:** [evennia/utils/dbserialize.py#L380](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)
 
 > Serialize to pickled form in one step
 
@@ -80,7 +80,7 @@ Source: [evennia/utils/dbserialize.py#L380](https://github.com/evennia/evennia/b
 ```python
 dbunserialize(data, db_obj=None)
 ```
-Source: [evennia/utils/dbserialize.py#L385](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L385)
+**Source:** [evennia/utils/dbserialize.py#L385](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L385)
 
 > Un-serialize in one step. See from_pickle for help db_obj.
 
@@ -90,7 +90,7 @@ Source: [evennia/utils/dbserialize.py#L385](https://github.com/evennia/evennia/b
 ```python
 do_pickle(data=None)
 ```
-Source: [evennia/utils/dbserialize.py#L370](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)
+**Source:** [evennia/utils/dbserialize.py#L370](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)
 
 > Perform pickle to string
 
@@ -100,7 +100,7 @@ Source: [evennia/utils/dbserialize.py#L370](https://github.com/evennia/evennia/b
 ```python
 do_unpickle(data=None)
 ```
-Source: [evennia/utils/dbserialize.py#L375](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L375)
+**Source:** [evennia/utils/dbserialize.py#L375](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L375)
 
 > Retrieve pickle from pickled string
 
@@ -110,7 +110,7 @@ Source: [evennia/utils/dbserialize.py#L375](https://github.com/evennia/evennia/b
 ```python
 from_pickle(data, db_obj=None)
 ```
-Source: [evennia/utils/dbserialize.py#L277](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L277)
+**Source:** [evennia/utils/dbserialize.py#L277](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L277)
 
 > This should be fed a just de-pickled data object. It will be converted back
 > to a form that may contain database objects again. Note that if a database
@@ -131,7 +131,7 @@ Source: [evennia/utils/dbserialize.py#L277](https://github.com/evennia/evennia/b
 ```python
 pack_dbobj(item=None)
 ```
-Source: [evennia/utils/dbserialize.py#L209](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L209)
+**Source:** [evennia/utils/dbserialize.py#L209](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L209)
 
 > Check and convert django database objects to an internal representation.
 > This either returns the original input item or a tuple
@@ -143,7 +143,7 @@ Source: [evennia/utils/dbserialize.py#L209](https://github.com/evennia/evennia/b
 ```python
 to_pickle(data=None)
 ```
-Source: [evennia/utils/dbserialize.py#L245](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L245)
+**Source:** [evennia/utils/dbserialize.py#L245](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L245)
 
 > This prepares data on arbitrary form to be pickled. It handles any nested
 > structure and returns data on a form that is safe to pickle (including
@@ -157,7 +157,7 @@ Source: [evennia/utils/dbserialize.py#L245](https://github.com/evennia/evennia/b
 ```python
 unpack_dbobj(item=None)
 ```
-Source: [evennia/utils/dbserialize.py#L225](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L225)
+**Source:** [evennia/utils/dbserialize.py#L225](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L225)
 
 > Check and convert internal representations back to Django database models.
 > The fact that item is a packed dbobj should be checked before this call.

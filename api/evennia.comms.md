@@ -1,5 +1,5 @@
 
-Source: [evennia/comms/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/comms/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -8,6 +8,8 @@ Source: [evennia/comms/__init__.py#L0](https://github.com/evennia/evennia/blob/m
 > as code related to external communication like IRC or RSS.
 
 -----------------
+
+**Modules**
 
 - [evennia.comms.admin](evennia.comms.admin)
 - [evennia.comms.channelhandler](evennia.comms.channelhandler)

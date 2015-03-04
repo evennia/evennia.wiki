@@ -1,5 +1,5 @@
 
-Source: [evennia/contrib/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/contrib/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/contrib/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/contrib/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -9,6 +9,8 @@ Source: [evennia/contrib/__init__.py#L0](https://github.com/evennia/evennia/blob
 > See README.md for more info.
 
 -----------------
+
+**Modules**
 
 - [evennia.contrib](evennia.contrib)
 

@@ -1,5 +1,5 @@
 
-Source: [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0) | **[^up](evennia.typeclasses)**
+**Source:** [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0) | **[^up](evennia.typeclasses)**
 
 -------------------
 
@@ -38,7 +38,7 @@ _(classes found in this module are **bold**)_
 
 ## AliasHandler
 
-Source: [evennia/typeclasses/tags.py#L193](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L193)
+**Source:** [evennia/typeclasses/tags.py#L193](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L193)
 
 > 
 
@@ -47,7 +47,7 @@ Source: [evennia/typeclasses/tags.py#L193](https://github.com/evennia/evennia/bl
 ```python
 __init__(self, obj=None)
 ```
-Source: [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)
+**Source:** [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)
 
 > Tags are stored internally in the TypedObject.db_tags m2m field
 > with an tag.db_model based on the obj the taghandler is stored on
@@ -62,7 +62,7 @@ Source: [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blo
 ```python
 add(self, tag=None, category=None, data=None)
 ```
-Source: [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
+**Source:** [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
 
 > Add a new tag to the handler. Tag is a string or a list of strings.
 
@@ -71,7 +71,7 @@ Source: [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/bl
 ```python
 all(self, category=None, return_key_and_category=False)
 ```
-Source: [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L163)
+**Source:** [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L163)
 
 > Get all tags in this handler.
 > If category is given, return only Tags with this category.  If
@@ -82,7 +82,7 @@ Source: [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/bl
 ```python
 clear(self, category=None)
 ```
-Source: [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L152)
+**Source:** [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L152)
 
 > Remove all tags from the handle. Optionally, only remove those within
 > a certain category.
@@ -92,7 +92,7 @@ Source: [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/bl
 ```python
 get(self, key, category=None, return_tagobj=False)
 ```
-Source: [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L122)
+**Source:** [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L122)
 
 > Get the tag for the given key or list of tags. If
 > return_data=True, return the matching Tag objects instead.
@@ -103,7 +103,7 @@ Source: [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/bl
 ```python
 remove(self, key, category=None)
 ```
-Source: [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
+**Source:** [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
 
 > Remove a tag from the handler based ond key and category.
 
@@ -113,7 +113,7 @@ Source: [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/bl
 
 ## PermissionHandler
 
-Source: [evennia/typeclasses/tags.py#L197](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L197)
+**Source:** [evennia/typeclasses/tags.py#L197](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L197)
 
 > 
 
@@ -122,7 +122,7 @@ Source: [evennia/typeclasses/tags.py#L197](https://github.com/evennia/evennia/bl
 ```python
 __init__(self, obj=None)
 ```
-Source: [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)
+**Source:** [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)
 
 > Tags are stored internally in the TypedObject.db_tags m2m field
 > with an tag.db_model based on the obj the taghandler is stored on
@@ -137,7 +137,7 @@ Source: [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blo
 ```python
 add(self, tag=None, category=None, data=None)
 ```
-Source: [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
+**Source:** [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
 
 > Add a new tag to the handler. Tag is a string or a list of strings.
 
@@ -146,7 +146,7 @@ Source: [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/bl
 ```python
 all(self, category=None, return_key_and_category=False)
 ```
-Source: [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L163)
+**Source:** [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L163)
 
 > Get all tags in this handler.
 > If category is given, return only Tags with this category.  If
@@ -157,7 +157,7 @@ Source: [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/bl
 ```python
 clear(self, category=None)
 ```
-Source: [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L152)
+**Source:** [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L152)
 
 > Remove all tags from the handle. Optionally, only remove those within
 > a certain category.
@@ -167,7 +167,7 @@ Source: [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/bl
 ```python
 get(self, key, category=None, return_tagobj=False)
 ```
-Source: [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L122)
+**Source:** [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L122)
 
 > Get the tag for the given key or list of tags. If
 > return_data=True, return the matching Tag objects instead.
@@ -178,7 +178,7 @@ Source: [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/bl
 ```python
 remove(self, key, category=None)
 ```
-Source: [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
+**Source:** [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
 
 > Remove a tag from the handler based ond key and category.
 
@@ -188,7 +188,7 @@ Source: [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/bl
 
 ## Tag
 
-Source: [evennia/typeclasses/tags.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L25)
+**Source:** [evennia/typeclasses/tags.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L25)
 
 > Tags are quick markers for objects in-game. An typeobject
 > can have any number of tags, stored via its db_tags property.
@@ -219,7 +219,7 @@ Source: [evennia/typeclasses/tags.py#L25](https://github.com/evennia/evennia/blo
 
 ## TagHandler
 
-Source: [evennia/typeclasses/tags.py#L74](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L74)
+**Source:** [evennia/typeclasses/tags.py#L74](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L74)
 
 > Generic tag-handler. Accessed via TypedObject.tags.
 
@@ -228,7 +228,7 @@ Source: [evennia/typeclasses/tags.py#L74](https://github.com/evennia/evennia/blo
 ```python
 __init__(self, obj=None)
 ```
-Source: [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)
+**Source:** [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)
 
 > Tags are stored internally in the TypedObject.db_tags m2m field
 > with an tag.db_model based on the obj the taghandler is stored on
@@ -243,7 +243,7 @@ Source: [evennia/typeclasses/tags.py#L81](https://github.com/evennia/evennia/blo
 ```python
 add(self, tag=None, category=None, data=None)
 ```
-Source: [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
+**Source:** [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
 
 > Add a new tag to the handler. Tag is a string or a list of strings.
 
@@ -252,7 +252,7 @@ Source: [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/bl
 ```python
 all(self, category=None, return_key_and_category=False)
 ```
-Source: [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L163)
+**Source:** [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L163)
 
 > Get all tags in this handler.
 > If category is given, return only Tags with this category.  If
@@ -263,7 +263,7 @@ Source: [evennia/typeclasses/tags.py#L163](https://github.com/evennia/evennia/bl
 ```python
 clear(self, category=None)
 ```
-Source: [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L152)
+**Source:** [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L152)
 
 > Remove all tags from the handle. Optionally, only remove those within
 > a certain category.
@@ -273,7 +273,7 @@ Source: [evennia/typeclasses/tags.py#L152](https://github.com/evennia/evennia/bl
 ```python
 get(self, key, category=None, return_tagobj=False)
 ```
-Source: [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L122)
+**Source:** [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L122)
 
 > Get the tag for the given key or list of tags. If
 > return_data=True, return the matching Tag objects instead.
@@ -284,7 +284,7 @@ Source: [evennia/typeclasses/tags.py#L122](https://github.com/evennia/evennia/bl
 ```python
 remove(self, key, category=None)
 ```
-Source: [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
+**Source:** [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
 
 > Remove a tag from the handler based ond key and category.
 

@@ -1,5 +1,5 @@
 
-Source: [evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0) | **[^up](evennia.utils)**
+**Source:** [evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -93,7 +93,7 @@ _(classes found in this module are **bold**)_
 ```python
 spawn(*prototypes, **kwargs)
 ```
-Source: [evennia/utils/spawner.py#L158](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L158)
+**Source:** [evennia/utils/spawner.py#L158](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L158)
 
 > Spawn a number of prototyped objects. Each argument should be a
 > prototype dictionary.

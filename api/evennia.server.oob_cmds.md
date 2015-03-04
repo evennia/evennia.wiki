@@ -1,5 +1,5 @@
 
-Source: [evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0) | **[^up](evennia.server)**
+**Source:** [evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
@@ -88,7 +88,7 @@ _(classes found in this module are **bold**)_
 ```python
 oob_echo(session=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L94](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L94)
+**Source:** [evennia/server/oob_cmds.py#L94](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L94)
 
 > Test echo function. Echoes args, kwargs sent to it.
 > 
@@ -103,7 +103,7 @@ Source: [evennia/server/oob_cmds.py#L94](https://github.com/evennia/evennia/blob
 ```python
 oob_error(session, errmsg=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L77](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L77)
+**Source:** [evennia/server/oob_cmds.py#L77](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L77)
 
 > Error handling method. Error messages are relayed here.
 > 
@@ -123,7 +123,7 @@ Source: [evennia/server/oob_cmds.py#L77](https://github.com/evennia/evennia/blob
 ```python
 oob_list(session, mode=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L311](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L311)
+**Source:** [evennia/server/oob_cmds.py#L311](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L311)
 
 > Called with the `LIST <MODE>`  MSDP command.
 > 
@@ -152,7 +152,7 @@ Source: [evennia/server/oob_cmds.py#L311](https://github.com/evennia/evennia/blo
 ```python
 oob_repeat(session, oobfuncname, interval=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L107](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L107)
+**Source:** [evennia/server/oob_cmds.py#L107](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L107)
 
 > Called as REPEAT <oobfunc> <interval> <args>
 > Repeats a given OOB command with a certain frequency.
@@ -171,7 +171,7 @@ Source: [evennia/server/oob_cmds.py#L107](https://github.com/evennia/evennia/blo
 ```python
 oob_report(session=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L220](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L220)
+**Source:** [evennia/server/oob_cmds.py#L220](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L220)
 
 > Called with the `REPORT PROPNAME` MSDP command.
 > Monitors the changes of given property name. Assumes reporting
@@ -201,7 +201,7 @@ Source: [evennia/server/oob_cmds.py#L220](https://github.com/evennia/evennia/blo
 ```python
 oob_return_attribute_report(session, fieldname, obj=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L276](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L276)
+**Source:** [evennia/server/oob_cmds.py#L276](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L276)
 
 > This is a helper command called by the monitor when an Attribute
 > changes. We need to handle this a little differently from fields
@@ -218,7 +218,7 @@ Source: [evennia/server/oob_cmds.py#L276](https://github.com/evennia/evennia/blo
 ```python
 oob_return_field_report(session, fieldname, obj=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L265](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L265)
+**Source:** [evennia/server/oob_cmds.py#L265](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L265)
 
 > This is a helper command called by the monitor when fieldname
 > changes. It is not part of the official MSDP specification but is
@@ -231,7 +231,7 @@ Source: [evennia/server/oob_cmds.py#L265](https://github.com/evennia/evennia/blo
 ```python
 oob_send(session=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L178](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L178)
+**Source:** [evennia/server/oob_cmds.py#L178](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L178)
 
 > Called with the SEND MSDP command.
 > This function directly returns the value of the given variable to
@@ -253,7 +253,7 @@ Source: [evennia/server/oob_cmds.py#L178](https://github.com/evennia/evennia/blo
 ```python
 oob_unrepeat(session, oobfuncname, interval=None)
 ```
-Source: [evennia/server/oob_cmds.py#L132](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L132)
+**Source:** [evennia/server/oob_cmds.py#L132](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L132)
 
 > Called with UNREPEAT <oobfunc> <interval>
 > Disable repeating callback.
@@ -272,7 +272,7 @@ Source: [evennia/server/oob_cmds.py#L132](https://github.com/evennia/evennia/blo
 ```python
 oob_unreport(session=None, *args, **kwargs)
 ```
-Source: [evennia/server/oob_cmds.py#L292](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L292)
+**Source:** [evennia/server/oob_cmds.py#L292](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L292)
 
 > This removes tracking for the given data.
 

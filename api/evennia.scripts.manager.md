@@ -1,5 +1,5 @@
 
-Source: [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0) | **[^up](evennia.scripts)**
+**Source:** [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0) | **[^up](evennia.scripts)**
 
 -------------------
 
@@ -34,7 +34,7 @@ _(classes found in this module are **bold**)_
 
 ## ScriptDBManager
 
-Source: [evennia/scripts/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L15)
+**Source:** [evennia/scripts/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L15)
 
 > This Scriptmanager implements methods for searching
 > and manipulating Scripts directly from the database.
@@ -65,7 +65,7 @@ Source: [evennia/scripts/manager.py#L15](https://github.com/evennia/evennia/blob
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
 ```
-Source: [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)
+**Source:** [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)
 
 > Make an identical copy of the original_script
 
@@ -74,7 +74,7 @@ Source: [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blo
 ```python
 delete_script(self, dbref=None)
 ```
-Source: [evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)
+**Source:** [evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)
 
 > This stops and deletes a specific script directly
 > from the script database. This might be
@@ -86,7 +86,7 @@ Source: [evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob
 ```python
 get_all_scripts(self, *args, **kwargs)
 ```
-Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
+**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Return all scripts, alternative only
 > scripts with a certain key/dbref
@@ -96,7 +96,7 @@ Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia
 ```python
 get_all_scripts_on_obj(self, *args, **kwargs)
 ```
-Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
+**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns as result all the Scripts related to a particular object.
 > key can be given as a dbref or name string. If given, only scripts
@@ -107,7 +107,7 @@ Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia
 ```python
 remove_non_persistent(self, obj=None)
 ```
-Source: [evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L91)
+**Source:** [evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L91)
 
 > This cleans up the script database of all non-persistent
 > scripts, or only those on obj. It is called every time the server
@@ -118,7 +118,7 @@ Source: [evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob
 ```python
 script_search(self, *args, **kwargs)
 ```
-Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
+**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Search for a particular script.
 > 
@@ -132,7 +132,7 @@ Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
 ```
-Source: [evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110)
+**Source:** [evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110)
 
 > This will step through the script database and make sure
 > all objects run scripts that are still valid in the context
@@ -165,7 +165,7 @@ Source: [evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blo
 
 ## ScriptManager
 
-Source: [evennia/scripts/manager.py#L233](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L233)
+**Source:** [evennia/scripts/manager.py#L233](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L233)
 
 > 
 
@@ -178,7 +178,7 @@ Source: [evennia/scripts/manager.py#L233](https://github.com/evennia/evennia/blo
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
 ```
-Source: [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)
+**Source:** [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)
 
 > Make an identical copy of the original_script
 
@@ -187,7 +187,7 @@ Source: [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blo
 ```python
 delete_script(self, dbref=None)
 ```
-Source: [evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)
+**Source:** [evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)
 
 > This stops and deletes a specific script directly
 > from the script database. This might be
@@ -199,7 +199,7 @@ Source: [evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob
 ```python
 get_all_scripts(self, *args, **kwargs)
 ```
-Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
+**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Return all scripts, alternative only
 > scripts with a certain key/dbref
@@ -209,7 +209,7 @@ Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia
 ```python
 get_all_scripts_on_obj(self, *args, **kwargs)
 ```
-Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
+**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns as result all the Scripts related to a particular object.
 > key can be given as a dbref or name string. If given, only scripts
@@ -220,7 +220,7 @@ Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia
 ```python
 remove_non_persistent(self, obj=None)
 ```
-Source: [evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L91)
+**Source:** [evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L91)
 
 > This cleans up the script database of all non-persistent
 > scripts, or only those on obj. It is called every time the server
@@ -231,7 +231,7 @@ Source: [evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob
 ```python
 script_search(self, *args, **kwargs)
 ```
-Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
+**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Search for a particular script.
 > 
@@ -245,7 +245,7 @@ Source: [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
 ```
-Source: [evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110)
+**Source:** [evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110)
 
 > This will step through the script database and make sure
 > all objects run scripts that are still valid in the context

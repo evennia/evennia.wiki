@@ -1,5 +1,5 @@
 
-Source: [evennia/scripts/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/scripts/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -9,6 +9,8 @@ Source: [evennia/scripts/__init__.py#L0](https://github.com/evennia/evennia/blob
 > timed effects.
 
 -----------------
+
+**Modules**
 
 - [evennia.scripts.admin](evennia.scripts.admin)
 - [evennia.scripts.manager](evennia.scripts.manager)

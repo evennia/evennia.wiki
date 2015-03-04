@@ -1,5 +1,5 @@
 
-Source: [evennia/commands/default/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L0) | **[^up](evennia.commands.default)**
+**Source:** [evennia/commands/default/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L0) | **[^up](evennia.commands.default)**
 
 -------------------
 
@@ -37,7 +37,7 @@ _(classes found in this module are **bold**)_
 ```python
 list_bans(banlist=None)
 ```
-Source: [evennia/commands/default/admin.py#L102](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L102)
+**Source:** [evennia/commands/default/admin.py#L102](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L102)
 
 > Helper function to display a list of active bans. Input argument
 > is the banlist read into the two commands @ban and @unban below.
@@ -48,7 +48,7 @@ Source: [evennia/commands/default/admin.py#L102](https://github.com/evennia/even
 
 ## CmdBan
 
-Source: [evennia/commands/default/admin.py#L119](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L119)
+**Source:** [evennia/commands/default/admin.py#L119](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L119)
 
 > ban a player from the server
 > 
@@ -87,7 +87,7 @@ Source: [evennia/commands/default/admin.py#L119](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -102,7 +102,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L159](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L159)
+**Source:** [evennia/commands/default/admin.py#L159](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L159)
 
 > Bans are stored in a serverconf db object as a list of
 > dictionaries:
@@ -121,7 +121,7 @@ Source: [evennia/commands/default/admin.py#L159](https://github.com/evennia/even
 
 ## CmdBoot
 
-Source: [evennia/commands/default/admin.py#L22](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L22)
+**Source:** [evennia/commands/default/admin.py#L22](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L22)
 
 > kick a player from the server.
 > 
@@ -140,7 +140,7 @@ Source: [evennia/commands/default/admin.py#L22](https://github.com/evennia/evenn
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -155,7 +155,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L41](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L41)
+**Source:** [evennia/commands/default/admin.py#L41](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L41)
 
 > Implementing the function
 
@@ -165,7 +165,7 @@ Source: [evennia/commands/default/admin.py#L41](https://github.com/evennia/evenn
 
 ## CmdDelPlayer
 
-Source: [evennia/commands/default/admin.py#L255](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L255)
+**Source:** [evennia/commands/default/admin.py#L255](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L255)
 
 > delete a player from the server
 > 
@@ -184,7 +184,7 @@ Source: [evennia/commands/default/admin.py#L255](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -199,7 +199,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L274](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L274)
+**Source:** [evennia/commands/default/admin.py#L274](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L274)
 
 > Implements the command.
 
@@ -209,7 +209,7 @@ Source: [evennia/commands/default/admin.py#L274](https://github.com/evennia/even
 
 ## CmdEmit
 
-Source: [evennia/commands/default/admin.py#L325](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L325)
+**Source:** [evennia/commands/default/admin.py#L325](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L325)
 
 > admin command for emitting message to multiple objects
 > 
@@ -234,7 +234,7 @@ Source: [evennia/commands/default/admin.py#L325](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -249,7 +249,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L350](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)
+**Source:** [evennia/commands/default/admin.py#L350](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)
 
 > Implement the command
 
@@ -259,7 +259,7 @@ Source: [evennia/commands/default/admin.py#L350](https://github.com/evennia/even
 
 ## CmdNewPassword
 
-Source: [evennia/commands/default/admin.py#L404](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L404)
+**Source:** [evennia/commands/default/admin.py#L404](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L404)
 
 > change the password of a player
 > 
@@ -273,7 +273,7 @@ Source: [evennia/commands/default/admin.py#L404](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -288,7 +288,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L418](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)
+**Source:** [evennia/commands/default/admin.py#L418](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)
 
 > Implement the function.
 
@@ -298,7 +298,7 @@ Source: [evennia/commands/default/admin.py#L418](https://github.com/evennia/even
 
 ## CmdPerm
 
-Source: [evennia/commands/default/admin.py#L439](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L439)
+**Source:** [evennia/commands/default/admin.py#L439](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L439)
 
 > set the permissions of a player/object
 > 
@@ -318,7 +318,7 @@ Source: [evennia/commands/default/admin.py#L439](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -333,7 +333,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L459](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L459)
+**Source:** [evennia/commands/default/admin.py#L459](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L459)
 
 > Implement function
 
@@ -343,7 +343,7 @@ Source: [evennia/commands/default/admin.py#L459](https://github.com/evennia/even
 
 ## CmdUnban
 
-Source: [evennia/commands/default/admin.py#L210](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L210)
+**Source:** [evennia/commands/default/admin.py#L210](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L210)
 
 > remove a ban from a player
 > 
@@ -360,7 +360,7 @@ Source: [evennia/commands/default/admin.py#L210](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -375,7 +375,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L227](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L227)
+**Source:** [evennia/commands/default/admin.py#L227](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L227)
 
 > Implement unbanning
 
@@ -385,7 +385,7 @@ Source: [evennia/commands/default/admin.py#L227](https://github.com/evennia/even
 
 ## CmdWall
 
-Source: [evennia/commands/default/admin.py#L540](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L540)
+**Source:** [evennia/commands/default/admin.py#L540](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L540)
 
 > make an announcement to all
 > 
@@ -399,7 +399,7 @@ Source: [evennia/commands/default/admin.py#L540](https://github.com/evennia/even
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -414,7 +414,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/admin.py#L553](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L553)
+**Source:** [evennia/commands/default/admin.py#L553](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L553)
 
 > Implements command
 

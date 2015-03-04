@@ -1,5 +1,5 @@
 
-Source: [evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0) | **[^up](evennia.commands)**
+**Source:** [evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0) | **[^up](evennia.commands)**
 
 -------------------
 
@@ -44,7 +44,7 @@ _(classes found in this module are **bold**)_
 
 ## CmdSet
 
-Source: [evennia/commands/cmdset.py#L44](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L44)
+**Source:** [evennia/commands/cmdset.py#L44](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L44)
 
 > This class describes a unique cmdset that understands priorities. CmdSets
 > can be merged and made to perform various set operations on each other.
@@ -129,7 +129,7 @@ Source: [evennia/commands/cmdset.py#L44](https://github.com/evennia/evennia/blob
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
-Source: [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
+**Source:** [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
 
 > Creates a new CmdSet instance.
 > 
@@ -146,7 +146,7 @@ Source: [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blo
 ```python
 add(self, cmd=None)
 ```
-Source: [evennia/commands/cmdset.py#L332](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)
+**Source:** [evennia/commands/cmdset.py#L332](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)
 
 > Add a command, a list of commands or a cmdset to this cmdset.
 > 
@@ -166,7 +166,7 @@ Source: [evennia/commands/cmdset.py#L332](https://github.com/evennia/evennia/blo
 ```python
 at_cmdset_creation(self)
 ```
-Source: [evennia/commands/cmdset.py#L456](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456)
+**Source:** [evennia/commands/cmdset.py#L456](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456)
 
 > Hook method - this should be overloaded in the inheriting
 > class, and should take care of populating the cmdset
@@ -177,7 +177,7 @@ Source: [evennia/commands/cmdset.py#L456](https://github.com/evennia/evennia/blo
 ```python
 count(self)
 ```
-Source: [evennia/commands/cmdset.py#L408](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)
+**Source:** [evennia/commands/cmdset.py#L408](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)
 
 > Return number of commands in set
 
@@ -186,7 +186,7 @@ Source: [evennia/commands/cmdset.py#L408](https://github.com/evennia/evennia/blo
 ```python
 get(self, cmd=None)
 ```
-Source: [evennia/commands/cmdset.py#L397](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)
+**Source:** [evennia/commands/cmdset.py#L397](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)
 
 > Return the command in this cmdset that matches the
 > given command. cmd may be either a command instance or
@@ -197,7 +197,7 @@ Source: [evennia/commands/cmdset.py#L397](https://github.com/evennia/evennia/blo
 ```python
 get_all_cmd_keys_and_aliases(self, caller=None)
 ```
-Source: [evennia/commands/cmdset.py#L441](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441)
+**Source:** [evennia/commands/cmdset.py#L441](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441)
 
 > Returns a list of all command keys and aliases
 > available in this cmdset. If caller is given, the
@@ -209,7 +209,7 @@ Source: [evennia/commands/cmdset.py#L441](https://github.com/evennia/evennia/blo
 ```python
 get_system_cmds(self)
 ```
-Source: [evennia/commands/cmdset.py#L412](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412)
+**Source:** [evennia/commands/cmdset.py#L412](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412)
 
 > Return system commands in the cmdset, defined as
 > commands starting with double underscore __.
@@ -220,7 +220,7 @@ Source: [evennia/commands/cmdset.py#L412](https://github.com/evennia/evennia/blo
 ```python
 make_unique(self, caller=None)
 ```
-Source: [evennia/commands/cmdset.py#L421](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)
+**Source:** [evennia/commands/cmdset.py#L421](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)
 
 > This is an unsafe command meant to clean out a cmdset of
 > doublet commands after it has been created. It is useful
@@ -234,7 +234,7 @@ Source: [evennia/commands/cmdset.py#L421](https://github.com/evennia/evennia/blo
 ```python
 remove(self, cmd=None)
 ```
-Source: [evennia/commands/cmdset.py#L389](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)
+**Source:** [evennia/commands/cmdset.py#L389](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)
 
 > Remove a command instance from the cmdset.
 > cmd can be either a cmd instance or a key string.

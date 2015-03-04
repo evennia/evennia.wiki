@@ -1,5 +1,5 @@
 
-Source: [evennia/objects/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/objects/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -7,6 +7,8 @@ Source: [evennia/objects/__init__.py#L0](https://github.com/evennia/evennia/blob
 > objects inherit from classes in this package.
 
 -----------------
+
+**Modules**
 
 - [evennia.objects.admin](evennia.objects.admin)
 - [evennia.objects.manager](evennia.objects.manager)

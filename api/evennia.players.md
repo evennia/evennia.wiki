@@ -1,5 +1,5 @@
 
-Source: [evennia/players/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/players/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -8,6 +8,8 @@ Source: [evennia/players/__init__.py#L0](https://github.com/evennia/evennia/blob
 > more Objects depending on settings. A Player has no in-game existence.
 
 -----------------
+
+**Modules**
 
 - [evennia.players.admin](evennia.players.admin)
 - [evennia.players.bots](evennia.players.bots)

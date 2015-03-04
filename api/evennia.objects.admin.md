@@ -1,5 +1,5 @@
 
-Source: [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) | **[^up](evennia.objects)**
+**Source:** [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) | **[^up](evennia.objects)**
 
 -------------------
 
@@ -38,7 +38,7 @@ _(classes found in this module are **bold**)_
 
 ## ObjectAttributeInline
 
-Source: [evennia/objects/admin.py#L14](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14)
+**Source:** [evennia/objects/admin.py#L14](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14)
 
 > 
 
@@ -52,7 +52,7 @@ Source: [evennia/objects/admin.py#L14](https://github.com/evennia/evennia/blob/m
 
 ## ObjectCreateForm
 
-Source: [evennia/objects/admin.py#L22](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)
+**Source:** [evennia/objects/admin.py#L22](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)
 
 > This form details the look of the fields
 
@@ -66,7 +66,7 @@ Source: [evennia/objects/admin.py#L22](https://github.com/evennia/evennia/blob/m
 
 ## ObjectDBAdmin
 
-Source: [evennia/objects/admin.py#L53](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)
+**Source:** [evennia/objects/admin.py#L53](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)
 
 > 
 
@@ -79,7 +79,7 @@ Source: [evennia/objects/admin.py#L53](https://github.com/evennia/evennia/blob/m
 ```python
 get_fieldsets(self, request, obj=None)
 ```
-Source: [evennia/objects/admin.py#L85](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)
+**Source:** [evennia/objects/admin.py#L85](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)
 
 > 
 
@@ -88,7 +88,7 @@ Source: [evennia/objects/admin.py#L85](https://github.com/evennia/evennia/blob/m
 ```python
 get_form(self, request, obj=None, **kwargs)
 ```
-Source: [evennia/objects/admin.py#L90](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)
+**Source:** [evennia/objects/admin.py#L90](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)
 
 > Use special form during creation
 
@@ -97,7 +97,7 @@ Source: [evennia/objects/admin.py#L90](https://github.com/evennia/evennia/blob/m
 ```python
 save_model(self, request, obj, form, change=None)
 ```
-Source: [evennia/objects/admin.py#L103](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)
+**Source:** [evennia/objects/admin.py#L103](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)
 
 > 
 
@@ -107,7 +107,7 @@ Source: [evennia/objects/admin.py#L103](https://github.com/evennia/evennia/blob/
 
 ## ObjectEditForm
 
-Source: [evennia/objects/admin.py#L42](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L42)
+**Source:** [evennia/objects/admin.py#L42](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L42)
 
 > Form used for editing. Extends the create one with more fields
 
@@ -121,7 +121,7 @@ Source: [evennia/objects/admin.py#L42](https://github.com/evennia/evennia/blob/m
 
 ## ObjectTagInline
 
-Source: [evennia/objects/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L18)
+**Source:** [evennia/objects/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L18)
 
 > 
 

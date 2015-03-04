@@ -1,5 +1,5 @@
 
-Source: [evennia/commands/default/help.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L0) | **[^up](evennia.commands.default)**
+**Source:** [evennia/commands/default/help.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L0) | **[^up](evennia.commands.default)**
 
 -------------------
 
@@ -39,7 +39,7 @@ _(classes found in this module are **bold**)_
 ```python
 format_help_entry(title, help_text, aliases=None, suggested=None)
 ```
-Source: [evennia/commands/default/help.py#L24](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)
+**Source:** [evennia/commands/default/help.py#L24](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)
 
 > This visually formats the help entry.
 
@@ -49,7 +49,7 @@ Source: [evennia/commands/default/help.py#L24](https://github.com/evennia/evenni
 ```python
 format_help_list(hdict_cmds, hdict_db=None)
 ```
-Source: [evennia/commands/default/help.py#L43](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)
+**Source:** [evennia/commands/default/help.py#L43](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)
 
 > Output a category-ordered list. The input are the
 > pre-loaded help files for commands and database-helpfiles
@@ -61,7 +61,7 @@ Source: [evennia/commands/default/help.py#L43](https://github.com/evennia/evenni
 
 ## CmdHelp
 
-Source: [evennia/commands/default/help.py#L63](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L63)
+**Source:** [evennia/commands/default/help.py#L63](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L63)
 
 > view help or a list of topics
 > 
@@ -78,7 +78,7 @@ Source: [evennia/commands/default/help.py#L63](https://github.com/evennia/evenni
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -93,7 +93,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/help.py#L89](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)
+**Source:** [evennia/commands/default/help.py#L89](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)
 
 > Run the dynamic help entry creator.
 
@@ -102,7 +102,7 @@ Source: [evennia/commands/default/help.py#L89](https://github.com/evennia/evenni
 ```python
 parse(self)
 ```
-Source: [evennia/commands/default/help.py#L82](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)
+**Source:** [evennia/commands/default/help.py#L82](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)
 
 > input is a string containing the command or topic to match.
 
@@ -112,7 +112,7 @@ Source: [evennia/commands/default/help.py#L82](https://github.com/evennia/evenni
 
 ## CmdSetHelp
 
-Source: [evennia/commands/default/help.py#L159](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)
+**Source:** [evennia/commands/default/help.py#L159](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)
 
 > edit the help database
 > 
@@ -143,7 +143,7 @@ Source: [evennia/commands/default/help.py#L159](https://github.com/evennia/evenn
 ```python
 __init__(self, **kwargs)
 ```
-Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -158,7 +158,7 @@ Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/bl
 ```python
 func(self)
 ```
-Source: [evennia/commands/default/help.py#L191](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)
+**Source:** [evennia/commands/default/help.py#L191](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)
 
 > Implement the function
 

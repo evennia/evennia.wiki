@@ -1,5 +1,5 @@
 
-Source: [evennia/commands/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/commands/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -11,6 +11,8 @@ Source: [evennia/commands/__init__.py#L0](https://github.com/evennia/evennia/blo
 > Evennia.
 
 -----------------
+
+**Modules**
 
 - [evennia.commands.cmdhandler](evennia.commands.cmdhandler)
 - [evennia.commands.cmdparser](evennia.commands.cmdparser)

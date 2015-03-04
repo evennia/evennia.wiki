@@ -1,5 +1,5 @@
 
-Source: [evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L0) | **[^up](evennia.utils)**
+**Source:** [evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -66,7 +66,7 @@ _(classes found in this module are **bold**)_
 ```python
 search_channel_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-Source: [evennia/utils/search.py#L200](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L200)
+**Source:** [evennia/utils/search.py#L200](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L200)
 
 > 
 
@@ -76,7 +76,7 @@ Source: [evennia/utils/search.py#L200](https://github.com/evennia/evennia/blob/m
 ```python
 search_channel_tag(key=None, category=None)
 ```
-Source: [evennia/utils/search.py#L222](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L222)
+**Source:** [evennia/utils/search.py#L222](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L222)
 
 > 
 
@@ -86,7 +86,7 @@ Source: [evennia/utils/search.py#L222](https://github.com/evennia/evennia/blob/m
 ```python
 search_object_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-Source: [evennia/utils/search.py#L194](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L194)
+**Source:** [evennia/utils/search.py#L194](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L194)
 
 > 
 
@@ -96,7 +96,7 @@ Source: [evennia/utils/search.py#L194](https://github.com/evennia/evennia/blob/m
 ```python
 search_object_tag(key=None, category=None)
 ```
-Source: [evennia/utils/search.py#L215](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)
+**Source:** [evennia/utils/search.py#L215](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)
 
 > 
 
@@ -106,7 +106,7 @@ Source: [evennia/utils/search.py#L215](https://github.com/evennia/evennia/blob/m
 ```python
 search_player_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-Source: [evennia/utils/search.py#L196](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L196)
+**Source:** [evennia/utils/search.py#L196](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L196)
 
 > 
 
@@ -116,7 +116,7 @@ Source: [evennia/utils/search.py#L196](https://github.com/evennia/evennia/blob/m
 ```python
 search_player_tag(key=None, category=None)
 ```
-Source: [evennia/utils/search.py#L218](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L218)
+**Source:** [evennia/utils/search.py#L218](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L218)
 
 > 
 
@@ -126,7 +126,7 @@ Source: [evennia/utils/search.py#L218](https://github.com/evennia/evennia/blob/m
 ```python
 search_script_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-Source: [evennia/utils/search.py#L198](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L198)
+**Source:** [evennia/utils/search.py#L198](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L198)
 
 > 
 
@@ -136,7 +136,7 @@ Source: [evennia/utils/search.py#L198](https://github.com/evennia/evennia/blob/m
 ```python
 search_script_tag(key=None, category=None)
 ```
-Source: [evennia/utils/search.py#L220](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L220)
+**Source:** [evennia/utils/search.py#L220](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L220)
 
 > 
 
@@ -146,7 +146,7 @@ Source: [evennia/utils/search.py#L220](https://github.com/evennia/evennia/blob/m
 ```python
 search_object_tag(key=None, category=None)
 ```
-Source: [evennia/utils/search.py#L215](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)
+**Source:** [evennia/utils/search.py#L215](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)
 
 > 
 

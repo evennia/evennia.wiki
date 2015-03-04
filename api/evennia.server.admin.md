@@ -1,5 +1,5 @@
 
-Source: [evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0) | **[^up](evennia.server)**
+**Source:** [evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
@@ -30,7 +30,7 @@ _(classes found in this module are **bold**)_
 
 ## ServerConfigAdmin
 
-Source: [evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10)
+**Source:** [evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10)
 
 > Custom admin for server configs
 

@@ -1,5 +1,5 @@
 
-Source: [evennia/typeclasses/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/__init__.py#L0) | **[^up](evennia)**
+**Source:** [evennia/typeclasses/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 
@@ -11,6 +11,8 @@ Source: [evennia/typeclasses/__init__.py#L0](https://github.com/evennia/evennia/
 > Attribute and Tag models are defined along with their handlers.
 
 -----------------
+
+**Modules**
 
 - [evennia.typeclasses.admin](evennia.typeclasses.admin)
 - [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
