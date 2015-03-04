@@ -1,16 +1,6 @@
 
 ([evennia/players/players.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L0))
 
-Typeclass for Player objects
-
-Note that this object is primarily intended to
-store OOC information, not game info! This
-object represents the actual user (not their
-character) and has NO actual precence in the
-game world (this is handled by the associated
-character object, so you should customize that
-instead for most things).
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -35,6 +25,16 @@ instead for most things).
          - _**[DefaultGuest](evennia.players.players#DefaultGuest)**_
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
      - [TypeclassBase](evennia.typeclasses.models#TypeclassBase)
+
+Typeclass for Player objects
+
+Note that this object is primarily intended to
+store OOC information, not game info! This
+object represents the actual user (not their
+character) and has NO actual precence in the
+game world (this is handled by the associated
+character object, so you should customize that
+instead for most things).
 
 
 ## DefaultGuest

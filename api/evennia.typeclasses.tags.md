@@ -1,14 +1,6 @@
 
 ([evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0))
 
-Tags are entities that are attached to objects like Attributes but
-which are unique to an individual object - any number of objects
-can have the same Tag attached to them.
-
-Tags are used for tagging, obviously, but the data structure
-is also used for storing Aliases and Permissions. This module
-contains the respective handlers.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -18,6 +10,14 @@ contains the respective handlers.
        - _**[PermissionHandler](evennia.typeclasses.tags#PermissionHandler)**_
    - [Model](django.db.models.base#Model)
      - _**[Tag](evennia.typeclasses.tags#Tag)**_
+
+Tags are entities that are attached to objects like Attributes but
+which are unique to an individual object - any number of objects
+can have the same Tag attached to them.
+
+Tags are used for tagging, obviously, but the data structure
+is also used for storing Aliases and Permissions. This module
+contains the respective handlers.
 
 
 ## AliasHandler

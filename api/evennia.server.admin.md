@@ -1,8 +1,6 @@
 
 ([evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0))
 
-
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -10,6 +8,8 @@
      - _**[ServerConfigAdmin](evennia.server.admin#ServerConfigAdmin)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
      - [ServerConfig](evennia.server.models#ServerConfig)
+
+
 
 
 ## ServerConfigAdmin

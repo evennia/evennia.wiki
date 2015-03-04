@@ -1,11 +1,6 @@
 
 ([evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0))
 
-This module contains the base Script class that all
-scripts are inheriting from.
-
-It also defines a few common scripts.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -29,6 +24,11 @@ It also defines a few common scripts.
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
      - [TypeclassBase](evennia.typeclasses.models#TypeclassBase)
    - [Deferred](twisted.internet.defer#Deferred)
+
+This module contains the base Script class that all
+scripts are inheriting from.
+
+It also defines a few common scripts.
 
 
 ## CheckSessions

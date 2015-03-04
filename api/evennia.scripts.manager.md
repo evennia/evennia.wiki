@@ -1,8 +1,6 @@
 
 ([evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0))
 
-The custom manager for Scripts.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -14,6 +12,8 @@ The custom manager for Scripts.
          - _**[ScriptManager](evennia.scripts.manager#ScriptManager)**_
        - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
          - _**[ScriptManager](evennia.scripts.manager#ScriptManager)**_
+
+The custom manager for Scripts.
 
 
 ## ScriptDBManager

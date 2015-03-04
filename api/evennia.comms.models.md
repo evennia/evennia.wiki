@@ -1,6 +1,21 @@
 
 ([evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - object (_builtin_)
+     - _**[TempMsg](evennia.comms.models#TempMsg)**_
+     - [LockHandler](evennia.locks.lockhandler#LockHandler)
+     - [lazy_property](evennia.utils.utils#lazy_property)
+   - [date](datetime#date)
+     - [datetime](datetime#datetime)
+   - [Model](django.db.models.base#Model)
+     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
+       - _**[Msg](evennia.comms.models#Msg)**_
+       - [TypedObject](evennia.typeclasses.models#TypedObject)
+         - _**[ChannelDB](evennia.comms.models#ChannelDB)**_
+
 Models for the comsystem. The Commsystem is intended to be
 used by Players (thematic IC communication is probably
 best handled by custom commands instead).
@@ -19,21 +34,6 @@ Channels are central objects that act as targets for
 Msgs. Players can connect to channels by use of a
 ChannelConnect object (this object is necessary to easily
 be able to delete connections on the fly).
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - object (_builtin_)
-     - _**[TempMsg](evennia.comms.models#TempMsg)**_
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - [date](datetime#date)
-     - [datetime](datetime#datetime)
-   - [Model](django.db.models.base#Model)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-       - _**[Msg](evennia.comms.models#Msg)**_
-       - [TypedObject](evennia.typeclasses.models#TypedObject)
-         - _**[ChannelDB](evennia.comms.models#ChannelDB)**_
 
 
 ## ChannelDB

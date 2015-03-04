@@ -1,13 +1,6 @@
 
 ([evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0))
 
-Attributes are arbitrary data stored on objects. Attributes supports
-both pure-string values and pickled arbitrary data.
-
-Attributes are also used to implement Nicks. This module also contains
-the Attribute- and NickHandlers as well as the NAttributeHandler,
-which is a non-db version of Attributes.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -22,6 +15,13 @@ which is a non-db version of Attributes.
        - _**[Attribute](evennia.typeclasses.attributes#Attribute)**_
    - [NewBase](django.db.models.fields.subclassing#NewBase)
      - [PickledObjectField](evennia.utils.picklefield#PickledObjectField)
+
+Attributes are arbitrary data stored on objects. Attributes supports
+both pure-string values and pickled arbitrary data.
+
+Attributes are also used to implement Nicks. This module also contains
+the Attribute- and NickHandlers as well as the NAttributeHandler,
+which is a non-db version of Attributes.
 
 
 ## Attribute

@@ -1,6 +1,17 @@
 
 ([evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
+     - [ScriptDBManager](evennia.scripts.manager#ScriptDBManager)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
+     - [TypedObject](evennia.typeclasses.models#TypedObject)
+       - _**[ScriptDB](evennia.scripts.models#ScriptDB)**_
+   - [Exception](exceptions#Exception)
+     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+
 Scripts are entities that perform some sort of action, either only
 once or repeatedly. They can be directly linked to a particular
 Evennia Object or be stand-alonw (in the latter case it is considered
@@ -24,17 +35,6 @@ Common examples of uses of Scripts:
 - merge a new cmdset with the default one for changing which
   commands are available at a particular time
 - give the player/object a time-limited bonus/effect
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-     - [ScriptDBManager](evennia.scripts.manager#ScriptDBManager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [TypedObject](evennia.typeclasses.models#TypedObject)
-       - _**[ScriptDB](evennia.scripts.models#ScriptDB)**_
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
 
 
 ## ScriptDB

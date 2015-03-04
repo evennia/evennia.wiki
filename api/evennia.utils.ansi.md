@@ -1,6 +1,18 @@
 
 ([evennia/utils/ansi.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - dict (_builtin_)
+     - [OrderedDict](collections#OrderedDict)
+   - object (_builtin_)
+     - _**[ANSIParser](evennia.utils.ansi#ANSIParser)**_
+   - type (_builtin_)
+     - _**[ANSIMeta](evennia.utils.ansi#ANSIMeta)**_
+   - unicode (_builtin_)
+     - _**[ANSIString](evennia.utils.ansi#ANSIString)**_
+
 ANSI - Gives colour to text.
 
 Use the codes defined in ANSIPARSER in your text
@@ -13,18 +25,6 @@ This is {rRed text{n and this is normal again.
 Mostly you should not need to call parse_ansi() explicitly;
 it is run by Evennia just before returning data to/from the
 user.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - dict (_builtin_)
-     - [OrderedDict](collections#OrderedDict)
-   - object (_builtin_)
-     - _**[ANSIParser](evennia.utils.ansi#ANSIParser)**_
-   - type (_builtin_)
-     - _**[ANSIMeta](evennia.utils.ansi#ANSIMeta)**_
-   - unicode (_builtin_)
-     - _**[ANSIString](evennia.utils.ansi#ANSIString)**_
 
 
 ## ANSIMeta

@@ -1,6 +1,12 @@
 
 ([evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - [TypedObject](evennia.typeclasses.models#TypedObject)
+     - [ObjectDB](evennia.objects.models#ObjectDB)
+
 Spawner
 
 The spawner takes input files containing object definitions in
@@ -68,12 +74,6 @@ GOBLIN_ARCHWIZARD = {
 The goblin archwizard will have some different attacks, but will
 otherwise have the same spells as a goblin wizard who in turn shares
 many traits with a normal goblin.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ObjectDB](evennia.objects.models#ObjectDB)
 
 
 

@@ -1,10 +1,10 @@
 
-This is a the Evennia API.
+# Evennia Library API (root package)
 
 *These pages are automatically generated
 from sources, so any manual changes you make will be lost.*
 
-## Evennia directory overview
+## Top level packages
 
  - [evennia.objects](evennia.objects)
  - [evennia.players](evennia.players)

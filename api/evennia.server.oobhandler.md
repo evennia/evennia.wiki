@@ -1,17 +1,6 @@
 
 ([evennia/server/oobhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L0))
 
-OOBHandler - Out Of Band Handler
-
-The OOBHandler.execute_cmd is called by the sessionhandler when it
-detects an `oob` keyword in the outgoing data (usually called via
-`msg(oob=...)`
-
-How this works is that the handler executes an oobfunction, which is
-defined in a user-supplied module. This function can then make use of
-the oobhandler's functionality to return data, register a monitor on
-an object's properties or start a repeating action.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -24,6 +13,17 @@ an object's properties or start a repeating action.
      - _**[OOBFieldMonitor](evennia.server.oobhandler#OOBFieldMonitor)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
      - [ServerConfig](evennia.server.models#ServerConfig)
+
+OOBHandler - Out Of Band Handler
+
+The OOBHandler.execute_cmd is called by the sessionhandler when it
+detects an `oob` keyword in the outgoing data (usually called via
+`msg(oob=...)`
+
+How this works is that the handler executes an oobfunction, which is
+defined in a user-supplied module. This function can then make use of
+the oobhandler's functionality to return data, register a monitor on
+an object's properties or start a repeating action.
 
 
 ## OOBAtRepeater

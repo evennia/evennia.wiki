@@ -1,6 +1,11 @@
 
 ([evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+
+
 Out-of-band default plugin commands available for OOB handler.
 
 This module implements commands as defined by the MSDP standard
@@ -55,11 +60,6 @@ wire to the client (so this is fully compliant with the MSDP
 protocol), but tells the Evennia OOB Protocol that you want to send a
 "bare" array or table to the client, without prepending any command
 name.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-
 
 
 

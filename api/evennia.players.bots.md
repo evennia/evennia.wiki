@@ -1,9 +1,6 @@
 
 ([evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0))
 
-Bots are a special child typeclasses of
-Player that are  controlled by the server.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -21,6 +18,9 @@ Player that are  controlled by the server.
    - [ScriptBase](evennia.scripts.scripts#ScriptBase)
      - [DefaultScript](evennia.scripts.scripts#DefaultScript)
        - _**[BotStarter](evennia.players.bots#BotStarter)**_
+
+Bots are a special child typeclasses of
+Player that are  controlled by the server.
 
 
 ## Bot

@@ -1,6 +1,28 @@
 
 ([evennia/typeclasses/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - object (_builtin_)
+     - [LockHandler](evennia.locks.lockhandler#LockHandler)
+     - [AttributeHandler](evennia.typeclasses.attributes#AttributeHandler)
+     - [NAttributeHandler](evennia.typeclasses.attributes#NAttributeHandler)
+     - [TagHandler](evennia.typeclasses.tags#TagHandler)
+       - [AliasHandler](evennia.typeclasses.tags#AliasHandler)
+       - [PermissionHandler](evennia.typeclasses.tags#PermissionHandler)
+     - [lazy_property](evennia.utils.utils#lazy_property)
+   - [Model](django.db.models.base#Model)
+     - [Tag](evennia.typeclasses.tags#Tag)
+     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
+       - [Attribute](evennia.typeclasses.attributes#Attribute)
+       - _**[TypedObject](evennia.typeclasses.models#TypedObject)**_
+   - [ModelBase](django.db.models.base#ModelBase)
+     - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
+       - _**[TypeclassBase](evennia.typeclasses.models#TypeclassBase)**_
+   - [Exception](exceptions#Exception)
+     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+
 This is the *abstract* django models for many of the database objects
 in Evennia. A django abstract (obs, not the same as a Python metaclass!) is
 a model which is not actually created in the database, but which only exists
@@ -25,28 +47,6 @@ layer.
 
 This module also contains the Managers for the respective models; inherit from
 these to create custom managers.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - object (_builtin_)
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
-     - [AttributeHandler](evennia.typeclasses.attributes#AttributeHandler)
-     - [NAttributeHandler](evennia.typeclasses.attributes#NAttributeHandler)
-     - [TagHandler](evennia.typeclasses.tags#TagHandler)
-       - [AliasHandler](evennia.typeclasses.tags#AliasHandler)
-       - [PermissionHandler](evennia.typeclasses.tags#PermissionHandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#Model)
-     - [Tag](evennia.typeclasses.tags#Tag)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-       - [Attribute](evennia.typeclasses.attributes#Attribute)
-       - _**[TypedObject](evennia.typeclasses.models#TypedObject)**_
-   - [ModelBase](django.db.models.base#ModelBase)
-     - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
-       - _**[TypeclassBase](evennia.typeclasses.models#TypeclassBase)**_
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
 
 
 ## TypeclassBase

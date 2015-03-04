@@ -1,10 +1,6 @@
 
 ([evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0))
 
-The base Command class.
-
-All commands in Evennia inherit from the 'Command' class in this module.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -14,6 +10,10 @@ All commands in Evennia inherit from the 'Command' class in this module.
      - [lazy_property](evennia.utils.utils#lazy_property)
    - type (_builtin_)
      - _**[CommandMeta](evennia.commands.command#CommandMeta)**_
+
+The base Command class.
+
+All commands in Evennia inherit from the 'Command' class in this module.
 
 
 ## Command

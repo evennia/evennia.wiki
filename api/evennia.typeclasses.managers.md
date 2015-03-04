@@ -1,10 +1,6 @@
 
 ([evennia/typeclasses/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L0))
 
-This implements the common managers that are used by the
-abstract models in dbobjects.py (and which are thus shared by
-all Attributes and TypedObjects).
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -13,6 +9,10 @@ all Attributes and TypedObjects).
    - [SharedMemoryManager](evennia.utils.idmapper.manager#SharedMemoryManager)
      - _**[TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)**_
        - _**[TypeclassManager](evennia.typeclasses.managers#TypeclassManager)**_
+
+This implements the common managers that are used by the
+abstract models in dbobjects.py (and which are thus shared by
+all Attributes and TypedObjects).
 
 
 ## TypeclassManager

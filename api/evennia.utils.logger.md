@@ -1,6 +1,12 @@
 
 ([evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - [date](datetime#date)
+     - [datetime](datetime#datetime)
+
 Logging facilities
 
 These are thin wrappers on top of Twisted's logging facilities; logs
@@ -12,12 +18,6 @@ arbitrary files in game/logs.
 
 Note: All logging functions have two aliases, log_type() and
 log_typemsg(). This is for historical, back-compatible reasons.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - [date](datetime#date)
-     - [datetime](datetime#datetime)
 
 
 

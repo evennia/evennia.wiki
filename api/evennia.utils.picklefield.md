@@ -1,10 +1,6 @@
 
 ([evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0))
 
-Pickle field implementation for Django.
-
-Modified for Evennia by Griatch.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -22,6 +18,10 @@ Modified for Evennia by Griatch.
        - _**[PickledWidget](evennia.utils.picklefield#PickledWidget)**_
    - [Exception](exceptions#Exception)
      - [ValidationError](django.core.exceptions#ValidationError)
+
+Pickle field implementation for Django.
+
+Modified for Evennia by Griatch.
 
 
 ## PickledFormField

@@ -1,6 +1,13 @@
 
 ([evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - object (_builtin_)
+     - _**[BatchCodeProcessor](evennia.utils.batchprocessors#BatchCodeProcessor)**_
+     - _**[BatchCommandProcessor](evennia.utils.batchprocessors#BatchCommandProcessor)**_
+
 This file contains the core methods for the Batch-command- and
 Batch-code-processors respectively. In short, these are two different
 ways to build a game world using a normal text-editor without having
@@ -165,13 +172,6 @@ caller.msg("The object was created!")
 #CODE
 
 script = create.create_script()
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - object (_builtin_)
-     - _**[BatchCodeProcessor](evennia.utils.batchprocessors#BatchCodeProcessor)**_
-     - _**[BatchCommandProcessor](evennia.utils.batchprocessors#BatchCommandProcessor)**_
 
 
 ## BatchCodeProcessor

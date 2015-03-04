@@ -64,9 +64,9 @@ _MODULE = \
 """
 ({path})
 
-{doc}
-
 {tree}
+
+{doc}
 
 {classes}
 
@@ -84,12 +84,12 @@ _PACKAGE = \
 
 _API = \
 """
-This is a the Evennia API.
+# Evennia Library API (root package)
 
 *These pages are automatically generated
 from sources, so any manual changes you make will be lost.*
 
-## Evennia directory overview
+## Top level packages
 
 {tree}
 
@@ -362,6 +362,7 @@ def package2md(package, dirname, depth=1):
     """
     pname = package.__name__
     path = getsourcepath(package)
+    path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
     doc = doc2md(package.__init__)
     tree = []
     for name, mod in inspect.getmembers(package, inspect.ismodule):
@@ -379,7 +380,7 @@ def package2md(package, dirname, depth=1):
 
     string = _PACKAGE.format(path=path,
                              doc=doc,
-                             tree=tree)
+                             tree="\n".join(tree))
     # write package index page
     tomdfile(string, mdfilename(pname), dirname)
 

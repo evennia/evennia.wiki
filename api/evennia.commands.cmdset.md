@@ -1,6 +1,16 @@
 
 ([evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - [UserDict](UserDict#UserDict)
+     - [WeakKeyDictionary](weakref#WeakKeyDictionary)
+   - object (_builtin_)
+     - _**[CmdSet](evennia.commands.cmdset#CmdSet)**_
+   - type (_builtin_)
+     - _**[_CmdSetMeta](evennia.commands.cmdset#_CmdSetMeta)**_
+
 A cmdset holds a set of commands available to the object or to other
 objects near it. All the commands a player can give (look, @create etc)
 are stored as the default cmdset on the player object and managed using the
@@ -14,16 +24,6 @@ Set theory, it should not be much of a problem to understand.
 
 See CmdHandler for practical examples on how to apply cmdsets
 together to create interesting in-game effects.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - [UserDict](UserDict#UserDict)
-     - [WeakKeyDictionary](weakref#WeakKeyDictionary)
-   - object (_builtin_)
-     - _**[CmdSet](evennia.commands.cmdset#CmdSet)**_
-   - type (_builtin_)
-     - _**[_CmdSetMeta](evennia.commands.cmdset#_CmdSetMeta)**_
 
 
 ## CmdSet

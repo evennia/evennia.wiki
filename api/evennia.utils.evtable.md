@@ -1,6 +1,19 @@
 
 ([evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - basestring (_builtin_)
+     - unicode (_builtin_)
+       - [ANSIString](evennia.utils.ansi#ANSIString)
+   - object (_builtin_)
+     - _**[EvCell](evennia.utils.evtable#EvCell)**_
+     - _**[EvColumn](evennia.utils.evtable#EvColumn)**_
+     - _**[EvTable](evennia.utils.evtable#EvTable)**_
+   - [TextWrapper](textwrap#TextWrapper)
+     - _**[ANSITextWrapper](evennia.utils.evtable#ANSITextWrapper)**_
+
 EvTable
 
 This is an advanced ASCII table creator. It was inspired
@@ -99,19 +112,6 @@ When a cell is auto-wrapped across multiple lines, ANSI-reset
 sequences will be put at the end of each wrapped line. This means that
 the colour of a wrapped cell will not "bleed", but it also means that
 eventual colour outside
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - basestring (_builtin_)
-     - unicode (_builtin_)
-       - [ANSIString](evennia.utils.ansi#ANSIString)
-   - object (_builtin_)
-     - _**[EvCell](evennia.utils.evtable#EvCell)**_
-     - _**[EvColumn](evennia.utils.evtable#EvColumn)**_
-     - _**[EvTable](evennia.utils.evtable#EvTable)**_
-   - [TextWrapper](textwrap#TextWrapper)
-     - _**[ANSITextWrapper](evennia.utils.evtable#ANSITextWrapper)**_
 
 
 ## ANSITextWrapper

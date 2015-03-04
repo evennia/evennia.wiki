@@ -1,13 +1,6 @@
 
 ([evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0))
 
-Server Configuration flags
-
-This holds persistent server configuration flags.
-
-Config values should usually be set through the
-manager's conf() method.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -16,6 +9,13 @@ manager's conf() method.
    - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
      - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
        - _**[ServerConfig](evennia.server.models#ServerConfig)**_
+
+Server Configuration flags
+
+This holds persistent server configuration flags.
+
+Config values should usually be set through the
+manager's conf() method.
 
 
 ## ServerConfig

@@ -1,8 +1,6 @@
 
 ([evennia/objects/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L0))
 
-Custom manager for Objects.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -16,6 +14,8 @@ Custom manager for Objects.
          - _**[ObjectManager](evennia.objects.manager#ObjectManager)**_
        - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
          - _**[ObjectManager](evennia.objects.manager#ObjectManager)**_
+
+Custom manager for Objects.
 
 
 ## ObjectDBManager

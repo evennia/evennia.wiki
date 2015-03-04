@@ -1,20 +1,6 @@
 
 ([evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0))
 
-This module defines the database models for all in-game objects, that
-is, all objects that has an actual existence in-game.
-
-Each database object is 'decorated' with a 'typeclass', a normal
-python class that implements all the various logics needed by the game
-in question. Objects created of this class transparently communicate
-with its related database object for storing all attributes. The
-admin should usually not have to deal directly with this database
-object layer.
-
-Attributes are separate objects that store values persistently onto
-the database object. Like everything else, they can be accessed
-transparently through the decorating TypeClass.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -28,6 +14,20 @@ transparently through the decorating TypeClass.
        - _**[ObjectDB](evennia.objects.models#ObjectDB)**_
    - [Exception](exceptions#Exception)
      - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+
+This module defines the database models for all in-game objects, that
+is, all objects that has an actual existence in-game.
+
+Each database object is 'decorated' with a 'typeclass', a normal
+python class that implements all the various logics needed by the game
+in question. Objects created of this class transparently communicate
+with its related database object for storing all attributes. The
+admin should usually not have to deal directly with this database
+object layer.
+
+Attributes are separate objects that store values persistently onto
+the database object. Like everything else, they can be accessed
+transparently through the decorating TypeClass.
 
 
 ## ContentsHandler

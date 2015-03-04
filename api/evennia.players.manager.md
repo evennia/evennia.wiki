@@ -1,8 +1,6 @@
 
 ([evennia/players/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L0))
 
-The managers for the custom Player object and permissions.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -16,6 +14,8 @@ The managers for the custom Player object and permissions.
          - _**[PlayerManager](evennia.players.manager#PlayerManager)**_
        - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
          - _**[PlayerManager](evennia.players.manager#PlayerManager)**_
+
+The managers for the custom Player object and permissions.
 
 
 ## PlayerDBManager

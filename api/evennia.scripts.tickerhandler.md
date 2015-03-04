@@ -1,6 +1,20 @@
 
 ([evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L0))
 
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - object (_builtin_)
+     - _**[Ticker](evennia.scripts.tickerhandler#Ticker)**_
+     - _**[TickerHandler](evennia.scripts.tickerhandler#TickerHandler)**_
+     - _**[TickerPool](evennia.scripts.tickerhandler#TickerPool)**_
+   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
+     - [ServerConfig](evennia.server.models#ServerConfig)
+   - [Exception](exceptions#Exception)
+     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+   - [LoopingCall](twisted.internet.task#LoopingCall)
+     - [ExtendedLoopingCall](evennia.scripts.scripts#ExtendedLoopingCall)
+
 TickerHandler
 
 This implements an efficient Ticker which uses a subscription
@@ -48,20 +62,6 @@ class MyTickerHandler(TickerHandler):
 If one wants to duplicate TICKER_HANDLER's auto-saving feature in
 a  custom handler one can make a custom AT_STARTSTOP_MODULE entry to
 call the handler's save() and restore() methods when the server reboots.
-
-## module inheritance tree
-(_**bold**_ classes are found in this module)
-
-   - object (_builtin_)
-     - _**[Ticker](evennia.scripts.tickerhandler#Ticker)**_
-     - _**[TickerHandler](evennia.scripts.tickerhandler#TickerHandler)**_
-     - _**[TickerPool](evennia.scripts.tickerhandler#TickerPool)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
-     - [ServerConfig](evennia.server.models#ServerConfig)
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
-   - [LoopingCall](twisted.internet.task#LoopingCall)
-     - [ExtendedLoopingCall](evennia.scripts.scripts#ExtendedLoopingCall)
 
 
 ## Ticker

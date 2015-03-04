@@ -1,18 +1,18 @@
 
 ([evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0))
 
-The gametime module handles the global passage of time in the mud.
-
-It also supplies some useful methods to convert between
-in-mud time and real-world time as well allows to get the
-total runtime of the server and the current uptime.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - [ScriptBase](evennia.scripts.scripts#ScriptBase)
      - [DefaultScript](evennia.scripts.scripts#DefaultScript)
        - _**[GameTime](evennia.utils.gametime#GameTime)**_
+
+The gametime module handles the global passage of time in the mud.
+
+It also supplies some useful methods to convert between
+in-mud time and real-world time as well allows to get the
+total runtime of the server and the current uptime.
 
 
 ## GameTime

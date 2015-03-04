@@ -1,21 +1,6 @@
 
 ([evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0))
 
-Player
-
-The player class is an extension of the default Django user class,
-and is customized for the needs of Evennia.
-
-We use the Player to store a more mud-friendly style of permission
-system as well as to allow the admin more flexibility by storing
-attributes on the Player.  Within the game we should normally use the
-Player manager's methods to create users so that permissions are set
-correctly.
-
-To make the Player model more flexible for your own game, it can also
-persistently store attributes of its own. This is ideal for extra
-account info and OOC account configuration variables etc.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -32,6 +17,21 @@ account info and OOC account configuration variables etc.
    - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
      - [TypedObject](evennia.typeclasses.models#TypedObject)
        - _**[PlayerDB](evennia.players.models#PlayerDB)**_
+
+Player
+
+The player class is an extension of the default Django user class,
+and is customized for the needs of Evennia.
+
+We use the Player to store a more mud-friendly style of permission
+system as well as to allow the admin more flexibility by storing
+attributes on the Player.  Within the game we should normally use the
+Player manager's methods to create users so that permissions are set
+correctly.
+
+To make the Player model more flexible for your own game, it can also
+persistently store attributes of its own. This is ideal for extra
+account info and OOC account configuration variables etc.
 
 
 ## PlayerDB

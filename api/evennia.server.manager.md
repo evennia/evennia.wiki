@@ -1,13 +1,13 @@
 
 ([evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L0))
 
-Custom manager for ServerConfig objects.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
    - [Manager](django.db.models.manager#Manager)
      - _**[ServerConfigManager](evennia.server.manager#ServerConfigManager)**_
+
+Custom manager for ServerConfig objects.
 
 
 ## ServerConfigManager

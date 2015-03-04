@@ -1,11 +1,6 @@
 
 ([evennia/scripts/scripthandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L0))
 
-The script handler makes sure to check through all stored scripts
-to make sure they are still relevant.
-An scripthandler is automatically added to all game objects. You
-access it through the property 'scripts' on the game object.
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -13,6 +8,11 @@ access it through the property 'scripts' on the game object.
      - _**[ScriptHandler](evennia.scripts.scripthandler#ScriptHandler)**_
    - [TypedObject](evennia.typeclasses.models#TypedObject)
      - [ScriptDB](evennia.scripts.models#ScriptDB)
+
+The script handler makes sure to check through all stored scripts
+to make sure they are still relevant.
+An scripthandler is automatically added to all game objects. You
+access it through the property 'scripts' on the game object.
 
 
 ## ScriptHandler

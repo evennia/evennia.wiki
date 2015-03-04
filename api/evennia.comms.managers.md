@@ -1,8 +1,6 @@
 
 ([evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0))
 
-These managers handles the
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -18,6 +16,8 @@ These managers handles the
          - _**[ChannelManager](evennia.comms.managers#ChannelManager)**_
    - [Exception](exceptions#Exception)
      - _**[CommError](evennia.comms.managers#CommError)**_
+
+These managers handles the
 
 
 ## ChannelDBManager

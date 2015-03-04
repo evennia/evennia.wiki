@@ -1,8 +1,6 @@
 
 ([evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L0))
 
-
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -13,6 +11,8 @@
    - [ParserBase](markupbase#ParserBase)
      - [HTMLParser](HTMLParser#HTMLParser)
        - _**[TableHandler](evennia.utils.prettytable#TableHandler)**_
+
+
 
 
 ## PrettyTable

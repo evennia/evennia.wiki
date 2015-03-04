@@ -1,8 +1,6 @@
 
 ([evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0))
 
-
-
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
@@ -18,6 +16,8 @@
        - _**[ObjectEditForm](evennia.objects.admin#ObjectEditForm)**_
    - [TypedObject](evennia.typeclasses.models#TypedObject)
      - [ObjectDB](evennia.objects.models#ObjectDB)
+
+
 
 
 ## ObjectAttributeInline
