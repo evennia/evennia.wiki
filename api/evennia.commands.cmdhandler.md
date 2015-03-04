@@ -57,7 +57,7 @@ _(**bold** classes are found in this module)_
 ### cmdhandler
 
 ```python
-cmdhandler(*args**kwargs)
+cmdhandler(*args, **kwargs)
 ```
 Source: [evennia/commands/cmdhandler/cmdhandler#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)
 
@@ -87,7 +87,7 @@ Source: [evennia/commands/cmdhandler/cmdhandler#L1241](https://github.com/evenni
 ### get_and_merge_cmdsets
 
 ```python
-get_and_merge_cmdsets(*args**kwargs)
+get_and_merge_cmdsets(*args, **kwargs)
 ```
 Source: [evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)
 

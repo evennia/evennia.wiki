@@ -128,7 +128,7 @@ _(**bold** classes are found in this module)_
 ### all
 
 ```python
-all(*args**kwargs)
+all(*args, **kwargs)
 ```
 Source: [evennia/locks/lockfuncs.py#L105](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L105)
 
@@ -258,7 +258,7 @@ Source: [evennia/locks/lockfuncs.py#L234](https://github.com/evennia/evennia/blo
 ### false
 
 ```python
-false(*args**kwargs)
+false(*args, **kwargs)
 ```
 Source: [evennia/locks/lockfuncs.py#L109](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L109)
 
@@ -344,7 +344,7 @@ Source: [evennia/locks/lockfuncs.py#L360](https://github.com/evennia/evennia/blo
 ### none
 
 ```python
-none(*args**kwargs)
+none(*args, **kwargs)
 ```
 Source: [evennia/locks/lockfuncs.py#L114](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L114)
 
@@ -527,7 +527,7 @@ Source: [evennia/locks/lockfuncs.py#L565](https://github.com/evennia/evennia/blo
 ### superuser
 
 ```python
-superuser(*args**kwargs)
+superuser(*args, **kwargs)
 ```
 Source: [evennia/locks/lockfuncs.py#L545](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L545)
 
@@ -558,7 +558,7 @@ Source: [evennia/locks/lockfuncs.py#L456](https://github.com/evennia/evennia/blo
 ### true
 
 ```python
-true(*args**kwargs)
+true(*args, **kwargs)
 ```
 Source: [evennia/locks/lockfuncs.py#L100](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L100)
 

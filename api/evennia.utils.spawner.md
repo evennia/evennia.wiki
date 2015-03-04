@@ -87,7 +87,7 @@ _(**bold** classes are found in this module)_
 ### spawn
 
 ```python
-spawn(*prototypes**kwargs)
+spawn(*prototypes, **kwargs)
 ```
 Source: [evennia/utils/spawner.py#L158](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L158)
 
