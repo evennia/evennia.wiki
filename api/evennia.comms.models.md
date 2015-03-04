@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) **[^up](evennia.comms)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -37,8 +39,8 @@
 > ChannelConnect object (this object is necessary to easily
 > be able to delete connections on the fly).
 
+ -------------------
 
--------------------
 ## ChannelDB
 
 [evennia/comms/models.py#L352](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L352)
@@ -70,7 +72,8 @@ __init__(self, *args, **kwargs)
 
 
 
--------------------
+ -------------------
+
 ## Msg
 
 [evennia/comms/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L45)
@@ -102,6 +105,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 ### Msg.remove_receiver
 
 ```python
@@ -111,6 +115,7 @@ remove_receiver(self, receivers=None)
 [evennia/comms/models.py#L212](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)
 
 > Remove a single receiver or a list of receivers
+
 ### Msg.remove_sender
 
 ```python
@@ -123,7 +128,8 @@ remove_sender(self, senders=None)
 
 
 
--------------------
+ -------------------
+
 ## TempMsg
 
 [evennia/comms/models.py#L296](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L296)
@@ -145,6 +151,7 @@ __init__(self, senders=None, receivers=None, channels=None, message="", header="
 
 
 
+
 #### Handler: `TempMsg.locks`
 
 ### TempMsg.access
@@ -156,6 +163,7 @@ access(self, accessing_obj, access_type="read", default=False)
 [evennia/comms/models.py#L340](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)
 
 > checks lock access
+
 ### TempMsg.remove_receiver
 
 ```python
@@ -165,6 +173,7 @@ remove_receiver(self, obj=None)
 [evennia/comms/models.py#L332](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)
 
 > Remove a sender or a list of senders
+
 ### TempMsg.remove_sender
 
 ```python
@@ -174,6 +183,7 @@ remove_sender(self, obj=None)
 [evennia/comms/models.py#L324](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)
 
 > Remove a sender or a list of senders
+
 
 
 

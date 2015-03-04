@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) **[^up](evennia.commands)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -46,8 +48,8 @@
 > 12) We have a unique cmdobject, primed for use. Call all hooks:
 >   at_pre_cmd(), cmdobj.parse(), cmdobj.func() and finally at_post_cmd().
 
+ -------------------
 
--------------------
 ## ErrorReported
 
 [evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)
@@ -60,8 +62,8 @@
 
 
 
+ -------------------
 
--------------------
 ## ExecSystemCommand
 
 [evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)
@@ -84,7 +86,8 @@ __init__(self, syscmd, sysarg=None)
 
 
 
--------------------
+ -------------------
+
 ## NoCmdSets
 
 [evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)

@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) **[^up](evennia.server)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -19,8 +21,8 @@
 > Config values should usually be set through the
 > manager's conf() method.
 
+ -------------------
 
--------------------
 ## ServerConfig
 
 [evennia/server/models.py#L28](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)
@@ -44,6 +46,7 @@ store(self, key, value=None)
 [evennia/server/models.py#L113](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)
 
 > Wrap the storage (handles pickling)
+
 
 
 

@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0) **[^up](evennia.locks)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -115,8 +117,8 @@
 > restricted @perm command sets them, but otherwise they are identical
 > to any other identifier you can use.
 
+ -------------------
 
--------------------
 ## LockException
 
 [evennia/locks/lockhandler.py#L123](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L123)
@@ -129,8 +131,8 @@
 
 
 
+ -------------------
 
--------------------
 ## LockHandler
 
 [evennia/locks/lockhandler.py#L160](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L160)
@@ -152,6 +154,7 @@ __init__(self, obj=None)
 
 
 
+
 ### LockHandler.add
 
 ```python
@@ -162,6 +165,7 @@ add(self, lockstring=None)
 
 > Add a new lockstring on the form '<access_type>:<functions>'. Multiple
 > access types should be separated by semicolon (;).
+
 ### LockHandler.cache_lock_bypass
 
 ```python
@@ -176,6 +180,7 @@ cache_lock_bypass(self, obj=None)
 > on the object (players), through obj.player and using the get_player()
 > method (this sits on serversessions, in some rare cases where a
 > check is done before the login process has yet been fully finalized)
+
 ### LockHandler.check
 
 ```python
@@ -208,6 +213,7 @@ check(self, accessing_obj, access_type, default=False, no_superuser_bypass=False
 > lockstring is never blindly evaluated, and thus there (should
 > be) no way to sneak in malign code in it. Only "safe" lock
 > functions (as defined by your settings) are executed.
+
 ### LockHandler.check_lockstring
 
 ```python
@@ -220,6 +226,7 @@ check_lockstring(self, accessing_obj, lockstring, no_superuser_bypass=False, def
 > intermediary storage on the accessed object (this can be left
 > to None if the lock functions called don't access it). atype can also be
 > put to a dummy value since no lock selection is made.
+
 ### LockHandler.clear
 
 ```python
@@ -229,6 +236,7 @@ clear(self)
 [evennia/locks/lockhandler.py#L322](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L322)
 
 > Remove all locks
+
 ### LockHandler.delete
 
 ```python
@@ -238,6 +246,7 @@ delete(self, access_type=None)
 [evennia/locks/lockhandler.py#L314](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L314)
 
 > Remove a lock from the handler
+
 ### LockHandler.get
 
 ```python
@@ -247,6 +256,7 @@ get(self, access_type=None)
 [evennia/locks/lockhandler.py#L308](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L308)
 
 > get the full lockstring or the lockstring of a particular access type.
+
 ### LockHandler.replace
 
 ```python
@@ -256,6 +266,7 @@ replace(self, lockstring=None)
 [evennia/locks/lockhandler.py#L298](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L298)
 
 > Replaces the lockstring entirely.
+
 ### LockHandler.reset
 
 ```python
@@ -266,6 +277,7 @@ reset(self)
 
 > Set the reset flag, so the the lock will be re-cached at next checking.
 > This is usually set by @reload.
+
 
 
 

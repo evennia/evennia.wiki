@@ -1,5 +1,7 @@
 -----------------
+
 [evennia/players/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/__init__.py#L0) **[^up](evennia)**
+
 -----------------
 
 > This sub-package defines the out-of-character entities known as

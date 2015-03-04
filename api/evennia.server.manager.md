@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L0) **[^up](evennia.server)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -11,8 +13,8 @@
 
 > Custom manager for ServerConfig objects.
 
+ -------------------
 
--------------------
 ## ServerConfigManager
 
 [evennia/server/manager.py#L7](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L7)
@@ -42,6 +44,7 @@ conf(self, key=None, value=None, delete=False, default=None)
 [evennia/server/manager.py#L22](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L22)
 
 > Access and manipulate config values
+
 ### ServerConfigManager.get_mysql_db_version
 
 ```python
@@ -52,6 +55,7 @@ get_mysql_db_version(self)
 
 > This is a helper method for getting the version string
 > of a mysql database.
+
 
 
 

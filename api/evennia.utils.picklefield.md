@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0) **[^up](evennia.utils)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -25,8 +27,8 @@
 > 
 > Modified for Evennia by Griatch.
 
+ -------------------
 
--------------------
 ## PickledFormField
 
 [evennia/utils/picklefield.py#L145](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L145)
@@ -46,6 +48,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 ### PickledFormField.clean
 
 ```python
@@ -58,7 +61,8 @@ clean(self, value=None)
 
 
 
--------------------
+ -------------------
+
 ## PickledObject
 
 [evennia/utils/picklefield.py#L61](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L61)
@@ -79,8 +83,8 @@ clean(self, value=None)
 
 
 
+ -------------------
 
--------------------
 ## PickledObjectField
 
 [evennia/utils/picklefield.py#L170](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L170)
@@ -106,6 +110,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 ### PickledObjectField.formfield
 
 ```python
@@ -115,6 +120,7 @@ formfield(self, **kwargs)
 [evennia/utils/picklefield.py#L229](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L229)
 
 > 
+
 ### PickledObjectField.get_db_prep_lookup
 
 ```python
@@ -124,6 +130,7 @@ get_db_prep_lookup(self, lookup_type, value, connection=None, prepared=False)
 [evennia/utils/picklefield.py#L264](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L264)
 
 > 
+
 ### PickledObjectField.get_db_prep_value
 
 ```python
@@ -139,6 +146,7 @@ get_db_prep_value(self, value, connection=None, prepared=False)
 > protocol to change over time. If it did, ``exact`` and ``in``
 > lookups would likely fail, since pickle would now be generating
 > a different string.
+
 ### PickledObjectField.get_default
 
 ```python
@@ -155,6 +163,7 @@ get_default(self)
 > without calling force_unicode on it. Note that if you set a
 > callable as a default, the field will still call it. It will
 > *not* try to pickle and encode it.
+
 ### PickledObjectField.get_internal_type
 
 ```python
@@ -164,6 +173,7 @@ get_internal_type(self)
 [evennia/utils/picklefield.py#L261](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L261)
 
 > 
+
 ### PickledObjectField.pre_save
 
 ```python
@@ -173,6 +183,7 @@ pre_save(self, model_instance, add=None)
 [evennia/utils/picklefield.py#L232](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L232)
 
 > 
+
 ### PickledObjectField.to_python
 
 ```python
@@ -187,6 +198,7 @@ to_python(self, value=None)
 > a definite pickle, the error is allowed to propagate. If we
 > aren't sure if the value is a pickle or not, then we catch the
 > error and return the original value instead.
+
 ### PickledObjectField.value_to_string
 
 ```python
@@ -199,7 +211,8 @@ value_to_string(self, obj=None)
 
 
 
--------------------
+ -------------------
+
 ## PickledWidget
 
 [evennia/utils/picklefield.py#L131](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L131)
@@ -219,6 +232,7 @@ render(self, name, value, attrs=None)
 [evennia/utils/picklefield.py#L132](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L132)
 
 > 
+
 
 
 

@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/players/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L0) **[^up](evennia.players)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -29,8 +31,8 @@
 
 > 
 
+ -------------------
 
--------------------
 ## PlayerAttributeInline
 
 [evennia/players/admin.py#L158](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L158)
@@ -43,8 +45,8 @@
 
 
 
+ -------------------
 
--------------------
 ## PlayerDBAdmin
 
 [evennia/players/admin.py#L162](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L162)
@@ -67,7 +69,8 @@ save_model(self, request, obj, form, change=None)
 
 
 
--------------------
+ -------------------
+
 ## PlayerDBChangeForm
 
 [evennia/players/admin.py#L17](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L17)
@@ -90,7 +93,8 @@ clean_username(self)
 
 
 
--------------------
+ -------------------
+
 ## PlayerDBCreationForm
 
 [evennia/players/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L45)
@@ -113,7 +117,8 @@ clean_username(self)
 
 
 
--------------------
+ -------------------
+
 ## PlayerForm
 
 [evennia/players/admin.py#L71](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L71)
@@ -126,8 +131,8 @@ clean_username(self)
 
 
 
+ -------------------
 
--------------------
 ## PlayerInline
 
 [evennia/players/admin.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L132)
@@ -140,8 +145,8 @@ clean_username(self)
 
 
 
+ -------------------
 
--------------------
 ## PlayerTagInline
 
 [evennia/players/admin.py#L154](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L154)

@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L0) **[^up](evennia.help)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -15,8 +17,8 @@
 
 > This defines how to edit help entries in Admin.
 
+ -------------------
 
--------------------
 ## HelpEntryAdmin
 
 [evennia/help/admin.py#L21](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21)
@@ -29,8 +31,8 @@
 
 
 
+ -------------------
 
--------------------
 ## HelpEntryForm
 
 [evennia/help/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)

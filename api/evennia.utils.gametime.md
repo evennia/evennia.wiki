@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) **[^up](evennia.utils)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -16,8 +18,8 @@
 > in-mud time and real-world time as well allows to get the
 > total runtime of the server and the current uptime.
 
+ -------------------
 
--------------------
 ## GameTime
 
 [evennia/utils/gametime.py#L43](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)
@@ -40,6 +42,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 ### GameTime.at_repeat
 
 ```python
@@ -49,6 +52,7 @@ at_repeat(self)
 [evennia/utils/gametime.py#L60](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)
 
 > Called every minute to update the timers.
+
 ### GameTime.at_script_creation
 
 ```python
@@ -58,6 +62,7 @@ at_script_creation(self)
 [evennia/utils/gametime.py#L48](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)
 
 > Setup the script
+
 ### GameTime.at_start
 
 ```python
@@ -69,6 +74,7 @@ at_start(self)
 > This is called once every server restart.
 > We reset the up time and load the relevant
 > times.
+
 
 
 

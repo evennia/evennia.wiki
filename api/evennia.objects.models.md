@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) **[^up](evennia.objects)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -31,8 +33,8 @@
 > the database object. Like everything else, they can be accessed
 > transparently through the decorating TypeClass.
 
+ -------------------
 
--------------------
 ## ContentsHandler
 
 [evennia/objects/models.py#L26](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26)
@@ -60,6 +62,7 @@ __init__(self, obj=None)
 
 
 
+
 ### ContentsHandler.add
 
 ```python
@@ -72,6 +75,7 @@ add(self, obj=None)
 > 
 > #### Args:
 >  - **obj** (Object):  object to add
+
 ### ContentsHandler.clear
 
 ```python
@@ -81,6 +85,7 @@ clear(self)
 [evennia/objects/models.py#L91](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)
 
 > Clear the contents cache and re-initialize
+
 ### ContentsHandler.get
 
 ```python
@@ -96,6 +101,7 @@ get(self, exclude=None)
 > 
 > #### Returns:
 >  - **objects** (list):  the Objects inside this location
+
 ### ContentsHandler.init
 
 ```python
@@ -105,6 +111,7 @@ init(self)
 [evennia/objects/models.py#L47](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)
 
 > Re-initialize the content cache
+
 ### ContentsHandler.remove
 
 ```python
@@ -120,7 +127,8 @@ remove(self, obj=None)
 
 
 
--------------------
+ -------------------
+
 ## ObjectDB
 
 [evennia/objects/models.py#L105](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)
@@ -174,6 +182,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 #### Handler: `ObjectDB.contents_cache`
 
 ### ObjectDB.at_db_location_postsave
@@ -189,6 +198,7 @@ at_db_location_postsave(self, new=None)
 > _safe_contents_update to know if the save was triggered via
 > the location handler (which updates the contents cache) or
 > not.
+
 
 
 

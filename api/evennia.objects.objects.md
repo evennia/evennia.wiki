@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0) **[^up](evennia.objects)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -41,8 +43,8 @@
 > 'user' property being set.  This means a user may switch which object
 > they control by simply linking to a new object's user property.
 
+ -------------------
 
--------------------
 ## DefaultCharacter
 
 [evennia/objects/objects.py#L1270](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1270)
@@ -65,6 +67,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 #### Handler: `DefaultCharacter.cmdset`
 #### Handler: `DefaultCharacter.nicks`
 #### Handler: `DefaultCharacter.scripts`
@@ -83,6 +86,7 @@ announce_move_from(self, destination=None)
 > location.
 > 
 > destination - the place we are going to.
+
 ### DefaultCharacter.announce_move_to
 
 ```python
@@ -95,6 +99,7 @@ announce_move_to(self, source_location=None)
 > point we are standing in the new location.
 > 
 > source_location - the place we came from
+
 ### DefaultCharacter.at_access
 
 ```python
@@ -108,6 +113,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 > not affect the result of the lock check. It can be used e.g. to
 > customize error messages in a central location or other effects
 > based on the access result.
+
 ### DefaultCharacter.at_after_move
 
 ```python
@@ -117,6 +123,7 @@ at_after_move(self, source_location=None)
 [evennia/objects/objects.py#L1301](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1301)
 
 > Default is to look around after a move.
+
 ### DefaultCharacter.at_after_traverse
 
 ```python
@@ -129,6 +136,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultCharacter.at_before_move
 
 ```python
@@ -144,6 +152,7 @@ at_before_move(self, destination=None)
 > 
 > If this method returns False/None, the move
 > is cancelled before it is even started.
+
 ### DefaultCharacter.at_before_traverse
 
 ```python
@@ -156,6 +165,7 @@ at_before_traverse(self, traversing_object=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultCharacter.at_cmdset_get
 
 ```python
@@ -171,6 +181,7 @@ at_cmdset_get(self, **kwargs)
 > have no cmdsets. **kwargs are usually not set but could be
 > used e.g. to force rebuilding of a dynamically created cmdset
 > or similar.
+
 ### DefaultCharacter.at_desc
 
 ```python
@@ -182,6 +193,7 @@ at_desc(self, looker=None)
 > This is called whenever someone looks
 > at this object. Looker is the looking
 > object.
+
 ### DefaultCharacter.at_drop
 
 ```python
@@ -193,6 +205,7 @@ at_drop(self, dropper=None)
 > Called when this object has been dropped.
 > 
 > dropper - the object which just dropped this object.
+
 ### DefaultCharacter.at_failed_traverse
 
 ```python
@@ -204,6 +217,7 @@ at_failed_traverse(self, traversing_object=None)
 > This is called if an object fails to traverse this object for some
 > reason. It will not be called if the attribute err_traverse is defined,
 > that attribute will then be echoed back instead.
+
 ### DefaultCharacter.at_first_save
 
 ```python
@@ -217,6 +231,7 @@ at_first_save(self)
 > for calling the startup hooks for the various game entities.
 > When overloading you generally don't overload this but
 > overload the hooks called by this method.
+
 ### DefaultCharacter.at_get
 
 ```python
@@ -230,6 +245,7 @@ at_get(self, getter=None)
 > for that!
 > 
 > getter - the object getting this object.
+
 ### DefaultCharacter.at_init
 
 ```python
@@ -243,6 +259,7 @@ at_init(self)
 > happens on-demand first time the object is used or activated
 > in some way after being created but also after each server
 > restart or reload.
+
 ### DefaultCharacter.at_msg_receive
 
 ```python
@@ -267,6 +284,7 @@ at_msg_receive(self, text=None, **kwargs)
 >   from_obj = the one sending the message
 > Output:
 >   boolean True/False
+
 ### DefaultCharacter.at_msg_send
 
 ```python
@@ -283,6 +301,7 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 > passed along with the msg() function (i.e. using
 > obj.msg(msg, from_obj=caller) will then launch caller.at_msg())
 > and if no object was passed, it will never be called.
+
 ### DefaultCharacter.at_object_creation
 
 ```python
@@ -295,6 +314,7 @@ at_object_creation(self)
 > the script is permanently stored to this object (the permanent
 > keyword creates a script to do this), we should never need to
 > do this again for as long as this object exists.
+
 ### DefaultCharacter.at_object_delete
 
 ```python
@@ -306,6 +326,7 @@ at_object_delete(self)
 > Called just before the database object is
 > permanently delete()d from the database. If
 > this method returns False, deletion is aborted.
+
 ### DefaultCharacter.at_object_leave
 
 ```python
@@ -318,6 +339,7 @@ at_object_leave(self, moved_obj, target_location=None)
 > 
 > moved_obj - the object leaving
 > target_location - where the object is going.
+
 ### DefaultCharacter.at_object_receive
 
 ```python
@@ -330,6 +352,7 @@ at_object_receive(self, moved_obj, source_location=None)
 > 
 > moved_obj - the object moved into this one
 > source_location - where moved_object came from.
+
 ### DefaultCharacter.at_post_puppet
 
 ```python
@@ -339,6 +362,7 @@ at_post_puppet(self)
 [evennia/objects/objects.py#L1323](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1323)
 
 > Called just after puppeting has completed.
+
 ### DefaultCharacter.at_post_unpuppet
 
 ```python
@@ -350,6 +374,7 @@ at_post_unpuppet(self, player, sessid=None)
 > We stove away the character when the player goes ooc/logs off,
 > otherwise the character object will remain in the room also after the
 > player logged off ("headless", so to say).
+
 ### DefaultCharacter.at_pre_puppet
 
 ```python
@@ -360,6 +385,7 @@ at_pre_puppet(self, player, sessid=None)
 
 > This recovers the character again after having been "stoved away"
 > at the unpuppet
+
 ### DefaultCharacter.at_pre_unpuppet
 
 ```python
@@ -370,6 +396,7 @@ at_pre_unpuppet(self)
 
 > Called just before beginning to un-connect a puppeting
 > from this Player.
+
 ### DefaultCharacter.at_say
 
 ```python
@@ -385,6 +412,7 @@ at_say(self, speaker, message=None)
 > 
 > speaker - the object speaking
 > message - the words spoken.
+
 ### DefaultCharacter.at_server_reload
 
 ```python
@@ -396,6 +424,7 @@ at_server_reload(self)
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
 > properties across a restart, this is the place to do it.
+
 ### DefaultCharacter.at_server_shutdown
 
 ```python
@@ -406,6 +435,7 @@ at_server_shutdown(self)
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
+
 ### DefaultCharacter.at_traverse
 
 ```python
@@ -419,6 +449,7 @@ at_traverse(self, traversing_object, target_location=None)
 > only implemented by Exit objects. If it returns False (usually because
 > move_to returned False), at_after_traverse below should not be called
 > and instead at_failed_traverse should be called.
+
 ### DefaultCharacter.basetype_posthook_setup
 
 ```python
@@ -433,6 +464,7 @@ basetype_posthook_setup(self)
 > setup after the object is created. An example of this is
 > EXITs, who need to know keys, aliases, locks etc to set up
 > their exit-cmdsets.
+
 ### DefaultCharacter.basetype_setup
 
 ```python
@@ -446,6 +478,7 @@ basetype_setup(self)
 > You should normally not need to overload this, but if you do, make
 > sure to reproduce at least the two last commands in this method (unless
 > you want to fundamentally change how a Character object works).
+
 ### DefaultCharacter.clear_contents
 
 ```python
@@ -456,6 +489,7 @@ clear_contents(self)
 
 > Moves all objects (players/things) to their home
 > location or to default home.
+
 ### DefaultCharacter.clear_exits
 
 ```python
@@ -466,6 +500,7 @@ clear_exits(self)
 
 > Destroys all of the exits and any exits pointing to this
 > object as a destination.
+
 ### DefaultCharacter.contents_get
 
 ```python
@@ -479,6 +514,7 @@ contents_get(self, exclude=None)
 > This should be publically available.
 > 
 > exclude is one or more objects to not return
+
 ### DefaultCharacter.copy
 
 ```python
@@ -495,6 +531,7 @@ copy(self, new_key=None)
 >   specified, the copy will be named <old_key>_copy
 >   by default.
 > #### Returns: Object (copy of this one)
+
 ### DefaultCharacter.delete
 
 ```python
@@ -507,6 +544,7 @@ delete(self)
 > Before deletion, this method makes sure to move all contained
 > objects to their respective home locations, as well as clean
 > up all exits to/from the object.
+
 ### DefaultCharacter.execute_cmd
 
 ```python
@@ -537,6 +575,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 >   This return is not used at all by Evennia by default, but might
 >   be useful for coders intending to implement some sort of nested
 >   command structure.
+
 ### DefaultCharacter.move_to
 
 ```python
@@ -574,6 +613,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, 
 >  - **result** (bool):  True/False depending on if there were problems with the move.
 >   This method may also return various error messages to the
 >   emit_to_obj.
+
 ### DefaultCharacter.msg
 
 ```python
@@ -594,6 +634,7 @@ msg(self, text=None, from_obj=None, sessid=0, **kwargs)
 > #### Notes:
 > `at_msg_receive` will be called on this Object.
 > All extra kwargs will be passed on to the protocol.
+
 ### DefaultCharacter.msg_contents
 
 ```python
@@ -606,6 +647,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 > 
 > exclude is a list of objects not to send to. See self.msg() for
 >   more info.
+
 ### DefaultCharacter.return_appearance
 
 ```python
@@ -616,6 +658,7 @@ return_appearance(self, pobject=None)
 
 > This is a convenient hook for a 'look'
 > command to call.
+
 ### DefaultCharacter.search
 
 ```python
@@ -682,6 +725,7 @@ search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, lo
 > If quiet=False, error messages will be handled by settings.SEARCH_AT_RESULT
 > and echoed automatically (on error, return will be None). If quiet=True, the
 > error messaging is assumed to be handled by the caller.
+
 ### DefaultCharacter.search_player
 
 ```python
@@ -714,7 +758,8 @@ search_player(self, searchdata, quiet=False)
 
 
 
--------------------
+ -------------------
+
 ## DefaultExit
 
 [evennia/objects/objects.py#L1368](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1368)
@@ -741,6 +786,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 #### Handler: `DefaultExit.cmdset`
 #### Handler: `DefaultExit.nicks`
 #### Handler: `DefaultExit.scripts`
@@ -759,6 +805,7 @@ announce_move_from(self, destination=None)
 > location.
 > 
 > destination - the place we are going to.
+
 ### DefaultExit.announce_move_to
 
 ```python
@@ -771,6 +818,7 @@ announce_move_to(self, source_location=None)
 > point we are standing in the new location.
 > 
 > source_location - the place we came from
+
 ### DefaultExit.at_access
 
 ```python
@@ -784,6 +832,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 > not affect the result of the lock check. It can be used e.g. to
 > customize error messages in a central location or other effects
 > based on the access result.
+
 ### DefaultExit.at_after_move
 
 ```python
@@ -796,6 +845,7 @@ at_after_move(self, source_location=None)
 > Allows changes to the object due to the location it is now in.
 > 
 > source_location - where we came from. This may be None.
+
 ### DefaultExit.at_after_traverse
 
 ```python
@@ -805,6 +855,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 [evennia/objects/objects.py#L1491](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1491)
 
 > Called after a successful traverse.
+
 ### DefaultExit.at_before_move
 
 ```python
@@ -820,6 +871,7 @@ at_before_move(self, destination=None)
 > 
 > If this method returns False/None, the move
 > is cancelled before it is even started.
+
 ### DefaultExit.at_before_traverse
 
 ```python
@@ -832,6 +884,7 @@ at_before_traverse(self, traversing_object=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultExit.at_cmdset_get
 
 ```python
@@ -846,6 +899,7 @@ at_cmdset_get(self, **kwargs)
 > 
 > #### kwargs:
 >   force_init=True - force a re-build of the cmdset (for example to update aliases)
+
 ### DefaultExit.at_desc
 
 ```python
@@ -857,6 +911,7 @@ at_desc(self, looker=None)
 > This is called whenever someone looks
 > at this object. Looker is the looking
 > object.
+
 ### DefaultExit.at_drop
 
 ```python
@@ -868,6 +923,7 @@ at_drop(self, dropper=None)
 > Called when this object has been dropped.
 > 
 > dropper - the object which just dropped this object.
+
 ### DefaultExit.at_failed_traverse
 
 ```python
@@ -882,6 +938,7 @@ at_failed_traverse(self, traversing_object=None)
 > convenient shortcut.
 > 
 > (See also hooks at_before_traverse and at_after_traverse).
+
 ### DefaultExit.at_first_save
 
 ```python
@@ -895,6 +952,7 @@ at_first_save(self)
 > for calling the startup hooks for the various game entities.
 > When overloading you generally don't overload this but
 > overload the hooks called by this method.
+
 ### DefaultExit.at_get
 
 ```python
@@ -908,6 +966,7 @@ at_get(self, getter=None)
 > for that!
 > 
 > getter - the object getting this object.
+
 ### DefaultExit.at_init
 
 ```python
@@ -921,6 +980,7 @@ at_init(self)
 > happens on-demand first time the object is used or activated
 > in some way after being created but also after each server
 > restart or reload.
+
 ### DefaultExit.at_msg_receive
 
 ```python
@@ -945,6 +1005,7 @@ at_msg_receive(self, text=None, **kwargs)
 >   from_obj = the one sending the message
 > Output:
 >   boolean True/False
+
 ### DefaultExit.at_msg_send
 
 ```python
@@ -961,6 +1022,7 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 > passed along with the msg() function (i.e. using
 > obj.msg(msg, from_obj=caller) will then launch caller.at_msg())
 > and if no object was passed, it will never be called.
+
 ### DefaultExit.at_object_creation
 
 ```python
@@ -970,6 +1032,7 @@ at_object_creation(self)
 [evennia/objects/objects.py#L1471](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1471)
 
 > Called once, when object is first created (after basetype_setup).
+
 ### DefaultExit.at_object_delete
 
 ```python
@@ -981,6 +1044,7 @@ at_object_delete(self)
 > Called just before the database object is
 > permanently delete()d from the database. If
 > this method returns False, deletion is aborted.
+
 ### DefaultExit.at_object_leave
 
 ```python
@@ -993,6 +1057,7 @@ at_object_leave(self, moved_obj, target_location=None)
 > 
 > moved_obj - the object leaving
 > target_location - where the object is going.
+
 ### DefaultExit.at_object_receive
 
 ```python
@@ -1005,6 +1070,7 @@ at_object_receive(self, moved_obj, source_location=None)
 > 
 > moved_obj - the object moved into this one
 > source_location - where moved_object came from.
+
 ### DefaultExit.at_post_puppet
 
 ```python
@@ -1015,6 +1081,7 @@ at_post_puppet(self)
 
 > Called just after puppeting has been completed and
 > all Player<->Object links have been established.
+
 ### DefaultExit.at_post_unpuppet
 
 ```python
@@ -1029,6 +1096,7 @@ at_post_unpuppet(self, player, sessid=None)
 > player - the player object that just disconnected from
 >   this object.
 > sessid - session id controlling the connection
+
 ### DefaultExit.at_pre_puppet
 
 ```python
@@ -1042,6 +1110,7 @@ at_pre_puppet(self, player, sessid=None)
 > 
 > player - connecting player object
 > sessid - session id controlling the connection
+
 ### DefaultExit.at_pre_unpuppet
 
 ```python
@@ -1052,6 +1121,7 @@ at_pre_unpuppet(self)
 
 > Called just before beginning to un-connect a puppeting
 > from this Player.
+
 ### DefaultExit.at_say
 
 ```python
@@ -1067,6 +1137,7 @@ at_say(self, speaker, message=None)
 > 
 > speaker - the object speaking
 > message - the words spoken.
+
 ### DefaultExit.at_server_reload
 
 ```python
@@ -1078,6 +1149,7 @@ at_server_reload(self)
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
 > properties across a restart, this is the place to do it.
+
 ### DefaultExit.at_server_shutdown
 
 ```python
@@ -1088,6 +1160,7 @@ at_server_shutdown(self)
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
+
 ### DefaultExit.at_traverse
 
 ```python
@@ -1098,6 +1171,7 @@ at_traverse(self, traversing_object, target_location=None)
 
 > This implements the actual traversal. The traverse lock has already been
 > checked (in the Exit command) at this point.
+
 ### DefaultExit.basetype_posthook_setup
 
 ```python
@@ -1112,6 +1186,7 @@ basetype_posthook_setup(self)
 > setup after the object is created. An example of this is
 > EXITs, who need to know keys, aliases, locks etc to set up
 > their exit-cmdsets.
+
 ### DefaultExit.basetype_setup
 
 ```python
@@ -1124,6 +1199,7 @@ basetype_setup(self)
 > 
 > You should normally not need to overload this - if you do make sure you
 > include all the functionality in this method.
+
 ### DefaultExit.clear_contents
 
 ```python
@@ -1134,6 +1210,7 @@ clear_contents(self)
 
 > Moves all objects (players/things) to their home
 > location or to default home.
+
 ### DefaultExit.clear_exits
 
 ```python
@@ -1144,6 +1221,7 @@ clear_exits(self)
 
 > Destroys all of the exits and any exits pointing to this
 > object as a destination.
+
 ### DefaultExit.contents_get
 
 ```python
@@ -1157,6 +1235,7 @@ contents_get(self, exclude=None)
 > This should be publically available.
 > 
 > exclude is one or more objects to not return
+
 ### DefaultExit.copy
 
 ```python
@@ -1173,6 +1252,7 @@ copy(self, new_key=None)
 >   specified, the copy will be named <old_key>_copy
 >   by default.
 > #### Returns: Object (copy of this one)
+
 ### DefaultExit.create_exit_cmdset
 
 ```python
@@ -1190,6 +1270,7 @@ create_exit_cmdset(self, exidbobj=None)
 > Note that exitdbobj is an ObjectDB instance. This is necessary
 > for handling reloads and avoid tracebacks if this is called while
 > the typeclass system is rebooting.
+
 ### DefaultExit.delete
 
 ```python
@@ -1202,6 +1283,7 @@ delete(self)
 > Before deletion, this method makes sure to move all contained
 > objects to their respective home locations, as well as clean
 > up all exits to/from the object.
+
 ### DefaultExit.execute_cmd
 
 ```python
@@ -1232,6 +1314,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 >   This return is not used at all by Evennia by default, but might
 >   be useful for coders intending to implement some sort of nested
 >   command structure.
+
 ### DefaultExit.move_to
 
 ```python
@@ -1269,6 +1352,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, 
 >  - **result** (bool):  True/False depending on if there were problems with the move.
 >   This method may also return various error messages to the
 >   emit_to_obj.
+
 ### DefaultExit.msg
 
 ```python
@@ -1289,6 +1373,7 @@ msg(self, text=None, from_obj=None, sessid=0, **kwargs)
 > #### Notes:
 > `at_msg_receive` will be called on this Object.
 > All extra kwargs will be passed on to the protocol.
+
 ### DefaultExit.msg_contents
 
 ```python
@@ -1301,6 +1386,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 > 
 > exclude is a list of objects not to send to. See self.msg() for
 >   more info.
+
 ### DefaultExit.return_appearance
 
 ```python
@@ -1311,6 +1397,7 @@ return_appearance(self, pobject=None)
 
 > This is a convenient hook for a 'look'
 > command to call.
+
 ### DefaultExit.search
 
 ```python
@@ -1377,6 +1464,7 @@ search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, lo
 > If quiet=False, error messages will be handled by settings.SEARCH_AT_RESULT
 > and echoed automatically (on error, return will be None). If quiet=True, the
 > error messaging is assumed to be handled by the caller.
+
 ### DefaultExit.search_player
 
 ```python
@@ -1409,7 +1497,8 @@ search_player(self, searchdata, quiet=False)
 
 
 
--------------------
+ -------------------
+
 ## DefaultObject
 
 [evennia/objects/objects.py#L96](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L96)
@@ -1574,6 +1663,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 #### Handler: `DefaultObject.cmdset`
 #### Handler: `DefaultObject.nicks`
 #### Handler: `DefaultObject.scripts`
@@ -1592,6 +1682,7 @@ announce_move_from(self, destination=None)
 > location.
 > 
 > destination - the place we are going to.
+
 ### DefaultObject.announce_move_to
 
 ```python
@@ -1604,6 +1695,7 @@ announce_move_to(self, source_location=None)
 > point we are standing in the new location.
 > 
 > source_location - the place we came from
+
 ### DefaultObject.at_access
 
 ```python
@@ -1617,6 +1709,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 > not affect the result of the lock check. It can be used e.g. to
 > customize error messages in a central location or other effects
 > based on the access result.
+
 ### DefaultObject.at_after_move
 
 ```python
@@ -1629,6 +1722,7 @@ at_after_move(self, source_location=None)
 > Allows changes to the object due to the location it is now in.
 > 
 > source_location - where we came from. This may be None.
+
 ### DefaultObject.at_after_traverse
 
 ```python
@@ -1641,6 +1735,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultObject.at_before_move
 
 ```python
@@ -1656,6 +1751,7 @@ at_before_move(self, destination=None)
 > 
 > If this method returns False/None, the move
 > is cancelled before it is even started.
+
 ### DefaultObject.at_before_traverse
 
 ```python
@@ -1668,6 +1764,7 @@ at_before_traverse(self, traversing_object=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultObject.at_cmdset_get
 
 ```python
@@ -1683,6 +1780,7 @@ at_cmdset_get(self, **kwargs)
 > have no cmdsets. **kwargs are usually not set but could be
 > used e.g. to force rebuilding of a dynamically created cmdset
 > or similar.
+
 ### DefaultObject.at_desc
 
 ```python
@@ -1694,6 +1792,7 @@ at_desc(self, looker=None)
 > This is called whenever someone looks
 > at this object. Looker is the looking
 > object.
+
 ### DefaultObject.at_drop
 
 ```python
@@ -1705,6 +1804,7 @@ at_drop(self, dropper=None)
 > Called when this object has been dropped.
 > 
 > dropper - the object which just dropped this object.
+
 ### DefaultObject.at_failed_traverse
 
 ```python
@@ -1716,6 +1816,7 @@ at_failed_traverse(self, traversing_object=None)
 > This is called if an object fails to traverse this object for some
 > reason. It will not be called if the attribute err_traverse is defined,
 > that attribute will then be echoed back instead.
+
 ### DefaultObject.at_first_save
 
 ```python
@@ -1729,6 +1830,7 @@ at_first_save(self)
 > for calling the startup hooks for the various game entities.
 > When overloading you generally don't overload this but
 > overload the hooks called by this method.
+
 ### DefaultObject.at_get
 
 ```python
@@ -1742,6 +1844,7 @@ at_get(self, getter=None)
 > for that!
 > 
 > getter - the object getting this object.
+
 ### DefaultObject.at_init
 
 ```python
@@ -1755,6 +1858,7 @@ at_init(self)
 > happens on-demand first time the object is used or activated
 > in some way after being created but also after each server
 > restart or reload.
+
 ### DefaultObject.at_msg_receive
 
 ```python
@@ -1779,6 +1883,7 @@ at_msg_receive(self, text=None, **kwargs)
 >   from_obj = the one sending the message
 > Output:
 >   boolean True/False
+
 ### DefaultObject.at_msg_send
 
 ```python
@@ -1795,6 +1900,7 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 > passed along with the msg() function (i.e. using
 > obj.msg(msg, from_obj=caller) will then launch caller.at_msg())
 > and if no object was passed, it will never be called.
+
 ### DefaultObject.at_object_creation
 
 ```python
@@ -1805,6 +1911,7 @@ at_object_creation(self)
 
 > Called once, when this object is first created. This is
 > the normal hook to overload for most object types.
+
 ### DefaultObject.at_object_delete
 
 ```python
@@ -1816,6 +1923,7 @@ at_object_delete(self)
 > Called just before the database object is
 > permanently delete()d from the database. If
 > this method returns False, deletion is aborted.
+
 ### DefaultObject.at_object_leave
 
 ```python
@@ -1828,6 +1936,7 @@ at_object_leave(self, moved_obj, target_location=None)
 > 
 > moved_obj - the object leaving
 > target_location - where the object is going.
+
 ### DefaultObject.at_object_receive
 
 ```python
@@ -1840,6 +1949,7 @@ at_object_receive(self, moved_obj, source_location=None)
 > 
 > moved_obj - the object moved into this one
 > source_location - where moved_object came from.
+
 ### DefaultObject.at_post_puppet
 
 ```python
@@ -1850,6 +1960,7 @@ at_post_puppet(self)
 
 > Called just after puppeting has been completed and
 > all Player<->Object links have been established.
+
 ### DefaultObject.at_post_unpuppet
 
 ```python
@@ -1864,6 +1975,7 @@ at_post_unpuppet(self, player, sessid=None)
 > player - the player object that just disconnected from
 >   this object.
 > sessid - session id controlling the connection
+
 ### DefaultObject.at_pre_puppet
 
 ```python
@@ -1877,6 +1989,7 @@ at_pre_puppet(self, player, sessid=None)
 > 
 > player - connecting player object
 > sessid - session id controlling the connection
+
 ### DefaultObject.at_pre_unpuppet
 
 ```python
@@ -1887,6 +2000,7 @@ at_pre_unpuppet(self)
 
 > Called just before beginning to un-connect a puppeting
 > from this Player.
+
 ### DefaultObject.at_say
 
 ```python
@@ -1902,6 +2016,7 @@ at_say(self, speaker, message=None)
 > 
 > speaker - the object speaking
 > message - the words spoken.
+
 ### DefaultObject.at_server_reload
 
 ```python
@@ -1913,6 +2028,7 @@ at_server_reload(self)
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
 > properties across a restart, this is the place to do it.
+
 ### DefaultObject.at_server_shutdown
 
 ```python
@@ -1923,6 +2039,7 @@ at_server_shutdown(self)
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
+
 ### DefaultObject.at_traverse
 
 ```python
@@ -1936,6 +2053,7 @@ at_traverse(self, traversing_object, target_location=None)
 > only implemented by Exit objects. If it returns False (usually because
 > move_to returned False), at_after_traverse below should not be called
 > and instead at_failed_traverse should be called.
+
 ### DefaultObject.basetype_posthook_setup
 
 ```python
@@ -1950,6 +2068,7 @@ basetype_posthook_setup(self)
 > setup after the object is created. An example of this is
 > EXITs, who need to know keys, aliases, locks etc to set up
 > their exit-cmdsets.
+
 ### DefaultObject.basetype_setup
 
 ```python
@@ -1963,6 +2082,7 @@ basetype_setup(self)
 > 
 > You normally don't need to change this unless you change some
 > fundamental things like names of permission groups.
+
 ### DefaultObject.clear_contents
 
 ```python
@@ -1973,6 +2093,7 @@ clear_contents(self)
 
 > Moves all objects (players/things) to their home
 > location or to default home.
+
 ### DefaultObject.clear_exits
 
 ```python
@@ -1983,6 +2104,7 @@ clear_exits(self)
 
 > Destroys all of the exits and any exits pointing to this
 > object as a destination.
+
 ### DefaultObject.contents_get
 
 ```python
@@ -1996,6 +2118,7 @@ contents_get(self, exclude=None)
 > This should be publically available.
 > 
 > exclude is one or more objects to not return
+
 ### DefaultObject.copy
 
 ```python
@@ -2012,6 +2135,7 @@ copy(self, new_key=None)
 >   specified, the copy will be named <old_key>_copy
 >   by default.
 > #### Returns: Object (copy of this one)
+
 ### DefaultObject.delete
 
 ```python
@@ -2024,6 +2148,7 @@ delete(self)
 > Before deletion, this method makes sure to move all contained
 > objects to their respective home locations, as well as clean
 > up all exits to/from the object.
+
 ### DefaultObject.execute_cmd
 
 ```python
@@ -2054,6 +2179,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 >   This return is not used at all by Evennia by default, but might
 >   be useful for coders intending to implement some sort of nested
 >   command structure.
+
 ### DefaultObject.move_to
 
 ```python
@@ -2091,6 +2217,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, 
 >  - **result** (bool):  True/False depending on if there were problems with the move.
 >   This method may also return various error messages to the
 >   emit_to_obj.
+
 ### DefaultObject.msg
 
 ```python
@@ -2111,6 +2238,7 @@ msg(self, text=None, from_obj=None, sessid=0, **kwargs)
 > #### Notes:
 > `at_msg_receive` will be called on this Object.
 > All extra kwargs will be passed on to the protocol.
+
 ### DefaultObject.msg_contents
 
 ```python
@@ -2123,6 +2251,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 > 
 > exclude is a list of objects not to send to. See self.msg() for
 >   more info.
+
 ### DefaultObject.return_appearance
 
 ```python
@@ -2133,6 +2262,7 @@ return_appearance(self, pobject=None)
 
 > This is a convenient hook for a 'look'
 > command to call.
+
 ### DefaultObject.search
 
 ```python
@@ -2199,6 +2329,7 @@ search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, lo
 > If quiet=False, error messages will be handled by settings.SEARCH_AT_RESULT
 > and echoed automatically (on error, return will be None). If quiet=True, the
 > error messaging is assumed to be handled by the caller.
+
 ### DefaultObject.search_player
 
 ```python
@@ -2231,7 +2362,8 @@ search_player(self, searchdata, quiet=False)
 
 
 
--------------------
+ -------------------
+
 ## DefaultRoom
 
 [evennia/objects/objects.py#L1347](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1347)
@@ -2253,6 +2385,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 #### Handler: `DefaultRoom.cmdset`
 #### Handler: `DefaultRoom.nicks`
 #### Handler: `DefaultRoom.scripts`
@@ -2271,6 +2404,7 @@ announce_move_from(self, destination=None)
 > location.
 > 
 > destination - the place we are going to.
+
 ### DefaultRoom.announce_move_to
 
 ```python
@@ -2283,6 +2417,7 @@ announce_move_to(self, source_location=None)
 > point we are standing in the new location.
 > 
 > source_location - the place we came from
+
 ### DefaultRoom.at_access
 
 ```python
@@ -2296,6 +2431,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 > not affect the result of the lock check. It can be used e.g. to
 > customize error messages in a central location or other effects
 > based on the access result.
+
 ### DefaultRoom.at_after_move
 
 ```python
@@ -2308,6 +2444,7 @@ at_after_move(self, source_location=None)
 > Allows changes to the object due to the location it is now in.
 > 
 > source_location - where we came from. This may be None.
+
 ### DefaultRoom.at_after_traverse
 
 ```python
@@ -2320,6 +2457,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultRoom.at_before_move
 
 ```python
@@ -2335,6 +2473,7 @@ at_before_move(self, destination=None)
 > 
 > If this method returns False/None, the move
 > is cancelled before it is even started.
+
 ### DefaultRoom.at_before_traverse
 
 ```python
@@ -2347,6 +2486,7 @@ at_before_traverse(self, traversing_object=None)
 > traverse to another object (i.e. this object is a type of Exit)
 > 
 > The target location should normally be available as self.destination.
+
 ### DefaultRoom.at_cmdset_get
 
 ```python
@@ -2362,6 +2502,7 @@ at_cmdset_get(self, **kwargs)
 > have no cmdsets. **kwargs are usually not set but could be
 > used e.g. to force rebuilding of a dynamically created cmdset
 > or similar.
+
 ### DefaultRoom.at_desc
 
 ```python
@@ -2373,6 +2514,7 @@ at_desc(self, looker=None)
 > This is called whenever someone looks
 > at this object. Looker is the looking
 > object.
+
 ### DefaultRoom.at_drop
 
 ```python
@@ -2384,6 +2526,7 @@ at_drop(self, dropper=None)
 > Called when this object has been dropped.
 > 
 > dropper - the object which just dropped this object.
+
 ### DefaultRoom.at_failed_traverse
 
 ```python
@@ -2395,6 +2538,7 @@ at_failed_traverse(self, traversing_object=None)
 > This is called if an object fails to traverse this object for some
 > reason. It will not be called if the attribute err_traverse is defined,
 > that attribute will then be echoed back instead.
+
 ### DefaultRoom.at_first_save
 
 ```python
@@ -2408,6 +2552,7 @@ at_first_save(self)
 > for calling the startup hooks for the various game entities.
 > When overloading you generally don't overload this but
 > overload the hooks called by this method.
+
 ### DefaultRoom.at_get
 
 ```python
@@ -2421,6 +2566,7 @@ at_get(self, getter=None)
 > for that!
 > 
 > getter - the object getting this object.
+
 ### DefaultRoom.at_init
 
 ```python
@@ -2434,6 +2580,7 @@ at_init(self)
 > happens on-demand first time the object is used or activated
 > in some way after being created but also after each server
 > restart or reload.
+
 ### DefaultRoom.at_msg_receive
 
 ```python
@@ -2458,6 +2605,7 @@ at_msg_receive(self, text=None, **kwargs)
 >   from_obj = the one sending the message
 > Output:
 >   boolean True/False
+
 ### DefaultRoom.at_msg_send
 
 ```python
@@ -2474,6 +2622,7 @@ at_msg_send(self, text=None, to_obj=None, **kwargs)
 > passed along with the msg() function (i.e. using
 > obj.msg(msg, from_obj=caller) will then launch caller.at_msg())
 > and if no object was passed, it will never be called.
+
 ### DefaultRoom.at_object_creation
 
 ```python
@@ -2484,6 +2633,7 @@ at_object_creation(self)
 
 > Called once, when this object is first created. This is
 > the normal hook to overload for most object types.
+
 ### DefaultRoom.at_object_delete
 
 ```python
@@ -2495,6 +2645,7 @@ at_object_delete(self)
 > Called just before the database object is
 > permanently delete()d from the database. If
 > this method returns False, deletion is aborted.
+
 ### DefaultRoom.at_object_leave
 
 ```python
@@ -2507,6 +2658,7 @@ at_object_leave(self, moved_obj, target_location=None)
 > 
 > moved_obj - the object leaving
 > target_location - where the object is going.
+
 ### DefaultRoom.at_object_receive
 
 ```python
@@ -2519,6 +2671,7 @@ at_object_receive(self, moved_obj, source_location=None)
 > 
 > moved_obj - the object moved into this one
 > source_location - where moved_object came from.
+
 ### DefaultRoom.at_post_puppet
 
 ```python
@@ -2529,6 +2682,7 @@ at_post_puppet(self)
 
 > Called just after puppeting has been completed and
 > all Player<->Object links have been established.
+
 ### DefaultRoom.at_post_unpuppet
 
 ```python
@@ -2543,6 +2697,7 @@ at_post_unpuppet(self, player, sessid=None)
 > player - the player object that just disconnected from
 >   this object.
 > sessid - session id controlling the connection
+
 ### DefaultRoom.at_pre_puppet
 
 ```python
@@ -2556,6 +2711,7 @@ at_pre_puppet(self, player, sessid=None)
 > 
 > player - connecting player object
 > sessid - session id controlling the connection
+
 ### DefaultRoom.at_pre_unpuppet
 
 ```python
@@ -2566,6 +2722,7 @@ at_pre_unpuppet(self)
 
 > Called just before beginning to un-connect a puppeting
 > from this Player.
+
 ### DefaultRoom.at_say
 
 ```python
@@ -2581,6 +2738,7 @@ at_say(self, speaker, message=None)
 > 
 > speaker - the object speaking
 > message - the words spoken.
+
 ### DefaultRoom.at_server_reload
 
 ```python
@@ -2592,6 +2750,7 @@ at_server_reload(self)
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
 > properties across a restart, this is the place to do it.
+
 ### DefaultRoom.at_server_shutdown
 
 ```python
@@ -2602,6 +2761,7 @@ at_server_shutdown(self)
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
+
 ### DefaultRoom.at_traverse
 
 ```python
@@ -2615,6 +2775,7 @@ at_traverse(self, traversing_object, target_location=None)
 > only implemented by Exit objects. If it returns False (usually because
 > move_to returned False), at_after_traverse below should not be called
 > and instead at_failed_traverse should be called.
+
 ### DefaultRoom.basetype_posthook_setup
 
 ```python
@@ -2629,6 +2790,7 @@ basetype_posthook_setup(self)
 > setup after the object is created. An example of this is
 > EXITs, who need to know keys, aliases, locks etc to set up
 > their exit-cmdsets.
+
 ### DefaultRoom.basetype_setup
 
 ```python
@@ -2639,6 +2801,7 @@ basetype_setup(self)
 
 > Simple setup, shown as an example
 > (since default is None anyway)
+
 ### DefaultRoom.clear_contents
 
 ```python
@@ -2649,6 +2812,7 @@ clear_contents(self)
 
 > Moves all objects (players/things) to their home
 > location or to default home.
+
 ### DefaultRoom.clear_exits
 
 ```python
@@ -2659,6 +2823,7 @@ clear_exits(self)
 
 > Destroys all of the exits and any exits pointing to this
 > object as a destination.
+
 ### DefaultRoom.contents_get
 
 ```python
@@ -2672,6 +2837,7 @@ contents_get(self, exclude=None)
 > This should be publically available.
 > 
 > exclude is one or more objects to not return
+
 ### DefaultRoom.copy
 
 ```python
@@ -2688,6 +2854,7 @@ copy(self, new_key=None)
 >   specified, the copy will be named <old_key>_copy
 >   by default.
 > #### Returns: Object (copy of this one)
+
 ### DefaultRoom.delete
 
 ```python
@@ -2700,6 +2867,7 @@ delete(self)
 > Before deletion, this method makes sure to move all contained
 > objects to their respective home locations, as well as clean
 > up all exits to/from the object.
+
 ### DefaultRoom.execute_cmd
 
 ```python
@@ -2730,6 +2898,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 >   This return is not used at all by Evennia by default, but might
 >   be useful for coders intending to implement some sort of nested
 >   command structure.
+
 ### DefaultRoom.move_to
 
 ```python
@@ -2767,6 +2936,7 @@ move_to(self, destination, quiet=False, emit_to_obj=None, use_destination=True, 
 >  - **result** (bool):  True/False depending on if there were problems with the move.
 >   This method may also return various error messages to the
 >   emit_to_obj.
+
 ### DefaultRoom.msg
 
 ```python
@@ -2787,6 +2957,7 @@ msg(self, text=None, from_obj=None, sessid=0, **kwargs)
 > #### Notes:
 > `at_msg_receive` will be called on this Object.
 > All extra kwargs will be passed on to the protocol.
+
 ### DefaultRoom.msg_contents
 
 ```python
@@ -2799,6 +2970,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 > 
 > exclude is a list of objects not to send to. See self.msg() for
 >   more info.
+
 ### DefaultRoom.return_appearance
 
 ```python
@@ -2809,6 +2981,7 @@ return_appearance(self, pobject=None)
 
 > This is a convenient hook for a 'look'
 > command to call.
+
 ### DefaultRoom.search
 
 ```python
@@ -2875,6 +3048,7 @@ search(self, searchdata, global_search=False, use_nicks=True, typeclass=None, lo
 > If quiet=False, error messages will be handled by settings.SEARCH_AT_RESULT
 > and echoed automatically (on error, return will be None). If quiet=True, the
 > error messaging is assumed to be handled by the caller.
+
 ### DefaultRoom.search_player
 
 ```python
@@ -2907,7 +3081,8 @@ search_player(self, searchdata, quiet=False)
 
 
 
--------------------
+ -------------------
+
 ## SessidHandler
 
 [evennia/objects/objects.py#L44](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L44)
@@ -2928,6 +3103,7 @@ __init__(self, obj=None)
 
 
 
+
 ### SessidHandler.add
 
 ```python
@@ -2937,6 +3113,7 @@ add(self, sessid=None)
 [evennia/objects/objects.py#L62](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L62)
 
 > Add sessid to handler
+
 ### SessidHandler.get
 
 ```python
@@ -2946,6 +3123,7 @@ get(self)
 [evennia/objects/objects.py#L57](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L57)
 
 > Returns a list of one or more session ids
+
 ### SessidHandler.clear
 
 ```python
@@ -2955,6 +3133,7 @@ clear(self)
 [evennia/objects/objects.py#L80](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L80)
 
 > Clear sessids
+
 ### SessidHandler.count
 
 ```python
@@ -2964,6 +3143,7 @@ count(self)
 [evennia/objects/objects.py#L86](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L86)
 
 > Return amount of sessions connected
+
 ### SessidHandler.get
 
 ```python
@@ -2973,6 +3153,7 @@ get(self)
 [evennia/objects/objects.py#L57](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L57)
 
 > Returns a list of one or more session ids
+
 ### SessidHandler.remove
 
 ```python
@@ -2982,6 +3163,7 @@ remove(self, sessid=None)
 [evennia/objects/objects.py#L72](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L72)
 
 > Remove sessid from handler
+
 
 
 

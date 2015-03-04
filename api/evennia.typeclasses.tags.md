@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0) **[^up](evennia.typeclasses)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -21,8 +23,8 @@
 > is also used for storing Aliases and Permissions. This module
 > contains the respective handlers.
 
+ -------------------
 
--------------------
 ## AliasHandler
 
 [evennia/typeclasses/tags.py#L193](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L193)
@@ -44,6 +46,7 @@ __init__(self, obj=None)
 
 
 
+
 ### AliasHandler.add
 
 ```python
@@ -53,6 +56,7 @@ add(self, tag=None, category=None, data=None)
 [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
 
 > Add a new tag to the handler. Tag is a string or a list of strings.
+
 ### AliasHandler.all
 
 ```python
@@ -64,6 +68,7 @@ all(self, category=None, return_key_and_category=False)
 > Get all tags in this handler.
 > If category is given, return only Tags with this category.  If
 > return_keys_and_categories is set, return a list of tuples [(key, category), ...]
+
 ### AliasHandler.clear
 
 ```python
@@ -74,6 +79,7 @@ clear(self, category=None)
 
 > Remove all tags from the handle. Optionally, only remove those within
 > a certain category.
+
 ### AliasHandler.get
 
 ```python
@@ -85,6 +91,7 @@ get(self, key, category=None, return_tagobj=False)
 > Get the tag for the given key or list of tags. If
 > return_data=True, return the matching Tag objects instead.
 > Returns a single tag if a unique match, otherwise a list
+
 ### AliasHandler.remove
 
 ```python
@@ -97,7 +104,8 @@ remove(self, key, category=None)
 
 
 
--------------------
+ -------------------
+
 ## PermissionHandler
 
 [evennia/typeclasses/tags.py#L197](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L197)
@@ -119,6 +127,7 @@ __init__(self, obj=None)
 
 
 
+
 ### PermissionHandler.add
 
 ```python
@@ -128,6 +137,7 @@ add(self, tag=None, category=None, data=None)
 [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
 
 > Add a new tag to the handler. Tag is a string or a list of strings.
+
 ### PermissionHandler.all
 
 ```python
@@ -139,6 +149,7 @@ all(self, category=None, return_key_and_category=False)
 > Get all tags in this handler.
 > If category is given, return only Tags with this category.  If
 > return_keys_and_categories is set, return a list of tuples [(key, category), ...]
+
 ### PermissionHandler.clear
 
 ```python
@@ -149,6 +160,7 @@ clear(self, category=None)
 
 > Remove all tags from the handle. Optionally, only remove those within
 > a certain category.
+
 ### PermissionHandler.get
 
 ```python
@@ -160,6 +172,7 @@ get(self, key, category=None, return_tagobj=False)
 > Get the tag for the given key or list of tags. If
 > return_data=True, return the matching Tag objects instead.
 > Returns a single tag if a unique match, otherwise a list
+
 ### PermissionHandler.remove
 
 ```python
@@ -172,7 +185,8 @@ remove(self, key, category=None)
 
 
 
--------------------
+ -------------------
+
 ## Tag
 
 [evennia/typeclasses/tags.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L25)
@@ -202,8 +216,8 @@ remove(self, key, category=None)
 
 
 
+ -------------------
 
--------------------
 ## TagHandler
 
 [evennia/typeclasses/tags.py#L74](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L74)
@@ -225,6 +239,7 @@ __init__(self, obj=None)
 
 
 
+
 ### TagHandler.add
 
 ```python
@@ -234,6 +249,7 @@ add(self, tag=None, category=None, data=None)
 [evennia/typeclasses/tags.py#L101](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L101)
 
 > Add a new tag to the handler. Tag is a string or a list of strings.
+
 ### TagHandler.all
 
 ```python
@@ -245,6 +261,7 @@ all(self, category=None, return_key_and_category=False)
 > Get all tags in this handler.
 > If category is given, return only Tags with this category.  If
 > return_keys_and_categories is set, return a list of tuples [(key, category), ...]
+
 ### TagHandler.clear
 
 ```python
@@ -255,6 +272,7 @@ clear(self, category=None)
 
 > Remove all tags from the handle. Optionally, only remove those within
 > a certain category.
+
 ### TagHandler.get
 
 ```python
@@ -266,6 +284,7 @@ get(self, key, category=None, return_tagobj=False)
 > Get the tag for the given key or list of tags. If
 > return_data=True, return the matching Tag objects instead.
 > Returns a single tag if a unique match, otherwise a list
+
 ### TagHandler.remove
 
 ```python
@@ -275,6 +294,7 @@ remove(self, key, category=None)
 [evennia/typeclasses/tags.py#L137](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L137)
 
 > Remove a tag from the handler based ond key and category.
+
 
 
 

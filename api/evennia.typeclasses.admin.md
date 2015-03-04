@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0) **[^up](evennia.typeclasses)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -20,8 +22,8 @@
 
 > 
 
+ -------------------
 
--------------------
 ## AttributeAdmin
 
 [evennia/typeclasses/admin.py#L51](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L51)
@@ -44,7 +46,8 @@ get_readonly_fields(self, request, obj=None)
 
 
 
--------------------
+ -------------------
+
 ## AttributeInline
 
 [evennia/typeclasses/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L18)
@@ -64,6 +67,7 @@ key(self, instance=None)
 [evennia/typeclasses/admin.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)
 
 > 
+
 ### AttributeInline.strvalue
 
 ```python
@@ -73,6 +77,7 @@ strvalue(self, instance=None)
 [evennia/typeclasses/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)
 
 > 
+
 ### AttributeInline.value
 
 ```python
@@ -85,7 +90,8 @@ value(self, instance=None)
 
 
 
--------------------
+ -------------------
+
 ## TagAdmin
 
 [evennia/typeclasses/admin.py#L7](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L7)
@@ -98,8 +104,8 @@ value(self, instance=None)
 
 
 
+ -------------------
 
--------------------
 ## TagInline
 
 [evennia/typeclasses/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L11)

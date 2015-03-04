@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L0) **[^up](evennia.utils)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -16,8 +18,8 @@
 > They provide some useful string and conversion methods that might
 > be of use when designing your own game.
 
+ -------------------
 
--------------------
 ## lazy_property
 
 [evennia/utils/utils.py#L1171](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1171)
@@ -45,6 +47,7 @@ __init__(self, func, name=None, doc=None)
 [evennia/utils/utils.py#L1188](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188)
 
 > Store all properties for now
+
 
 
 

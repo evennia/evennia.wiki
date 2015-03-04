@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/server/oobhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L0) **[^up](evennia.server)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -27,8 +29,8 @@
 > the oobhandler's functionality to return data, register a monitor on
 > an object's properties or start a repeating action.
 
+ -------------------
 
--------------------
 ## OOBAtRepeater
 
 [evennia/server/oobhandler.py#L117](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L117)
@@ -47,8 +49,8 @@
 
 
 
+ -------------------
 
--------------------
 ## OOBFieldMonitor
 
 [evennia/server/oobhandler.py#L53](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L53)
@@ -75,6 +77,7 @@ __init__(self, obj=None)
 
 
 
+
 ### OOBFieldMonitor.add
 
 ```python
@@ -94,6 +97,7 @@ add(self, sessid, oobfuncname=None, *args, **kwargs)
 > Each sessid may have a list of (oobfuncname, args, kwargs)
 > tuples, all of which will be executed when the
 > field updates.
+
 ### OOBFieldMonitor.remove
 
 ```python
@@ -112,7 +116,8 @@ remove(self, sessid, oobfuncname=None)
 
 
 
--------------------
+ -------------------
+
 ## OOBHandler
 
 [evennia/server/oobhandler.py#L136](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L136)
@@ -128,6 +133,7 @@ __init__(self, *args, **kwargs)
 [evennia/server/oobhandler.py#L141](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L141)
 
 > 
+
 
 
 
@@ -148,6 +154,7 @@ add_attribute_monitor(self, obj, sessid, attr_name, oobfuncname=None, *args, **k
 >  - **sessid** (int):  Session id of monitoring Session.
 >  - **attr_name** (str):  Name (key) of Attribute to monitor.
 >  - **oobfuncname** (str):  OOB function to call when Attribute updates.
+
 ### OOBHandler.add_field_monitor
 
 ```python
@@ -173,6 +180,7 @@ add_field_monitor(self, obj, sessid, field_name, oobfuncname=None, *args, **kwar
 > where `fieldname` is the name of the monitored field and
 > `obj` is the object on which the field sits. From this you
 > can also easily get the new field value if you want.
+
 ### OOBHandler.add_repeater
 
 ```python
@@ -190,6 +198,7 @@ add_repeater(self, obj, sessid, oobfuncname, interval=20, *args, **kwargs)
 >   interval (int, optional) - interval to call oobfunc, in seconds
 > #### Notes:
 >   *args, **kwargs are used as extra arguments to the oobfunc.
+
 ### OOBHandler.execute_cmd
 
 ```python
@@ -208,6 +217,7 @@ execute_cmd(self, session, oobfuncname=None, *args, **kwargs)
 > #### Notes:
 > If the oobfuncname is a valid oob function, `args` and
 > `kwargs` are passed into the oob command.
+
 ### OOBHandler.get_all_monitors
 
 ```python
@@ -224,6 +234,7 @@ get_all_monitors(self, sessid=None)
 > stored monitors (tuple): A list of tuples
 > `(obj, fieldname, args, kwargs)` representing all
 > the monitoring the Session with the given sessid is doing.
+
 ### OOBHandler.remove_attribute_monitor
 
 ```python
@@ -239,6 +250,7 @@ remove_attribute_monitor(self, obj, sessid, attr_name, oobfuncname=None)
 >  - **sessid** (int):  Session id of monitoring Session.
 >  - **attr_name** (str):  Name of Attribute monitored.
 >  - **oobfuncname** (str):  OOB function name called when Attribute updates.
+
 ### OOBHandler.remove_field_monitor
 
 ```python
@@ -265,6 +277,7 @@ remove_field_monitor(self, obj, sessid, field_name, oobfuncname=None)
 > where `fieldname` is the name of the monitored field and
 > `obj` is the object on which the field sits. From this you
 > can also easily get the new field value if you want.
+
 ### OOBHandler.remove_repeater
 
 ```python
@@ -280,6 +293,7 @@ remove_repeater(self, obj, sessid, oobfuncname, interval=20)
 >  - **sessid** (int):  Session id of the Session that registered the repeater
 >  - **oobfuncname** (str):  Name of oob function to call at repeat
 >  - **interval** (int, optional):  Number of seconds between repeats
+
 ### OOBHandler.restore
 
 ```python
@@ -293,6 +307,7 @@ restore(self)
 > overload the tickerhandler's restore method completely to make
 > sure we correctly re-apply and re-initialize the correct
 > monitor and repeater objecth on all saved objects.
+
 ### OOBHandler.save
 
 ```python
@@ -303,6 +318,7 @@ save(self)
 
 > Handles saving of the OOBHandler data when the server reloads.
 > Called from the Server process.
+
 
 
 

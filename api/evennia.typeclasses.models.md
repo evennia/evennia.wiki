@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/typeclasses/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L0) **[^up](evennia.typeclasses)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -50,8 +52,8 @@
 > This module also contains the Managers for the respective models; inherit from
 > these to create custom managers.
 
+ -------------------
 
--------------------
 ## TypeclassBase
 
 [evennia/typeclasses/models.py#L79](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)
@@ -66,8 +68,8 @@
 
 
 
+ -------------------
 
--------------------
 ## TypedObject
 
 [evennia/typeclasses/models.py#L120](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120)
@@ -102,6 +104,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 #### Handler: `TypedObject.aliases`
 #### Handler: `TypedObject.attributes`
 #### Handler: `TypedObject.locks`
@@ -123,6 +126,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 > default - what to return if no lock of access_type was found
 > **kwargs - this is ignored, but is there to make the api consistent with the
 >   object-typeclass method access, which use it to feed to its hook methods.
+
 ### TypedObject.check_permstring
 
 ```python
@@ -133,6 +137,7 @@ check_permstring(self, permstring=None)
 
 > This explicitly checks if we hold particular permission without
 > involving any locks. It does -not- trigger the at_access hook.
+
 ### TypedObject.delete
 
 ```python
@@ -142,6 +147,7 @@ delete(self)
 [evennia/typeclasses/models.py#L437](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)
 
 > Cleaning up handlers on the typeclass level
+
 ### TypedObject.flush_from_cache
 
 ```python
@@ -153,6 +159,7 @@ flush_from_cache(self)
 > Flush this object instance from cache, forcing an object reload.
 > Note that this will kill all temporary attributes on this object
 > since it will be recreated as a new Typeclass instance.
+
 ### TypedObject.is_typeclass
 
 ```python
@@ -172,6 +179,7 @@ is_typeclass(self, typeclass, exact=True)
 > exact - returns true only
 >   if the object's type is exactly this typeclass, ignoring
 >   parents.
+
 ### TypedObject.swap_typeclass
 
 ```python
@@ -211,6 +219,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, run_start_hooks=True
 >   will be preserved.
 > #### Returns:
 >   boolean True/False depending on if the swap worked or not.
+
 
 
 

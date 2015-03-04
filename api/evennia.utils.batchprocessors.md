@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0) **[^up](evennia.utils)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -175,8 +177,8 @@
 > 
 > script = create.create_script()
 
+ -------------------
 
--------------------
 ## BatchCodeProcessor
 
 [evennia/utils/batchprocessors.py#L298](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L298)
@@ -198,6 +200,7 @@ code_exec(self, code, extra_environ=None, debug=False)
 > Execute a single code block, including imports and appending global vars
 > 
 > extra_environ - dict with environment variables
+
 ### BatchCodeProcessor.parse_file
 
 ```python
@@ -219,7 +222,8 @@ parse_file(self, pythonpath, debug=False)
 
 
 
--------------------
+ -------------------
+
 ## BatchCommandProcessor
 
 [evennia/utils/batchprocessors.py#L237](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L237)
@@ -253,6 +257,7 @@ parse_file(self, pythonpath=None)
 >   5) A completely empty line in a command line definition is condered
 >   a newline (so two empty lines is a paragraph).
 >   6) Excess spaces and indents inside arguments are stripped.
+
 
 
 

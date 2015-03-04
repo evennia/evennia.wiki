@@ -1,5 +1,7 @@
 ---------------
+
 [evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0) **[^up](evennia.players)**
+
 ---------------
 
 (_**bold**_ classes are found in this module)
@@ -35,8 +37,8 @@
 > persistently store attributes of its own. This is ideal for extra
 > account info and OOC account configuration variables etc.
 
+ -------------------
 
--------------------
 ## PlayerDB
 
 [evennia/players/models.py#L48](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L48)
@@ -80,6 +82,7 @@ __init__(self, *args, **kwargs)
 
 
 
+
 ### PlayerDB.cmdset_storage_del
 
 ```python
@@ -89,6 +92,7 @@ cmdset_storage_del(self)
 [evennia/players/models.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132)
 
 > Deleter. Allows for del self.name
+
 ### PlayerDB.cmdset_storage_get
 
 ```python
@@ -98,6 +102,7 @@ cmdset_storage_get(self)
 [evennia/players/models.py#L114](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114)
 
 > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+
 ### PlayerDB.cmdset_storage_set
 
 ```python
@@ -108,6 +113,7 @@ cmdset_storage_set(self, value=None)
 
 > Setter. Allows for self.name = value. Stores as a comma-separated
 > string.
+
 
 
 
