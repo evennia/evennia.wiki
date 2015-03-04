@@ -5,6 +5,8 @@
 
 - [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
 
+-------------------
+
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_

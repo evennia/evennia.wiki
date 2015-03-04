@@ -5,6 +5,8 @@
 
 - [delayed_import](evennia.server.sessionhandler#delayed_import)
 
+-------------------
+
 - object (_builtin_)
   - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
     - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_

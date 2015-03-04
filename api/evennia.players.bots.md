@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[BotCmdSet](evennia.players.bots#botcmdset)**_

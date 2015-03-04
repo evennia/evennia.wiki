@@ -12,6 +12,8 @@
 - [to_pickle](evennia.utils.dbserialize#to_pickle)
 - [unpack_dbobj](evennia.utils.dbserialize#unpack_dbobj)
 
+-------------------
+
 - dict (_builtin_)
   - defaultdict
 - object (_builtin_)

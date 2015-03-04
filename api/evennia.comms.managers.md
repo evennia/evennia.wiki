@@ -7,6 +7,8 @@
 - [identify_object](evennia.comms.managers#identify_object)
 - [to_object](evennia.comms.managers#to_object)
 
+-------------------
+
 - Manager
   - _**[MsgManager](evennia.comms.managers#msgmanager)**_
 - Node

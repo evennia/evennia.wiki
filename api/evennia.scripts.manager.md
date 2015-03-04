@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)

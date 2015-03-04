@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - Manager
   - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
 

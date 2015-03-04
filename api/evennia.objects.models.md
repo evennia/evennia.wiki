@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
   - [lazy_property](evennia.utils.utils#lazy_property)

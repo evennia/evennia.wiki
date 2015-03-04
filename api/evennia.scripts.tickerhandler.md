@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
   - _**[TickerHandler](evennia.scripts.tickerhandler#tickerhandler)**_

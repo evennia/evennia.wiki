@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
 - [Command](evennia.commands.command#command)

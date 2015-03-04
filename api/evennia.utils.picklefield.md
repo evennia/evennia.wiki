@@ -7,6 +7,8 @@
 - [dbsafe_encode](evennia.utils.picklefield#dbsafe_encode)
 - [wrap_conflictual_object](evennia.utils.picklefield#wrap_conflictual_object)
 
+-------------------
+
 - object (_builtin_)
   - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
 - str (_builtin_)

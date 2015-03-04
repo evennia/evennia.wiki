@@ -9,6 +9,8 @@
 - [flush_cached_instance](evennia.utils.idmapper.models#flush_cached_instance)
 - [update_cached_instance](evennia.utils.idmapper.models#update_cached_instance)
 
+-------------------
+
 - UserDict
   - WeakValueDictionary
 - object (_builtin_)

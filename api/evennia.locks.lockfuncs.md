@@ -34,6 +34,8 @@
 - [tag](evennia.locks.lockfuncs#tag)
 - [true](evennia.locks.lockfuncs#true)
 
+-------------------
+
 
 
 _(**bold** classes are found in this module)_

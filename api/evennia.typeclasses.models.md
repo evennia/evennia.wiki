@@ -5,6 +5,8 @@
 
 - [post_save](evennia.typeclasses.models#post_save)
 
+-------------------
+
 - object (_builtin_)
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
   - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)

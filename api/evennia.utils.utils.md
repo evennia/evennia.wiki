@@ -48,6 +48,8 @@
 - [wildcard_to_regexp](evennia.utils.utils#wildcard_to_regexp)
 - [wrap](evennia.utils.utils#wrap)
 
+-------------------
+
 - dict (_builtin_)
   - defaultdict
 - object (_builtin_)

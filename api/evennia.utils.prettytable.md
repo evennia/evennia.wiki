@@ -9,6 +9,8 @@
 - [from_html_one](evennia.utils.prettytable#from_html_one)
 - [main](evennia.utils.prettytable#main)
 
+-------------------
+
 - object (_builtin_)
   - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
   - imap

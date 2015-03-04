@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
   - [TagHandler](evennia.typeclasses.tags#taghandler)

@@ -15,6 +15,8 @@
 - [log_warn](evennia.utils.logger#log_warn)
 - [log_warnmsg](evennia.utils.logger#log_warnmsg)
 
+-------------------
+
 - date
   - datetime
 

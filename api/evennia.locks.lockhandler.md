@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
 - Exception

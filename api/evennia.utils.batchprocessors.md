@@ -7,6 +7,8 @@
 - [tb_filename](evennia.utils.batchprocessors#tb_filename)
 - [tb_iter](evennia.utils.batchprocessors#tb_iter)
 
+-------------------
+
 - object (_builtin_)
   - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
   - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_

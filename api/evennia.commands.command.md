@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[Command](evennia.commands.command#command)**_
   - [LockHandler](evennia.locks.lockhandler#lockhandler)

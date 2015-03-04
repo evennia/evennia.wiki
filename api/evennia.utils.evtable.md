@@ -7,6 +7,8 @@
 - [make_iter](evennia.utils.evtable#make_iter)
 - [wrap](evennia.utils.evtable#wrap)
 
+-------------------
+
 - basestring (_builtin_)
   - unicode (_builtin_)
     - [ANSIString](evennia.utils.ansi#ansistring)

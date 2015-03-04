@@ -11,6 +11,8 @@
 - [save](evennia.utils.gametime#save)
 - [uptime](evennia.utils.gametime#uptime)
 
+-------------------
+
 - [ScriptBase](evennia.scripts.scripts#scriptbase)
   - [DefaultScript](evennia.scripts.scripts#defaultscript)
     - _**[GameTime](evennia.utils.gametime#gametime)**_

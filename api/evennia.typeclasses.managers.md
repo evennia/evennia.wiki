@@ -6,6 +6,8 @@
 - [returns_typeclass](evennia.typeclasses.managers#returns_typeclass)
 - [returns_typeclass_list](evennia.typeclasses.managers#returns_typeclass_list)
 
+-------------------
+
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)

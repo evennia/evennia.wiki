@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
     - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_

@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[TempMsg](evennia.comms.models#tempmsg)**_
   - [LockHandler](evennia.locks.lockhandler#lockhandler)

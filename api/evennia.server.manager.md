@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - Manager
   - _**[ServerConfigManager](evennia.server.manager#serverconfigmanager)**_
 

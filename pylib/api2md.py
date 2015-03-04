@@ -58,6 +58,8 @@ _MODULE = \
 
 {functree}
 
+-------------------
+
 {clstree}
 
 _(**bold** classes are found in this module)_

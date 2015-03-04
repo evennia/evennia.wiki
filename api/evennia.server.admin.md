@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - ModelAdmin
   - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)

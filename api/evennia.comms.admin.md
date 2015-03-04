@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - ModelAdmin
   - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_
   - _**[MsgAdmin](evennia.comms.admin#msgadmin)**_

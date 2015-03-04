@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - Manager
   - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)

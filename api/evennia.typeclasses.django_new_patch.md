@@ -5,6 +5,8 @@
 
 - [patched_new](evennia.typeclasses.django_new_patch#patched_new)
 
+-------------------
+
 - object (_builtin_)
   - Options
 - type (_builtin_)

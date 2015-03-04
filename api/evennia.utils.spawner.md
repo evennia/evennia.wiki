@@ -5,6 +5,8 @@
 
 - [spawn](evennia.utils.spawner#spawn)
 
+-------------------
+
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)
 

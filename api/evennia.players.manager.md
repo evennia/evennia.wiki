@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - BaseUserManager
   - UserManager
     - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_

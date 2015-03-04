@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - BaseModelAdmin
   - ModelAdmin
     - _**[AttributeAdmin](evennia.typeclasses.admin#attributeadmin)**_

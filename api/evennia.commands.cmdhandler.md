@@ -6,6 +6,8 @@
 - [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
 - [get_and_merge_cmdsets](evennia.commands.cmdhandler#get_and_merge_cmdsets)
 
+-------------------
+
 - UserDict
   - WeakValueDictionary
 - Exception

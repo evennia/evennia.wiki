@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - _**[ScriptHandler](evennia.scripts.scripthandler#scripthandler)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)

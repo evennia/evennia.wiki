@@ -8,6 +8,8 @@
 - [raw](evennia.utils.ansi#raw)
 - [strip_raw_ansi](evennia.utils.ansi#strip_raw_ansi)
 
+-------------------
+
 - dict (_builtin_)
   - OrderedDict
 - object (_builtin_)

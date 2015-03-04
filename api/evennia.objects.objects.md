@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
   - _**[SessidHandler](evennia.objects.objects#sessidhandler)**_

@@ -16,6 +16,8 @@
 - [player](evennia.utils.create#player)
 - [script](evennia.utils.create#script)
 
+-------------------
+
 - DatabaseError
   - IntegrityError
 

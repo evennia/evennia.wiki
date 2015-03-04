@@ -5,6 +5,8 @@
 
 
 
+-------------------
+
 - object (_builtin_)
   - [TempMsg](evennia.comms.models#tempmsg)
 - [ChannelDBManager](evennia.comms.managers#channeldbmanager)

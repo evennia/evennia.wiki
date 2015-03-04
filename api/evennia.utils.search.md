@@ -13,6 +13,8 @@
 - [search_script_tag](evennia.utils.search#search_script_tag)
 - [search_tag](evennia.utils.search#search_tag)
 
+-------------------
+
 - AbstractUser
   - [PlayerDB](evennia.players.models#playerdb)
 - Model

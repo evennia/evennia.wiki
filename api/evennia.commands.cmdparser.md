@@ -8,6 +8,8 @@
 - [at_search_result](evennia.commands.cmdparser#at_search_result)
 - [cmdparser](evennia.commands.cmdparser#cmdparser)
 
+-------------------
+
 
 
 _(**bold** classes are found in this module)_
