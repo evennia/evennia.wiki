@@ -5,15 +5,16 @@
 - [[Home]]
 - [[Search|https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je]] / [[Index|Wiki Index]]
 - [[Evennia Introduction]]
-- [[Getting Started]]
 - [[Get and Give Help|How To Get And Give Help]]
 
 **Sections**
 
+- [[Getting Started]]
 - [[Admin Docs|Administrative Docs]]
 - [[Builder Docs]]
 - [[Developer Central]]
 - [[Tutorials & Examples|Tutorials]]
+- [[API|evennia]]
 
 **Links**
 
