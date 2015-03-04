@@ -8,6 +8,20 @@
 
 -------------------
 
+**Module global variables**
+
+- **DEFAULT**
+- **NONE**
+- **PLAIN_COLUMNS**
+- **FRAME**
+- **RANDOM**
+- **HEADER**
+- **ALL**
+- **py3k**
+- **MSWORD_FRIENDLY**
+
+-------------------
+
 **Module functions**
 
 - [from_csv](evennia.utils.prettytable#from_csv)
@@ -109,6 +123,34 @@ wrapper(self, *args, **kwargs)
 
 
 
+
+
+ - **align**
+ - **attributes**
+ - **border**
+ - **end**
+ - **field_names**
+ - **fields**
+ - **float_format**
+ - **format**
+ - **header**
+ - **header_style**
+ - **horizontal_char**
+ - **hrules**
+ - **int_format**
+ - **junction_char**
+ - **left_padding_width**
+ - **max_width**
+ - **padding_width**
+ - **print_empty**
+ - **reversesort**
+ - **right_padding_width**
+ - **sort_key**
+ - **sortby**
+ - **start**
+ - **valign**
+ - **vertical_char**
+ - **vrules**
 
 
 
@@ -263,6 +305,8 @@ set_style(self, style=None)
 ```python
 __init__(self, **kwargs)
 ```
+
+
 
 
 

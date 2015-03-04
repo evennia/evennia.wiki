@@ -12,6 +12,22 @@
 
 -------------------
 
+**Module global variables**
+
+- **HOUR**
+- **MIN**
+- **TIMEFACTOR**
+- **REAL_MIN**
+- **DAY**
+- **WEEK**
+- **SERVER_STARTTIME**
+- **GAMETIME_SCRIPT_NAME**
+- **SERVER_RUNTIME**
+- **YEAR**
+- **MONTH**
+
+-------------------
+
 **Module functions**
 
 - [gametime](evennia.utils.gametime#gametime)
@@ -149,6 +165,31 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
 
 
 

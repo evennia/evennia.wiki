@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -36,6 +42,11 @@ _(classes found in this module are **bold**)_
  > Custom admin for server configs
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 

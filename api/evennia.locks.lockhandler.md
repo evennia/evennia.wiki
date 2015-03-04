@@ -110,6 +110,12 @@ if not target_obj.access(caller, 'edit'):
 
 -------------------
 
+**Module global variables**
+
+- **WARNING_LOG**
+
+-------------------
+
 **Module functions**
 
 
@@ -140,6 +146,10 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **args**
+ - **message**
+
+
 
 
 
@@ -162,6 +172,8 @@ __init__(self, obj=None)
 
  > Loads and pre-caches all relevant locks and their
  > functions.
+
+
 
 
 

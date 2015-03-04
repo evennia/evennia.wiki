@@ -25,6 +25,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -81,6 +87,23 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **channel_set**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_subscriptions**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **hide_from_channels_set**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **typeclass_path**
+
+
 
 
 
@@ -115,6 +138,26 @@ __init__(self, *args, **kwargs)
 
 
 
+
+
+ - **channels**
+ - **date_sent**
+ - **db_hide_from_channels**
+ - **db_hide_from_objects**
+ - **db_hide_from_players**
+ - **db_receivers_channels**
+ - **db_receivers_objects**
+ - **db_receivers_players**
+ - **db_sender_objects**
+ - **db_sender_players**
+ - **header**
+ - **hide_from**
+ - **lock_storage**
+ - **message**
+ - **pk**
+ - **receivers**
+ - **sender_external**
+ - **senders**
 
 
 
@@ -158,6 +201,8 @@ remove_sender(self, senders=None)
 __init__(self, senders=None, receivers=None, channels=None, message="", \
     header="", type="", lockstring="", hide_from=None)
 ```
+
+
 
 
 

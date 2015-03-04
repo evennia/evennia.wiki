@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -66,6 +72,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdAccess.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L452)]
 
@@ -104,6 +112,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -151,6 +161,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdDrop.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L267)]
 
@@ -188,6 +200,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -235,6 +249,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdGive.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L306)]
 
@@ -271,6 +287,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -318,6 +336,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdInventory.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L190)]
 
@@ -356,6 +376,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -424,6 +446,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdNick.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L121)]
 
@@ -467,6 +491,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -522,6 +548,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 

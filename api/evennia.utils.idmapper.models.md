@@ -13,6 +13,14 @@
 
 -------------------
 
+**Module global variables**
+
+- **LAST_FLUSH**
+- **PROC_MODIFIED_COUNT**
+- **AUTO_FLUSH_MIN_INTERVAL**
+
+-------------------
+
 **Module functions**
 
 - [cache_size](evennia.utils.idmapper.models#cache_size)
@@ -132,6 +140,9 @@ update_cached_instance(sender, instance=None, **kwargs)
  > Base class for idmapped objects. Inherit from this.
 
 
+
+
+ - **pk**
 
 
 
@@ -261,6 +272,8 @@ set_recache_protection(self, mode=True)
 
 
 
+
+
 -------------------
 
 ## WeakSharedMemoryModel
@@ -270,6 +283,9 @@ set_recache_protection(self, mode=True)
  > Uses a WeakValue dictionary for caching instead of a regular one
 
 
+
+
+ - **pk**
 
 
 
@@ -392,6 +408,8 @@ set_recache_protection(self, mode=True)
 
 
  > Uses a WeakValue dictionary for caching instead of a regular one
+
+
 
 
 

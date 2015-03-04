@@ -61,6 +61,15 @@
 
 -------------------
 
+**Module global variables**
+
+- **OOB_SENDABLE**
+- **CMD_MAP**
+- **OOB_REPORTABLE**
+- **OOB_HANDLER**
+
+-------------------
+
 **Module functions**
 
 - [oob_echo](evennia.server.oob_cmds#oob_echo)

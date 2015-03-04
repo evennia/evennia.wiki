@@ -10,6 +10,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -60,6 +66,23 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **channel_set**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_subscriptions**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **hide_from_channels_set**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **typeclass_path**
 
 
 

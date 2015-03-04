@@ -14,6 +14,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -54,6 +60,8 @@ __init__(self, obj=None)
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
+
+
 
 
 
@@ -135,6 +143,8 @@ __init__(self, obj=None)
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
+
+
 
 
 
@@ -225,6 +235,14 @@ remove(self, key, category=None)
 
 
 
+ - **channeldb_set**
+ - **helpentry_set**
+ - **objectdb_set**
+ - **pk**
+ - **playerdb_set**
+ - **scriptdb_set**
+
+
 
 
 
@@ -247,6 +265,8 @@ __init__(self, obj=None)
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
+
+
 
 
 

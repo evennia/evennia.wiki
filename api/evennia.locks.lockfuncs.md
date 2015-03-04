@@ -87,6 +87,13 @@ VisibleLock:  All:            Controls object visibility when the object
 
 -------------------
 
+**Module global variables**
+
+- **CF_MAPPING**
+- **p**
+
+-------------------
+
 **Module functions**
 
 - [all](evennia.locks.lockfuncs#all)

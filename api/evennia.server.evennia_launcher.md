@@ -14,6 +14,63 @@
 
 -------------------
 
+**Module global variables**
+
+- **PORTAL_PIDFILE**
+- **CURRENT_DIR**
+- **CMDLINE_HELP**
+- **ERROR_NOTWISTED**
+- **CREATED_NEW_GAMEDIR**
+- **ERROR_INPUT**
+- **EVENNIA_PROFILING**
+- **HELP_ENTRY**
+- **SERVER_LOGFILE**
+- **VERSION_INFO**
+- **MENU**
+- **SIG**
+- **GAMEDIR**
+- **ERROR_DATABASE**
+- **SERVERDIR**
+- **EVENNIA_SERVER**
+- **SERVER_RESTART**
+- **PORTAL_LOGFILE**
+- **SETTINGS_PATH**
+- **PORTAL_PY_FILE**
+- **ABOUT_INFO**
+- **EVENNIA_LIB**
+- **PORTAL_RESTART**
+- **ERROR_NO_GAMEDIR**
+- **HTTP_LOGFILE**
+- **SERVER_PY_FILE**
+- **ERROR_WINDOWS_WIN32API**
+- **TWISTED_MIN**
+- **WARNING_TWISTED_VERSION**
+- **EVENNIA_RUNNER**
+- **ERROR_NODJANGO**
+- **NOTE_DJANGO_MIN**
+- **WARNING_MOVING_SUPERUSER**
+- **CONFDIR**
+- **NOTE_DJANGO_NEW**
+- **EVENNIA_DUMMYRUNNER**
+- **EVENNIA_ROOT**
+- **DJANGO_REC**
+- **TWISTED_BINARY**
+- **DJANGO_MIN**
+- **EVENNIA_VERSION**
+- **STDOUT**
+- **SERVER_PIDFILE**
+- **SETTINGFILE**
+- **SETTINGS_DOTPATH**
+- **INFO_WINDOWS_BATFILE**
+- **ERROR_DJANGO_MIN**
+- **PYTHON_MIN**
+- **ERROR_PYTHON_VERSION**
+- **ERROR_SETTINGS**
+- **EVENNIA_TEMPLATE**
+- **WARNING_RUNSERVER**
+
+-------------------
+
 **Module functions**
 
 - [check_database](evennia.server.evennia_launcher#check_database)

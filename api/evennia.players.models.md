@@ -21,6 +21,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -92,6 +98,34 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
 
 
 

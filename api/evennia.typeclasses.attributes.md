@@ -13,6 +13,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -65,6 +71,22 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **attrtype**
+ - **category**
+ - **channeldb_set**
+ - **date_created**
+ - **db_value**
+ - **key**
+ - **lock_storage**
+ - **model**
+ - **objectdb_set**
+ - **pk**
+ - **playerdb_set**
+ - **scriptdb_set**
+ - **strvalue**
+ - **value**
+
+
 #### Handler: `Attribute.locks`
 
 ### Attribute.access
@@ -100,6 +122,8 @@ __init__(self, obj=None)
 
 
  > Initialize handler
+
+
 
 
 
@@ -241,6 +265,8 @@ __init__(self, obj=None)
 
 
 
+
+
 ### NAttributeHandler.add
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L496)]
 
@@ -324,6 +350,8 @@ __init__(self, obj=None)
 
 
  > Initialize handler
+
+
 
 
 

@@ -10,6 +10,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [returns_typeclass](evennia.typeclasses.managers#returns_typeclass)
@@ -62,6 +68,9 @@ returns_typeclass_list(method=None)
 
 
 
+
+
+ - **db**
 
 
 
@@ -353,6 +362,9 @@ typeclass_search(self, *args, **kwargs)
  > Common ObjectManager for all dbobjects.
 
 
+
+
+ - **db**
 
 
 

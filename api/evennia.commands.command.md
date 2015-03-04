@@ -10,6 +10,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -85,6 +91,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -209,6 +217,8 @@ parse(self)
 ```python
 __init__(mcs=None, *args, **kwargs)
 ```
+
+
 
 
 

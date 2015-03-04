@@ -31,6 +31,13 @@
 
 -------------------
 
+**Module global variables**
+
+- **TICKER_HANDLER**
+- **p**
+
+-------------------
+
 **Module functions**
 
 - [post_save](evennia.typeclasses.models#post_save)
@@ -90,6 +97,8 @@ post_save(sender, instance, created=None, **kwargs)
 
 
 
+
+
 -------------------
 
 ## TypedObject
@@ -125,6 +134,20 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **typeclass_path**
 
 
 #### Handler: `TypedObject.aliases`

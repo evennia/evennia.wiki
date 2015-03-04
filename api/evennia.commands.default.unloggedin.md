@@ -8,6 +8,14 @@
 
 -------------------
 
+**Module global variables**
+
+- **CMD_LOGINSTART**
+- **MULTISESSION_MODE**
+- **CONNECTION_SCREEN_MODULE**
+
+-------------------
+
 **Module functions**
 
 
@@ -71,6 +79,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdUnconnectedConnect.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)]
 
@@ -114,6 +124,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -173,6 +185,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdUnconnectedEncoding.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
 
@@ -210,6 +224,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -259,6 +275,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdUnconnectedLook.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)]
 
@@ -297,6 +315,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 

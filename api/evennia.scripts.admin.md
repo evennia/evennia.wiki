@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -43,6 +49,10 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **declared_fieldsets**
+ - **media**
+
+
 
 
 
@@ -57,6 +67,11 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
+
+
 
 
 
@@ -69,6 +84,10 @@ _(classes found in this module are **bold**)_
 
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 

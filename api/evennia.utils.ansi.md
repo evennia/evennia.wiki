@@ -19,6 +19,43 @@ This is {rRed text{n and this is normal again.
 
 -------------------
 
+**Module global variables**
+
+- **ANSI_BLINK**
+- **ANSI_BLUE**
+- **ANSI_BACK_GREEN**
+- **ANSI_BLINK_HILITE**
+- **ANSI_UNDERLINE**
+- **ANSI_BACK_WHITE**
+- **ANSI_BEEP**
+- **ANSI_YELLOW**
+- **ANSI_SPACE**
+- **ANSI_INVERSE**
+- **ANSI_RETURN**
+- **ANSI_NORMAL**
+- **ANSI_INV_BLINK_HILITE**
+- **ANSI_BACK_MAGENTA**
+- **ANSI_CYAN**
+- **ANSI_WHITE**
+- **ANSI_HILITE**
+- **ANSI_BACK_CYAN**
+- **ANSI_BACK_RED**
+- **ANSI_TAB**
+- **ANSI_ESCAPES**
+- **ANSI_MAGENTA**
+- **ANSI_BACK_BLUE**
+- **ANSI_GREEN**
+- **ANSI_PARSER**
+- **ANSI_BACK_YELLOW**
+- **ANSI_RED**
+- **ANSI_INV_HILITE**
+- **ANSI_INV_BLINK**
+- **ANSI_ESCAPE**
+- **ANSI_BLACK**
+- **ANSI_BACK_BLACK**
+
+-------------------
+
 **Module functions**
 
 - [group](evennia.utils.ansi#group)
@@ -116,6 +153,8 @@ __init__(cls=None, *args, **kwargs)
 
 
 
+
+
 -------------------
 
 ## ANSIParser
@@ -128,6 +167,8 @@ __init__(cls=None, *args, **kwargs)
  > We also allow to escape colour codes
  > by prepending with a \ for mux-style and xterm256,
  > an extra { for Merc-style codes
+
+
 
 
 
@@ -244,6 +285,8 @@ __init__(self, *_, **kwargs)
  > Finally, _code_indexes and _char_indexes are defined. These are lookup
  > tables for which characters in the raw string are related to ANSI
  > escapes, and which are for the readable text.
+
+
 
 
 

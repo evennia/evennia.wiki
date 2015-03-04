@@ -13,6 +13,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [find_channel](evennia.commands.default.comms#find_channel)
@@ -95,6 +101,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdAddCom.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L69)]
 
@@ -135,6 +143,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -184,6 +194,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdCBoot.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L363)]
 
@@ -220,6 +232,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -267,6 +281,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdCdesc.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L601)]
 
@@ -303,6 +319,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -355,6 +373,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdCemit.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L428)]
 
@@ -391,6 +411,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -441,6 +463,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdChannels.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L261)]
 
@@ -478,6 +502,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -521,6 +547,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -584,6 +612,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdIRC2Chan.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L786)]
 
@@ -627,6 +657,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -683,6 +715,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 

@@ -43,6 +43,8 @@ _CLASS = \
 
 {init}
 
+{variables}
+
 {handlers}
 
 {methods}
@@ -56,6 +58,12 @@ _MODULE = \
 -------------------
 
 {doc}
+
+-------------------
+
+**Module global variables**
+
+{variables}
 
 -------------------
 
@@ -414,6 +422,12 @@ def class2md(cls, depth=2):
     except (ValueError, TypeError):
         # this happens if __init__ is outside the evennia repo
         init = ""
+    variables = []
+    for name, obj in getmembers(cls, inspect.isdatadescriptor):
+        if not name.startswith("_"):
+            comments = inspect.getcomments(obj)
+            comments = ": %s" % comments if comments else ""
+            variables.append("\n - **%s**%s" % (name, comments))
     handlers = []
     for name, obj in getmembers(cls, inspect.ismethoddescriptor):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
@@ -428,6 +442,7 @@ def class2md(cls, depth=2):
                           path=path,
                           doc=doc,
                           init=init,
+                          variables="".join(variables),
                           handlers="".join(handlers),
                           methods="".join(methods))
     return string
@@ -445,24 +460,39 @@ def module2md(module, depth=1):
     doc = doc2md(module)
     ctree = clstree(module)
     ftree = []
-    functions = []
-    classes = []
+    found = []
 
+    classes = []
     for name, obj in getmembers(module, inspect.isclass):
         # handle classes
+        found.append(name)
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
             classes.append(class2md(obj))
+    functions = []
     for name, obj in getmembers(module, inspect.isfunction):
         # handle functions
+        found.append(name)
         if not name.startswith("_") and  hasattr(obj, "__module__") and obj.__module__ == modname:
             functions.append(func2md(obj))
             ftree.append("- [%s](%s#%s)" % (name, mdfilename(obj.__module__), name.lower()))
+    variables = []
+    for name, obj in module.__dict__.items():
+    #for name, obj in getmembers(module, inspect.isdatadescriptor):
+        if not name.startswith("_") and name not in found:
+            if hasattr(obj, "__module__") and obj.__module__ != modname:
+                continue
+            if hasattr(obj, "__name__") and not obj.__name__.startswith(modname):
+                continue
+            comments = inspect.getcomments(obj)
+            comments = ": %s" % comments if comments else ""
+            variables.append("- **%s**%s" % (name, comments))
 
     string = _MODULE.format(path=path,
                             up=parentlink(modname),
                             doc=doc,
                             clstree="".join(ctree),
                             functree="\n".join(ftree),
+                            variables="\n".join(variables),
                             functions="\n".join(functions),
                             classes="".join(classes))
     return string

@@ -8,6 +8,14 @@
 
 -------------------
 
+**Module global variables**
+
+- **IPREGEX**
+- **PERMISSION_HIERARCHY**
+- **p**
+
+-------------------
+
 **Module functions**
 
 - [list_bans](evennia.commands.default.admin#list_bans)
@@ -100,6 +108,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdBan.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L159)]
 
@@ -155,6 +165,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdBoot.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L41)]
 
@@ -196,6 +208,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -253,6 +267,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdEmit.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)]
 
@@ -289,6 +305,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -341,6 +359,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdPerm.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L459)]
 
@@ -385,6 +405,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdUnban.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L227)]
 
@@ -421,6 +443,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 

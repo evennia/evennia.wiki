@@ -11,6 +11,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -67,6 +73,31 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
 
 
 
@@ -359,6 +390,31 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
+
+
 
 ### DefaultScript.at_first_save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)]
@@ -573,6 +629,31 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
+
+
 
 ### DoNothing.at_first_save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)]
@@ -777,6 +858,8 @@ unpause(self)
 
 
 
+
+
 ### ExtendedLoopingCall.force_repeat
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L90)]
 
@@ -845,6 +928,31 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
 
 
 
@@ -1018,6 +1126,31 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
 
 
 
@@ -1234,6 +1367,31 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
+
+
 
 ### ValidateChannelHandler.at_first_save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)]
@@ -1447,6 +1605,31 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
+
+
 
 ### ValidateIdmapperCache.at_first_save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)]
@@ -1658,6 +1841,31 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
 
 
 

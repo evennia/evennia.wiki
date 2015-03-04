@@ -18,6 +18,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **LOG_FILE_HANDLES**
+
+-------------------
+
 **Module functions**
 
 - [log_dep](evennia.utils.logger#log_dep)

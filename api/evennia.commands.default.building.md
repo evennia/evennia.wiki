@@ -10,6 +10,14 @@
 
 -------------------
 
+**Module global variables**
+
+- **CHAR_TYPECLASS**
+- **EXIT_TYPECLASS**
+- **ROOM_TYPECLASS**
+
+-------------------
+
 **Module functions**
 
 
@@ -94,6 +102,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdCopy.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L199)]
 
@@ -154,6 +164,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -274,6 +286,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdCreate.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L469)]
 
@@ -328,6 +342,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdDesc.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L529)]
 
@@ -372,6 +388,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -432,6 +450,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdDig.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L659)]
 
@@ -487,6 +507,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -587,6 +609,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdFind.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1976)]
 
@@ -639,6 +663,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdLink.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L872)]
 
@@ -676,6 +702,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -744,6 +772,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdLock.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1635)]
 
@@ -803,6 +833,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdMvAttr.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L421)]
 
@@ -850,6 +882,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -906,6 +940,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -987,6 +1023,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdScript.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2204)]
 
@@ -1041,6 +1079,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -1164,6 +1204,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdSetHome.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L989)]
 
@@ -1207,6 +1249,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -1279,6 +1323,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdSpawn.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2426)]
 
@@ -1327,6 +1373,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -1390,6 +1438,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdTeleport.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2108)]
 
@@ -1443,6 +1493,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -1511,6 +1563,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdTypeclass.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1481)]
 
@@ -1548,6 +1602,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -1595,6 +1651,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 
@@ -1657,6 +1715,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 

@@ -28,6 +28,12 @@ Players
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [channel](evennia.utils.create#channel)

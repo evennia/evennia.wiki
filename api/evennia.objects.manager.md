@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -64,6 +70,9 @@ _(classes found in this module are **bold**)_
  > copy_object
 
 
+
+
+ - **db**
 
 
 
@@ -250,6 +259,9 @@ object_search(self, *args, **kwargs)
 
 
 
+
+
+ - **db**
 
 
 

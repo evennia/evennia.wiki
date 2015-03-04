@@ -11,6 +11,13 @@
 
 -------------------
 
+**Module global variables**
+
+- **c**
+- **ENCODINGS**
+
+-------------------
+
 **Module functions**
 
 - [all_from_module](evennia.utils.utils#all_from_module)
@@ -842,6 +849,8 @@ __init__(self, func, name=None, doc=None)
 
 
  > Store all properties for now
+
+
 
 
 

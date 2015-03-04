@@ -21,6 +21,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **MULTISESSION_MODE**
+
+-------------------
+
 **Module functions**
 
 
@@ -78,6 +84,41 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **cmdset_storage**
+ - **contents**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_destination**
+ - **db_home**
+ - **db_location**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **destination**
+ - **destinations_set**
+ - **exits**
+ - **has_player**
+ - **hide_from_objects_set**
+ - **home**
+ - **homes_set**
+ - **is_superuser**
+ - **key**
+ - **location**
+ - **locations_set**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **player**
+ - **receiver_object_set**
+ - **scriptdb_set**
+ - **sender_object_set**
+ - **sessions**
+ - **typeclass_path**
 
 
 #### Handler: `DefaultCharacter.cmdset`
@@ -802,6 +843,41 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **cmdset_storage**
+ - **contents**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_destination**
+ - **db_home**
+ - **db_location**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **destination**
+ - **destinations_set**
+ - **exits**
+ - **has_player**
+ - **hide_from_objects_set**
+ - **home**
+ - **homes_set**
+ - **is_superuser**
+ - **key**
+ - **location**
+ - **locations_set**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **player**
+ - **receiver_object_set**
+ - **scriptdb_set**
+ - **sender_object_set**
+ - **sessions**
+ - **typeclass_path**
 
 
 #### Handler: `DefaultExit.cmdset`
@@ -1686,6 +1762,41 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **cmdset_storage**
+ - **contents**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_destination**
+ - **db_home**
+ - **db_location**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **destination**
+ - **destinations_set**
+ - **exits**
+ - **has_player**
+ - **hide_from_objects_set**
+ - **home**
+ - **homes_set**
+ - **is_superuser**
+ - **key**
+ - **location**
+ - **locations_set**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **player**
+ - **receiver_object_set**
+ - **scriptdb_set**
+ - **sender_object_set**
+ - **sessions**
+ - **typeclass_path**
+
+
 #### Handler: `DefaultObject.cmdset`
 #### Handler: `DefaultObject.nicks`
 #### Handler: `DefaultObject.scripts`
@@ -2413,6 +2524,41 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **cmdset_storage**
+ - **contents**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_destination**
+ - **db_home**
+ - **db_location**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **destination**
+ - **destinations_set**
+ - **exits**
+ - **has_player**
+ - **hide_from_objects_set**
+ - **home**
+ - **homes_set**
+ - **is_superuser**
+ - **key**
+ - **location**
+ - **locations_set**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **player**
+ - **receiver_object_set**
+ - **scriptdb_set**
+ - **sender_object_set**
+ - **sessions**
+ - **typeclass_path**
+
+
 #### Handler: `DefaultRoom.cmdset`
 #### Handler: `DefaultRoom.nicks`
 #### Handler: `DefaultRoom.scripts`
@@ -3128,6 +3274,8 @@ search_player(self, searchdata, quiet=False)
 ```python
 __init__(self, obj=None)
 ```
+
+
 
 
 

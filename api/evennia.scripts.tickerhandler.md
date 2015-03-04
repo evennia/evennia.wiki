@@ -54,6 +54,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **TICKER_HANDLER**
+
+-------------------
+
 **Module functions**
 
 
@@ -98,6 +104,8 @@ __init__(self, interval=None)
 
 
  > Set up the ticker
+
+
 
 
 
@@ -167,6 +175,8 @@ __init__(self, save_name="ticker_storage")
 
 
  > Initialize handler
+
+
 
 
 
@@ -289,6 +299,8 @@ __init__(self)
 
 
  > Initialize the pool
+
+
 
 
 

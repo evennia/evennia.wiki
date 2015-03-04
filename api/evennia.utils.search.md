@@ -28,6 +28,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [search_channel_attribute](evennia.utils.search#search_channel_attribute)

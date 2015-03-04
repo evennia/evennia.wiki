@@ -39,6 +39,16 @@
 
 -------------------
 
+**Module global variables**
+
+- **CMD_NOINPUT**
+- **CMD_MULTIMATCH**
+- **CMD_LOGINSTART**
+- **CMD_NOMATCH**
+- **CMD_CHANNEL**
+
+-------------------
+
 **Module functions**
 
 - [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
@@ -125,6 +135,10 @@ get_and_merge_cmdsets(*args, **kwargs)
 
 
 
+ - **args**
+ - **message**
+
+
 
 
 
@@ -149,6 +163,10 @@ __init__(self, syscmd, sysarg=None)
 
 
 
+ - **args**
+ - **message**
+
+
 
 
 
@@ -161,6 +179,10 @@ __init__(self, syscmd, sysarg=None)
  > No cmdsets found. Critical error.
 
 
+
+
+ - **args**
+ - **message**
 
 
 

@@ -14,6 +14,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **MODELS_MODULE_NAME**
+
+-------------------
+
 **Module functions**
 
 - [patched_new](evennia.typeclasses.django_new_patch#patched_new)

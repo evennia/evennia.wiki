@@ -20,6 +20,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -70,6 +76,8 @@ __init__(self, obj=None)
 #### Args:
  - **obj** (Object):   The object on which the
   handler is defined
+
+
 
 
 
@@ -193,6 +201,37 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_destination**
+ - **db_home**
+ - **db_location**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **destination**
+ - **destinations_set**
+ - **hide_from_objects_set**
+ - **home**
+ - **homes_set**
+ - **key**
+ - **location**
+ - **locations_set**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **pk**
+ - **player**
+ - **receiver_object_set**
+ - **scriptdb_set**
+ - **sender_object_set**
+ - **sessid**
+ - **typeclass_path**
 
 
 #### Handler: `ObjectDB.contents_cache`

@@ -171,6 +171,19 @@
 
 -------------------
 
+**Module global variables**
+
+- **RE_CLEANBLOCK**
+- **CODE_INFO_HEADER**
+- **RE_CMD_SPLIT**
+- **ENCODINGS**
+- **RE_INSERT**
+- **BATCHCODE**
+- **BATCHCMD**
+- **RE_CODE_SPLIT**
+
+-------------------
+
 **Module functions**
 
 - [read_batchfile](evennia.utils.batchprocessors#read_batchfile)
@@ -241,6 +254,8 @@ tb_iter(tb=None)
 
 
 
+
+
 ### BatchCodeProcessor.code_exec
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L371)]
 
@@ -281,6 +296,8 @@ parse_file(self, pythonpath, debug=False)
 
 
  > This class implements a batch-command processor.
+
+
 
 
 

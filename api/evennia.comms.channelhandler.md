@@ -29,6 +29,13 @@
 
 -------------------
 
+**Module global variables**
+
+- **CHANNELHANDLER**
+- **CHANNEL_HANDLER**
+
+-------------------
+
 **Module functions**
 
 
@@ -81,6 +88,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### ChannelCommand.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L57)]
 
@@ -127,6 +136,8 @@ __init__(self)
 
 
  > Initializes the channel handler's internal state.
+
+
 
 
 

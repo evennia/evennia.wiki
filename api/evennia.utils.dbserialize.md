@@ -24,6 +24,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **PICKLE_PROTOCOL**
+
+-------------------
+
 **Module functions**
 
 - [dbserialize](evennia.utils.dbserialize#dbserialize)

@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -46,6 +52,10 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **declared_fieldsets**
+ - **media**
+
+
 
 
 
@@ -60,6 +70,11 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **changed_data**
+ - **errors**
+ - **media**
+
+
 
 
 
@@ -72,6 +87,11 @@ _(classes found in this module are **bold**)_
 
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 
@@ -118,6 +138,11 @@ save_model(self, request, obj, form, change=None)
 
 
 
+ - **changed_data**
+ - **errors**
+ - **media**
+
+
 
 
 
@@ -130,6 +155,10 @@ save_model(self, request, obj, form, change=None)
 
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 

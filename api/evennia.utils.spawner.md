@@ -74,6 +74,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [spawn](evennia.utils.spawner#spawn)

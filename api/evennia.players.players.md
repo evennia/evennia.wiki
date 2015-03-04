@@ -16,6 +16,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -74,6 +80,37 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **character**
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **puppet**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **sessions**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
 
 
 #### Handler: `DefaultGuest.cmdset`
@@ -620,6 +657,37 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **character**
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **puppet**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **sessions**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
 
 
 #### Handler: `DefaultPlayer.cmdset`

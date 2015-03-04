@@ -17,6 +17,24 @@
 
 -------------------
 
+**Module global variables**
+
+- **CMD_LOGINSTART**
+- **SSHUTD**
+- **PSYNC**
+- **SDISCONNALL**
+- **PCONNSYNC**
+- **SSYNC**
+- **PDISCONN**
+- **SESSIONS**
+- **SCONN**
+- **SDISCONN**
+- **SLOGIN**
+- **PCONN**
+- **SESSION_HANDLER**
+
+-------------------
+
 **Module functions**
 
 - [delayed_import](evennia.server.sessionhandler#delayed_import)
@@ -69,6 +87,8 @@ __init__(self)
 
 
  > Init the handler.
+
+
 
 
 
@@ -398,6 +418,8 @@ __init__(self)
 
 
  > Init the handler.
+
+
 
 
 

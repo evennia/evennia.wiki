@@ -13,6 +13,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -46,6 +52,11 @@ _(classes found in this module are **bold**)_
   value - value stored in key. This is a pickled storage.
 
 
+
+
+ - **key**
+ - **pk**
+ - **value**
 
 
 

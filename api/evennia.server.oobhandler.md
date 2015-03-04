@@ -17,6 +17,13 @@
 
 -------------------
 
+**Module global variables**
+
+- **modname**
+- **OOB_HANDLER**
+
+-------------------
+
 **Module functions**
 
 
@@ -61,6 +68,8 @@ _(classes found in this module are **bold**)_
 
 
 
+
+
 -------------------
 
 ## OOBFieldMonitor
@@ -85,6 +94,8 @@ __init__(self, obj=None)
 
 #### Args:
  - **obj** (Object):  object handler is defined on.
+
+
 
 
 
@@ -142,6 +153,8 @@ remove(self, sessid, oobfuncname=None)
 ```python
 __init__(self, *args, **kwargs)
 ```
+
+
 
 
 

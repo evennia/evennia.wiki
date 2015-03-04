@@ -11,6 +11,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -52,6 +58,8 @@ __init__(self, obj=None)
  > We retrieve all scripts attached to this object and check
  > if they are all peristent. If they are not, they are just
  > cruft left over from a server shutdown.
+
+
 
 
 

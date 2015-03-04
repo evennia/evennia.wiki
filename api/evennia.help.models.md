@@ -15,6 +15,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -58,6 +64,15 @@ _(classes found in this module are **bold**)_
   access
 
 
+
+
+ - **db_tags**
+ - **entrytext**
+ - **help_category**
+ - **key**
+ - **lock_storage**
+ - **pk**
+ - **staff_only**
 
 
 #### Handler: `HelpEntry.locks`

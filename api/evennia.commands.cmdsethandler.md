@@ -70,6 +70,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
@@ -141,6 +147,8 @@ __init__(self, obj, init_true=True)
 
  > obj - this is a reference to the game object this handler
   belongs to.
+
+
 
 
 

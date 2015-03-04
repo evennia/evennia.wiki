@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -45,6 +51,11 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
+
+
 
 ### AttributeAdmin.get_readonly_fields
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L62)]
@@ -67,6 +78,10 @@ get_readonly_fields(self, request, obj=None)
  > Inline creation of player attributes
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 
@@ -113,6 +128,11 @@ value(self, instance=None)
 
 
 
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
+
+
 
 
 
@@ -125,6 +145,10 @@ value(self, instance=None)
 
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 

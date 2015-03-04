@@ -9,6 +9,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -62,6 +68,37 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **character**
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **puppet**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **sessions**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
 
 
 
@@ -143,6 +180,8 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
+
+
 ### BotCmdSet.at_cmdset_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L84)]
 
@@ -178,6 +217,31 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_obj**
+ - **db_player**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **desc**
+ - **interval**
+ - **is_active**
+ - **key**
+ - **lock_storage**
+ - **name**
+ - **ndb**
+ - **obj**
+ - **object**
+ - **persistent**
+ - **pk**
+ - **player**
+ - **repeats**
+ - **start_delay**
+ - **typeclass_path**
 
 
 
@@ -265,6 +329,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdBotListen.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L77)]
 
@@ -298,6 +364,37 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **character**
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **puppet**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **sessions**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
 
 
 
@@ -383,6 +480,37 @@ __init__(self, *args, **kwargs)
 
 
 
+ - **character**
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **puppet**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **sessions**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
+
+
 
 ### IRCBot.at_server_shutdown
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)]
@@ -466,6 +594,37 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
+
+
+ - **character**
+ - **characters**
+ - **cmdset_storage**
+ - **date_created**
+ - **db**
+ - **db_attributes**
+ - **db_tags**
+ - **dbid**
+ - **dbref**
+ - **groups**
+ - **hide_from_players_set**
+ - **is_bot**
+ - **is_connected**
+ - **key**
+ - **lock_storage**
+ - **logentry_set**
+ - **name**
+ - **ndb**
+ - **objectdb_set**
+ - **pk**
+ - **puppet**
+ - **receiver_player_set**
+ - **scriptdb_set**
+ - **sender_player_set**
+ - **sessions**
+ - **subscription_set**
+ - **typeclass_path**
+ - **uid**
+ - **user_permissions**
 
 
 

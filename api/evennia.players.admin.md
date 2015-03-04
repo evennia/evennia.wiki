@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -54,6 +60,10 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **declared_fieldsets**
+ - **media**
+
+
 
 
 
@@ -66,6 +76,11 @@ _(classes found in this module are **bold**)_
  > This is the main creation screen for Users/players
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 
@@ -92,6 +107,11 @@ save_model(self, request, obj, form, change=None)
 
 
 
+ - **changed_data**
+ - **errors**
+ - **media**
+
+
 
 ### PlayerDBChangeForm.clean_username
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L35)]
@@ -114,6 +134,11 @@ clean_username(self)
 
 
 
+
+
+ - **changed_data**
+ - **errors**
+ - **media**
 
 
 
@@ -140,6 +165,11 @@ clean_username(self)
 
 
 
+ - **changed_data**
+ - **errors**
+ - **media**
+
+
 
 
 
@@ -154,6 +184,10 @@ clean_username(self)
 
 
 
+ - **declared_fieldsets**
+ - **media**
+
+
 
 
 
@@ -166,6 +200,10 @@ clean_username(self)
 
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 

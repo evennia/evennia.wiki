@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [dbref](evennia.comms.managers#dbref)
@@ -101,6 +107,9 @@ to_object(inp, objtype="player")
 
 
 
+ - **db**
+
+
 
 ### ChannelDBManager.channel_search
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -157,6 +166,9 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
+
+
+ - **db**
 
 
 
@@ -217,6 +229,10 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
+ - **args**
+ - **message**
+
+
 
 
 
@@ -246,6 +262,9 @@ text_search
 message_search (equivalent to evennia.search_messages)
 
 
+
+
+ - **db**
 
 
 

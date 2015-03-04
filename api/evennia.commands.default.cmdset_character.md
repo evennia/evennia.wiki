@@ -11,6 +11,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -50,6 +56,8 @@ __init__(self, cmdsetobj=None, key=None)
  > cmdsetobj - this is the database object to which this particular
   instance of cmdset is related. It is often a character but
   may also be a regular object.
+
+
 
 
 

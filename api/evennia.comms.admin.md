@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 
@@ -44,6 +50,11 @@ _(classes found in this module are **bold**)_
 
 
 
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
+
+
 
 ### ChannelAdmin.subscriptions
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
@@ -68,6 +79,10 @@ subscriptions(self, obj=None)
 
 
 
+ - **declared_fieldsets**
+ - **media**
+
+
 
 
 
@@ -82,6 +97,10 @@ subscriptions(self, obj=None)
 
 
 
+ - **declared_fieldsets**
+ - **media**
+
+
 
 
 
@@ -94,6 +113,11 @@ subscriptions(self, obj=None)
 
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 

@@ -10,6 +10,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **DEFAULT_PROTOCOL**
+
+-------------------
+
 **Module functions**
 
 - [dbsafe_decode](evennia.utils.picklefield#dbsafe_decode)
@@ -95,6 +101,8 @@ __init__(self, *args, **kwargs)
 
 
 
+
+
 ### PickledFormField.clean
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L160)]
 
@@ -129,6 +137,8 @@ clean(self, value=None)
 
 
 
+
+
 -------------------
 
 ## PickledObjectField
@@ -154,6 +164,12 @@ __init__(self, *args, **kwargs)
 
 
 
+
+
+ - **choices**
+ - **description**
+ - **flatchoices**
+ - **unique**
 
 
 
@@ -267,6 +283,10 @@ value_to_string(self, obj=None)
 
 
 
+
+
+ - **is_hidden**
+ - **media**
 
 
 

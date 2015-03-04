@@ -12,6 +12,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **SEP**
+
+-------------------
+
 **Module functions**
 
 - [format_help_entry](evennia.commands.default.help#format_help_entry)
@@ -92,6 +98,8 @@ __init__(self, **kwargs)
 
 
 
+
+
 ### CmdHelp.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
 
@@ -155,6 +163,8 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
+
+
 
 
 

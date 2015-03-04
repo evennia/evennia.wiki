@@ -11,6 +11,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [at_multimatch_cmd](evennia.commands.cmdparser#at_multimatch_cmd)

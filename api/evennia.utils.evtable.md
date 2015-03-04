@@ -105,6 +105,12 @@
 
 -------------------
 
+**Module global variables**
+
+
+
+-------------------
+
 **Module functions**
 
 - [fill](evennia.utils.evtable#fill)
@@ -180,6 +186,8 @@ wrap(text, width=70, **kwargs)
 
 ## ANSITextWrapper
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L123)]
+
+
 
 
 
@@ -269,6 +277,8 @@ __init__(self, data=None, **kwargs)
   cell is strictly enforced and
   extra text will be cropped rather
   than the cell growing vertically.
+
+
 
 
 
@@ -380,6 +390,8 @@ __init__(self, *args, **kwargs)
  > Keywords:
   All EvCell keywords are available, these settings
   will be persistently applied to every Cell in the column.
+
+
 
 
 
@@ -505,6 +517,8 @@ __init__(self, *args, **kwargs)
 
   See Cell class for further kwargs. These will be passed
   to each cell in the table.
+
+
 
 
 

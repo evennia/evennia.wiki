@@ -8,6 +8,12 @@
 
 -------------------
 
+**Module global variables**
+
+- **VALIDATE_ITERATION**
+
+-------------------
+
 **Module functions**
 
 
@@ -58,6 +64,9 @@ _(classes found in this module are **bold**)_
  > copy_script
 
 
+
+
+ - **db**
 
 
 
@@ -180,6 +189,9 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
 
 
 
+
+
+ - **db**
 
 
 
