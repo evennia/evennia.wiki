@@ -16,7 +16,7 @@ There is [a lengthier introduction](Evennia-Introduction) to read. You might als
 - The [Builder Docs](Builder Docs) helps for starting to build a game world using Evennia.
 - The [Developer Central](Developer Central) describes how Evennia works and is used by coders.
 - The [Tutorials & Examples](Tutorials) contains help pages on a step-by-step or tutorial format. 
-- The [API](evennia) documents the entire Evennia library and is created from the latest source code.
+- The [API](evennia) documentation is created from the latest source code.
 
 [search]: https://www.google.com/cse/publicurl?cx=010440404980795145992:6ztkvqc46je
 [group]: https://groups.google.com/forum/#%21forum/evennia
