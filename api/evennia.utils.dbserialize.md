@@ -1,5 +1,5 @@
 
-([evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L0))([up one level](evennia.utils))
+([evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L0)) (**[^up](evennia.utils)**)
 
 -------------------
 

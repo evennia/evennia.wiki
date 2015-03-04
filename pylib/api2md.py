@@ -63,7 +63,7 @@ _CLASS = \
 
 _MODULE = \
 """
-({path})({up})
+({path}) ({up})
 
 -------------------
 
@@ -79,7 +79,7 @@ _MODULE = \
 
 _PACKAGE = \
 """
-({path})({up})
+({path}) ({up})
 
 {doc}
 
@@ -129,7 +129,7 @@ def parentlink(modname):
         parent = "(at top)"
     else:
         parent, rest = modname.rsplit(".", 1)
-        parent = "[up one level](%s)" % mdfilename(parent)
+        parent = "**[^up](%s)**" % mdfilename(parent)
     return parent
 
 def mdfilename(module):

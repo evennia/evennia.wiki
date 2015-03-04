@@ -1,5 +1,5 @@
 
-([evennia/server/evennia_launcher.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L0))([up one level](evennia.server))
+([evennia/server/evennia_launcher.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L0)) (**[^up](evennia.server)**)
 
 -------------------
 

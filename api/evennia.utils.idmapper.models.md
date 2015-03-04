@@ -1,5 +1,5 @@
 
-([evennia/utils/idmapper/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L0))([up one level](evennia.utils.idmapper))
+([evennia/utils/idmapper/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L0)) (**[^up](evennia.utils.idmapper)**)
 
 -------------------
 

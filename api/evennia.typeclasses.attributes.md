@@ -1,5 +1,5 @@
 
-([evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0))([up one level](evennia.typeclasses))
+([evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0)) (**[^up](evennia.typeclasses)**)
 
 -------------------
 

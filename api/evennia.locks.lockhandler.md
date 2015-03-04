@@ -1,5 +1,5 @@
 
-([evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0))([up one level](evennia.locks))
+([evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0)) (**[^up](evennia.locks)**)
 
 -------------------
 

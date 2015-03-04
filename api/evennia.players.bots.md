@@ -1,5 +1,5 @@
 
-([evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0))([up one level](evennia.players))
+([evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0)) (**[^up](evennia.players)**)
 
 -------------------
 
