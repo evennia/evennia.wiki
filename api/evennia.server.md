@@ -1,7 +1,10 @@
 
 ([evennia/server/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/__init__.py#L0))
 
-x.__init__(...) initializes x; see help(type(x)) for signature
+This sub-package holds the Server and Portal programs - the "core" of
+Evennia. It also contains the SessionHandler that manages all
+connected users as well as defines all the connection protocols used
+to connect to the game.
 
  - [admin](evennia.server.admin)
  - [evennia_launcher](evennia.server.evennia_launcher)

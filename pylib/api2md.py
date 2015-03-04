@@ -363,7 +363,7 @@ def package2md(package, dirname, depth=1):
     pname = package.__name__
     path = getsourcepath(package)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = doc2md(package.__init__)
+    doc = doc2md(package)
     tree = []
     for name, mod in inspect.getmembers(package, inspect.ismodule):
         if not "evennia" in mod.__name__:
