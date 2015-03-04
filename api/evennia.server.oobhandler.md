@@ -22,7 +22,7 @@ Source: [evennia/server/oobhandler.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - dict (_builtin_)
   - defaultdict

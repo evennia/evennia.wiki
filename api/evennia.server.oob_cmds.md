@@ -75,7 +75,7 @@ Source: [evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 
 

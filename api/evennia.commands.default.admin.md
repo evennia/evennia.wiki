@@ -13,7 +13,7 @@ Source: [evennia/commands/default/admin.py#L0](https://github.com/evennia/evenni
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)

@@ -178,7 +178,7 @@ Source: [evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_

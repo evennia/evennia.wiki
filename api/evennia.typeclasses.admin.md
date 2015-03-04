@@ -13,7 +13,7 @@ Source: [evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - BaseModelAdmin
   - ModelAdmin

@@ -112,7 +112,7 @@ Source: [evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/ma
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - basestring (_builtin_)
   - unicode (_builtin_)

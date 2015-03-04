@@ -13,7 +13,7 @@ Source: [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - Node
   - Q

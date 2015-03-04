@@ -13,7 +13,7 @@ Source: [evennia/comms/admin.py#L0](https://github.com/evennia/evennia/blob/mast
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - ModelAdmin
   - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_

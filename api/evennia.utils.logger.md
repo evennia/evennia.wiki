@@ -33,7 +33,7 @@ Source: [evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/mas
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - date
   - datetime

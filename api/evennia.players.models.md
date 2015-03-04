@@ -26,7 +26,7 @@ Source: [evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - AbstractBaseUser
   - AbstractUser

@@ -20,7 +20,7 @@ Source: [evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/mast
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - [LockHandler](evennia.locks.lockhandler#lockhandler)

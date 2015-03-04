@@ -15,7 +15,7 @@ Source: [evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - Manager
   - _**[MsgManager](evennia.comms.managers#msgmanager)**_

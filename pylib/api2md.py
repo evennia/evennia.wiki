@@ -66,7 +66,7 @@ Source: {path} | {up}
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 {clstree}
 

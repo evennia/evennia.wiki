@@ -17,7 +17,7 @@ Source: [evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_

@@ -18,7 +18,7 @@ Source: [evennia/commands/default/help.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - dict (_builtin_)
   - defaultdict

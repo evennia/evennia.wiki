@@ -22,7 +22,7 @@ Source: [evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_

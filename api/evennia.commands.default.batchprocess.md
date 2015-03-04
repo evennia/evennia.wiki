@@ -34,7 +34,7 @@ Source: [evennia/commands/default/batchprocess.py#L0](https://github.com/evennia
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)

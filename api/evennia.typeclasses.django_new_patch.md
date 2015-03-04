@@ -19,7 +19,7 @@ Source: [evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - Options

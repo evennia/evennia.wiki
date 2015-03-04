@@ -13,7 +13,7 @@ Source: [evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - Manager
   - _**[ServerConfigManager](evennia.server.manager#serverconfigmanager)**_

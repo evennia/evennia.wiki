@@ -19,7 +19,7 @@ Source: [evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/bl
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 
 

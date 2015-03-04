@@ -79,7 +79,7 @@ Source: [evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/ma
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)

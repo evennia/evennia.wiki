@@ -75,7 +75,7 @@ Source: [evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evenni
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)

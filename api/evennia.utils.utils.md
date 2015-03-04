@@ -59,7 +59,7 @@ Source: [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/mast
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - dict (_builtin_)
   - defaultdict

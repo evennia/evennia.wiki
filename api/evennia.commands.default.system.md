@@ -13,7 +13,7 @@ Source: [evennia/commands/default/system.py#L0](https://github.com/evennia/evenn
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - [EvTable](evennia.utils.evtable#evtable)

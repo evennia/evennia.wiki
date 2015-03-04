@@ -13,7 +13,7 @@ Source: [evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evenni
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - BaseManagerFromQuerySet
   - Manager

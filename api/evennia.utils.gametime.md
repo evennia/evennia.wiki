@@ -23,7 +23,7 @@ Source: [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - [ScriptBase](evennia.scripts.scripts#scriptbase)
   - [DefaultScript](evennia.scripts.scripts#defaultscript)

@@ -59,7 +59,7 @@ Source: [evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_

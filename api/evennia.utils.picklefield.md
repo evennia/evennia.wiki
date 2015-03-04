@@ -17,7 +17,7 @@ Source: [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - object (_builtin_)
   - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_

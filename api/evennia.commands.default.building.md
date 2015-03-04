@@ -15,7 +15,7 @@ Source: [evennia/commands/default/building.py#L0](https://github.com/evennia/eve
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - Node
   - Q

@@ -13,7 +13,7 @@ Source: [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/ma
 
 -------------------
 
-**Module classes**
+ **Module classes**
 
 - ModelAdmin
   - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
