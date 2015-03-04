@@ -1,8 +1,7 @@
----------------
 
-[evennia/comms/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L0) **[^up](evennia.comms)**
-
----------------
+----------------
+|[evennia/comms/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L0) | **[^up](evennia.comms)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -21,11 +20,13 @@
 
 > 
 
- -------------------
+-------------------
 
 ## ChannelAdmin
 
-[evennia/comms/admin.py#L32](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)
+--------
+|[evennia/comms/admin.py#L32](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)|
+--------
 
 > 
 
@@ -38,18 +39,21 @@
 ```python
 subscriptions(self, obj=None)
 ```
-
-[evennia/comms/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)
+--------
+|[evennia/comms/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)|
+--------
 
 > Helper method to get subs from a channel
 
 
 
- -------------------
+-------------------
 
 ## ChannelAttributeInline
 
-[evennia/comms/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)
+--------
+|[evennia/comms/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)|
+--------
 
 > 
 
@@ -59,11 +63,13 @@ subscriptions(self, obj=None)
 
 
 
- -------------------
+-------------------
 
 ## ChannelTagInline
 
-[evennia/comms/admin.py#L15](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)
+--------
+|[evennia/comms/admin.py#L15](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)|
+--------
 
 > 
 
@@ -73,11 +79,13 @@ subscriptions(self, obj=None)
 
 
 
- -------------------
+-------------------
 
 ## MsgAdmin
 
-[evennia/comms/admin.py#L19](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)
+--------
+|[evennia/comms/admin.py#L19](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)|
+--------
 
 > 
 

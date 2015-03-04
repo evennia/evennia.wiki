@@ -1,8 +1,7 @@
----------------
 
-[evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) **[^up](evennia.commands)**
-
----------------
+----------------
+|[evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) | **[^up](evennia.commands)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -19,11 +18,13 @@
 > 
 > All commands in Evennia inherit from the 'Command' class in this module.
 
- -------------------
+-------------------
 
 ## Command
 
-[evennia/commands/command.py#L90](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90)
+--------
+|[evennia/commands/command.py#L90](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90)|
+--------
 
 > Base command
 > 
@@ -67,8 +68,9 @@
 ```python
 __init__(self, **kwargs)
 ```
-
-[evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+--------
+|[evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)|
+--------
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -84,8 +86,9 @@ __init__(self, **kwargs)
 ```python
 access(self, srcobj, access_type="cmd", default=False)
 ```
-
-[evennia/commands/command.py#L213](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)
+--------
+|[evennia/commands/command.py#L213](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)|
+--------
 
 > This hook is called by the cmdhandler to determine if srcobj
 > is allowed to execute this command. It should return a boolean
@@ -97,8 +100,9 @@ access(self, srcobj, access_type="cmd", default=False)
 ```python
 at_post_cmd(self)
 ```
-
-[evennia/commands/command.py#L272](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272)
+--------
+|[evennia/commands/command.py#L272](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272)|
+--------
 
 > This hook is called after the command has finished executing
 > (after self.func()).
@@ -108,8 +112,9 @@ at_post_cmd(self)
 ```python
 at_pre_cmd(self)
 ```
-
-[evennia/commands/command.py#L264](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264)
+--------
+|[evennia/commands/command.py#L264](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264)|
+--------
 
 > This hook is called before self.parse() on all commands.
 > If this hook returns anything but False/None, the command
@@ -120,8 +125,9 @@ at_pre_cmd(self)
 ```python
 func(self)
 ```
-
-[evennia/commands/command.py#L291](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291)
+--------
+|[evennia/commands/command.py#L291](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291)|
+--------
 
 > This is the actual executing part of the command.
 > It is called directly after self.parse(). See the docstring
@@ -133,8 +139,9 @@ func(self)
 ```python
 match(self, cmdname=None)
 ```
-
-[evennia/commands/command.py#L202](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)
+--------
+|[evennia/commands/command.py#L202](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)|
+--------
 
 > This is called by the system when searching the available commands,
 > in order to determine if this is the one we wanted. cmdname was
@@ -147,8 +154,9 @@ match(self, cmdname=None)
 ```python
 msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, **kwargs)
 ```
-
-[evennia/commands/command.py#L222](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)
+--------
+|[evennia/commands/command.py#L222](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)|
+--------
 
 > This is a shortcut instad of calling msg() directly on an object - it
 > will detect if caller is an Object or a Player and also appends
@@ -169,8 +177,9 @@ msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, *
 ```python
 parse(self)
 ```
-
-[evennia/commands/command.py#L279](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279)
+--------
+|[evennia/commands/command.py#L279](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279)|
+--------
 
 > Once the cmdhandler has identified this as the command we
 > want, this function is run. If many of your commands have
@@ -182,11 +191,13 @@ parse(self)
 
 
 
- -------------------
+-------------------
 
 ## CommandMeta
 
-[evennia/commands/command.py#L74](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)
+--------
+|[evennia/commands/command.py#L74](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)|
+--------
 
 > The metaclass cleans up all properties on the class
 
@@ -195,8 +206,9 @@ parse(self)
 ```python
 __init__(mcs=None, *args, **kwargs)
 ```
-
-[evennia/commands/command.py#L78](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)
+--------
+|[evennia/commands/command.py#L78](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)|
+--------
 
 > 
 

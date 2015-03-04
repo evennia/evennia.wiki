@@ -1,8 +1,7 @@
----------------
 
-[evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0) **[^up](evennia.typeclasses)**
-
----------------
+----------------
+|[evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0) | **[^up](evennia.typeclasses)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -22,11 +21,13 @@
 
 > 
 
- -------------------
+-------------------
 
 ## AttributeAdmin
 
-[evennia/typeclasses/admin.py#L51](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L51)
+--------
+|[evennia/typeclasses/admin.py#L51](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L51)|
+--------
 
 > Defines how to display the attributes
 
@@ -39,18 +40,21 @@
 ```python
 get_readonly_fields(self, request, obj=None)
 ```
-
-[evennia/typeclasses/admin.py#L62](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L62)
+--------
+|[evennia/typeclasses/admin.py#L62](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L62)|
+--------
 
 > 
 
 
 
- -------------------
+-------------------
 
 ## AttributeInline
 
-[evennia/typeclasses/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L18)
+--------
+|[evennia/typeclasses/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L18)|
+--------
 
 > Inline creation of player attributes
 
@@ -63,8 +67,9 @@ get_readonly_fields(self, request, obj=None)
 ```python
 key(self, instance=None)
 ```
-
-[evennia/typeclasses/admin.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)
+--------
+|[evennia/typeclasses/admin.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)|
+--------
 
 > 
 
@@ -73,8 +78,9 @@ key(self, instance=None)
 ```python
 strvalue(self, instance=None)
 ```
-
-[evennia/typeclasses/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)
+--------
+|[evennia/typeclasses/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)|
+--------
 
 > 
 
@@ -83,18 +89,21 @@ strvalue(self, instance=None)
 ```python
 value(self, instance=None)
 ```
-
-[evennia/typeclasses/admin.py#L40](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)
+--------
+|[evennia/typeclasses/admin.py#L40](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)|
+--------
 
 > 
 
 
 
- -------------------
+-------------------
 
 ## TagAdmin
 
-[evennia/typeclasses/admin.py#L7](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L7)
+--------
+|[evennia/typeclasses/admin.py#L7](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L7)|
+--------
 
 > 
 
@@ -104,11 +113,13 @@ value(self, instance=None)
 
 
 
- -------------------
+-------------------
 
 ## TagInline
 
-[evennia/typeclasses/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L11)
+--------
+|[evennia/typeclasses/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L11)|
+--------
 
 > 
 

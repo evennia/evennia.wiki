@@ -1,8 +1,7 @@
----------------
 
-[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) **[^up](evennia.commands)**
-
----------------
+----------------
+|[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -48,11 +47,13 @@
 > 12) We have a unique cmdobject, primed for use. Call all hooks:
 >   at_pre_cmd(), cmdobj.parse(), cmdobj.func() and finally at_post_cmd().
 
- -------------------
+-------------------
 
 ## ErrorReported
 
-[evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)
+--------
+|[evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)|
+--------
 
 > Re-raised when a subsructure already reported the error
 
@@ -62,11 +63,13 @@
 
 
 
- -------------------
+-------------------
 
 ## ExecSystemCommand
 
-[evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)
+--------
+|[evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)|
+--------
 
 > Run a system command
 
@@ -75,8 +78,9 @@
 ```python
 __init__(self, syscmd, sysarg=None)
 ```
-
-[evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)
+--------
+|[evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)|
+--------
 
 > 
 
@@ -86,11 +90,13 @@ __init__(self, syscmd, sysarg=None)
 
 
 
- -------------------
+-------------------
 
 ## NoCmdSets
 
-[evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)
+--------
+|[evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)|
+--------
 
 > No cmdsets found. Critical error.
 

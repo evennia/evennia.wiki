@@ -1,8 +1,7 @@
----------------
 
-[evennia/typeclasses/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L0) **[^up](evennia.typeclasses)**
-
----------------
+----------------
+|[evennia/typeclasses/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L0) | **[^up](evennia.typeclasses)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -52,11 +51,13 @@
 > This module also contains the Managers for the respective models; inherit from
 > these to create custom managers.
 
- -------------------
+-------------------
 
 ## TypeclassBase
 
-[evennia/typeclasses/models.py#L79](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)
+--------
+|[evennia/typeclasses/models.py#L79](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)|
+--------
 
 > Metaclass which should be set for the root of model proxies
 > that don't define any new fields, like Object, Script etc. This
@@ -68,11 +69,13 @@
 
 
 
- -------------------
+-------------------
 
 ## TypedObject
 
-[evennia/typeclasses/models.py#L120](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120)
+--------
+|[evennia/typeclasses/models.py#L120](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120)|
+--------
 
 > Abstract Django model.
 > 
@@ -95,8 +98,9 @@
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -117,8 +121,9 @@ __init__(self, *args, **kwargs)
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L392](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)
+--------
+|[evennia/typeclasses/models.py#L392](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)|
+--------
 
 > Determines if another object has permission to access.
 > accessing_obj - object trying to access this one
@@ -132,8 +137,9 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 ```python
 check_permstring(self, permstring=None)
 ```
-
-[evennia/typeclasses/models.py#L403](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403)
+--------
+|[evennia/typeclasses/models.py#L403](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403)|
+--------
 
 > This explicitly checks if we hold particular permission without
 > involving any locks. It does -not- trigger the at_access hook.
@@ -143,8 +149,9 @@ check_permstring(self, permstring=None)
 ```python
 delete(self)
 ```
-
-[evennia/typeclasses/models.py#L437](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)
+--------
+|[evennia/typeclasses/models.py#L437](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)|
+--------
 
 > Cleaning up handlers on the typeclass level
 
@@ -153,8 +160,9 @@ delete(self)
 ```python
 flush_from_cache(self)
 ```
-
-[evennia/typeclasses/models.py#L457](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457)
+--------
+|[evennia/typeclasses/models.py#L457](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457)|
+--------
 
 > Flush this object instance from cache, forcing an object reload.
 > Note that this will kill all temporary attributes on this object
@@ -165,8 +173,9 @@ flush_from_cache(self)
 ```python
 is_typeclass(self, typeclass, exact=True)
 ```
-
-[evennia/typeclasses/models.py#L294](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294)
+--------
+|[evennia/typeclasses/models.py#L294](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294)|
+--------
 
 > Returns true if this object has this type OR has a typeclass
 > which is an subclass of the given typeclass. This operates on
@@ -185,8 +194,9 @@ is_typeclass(self, typeclass, exact=True)
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, run_start_hooks=True, no_default=True)
 ```
-
-[evennia/typeclasses/models.py#L318](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318)
+--------
+|[evennia/typeclasses/models.py#L318](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318)|
+--------
 
 > This performs an in-situ swap of the typeclass. This means
 > that in-game, this object will suddenly be something else.

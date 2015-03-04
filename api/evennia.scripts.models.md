@@ -1,8 +1,7 @@
----------------
 
-[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) **[^up](evennia.scripts)**
-
----------------
+----------------
+|[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -40,11 +39,13 @@
 >   commands are available at a particular time
 > - give the player/object a time-limited bonus/effect
 
- -------------------
+-------------------
 
 ## ScriptDB
 
-[evennia/scripts/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)
+--------
+|[evennia/scripts/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)|
+--------
 
 > The Script database representation.
 > 
@@ -74,8 +75,9 @@
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the

@@ -1,8 +1,7 @@
----------------
 
-[evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0) **[^up](evennia.scripts)**
-
----------------
+----------------
+|[evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0) | **[^up](evennia.scripts)** |
+----------------
 
 (_**bold**_ classes are found in this module)
 
@@ -34,11 +33,13 @@
 > 
 > It also defines a few common scripts.
 
- -------------------
+-------------------
 
 ## CheckSessions
 
-[evennia/scripts/scripts.py#L545](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L545)
+--------
+|[evennia/scripts/scripts.py#L545](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L545)|
+--------
 
 > Check sessions regularly.
 
@@ -47,8 +48,9 @@
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -63,8 +65,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -75,8 +78,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -85,8 +89,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L554](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L554)
+--------
+|[evennia/scripts/scripts.py#L554](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L554)|
+--------
 
 > called every 60 seconds
 
@@ -95,8 +100,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L547](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L547)
+--------
+|[evennia/scripts/scripts.py#L547](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L547)|
+--------
 
 > Setup the script
 
@@ -105,8 +111,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -117,8 +124,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -128,8 +136,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -140,8 +149,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -151,8 +161,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -163,8 +174,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -175,8 +187,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -186,8 +199,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -196,8 +210,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -213,8 +228,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -226,8 +242,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -240,18 +257,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## DefaultScript
 
-[evennia/scripts/scripts.py#L349](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L349)
+--------
+|[evennia/scripts/scripts.py#L349](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L349)|
+--------
 
 > This is the base TypeClass for all Scripts. Scripts describe events,
 > timers and states in game, they can have a time component or describe
@@ -337,8 +357,9 @@ unpause(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -353,8 +374,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -365,8 +387,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -375,8 +398,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L497](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L497)
+--------
+|[evennia/scripts/scripts.py#L497](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L497)|
+--------
 
 > Called repeatedly if this Script is set to repeat
 > regularly.
@@ -386,8 +410,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L475](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L475)
+--------
+|[evennia/scripts/scripts.py#L475](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L475)|
+--------
 
 > Only called once, by the create function.
 
@@ -396,8 +421,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -408,8 +434,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -419,8 +446,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -431,8 +459,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -442,8 +471,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -454,8 +484,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -466,8 +497,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -477,8 +509,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -487,8 +520,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -504,8 +538,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -517,8 +552,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -531,18 +567,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## DoNothing
 
-[evennia/scripts/scripts.py#L529](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L529)
+--------
+|[evennia/scripts/scripts.py#L529](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L529)|
+--------
 
 > An script that does nothing. Used as default fallback.
 
@@ -551,8 +590,9 @@ unpause(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -567,8 +607,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -579,8 +620,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -589,8 +631,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L497](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L497)
+--------
+|[evennia/scripts/scripts.py#L497](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L497)|
+--------
 
 > Called repeatedly if this Script is set to repeat
 > regularly.
@@ -600,8 +643,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L531](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L531)
+--------
+|[evennia/scripts/scripts.py#L531](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L531)|
+--------
 
 > Setup the script
 
@@ -610,8 +654,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -622,8 +667,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -633,8 +679,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -645,8 +692,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -656,8 +704,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -668,8 +717,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -680,8 +730,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -691,8 +742,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -701,8 +753,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -718,8 +771,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -731,8 +785,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -745,18 +800,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## ExtendedLoopingCall
 
-[evennia/scripts/scripts.py#L24](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L24)
+--------
+|[evennia/scripts/scripts.py#L24](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L24)|
+--------
 
 > LoopingCall that can start at a delay different
 > than self.interval.
@@ -770,8 +828,9 @@ unpause(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L90](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L90)
+--------
+|[evennia/scripts/scripts.py#L90](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L90)|
+--------
 
 > Force-fire the callback
 
@@ -780,8 +839,9 @@ force_repeat(self)
 ```python
 next_call_time(self)
 ```
-
-[evennia/scripts/scripts.py#L99](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L99)
+--------
+|[evennia/scripts/scripts.py#L99](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L99)|
+--------
 
 > Return the time in seconds until the next call. This takes
 > start_delay into account.
@@ -791,8 +851,9 @@ next_call_time(self)
 ```python
 start(self, interval, now=True, start_delay=None, count_start=0)
 ```
-
-[evennia/scripts/scripts.py#L32](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L32)
+--------
+|[evennia/scripts/scripts.py#L32](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L32)|
+--------
 
 > Start running function every interval seconds.
 > 
@@ -811,11 +872,13 @@ start(self, interval, now=True, start_delay=None, count_start=0)
 
 
 
- -------------------
+-------------------
 
 ## ScriptBase
 
-[evennia/scripts/scripts.py#L112](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L112)
+--------
+|[evennia/scripts/scripts.py#L112](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L112)|
+--------
 
 > Base class for scripts. Don't inherit from this, inherit
 > from the class 'Script'  instead.
@@ -825,8 +888,9 @@ start(self, interval, now=True, start_delay=None, count_start=0)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -841,8 +905,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -851,8 +916,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L337](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L337)
+--------
+|[evennia/scripts/scripts.py#L337](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L337)|
+--------
 
 > placeholder
 
@@ -861,8 +927,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L321](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L321)
+--------
+|[evennia/scripts/scripts.py#L321](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L321)|
+--------
 
 > placeholder
 
@@ -871,8 +938,9 @@ at_script_creation(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L329](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L329)
+--------
+|[evennia/scripts/scripts.py#L329](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L329)|
+--------
 
 > placeholder.
 
@@ -881,8 +949,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L333](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L333)
+--------
+|[evennia/scripts/scripts.py#L333](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L333)|
+--------
 
 > placeholder
 
@@ -891,8 +960,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -903,8 +973,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L325](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L325)
+--------
+|[evennia/scripts/scripts.py#L325](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L325)|
+--------
 
 > placeholder
 
@@ -913,8 +984,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -924,8 +996,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -934,8 +1007,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -951,8 +1025,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -964,8 +1039,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -978,18 +1054,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## Store
 
-[evennia/scripts/scripts.py#L537](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L537)
+--------
+|[evennia/scripts/scripts.py#L537](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L537)|
+--------
 
 > Simple storage script
 
@@ -998,8 +1077,9 @@ unpause(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -1014,8 +1094,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -1026,8 +1107,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -1036,8 +1118,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L497](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L497)
+--------
+|[evennia/scripts/scripts.py#L497](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L497)|
+--------
 
 > Called repeatedly if this Script is set to repeat
 > regularly.
@@ -1047,8 +1130,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L539](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L539)
+--------
+|[evennia/scripts/scripts.py#L539](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L539)|
+--------
 
 > Setup the script
 
@@ -1057,8 +1141,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -1069,8 +1154,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -1080,8 +1166,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -1092,8 +1179,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -1103,8 +1191,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -1115,8 +1204,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -1127,8 +1217,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -1138,8 +1229,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -1148,8 +1240,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -1165,8 +1258,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -1178,8 +1272,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -1192,18 +1287,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## ValidateChannelHandler
 
-[evennia/scripts/scripts.py#L597](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L597)
+--------
+|[evennia/scripts/scripts.py#L597](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L597)|
+--------
 
 > Update the channelhandler to make sure it's in sync.
 
@@ -1212,8 +1310,9 @@ unpause(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -1228,8 +1327,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -1240,8 +1340,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -1250,8 +1351,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L606](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L606)
+--------
+|[evennia/scripts/scripts.py#L606](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L606)|
+--------
 
 > called every hour+
 
@@ -1260,8 +1362,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L599](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L599)
+--------
+|[evennia/scripts/scripts.py#L599](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L599)|
+--------
 
 > Setup the script
 
@@ -1270,8 +1373,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -1282,8 +1386,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -1293,8 +1398,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -1305,8 +1411,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -1316,8 +1423,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -1328,8 +1436,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -1340,8 +1449,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -1351,8 +1461,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -1361,8 +1472,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -1378,8 +1490,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -1391,8 +1504,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -1405,18 +1519,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## ValidateIdmapperCache
 
-[evennia/scripts/scripts.py#L565](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L565)
+--------
+|[evennia/scripts/scripts.py#L565](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L565)|
+--------
 
 > Check memory use of idmapper cache
 
@@ -1425,8 +1542,9 @@ unpause(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -1441,8 +1559,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -1453,8 +1572,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -1463,8 +1583,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L575](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L575)
+--------
+|[evennia/scripts/scripts.py#L575](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L575)|
+--------
 
 > Called every ~5 mins
 
@@ -1473,8 +1594,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L569](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L569)
+--------
+|[evennia/scripts/scripts.py#L569](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L569)|
+--------
 
 > 
 
@@ -1483,8 +1605,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -1495,8 +1618,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -1506,8 +1630,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -1518,8 +1643,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -1529,8 +1655,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -1541,8 +1668,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -1553,8 +1681,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -1564,8 +1693,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -1574,8 +1704,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -1591,8 +1722,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -1604,8 +1736,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -1618,18 +1751,21 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
 
 
- -------------------
+-------------------
 
 ## ValidateScripts
 
-[evennia/scripts/scripts.py#L582](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L582)
+--------
+|[evennia/scripts/scripts.py#L582](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L582)|
+--------
 
 > Check script validation regularly
 
@@ -1638,8 +1774,9 @@ unpause(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+--------
+|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
+--------
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -1654,8 +1791,9 @@ __init__(self, *args, **kwargs)
 ```python
 at_first_save(self)
 ```
-
-[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)
+--------
+|[evennia/scripts/scripts.py#L431](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L431)|
+--------
 
 > This is called after very first time this object is saved.
 > Generally, you don't need to overload this, but only the hooks
@@ -1666,8 +1804,9 @@ at_first_save(self)
 ```python
 at_init(self)
 ```
-
-[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)
+--------
+|[evennia/scripts/scripts.py#L341](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L341)|
+--------
 
 > called when typeclass re-caches. Usually not used for scripts.
 
@@ -1676,8 +1815,9 @@ at_init(self)
 ```python
 at_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L591](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L591)
+--------
+|[evennia/scripts/scripts.py#L591](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L591)|
+--------
 
 > called every hour
 
@@ -1686,8 +1826,9 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-
-[evennia/scripts/scripts.py#L584](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L584)
+--------
+|[evennia/scripts/scripts.py#L584](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L584)|
+--------
 
 > Setup the script
 
@@ -1696,8 +1837,9 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-
-[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)
+--------
+|[evennia/scripts/scripts.py#L511](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L511)|
+--------
 
 > This hook is called whenever the server is shutting down for
 > restart/reboot. If you want to, for example, save non-persistent
@@ -1708,8 +1850,9 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-
-[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)
+--------
+|[evennia/scripts/scripts.py#L519](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L519)|
+--------
 
 > This hook is called whenever the server is shutting down fully
 > (i.e. not for a restart).
@@ -1719,8 +1862,9 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-
-[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)
+--------
+|[evennia/scripts/scripts.py#L489](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L489)|
+--------
 
 > Called whenever the script is started, which for persistent
 > scripts is at least once every server start. It will also be called
@@ -1731,8 +1875,9 @@ at_start(self)
 ```python
 at_stop(self)
 ```
-
-[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)
+--------
+|[evennia/scripts/scripts.py#L504](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L504)|
+--------
 
 > Called whenever when it's time for this script to stop
 > (either because is_valid returned False or it runs out of iterations)
@@ -1742,8 +1887,9 @@ at_stop(self)
 ```python
 force_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)
+--------
+|[evennia/scripts/scripts.py#L310](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L310)|
+--------
 
 > Fire a premature triggering of the script callback. This
 > will reset the timer and count down repeats as if the script
@@ -1754,8 +1900,9 @@ force_repeat(self)
 ```python
 is_valid(self)
 ```
-
-[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)
+--------
+|[evennia/scripts/scripts.py#L481](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L481)|
+--------
 
 > Is called to check if the script is valid to run at this time.
 > Should return a boolean. The method is assumed to collect all needed
@@ -1766,8 +1913,9 @@ is_valid(self)
 ```python
 pause(self)
 ```
-
-[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)
+--------
+|[evennia/scripts/scripts.py#L280](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L280)|
+--------
 
 > This stops a running script and stores its active state.
 > It WILL NOT call that at_stop() hook.
@@ -1777,8 +1925,9 @@ pause(self)
 ```python
 remaining_repeats(self)
 ```
-
-[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)
+--------
+|[evennia/scripts/scripts.py#L209](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L209)|
+--------
 
 > Get the number of returning repeats. Returns None if unlimited repeats.
 
@@ -1787,8 +1936,9 @@ remaining_repeats(self)
 ```python
 start(self, force_restart=False)
 ```
-
-[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)
+--------
+|[evennia/scripts/scripts.py#L215](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L215)|
+--------
 
 > Called every time the script is started (for
 > persistent scripts, this is usually once every server start)
@@ -1804,8 +1954,9 @@ start(self, force_restart=False)
 ```python
 stop(self, kill=False)
 ```
-
-[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)
+--------
+|[evennia/scripts/scripts.py#L257](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L257)|
+--------
 
 > Called to stop the script from running.
 > This also deletes the script.
@@ -1817,8 +1968,9 @@ stop(self, kill=False)
 ```python
 time_until_next_repeat(self)
 ```
-
-[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)
+--------
+|[evennia/scripts/scripts.py#L193](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L193)|
+--------
 
 > Returns the time in seconds until the script will be
 > run again. If this is not a stepping script, returns None.
@@ -1831,8 +1983,9 @@ time_until_next_repeat(self)
 ```python
 unpause(self)
 ```
-
-[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)
+--------
+|[evennia/scripts/scripts.py#L294](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L294)|
+--------
 
 > Restart a paused script. This WILL call the at_start() hook.
 
