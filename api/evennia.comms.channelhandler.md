@@ -51,7 +51,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ChannelCommand [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L30)]
+## ChannelCommand
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L30)]
 
 > Channel
 > 
@@ -62,7 +63,8 @@ _(classes found in this module are **bold**)_
 > it by entering its name or alias, followed by the text you want to
 > send.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -74,14 +76,16 @@ __init__(self, **kwargs)
 
 
 
-### ChannelCommand.func [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L57)]
+### ChannelCommand.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L57)]
 ```python
 func(self)
 ```
 > Create a new message and send it to channel, using
 > the already formatted input.
 
-### ChannelCommand.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L49)]
+### ChannelCommand.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L49)]
 ```python
 parse(self)
 ```
@@ -91,7 +95,8 @@ parse(self)
 
 -------------------
 
-## ChannelHandler [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L83)]
+## ChannelHandler
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L83)]
 
 > The ChannelHandler manages all active in-game channels and
 > dynamically creates channel commands for users so that they can
@@ -101,7 +106,8 @@ parse(self)
 > done automatically if creating the channel with
 > evennia.create_channel())
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
 ```python
 __init__(self)
 ```
@@ -111,7 +117,8 @@ __init__(self)
 
 
 
-### ChannelHandler.add_channel [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L129)]
+### ChannelHandler.add_channel
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L129)]
 ```python
 add_channel(self, channel=None)
 ```
@@ -120,20 +127,23 @@ add_channel(self, channel=None)
 > remove a channel, simply delete the channel object
 > and run self.update on the handler.
 
-### ChannelHandler.clear [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L106)]
+### ChannelHandler.clear
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L106)]
 ```python
 clear(self)
 ```
 > Reset the cache storage.
 
-### ChannelHandler.get_cmdset [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
+### ChannelHandler.get_cmdset
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
 ```python
 get_cmdset(self, source_object=None)
 ```
 > Retrieve cmdset for channels this source_object has
 > access to send to.
 
-### ChannelHandler.update [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L147)]
+### ChannelHandler.update
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L147)]
 ```python
 update(self)
 ```

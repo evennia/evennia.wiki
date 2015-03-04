@@ -30,11 +30,13 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## CharacterCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)]
+## CharacterCmdSet
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)]
 
 > Implements the default command set.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
@@ -48,7 +50,8 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-### CharacterCmdSet.at_cmdset_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
+### CharacterCmdSet.at_cmdset_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
 ```python
 at_cmdset_creation(self)
 ```

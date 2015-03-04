@@ -29,11 +29,13 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## UnloggedinCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L10)]
+## UnloggedinCmdSet
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L10)]
 
 > Sets up the unlogged cmdset.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
@@ -47,7 +49,8 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-### UnloggedinCmdSet.at_cmdset_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L17)]
+### UnloggedinCmdSet.at_cmdset_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L17)]
 ```python
 at_cmdset_creation(self)
 ```

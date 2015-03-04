@@ -32,7 +32,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### list_bans [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L102)]
+### list_bans
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L102)]
 ```python
 list_bans(banlist=None)
 ```
@@ -43,7 +44,8 @@ list_bans(banlist=None)
 
 -------------------
 
-## CmdBan [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L119)]
+## CmdBan
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L119)]
 
 > ban a player from the server
 > 
@@ -77,7 +79,8 @@ list_bans(banlist=None)
 > also block innocent users connecting from the same country and
 > region.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -89,7 +92,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdBan.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L159)]
+### CmdBan.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L159)]
 ```python
 func(self)
 ```
@@ -108,7 +112,8 @@ func(self)
 
 -------------------
 
-## CmdBoot [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L22)]
+## CmdBoot
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L22)]
 
 > kick a player from the server.
 > 
@@ -122,7 +127,8 @@ func(self)
 > Boot a player object from the server. If a reason is
 > supplied it will be echoed to the user unless /quiet is set.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -134,7 +140,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdBoot.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L41)]
+### CmdBoot.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L41)]
 ```python
 func(self)
 ```
@@ -144,7 +151,8 @@ func(self)
 
 -------------------
 
-## CmdDelPlayer [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L255)]
+## CmdDelPlayer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L255)]
 
 > delete a player from the server
 > 
@@ -158,7 +166,8 @@ func(self)
 > Completely deletes a user from the server database,
 > making their nick and e-mail again available.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -170,7 +179,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdDelPlayer.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L274)]
+### CmdDelPlayer.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L274)]
 ```python
 func(self)
 ```
@@ -180,7 +190,8 @@ func(self)
 
 -------------------
 
-## CmdEmit [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L325)]
+## CmdEmit
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L325)]
 
 > admin command for emitting message to multiple objects
 > 
@@ -200,7 +211,8 @@ func(self)
 > limited forms of @emit, for sending to rooms and
 > to players respectively.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -212,7 +224,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdEmit.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)]
+### CmdEmit.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)]
 ```python
 func(self)
 ```
@@ -222,7 +235,8 @@ func(self)
 
 -------------------
 
-## CmdNewPassword [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L404)]
+## CmdNewPassword
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L404)]
 
 > change the password of a player
 > 
@@ -231,7 +245,8 @@ func(self)
 > 
 > Set a player's password.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -243,7 +258,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdNewPassword.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)]
+### CmdNewPassword.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)]
 ```python
 func(self)
 ```
@@ -253,7 +269,8 @@ func(self)
 
 -------------------
 
-## CmdPerm [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L439)]
+## CmdPerm
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L439)]
 
 > set the permissions of a player/object
 > 
@@ -268,7 +285,8 @@ func(self)
 > This command sets/clears individual permission strings on an object
 > or player. If no permission is given, list all permissions on <object>.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -280,7 +298,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdPerm.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L459)]
+### CmdPerm.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L459)]
 ```python
 func(self)
 ```
@@ -290,7 +309,8 @@ func(self)
 
 -------------------
 
-## CmdUnban [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L210)]
+## CmdUnban
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L210)]
 
 > remove a ban from a player
 > 
@@ -302,7 +322,8 @@ func(self)
 > list of bans. Use the numbers in this list to select which one to
 > unban.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -314,7 +335,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdUnban.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L227)]
+### CmdUnban.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L227)]
 ```python
 func(self)
 ```
@@ -324,7 +346,8 @@ func(self)
 
 -------------------
 
-## CmdWall [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L540)]
+## CmdWall
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L540)]
 
 > make an announcement to all
 > 
@@ -333,7 +356,8 @@ func(self)
 > 
 > Announces a message to all connected players.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -345,7 +369,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdWall.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L553)]
+### CmdWall.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L553)]
 ```python
 func(self)
 ```

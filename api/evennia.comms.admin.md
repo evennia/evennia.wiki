@@ -34,7 +34,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ChannelAdmin [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)]
+## ChannelAdmin
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)]
 
 > 
 
@@ -42,7 +43,8 @@ _(classes found in this module are **bold**)_
 
 
 
-### ChannelAdmin.subscriptions [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
+### ChannelAdmin.subscriptions
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
 ```python
 subscriptions(self, obj=None)
 ```
@@ -52,7 +54,8 @@ subscriptions(self, obj=None)
 
 -------------------
 
-## ChannelAttributeInline [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)]
+## ChannelAttributeInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)]
 
 > 
 
@@ -64,7 +67,8 @@ subscriptions(self, obj=None)
 
 -------------------
 
-## ChannelTagInline [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)]
+## ChannelTagInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)]
 
 > 
 
@@ -76,7 +80,8 @@ subscriptions(self, obj=None)
 
 -------------------
 
-## MsgAdmin [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
+## MsgAdmin
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
 
 > 
 

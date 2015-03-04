@@ -27,11 +27,13 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## SessionCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L7)]
+## SessionCmdSet
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L7)]
 
 > Sets up the unlogged cmdset.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
@@ -45,7 +47,8 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-### SessionCmdSet.at_cmdset_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L14)]
+### SessionCmdSet.at_cmdset_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L14)]
 ```python
 at_cmdset_creation(self)
 ```

@@ -58,7 +58,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### cmdhandler [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
+### cmdhandler
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
 ```python
 cmdhandler(*args, **kwargs)
 ```
@@ -85,7 +86,8 @@ cmdhandler(*args, **kwargs)
 > Note that this function returns a deferred!
 
 
-### get_and_merge_cmdsets [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
+### get_and_merge_cmdsets
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
 ```
@@ -107,7 +109,8 @@ get_and_merge_cmdsets(*args, **kwargs)
 
 -------------------
 
-## ErrorReported [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)]
+## ErrorReported
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)]
 
 > Re-raised when a subsructure already reported the error
 
@@ -119,11 +122,13 @@ get_and_merge_cmdsets(*args, **kwargs)
 
 -------------------
 
-## ExecSystemCommand [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)]
+## ExecSystemCommand
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)]
 
 > Run a system command
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
 ```python
 __init__(self, syscmd, sysarg=None)
 ```
@@ -137,7 +142,8 @@ __init__(self, syscmd, sysarg=None)
 
 -------------------
 
-## NoCmdSets [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)]
+## NoCmdSets
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)]
 
 > No cmdsets found. Critical error.
 

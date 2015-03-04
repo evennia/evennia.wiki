@@ -53,7 +53,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ScriptDB [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)]
+## ScriptDB
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)]
 
 > The Script database representation.
 > 
@@ -78,7 +79,8 @@ _(classes found in this module are **bold**)_
 >   persistent - if script should survive a server reboot
 >   is_active - bool if script is currently running
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
 __init__(self, *args, **kwargs)
 ```

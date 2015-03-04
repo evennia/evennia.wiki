@@ -33,11 +33,13 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## PlayerCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_player.py#L17)]
+## PlayerCmdSet
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_player.py#L17)]
 
 > Implements the player command set.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
@@ -51,7 +53,8 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-### PlayerCmdSet.at_cmdset_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_player.py#L25)]
+### PlayerCmdSet.at_cmdset_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_player.py#L25)]
 ```python
 at_cmdset_creation(self)
 ```

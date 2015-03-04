@@ -27,14 +27,16 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### at_multimatch_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)]
+### at_multimatch_cmd
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)]
 ```python
 at_multimatch_cmd(caller, matches=None)
 ```
 > Format multiple command matches to a useful error.
 
 
-### at_multimatch_input [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)]
+### at_multimatch_input
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)]
 ```python
 at_multimatch_input(ostring=None)
 ```
@@ -74,7 +76,8 @@ at_multimatch_input(ostring=None)
 > You get the ball.
 
 
-### at_search_result [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)]
+### at_search_result
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)]
 ```python
 at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=None, multimatch_string=None, quiet=False)
 ```
@@ -102,7 +105,8 @@ at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=
 >   etc
 
 
-### cmdparser [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)]
+### cmdparser
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)]
 ```python
 cmdparser(raw_string, cmdset, caller, match_index=None)
 ```

@@ -42,21 +42,24 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### log_dep [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
+### log_dep
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 ```python
 log_dep(depmsg=None)
 ```
 > Prints a deprecation message
 
 
-### log_dep [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
+### log_dep
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 ```python
 log_dep(depmsg=None)
 ```
 > Prints a deprecation message
 
 
-### log_err [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
+### log_err
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 ```python
 log_err(errmsg=None)
 ```
@@ -65,7 +68,8 @@ log_err(errmsg=None)
 > errormsg: (string) The message to be logged.
 
 
-### log_err [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
+### log_err
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 ```python
 log_err(errmsg=None)
 ```
@@ -74,7 +78,8 @@ log_err(errmsg=None)
 > errormsg: (string) The message to be logged.
 
 
-### log_file [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L111)]
+### log_file
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L111)]
 ```python
 log_file(msg, filename="game.log")
 ```
@@ -83,7 +88,8 @@ log_file(msg, filename="game.log")
 > entries will start on new lines following datetime info.
 
 
-### log_info [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
+### log_info
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 ```python
 log_info(infomsg=None)
 ```
@@ -92,7 +98,8 @@ log_info(infomsg=None)
 > infomsg: (string) The message to be logged.
 
 
-### log_info [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
+### log_info
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 ```python
 log_info(infomsg=None)
 ```
@@ -101,7 +108,8 @@ log_info(infomsg=None)
 > infomsg: (string) The message to be logged.
 
 
-### log_trace [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
+### log_trace
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
 ```python
 log_trace(errmsg=None)
 ```
@@ -110,7 +118,8 @@ log_trace(errmsg=None)
 > adds an extra line with added info.
 
 
-### log_trace [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
+### log_trace
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
 ```python
 log_trace(errmsg=None)
 ```
@@ -119,7 +128,8 @@ log_trace(errmsg=None)
 > adds an extra line with added info.
 
 
-### log_warn [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
+### log_warn
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 ```python
 log_warn(warnmsg=None)
 ```
@@ -128,7 +138,8 @@ log_warn(warnmsg=None)
 > warnmsg: (string) The message to be logged.
 
 
-### log_warn [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
+### log_warn
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 ```python
 log_warn(warnmsg=None)
 ```

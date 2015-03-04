@@ -34,14 +34,16 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### format_help_entry [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)]
+### format_help_entry
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)]
 ```python
 format_help_entry(title, help_text, aliases=None, suggested=None)
 ```
 > This visually formats the help entry.
 
 
-### format_help_list [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
+### format_help_list
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
 ```python
 format_help_list(hdict_cmds, hdict_db=None)
 ```
@@ -53,7 +55,8 @@ format_help_list(hdict_cmds, hdict_db=None)
 
 -------------------
 
-## CmdHelp [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L63)]
+## CmdHelp
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L63)]
 
 > view help or a list of topics
 > 
@@ -65,7 +68,8 @@ format_help_list(hdict_cmds, hdict_db=None)
 > This will search for help on commands and other
 > topics related to the game.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -77,13 +81,15 @@ __init__(self, **kwargs)
 
 
 
-### CmdHelp.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
+### CmdHelp.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
 ```python
 func(self)
 ```
 > Run the dynamic help entry creator.
 
-### CmdHelp.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
+### CmdHelp.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
 ```python
 parse(self)
 ```
@@ -93,7 +99,8 @@ parse(self)
 
 -------------------
 
-## CmdSetHelp [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)]
+## CmdSetHelp
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)]
 
 > edit the help database
 > 
@@ -119,7 +126,8 @@ parse(self)
 > "General" category will be used. If no lockstring is specified, default
 > is to let everyone read the help file.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -131,7 +139,8 @@ __init__(self, **kwargs)
 
 
 
-### CmdSetHelp.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
+### CmdSetHelp.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
 ```python
 func(self)
 ```

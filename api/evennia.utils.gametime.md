@@ -33,14 +33,16 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### gametime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L126)]
+### gametime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L126)]
 ```python
 gametime(format=False)
 ```
 > Get the total gametime of the server since first start (minus downtimes)
 
 
-### gametime_to_realtime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L134)]
+### gametime_to_realtime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L134)]
 ```python
 gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False)
 ```
@@ -54,14 +56,16 @@ gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, fo
 >   now after which 2 in-game days will have passed.
 
 
-### init_gametime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L173)]
+### init_gametime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L173)]
 ```python
 init_gametime()
 ```
 > This is called once, when the server starts for the very first time.
 
 
-### realtime_to_gametime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L153)]
+### realtime_to_gametime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L153)]
 ```python
 realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False)
 ```
@@ -74,21 +78,24 @@ realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, fo
 >   corresponding to 2 real days.
 
 
-### runtime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L112)]
+### runtime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L112)]
 ```python
 runtime(format=False)
 ```
 > Get the total runtime of the server since first start (minus downtimes)
 
 
-### save [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L76)]
+### save
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L76)]
 ```python
 save()
 ```
 > Force save of time. This is called by server when shutting down/reloading.
 
 
-### uptime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L119)]
+### uptime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L119)]
 ```python
 uptime(format=False)
 ```
@@ -98,12 +105,14 @@ uptime(format=False)
 
 -------------------
 
-## GameTime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)]
+## GameTime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)]
 
 > This script repeatedly saves server times so
 > it can be retrieved after server downtime.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
 __init__(self, *args, **kwargs)
 ```
@@ -115,19 +124,22 @@ __init__(self, *args, **kwargs)
 
 
 
-### GameTime.at_repeat [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)]
+### GameTime.at_repeat
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)]
 ```python
 at_repeat(self)
 ```
 > Called every minute to update the timers.
 
-### GameTime.at_script_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)]
+### GameTime.at_script_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)]
 ```python
 at_script_creation(self)
 ```
 > Setup the script
 
-### GameTime.at_start [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)]
+### GameTime.at_start
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)]
 ```python
 at_start(self)
 ```

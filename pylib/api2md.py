@@ -22,7 +22,8 @@ _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 #
 
 _FUNC = \
-"""{section} {header} [{path}]
+"""{section} {header}
+[{path}]
 ```python
 {funcname}({args}{kwargs}{vargs}{vkwargs})
 ```
@@ -33,7 +34,8 @@ _FUNC = \
 _CLASS = \
 """-------------------
 
-{section} {header} [{path}]
+{section} {header}
+[{path}]
 
 {doc}
 

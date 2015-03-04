@@ -41,7 +41,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## HelpEntry [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27)]
+## HelpEntry
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27)]
 
 > A generic help entry.
 > 
@@ -60,7 +61,8 @@ _(classes found in this module are **bold**)_
 #### Handler: `HelpEntry.locks`
 #### Handler: `HelpEntry.tags`
 
-### HelpEntry.access [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]
+### HelpEntry.access
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]
 ```python
 access(self, accessing_obj, access_type="read", default=False)
 ```

@@ -26,7 +26,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ServerConfigManager [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L7)]
+## ServerConfigManager
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L7)]
 
 > This ServerConfigManager implements methods for searching
 > and manipulating ServerConfigs directly from the database.
@@ -44,13 +45,15 @@ _(classes found in this module are **bold**)_
 
 
 
-### ServerConfigManager.conf [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L22)]
+### ServerConfigManager.conf
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L22)]
 ```python
 conf(self, key=None, value=None, delete=False, default=None)
 ```
 > Access and manipulate config values
 
-### ServerConfigManager.get_mysql_db_version [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L44)]
+### ServerConfigManager.get_mysql_db_version
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L44)]
 ```python
 get_mysql_db_version(self)
 ```

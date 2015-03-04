@@ -61,7 +61,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### post_save [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L70)]
+### post_save
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L70)]
 ```python
 post_save(sender, instance, created=None, **kwargs)
 ```
@@ -71,7 +72,8 @@ post_save(sender, instance, created=None, **kwargs)
 
 -------------------
 
-## TypeclassBase [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)]
+## TypeclassBase
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)]
 
 > Metaclass which should be set for the root of model proxies
 > that don't define any new fields, like Object, Script etc. This
@@ -85,7 +87,8 @@ post_save(sender, instance, created=None, **kwargs)
 
 -------------------
 
-## TypedObject [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120)]
+## TypedObject
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120)]
 
 > Abstract Django model.
 > 
@@ -103,7 +106,8 @@ post_save(sender, instance, created=None, **kwargs)
 >   db - persistent attribute storage
 >   ndb - non-persistent attribute storage
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
 __init__(self, *args, **kwargs)
 ```
@@ -121,7 +125,8 @@ __init__(self, *args, **kwargs)
 #### Handler: `TypedObject.permissions`
 #### Handler: `TypedObject.tags`
 
-### TypedObject.access [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)]
+### TypedObject.access
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)]
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
 ```
@@ -132,20 +137,23 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 > **kwargs - this is ignored, but is there to make the api consistent with the
 >   object-typeclass method access, which use it to feed to its hook methods.
 
-### TypedObject.check_permstring [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403)]
+### TypedObject.check_permstring
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403)]
 ```python
 check_permstring(self, permstring=None)
 ```
 > This explicitly checks if we hold particular permission without
 > involving any locks. It does -not- trigger the at_access hook.
 
-### TypedObject.delete [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)]
+### TypedObject.delete
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)]
 ```python
 delete(self)
 ```
 > Cleaning up handlers on the typeclass level
 
-### TypedObject.flush_from_cache [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457)]
+### TypedObject.flush_from_cache
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457)]
 ```python
 flush_from_cache(self)
 ```
@@ -153,7 +161,8 @@ flush_from_cache(self)
 > Note that this will kill all temporary attributes on this object
 > since it will be recreated as a new Typeclass instance.
 
-### TypedObject.is_typeclass [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294)]
+### TypedObject.is_typeclass
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294)]
 ```python
 is_typeclass(self, typeclass, exact=True)
 ```
@@ -169,7 +178,8 @@ is_typeclass(self, typeclass, exact=True)
 >   if the object's type is exactly this typeclass, ignoring
 >   parents.
 
-### TypedObject.swap_typeclass [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318)]
+### TypedObject.swap_typeclass
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318)]
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, run_start_hooks=True, no_default=True)
 ```

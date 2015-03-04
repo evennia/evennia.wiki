@@ -32,7 +32,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## Command [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90)]
+## Command
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90)]
 
 > Base command
 > 
@@ -71,7 +72,8 @@ _(classes found in this module are **bold**)_
 > system to create the help entry for the command, so it's a good idea to
 > format it similar to this one)
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
@@ -84,7 +86,8 @@ __init__(self, **kwargs)
 
 #### Handler: `Command.lockhandler`
 
-### Command.access [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)]
+### Command.access
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)]
 ```python
 access(self, srcobj, access_type="cmd", default=False)
 ```
@@ -93,14 +96,16 @@ access(self, srcobj, access_type="cmd", default=False)
 > value and is not normally something that need to be changed since
 > it's using the Evennia permission system directly.
 
-### Command.at_post_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272)]
+### Command.at_post_cmd
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272)]
 ```python
 at_post_cmd(self)
 ```
 > This hook is called after the command has finished executing
 > (after self.func()).
 
-### Command.at_pre_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264)]
+### Command.at_pre_cmd
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264)]
 ```python
 at_pre_cmd(self)
 ```
@@ -108,7 +113,8 @@ at_pre_cmd(self)
 > If this hook returns anything but False/None, the command
 > sequence is aborted.
 
-### Command.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291)]
+### Command.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291)]
 ```python
 func(self)
 ```
@@ -117,7 +123,8 @@ func(self)
 > of this module for which object properties are available
 > (beyond those set in self.parse())
 
-### Command.match [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)]
+### Command.match
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)]
 ```python
 match(self, cmdname=None)
 ```
@@ -127,7 +134,8 @@ match(self, cmdname=None)
 > 
 > cmdname (str) is always lowercase when reaching this point.
 
-### Command.msg [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)]
+### Command.msg
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)]
 ```python
 msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, **kwargs)
 ```
@@ -145,7 +153,8 @@ msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, *
 > all_sessions (bool) - default is to send only to the session
 >   connected to the target object
 
-### Command.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279)]
+### Command.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279)]
 ```python
 parse(self)
 ```
@@ -161,11 +170,13 @@ parse(self)
 
 -------------------
 
-## CommandMeta [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)]
+## CommandMeta
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)]
 
 > The metaclass cleans up all properties on the class
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
 ```python
 __init__(mcs=None, *args, **kwargs)
 ```

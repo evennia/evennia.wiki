@@ -34,7 +34,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ServerConfig [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)]
+## ServerConfig
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)]
 
 > On-the fly storage of global settings.
 > 
@@ -46,7 +47,8 @@ _(classes found in this module are **bold**)_
 
 
 
-### ServerConfig.store [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
+### ServerConfig.store
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
 ```python
 store(self, key, value=None)
 ```

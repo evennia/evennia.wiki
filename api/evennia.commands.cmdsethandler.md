@@ -89,7 +89,8 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### import_cmdset [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L88)]
+### import_cmdset
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L88)]
 ```python
 import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 ```
@@ -111,7 +112,8 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 
 -------------------
 
-## CmdSetHandler [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L156)]
+## CmdSetHandler
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L156)]
 
 > The CmdSetHandler is always stored on an object, this object is supplied
 > as an argument.
@@ -122,7 +124,8 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 > all CmdSets to allow the handler to remove/add cmdsets at will. Doing so
 > will re-calculate the 'current' cmdset.
 
-### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L168)]
+### `__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L168)]
 ```python
 __init__(self, obj, init_true=True)
 ```
@@ -135,7 +138,8 @@ __init__(self, obj, init_true=True)
 
 
 
-### CmdSetHandler.add [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L280)]
+### CmdSetHandler.add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L280)]
 ```python
 add(self, cmdset, emit_to_obj=None, permanent=False)
 ```
@@ -158,7 +162,8 @@ add(self, cmdset, emit_to_obj=None, permanent=False)
 > handler. Not sure when this would be useful, but it's a 'quirk'
 > that has to be documented.
 
-### CmdSetHandler.add_default [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L323)]
+### CmdSetHandler.add_default
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L323)]
 ```python
 add_default(self, cmdset, emit_to_obj=None, permanent=True)
 ```
@@ -170,21 +175,24 @@ add_default(self, cmdset, emit_to_obj=None, permanent=True)
 > permanent - save cmdset across reboots
 > See also the notes for self.add(), which applies here too.
 
-### CmdSetHandler.all [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L436)]
+### CmdSetHandler.all
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L436)]
 ```python
 all(self)
 ```
 > Returns the list of cmdsets. Mostly useful to check
 > if stack if empty or not.
 
-### CmdSetHandler.clear [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L443)]
+### CmdSetHandler.clear
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L443)]
 ```python
 clear(self)
 ```
 > Removes all extra Command sets from the handler, leaving only the
 > default one.
 
-### CmdSetHandler.remove [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L360)]
+### CmdSetHandler.remove
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L360)]
 ```python
 remove(self, cmdset=None)
 ```
@@ -198,21 +206,24 @@ remove(self, cmdset=None)
 > The default cmdset (first entry in stack) is never
 > removed - remove it explicitly with delete_default.
 
-### CmdSetHandler.remove_default [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L415)]
+### CmdSetHandler.remove_default
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L415)]
 ```python
 remove_default(self)
 ```
 > This explicitly deletes the default cmdset. It's the
 > only command that can.
 
-### CmdSetHandler.has_cmdset [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L456)]
+### CmdSetHandler.has_cmdset
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L456)]
 ```python
 has_cmdset(self, cmdset_key, must_be_default=False)
 ```
 > checks so the cmdsethandler contains a cmdset with the given key.
 > must_be_default - only match against the default cmdset.
 
-### CmdSetHandler.remove [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L360)]
+### CmdSetHandler.remove
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L360)]
 ```python
 remove(self, cmdset=None)
 ```
@@ -226,21 +237,24 @@ remove(self, cmdset=None)
 > The default cmdset (first entry in stack) is never
 > removed - remove it explicitly with delete_default.
 
-### CmdSetHandler.remove_default [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L415)]
+### CmdSetHandler.remove_default
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L415)]
 ```python
 remove_default(self)
 ```
 > This explicitly deletes the default cmdset. It's the
 > only command that can.
 
-### CmdSetHandler.reset [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L466)]
+### CmdSetHandler.reset
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L466)]
 ```python
 reset(self)
 ```
 > Force reload of all cmdsets in handler. This should be called
 > after _CACHED_CMDSETS have been cleared (normally by @reload).
 
-### CmdSetHandler.update [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L245)]
+### CmdSetHandler.update
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L245)]
 ```python
 update(self, init_mode=False)
 ```
