@@ -14,6 +14,7 @@
 - [[Builder Docs]]
 - [[Developer Central]]
 - [[Tutorials & Examples|Tutorials]]
+- [[API|evennia]]
 
 **Links**
 
