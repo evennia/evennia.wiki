@@ -1,7 +1,5 @@
 
-----------------
-|[evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) | **[^up](evennia.objects)** |
-----------------
+[evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) | **[^up](evennia.objects)**
 
 (_**bold**_ classes are found in this module)
 
@@ -36,9 +34,7 @@
 
 ## ContentsHandler
 
---------
-|[evennia/objects/models.py#L26](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26)|
---------
+[evennia/objects/models.py#L26](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26)
 
 > Handles and caches the contents of an object
 > to avoid excessive lookups (this is done very
@@ -51,9 +47,7 @@
 ```python
 __init__(self, obj=None)
 ```
---------
-|[evennia/objects/models.py#L34](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)|
---------
+[evennia/objects/models.py#L34](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)
 
 > Sets up the contents handler.
 > 
@@ -70,9 +64,7 @@ __init__(self, obj=None)
 ```python
 add(self, obj=None)
 ```
---------
-|[evennia/objects/models.py#L71](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)|
---------
+[evennia/objects/models.py#L71](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)
 
 > Add a new object to this location
 > 
@@ -84,9 +76,7 @@ add(self, obj=None)
 ```python
 clear(self)
 ```
---------
-|[evennia/objects/models.py#L91](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)|
---------
+[evennia/objects/models.py#L91](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)
 
 > Clear the contents cache and re-initialize
 
@@ -95,9 +85,7 @@ clear(self)
 ```python
 get(self, exclude=None)
 ```
---------
-|[evennia/objects/models.py#L55](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55)|
---------
+[evennia/objects/models.py#L55](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55)
 
 > Return the contents of the cache.
 > 
@@ -112,9 +100,7 @@ get(self, exclude=None)
 ```python
 init(self)
 ```
---------
-|[evennia/objects/models.py#L47](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)|
---------
+[evennia/objects/models.py#L47](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)
 
 > Re-initialize the content cache
 
@@ -123,9 +109,7 @@ init(self)
 ```python
 remove(self, obj=None)
 ```
---------
-|[evennia/objects/models.py#L81](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)|
---------
+[evennia/objects/models.py#L81](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)
 
 > Remove object from this location
 > 
@@ -138,9 +122,7 @@ remove(self, obj=None)
 
 ## ObjectDB
 
---------
-|[evennia/objects/models.py#L105](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)|
---------
+[evennia/objects/models.py#L105](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)
 
 > All objects in the game use the ObjectDB model to store
 > data in the database. This is handled transparently through
@@ -182,9 +164,7 @@ remove(self, obj=None)
 ```python
 __init__(self, *args, **kwargs)
 ```
---------
-|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
---------
+[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -200,9 +180,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_db_location_postsave(self, new=None)
 ```
---------
-|[evennia/objects/models.py#L268](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)|
---------
+[evennia/objects/models.py#L268](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)
 
 > This is called automatically after the location field was
 > saved, no matter how. It checks for a variable

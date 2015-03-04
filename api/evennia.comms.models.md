@@ -1,7 +1,5 @@
 
-----------------
-|[evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) | **[^up](evennia.comms)** |
-----------------
+[evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) | **[^up](evennia.comms)**
 
 (_**bold**_ classes are found in this module)
 
@@ -42,9 +40,7 @@
 
 ## ChannelDB
 
---------
-|[evennia/comms/models.py#L352](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L352)|
---------
+[evennia/comms/models.py#L352](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L352)
 
 > This is the basis of a comm channel, only implementing
 > the very basics of distributing messages.
@@ -60,9 +56,7 @@
 ```python
 __init__(self, *args, **kwargs)
 ```
---------
-|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
---------
+[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -78,9 +72,7 @@ __init__(self, *args, **kwargs)
 
 ## Msg
 
---------
-|[evennia/comms/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L45)|
---------
+[evennia/comms/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L45)
 
 > A single message. This model describes all ooc messages
 > sent in-game, both to channels and between players.
@@ -101,9 +93,7 @@ __init__(self, *args, **kwargs)
 ```python
 __init__(self, *args, **kwargs)
 ```
---------
-|[evennia/comms/models.py#L109](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)|
---------
+[evennia/comms/models.py#L109](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)
 
 > 
 
@@ -116,9 +106,7 @@ __init__(self, *args, **kwargs)
 ```python
 remove_receiver(self, receivers=None)
 ```
---------
-|[evennia/comms/models.py#L212](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)|
---------
+[evennia/comms/models.py#L212](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)
 
 > Remove a single receiver or a list of receivers
 
@@ -127,9 +115,7 @@ remove_receiver(self, receivers=None)
 ```python
 remove_sender(self, senders=None)
 ```
---------
-|[evennia/comms/models.py#L162](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)|
---------
+[evennia/comms/models.py#L162](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)
 
 > Remove a single sender or a list of senders
 
@@ -139,9 +125,7 @@ remove_sender(self, senders=None)
 
 ## TempMsg
 
---------
-|[evennia/comms/models.py#L296](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L296)|
---------
+[evennia/comms/models.py#L296](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L296)
 
 > This is a non-persistent object for sending
 > temporary messages that will not be stored.
@@ -153,9 +137,7 @@ remove_sender(self, senders=None)
 ```python
 __init__(self, senders=None, receivers=None, channels=None, message="", header="", type="", lockstring="", hide_from=None)
 ```
---------
-|[evennia/comms/models.py#L303](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)|
---------
+[evennia/comms/models.py#L303](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)
 
 > 
 
@@ -169,9 +151,7 @@ __init__(self, senders=None, receivers=None, channels=None, message="", header="
 ```python
 access(self, accessing_obj, access_type="read", default=False)
 ```
---------
-|[evennia/comms/models.py#L340](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)|
---------
+[evennia/comms/models.py#L340](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)
 
 > checks lock access
 
@@ -180,9 +160,7 @@ access(self, accessing_obj, access_type="read", default=False)
 ```python
 remove_receiver(self, obj=None)
 ```
---------
-|[evennia/comms/models.py#L332](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)|
---------
+[evennia/comms/models.py#L332](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)
 
 > Remove a sender or a list of senders
 
@@ -191,9 +169,7 @@ remove_receiver(self, obj=None)
 ```python
 remove_sender(self, obj=None)
 ```
---------
-|[evennia/comms/models.py#L324](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)|
---------
+[evennia/comms/models.py#L324](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)
 
 > Remove a sender or a list of senders
 

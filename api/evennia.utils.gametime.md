@@ -1,7 +1,5 @@
 
-----------------
-|[evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) | **[^up](evennia.utils)** |
-----------------
+[evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) | **[^up](evennia.utils)**
 
 (_**bold**_ classes are found in this module)
 
@@ -21,9 +19,7 @@
 
 ## GameTime
 
---------
-|[evennia/utils/gametime.py#L43](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)|
---------
+[evennia/utils/gametime.py#L43](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)
 
 > This script repeatedly saves server times so
 > it can be retrieved after server downtime.
@@ -33,9 +29,7 @@
 ```python
 __init__(self, *args, **kwargs)
 ```
---------
-|[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)|
---------
+[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -50,9 +44,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_repeat(self)
 ```
---------
-|[evennia/utils/gametime.py#L60](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)|
---------
+[evennia/utils/gametime.py#L60](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)
 
 > Called every minute to update the timers.
 
@@ -61,9 +53,7 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
---------
-|[evennia/utils/gametime.py#L48](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)|
---------
+[evennia/utils/gametime.py#L48](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)
 
 > Setup the script
 
@@ -72,9 +62,7 @@ at_script_creation(self)
 ```python
 at_start(self)
 ```
---------
-|[evennia/utils/gametime.py#L67](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)|
---------
+[evennia/utils/gametime.py#L67](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)
 
 > This is called once every server restart.
 > We reset the up time and load the relevant
