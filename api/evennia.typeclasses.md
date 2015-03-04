@@ -10,23 +10,14 @@
 > inherit from the models in this package. Here is also were the
 > Attribute and Tag models are defined along with their handlers.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.typeclasses.admin](evennia.typeclasses.admin)
+- [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
+- [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
+- [evennia.typeclasses.managers](evennia.typeclasses.managers)
+- [evennia.typeclasses.models](evennia.typeclasses.models)
+- [evennia.typeclasses.tags](evennia.typeclasses.tags)
 

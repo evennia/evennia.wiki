@@ -8,23 +8,9 @@
 > webclient and the website are defined in here (the webserver itself is
 > found under the `server` package).
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.web.webclient.models](evennia.web.webclient.models)
 

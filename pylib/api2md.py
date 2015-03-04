@@ -465,11 +465,12 @@ def package2md(package, dirname, depth=1):
             track.append(mname)
             _recursive(mod, track, wtrack)
 
-        if (not "evennia" in inname or not
-                inname.startswith(pname) or inname in wtrack):
-            return
-        wtrack.append(inname)
         filename = mdfilename(inmodule)
+        if (not "evennia" in inname or not
+                inname.startswith(pname) or filename in wtrack
+                or inname == pname):
+            return
+        wtrack.append(filename)
         #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
         # write md module files
         tomdfile(module2md(inmodule), filename, dirname)

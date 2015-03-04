@@ -7,25 +7,13 @@
 > Players.  These are equivalent to 'accounts' and can puppet one or
 > more Objects depending on settings. A Player has no in-game existence.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-- [PlayerDB](evennia.players.models#playerdb)
-  - [DefaultPlayer](evennia.players.players#defaultplayer)
-    - [DefaultGuest](evennia.players.players#defaultguest)
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.players.admin](evennia.players.admin)
+- [evennia.players.bots](evennia.players.bots)
+- [evennia.players.manager](evennia.players.manager)
+- [evennia.players.models](evennia.players.models)
+- [evennia.players.players](evennia.players.players)
 

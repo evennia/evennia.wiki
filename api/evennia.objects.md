@@ -6,27 +6,12 @@
 > This sub-package defines the basic in-game "Object". All in-game
 > objects inherit from classes in this package.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-- [ObjectDB](evennia.objects.models#objectdb)
-  - [DefaultObject](evennia.objects.objects#defaultobject)
-    - [DefaultCharacter](evennia.objects.objects#defaultcharacter)
-    - [DefaultExit](evennia.objects.objects#defaultexit)
-    - [DefaultRoom](evennia.objects.objects#defaultroom)
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.objects.admin](evennia.objects.admin)
+- [evennia.objects.manager](evennia.objects.manager)
+- [evennia.objects.models](evennia.objects.models)
+- [evennia.objects.objects](evennia.objects.objects)
 

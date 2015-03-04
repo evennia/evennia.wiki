@@ -8,23 +8,11 @@
 > The auto-cmd-help is rather handled by the default 'help' command
 > itself.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.help.admin](evennia.help.admin)
+- [evennia.help.manager](evennia.help.manager)
+- [evennia.help.models](evennia.help.models)
 

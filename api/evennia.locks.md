@@ -7,23 +7,10 @@
 > lock strings are processed through the lockhandler in this package. It
 > also contains the default lock functions used in lock definitions.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.locks.lockfuncs](evennia.locks.lockfuncs)
+- [evennia.locks.lockhandler](evennia.locks.lockhandler)
 

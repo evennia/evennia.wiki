@@ -5,23 +5,10 @@
 
 > 
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
+- [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
 

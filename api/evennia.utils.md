@@ -7,26 +7,22 @@
 > modules in Evennia. It also holds the idmapper in-memory caching
 > functionality.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-- dict (_builtin_)
-  - defaultdict
-- object (_builtin_)
-  - [lazy_property](evennia.utils.utils#lazy_property)
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+  - [evennia.utils.utils](evennia.utils.utils)
+- [evennia.utils.batchprocessors](evennia.utils.batchprocessors)
+  - [evennia.utils.logger](evennia.utils.logger)
+- [evennia.utils.dbserialize](evennia.utils.dbserialize)
+- [evennia.utils.evtable](evennia.utils.evtable)
+- [evennia.utils.gametime](evennia.utils.gametime)
+  - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
+  - [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
+- [evennia.utils.logger](evennia.utils.logger)
+- [evennia.utils.picklefield](evennia.utils.picklefield)
+- [evennia.utils.prettytable](evennia.utils.prettytable)
+- [evennia.utils.search](evennia.utils.search)
+- [evennia.utils.spawner](evennia.utils.spawner)
+- [evennia.utils.utils](evennia.utils.utils)
 

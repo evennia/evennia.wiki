@@ -8,24 +8,14 @@
 > or globally. They may also have a timer-component to execute various
 > timed effects.
 
--------------------
+-----------------
 
-**Module functions**
+**Modules**
 
-
-
--------------------
-
- **Module classes**
-
-- [ScriptBase](evennia.scripts.scripts#scriptbase)
-  - [DefaultScript](evennia.scripts.scripts#defaultscript)
-
-_(classes found in this module are **bold**)_
-
--------------------
-
-
-
-
+- [evennia.scripts.admin](evennia.scripts.admin)
+- [evennia.scripts.manager](evennia.scripts.manager)
+- [evennia.scripts.models](evennia.scripts.models)
+- [evennia.scripts.scripthandler](evennia.scripts.scripthandler)
+- [evennia.scripts.scripts](evennia.scripts.scripts)
+- [evennia.scripts.tickerhandler](evennia.scripts.tickerhandler)
 
