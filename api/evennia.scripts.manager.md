@@ -1,5 +1,5 @@
 
-([evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0)) (**[^up](evennia.scripts)**)
+([evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0))                     (**[^](evennia.scripts)**)
 
 -------------------
 

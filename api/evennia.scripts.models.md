@@ -1,5 +1,5 @@
 
-([evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0)) (**[^up](evennia.scripts)**)
+([evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0))                     (**[^](evennia.scripts)**)
 
 -------------------
 
