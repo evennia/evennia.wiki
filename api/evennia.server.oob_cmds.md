@@ -1,4 +1,8 @@
 
+[evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0) | **[^up](evennia.server)**
+
+-------------------
+
 > Out-of-band default plugin commands available for OOB handler.
 > 
 > This module implements commands as defined by the MSDP standard
@@ -56,10 +60,6 @@
 
 -------------------
 
-[evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0) | **[^up](evennia.server)**
-
--------------------
-
 - [oob_echo](evennia.server.oob_cmds#oob_echo)
 - [oob_error](evennia.server.oob_cmds#oob_error)
 - [oob_list](evennia.server.oob_cmds#oob_list)
@@ -78,7 +78,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### oob_echo
 

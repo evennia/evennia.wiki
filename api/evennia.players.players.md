@@ -1,4 +1,8 @@
 
+[evennia/players/players.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L0) | **[^up](evennia.players)**
+
+-------------------
+
 > Typeclass for Player objects
 > 
 > Note that this object is primarily intended to
@@ -8,10 +12,6 @@
 > game world (this is handled by the associated
 > character object, so you should customize that
 > instead for most things).
-
--------------------
-
-[evennia/players/players.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L0) | **[^up](evennia.players)**
 
 -------------------
 
@@ -44,7 +44,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

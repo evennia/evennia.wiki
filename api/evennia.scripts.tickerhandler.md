@@ -1,4 +1,8 @@
 
+[evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L0) | **[^up](evennia.scripts)**
+
+-------------------
+
 > TickerHandler
 > 
 > This implements an efficient Ticker which uses a subscription
@@ -49,10 +53,6 @@
 
 -------------------
 
-[evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L0) | **[^up](evennia.scripts)**
-
--------------------
-
 
 
 -------------------
@@ -71,7 +71,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

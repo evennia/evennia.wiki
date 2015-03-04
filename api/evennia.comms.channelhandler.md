@@ -1,4 +1,8 @@
 
+[evennia/comms/channelhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L0) | **[^up](evennia.comms)**
+
+-------------------
+
 > The channel handler handles the stored set of channels
 > and how they are represented against the cmdhandler.
 > 
@@ -24,10 +28,6 @@
 
 -------------------
 
-[evennia/comms/channelhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L0) | **[^up](evennia.comms)**
-
--------------------
-
 
 
 -------------------
@@ -42,7 +42,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

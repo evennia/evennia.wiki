@@ -1,4 +1,8 @@
 
+[evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) | **[^up](evennia.commands)**
+
+-------------------
+
 > CmdSethandler
 > 
 > The Cmdsethandler tracks an object's 'Current CmdSet', which is the
@@ -65,10 +69,6 @@
 
 -------------------
 
-[evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) | **[^up](evennia.commands)**
-
--------------------
-
 - [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
 
 -------------------
@@ -84,7 +84,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### import_cmdset
 

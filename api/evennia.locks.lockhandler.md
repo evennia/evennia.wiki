@@ -1,4 +1,8 @@
 
+[evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0) | **[^up](evennia.locks)**
+
+-------------------
+
 > Locks
 > 
 > A lock defines access to a particular subsystem or property of
@@ -105,10 +109,6 @@
 
 -------------------
 
-[evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0) | **[^up](evennia.locks)**
-
--------------------
-
 
 
 -------------------
@@ -121,7 +121,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

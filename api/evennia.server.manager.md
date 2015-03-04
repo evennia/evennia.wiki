@@ -1,9 +1,9 @@
 
-> Custom manager for ServerConfig objects.
+[evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
-[evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L0) | **[^up](evennia.server)**
+> Custom manager for ServerConfig objects.
 
 -------------------
 
@@ -17,7 +17,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

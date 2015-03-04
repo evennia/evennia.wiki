@@ -1,4 +1,8 @@
 
+[evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
 > EvTable
 > 
 > This is an advanced ASCII table creator. It was inspired
@@ -100,10 +104,6 @@
 
 -------------------
 
-[evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0) | **[^up](evennia.utils)**
-
--------------------
-
 - [fill](evennia.utils.evtable#fill)
 - [make_iter](evennia.utils.evtable#make_iter)
 - [wrap](evennia.utils.evtable#wrap)
@@ -123,7 +123,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### fill
 

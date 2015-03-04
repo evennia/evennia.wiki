@@ -1,4 +1,8 @@
 
+[evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0) | **[^up](evennia.objects)**
+
+-------------------
+
 > This is the basis of the typeclass system.
 > 
 > The idea is have the object as a normal class with the
@@ -13,10 +17,6 @@
 > That an object is controlled by a player/user is just defined by its
 > 'user' property being set.  This means a user may switch which object
 > they control by simply linking to a new object's user property.
-
--------------------
-
-[evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0) | **[^up](evennia.objects)**
 
 -------------------
 
@@ -47,7 +47,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

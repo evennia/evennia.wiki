@@ -1,9 +1,9 @@
 
-> 
+[evennia/players/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L0) | **[^up](evennia.players)**
 
 -------------------
 
-[evennia/players/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L0) | **[^up](evennia.players)**
+> 
 
 -------------------
 
@@ -35,7 +35,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

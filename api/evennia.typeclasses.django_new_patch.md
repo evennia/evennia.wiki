@@ -1,4 +1,8 @@
 
+[evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) | **[^up](evennia.typeclasses)**
+
+-------------------
+
 > This is a patch of django.db.models.base.py:__new__, to allow for the
 > proxy system to allow multiple inheritance when both parents are of
 > the same base model.
@@ -6,10 +10,6 @@
 > This patch is implemented as per
 > https://code.djangoproject.com/ticket/11560 and will hopefully be
 > possibe to remove as it gets adde to django's main branch.
-
--------------------
-
-[evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) | **[^up](evennia.typeclasses)**
 
 -------------------
 
@@ -33,7 +33,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### patched_new
 

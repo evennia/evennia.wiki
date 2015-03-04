@@ -1,4 +1,8 @@
 
+[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
+
+-------------------
+
 > Scripts are entities that perform some sort of action, either only
 > once or repeatedly. They can be directly linked to a particular
 > Evennia Object or be stand-alonw (in the latter case it is considered
@@ -25,10 +29,6 @@
 
 -------------------
 
-[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
-
--------------------
-
 
 
 -------------------
@@ -44,7 +44,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

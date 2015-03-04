@@ -1,9 +1,9 @@
 
-> IDmapper extension to the default manager.
+[evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0) | **[^up](evennia.utils.idmapper)**
 
 -------------------
 
-[evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0) | **[^up](evennia.utils.idmapper)**
+> IDmapper extension to the default manager.
 
 -------------------
 
@@ -18,7 +18,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

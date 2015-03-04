@@ -1,4 +1,8 @@
 
+[evennia/utils/create.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
 > This module gathers all the essential database-creation
 > functions for the game engine's various object types.
 > 
@@ -23,10 +27,6 @@
 
 -------------------
 
-[evennia/utils/create.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L0) | **[^up](evennia.utils)**
-
--------------------
-
 - [channel](evennia.utils.create#channel)
 - [create_channel](evennia.utils.create#create_channel)
 - [create_help_entry](evennia.utils.create#create_help_entry)
@@ -48,7 +48,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### create_channel
 

@@ -1,14 +1,14 @@
 
+[evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0) | **[^up](evennia.typeclasses)**
+
+-------------------
+
 > Attributes are arbitrary data stored on objects. Attributes supports
 > both pure-string values and pickled arbitrary data.
 > 
 > Attributes are also used to implement Nicks. This module also contains
 > the Attribute- and NickHandlers as well as the NAttributeHandler,
 > which is a non-db version of Attributes.
-
--------------------
-
-[evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0) | **[^up](evennia.typeclasses)**
 
 -------------------
 
@@ -31,7 +31,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

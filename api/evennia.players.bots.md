@@ -1,10 +1,10 @@
 
-> Bots are a special child typeclasses of
-> Player that are  controlled by the server.
+[evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) | **[^up](evennia.players)**
 
 -------------------
 
-[evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) | **[^up](evennia.players)**
+> Bots are a special child typeclasses of
+> Player that are  controlled by the server.
 
 -------------------
 
@@ -30,7 +30,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

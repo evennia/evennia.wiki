@@ -1,4 +1,8 @@
 
+[evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) | **[^up](evennia.objects)**
+
+-------------------
+
 > This module defines the database models for all in-game objects, that
 > is, all objects that has an actual existence in-game.
 > 
@@ -12,10 +16,6 @@
 > Attributes are separate objects that store values persistently onto
 > the database object. Like everything else, they can be accessed
 > transparently through the decorating TypeClass.
-
--------------------
-
-[evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) | **[^up](evennia.objects)**
 
 -------------------
 
@@ -37,7 +37,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

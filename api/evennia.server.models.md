@@ -1,14 +1,14 @@
 
+[evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) | **[^up](evennia.server)**
+
+-------------------
+
 > Server Configuration flags
 > 
 > This holds persistent server configuration flags.
 > 
 > Config values should usually be set through the
 > manager's conf() method.
-
--------------------
-
-[evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
@@ -25,7 +25,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

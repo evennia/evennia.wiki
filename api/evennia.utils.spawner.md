@@ -1,4 +1,8 @@
 
+[evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
 > Spawner
 > 
 > The spawner takes input files containing object definitions in
@@ -69,10 +73,6 @@
 
 -------------------
 
-[evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0) | **[^up](evennia.utils)**
-
--------------------
-
 - [spawn](evennia.utils.spawner#spawn)
 
 -------------------
@@ -83,7 +83,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### spawn
 

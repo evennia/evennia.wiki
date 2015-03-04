@@ -1,4 +1,8 @@
 
+[evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L0) | **[^up](evennia.server)**
+
+-------------------
+
 > This module defines handlers for storing sessions when handles
 > sessions of users connecting to the server.
 > 
@@ -9,10 +13,6 @@
 >   PortalSessionHandler - this stores sessions created by
 >   twisted protocols. These are dumb connectors that
 >   handle network communication but holds no game info.
-
--------------------
-
-[evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
@@ -27,7 +27,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### delayed_import
 

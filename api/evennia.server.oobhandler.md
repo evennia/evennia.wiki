@@ -1,4 +1,8 @@
 
+[evennia/server/oobhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L0) | **[^up](evennia.server)**
+
+-------------------
+
 > OOBHandler - Out Of Band Handler
 > 
 > The OOBHandler.execute_cmd is called by the sessionhandler when it
@@ -9,10 +13,6 @@
 > defined in a user-supplied module. This function can then make use of
 > the oobhandler's functionality to return data, register a monitor on
 > an object's properties or start a repeating action.
-
--------------------
-
-[evennia/server/oobhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
@@ -33,7 +33,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

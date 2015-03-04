@@ -1,9 +1,9 @@
 
-> 
+[evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0) | **[^up](evennia.typeclasses)**
 
 -------------------
 
-[evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0) | **[^up](evennia.typeclasses)**
+> 
 
 -------------------
 
@@ -26,7 +26,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

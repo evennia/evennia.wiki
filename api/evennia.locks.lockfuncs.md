@@ -1,4 +1,8 @@
 
+[evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0) | **[^up](evennia.locks)**
+
+-------------------
+
 > This module provides a set of permission lock functions for use
 > with Evennia's permissions system.
 > 
@@ -82,10 +86,6 @@
 
 -------------------
 
-[evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0) | **[^up](evennia.locks)**
-
--------------------
-
 - [all](evennia.locks.lockfuncs#all)
 - [attr](evennia.locks.lockfuncs#attr)
 - [attr_eq](evennia.locks.lockfuncs#attr_eq)
@@ -124,7 +124,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### all
 

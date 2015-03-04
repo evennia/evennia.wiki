@@ -1,4 +1,8 @@
 
+[evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L0) | **[^up](evennia.help)**
+
+-------------------
+
 > Models for the help system.
 > 
 > The database-tied help system is only half of Evennia's help
@@ -7,10 +11,6 @@
 > persistent database system defined here is intended for all other
 > forms of help that do not concern commands, like information about the
 > game world, policy info, rules and similar.
-
--------------------
-
-[evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L0) | **[^up](evennia.help)**
 
 -------------------
 
@@ -32,7 +32,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

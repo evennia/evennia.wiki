@@ -1,12 +1,12 @@
 
+[evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0) | **[^up](evennia.scripts)**
+
+-------------------
+
 > This module contains the base Script class that all
 > scripts are inheriting from.
 > 
 > It also defines a few common scripts.
-
--------------------
-
-[evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0) | **[^up](evennia.scripts)**
 
 -------------------
 
@@ -38,7 +38,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

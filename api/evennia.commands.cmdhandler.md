@@ -1,4 +1,8 @@
 
+[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
+
+-------------------
+
 > Command handler
 > 
 > This module contains the infrastructure for accepting commands on the
@@ -34,10 +38,6 @@
 
 -------------------
 
-[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
-
--------------------
-
 - [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
 - [get_and_merge_cmdsets](evennia.commands.cmdhandler#get_and_merge_cmdsets)
 
@@ -53,7 +53,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### cmdhandler
 

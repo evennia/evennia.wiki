@@ -1,4 +1,8 @@
 
+[evennia/utils/ansi.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
 > ANSI - Gives colour to text.
 > 
 > Use the codes defined in ANSIPARSER in your text
@@ -11,10 +15,6 @@
 > Mostly you should not need to call parse_ansi() explicitly;
 > it is run by Evennia just before returning data to/from the
 > user.
-
--------------------
-
-[evennia/utils/ansi.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -37,7 +37,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### group
 

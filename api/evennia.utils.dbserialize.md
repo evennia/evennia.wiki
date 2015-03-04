@@ -1,4 +1,8 @@
 
+[evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
 > This module handles serialization of arbitrary python structural data,
 > intended primarily to be stored in the database. It also supports
 > storing Django model instances (which plain pickle cannot do).
@@ -16,10 +20,6 @@
 > used by Attributes - without it, one would not be able to update mutables
 > in-situ, e.g obj.db.mynestedlist[3][5] = 3 would never be saved and
 > be out of sync with the database.
-
--------------------
-
-[evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -60,7 +60,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### dbserialize
 

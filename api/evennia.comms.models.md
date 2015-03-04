@@ -1,4 +1,8 @@
 
+[evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) | **[^up](evennia.comms)**
+
+-------------------
+
 > Models for the comsystem. The Commsystem is intended to be
 > used by Players (thematic IC communication is probably
 > best handled by custom commands instead).
@@ -17,10 +21,6 @@
 > Msgs. Players can connect to channels by use of a
 > ChannelConnect object (this object is necessary to easily
 > be able to delete connections on the fly).
-
--------------------
-
-[evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) | **[^up](evennia.comms)**
 
 -------------------
 
@@ -43,7 +43,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 
 

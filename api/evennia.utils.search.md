@@ -1,4 +1,8 @@
 
+[evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
 > This is a convenient container gathering all the main
 > search methods for the various database tables.
 > 
@@ -20,10 +24,6 @@
 > 
 > > from evennia.objects.models import ObjectDB
 > > match = Object.objects.get_object_with_player(...)
-
--------------------
-
-[evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -56,7 +56,6 @@
 _(**bold** classes are found in this module)_
 
 -------------------
-
 
 ### search_channel_attribute
 
