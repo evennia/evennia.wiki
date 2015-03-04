@@ -1,5 +1,5 @@
 
-([evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0))                     (**[^](evennia.comms)**)
+[evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0) (**[^](evennia.comms)**)
 
 -------------------
 
@@ -26,7 +26,7 @@
 -------------------
 ## ChannelDBManager
 
-([evennia/comms/managers.py#L242](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L242))
+[evennia/comms/managers.py#L242](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L242)
 
 > This ChannelManager implements methods for searching
 > and manipulating Channels directly from the database.
@@ -56,7 +56,7 @@
 channel_search(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
+[evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Search the channel database for a particular channel.
 > 
@@ -69,7 +69,7 @@ channel_search(self, *args, **kwargs)
 get_all_channels(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
+[evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns all channels in game.
 
@@ -79,7 +79,7 @@ get_all_channels(self, *args, **kwargs)
 get_channel(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34))
+[evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
 
 > Return the channel object if given its key.
 > Also searches its aliases.
@@ -90,7 +90,7 @@ get_channel(self, *args, **kwargs)
 get_subscriptions(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
+[evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Return all channels a given player is subscribed to
 
@@ -99,7 +99,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 ## ChannelManager
 
-([evennia/comms/managers.py#L321](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321))
+[evennia/comms/managers.py#L321](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321)
 
 > 
 
@@ -114,7 +114,7 @@ get_subscriptions(self, *args, **kwargs)
 channel_search(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
+[evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Search the channel database for a particular channel.
 > 
@@ -127,7 +127,7 @@ channel_search(self, *args, **kwargs)
 get_all_channels(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
+[evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns all channels in game.
 
@@ -137,7 +137,7 @@ get_all_channels(self, *args, **kwargs)
 get_channel(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34))
+[evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
 
 > Return the channel object if given its key.
 > Also searches its aliases.
@@ -148,7 +148,7 @@ get_channel(self, *args, **kwargs)
 get_subscriptions(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
+[evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Return all channels a given player is subscribed to
 
@@ -157,7 +157,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 ## CommError
 
-([evennia/comms/managers.py#L19](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L19))
+[evennia/comms/managers.py#L19](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L19)
 
 > Raise by comm system, to allow feedback to player when caught.
 
@@ -171,7 +171,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 ## MsgManager
 
-([evennia/comms/managers.py#L105](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L105))
+[evennia/comms/managers.py#L105](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L105)
 
 > This MsgManager implements methods for searching
 > and manipulating Messages directly from the database.
@@ -203,7 +203,7 @@ get_subscriptions(self, *args, **kwargs)
 get_message_by_id(self, idnum=None)
 ```
 
-([evennia/comms/managers.py#L131](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L131))
+[evennia/comms/managers.py#L131](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L131)
 
 > Retrieve message by its id.
 
@@ -213,7 +213,7 @@ get_message_by_id(self, idnum=None)
 get_messages_by_channel(self, channel=None)
 ```
 
-([evennia/comms/managers.py#L180](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180))
+[evennia/comms/managers.py#L180](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180)
 
 > Get all messages sent to one channel
 
@@ -223,7 +223,7 @@ get_messages_by_channel(self, channel=None)
 get_messages_by_receiver(self, obj=None)
 ```
 
-([evennia/comms/managers.py#L166](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166))
+[evennia/comms/managers.py#L166](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166)
 
 > Get all messages sent to one give recipient
 
@@ -233,7 +233,7 @@ get_messages_by_receiver(self, obj=None)
 get_messages_by_sender(self, obj, exclude_channel_messages=False)
 ```
 
-([evennia/comms/managers.py#L138](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L138))
+[evennia/comms/managers.py#L138](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L138)
 
 > Get all messages sent by one entity - this could be either a
 > player or an object
@@ -247,7 +247,7 @@ get_messages_by_sender(self, obj, exclude_channel_messages=False)
 identify_object(self, obj=None)
 ```
 
-([evennia/comms/managers.py#L127](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L127))
+[evennia/comms/managers.py#L127](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L127)
 
 > method version for easy access
 
@@ -257,7 +257,7 @@ identify_object(self, obj=None)
 message_search(self, sender=None, receiver=None, freetext=None, dbref=None)
 ```
 
-([evennia/comms/managers.py#L186](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L186))
+[evennia/comms/managers.py#L186](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L186)
 
 > Search the message database for particular messages. At least one
 > of the arguments must be given to do a search.

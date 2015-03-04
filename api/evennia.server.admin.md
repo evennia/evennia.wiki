@@ -1,5 +1,5 @@
 
-([evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0))                     (**[^](evennia.server)**)
+[evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0) (**[^](evennia.server)**)
 
 -------------------
 
@@ -18,7 +18,7 @@
 -------------------
 ## ServerConfigAdmin
 
-([evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10))
+[evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10)
 
 > Custom admin for server configs
 

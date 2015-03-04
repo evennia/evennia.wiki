@@ -1,5 +1,5 @@
 
-([evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0))                     (**[^](evennia.utils)**)
+[evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0) (**[^](evennia.utils)**)
 
 -------------------
 

@@ -1,5 +1,5 @@
 
-([evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L0))                     (**[^](evennia.help)**)
+[evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L0) (**[^](evennia.help)**)
 
 -------------------
 
@@ -20,7 +20,7 @@
 -------------------
 ## HelpEntryAdmin
 
-([evennia/help/admin.py#L21](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21))
+[evennia/help/admin.py#L21](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21)
 
 > Sets up the admin manaager for help entries
 
@@ -34,7 +34,7 @@
 -------------------
 ## HelpEntryForm
 
-([evennia/help/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10))
+[evennia/help/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)
 
 > Defines how to display the help entry
 

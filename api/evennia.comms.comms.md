@@ -1,5 +1,5 @@
 
-([evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0))                     (**[^](evennia.comms)**)
+[evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0) (**[^](evennia.comms)**)
 
 -------------------
 
@@ -29,7 +29,7 @@
 -------------------
 ## DefaultChannel
 
-([evennia/comms/comms.py#L13](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L13))
+[evennia/comms/comms.py#L13](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L13)
 
 > This is the base class for all Comms. Inherit from this to create different
 > types of communication channels.
@@ -41,7 +41,7 @@
 __init__(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
+[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -57,7 +57,7 @@ __init__(self, *args, **kwargs)
 access(self, accessing_obj, access_type="listen", default=False)
 ```
 
-([evennia/comms/comms.py#L97](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L97))
+[evennia/comms/comms.py#L97](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L97)
 
 > Determines if another object has permission to access.
 > accessing_obj - object trying to access this one
@@ -70,7 +70,7 @@ access(self, accessing_obj, access_type="listen", default=False)
 at_channel_creation(self)
 ```
 
-([evennia/comms/comms.py#L49](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L49))
+[evennia/comms/comms.py#L49](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L49)
 
 > Called once, when the channel is first created.
 
@@ -80,7 +80,7 @@ at_channel_creation(self)
 at_first_save(self)
 ```
 
-([evennia/comms/comms.py#L21](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L21))
+[evennia/comms/comms.py#L21](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L21)
 
 > Called by the typeclass system the very first time the channel
 > is saved to the database. Generally, don't overload this but
@@ -92,7 +92,7 @@ at_first_save(self)
 at_init(self)
 ```
 
-([evennia/comms/comms.py#L325](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L325))
+[evennia/comms/comms.py#L325](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L325)
 
 > This is always called whenever this channel is initiated --
 > that is, whenever it its typeclass is cached from memory. This
@@ -106,7 +106,7 @@ at_init(self)
 channel_prefix(self, msg=None, emit=False)
 ```
 
-([evennia/comms/comms.py#L211](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L211))
+[evennia/comms/comms.py#L211](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L211)
 
 > How the channel should prefix itself for users. Return a string.
 
@@ -116,7 +116,7 @@ channel_prefix(self, msg=None, emit=False)
 connect(self, player=None)
 ```
 
-([evennia/comms/comms.py#L66](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L66))
+[evennia/comms/comms.py#L66](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L66)
 
 > Connect the user to this channel. This checks access.
 
@@ -126,7 +126,7 @@ connect(self, player=None)
 delete(self)
 ```
 
-([evennia/comms/comms.py#L106](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L106))
+[evennia/comms/comms.py#L106](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L106)
 
 > Deletes channel while also cleaning up channelhandler
 
@@ -136,7 +136,7 @@ delete(self)
 disconnect(self, player=None)
 ```
 
-([evennia/comms/comms.py#L83](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L83))
+[evennia/comms/comms.py#L83](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L83)
 
 > Disconnect user from this channel.
 
@@ -146,7 +146,7 @@ disconnect(self, player=None)
 distribute_message(self, msg, online=False)
 ```
 
-([evennia/comms/comms.py#L130](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L130))
+[evennia/comms/comms.py#L130](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L130)
 
 > Method for grabbing all listeners that a message should be sent to on
 > this channel, and sending them a message.
@@ -157,7 +157,7 @@ distribute_message(self, msg, online=False)
 format_external(self, msg, senders, emit=False)
 ```
 
-([evennia/comms/comms.py#L248](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L248))
+[evennia/comms/comms.py#L248](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L248)
 
 > Used for formatting external messages. This is needed as a separate
 > operation because the senders of external messages may not be in-game
@@ -173,7 +173,7 @@ format_external(self, msg, senders, emit=False)
 format_message(self, msg, emit=False)
 ```
 
-([evennia/comms/comms.py#L265](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L265))
+[evennia/comms/comms.py#L265](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L265)
 
 > Formats a message body for display.
 > 
@@ -186,7 +186,7 @@ format_message(self, msg, emit=False)
 format_senders(self, senders=None)
 ```
 
-([evennia/comms/comms.py#L218](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L218))
+[evennia/comms/comms.py#L218](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L218)
 
 > Function used to format a list of sender names.
 > 
@@ -200,7 +200,7 @@ format_senders(self, senders=None)
 has_connection(self, player=None)
 ```
 
-([evennia/comms/comms.py#L57](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L57))
+[evennia/comms/comms.py#L57](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L57)
 
 > Checks so this player is actually listening
 > to this channel.
@@ -211,7 +211,7 @@ has_connection(self, player=None)
 message_transform(self, msg, emit=False, prefix=True, sender_strings=None, external=False)
 ```
 
-([evennia/comms/comms.py#L116](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L116))
+[evennia/comms/comms.py#L116](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L116)
 
 > Generates the formatted string sent to listeners on a channel.
 
@@ -221,7 +221,7 @@ message_transform(self, msg, emit=False, prefix=True, sender_strings=None, exter
 msg(self, msgobj, header=None, senders=None, sender_strings=None, persistent=False, online=False, emit=False, external=False)
 ```
 
-([evennia/comms/comms.py#L144](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L144))
+[evennia/comms/comms.py#L144](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L144)
 
 > Send the given message to all players connected to channel. Note that
 > no permission-checking is done here; it is assumed to have been
@@ -255,7 +255,7 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, persistent=Fal
 pose_transform(self, msg, sender_string=None)
 ```
 
-([evennia/comms/comms.py#L230](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L230))
+[evennia/comms/comms.py#L230](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L230)
 
 > Detects if the sender is posing, and modifies the message accordingly.
 
@@ -265,7 +265,7 @@ pose_transform(self, msg, sender_string=None)
 post_join_channel(self, joiner=None)
 ```
 
-([evennia/comms/comms.py#L291](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L291))
+[evennia/comms/comms.py#L291](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L291)
 
 > Run right after an object or player joins a channel.
 
@@ -275,7 +275,7 @@ post_join_channel(self, joiner=None)
 post_leave_channel(self, leaver=None)
 ```
 
-([evennia/comms/comms.py#L304](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L304))
+[evennia/comms/comms.py#L304](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L304)
 
 > Run right after an object or player leaves a channel.
 
@@ -285,7 +285,7 @@ post_leave_channel(self, leaver=None)
 post_send_message(self, msg=None)
 ```
 
-([evennia/comms/comms.py#L319](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L319))
+[evennia/comms/comms.py#L319](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L319)
 
 > Run after a message is sent to the channel.
 
@@ -295,7 +295,7 @@ post_send_message(self, msg=None)
 pre_join_channel(self, joiner=None)
 ```
 
-([evennia/comms/comms.py#L284](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L284))
+[evennia/comms/comms.py#L284](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L284)
 
 > Run right before a channel is joined. If this returns a false value,
 > channel joining is aborted.
@@ -306,7 +306,7 @@ pre_join_channel(self, joiner=None)
 pre_leave_channel(self, leaver=None)
 ```
 
-([evennia/comms/comms.py#L297](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L297))
+[evennia/comms/comms.py#L297](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L297)
 
 > Run right before a user leaves a channel. If this returns a false
 > value, leaving the channel will be aborted.
@@ -317,7 +317,7 @@ pre_leave_channel(self, leaver=None)
 pre_send_message(self, msg=None)
 ```
 
-([evennia/comms/comms.py#L310](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L310))
+[evennia/comms/comms.py#L310](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L310)
 
 > Run before a message is sent to the channel.
 > 
@@ -330,7 +330,7 @@ pre_send_message(self, msg=None)
 tempmsg(self, message, header=None, senders=None)
 ```
 
-([evennia/comms/comms.py#L202](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L202))
+[evennia/comms/comms.py#L202](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L202)
 
 > A wrapper for sending non-persistent messages.
 

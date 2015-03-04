@@ -1,5 +1,5 @@
 
-([evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0))                     (**[^](evennia.players)**)
+[evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0) (**[^](evennia.players)**)
 
 -------------------
 
@@ -40,7 +40,7 @@
 -------------------
 ## PlayerDB
 
-([evennia/players/models.py#L48](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L48))
+[evennia/players/models.py#L48](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L48)
 
 > This is a special model using Django's 'profile' functionality
 > and extends the default Django User model. It is defined as such
@@ -73,7 +73,7 @@
 __init__(self, *args, **kwargs)
 ```
 
-([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
+[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -89,7 +89,7 @@ __init__(self, *args, **kwargs)
 cmdset_storage_del(self)
 ```
 
-([evennia/players/models.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132))
+[evennia/players/models.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132)
 
 > Deleter. Allows for del self.name
 
@@ -99,7 +99,7 @@ cmdset_storage_del(self)
 cmdset_storage_get(self)
 ```
 
-([evennia/players/models.py#L114](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114))
+[evennia/players/models.py#L114](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114)
 
 > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
@@ -109,7 +109,7 @@ cmdset_storage_get(self)
 cmdset_storage_set(self, value=None)
 ```
 
-([evennia/players/models.py#L123](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123))
+[evennia/players/models.py#L123](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123)
 
 > Setter. Allows for self.name = value. Stores as a comma-separated
 > string.

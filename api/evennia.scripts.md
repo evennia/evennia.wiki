@@ -1,5 +1,5 @@
 
-([evennia/scripts/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/__init__.py#L0))                     (**[^](evennia)**)
+[evennia/scripts/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/__init__.py#L0) (**[^](evennia)**)
 
 > This sub-package holds the Scripts system. Scripts are database
 > entities that can store data both in connection to Objects and Players

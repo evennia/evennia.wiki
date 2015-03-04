@@ -1,5 +1,5 @@
 
-([evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0))                     (**[^](evennia.utils.idmapper)**)
+[evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0) (**[^](evennia.utils.idmapper)**)
 
 -------------------
 
@@ -17,7 +17,7 @@
 -------------------
 ## SharedMemoryManager
 
-([evennia/utils/idmapper/manager.py#L6](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L6))
+[evennia/utils/idmapper/manager.py#L6](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L6)
 
 > 
 
@@ -32,7 +32,7 @@
 get(self, **kwargs)
 ```
 
-([evennia/utils/idmapper/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15))
+[evennia/utils/idmapper/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)
 
 > 
 

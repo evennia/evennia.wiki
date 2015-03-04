@@ -39,7 +39,7 @@ _FUNC = \
 {funcname}({args}{kwargs}{vargs}{vkwargs})
 ```
 
-({path})
+{path}
 
 {doc}
 """
@@ -49,7 +49,7 @@ _CLASS = \
 -------------------
 {section} {header}
 
-({path})
+{path}
 
 {doc}
 
@@ -63,7 +63,7 @@ _CLASS = \
 
 _MODULE = \
 """
-({path})                     ({up})
+{path} ({up})
 
 -------------------
 
@@ -79,7 +79,7 @@ _MODULE = \
 
 _PACKAGE = \
 """
-({path})                     ({up})
+{path} ({up})
 
 {doc}
 
