@@ -3,17 +3,18 @@
 
 -------------------
 
-> Logging facilities
-> 
-> These are thin wrappers on top of Twisted's logging facilities; logs
-> are all directed either to stdout (if Evennia is running in
-> interactive mode) or to game/logs.
-> 
-> The log_file() function uses its own threading system to log to
-> arbitrary files in game/logs.
-> 
-> Note: All logging functions have two aliases, log_type() and
-> log_typemsg(). This is for historical, back-compatible reasons.
+
+ > Logging facilities
+
+ > These are thin wrappers on top of Twisted's logging facilities; logs
+ > are all directed either to stdout (if Evennia is running in
+ > interactive mode) or to game/logs.
+
+ > The log_file() function uses its own threading system to log to
+ > arbitrary files in game/logs.
+
+ > Note: All logging functions have two aliases, log_type() and
+ > log_typemsg(). This is for historical, back-compatible reasons.
 
 -------------------
 
@@ -47,7 +48,8 @@ _(classes found in this module are **bold**)_
 ```python
 log_dep(depmsg=None)
 ```
-> Prints a deprecation message
+
+ > Prints a deprecation message
 
 
 ### log_dep
@@ -55,7 +57,8 @@ log_dep(depmsg=None)
 ```python
 log_dep(depmsg=None)
 ```
-> Prints a deprecation message
+
+ > Prints a deprecation message
 
 
 ### log_err
@@ -63,9 +66,10 @@ log_dep(depmsg=None)
 ```python
 log_err(errmsg=None)
 ```
-> Prints/logs an error message to the server log.
-> 
-> errormsg: (string) The message to be logged.
+
+ > Prints/logs an error message to the server log.
+
+ > errormsg: (string) The message to be logged.
 
 
 ### log_err
@@ -73,9 +77,10 @@ log_err(errmsg=None)
 ```python
 log_err(errmsg=None)
 ```
-> Prints/logs an error message to the server log.
-> 
-> errormsg: (string) The message to be logged.
+
+ > Prints/logs an error message to the server log.
+
+ > errormsg: (string) The message to be logged.
 
 
 ### log_file
@@ -83,9 +88,10 @@ log_err(errmsg=None)
 ```python
 log_file(msg, filename="game.log")
 ```
-> Arbitrary file logger using threads.  Filename defaults to
-> 'game.log'. All logs will appear in the logs directory and log
-> entries will start on new lines following datetime info.
+
+ > Arbitrary file logger using threads.  Filename defaults to
+ > 'game.log'. All logs will appear in the logs directory and log
+ > entries will start on new lines following datetime info.
 
 
 ### log_info
@@ -93,9 +99,10 @@ log_file(msg, filename="game.log")
 ```python
 log_info(infomsg=None)
 ```
-> Prints any generic debugging/informative info that should appear in the log.
-> 
-> infomsg: (string) The message to be logged.
+
+ > Prints any generic debugging/informative info that should appear in the log.
+
+ > infomsg: (string) The message to be logged.
 
 
 ### log_info
@@ -103,9 +110,10 @@ log_info(infomsg=None)
 ```python
 log_info(infomsg=None)
 ```
-> Prints any generic debugging/informative info that should appear in the log.
-> 
-> infomsg: (string) The message to be logged.
+
+ > Prints any generic debugging/informative info that should appear in the log.
+
+ > infomsg: (string) The message to be logged.
 
 
 ### log_trace
@@ -113,9 +121,10 @@ log_info(infomsg=None)
 ```python
 log_trace(errmsg=None)
 ```
-> Log a traceback to the log. This should be called
-> from within an exception. errmsg is optional and
-> adds an extra line with added info.
+
+ > Log a traceback to the log. This should be called
+ > from within an exception. errmsg is optional and
+ > adds an extra line with added info.
 
 
 ### log_trace
@@ -123,9 +132,10 @@ log_trace(errmsg=None)
 ```python
 log_trace(errmsg=None)
 ```
-> Log a traceback to the log. This should be called
-> from within an exception. errmsg is optional and
-> adds an extra line with added info.
+
+ > Log a traceback to the log. This should be called
+ > from within an exception. errmsg is optional and
+ > adds an extra line with added info.
 
 
 ### log_warn
@@ -133,9 +143,10 @@ log_trace(errmsg=None)
 ```python
 log_warn(warnmsg=None)
 ```
-> Prints/logs any warnings that aren't critical but should be noted.
-> 
-> warnmsg: (string) The message to be logged.
+
+ > Prints/logs any warnings that aren't critical but should be noted.
+
+ > warnmsg: (string) The message to be logged.
 
 
 ### log_warn
@@ -143,9 +154,10 @@ log_warn(warnmsg=None)
 ```python
 log_warn(warnmsg=None)
 ```
-> Prints/logs any warnings that aren't critical but should be noted.
-> 
-> warnmsg: (string) The message to be logged.
+
+ > Prints/logs any warnings that aren't critical but should be noted.
+
+ > warnmsg: (string) The message to be logged.
 
 
 

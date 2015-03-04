@@ -3,7 +3,8 @@
 
 -------------------
 
-> 
+
+
 
 -------------------
 
@@ -37,7 +38,8 @@ _(classes found in this module are **bold**)_
 ## ChannelAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)]
 
-> 
+
+
 
 
 
@@ -48,7 +50,8 @@ _(classes found in this module are **bold**)_
 ```python
 subscriptions(self, obj=None)
 ```
-> Helper method to get subs from a channel
+
+ > Helper method to get subs from a channel
 
 
 
@@ -57,7 +60,8 @@ subscriptions(self, obj=None)
 ## ChannelAttributeInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)]
 
-> 
+
+
 
 
 
@@ -70,7 +74,8 @@ subscriptions(self, obj=None)
 ## ChannelTagInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)]
 
-> 
+
+
 
 
 
@@ -83,7 +88,8 @@ subscriptions(self, obj=None)
 ## MsgAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
 
-> 
+
+
 
 
 

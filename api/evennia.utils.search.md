@@ -3,27 +3,28 @@
 
 -------------------
 
-> This is a convenient container gathering all the main
-> search methods for the various database tables.
-> 
-> It is intended to be used e.g. as
-> 
-> > from evennia.utils import search
-> > match = search.objects(...)
-> 
-> Note that this is not intended to be a complete listing of all search
-> methods! You need to refer to the respective manager to get all
-> possible search methods. To get to the managers from your code, import
-> the database model and call its 'objects' property.
-> 
-> Also remember that all commands in this file return lists (also if
-> there is only one match) unless noted otherwise.
-> 
-> Example: To reach the search method 'get_object_with_player'
->   in evennia/objects/managers.py:
-> 
-> > from evennia.objects.models import ObjectDB
-> > match = Object.objects.get_object_with_player(...)
+
+ > This is a convenient container gathering all the main
+ > search methods for the various database tables.
+
+ > It is intended to be used e.g. as
+
+ > > from evennia.utils import search
+ > > match = search.objects(...)
+
+ > Note that this is not intended to be a complete listing of all search
+ > methods! You need to refer to the respective manager to get all
+ > possible search methods. To get to the managers from your code, import
+ > the database model and call its 'objects' property.
+
+ > Also remember that all commands in this file return lists (also if
+ > there is only one match) unless noted otherwise.
+
+ > Example: To reach the search method 'get_object_with_player'
+  in evennia/objects/managers.py:
+
+ > > from evennia.objects.models import ObjectDB
+ > > match = Object.objects.get_object_with_player(...)
 
 -------------------
 
@@ -66,7 +67,8 @@ _(classes found in this module are **bold**)_
 ```python
 search_channel_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-> 
+
+
 
 
 ### search_channel_tag
@@ -74,7 +76,8 @@ search_channel_attribute(key=None, category=None, value=None, strvalue=None)
 ```python
 search_channel_tag(key=None, category=None)
 ```
-> 
+
+
 
 
 ### search_object_attribute
@@ -82,7 +85,8 @@ search_channel_tag(key=None, category=None)
 ```python
 search_object_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-> 
+
+
 
 
 ### search_object_tag
@@ -90,7 +94,8 @@ search_object_attribute(key=None, category=None, value=None, strvalue=None)
 ```python
 search_object_tag(key=None, category=None)
 ```
-> 
+
+
 
 
 ### search_player_attribute
@@ -98,7 +103,8 @@ search_object_tag(key=None, category=None)
 ```python
 search_player_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-> 
+
+
 
 
 ### search_player_tag
@@ -106,7 +112,8 @@ search_player_attribute(key=None, category=None, value=None, strvalue=None)
 ```python
 search_player_tag(key=None, category=None)
 ```
-> 
+
+
 
 
 ### search_script_attribute
@@ -114,7 +121,8 @@ search_player_tag(key=None, category=None)
 ```python
 search_script_attribute(key=None, category=None, value=None, strvalue=None)
 ```
-> 
+
+
 
 
 ### search_script_tag
@@ -122,7 +130,8 @@ search_script_attribute(key=None, category=None, value=None, strvalue=None)
 ```python
 search_script_tag(key=None, category=None)
 ```
-> 
+
+
 
 
 ### search_object_tag
@@ -130,7 +139,8 @@ search_script_tag(key=None, category=None)
 ```python
 search_object_tag(key=None, category=None)
 ```
-> 
+
+
 
 
 

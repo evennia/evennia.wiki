@@ -3,12 +3,13 @@
 
 -------------------
 
-> Django ID mapper
-> 
-> Modified for Evennia by making sure that no model references
-> leave caching unexpectedly (no use of WeakRefs).
-> 
-> Also adds cache_size() for monitoring the size of the cache.
+
+ > Django ID mapper
+
+ > Modified for Evennia by making sure that no model references
+ > leave caching unexpectedly (no use of WeakRefs).
+
+ > Also adds cache_size() for monitoring the size of the cache.
 
 -------------------
 
@@ -49,17 +50,18 @@ _(classes found in this module are **bold**)_
 ```python
 cache_size(mb=True)
 ```
-> Calculate statistics about the cache.
-> 
-> Note: we cannot get reliable memory statistics from the cache -
-> whereas we could do getsizof each object in cache, the result is
-> highly imprecise and for a large number of object the result is
-> many times larger than the actual memory use of the entire server;
-> Python is clearly reusing memory behind the scenes that we cannot
-> catch in an easy way here.  Ideas are appreciated. /Griatch
-> 
-> Returns
->   total_num, {objclass:total_num, ...}
+
+ > Calculate statistics about the cache.
+
+ > Note: we cannot get reliable memory statistics from the cache -
+ > whereas we could do getsizof each object in cache, the result is
+ > highly imprecise and for a large number of object the result is
+ > many times larger than the actual memory use of the entire server;
+ > Python is clearly reusing memory behind the scenes that we cannot
+ > catch in an easy way here.  Ideas are appreciated. /Griatch
+
+ > Returns
+  total_num, {objclass:total_num, ...}
 
 
 ### conditional_flush
@@ -67,14 +69,15 @@ cache_size(mb=True)
 ```python
 conditional_flush(max_rmem, force=False)
 ```
-> Flush the cache if the estimated memory usage exceeds max_rmem.
-> 
-> The flusher has a timeout to avoid flushing over and over
-> in particular situations (this means that for some setups
-> the memory usage will exceed the requirement and a server with
-> more memory is probably required for the given game)
-> 
-> force - forces a flush, regardless of timeout.
+
+ > Flush the cache if the estimated memory usage exceeds max_rmem.
+
+ > The flusher has a timeout to avoid flushing over and over
+ > in particular situations (this means that for some setups
+ > the memory usage will exceed the requirement and a server with
+ > more memory is probably required for the given game)
+
+ > force - forces a flush, regardless of timeout.
 
 
 ### flush_cache
@@ -82,12 +85,13 @@ conditional_flush(max_rmem, force=False)
 ```python
 flush_cache(**kwargs)
 ```
-> Flush idmapper cache. When doing so the cache will
-> look for a property _idmapper_cache_flush_safe on the
-> class/subclass instance and only flush if this
-> is True.
-> 
-> Uses a signal so we make sure to catch cascades.
+
+ > Flush idmapper cache. When doing so the cache will
+ > look for a property _idmapper_cache_flush_safe on the
+ > class/subclass instance and only flush if this
+ > is True.
+
+ > Uses a signal so we make sure to catch cascades.
 
 
 ### flush_cached_instance
@@ -95,7 +99,8 @@ flush_cache(**kwargs)
 ```python
 flush_cached_instance(sender, instance=None, **kwargs)
 ```
-> Flush the idmapper cache only for a given instance
+
+ > Flush the idmapper cache only for a given instance
 
 
 ### update_cached_instance
@@ -103,7 +108,8 @@ flush_cached_instance(sender, instance=None, **kwargs)
 ```python
 update_cached_instance(sender, instance=None, **kwargs)
 ```
-> Re-cache the given instance in the idmapper cache
+
+ > Re-cache the given instance in the idmapper cache
 
 
 
@@ -112,7 +118,8 @@ update_cached_instance(sender, instance=None, **kwargs)
 ## SharedMemoryModel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L193)]
 
-> Base class for idmapped objects. Inherit from this.
+
+ > Base class for idmapped objects. Inherit from this.
 
 
 
@@ -123,83 +130,92 @@ update_cached_instance(sender, instance=None, **kwargs)
 ```python
 cache_instance(cls, instance, new=False)
 ```
-> Method to store an instance in the cache.
-> 
-> #### Args:
->  - **instance** (Class instance):  the instance to cache
->  - **new** (bool, optional):  this is the first time this
->   instance is cached (i.e. this is not an update
->   operation).
+
+ > Method to store an instance in the cache.
+
+#### Args:
+ - **instance** (Class instance):  the instance to cache
+ - **new** (bool, optional):  this is the first time this
+  instance is cached (i.e. this is not an update
+  operation).
 
 ### SharedMemoryModel.delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L323)]
 ```python
 delete(self, *args, **kwargs)
 ```
-> Delete the object, clearing cache
+
+ > Delete the object, clearing cache
 
 ### SharedMemoryModel.flush_cached_instance
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L284)]
 ```python
 flush_cached_instance(cls, instance, force=True)
 ```
-> Method to flush an instance from the cache. The instance will
-> always be flushed from the cache, since this is most likely
-> called from delete(), and we want to make sure we don't cache
-> dead objects.
+
+ > Method to flush an instance from the cache. The instance will
+ > always be flushed from the cache, since this is most likely
+ > called from delete(), and we want to make sure we don't cache
+ > dead objects.
 
 ### SharedMemoryModel.flush_from_cache
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L311)]
 ```python
 flush_from_cache(self, force=False)
 ```
-> Flush this instance from the instance cache. Use
-> force to override recache_protection for the object.
+
+ > Flush this instance from the instance cache. Use
+ > force to override recache_protection for the object.
 
 ### SharedMemoryModel.flush_instance_cache
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L296)]
 ```python
 flush_instance_cache(cls, force=False)
 ```
-> This will clean safe objects from the cache. Use force
-> keyword to remove all objects, safe or not.
+
+ > This will clean safe objects from the cache. Use force
+ > keyword to remove all objects, safe or not.
 
 ### SharedMemoryModel.get_all_cached_instances
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L270)]
 ```python
 get_all_cached_instances(cls=None)
 ```
-> return the objects so far cached by idmapper for this class.
+
+ > return the objects so far cached by idmapper for this class.
 
 ### SharedMemoryModel.get_cached_instance
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L239)]
 ```python
 get_cached_instance(cls, id=None)
 ```
-> Method to retrieve a cached instance by pk value. Returns None when not found
-> (which will always be the case when caching is disabled for this class). Please
-> note that the lookup will be done even when instance caching is disabled.
+
+ > Method to retrieve a cached instance by pk value. Returns None when not found
+ > (which will always be the case when caching is disabled for this class). Please
+ > note that the lookup will be done even when instance caching is disabled.
 
 ### SharedMemoryModel.save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L331)]
 ```python
 save(self, *args, **kwargs)
 ```
-> Central database save operation.
-> 
-> Arguments as per django documentation
-> 
-> Calls:
->   self.at_<fieldname>_postsave(new)
->   # this is a wrapper set by oobhandler:
->   self._oob_at_<fieldname>_postsave()
+
+ > Central database save operation.
+
+ > Arguments as per django documentation
+
+ > Calls:
+  self.at_<fieldname>_postsave(new)
+  # this is a wrapper set by oobhandler:
+  self._oob_at_<fieldname>_postsave()
 
 ### SharedMemoryModel.set_recache_protection
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L319)]
 ```python
 set_recache_protection(self, mode=True)
 ```
-> set if this instance should be allowed to be recached.
+
+ > set if this instance should be allowed to be recached.
 
 
 
@@ -208,7 +224,8 @@ set_recache_protection(self, mode=True)
 ## SharedMemoryModelBase
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L44)]
 
-> 
+
+
 
 
 
@@ -221,7 +238,8 @@ set_recache_protection(self, mode=True)
 ## WeakSharedMemoryModel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L393)]
 
-> Uses a WeakValue dictionary for caching instead of a regular one
+
+ > Uses a WeakValue dictionary for caching instead of a regular one
 
 
 
@@ -232,83 +250,92 @@ set_recache_protection(self, mode=True)
 ```python
 cache_instance(cls, instance, new=False)
 ```
-> Method to store an instance in the cache.
-> 
-> #### Args:
->  - **instance** (Class instance):  the instance to cache
->  - **new** (bool, optional):  this is the first time this
->   instance is cached (i.e. this is not an update
->   operation).
+
+ > Method to store an instance in the cache.
+
+#### Args:
+ - **instance** (Class instance):  the instance to cache
+ - **new** (bool, optional):  this is the first time this
+  instance is cached (i.e. this is not an update
+  operation).
 
 ### WeakSharedMemoryModel.delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L323)]
 ```python
 delete(self, *args, **kwargs)
 ```
-> Delete the object, clearing cache
+
+ > Delete the object, clearing cache
 
 ### WeakSharedMemoryModel.flush_cached_instance
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L284)]
 ```python
 flush_cached_instance(cls, instance, force=True)
 ```
-> Method to flush an instance from the cache. The instance will
-> always be flushed from the cache, since this is most likely
-> called from delete(), and we want to make sure we don't cache
-> dead objects.
+
+ > Method to flush an instance from the cache. The instance will
+ > always be flushed from the cache, since this is most likely
+ > called from delete(), and we want to make sure we don't cache
+ > dead objects.
 
 ### WeakSharedMemoryModel.flush_from_cache
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L311)]
 ```python
 flush_from_cache(self, force=False)
 ```
-> Flush this instance from the instance cache. Use
-> force to override recache_protection for the object.
+
+ > Flush this instance from the instance cache. Use
+ > force to override recache_protection for the object.
 
 ### WeakSharedMemoryModel.flush_instance_cache
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L296)]
 ```python
 flush_instance_cache(cls, force=False)
 ```
-> This will clean safe objects from the cache. Use force
-> keyword to remove all objects, safe or not.
+
+ > This will clean safe objects from the cache. Use force
+ > keyword to remove all objects, safe or not.
 
 ### WeakSharedMemoryModel.get_all_cached_instances
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L270)]
 ```python
 get_all_cached_instances(cls=None)
 ```
-> return the objects so far cached by idmapper for this class.
+
+ > return the objects so far cached by idmapper for this class.
 
 ### WeakSharedMemoryModel.get_cached_instance
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L239)]
 ```python
 get_cached_instance(cls, id=None)
 ```
-> Method to retrieve a cached instance by pk value. Returns None when not found
-> (which will always be the case when caching is disabled for this class). Please
-> note that the lookup will be done even when instance caching is disabled.
+
+ > Method to retrieve a cached instance by pk value. Returns None when not found
+ > (which will always be the case when caching is disabled for this class). Please
+ > note that the lookup will be done even when instance caching is disabled.
 
 ### WeakSharedMemoryModel.save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L331)]
 ```python
 save(self, *args, **kwargs)
 ```
-> Central database save operation.
-> 
-> Arguments as per django documentation
-> 
-> Calls:
->   self.at_<fieldname>_postsave(new)
->   # this is a wrapper set by oobhandler:
->   self._oob_at_<fieldname>_postsave()
+
+ > Central database save operation.
+
+ > Arguments as per django documentation
+
+ > Calls:
+  self.at_<fieldname>_postsave(new)
+  # this is a wrapper set by oobhandler:
+  self._oob_at_<fieldname>_postsave()
 
 ### WeakSharedMemoryModel.set_recache_protection
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L319)]
 ```python
 set_recache_protection(self, mode=True)
 ```
-> set if this instance should be allowed to be recached.
+
+ > set if this instance should be allowed to be recached.
 
 
 
@@ -317,7 +344,8 @@ set_recache_protection(self, mode=True)
 ## WeakSharedMemoryModelBase
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L383)]
 
-> Uses a WeakValue dictionary for caching instead of a regular one
+
+ > Uses a WeakValue dictionary for caching instead of a regular one
 
 
 

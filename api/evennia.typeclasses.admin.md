@@ -3,7 +3,8 @@
 
 -------------------
 
-> 
+
+
 
 -------------------
 
@@ -38,7 +39,8 @@ _(classes found in this module are **bold**)_
 ## AttributeAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L51)]
 
-> Defines how to display the attributes
+
+ > Defines how to display the attributes
 
 
 
@@ -49,7 +51,8 @@ _(classes found in this module are **bold**)_
 ```python
 get_readonly_fields(self, request, obj=None)
 ```
-> 
+
+
 
 
 
@@ -58,7 +61,8 @@ get_readonly_fields(self, request, obj=None)
 ## AttributeInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L18)]
 
-> Inline creation of player attributes
+
+ > Inline creation of player attributes
 
 
 
@@ -69,21 +73,24 @@ get_readonly_fields(self, request, obj=None)
 ```python
 key(self, instance=None)
 ```
-> 
+
+
 
 ### AttributeInline.strvalue
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)]
 ```python
 strvalue(self, instance=None)
 ```
-> 
+
+
 
 ### AttributeInline.value
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)]
 ```python
 value(self, instance=None)
 ```
-> 
+
+
 
 
 
@@ -92,7 +99,8 @@ value(self, instance=None)
 ## TagAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L7)]
 
-> 
+
+
 
 
 
@@ -105,7 +113,8 @@ value(self, instance=None)
 ## TagInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L11)]
 
-> 
+
+
 
 
 

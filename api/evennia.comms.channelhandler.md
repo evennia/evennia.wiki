@@ -3,28 +3,29 @@
 
 -------------------
 
-> The channel handler handles the stored set of channels
-> and how they are represented against the cmdhandler.
-> 
-> If there is a channel named 'newbie', we want to be able
-> to just write
-> 
-> > newbie Hello!
-> 
-> For this to work, 'newbie', the name of the channel, must
-> be identified by the cmdhandler as a command name. The
-> channelhandler stores all channels as custom 'commands'
-> that the cmdhandler can import and look through.
-> 
-> Warning - channel names take precedence over command names,
-> so make sure to not pick clashing channel names.
-> 
-> Unless deleting a channel you normally don't need to bother about
-> the channelhandler at all - the create_channel method handles the update.
-> 
-> To delete a channel cleanly, delete the channel object, then call
-> update() on the channelhandler. Or use Channel.objects.delete() which
-> does this for you.
+
+ > The channel handler handles the stored set of channels
+ > and how they are represented against the cmdhandler.
+
+ > If there is a channel named 'newbie', we want to be able
+ > to just write
+
+ > > newbie Hello!
+
+ > For this to work, 'newbie', the name of the channel, must
+ > be identified by the cmdhandler as a command name. The
+ > channelhandler stores all channels as custom 'commands'
+ > that the cmdhandler can import and look through.
+
+ > Warning - channel names take precedence over command names,
+ > so make sure to not pick clashing channel names.
+
+ > Unless deleting a channel you normally don't need to bother about
+ > the channelhandler at all - the create_channel method handles the update.
+
+ > To delete a channel cleanly, delete the channel object, then call
+ > update() on the channelhandler. Or use Channel.objects.delete() which
+ > does this for you.
 
 -------------------
 
@@ -54,23 +55,25 @@ _(classes found in this module are **bold**)_
 ## ChannelCommand
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L30)]
 
-> Channel
-> 
-> Usage:
->   <channel name or alias>  <message>
-> 
-> This is a channel. If you have subscribed to it, you can send to
-> it by entering its name or alias, followed by the text you want to
-> send.
+
+ > Channel
+
+ > Usage:
+  <channel name or alias>  <message>
+
+ > This is a channel. If you have subscribed to it, you can send to
+ > it by entering its name or alias, followed by the text you want to
+ > send.
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
 __init__(self, **kwargs)
 ```
-> the lockhandler works the same as for objects.
-> optional kwargs will be set as properties on the Command at runtime,
-> overloading evential same-named class properties.
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
 
 
 
@@ -81,15 +84,17 @@ __init__(self, **kwargs)
 ```python
 func(self)
 ```
-> Create a new message and send it to channel, using
-> the already formatted input.
+
+ > Create a new message and send it to channel, using
+ > the already formatted input.
 
 ### ChannelCommand.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L49)]
 ```python
 parse(self)
 ```
-> Simple parser
+
+ > Simple parser
 
 
 
@@ -98,20 +103,22 @@ parse(self)
 ## ChannelHandler
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L83)]
 
-> The ChannelHandler manages all active in-game channels and
-> dynamically creates channel commands for users so that they can
-> just give the channek's key or alias to write to it. Whenever a
-> new channel is created in the database, the update() method on
-> this handler must be called to sync it with the database (this is
-> done automatically if creating the channel with
-> evennia.create_channel())
+
+ > The ChannelHandler manages all active in-game channels and
+ > dynamically creates channel commands for users so that they can
+ > just give the channek's key or alias to write to it. Whenever a
+ > new channel is created in the database, the update() method on
+ > this handler must be called to sync it with the database (this is
+ > done automatically if creating the channel with
+ > evennia.create_channel())
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
 ```python
 __init__(self)
 ```
-> Initializes the channel handler's internal state.
+
+ > Initializes the channel handler's internal state.
 
 
 
@@ -122,32 +129,36 @@ __init__(self)
 ```python
 add_channel(self, channel=None)
 ```
-> Add an individual channel to the handler. This should be
-> called whenever a new channel is created. To
-> remove a channel, simply delete the channel object
-> and run self.update on the handler.
+
+ > Add an individual channel to the handler. This should be
+ > called whenever a new channel is created. To
+ > remove a channel, simply delete the channel object
+ > and run self.update on the handler.
 
 ### ChannelHandler.clear
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L106)]
 ```python
 clear(self)
 ```
-> Reset the cache storage.
+
+ > Reset the cache storage.
 
 ### ChannelHandler.get_cmdset
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
 ```python
 get_cmdset(self, source_object=None)
 ```
-> Retrieve cmdset for channels this source_object has
-> access to send to.
+
+ > Retrieve cmdset for channels this source_object has
+ > access to send to.
 
 ### ChannelHandler.update
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L147)]
 ```python
 update(self)
 ```
-> Updates the handler completely.
+
+ > Updates the handler completely.
 
 
 

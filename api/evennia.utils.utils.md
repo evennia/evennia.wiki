@@ -3,10 +3,11 @@
 
 -------------------
 
-> General helper functions that don't fit neatly under any given category.
-> 
-> They provide some useful string and conversion methods that might
-> be of use when designing your own game.
+
+ > General helper functions that don't fit neatly under any given category.
+
+ > They provide some useful string and conversion methods that might
+ > be of use when designing your own game.
 
 -------------------
 
@@ -75,8 +76,9 @@ _(classes found in this module are **bold**)_
 ```python
 all_from_module(module=None)
 ```
-> Return all global-level variables from a module as a dict.
-> Ignores modules and variable names starting with an underscore.
+
+ > Return all global-level variables from a module as a dict.
+ > Ignores modules and variable names starting with an underscore.
 
 
 ### calledby
@@ -84,10 +86,11 @@ all_from_module(module=None)
 ```python
 calledby(callerdepth=1)
 ```
-> Only to be used for debug purposes.
-> Insert this debug function in another function; it will print
-> which function called it. With callerdepth > 1, it will print the
-> caller of the caller etc.
+
+ > Only to be used for debug purposes.
+ > Insert this debug function in another function; it will print
+ > which function called it. With callerdepth > 1, it will print the
+ > caller of the caller etc.
 
 
 ### check_evennia_dependencies
@@ -95,9 +98,10 @@ calledby(callerdepth=1)
 ```python
 check_evennia_dependencies()
 ```
-> Checks the versions of Evennia's dependencies.
-> 
-> Returns False if a show-stopping version mismatch is found.
+
+ > Checks the versions of Evennia's dependencies.
+
+ > Returns False if a show-stopping version mismatch is found.
 
 
 ### class_from_module
@@ -105,11 +109,12 @@ check_evennia_dependencies()
 ```python
 class_from_module(path, defaultpaths=None)
 ```
-> Return a class from a module, given the module's path. This is
-> primarily used to convert db_typeclass_path:s to classes.
-> 
-> if a list of defaultpaths is given, try subsequent runs by
-> prepending those paths to the given path.
+
+ > Return a class from a module, given the module's path. This is
+ > primarily used to convert db_typeclass_path:s to classes.
+
+ > if a list of defaultpaths is given, try subsequent runs by
+ > prepending those paths to the given path.
 
 
 ### clean_object_caches
@@ -117,7 +122,8 @@ class_from_module(path, defaultpaths=None)
 ```python
 clean_object_caches(obj=None)
 ```
-> Clean all object caches on the given object
+
+ > Clean all object caches on the given object
 
 
 ### crop
@@ -125,10 +131,11 @@ clean_object_caches(obj=None)
 ```python
 crop(text, width=78, suffix="[...]")
 ```
-> Crop text to a certain width, adding suffix to show the line
-> continues. Cropping will be done so that the suffix will also fit
-> within the given width. If width is too small to fit both crop
-> and suffix, crop without the suffix.
+
+ > Crop text to a certain width, adding suffix to show the line
+ > continues. Cropping will be done so that the suffix will also fit
+ > within the given width. If width is too small to fit both crop
+ > and suffix, crop without the suffix.
 
 
 ### datetime_format
@@ -136,8 +143,9 @@ crop(text, width=78, suffix="[...]")
 ```python
 datetime_format(dtobj=None)
 ```
-> Takes a datetime object instance (e.g. from django's DateTimeField)
-> and returns a string describing how long ago that date was.
+
+ > Takes a datetime object instance (e.g. from django's DateTimeField)
+ > and returns a string describing how long ago that date was.
 
 
 ### dbid_to_obj
@@ -145,10 +153,11 @@ datetime_format(dtobj=None)
 ```python
 dbid_to_obj(inp, objclass, raise_errors=True)
 ```
-> Convert a #dbid to a valid object of objclass. objclass
-> should be a valid object class to filter against (objclass.filter ...)
-> If not raise_errors is set, this will swallow errors of non-existing
-> objects.
+
+ > Convert a #dbid to a valid object of objclass. objclass
+ > should be a valid object class to filter against (objclass.filter ...)
+ > If not raise_errors is set, this will swallow errors of non-existing
+ > objects.
 
 
 ### dbref
@@ -156,11 +165,12 @@ dbid_to_obj(inp, objclass, raise_errors=True)
 ```python
 dbref(dbref, reqhash=True)
 ```
-> Converts/checks if input is a valid dbref.  If reqhash is set,
-> only input strings on the form '#N', where N is an integer is
-> accepted. Otherwise strings '#N', 'N' and integers N are all
-> accepted.
-> Output is the integer part.
+
+ > Converts/checks if input is a valid dbref.  If reqhash is set,
+ > only input strings on the form '#N', where N is an integer is
+ > accepted. Otherwise strings '#N', 'N' and integers N are all
+ > accepted.
+Output is the integer part.
 
 
 ### dedent
@@ -168,11 +178,12 @@ dbref(dbref, reqhash=True)
 ```python
 dedent(text=None)
 ```
-> Safely clean all whitespace at the left
-> of a paragraph. This is useful for preserving
-> triple-quoted string indentation while still
-> shifting it all to be next to the left edge of
-> the display.
+
+ > Safely clean all whitespace at the left
+ > of a paragraph. This is useful for preserving
+ > triple-quoted string indentation while still
+ > shifting it all to be next to the left edge of
+ > the display.
 
 
 ### deepsize
@@ -180,16 +191,17 @@ dedent(text=None)
 ```python
 deepsize(obj, max_depth=4)
 ```
-> Get not only size of the given object, but also the
-> size of objects referenced by the object, down to
-> max_depth distance from the object.
-> 
-> Note that this measure is necessarily approximate
-> since some memory is shared between objects. The
-> max_depth of 4 is roughly tested to give reasonable
-> size information about database models and their handlers.
-> 
-> Returns size in Bytes
+
+ > Get not only size of the given object, but also the
+ > size of objects referenced by the object, down to
+ > max_depth distance from the object.
+
+ > Note that this measure is necessarily approximate
+ > since some memory is shared between objects. The
+ > max_depth of 4 is roughly tested to give reasonable
+ > size information about database models and their handlers.
+
+ > Returns size in Bytes
 
 
 ### delay
@@ -197,18 +209,19 @@ deepsize(obj, max_depth=4)
 ```python
 delay(delay=2, callback=None, retval=None)
 ```
-> Delay the return of a value.
-> Inputs:
->   delay (int) - the delay in seconds
->   callback (func() or func(retval)) - if given, will be called without
->   arguments or with retval after delay seconds
->   retval (any) - this will be returned by this function after a delay,
->   or as input to callback
-> #### Returns:
->   deferred that will fire with callback after delay seconds. Note that
->   if delay() is used in the commandhandler callback chain, the callback
->   chain can be defined directly in the command body and don't need to be
->   specified here.
+
+ > Delay the return of a value.
+ > Inputs:
+  delay (int) - the delay in seconds
+  callback (func() or func(retval)) - if given, will be called without
+  arguments or with retval after delay seconds
+  retval (any) - this will be returned by this function after a delay,
+  or as input to callback
+#### Returns:
+  deferred that will fire with callback after delay seconds. Note that
+  if delay() is used in the commandhandler callback chain, the callback
+  chain can be defined directly in the command body and don't need to be
+  specified here.
 
 
 ### wrap
@@ -216,12 +229,13 @@ delay(delay=2, callback=None, retval=None)
 ```python
 wrap(text, width=78, indent=0)
 ```
-> Safely wrap text to a certain number of characters.
-> 
-> text: (str) The text to wrap.
-> width: (int) The number of characters to wrap to.
-> indent: (int) How much to indent new lines (the first line
->   will not be indented)
+
+ > Safely wrap text to a certain number of characters.
+
+ > text: (str) The text to wrap.
+ > width: (int) The number of characters to wrap to.
+ > indent: (int) How much to indent new lines (the first line
+  will not be indented)
 
 
 ### format_table
@@ -229,34 +243,35 @@ wrap(text, width=78, indent=0)
 ```python
 format_table(table, extra_space=1)
 ```
->   Note: evennia.utils.prettytable is more powerful than this, but this
->   function can be useful when the number of columns and rows are
->   unknown and must be calculated on the fly.
-> 
->   Takes a table of collumns: [[val,val,val,...], [val,val,val,...], ...]
->   where each val will be placed on a separate row in the column. All
->   collumns must have the same number of rows (some positions may be
->   empty though).
-> 
->   The function formats the columns to be as wide as the widest member
->   of each column.
-> 
->   extra_space defines how much extra padding should minimum be left between
->   collumns.
-> 
->   print the resulting list e.g. with
-> 
->   for ir, row in enumarate(ftable):
->   if ir == 0:
->   # make first row white
->   string += "
-> {w" + ""join(row) + "{n"
->   else:
->   string += "
-> " + "".join(row)
->   print string
-> 
->   
+
+  Note: evennia.utils.prettytable is more powerful than this, but this
+  function can be useful when the number of columns and rows are
+  unknown and must be calculated on the fly.
+
+  Takes a table of collumns: [[val,val,val,...], [val,val,val,...], ...]
+  where each val will be placed on a separate row in the column. All
+  collumns must have the same number of rows (some positions may be
+  empty though).
+
+  The function formats the columns to be as wide as the widest member
+  of each column.
+
+  extra_space defines how much extra padding should minimum be left between
+  collumns.
+
+  print the resulting list e.g. with
+
+  for ir, row in enumarate(ftable):
+  if ir == 0:
+  # make first row white
+  string += "
+ > {w" + ""join(row) + "{n"
+  else:
+  string += "
+ > " + "".join(row)
+  print string
+
+  
 
 
 ### fuzzy_import_from_module
@@ -264,15 +279,16 @@ format_table(table, extra_space=1)
 ```python
 fuzzy_import_from_module(path, variable, default=None, defaultpaths=None)
 ```
-> Import a variable based on a fuzzy path. First the literal
-> path will be tried, then all given defaultdirs will be
-> prepended to see a match is found.
-> 
-> path - full or partial python path
-> variable - name of variable to import from module
-> defaultpaths - an iterable of python paths to attempt
->   in order if importing directly from
->   path does not work.
+
+ > Import a variable based on a fuzzy path. First the literal
+ > path will be tried, then all given defaultdirs will be
+ > prepended to see a match is found.
+
+ > path - full or partial python path
+ > variable - name of variable to import from module
+ > defaultpaths - an iterable of python paths to attempt
+  in order if importing directly from
+  path does not work.
 
 
 ### get_evennia_pids
@@ -280,13 +296,14 @@ fuzzy_import_from_module(path, variable, default=None, defaultpaths=None)
 ```python
 get_evennia_pids()
 ```
-> Get the currently valids PIDs (Process IDs) of the Portal and Server
-> by trying to access an PID file. This can be used to determine if we
-> are in a subprocess by something like
-> 
-> self_pid = os.getpid()
-> server_pid, portal_pid = get_evennia_pids()
-> is_subprocess = self_pid not in (server_pid, portal_pid)
+
+ > Get the currently valids PIDs (Process IDs) of the Portal and Server
+ > by trying to access an PID file. This can be used to determine if we
+ > are in a subprocess by something like
+
+self_pid = os.getpid()
+server_pid, portal_pid = get_evennia_pids()
+is_subprocess = self_pid not in (server_pid, portal_pid)
 
 
 ### get_evennia_version
@@ -294,7 +311,8 @@ get_evennia_pids()
 ```python
 get_evennia_version()
 ```
-> 
+
+
 
 
 ### has_parent
@@ -302,7 +320,8 @@ get_evennia_version()
 ```python
 has_parent(basepath, obj=None)
 ```
-> Checks if basepath is somewhere in objs parent tree.
+
+ > Checks if basepath is somewhere in objs parent tree.
 
 
 ### host_os_is
@@ -310,10 +329,11 @@ has_parent(basepath, obj=None)
 ```python
 host_os_is(osname=None)
 ```
-> Check to see if the host OS matches the query.
-> Common osnames are
->   posix
->   nt
+
+ > Check to see if the host OS matches the query.
+ > Common osnames are
+  posix
+  nt
 
 
 ### inherits_from
@@ -321,11 +341,12 @@ host_os_is(osname=None)
 ```python
 inherits_from(obj, parent=None)
 ```
-> Takes an object and tries to determine if it inherits at any distance
-> from parent. What differs this function from e.g. isinstance()
-> is that obj may be both an instance and a class, and parent
-> may be an instance, a class, or the python path to a class (counting
-> from the evennia root directory).
+
+ > Takes an object and tries to determine if it inherits at any distance
+ > from parent. What differs this function from e.g. isinstance()
+ > is that obj may be both an instance and a class, and parent
+ > may be an instance, a class, or the python path to a class (counting
+ > from the evennia root directory).
 
 
 ### init_new_player
@@ -333,8 +354,9 @@ inherits_from(obj, parent=None)
 ```python
 init_new_player(player=None)
 ```
-> Helper method to call all hooks, set flags etc on a newly created
-> player (and potentially their character, if it exists already)
+
+ > Helper method to call all hooks, set flags etc on a newly created
+ > player (and potentially their character, if it exists already)
 
 
 ### is_iter
@@ -342,10 +364,11 @@ init_new_player(player=None)
 ```python
 is_iter(iterable=None)
 ```
-> Checks if an object behaves iterably. However,
-> strings are not accepted as iterable (although
-> they are actually iterable), since string iterations
-> are usually not what we want to do with a string.
+
+ > Checks if an object behaves iterably. However,
+ > strings are not accepted as iterable (although
+ > they are actually iterable), since string iterations
+ > are usually not what we want to do with a string.
 
 
 ### list_to_string
@@ -353,17 +376,18 @@ is_iter(iterable=None)
 ```python
 list_to_string(inlist, endsep="and", addquote=False)
 ```
-> This pretty-formats a list as string output, adding
-> an optional alternative separator to the second to last entry.
-> If addquote is True, the outgoing strings will be surrounded by quotes.
-> 
-> #### Examples:
-> no endsep:
->   [1,2,3] -> '1, 2, 3'
-> with endsep=='and':
->   [1,2,3] -> '1, 2 and 3'
-> with addquote and endsep
->   [1,2,3] -> '"1", "2" and "3"'
+
+ > This pretty-formats a list as string output, adding
+ > an optional alternative separator to the second to last entry.
+ > If addquote is True, the outgoing strings will be surrounded by quotes.
+
+#### Examples:
+no endsep:
+  [1,2,3] -> '1, 2, 3'
+with endsep=='and':
+  [1,2,3] -> '1, 2 and 3'
+with addquote and endsep
+  [1,2,3] -> '"1", "2" and "3"'
 
 
 ### make_iter
@@ -371,7 +395,8 @@ list_to_string(inlist, endsep="and", addquote=False)
 ```python
 make_iter(obj=None)
 ```
-> Makes sure that the object is always iterable.
+
+ > Makes sure that the object is always iterable.
 
 
 ### mod_import
@@ -379,18 +404,19 @@ make_iter(obj=None)
 ```python
 mod_import(module=None)
 ```
-> A generic Python module loader.
-> 
-> #### Args:
->   module - this can be either a Python path (dot-notation like
->   evennia.objects.models), an absolute path
->   (e.g. /home/eve/evennia/evennia/objects.models.py)
->   or an already imported module object (e.g. models)
-> #### Returns:
->   an imported module. If the input argument was already a model,
->   this is returned as-is, otherwise the path is parsed and imported.
-> Error:
->   returns None. The error is also logged.
+
+ > A generic Python module loader.
+
+#### Args:
+  module - this can be either a Python path (dot-notation like
+  evennia.objects.models), an absolute path
+  (e.g. /home/eve/evennia/evennia/objects.models.py)
+  or an already imported module object (e.g. models)
+#### Returns:
+  an imported module. If the input argument was already a model,
+  this is returned as-is, otherwise the path is parsed and imported.
+ > Error:
+  returns None. The error is also logged.
 
 
 ### class_from_module
@@ -398,11 +424,12 @@ mod_import(module=None)
 ```python
 class_from_module(path, defaultpaths=None)
 ```
-> Return a class from a module, given the module's path. This is
-> primarily used to convert db_typeclass_path:s to classes.
-> 
-> if a list of defaultpaths is given, try subsequent runs by
-> prepending those paths to the given path.
+
+ > Return a class from a module, given the module's path. This is
+ > primarily used to convert db_typeclass_path:s to classes.
+
+ > if a list of defaultpaths is given, try subsequent runs by
+ > prepending those paths to the given path.
 
 
 ### pad
@@ -410,8 +437,9 @@ class_from_module(path, defaultpaths=None)
 ```python
 pad(text, width=78, align="c", fillchar=" ")
 ```
-> Pads to a given width, align is one of c,l,r
-> and fillchar defaults to the empty string
+
+ > Pads to a given width, align is one of c,l,r
+ > and fillchar defaults to the empty string
 
 
 ### pypath_to_realpath
@@ -419,17 +447,18 @@ pad(text, width=78, align="c", fillchar=" ")
 ```python
 pypath_to_realpath(python_path, file_ending=".py")
 ```
-> Converts a dotted Python path to an absolute path under the
-> Evennia library directory or under the current game directory.
-> 
-> #### Args:
->  - **python_path** (str):  a dot-python path
->  - **file_ending** (str):  a file ending, including the period.
-> 
-> #### Returns:
->  - **abspaths** (list of str):  The two absolute paths created by prepending
->   EVENNIA_DIR and GAME_DIR respectively. These are checked for
->   existence before being returned, so this may be an empty list.
+
+ > Converts a dotted Python path to an absolute path under the
+ > Evennia library directory or under the current game directory.
+
+#### Args:
+ - **python_path** (str):  a dot-python path
+ - **file_ending** (str):  a file ending, including the period.
+
+#### Returns:
+ - **abspaths** (list of str):  The two absolute paths created by prepending
+  EVENNIA_DIR and GAME_DIR respectively. These are checked for
+  existence before being returned, so this may be an empty list.
 
 
 ### random_string_from_module
@@ -437,7 +466,8 @@ pypath_to_realpath(python_path, file_ending=".py")
 ```python
 random_string_from_module(module=None)
 ```
-> Returns a random global string from a module
+
+ > Returns a random global string from a module
 
 
 ### run_async
@@ -445,47 +475,48 @@ random_string_from_module(module=None)
 ```python
 run_async(to_execute=None, *args, **kwargs)
 ```
-> Runs a function or executes a code snippet asynchronously.
-> 
-> Inputs:
-> to_execute (callable) - if this is a callable, it will
->   be executed with *args and non-reserver *kwargs as
->   arguments.
->   The callable will be executed using ProcPool, or in
->   a thread if ProcPool is not available.
-> 
-> reserved kwargs:
->   'at_return' -should point to a callable with one argument.
->   It will be called with the return value from
->   to_execute.
->   'at_return_kwargs' - this dictionary which be used as keyword
->   arguments to the at_return callback.
->   'at_err' - this will be called with a Failure instance if
->   there is an error in to_execute.
->   'at_err_kwargs' - this dictionary will be used as keyword
->   arguments to the at_err errback.
-> 
-> *args   - these args will be used
->   as arguments for that function. If to_execute is a string
->   *args are not used.
-> *kwargs - these kwargs will be used
->   as keyword arguments in that function. If a string, they
->   instead are used to define the executable environment
->   that should be available to execute the code in to_execute.
-> 
-> run_async will relay executed code to a thread or procpool.
-> 
-> Use this function with restrain and only for features/commands
-> that you know has no influence on the cause-and-effect order of your
-> game (commands given after the async function might be executed before
-> it has finished). Accessing the same property from different threads
-> can lead to unpredicted behaviour if you are not careful (this is called a
-> "race condition").
-> 
-> Also note that some databases, notably sqlite3, don't support access from
-> multiple threads simultaneously, so if you do heavy database access from
-> your to_execute under sqlite3 you will probably run very slow or even get
-> tracebacks.
+
+ > Runs a function or executes a code snippet asynchronously.
+
+ > Inputs:
+ > to_execute (callable) - if this is a callable, it will
+  be executed with *args and non-reserver *kwargs as
+  arguments.
+  The callable will be executed using ProcPool, or in
+  a thread if ProcPool is not available.
+
+ > reserved kwargs:
+  'at_return' -should point to a callable with one argument.
+  It will be called with the return value from
+  to_execute.
+  'at_return_kwargs' - this dictionary which be used as keyword
+  arguments to the at_return callback.
+  'at_err' - this will be called with a Failure instance if
+  there is an error in to_execute.
+  'at_err_kwargs' - this dictionary will be used as keyword
+  arguments to the at_err errback.
+
+ > *args   - these args will be used
+  as arguments for that function. If to_execute is a string
+  *args are not used.
+ > *kwargs - these kwargs will be used
+  as keyword arguments in that function. If a string, they
+  instead are used to define the executable environment
+  that should be available to execute the code in to_execute.
+
+ > run_async will relay executed code to a thread or procpool.
+
+ > Use this function with restrain and only for features/commands
+ > that you know has no influence on the cause-and-effect order of your
+ > game (commands given after the async function might be executed before
+ > it has finished). Accessing the same property from different threads
+ > can lead to unpredicted behaviour if you are not careful (this is called a
+ > "race condition").
+
+ > Also note that some databases, notably sqlite3, don't support access from
+ > multiple threads simultaneously, so if you do heavy database access from
+ > your to_execute under sqlite3 you will probably run very slow or even get
+ > tracebacks.
 
 
 ### server_services
@@ -493,9 +524,10 @@ run_async(to_execute=None, *args, **kwargs)
 ```python
 server_services()
 ```
-> Lists all services active on the Server. Observe that
-> since services are launced in memory, this function will
-> only return any results if called from inside the game.
+
+ > Lists all services active on the Server. Observe that
+ > since services are launced in memory, this function will
+ > only return any results if called from inside the game.
 
 
 ### string_from_module
@@ -503,10 +535,11 @@ server_services()
 ```python
 string_from_module(module, variable=None, default=None)
 ```
-> This is a wrapper for variable_from_module that requires return
-> value to be a string to pass. It's primarily used by login screen.
-> if variable is not set, returns a list of all string variables in
-> module
+
+ > This is a wrapper for variable_from_module that requires return
+ > value to be a string to pass. It's primarily used by login screen.
+ > if variable is not set, returns a list of all string variables in
+ > module
 
 
 ### string_partial_matching
@@ -514,19 +547,20 @@ string_from_module(module, variable=None, default=None)
 ```python
 string_partial_matching(alternatives, inp, ret_index=True)
 ```
-> Partially matches a string based on a list of alternatives. Matching
-> is made from the start of each subword in each alternative. Case is not
-> important. So e.g. "bi sh sw" or just "big" or "shiny" or "sw" will match
-> "Big shiny sword". Scoring is done to allow to separate by most common
-> demoninator. You will get multiple matches returned if appropriate.
-> 
-> Input:
->   alternatives (list of str) - list of possible strings to match
->   inp (str) - search criterion
->   ret_index (bool) - return list of indices (from alternatives
->   array) or strings
-> #### Returns:
->   list of matching indices or strings, or an empty list
+
+ > Partially matches a string based on a list of alternatives. Matching
+ > is made from the start of each subword in each alternative. Case is not
+ > important. So e.g. "bi sh sw" or just "big" or "shiny" or "sw" will match
+ > "Big shiny sword". Scoring is done to allow to separate by most common
+ > demoninator. You will get multiple matches returned if appropriate.
+
+ > Input:
+  alternatives (list of str) - list of possible strings to match
+  inp (str) - search criterion
+  ret_index (bool) - return list of indices (from alternatives
+  array) or strings
+#### Returns:
+  list of matching indices or strings, or an empty list
 
 
 ### string_similarity
@@ -534,14 +568,15 @@ string_partial_matching(alternatives, inp, ret_index=True)
 ```python
 string_similarity(string1, string2=None)
 ```
-> This implements a "cosine-similarity" algorithm as described for example in
->   Proceedings of the 22nd International Conference on Computation
->   Linguistics (Coling 2008), pages 593-600, Manchester, August 2008
-> The measure-vectors used is simply a "bag of words" type histogram
-> (but for letters).
-> 
-> The function returns a value 0...1 rating how similar the two strings
-> are. The strings can contain multiple words.
+
+ > This implements a "cosine-similarity" algorithm as described for example in
+  Proceedings of the 22nd International Conference on Computation
+  Linguistics (Coling 2008), pages 593-600, Manchester, August 2008
+ > The measure-vectors used is simply a "bag of words" type histogram
+ > (but for letters).
+
+ > The function returns a value 0...1 rating how similar the two strings
+ > are. The strings can contain multiple words.
 
 
 ### string_suggestions
@@ -549,18 +584,19 @@ string_similarity(string1, string2=None)
 ```python
 string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3)
 ```
-> Given a string and a vocabulary, return a match or a list of suggestsion
-> based on string similarity.
-> 
-> #### Args:
->   string (str)- a string to search for
->   vocabulary (iterable) - a list of available strings
->   cutoff (int, 0-1) - limit the similarity matches (higher, the more
->   exact is required)
->   maxnum (int) - maximum number of suggestions to return
-> #### Returns:
->   list of suggestions from vocabulary (could be empty if there are
->   no matches)
+
+ > Given a string and a vocabulary, return a match or a list of suggestsion
+ > based on string similarity.
+
+#### Args:
+  string (str)- a string to search for
+  vocabulary (iterable) - a list of available strings
+  cutoff (int, 0-1) - limit the similarity matches (higher, the more
+  exact is required)
+  maxnum (int) - maximum number of suggestions to return
+#### Returns:
+  list of suggestions from vocabulary (could be empty if there are
+  no matches)
 
 
 ### strip_control_sequences
@@ -568,7 +604,8 @@ string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3)
 ```python
 strip_control_sequences(string=None)
 ```
-> remove non-print text sequences from string.
+
+ > remove non-print text sequences from string.
 
 
 ### time_format
@@ -576,12 +613,13 @@ strip_control_sequences(string=None)
 ```python
 time_format(seconds, style=0)
 ```
-> Function to return a 'prettified' version of a value in seconds.
-> 
-> Style 0: 1d 08:30
-> Style 1: 1d
-> Style 2: 1 day, 8 hours, 30 minutes
-> Style 3: 1 day, 8 hours, 30 minutes, 10 seconds
+
+ > Function to return a 'prettified' version of a value in seconds.
+
+ > Style 0: 1d 08:30
+ > Style 1: 1d
+ > Style 2: 1 day, 8 hours, 30 minutes
+ > Style 3: 1 day, 8 hours, 30 minutes, 10 seconds
 
 
 ### to_str
@@ -589,11 +627,12 @@ time_format(seconds, style=0)
 ```python
 to_str(obj, encoding="utf-8", force_string=False)
 ```
-> This encodes a unicode string back to byte-representation,
-> for printing, writing to disk etc. Note that non-string
-> objects are let through without modification - this is
-> required e.g. for Attributes. Use force_string to force
-> conversion of objects to strings.
+
+ > This encodes a unicode string back to byte-representation,
+ > for printing, writing to disk etc. Note that non-string
+ > objects are let through without modification - this is
+ > required e.g. for Attributes. Use force_string to force
+ > conversion of objects to strings.
 
 
 ### to_unicode
@@ -601,11 +640,12 @@ to_str(obj, encoding="utf-8", force_string=False)
 ```python
 to_unicode(obj, encoding="utf-8", force_string=False)
 ```
-> This decodes a suitable object to the unicode format. Note that
-> one needs to encode it back to utf-8 before writing to disk or
-> printing. Note that non-string objects are let through without
-> conversion - this is important for e.g. Attributes. Use
-> force_string to enforce conversion of objects to string. .
+
+ > This decodes a suitable object to the unicode format. Note that
+ > one needs to encode it back to utf-8 before writing to disk or
+ > printing. Note that non-string objects are let through without
+ > conversion - this is important for e.g. Attributes. Use
+ > force_string to enforce conversion of objects to string. .
 
 
 ### uses_database
@@ -613,10 +653,11 @@ to_unicode(obj, encoding="utf-8", force_string=False)
 ```python
 uses_database(name="sqlite3")
 ```
-> Checks if the game is currently using a given database. This is a
-> shortcut to having to use the full backend name
-> 
-> name - one of 'sqlite3', 'mysql', 'postgresql_psycopg2' or 'oracle'
+
+ > Checks if the game is currently using a given database. This is a
+ > shortcut to having to use the full backend name
+
+ > name - one of 'sqlite3', 'mysql', 'postgresql_psycopg2' or 'oracle'
 
 
 ### validate_email_address
@@ -624,10 +665,11 @@ uses_database(name="sqlite3")
 ```python
 validate_email_address(emailaddress=None)
 ```
-> Checks if an email address is syntactically correct.
-> 
-> (This snippet was adapted from
-> http://commandline.org.uk/python/email-syntax-check.)
+
+ > Checks if an email address is syntactically correct.
+
+ > (This snippet was adapted from
+ > http://commandline.org.uk/python/email-syntax-check.)
 
 
 ### variable_from_module
@@ -635,23 +677,24 @@ validate_email_address(emailaddress=None)
 ```python
 variable_from_module(module, variable=None, default=None)
 ```
-> Retrieve a variable or list of variables from a module. The variable(s)
-> must be defined globally in the module. If no variable is given (or a
-> list entry is None), all global variables are extracted from the module.
-> 
-> If module cannot be imported or given variable not found, default
-> is returned.
-> 
-> #### Args:
->   module (string or module)- python path, absolute path or a module
->   variable (string or iterable) - single variable name or iterable of
->   variable names to extract
->   default (string) - default value to use if a variable fails
->   to be extracted. Ignored if variable is not given
-> #### Returns:
->   a single value or a list of values depending on the type of
->   'variable' argument. Errors in lists are replaced by the
->   'default' argument.
+
+ > Retrieve a variable or list of variables from a module. The variable(s)
+ > must be defined globally in the module. If no variable is given (or a
+ > list entry is None), all global variables are extracted from the module.
+
+ > If module cannot be imported or given variable not found, default
+ > is returned.
+
+#### Args:
+  module (string or module)- python path, absolute path or a module
+  variable (string or iterable) - single variable name or iterable of
+  variable names to extract
+  default (string) - default value to use if a variable fails
+  to be extracted. Ignored if variable is not given
+#### Returns:
+  a single value or a list of values depending on the type of
+  'variable' argument. Errors in lists are replaced by the
+  'default' argument.
 
 
 ### wildcard_to_regexp
@@ -659,10 +702,11 @@ variable_from_module(module, variable=None, default=None)
 ```python
 wildcard_to_regexp(instring=None)
 ```
-> Converts a player-supplied string that may have wildcards in it to regular
-> expressions. This is useful for name matching.
-> 
-> instring: (string) A string that may potentially contain wildcards (* or ?).
+
+ > Converts a player-supplied string that may have wildcards in it to regular
+ > expressions. This is useful for name matching.
+
+ > instring: (string) A string that may potentially contain wildcards (* or ?).
 
 
 ### wrap
@@ -670,12 +714,13 @@ wildcard_to_regexp(instring=None)
 ```python
 wrap(text, width=78, indent=0)
 ```
-> Safely wrap text to a certain number of characters.
-> 
-> text: (str) The text to wrap.
-> width: (int) The number of characters to wrap to.
-> indent: (int) How much to indent new lines (the first line
->   will not be indented)
+
+ > Safely wrap text to a certain number of characters.
+
+ > text: (str) The text to wrap.
+ > width: (int) The number of characters to wrap to.
+ > indent: (int) How much to indent new lines (the first line
+  will not be indented)
 
 
 
@@ -684,26 +729,28 @@ wrap(text, width=78, indent=0)
 ## lazy_property
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1171)]
 
-> Delays loading of property until first access. Credit goes to
-> the Implementation in the werkzeug suite:
-> http://werkzeug.pocoo.org/docs/utils/#werkzeug.utils.cached_property
-> 
-> This should be used as a decorator in a class and is in Evennia
-> mainly used to lazy-load handlers:
-> 
->   @lazy_property
->   def attributes(self):
->   return AttributeHandler(self)
-> 
-> Once initialized, the AttributeHandler will be available
-> as a property "attributes" on the object.
+
+ > Delays loading of property until first access. Credit goes to
+ > the Implementation in the werkzeug suite:
+ > http://werkzeug.pocoo.org/docs/utils/#werkzeug.utils.cached_property
+
+ > This should be used as a decorator in a class and is in Evennia
+ > mainly used to lazy-load handlers:
+
+  @lazy_property
+  def attributes(self):
+  return AttributeHandler(self)
+
+ > Once initialized, the AttributeHandler will be available
+ > as a property "attributes" on the object.
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188)]
 ```python
 __init__(self, func, name=None, doc=None)
 ```
-> Store all properties for now
+
+ > Store all properties for now
 
 
 

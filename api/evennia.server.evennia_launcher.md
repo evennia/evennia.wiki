@@ -3,13 +3,14 @@
 
 -------------------
 
-> EVENNIA SERVER LAUNCHER SCRIPT
-> 
-> This is the start point for running Evennia.
-> 
-> Sets the appropriate environmental variables and launches the server
-> and portal through the evennia_runner. Run without arguments to get a
-> menu. Run the script with the -h flag to see usage information.
+
+ > EVENNIA SERVER LAUNCHER SCRIPT
+
+ > This is the start point for running Evennia.
+
+ > Sets the appropriate environmental variables and launches the server
+ > and portal through the evennia_runner. Run without arguments to get a
+ > menu. Run the script with the -h flag to see usage information.
 
 -------------------
 
@@ -57,7 +58,8 @@ _(classes found in this module are **bold**)_
 ```python
 check_database()
 ```
-> Check database exists
+
+ > Check database exists
 
 
 ### check_main_evennia_dependencies
@@ -65,8 +67,9 @@ check_database()
 ```python
 check_main_evennia_dependencies()
 ```
-> Checks and imports the Evennia dependencies. This must be done
-> already before the paths are set up.
+
+ > Checks and imports the Evennia dependencies. This must be done
+ > already before the paths are set up.
 
 
 ### create_game_directory
@@ -74,9 +77,10 @@ check_main_evennia_dependencies()
 ```python
 create_game_directory(dirname=None)
 ```
-> Initialize a new game directory named dirname
-> at the current path. This means copying the
-> template directory from evennia's root.
+
+ > Initialize a new game directory named dirname
+ > at the current path. This means copying the
+ > template directory from evennia's root.
 
 
 ### create_secret_key
@@ -84,7 +88,8 @@ create_game_directory(dirname=None)
 ```python
 create_secret_key()
 ```
-> Randomly create the secret key for the settings file
+
+ > Randomly create the secret key for the settings file
 
 
 ### create_settings_file
@@ -92,8 +97,9 @@ create_secret_key()
 ```python
 create_settings_file()
 ```
-> Uses the template settings file to build a working
-> settings file.
+
+ > Uses the template settings file to build a working
+ > settings file.
 
 
 ### create_superuser
@@ -101,7 +107,8 @@ create_settings_file()
 ```python
 create_superuser()
 ```
-> Create the superuser player
+
+ > Create the superuser player
 
 
 ### del_pid
@@ -109,9 +116,10 @@ create_superuser()
 ```python
 del_pid(pidfile=None)
 ```
-> The pidfile should normally be removed after a process has
-> finished, but when sending certain signals they remain, so we need
-> to clean them manually.
+
+ > The pidfile should normally be removed after a process has
+ > finished, but when sending certain signals they remain, so we need
+ > to clean them manually.
 
 
 ### error_check_python_modules
@@ -119,11 +127,12 @@ del_pid(pidfile=None)
 ```python
 error_check_python_modules()
 ```
-> Import settings modules in settings. This will raise exceptions on
-> pure python-syntax issues which are hard to catch gracefully
-> with exceptions in the engine (since they are formatting errors in
-> the python source files themselves). Best they fail already here
-> before we get any further.
+
+ > Import settings modules in settings. This will raise exceptions on
+ > pure python-syntax issues which are hard to catch gracefully
+ > with exceptions in the engine (since they are formatting errors in
+ > the python source files themselves). Best they fail already here
+ > before we get any further.
 
 
 ### evennia_version
@@ -131,7 +140,8 @@ error_check_python_modules()
 ```python
 evennia_version()
 ```
-> Get the Evennia version info from the main package.
+
+ > Get the Evennia version info from the main package.
 
 
 ### get_pid
@@ -139,8 +149,9 @@ evennia_version()
 ```python
 get_pid(pidfile=None)
 ```
-> Get the PID (Process ID) by trying to access
-> an PID file.
+
+ > Get the PID (Process ID) by trying to access
+ > an PID file.
 
 
 ### getenv
@@ -148,7 +159,8 @@ get_pid(pidfile=None)
 ```python
 getenv()
 ```
-> Get current environment and add PYTHONPATH
+
+ > Get current environment and add PYTHONPATH
 
 
 ### init_game_directory
@@ -156,9 +168,10 @@ getenv()
 ```python
 init_game_directory(path, check_db=True)
 ```
-> Try to analyze the given path to find settings.py - this defines
-> the game directory and also sets PYTHONPATH as well as the
-> django path.
+
+ > Try to analyze the given path to find settings.py - this defines
+ > the game directory and also sets PYTHONPATH as well as the
+ > django path.
 
 
 ### kill
@@ -166,9 +179,10 @@ init_game_directory(path, check_db=True)
 ```python
 kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, restart=False)
 ```
-> Send a kill signal to a process based on PID. A customized
-> success/error message will be returned. If clean=True, the system
-> will attempt to manually remove the pid file.
+
+ > Send a kill signal to a process based on PID. A customized
+ > success/error message will be returned. If clean=True, the system
+ > will attempt to manually remove the pid file.
 
 
 ### main
@@ -176,7 +190,8 @@ kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, restart=False)
 ```python
 main()
 ```
-> Run the evennia main program.
+
+ > Run the evennia main program.
 
 
 ### run_dummyrunner
@@ -184,10 +199,11 @@ main()
 ```python
 run_dummyrunner(number_of_dummies=None)
 ```
-> Start an instance of the dummyrunner
-> 
-> The dummy players' behavior can be customized by adding a
-> dummyrunner_settings.py config file in the game's conf directory.
+
+ > Start an instance of the dummyrunner
+
+ > The dummy players' behavior can be customized by adding a
+ > dummyrunner_settings.py config file in the game's conf directory.
 
 
 ### run_menu
@@ -195,7 +211,8 @@ run_dummyrunner(number_of_dummies=None)
 ```python
 run_menu()
 ```
-> This launches an interactive menu.
+
+ > This launches an interactive menu.
 
 
 ### server_operation
@@ -203,12 +220,13 @@ run_menu()
 ```python
 server_operation(mode, service, interactive, profiler=None)
 ```
-> Handle argument options given on the command line.
-> 
-> mode - str; start/stop etc
-> service - str; server, portal or all
-> interactive - bool; use interactive mode or daemon
-> profiler - run the service under the profiler
+
+ > Handle argument options given on the command line.
+
+ > mode - str; start/stop etc
+ > service - str; server, portal or all
+ > interactive - bool; use interactive mode or daemon
+ > profiler - run the service under the profiler
 
 
 ### set_gamedir
@@ -216,8 +234,9 @@ server_operation(mode, service, interactive, profiler=None)
 ```python
 set_gamedir(path=None)
 ```
-> Set GAMEDIR based on path, by figuring out where the setting file
-> is inside the directory tree.
+
+ > Set GAMEDIR based on path, by figuring out where the setting file
+ > is inside the directory tree.
 
 
 ### show_version_info
@@ -225,7 +244,8 @@ set_gamedir(path=None)
 ```python
 show_version_info(about=False)
 ```
-> Display version info
+
+ > Display version info
 
 
 

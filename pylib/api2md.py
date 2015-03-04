@@ -279,21 +279,24 @@ def doc2md(func, depth=4):
         if _RE_BLOCKSTART.match(line):
             # start of a new block
             blockindent = indent
-            out.append("%s %s" % (section, line))
+            out.append("\n%s %s" % (section, line))
         elif indent > blockindent:
             if _RE_ARGSTART.match(line):
                 # start of new argument
-                out.append(" "*blockindent + " - " + _RE_ARGSTART.sub(r"**\1** (\2): \3", line))
+                out.append("\n" + " "*blockindent + " - " + _RE_ARGSTART.sub(r"**\1** (\2): \3", line))
                 argindent = indent
             elif indent > argindent:
-                out.append(" "*(blockindent + 2) + line)
+                out.append("\n" + " "*(blockindent + 2) + line)
             else:
-                out.append(line)
-        else:
+                out.append("\n" + line)
+        elif line:
             # free text
-            out.append(line)
+            out.append("\n > " + line)
+        else:
+            # append empty lines without markers
+            out.append("\n" + line)
 
-    return "> " + "\n> ".join(out)
+    return "".join(out)
 
 
 def func2md(func, clsname="", depth=3):
