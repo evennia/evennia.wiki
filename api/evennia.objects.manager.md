@@ -1,4 +1,3 @@
-
 [evennia/objects/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L0) (**[^](evennia.objects)**)
 
 -------------------
@@ -54,7 +53,6 @@
 
 
 
-
 ### ObjectDBManager.clear_all_sessids
 
 ```python
@@ -65,7 +63,6 @@ clear_all_sessids(self)
 
 > Clear the db_sessid field of all objects having also the db_player field
 > set.
-
 ### ObjectDBManager.copy_object
 
 ```python
@@ -84,7 +81,6 @@ copy_object(self, original_object, new_key=None, new_location=None, new_home=Non
 > new_home (obj) - if not None, change the Home
 > new_aliases (list of strings) - if not None, change object aliases.
 > new_destination (obj) - if not None, change destination
-
 ### ObjectDBManager.get_contents
 
 ```python
@@ -96,7 +92,6 @@ get_contents(self, *args, **kwargs)
 > Get all objects that has a location set to this one.
 > 
 > excludeobj - one or more object keys to exclude from the match
-
 ### ObjectDBManager.get_object_with_player
 
 ```python
@@ -110,7 +105,6 @@ get_object_with_player(self, *args, **kwargs)
 > is sometimes initiated by appending a * to the beginning of
 > the search criterion (e.g. in local_and_global_search).
 > search_string:  (string) The name or dbref to search for.
-
 ### ObjectDBManager.get_objs_with_attr
 
 ```python
@@ -121,7 +115,6 @@ get_objs_with_attr(self, *args, **kwargs)
 
 > Returns all objects having the given attribute_name defined at all.
 > Location should be a valid location object.
-
 ### ObjectDBManager.get_objs_with_attr_value
 
 ```python
@@ -138,7 +131,6 @@ get_objs_with_attr_value(self, *args, **kwargs)
 > This uses the Attribute's PickledField to transparently search the database by matching
 > the internal representation. This is reasonably effective but since Attribute values
 > cannot be indexed, searching by Attribute key is to be preferred whenever possible.
-
 ### ObjectDBManager.get_objs_with_db_property
 
 ```python
@@ -150,7 +142,6 @@ get_objs_with_db_property(self, *args, **kwargs)
 > Returns all objects having a given db field property.
 > property_name = search string
 > candidates - list of candidate objects to search
-
 ### ObjectDBManager.get_objs_with_db_property_value
 
 ```python
@@ -162,7 +153,6 @@ get_objs_with_db_property_value(self, *args, **kwargs)
 > Returns all objects having a given db field property.
 > candidates - list of objects to search
 > typeclasses - list of typeclass-path strings to restrict matches with
-
 ### ObjectDBManager.get_objs_with_key_and_typeclass
 
 ```python
@@ -172,7 +162,6 @@ get_objs_with_key_and_typeclass(self, *args, **kwargs)
 [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns objects based on simultaneous key and typeclass match.
-
 ### ObjectDBManager.get_objs_with_key_or_alias
 
 ```python
@@ -185,7 +174,6 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 > matching based on the utils.string_partial_matching function.
 > candidates - list of candidate objects to restrict on
 > typeclasses - list of typeclass path strings to restrict on
-
 ### ObjectDBManager.object_search
 
 ```python
@@ -238,7 +226,6 @@ object_search(self, *args, **kwargs)
 
 
 
-
 ### ObjectManager.clear_all_sessids
 
 ```python
@@ -249,7 +236,6 @@ clear_all_sessids(self)
 
 > Clear the db_sessid field of all objects having also the db_player field
 > set.
-
 ### ObjectManager.copy_object
 
 ```python
@@ -268,7 +254,6 @@ copy_object(self, original_object, new_key=None, new_location=None, new_home=Non
 > new_home (obj) - if not None, change the Home
 > new_aliases (list of strings) - if not None, change object aliases.
 > new_destination (obj) - if not None, change destination
-
 ### ObjectManager.get_contents
 
 ```python
@@ -280,7 +265,6 @@ get_contents(self, *args, **kwargs)
 > Get all objects that has a location set to this one.
 > 
 > excludeobj - one or more object keys to exclude from the match
-
 ### ObjectManager.get_object_with_player
 
 ```python
@@ -294,7 +278,6 @@ get_object_with_player(self, *args, **kwargs)
 > is sometimes initiated by appending a * to the beginning of
 > the search criterion (e.g. in local_and_global_search).
 > search_string:  (string) The name or dbref to search for.
-
 ### ObjectManager.get_objs_with_attr
 
 ```python
@@ -305,7 +288,6 @@ get_objs_with_attr(self, *args, **kwargs)
 
 > Returns all objects having the given attribute_name defined at all.
 > Location should be a valid location object.
-
 ### ObjectManager.get_objs_with_attr_value
 
 ```python
@@ -322,7 +304,6 @@ get_objs_with_attr_value(self, *args, **kwargs)
 > This uses the Attribute's PickledField to transparently search the database by matching
 > the internal representation. This is reasonably effective but since Attribute values
 > cannot be indexed, searching by Attribute key is to be preferred whenever possible.
-
 ### ObjectManager.get_objs_with_db_property
 
 ```python
@@ -334,7 +315,6 @@ get_objs_with_db_property(self, *args, **kwargs)
 > Returns all objects having a given db field property.
 > property_name = search string
 > candidates - list of candidate objects to search
-
 ### ObjectManager.get_objs_with_db_property_value
 
 ```python
@@ -346,7 +326,6 @@ get_objs_with_db_property_value(self, *args, **kwargs)
 > Returns all objects having a given db field property.
 > candidates - list of objects to search
 > typeclasses - list of typeclass-path strings to restrict matches with
-
 ### ObjectManager.get_objs_with_key_and_typeclass
 
 ```python
@@ -356,7 +335,6 @@ get_objs_with_key_and_typeclass(self, *args, **kwargs)
 [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns objects based on simultaneous key and typeclass match.
-
 ### ObjectManager.get_objs_with_key_or_alias
 
 ```python
@@ -369,7 +347,6 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 > matching based on the utils.string_partial_matching function.
 > candidates - list of candidate objects to restrict on
 > typeclasses - list of typeclass path strings to restrict on
-
 ### ObjectManager.object_search
 
 ```python

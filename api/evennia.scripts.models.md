@@ -1,4 +1,3 @@
-
 [evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) (**[^](evennia.scripts)**)
 
 -------------------
@@ -67,7 +66,6 @@
 >   repeats - how many times the script should repeat
 >   persistent - if script should survive a server reboot
 >   is_active - bool if script is currently running
-
 
 ### `__init__`
 

@@ -1,4 +1,3 @@
-
 [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) (**[^](evennia.objects)**)
 
 -------------------
@@ -62,7 +61,6 @@
 
 
 
-
 ### ObjectDBAdmin.get_fieldsets
 
 ```python
@@ -72,7 +70,6 @@ get_fieldsets(self, request, obj=None)
 [evennia/objects/admin.py#L85](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)
 
 > 
-
 ### ObjectDBAdmin.get_form
 
 ```python
@@ -82,7 +79,6 @@ get_form(self, request, obj=None, **kwargs)
 [evennia/objects/admin.py#L90](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)
 
 > Use special form during creation
-
 ### ObjectDBAdmin.save_model
 
 ```python

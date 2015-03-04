@@ -1,4 +1,3 @@
-
 [evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L0) (**[^](evennia.server)**)
 
 -------------------
@@ -34,7 +33,6 @@
 
 
 
-
 ### ServerConfigManager.conf
 
 ```python
@@ -44,7 +42,6 @@ conf(self, key=None, value=None, delete=False, default=None)
 [evennia/server/manager.py#L22](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L22)
 
 > Access and manipulate config values
-
 ### ServerConfigManager.get_mysql_db_version
 
 ```python

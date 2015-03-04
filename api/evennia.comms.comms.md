@@ -1,4 +1,3 @@
-
 [evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0) (**[^](evennia.comms)**)
 
 -------------------
@@ -34,7 +33,6 @@
 > This is the base class for all Comms. Inherit from this to create different
 > types of communication channels.
 
-
 ### `__init__`
 
 ```python
@@ -46,7 +44,6 @@ __init__(self, *args, **kwargs)
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
 > db_typeclass_path rather than use the one in the model.
-
 
 
 
@@ -63,7 +60,6 @@ access(self, accessing_obj, access_type="listen", default=False)
 > accessing_obj - object trying to access this one
 > access_type - type of access sought
 > default - what to return if no lock of access_type was found
-
 ### DefaultChannel.at_channel_creation
 
 ```python
@@ -73,7 +69,6 @@ at_channel_creation(self)
 [evennia/comms/comms.py#L49](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L49)
 
 > Called once, when the channel is first created.
-
 ### DefaultChannel.at_first_save
 
 ```python
@@ -85,7 +80,6 @@ at_first_save(self)
 > Called by the typeclass system the very first time the channel
 > is saved to the database. Generally, don't overload this but
 > the hooks called by this method.
-
 ### DefaultChannel.at_init
 
 ```python
@@ -99,7 +93,6 @@ at_init(self)
 > happens on-demand first time the channel is used or activated
 > in some way after being created but also after each server
 > restart or reload.
-
 ### DefaultChannel.channel_prefix
 
 ```python
@@ -109,7 +102,6 @@ channel_prefix(self, msg=None, emit=False)
 [evennia/comms/comms.py#L211](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L211)
 
 > How the channel should prefix itself for users. Return a string.
-
 ### DefaultChannel.connect
 
 ```python
@@ -119,7 +111,6 @@ connect(self, player=None)
 [evennia/comms/comms.py#L66](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L66)
 
 > Connect the user to this channel. This checks access.
-
 ### DefaultChannel.delete
 
 ```python
@@ -129,7 +120,6 @@ delete(self)
 [evennia/comms/comms.py#L106](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L106)
 
 > Deletes channel while also cleaning up channelhandler
-
 ### DefaultChannel.disconnect
 
 ```python
@@ -139,7 +129,6 @@ disconnect(self, player=None)
 [evennia/comms/comms.py#L83](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L83)
 
 > Disconnect user from this channel.
-
 ### DefaultChannel.distribute_message
 
 ```python
@@ -150,7 +139,6 @@ distribute_message(self, msg, online=False)
 
 > Method for grabbing all listeners that a message should be sent to on
 > this channel, and sending them a message.
-
 ### DefaultChannel.format_external
 
 ```python
@@ -166,7 +154,6 @@ format_external(self, msg, senders, emit=False)
 > 
 > senders should be a list of strings, each containing a sender.
 > msg should contain the body of the message to be sent.
-
 ### DefaultChannel.format_message
 
 ```python
@@ -179,7 +166,6 @@ format_message(self, msg, emit=False)
 > 
 > If emit is True, it means the message is intended to be posted detached
 > from an identity.
-
 ### DefaultChannel.format_senders
 
 ```python
@@ -193,7 +179,6 @@ format_senders(self, senders=None)
 > This function exists separately so that external sources can use
 > it to format source names in the same manner as normal object/player
 > names.
-
 ### DefaultChannel.has_connection
 
 ```python
@@ -204,7 +189,6 @@ has_connection(self, player=None)
 
 > Checks so this player is actually listening
 > to this channel.
-
 ### DefaultChannel.message_transform
 
 ```python
@@ -214,7 +198,6 @@ message_transform(self, msg, emit=False, prefix=True, sender_strings=None, exter
 [evennia/comms/comms.py#L116](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L116)
 
 > Generates the formatted string sent to listeners on a channel.
-
 ### DefaultChannel.msg
 
 ```python
@@ -248,7 +231,6 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, persistent=Fal
 >   that are offline.
 > emit (bool) - Signals to the message formatter that this message is
 >   not to be directly associated with a name.
-
 ### DefaultChannel.pose_transform
 
 ```python
@@ -258,7 +240,6 @@ pose_transform(self, msg, sender_string=None)
 [evennia/comms/comms.py#L230](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L230)
 
 > Detects if the sender is posing, and modifies the message accordingly.
-
 ### DefaultChannel.post_join_channel
 
 ```python
@@ -268,7 +249,6 @@ post_join_channel(self, joiner=None)
 [evennia/comms/comms.py#L291](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L291)
 
 > Run right after an object or player joins a channel.
-
 ### DefaultChannel.post_leave_channel
 
 ```python
@@ -278,7 +258,6 @@ post_leave_channel(self, leaver=None)
 [evennia/comms/comms.py#L304](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L304)
 
 > Run right after an object or player leaves a channel.
-
 ### DefaultChannel.post_send_message
 
 ```python
@@ -288,7 +267,6 @@ post_send_message(self, msg=None)
 [evennia/comms/comms.py#L319](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L319)
 
 > Run after a message is sent to the channel.
-
 ### DefaultChannel.pre_join_channel
 
 ```python
@@ -299,7 +277,6 @@ pre_join_channel(self, joiner=None)
 
 > Run right before a channel is joined. If this returns a false value,
 > channel joining is aborted.
-
 ### DefaultChannel.pre_leave_channel
 
 ```python
@@ -310,7 +287,6 @@ pre_leave_channel(self, leaver=None)
 
 > Run right before a user leaves a channel. If this returns a false
 > value, leaving the channel will be aborted.
-
 ### DefaultChannel.pre_send_message
 
 ```python
@@ -323,7 +299,6 @@ pre_send_message(self, msg=None)
 > 
 > This should return the message object, after any transformations.
 > If the message is to be discarded, return a false value.
-
 ### DefaultChannel.tempmsg
 
 ```python

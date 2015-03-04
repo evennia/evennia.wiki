@@ -1,4 +1,3 @@
-
 [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0) (**[^](evennia.scripts)**)
 
 -------------------
@@ -48,7 +47,6 @@
 
 
 
-
 ### ScriptDBManager.copy_script
 
 ```python
@@ -58,7 +56,6 @@ copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
 [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)
 
 > Make an identical copy of the original_script
-
 ### ScriptDBManager.delete_script
 
 ```python
@@ -71,7 +68,6 @@ delete_script(self, dbref=None)
 > from the script database. This might be
 > needed for global scripts not tied to
 > a specific game object.
-
 ### ScriptDBManager.get_all_scripts
 
 ```python
@@ -82,7 +78,6 @@ get_all_scripts(self, *args, **kwargs)
 
 > Return all scripts, alternative only
 > scripts with a certain key/dbref
-
 ### ScriptDBManager.get_all_scripts_on_obj
 
 ```python
@@ -94,7 +89,6 @@ get_all_scripts_on_obj(self, *args, **kwargs)
 > Returns as result all the Scripts related to a particular object.
 > key can be given as a dbref or name string. If given, only scripts
 > matching the key on the object will be returned.
-
 ### ScriptDBManager.remove_non_persistent
 
 ```python
@@ -106,7 +100,6 @@ remove_non_persistent(self, obj=None)
 > This cleans up the script database of all non-persistent
 > scripts, or only those on obj. It is called every time the server
 > restarts.
-
 ### ScriptDBManager.script_search
 
 ```python
@@ -121,7 +114,6 @@ script_search(self, *args, **kwargs)
 > obj - limit search to scripts defined on this object
 > only_timed - limit search only to scripts that run
 >   on a timer.
-
 ### ScriptDBManager.validate
 
 ```python
@@ -168,7 +160,6 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
 
 
 
-
 ### ScriptManager.copy_script
 
 ```python
@@ -178,7 +169,6 @@ copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
 [evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219)
 
 > Make an identical copy of the original_script
-
 ### ScriptManager.delete_script
 
 ```python
@@ -191,7 +181,6 @@ delete_script(self, dbref=None)
 > from the script database. This might be
 > needed for global scripts not tied to
 > a specific game object.
-
 ### ScriptManager.get_all_scripts
 
 ```python
@@ -202,7 +191,6 @@ get_all_scripts(self, *args, **kwargs)
 
 > Return all scripts, alternative only
 > scripts with a certain key/dbref
-
 ### ScriptManager.get_all_scripts_on_obj
 
 ```python
@@ -214,7 +202,6 @@ get_all_scripts_on_obj(self, *args, **kwargs)
 > Returns as result all the Scripts related to a particular object.
 > key can be given as a dbref or name string. If given, only scripts
 > matching the key on the object will be returned.
-
 ### ScriptManager.remove_non_persistent
 
 ```python
@@ -226,7 +213,6 @@ remove_non_persistent(self, obj=None)
 > This cleans up the script database of all non-persistent
 > scripts, or only those on obj. It is called every time the server
 > restarts.
-
 ### ScriptManager.script_search
 
 ```python
@@ -241,7 +227,6 @@ script_search(self, *args, **kwargs)
 > obj - limit search to scripts defined on this object
 > only_timed - limit search only to scripts that run
 >   on a timer.
-
 ### ScriptManager.validate
 
 ```python

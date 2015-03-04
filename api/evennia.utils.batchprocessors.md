@@ -1,4 +1,3 @@
-
 [evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0) (**[^](evennia.utils)**)
 
 -------------------
@@ -188,7 +187,6 @@
 
 
 
-
 ### BatchCodeProcessor.code_exec
 
 ```python
@@ -200,7 +198,6 @@ code_exec(self, code, extra_environ=None, debug=False)
 > Execute a single code block, including imports and appending global vars
 > 
 > extra_environ - dict with environment variables
-
 ### BatchCodeProcessor.parse_file
 
 ```python
@@ -228,7 +225,6 @@ parse_file(self, pythonpath, debug=False)
 [evennia/utils/batchprocessors.py#L237](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L237)
 
 > This class implements a batch-command processor.
-
 
 
 

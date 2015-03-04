@@ -1,4 +1,3 @@
-
 [evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L0) (**[^](evennia.help)**)
 
 -------------------
@@ -49,7 +48,6 @@
 
 #### Handler: `HelpEntry.locks`
 #### Handler: `HelpEntry.tags`
-
 
 ### HelpEntry.access
 

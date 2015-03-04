@@ -1,4 +1,3 @@
-
 [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L0) (**[^](evennia.utils)**)
 
 -------------------
@@ -36,7 +35,6 @@
 > 
 > Once initialized, the AttributeHandler will be available
 > as a property "attributes" on the object.
-
 
 ### `__init__`
 

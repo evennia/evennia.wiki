@@ -1,4 +1,3 @@
-
 [evennia/objects/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/__init__.py#L0) (**[^](evennia)**)
 
 > This sub-package defines the basic in-game "Object". All in-game

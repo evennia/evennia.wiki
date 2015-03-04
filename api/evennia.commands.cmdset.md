@@ -1,4 +1,3 @@
-
 [evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0) (**[^](evennia.commands)**)
 
 -------------------
@@ -112,7 +111,6 @@
 >   player can then not even ask staff for help if
 >   something goes wrong)
 
-
 ### `__init__`
 
 ```python
@@ -126,7 +124,6 @@ __init__(self, cmdsetobj=None, key=None)
 > cmdsetobj - this is the database object to which this particular
 >   instance of cmdset is related. It is often a character but
 >   may also be a regular object.
-
 
 
 
@@ -151,7 +148,6 @@ add(self, cmd=None)
 > of the original cmdset definition. No merging or priority checks
 > are made, rather later added commands will simply replace
 > existing ones to make a unique set.
-
 ### CmdSet.at_cmdset_creation
 
 ```python
@@ -163,7 +159,6 @@ at_cmdset_creation(self)
 > Hook method - this should be overloaded in the inheriting
 > class, and should take care of populating the cmdset
 > by use of self.add().
-
 ### CmdSet.count
 
 ```python
@@ -173,7 +168,6 @@ count(self)
 [evennia/commands/cmdset.py#L408](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)
 
 > Return number of commands in set
-
 ### CmdSet.get
 
 ```python
@@ -185,7 +179,6 @@ get(self, cmd=None)
 > Return the command in this cmdset that matches the
 > given command. cmd may be either a command instance or
 > a key string.
-
 ### CmdSet.get_all_cmd_keys_and_aliases
 
 ```python
@@ -198,7 +191,6 @@ get_all_cmd_keys_and_aliases(self, caller=None)
 > available in this cmdset. If caller is given, the
 > commands is checked for access on the "call" type
 > before being returned.
-
 ### CmdSet.get_system_cmds
 
 ```python
@@ -210,7 +202,6 @@ get_system_cmds(self)
 > Return system commands in the cmdset, defined as
 > commands starting with double underscore __.
 > These are excempt from merge operations.
-
 ### CmdSet.make_unique
 
 ```python
@@ -225,7 +216,6 @@ make_unique(self, caller=None)
 > obj-based cmdsets always are added double. Doublets will
 > be weeded out with preference to commands defined on caller,
 > otherwise just by first-come-first-served.
-
 ### CmdSet.remove
 
 ```python

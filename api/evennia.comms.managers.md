@@ -1,4 +1,3 @@
-
 [evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0) (**[^](evennia.comms)**)
 
 -------------------
@@ -49,7 +48,6 @@
 
 
 
-
 ### ChannelDBManager.channel_search
 
 ```python
@@ -62,7 +60,6 @@ channel_search(self, *args, **kwargs)
 > 
 > ostring - the key or database id of the channel.
 > exact - require an exact key match (still not case sensitive)
-
 ### ChannelDBManager.get_all_channels
 
 ```python
@@ -72,7 +69,6 @@ get_all_channels(self, *args, **kwargs)
 [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns all channels in game.
-
 ### ChannelDBManager.get_channel
 
 ```python
@@ -83,7 +79,6 @@ get_channel(self, *args, **kwargs)
 
 > Return the channel object if given its key.
 > Also searches its aliases.
-
 ### ChannelDBManager.get_subscriptions
 
 ```python
@@ -107,7 +102,6 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
-
 ### ChannelManager.channel_search
 
 ```python
@@ -120,7 +114,6 @@ channel_search(self, *args, **kwargs)
 > 
 > ostring - the key or database id of the channel.
 > exact - require an exact key match (still not case sensitive)
-
 ### ChannelManager.get_all_channels
 
 ```python
@@ -130,7 +123,6 @@ get_all_channels(self, *args, **kwargs)
 [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
 
 > Returns all channels in game.
-
 ### ChannelManager.get_channel
 
 ```python
@@ -141,7 +133,6 @@ get_channel(self, *args, **kwargs)
 
 > Return the channel object if given its key.
 > Also searches its aliases.
-
 ### ChannelManager.get_subscriptions
 
 ```python
@@ -196,7 +187,6 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
-
 ### MsgManager.get_message_by_id
 
 ```python
@@ -206,7 +196,6 @@ get_message_by_id(self, idnum=None)
 [evennia/comms/managers.py#L131](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L131)
 
 > Retrieve message by its id.
-
 ### MsgManager.get_messages_by_channel
 
 ```python
@@ -216,7 +205,6 @@ get_messages_by_channel(self, channel=None)
 [evennia/comms/managers.py#L180](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180)
 
 > Get all messages sent to one channel
-
 ### MsgManager.get_messages_by_receiver
 
 ```python
@@ -226,7 +214,6 @@ get_messages_by_receiver(self, obj=None)
 [evennia/comms/managers.py#L166](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166)
 
 > Get all messages sent to one give recipient
-
 ### MsgManager.get_messages_by_sender
 
 ```python
@@ -240,7 +227,6 @@ get_messages_by_sender(self, obj, exclude_channel_messages=False)
 > 
 > only_non_channel: only return messages -not- aimed at a channel
 > (e.g. private tells)
-
 ### MsgManager.identify_object
 
 ```python
@@ -250,7 +236,6 @@ identify_object(self, obj=None)
 [evennia/comms/managers.py#L127](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L127)
 
 > method version for easy access
-
 ### MsgManager.message_search
 
 ```python

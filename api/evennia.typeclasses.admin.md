@@ -1,4 +1,3 @@
-
 [evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0) (**[^](evennia.typeclasses)**)
 
 -------------------
@@ -33,7 +32,6 @@
 
 
 
-
 ### AttributeAdmin.get_readonly_fields
 
 ```python
@@ -57,7 +55,6 @@ get_readonly_fields(self, request, obj=None)
 
 
 
-
 ### AttributeInline.key
 
 ```python
@@ -67,7 +64,6 @@ key(self, instance=None)
 [evennia/typeclasses/admin.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)
 
 > 
-
 ### AttributeInline.strvalue
 
 ```python
@@ -77,7 +73,6 @@ strvalue(self, instance=None)
 [evennia/typeclasses/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)
 
 > 
-
 ### AttributeInline.value
 
 ```python

@@ -1,4 +1,3 @@
-
 [evennia/players/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L0) (**[^](evennia.players)**)
 
 -------------------
@@ -56,7 +55,6 @@
 
 
 
-
 ### PlayerDBAdmin.save_model
 
 ```python
@@ -80,7 +78,6 @@ save_model(self, request, obj, form, change=None)
 
 
 
-
 ### PlayerDBChangeForm.clean_username
 
 ```python
@@ -99,7 +96,6 @@ clean_username(self)
 [evennia/players/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L45)
 
 > 
-
 
 
 

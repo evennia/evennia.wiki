@@ -1,4 +1,3 @@
-
 [evennia/commands/default/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/default/__init__.py#L0) (**[^](evennia.commands)**)
 
 -------------------

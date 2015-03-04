@@ -1,4 +1,3 @@
-
 [evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L0) (**[^](evennia.commands)**)
 
 -------------------

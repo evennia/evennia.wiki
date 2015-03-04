@@ -1,4 +1,3 @@
-
 [evennia/commands/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/__init__.py#L0) (**[^](evennia)**)
 
 > This sub-package contains Evennia's command system. It handles

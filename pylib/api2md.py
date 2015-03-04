@@ -32,8 +32,7 @@ _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 #
 
 _FUNC = \
-"""
-{section} {header}
+"""{section} {header}
 
 ```python
 {funcname}({args}{kwargs}{vargs}{vkwargs})
@@ -62,8 +61,7 @@ _CLASS = \
 """
 
 _MODULE = \
-"""
-{path} ({up})
+"""{path} ({up})
 
 -------------------
 
@@ -78,8 +76,7 @@ _MODULE = \
 """
 
 _PACKAGE = \
-"""
-{path} ({up})
+"""{path} ({up})
 
 {doc}
 
@@ -90,8 +87,7 @@ _PACKAGE = \
 """
 
 _API = \
-"""
-# Evennia Library API
+"""# Evennia Library API
 
 *These pages are automatically generated
 from sources. Manual changes will be lost.*

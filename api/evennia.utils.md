@@ -1,4 +1,3 @@
-
 [evennia/utils/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/__init__.py#L0) (**[^](evennia)**)
 
 > This sub-package holds the miscelaneous utilities used by other

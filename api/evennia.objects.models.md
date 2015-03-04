@@ -1,4 +1,3 @@
-
 [evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) (**[^](evennia.objects)**)
 
 -------------------
@@ -44,7 +43,6 @@
 > object-cmdsets). It is stored on the 'contents_cache'
 > property of the ObjectDB.
 
-
 ### `__init__`
 
 ```python
@@ -62,7 +60,6 @@ __init__(self, obj=None)
 
 
 
-
 ### ContentsHandler.add
 
 ```python
@@ -75,7 +72,6 @@ add(self, obj=None)
 > 
 > #### Args:
 >  - **obj** (Object):  object to add
-
 ### ContentsHandler.clear
 
 ```python
@@ -85,7 +81,6 @@ clear(self)
 [evennia/objects/models.py#L91](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)
 
 > Clear the contents cache and re-initialize
-
 ### ContentsHandler.get
 
 ```python
@@ -101,7 +96,6 @@ get(self, exclude=None)
 > 
 > #### Returns:
 >  - **objects** (list):  the Objects inside this location
-
 ### ContentsHandler.init
 
 ```python
@@ -111,7 +105,6 @@ init(self)
 [evennia/objects/models.py#L47](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)
 
 > Re-initialize the content cache
-
 ### ContentsHandler.remove
 
 ```python
@@ -167,7 +160,6 @@ remove(self, obj=None)
 >   contents - other objects having this object as location
 >   exits - exits from this object
 
-
 ### `__init__`
 
 ```python
@@ -183,7 +175,6 @@ __init__(self, *args, **kwargs)
 
 
 #### Handler: `ObjectDB.contents_cache`
-
 
 ### ObjectDB.at_db_location_postsave
 

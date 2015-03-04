@@ -1,4 +1,3 @@
-
 [evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) (**[^](evennia.comms)**)
 
 -------------------
@@ -53,7 +52,6 @@
 >   aliases - alternative names for the channel
 >   permissions - perm strings
 
-
 ### `__init__`
 
 ```python
@@ -91,7 +89,6 @@ __init__(self, *args, **kwargs)
 >   hide_from_channels - list of channels objects to hide message from
 >   permissions - perm strings
 
-
 ### `__init__`
 
 ```python
@@ -105,7 +102,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### Msg.remove_receiver
 
 ```python
@@ -115,7 +111,6 @@ remove_receiver(self, receivers=None)
 [evennia/comms/models.py#L212](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)
 
 > Remove a single receiver or a list of receivers
-
 ### Msg.remove_sender
 
 ```python
@@ -138,7 +133,6 @@ remove_sender(self, senders=None)
 > It mimics the "real" Msg object, but don't require
 > sender to be given.
 
-
 ### `__init__`
 
 ```python
@@ -153,7 +147,6 @@ __init__(self, senders=None, receivers=None, channels=None, message="", header="
 
 #### Handler: `TempMsg.locks`
 
-
 ### TempMsg.access
 
 ```python
@@ -163,7 +156,6 @@ access(self, accessing_obj, access_type="read", default=False)
 [evennia/comms/models.py#L340](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)
 
 > checks lock access
-
 ### TempMsg.remove_receiver
 
 ```python
@@ -173,7 +165,6 @@ remove_receiver(self, obj=None)
 [evennia/comms/models.py#L332](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)
 
 > Remove a sender or a list of senders
-
 ### TempMsg.remove_sender
 
 ```python

@@ -1,4 +1,3 @@
-
 [evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) (**[^](evennia.server)**)
 
 -------------------
@@ -31,7 +30,6 @@
 > Properties defined on ServerConfig:
 >   key - main identifier
 >   value - value stored in key. This is a pickled storage.
-
 
 
 

@@ -1,4 +1,3 @@
-
 [evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) (**[^](evennia.commands)**)
 
 -------------------
@@ -94,7 +93,6 @@
 > all CmdSets to allow the handler to remove/add cmdsets at will. Doing so
 > will re-calculate the 'current' cmdset.
 
-
 ### `__init__`
 
 ```python
@@ -107,7 +105,6 @@ __init__(self, obj, init_true=True)
 > 
 > obj - this is a reference to the game object this handler
 >   belongs to.
-
 
 
 
@@ -138,7 +135,6 @@ add(self, cmdset, emit_to_obj=None, permanent=False)
 > launch command sets tied to a *different* object than the
 > handler. Not sure when this would be useful, but it's a 'quirk'
 > that has to be documented.
-
 ### CmdSetHandler.add_default
 
 ```python
@@ -154,7 +150,6 @@ add_default(self, cmdset, emit_to_obj=None, permanent=True)
 > emit_to_obj - an object to receive error messages.
 > permanent - save cmdset across reboots
 > See also the notes for self.add(), which applies here too.
-
 ### CmdSetHandler.all
 
 ```python
@@ -165,7 +160,6 @@ all(self)
 
 > Returns the list of cmdsets. Mostly useful to check
 > if stack if empty or not.
-
 ### CmdSetHandler.clear
 
 ```python
@@ -176,7 +170,6 @@ clear(self)
 
 > Removes all extra Command sets from the handler, leaving only the
 > default one.
-
 ### CmdSetHandler.remove
 
 ```python
@@ -194,7 +187,6 @@ remove(self, cmdset=None)
 > the cmdset_stack changes, the cmdset is updated.
 > The default cmdset (first entry in stack) is never
 > removed - remove it explicitly with delete_default.
-
 ### CmdSetHandler.remove_default
 
 ```python
@@ -205,7 +197,6 @@ remove_default(self)
 
 > This explicitly deletes the default cmdset. It's the
 > only command that can.
-
 ### CmdSetHandler.has_cmdset
 
 ```python
@@ -216,7 +207,6 @@ has_cmdset(self, cmdset_key, must_be_default=False)
 
 > checks so the cmdsethandler contains a cmdset with the given key.
 > must_be_default - only match against the default cmdset.
-
 ### CmdSetHandler.remove
 
 ```python
@@ -234,7 +224,6 @@ remove(self, cmdset=None)
 > the cmdset_stack changes, the cmdset is updated.
 > The default cmdset (first entry in stack) is never
 > removed - remove it explicitly with delete_default.
-
 ### CmdSetHandler.remove_default
 
 ```python
@@ -245,7 +234,6 @@ remove_default(self)
 
 > This explicitly deletes the default cmdset. It's the
 > only command that can.
-
 ### CmdSetHandler.reset
 
 ```python
@@ -256,7 +244,6 @@ reset(self)
 
 > Force reload of all cmdsets in handler. This should be called
 > after _CACHED_CMDSETS have been cleared (normally by @reload).
-
 ### CmdSetHandler.update
 
 ```python

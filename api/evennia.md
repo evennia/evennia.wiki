@@ -1,4 +1,3 @@
-
 # Evennia Library API
 
 *These pages are automatically generated

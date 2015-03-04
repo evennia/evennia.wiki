@@ -1,4 +1,3 @@
-
 [evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L0) (**[^](evennia.utils)**)
 
 -------------------
@@ -25,7 +24,6 @@
 
 > 
 
-
 ### wrapper
 
 ```python
@@ -39,7 +37,6 @@ wrapper(self, *args, **kwargs)
 
 
 
-
 ### PrettyTable.wrapper
 
 ```python
@@ -49,7 +46,6 @@ wrapper(self, *args, **kwargs)
 [evennia/utils/prettytable.py#L80](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)
 
 > 
-
 ### PrettyTable.wrapper
 
 ```python
@@ -59,7 +55,6 @@ wrapper(self, *args, **kwargs)
 [evennia/utils/prettytable.py#L80](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)
 
 > 
-
 ### PrettyTable.clear
 
 ```python
@@ -69,7 +64,6 @@ clear(self)
 [evennia/utils/prettytable.py#L894](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L894)
 
 > Delete all rows and field names from the table, maintaining nothing but styling options
-
 ### PrettyTable.clear_rows
 
 ```python
@@ -79,7 +73,6 @@ clear_rows(self)
 [evennia/utils/prettytable.py#L888](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L888)
 
 > Delete all rows from the table but keep the current field names
-
 ### PrettyTable.copy
 
 ```python
@@ -89,7 +82,6 @@ copy(self)
 [evennia/utils/prettytable.py#L906](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L906)
 
 > 
-
 ### PrettyTable.del_row
 
 ```python
@@ -103,7 +95,6 @@ del_row(self, row_index=None)
 > #### Arguments:
 > 
 > row_index - The index of the row you want to delete.  Indexing starts at 0.
-
 ### PrettyTable.get_html_string
 
 ```python
@@ -132,7 +123,6 @@ get_html_string(self, **kwargs)
 > sort_key - sorting key function, applied to data points before sorting
 > attributes - dictionary of name/value pairs to include as HTML attributes in the <table> tag
 > xhtml - print <br/> tags if True, <br> tags if false
-
 ### PrettyTable.get_string
 
 ```python
@@ -164,7 +154,6 @@ get_string(self, **kwargs)
 > sort_key - sorting key function, applied to data points before sorting
 > reversesort - True or False to sort in descending or ascending order
 > print empty - if True, stringify just the header for an empty table, if False return an empty string 
-
 ### PrettyTable.set_style
 
 ```python
@@ -184,7 +173,6 @@ set_style(self, style=None)
 
 > 
 
-
 ### `__init__`
 
 ```python
@@ -198,7 +186,6 @@ __init__(self, **kwargs)
 
 
 
-
 ### TableHandler.generate_table
 
 ```python
@@ -208,7 +195,6 @@ generate_table(self, rows=None)
 [evennia/utils/prettytable.py#L1433](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1433)
 
 > Generates from a list of rows a PrettyTable object.
-
 ### TableHandler.handle_data
 
 ```python
@@ -218,7 +204,6 @@ handle_data(self, data=None)
 [evennia/utils/prettytable.py#L1430](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1430)
 
 > 
-
 ### TableHandler.handle_endtag
 
 ```python
@@ -228,7 +213,6 @@ handle_endtag(self, tag=None)
 [evennia/utils/prettytable.py#L1412](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1412)
 
 > 
-
 ### TableHandler.handle_starttag
 
 ```python
@@ -238,7 +222,6 @@ handle_starttag(self, tag, attrs=None)
 [evennia/utils/prettytable.py#L1407](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1407)
 
 > 
-
 ### TableHandler.make_fields_unique
 
 ```python

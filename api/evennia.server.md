@@ -1,4 +1,3 @@
-
 [evennia/server/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/__init__.py#L0) (**[^](evennia)**)
 
 > This sub-package holds the Server and Portal programs - the "core" of

@@ -1,4 +1,3 @@
-
 [evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) (**[^](evennia.players)**)
 
 -------------------
@@ -36,7 +35,6 @@
 > on a reload - that will be handled by the
 > normal Portal session resync)
 
-
 ### `__init__`
 
 ```python
@@ -52,7 +50,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### Bot.at_server_shutdown
 
 ```python
@@ -62,7 +59,6 @@ at_server_shutdown(self)
 [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
-
 ### Bot.basetype_setup
 
 ```python
@@ -72,7 +68,6 @@ basetype_setup(self)
 [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
-
 ### Bot.execute_cmd
 
 ```python
@@ -82,7 +77,6 @@ execute_cmd(self, raw_string, sessid=None)
 [evennia/players/bots.py#L125](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L125)
 
 > Incoming protocol -> Evennia
-
 ### Bot.msg
 
 ```python
@@ -92,7 +86,6 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 [evennia/players/bots.py#L119](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L119)
 
 > Evennia -> outgoing protocol
-
 ### Bot.start
 
 ```python
@@ -112,7 +105,6 @@ start(self, **kwargs)
 
 > Holds the BotListen command
 
-
 ### `__init__`
 
 ```python
@@ -126,7 +118,6 @@ __init__(self, cmdsetobj=None, key=None)
 > cmdsetobj - this is the database object to which this particular
 >   instance of cmdset is related. It is often a character but
 >   may also be a regular object.
-
 
 
 
@@ -152,7 +143,6 @@ at_cmdset_creation(self)
 > sole purpose of kicking its bot
 > into gear when it is initialized.
 
-
 ### `__init__`
 
 ```python
@@ -164,7 +154,6 @@ __init__(self, *args, **kwargs)
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
 > db_typeclass_path rather than use the one in the model.
-
 
 
 
@@ -182,7 +171,6 @@ at_repeat(self)
 > not catch it (commands executed from the server side usually
 > has no sessions). So we update the idle counter manually here
 > instead. This keeps the bot getting hit by IDLE_TIMEOUT.
-
 ### BotStarter.at_script_creation
 
 ```python
@@ -192,7 +180,6 @@ at_script_creation(self)
 [evennia/players/bots.py#L27](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L27)
 
 > 
-
 ### BotStarter.at_server_reload
 
 ```python
@@ -203,7 +190,6 @@ at_server_reload(self)
 
 > If server reloads we don't need to reconnect the protocol
 > again, this is handled by the portal reconnect mechanism.
-
 ### BotStarter.at_server_shutdown
 
 ```python
@@ -213,7 +199,6 @@ at_server_shutdown(self)
 [evennia/players/bots.py#L64](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L64)
 
 > Make sure we are shutdown
-
 ### BotStarter.at_start
 
 ```python
@@ -236,7 +221,6 @@ at_start(self)
 > must prepend its data with bot_data_in for
 > this to trigger.
 
-
 ### `__init__`
 
 ```python
@@ -248,7 +232,6 @@ __init__(self, **kwargs)
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
-
 
 
 
@@ -272,7 +255,6 @@ func(self)
 
 > IMC2 Bot
 
-
 ### `__init__`
 
 ```python
@@ -288,7 +270,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### IMC2Bot.at_server_shutdown
 
 ```python
@@ -298,7 +279,6 @@ at_server_shutdown(self)
 [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
-
 ### IMC2Bot.basetype_setup
 
 ```python
@@ -308,7 +288,6 @@ basetype_setup(self)
 [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
-
 ### IMC2Bot.execute_cmd
 
 ```python
@@ -318,7 +297,6 @@ execute_cmd(self, text=None, sessid=None)
 [evennia/players/bots.py#L325](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L325)
 
 > Relay incoming data to connected channel.
-
 ### IMC2Bot.msg
 
 ```python
@@ -328,7 +306,6 @@ msg(self, text=None, **kwargs)
 [evennia/players/bots.py#L313](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L313)
 
 > Takes text from connected channel (only)
-
 ### IMC2Bot.start
 
 ```python
@@ -354,7 +331,6 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, imc2_port=Non
 
 > Bot for handling IRC connections.
 
-
 ### `__init__`
 
 ```python
@@ -370,7 +346,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### IRCBot.at_server_shutdown
 
 ```python
@@ -380,7 +355,6 @@ at_server_shutdown(self)
 [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
-
 ### IRCBot.basetype_setup
 
 ```python
@@ -390,7 +364,6 @@ basetype_setup(self)
 [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
-
 ### IRCBot.execute_cmd
 
 ```python
@@ -401,7 +374,6 @@ execute_cmd(self, text=None, sessid=None)
 
 > Take incoming data and send it to connected channel. This is triggered
 > by the CmdListen command in the BotCmdSet.
-
 ### IRCBot.msg
 
 ```python
@@ -411,7 +383,6 @@ msg(self, text=None, **kwargs)
 [evennia/players/bots.py#L191](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L191)
 
 > Takes text from connected channel (only)
-
 ### IRCBot.start
 
 ```python
@@ -438,7 +409,6 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, irc_network=Non
 > An RSS relayer. The RSS protocol itself runs a ticker to update its feed at regular
 > intervals.
 
-
 ### `__init__`
 
 ```python
@@ -454,7 +424,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### RSSBot.at_server_shutdown
 
 ```python
@@ -464,7 +433,6 @@ at_server_shutdown(self)
 [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
-
 ### RSSBot.basetype_setup
 
 ```python
@@ -474,7 +442,6 @@ basetype_setup(self)
 [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
-
 ### RSSBot.execute_cmd
 
 ```python
@@ -484,7 +451,6 @@ execute_cmd(self, text=None, sessid=None)
 [evennia/players/bots.py#L252](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L252)
 
 > Echo RSS input to connected channel
-
 ### RSSBot.msg
 
 ```python
@@ -494,7 +460,6 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 [evennia/players/bots.py#L119](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L119)
 
 > Evennia -> outgoing protocol
-
 ### RSSBot.start
 
 ```python

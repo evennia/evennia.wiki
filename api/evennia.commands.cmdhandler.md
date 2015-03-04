@@ -1,4 +1,3 @@
-
 [evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) (**[^](evennia.commands)**)
 
 -------------------
@@ -68,7 +67,6 @@
 [evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)
 
 > Run a system command
-
 
 ### `__init__`
 

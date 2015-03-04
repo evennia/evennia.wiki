@@ -1,4 +1,3 @@
-
 [evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) (**[^](evennia.commands)**)
 
 -------------------
@@ -61,7 +60,6 @@
 > system to create the help entry for the command, so it's a good idea to
 > format it similar to this one)
 
-
 ### `__init__`
 
 ```python
@@ -78,7 +76,6 @@ __init__(self, **kwargs)
 
 #### Handler: `Command.lockhandler`
 
-
 ### Command.access
 
 ```python
@@ -91,7 +88,6 @@ access(self, srcobj, access_type="cmd", default=False)
 > is allowed to execute this command. It should return a boolean
 > value and is not normally something that need to be changed since
 > it's using the Evennia permission system directly.
-
 ### Command.at_post_cmd
 
 ```python
@@ -102,7 +98,6 @@ at_post_cmd(self)
 
 > This hook is called after the command has finished executing
 > (after self.func()).
-
 ### Command.at_pre_cmd
 
 ```python
@@ -114,7 +109,6 @@ at_pre_cmd(self)
 > This hook is called before self.parse() on all commands.
 > If this hook returns anything but False/None, the command
 > sequence is aborted.
-
 ### Command.func
 
 ```python
@@ -127,7 +121,6 @@ func(self)
 > It is called directly after self.parse(). See the docstring
 > of this module for which object properties are available
 > (beyond those set in self.parse())
-
 ### Command.match
 
 ```python
@@ -141,7 +134,6 @@ match(self, cmdname=None)
 > previously extracted from the raw string by the system.
 > 
 > cmdname (str) is always lowercase when reaching this point.
-
 ### Command.msg
 
 ```python
@@ -163,7 +155,6 @@ msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, *
 >   different from self.caller or self.caller.player)
 > all_sessions (bool) - default is to send only to the session
 >   connected to the target object
-
 ### Command.parse
 
 ```python
@@ -188,7 +179,6 @@ parse(self)
 [evennia/commands/command.py#L74](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)
 
 > The metaclass cleans up all properties on the class
-
 
 ### `__init__`
 

@@ -1,4 +1,3 @@
-
 [evennia/typeclasses/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L0) (**[^](evennia.typeclasses)**)
 
 -------------------
@@ -29,7 +28,6 @@
 
 
 
-
 ### TypeclassManager.all
 
 ```python
@@ -39,7 +37,6 @@ all(self, **kwargs)
 [evennia/typeclasses/managers.py#L322](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L322)
 
 > Overload method to return all matches, filtering for typeclass
-
 ### TypeclassManager.all_family
 
 ```python
@@ -50,7 +47,6 @@ all_family(self, **kwargs)
 
 > Return all matches, allowing matches from all subclasses of
 > the typeclass.
-
 ### TypeclassManager.create_tag
 
 ```python
@@ -65,7 +61,6 @@ create_tag(self, key=None, category=None, data=None, tagtype=None)
 > new tag will not be created, but an old one returned.  A data
 > keyword is not part of the uniqueness of the tag and setting one
 > on an existing tag will overwrite the old data field.
-
 ### TypeclassManager.dbref
 
 ```python
@@ -79,7 +74,6 @@ dbref(self, dbref, reqhash=True)
 > Output is the integer part.
 > reqhash - require input to be on form "#N" to be
 > identified as a dbref
-
 ### TypeclassManager.dbref_search
 
 ```python
@@ -89,7 +83,6 @@ dbref_search(self, dbref=None)
 [evennia/typeclasses/managers.py#L228](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)
 
 > Alias to get_id
-
 ### TypeclassManager.filter
 
 ```python
@@ -100,7 +93,6 @@ filter(self, **kwargs)
 
 > Overload of the standard filter function. This filter will
 > limit itself to only the current typeclass.
-
 ### TypeclassManager.filter_family
 
 ```python
@@ -111,7 +103,6 @@ filter_family(self, **kwargs)
 
 > Variation of filter that allows results both from typeclass
 > and from subclasses of typeclass
-
 ### TypeclassManager.get
 
 ```python
@@ -122,7 +113,6 @@ get(self, **kwargs)
 
 > Overload the standard get. This will limit itself to only
 > return the current typeclass.
-
 ### TypeclassManager.get_alias
 
 ```python
@@ -132,7 +122,6 @@ get_alias(self, key=None, category=None, obj=None)
 [evennia/typeclasses/managers.py#L136](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L136)
 
 > 
-
 ### TypeclassManager.get_attribute
 
 ```python
@@ -146,7 +135,6 @@ get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None
 > those criteria.
 > 
 > attrtype - one of None (normal Attributes) or "nick"
-
 ### TypeclassManager.get_by_alias
 
 ```python
@@ -156,7 +144,6 @@ get_by_alias(self, key=None, category=None)
 [evennia/typeclasses/managers.py#L162](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L162)
 
 > 
-
 ### TypeclassManager.get_by_attribute
 
 ```python
@@ -167,7 +154,6 @@ get_by_attribute(self, *args, **kwargs)
 
 > Return objects having attributes with the given key, category, value,
 > strvalue or combination of those criteria.
-
 ### TypeclassManager.get_by_nick
 
 ```python
@@ -177,7 +163,6 @@ get_by_nick(self, key=None, nick=None, category="inputline")
 [evennia/typeclasses/managers.py#L94](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L94)
 
 > Get object based on its key or nick.
-
 ### TypeclassManager.get_by_permission
 
 ```python
@@ -187,7 +172,6 @@ get_by_permission(self, key=None, category=None)
 [evennia/typeclasses/managers.py#L159](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L159)
 
 > 
-
 ### TypeclassManager.get_by_tag
 
 ```python
@@ -205,7 +189,6 @@ get_by_tag(self, *args, **kwargs)
 >  - **tagtype** (str or None, optional):  'type' of Tag, by default
 >   this is either `None` (a normal Tag), `alias` or
 >   `permission`.
-
 ### TypeclassManager.get_dbref_range
 
 ```python
@@ -216,7 +199,6 @@ get_dbref_range(self, *args, **kwargs)
 
 > Return all objects inside and including the
 > given boundaries.
-
 ### TypeclassManager.get_family
 
 ```python
@@ -227,7 +209,6 @@ get_family(self, **kwargs)
 
 > Variation of get that not only returns the current
 > typeclass but also all subclasses of that typeclass.
-
 ### TypeclassManager.get_id
 
 ```python
@@ -237,7 +218,6 @@ get_id(self, *args, **kwargs)
 [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
 
 > Find object with given dbref
-
 ### TypeclassManager.get_nick
 
 ```python
@@ -247,7 +227,6 @@ get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None)
 [evennia/typeclasses/managers.py#L73](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)
 
 > 
-
 ### TypeclassManager.get_permission
 
 ```python
@@ -257,7 +236,6 @@ get_permission(self, key=None, category=None, obj=None)
 [evennia/typeclasses/managers.py#L133](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L133)
 
 > 
-
 ### TypeclassManager.get_tag
 
 ```python
@@ -272,7 +250,6 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=Fal
 > tagtype - one of None (normal tags), "alias" or "permission"
 > global_search - include all possible tags, not just tags on
 >   this object
-
 ### TypeclassManager.object_totals
 
 ```python
@@ -284,7 +261,6 @@ object_totals(self)
 > Returns a dictionary with all the typeclasses active in-game
 > as well as the number of such objects defined (i.e. the number
 > of database object having that typeclass set on themselves).
-
 ### TypeclassManager.typeclass_search
 
 ```python
@@ -317,7 +293,6 @@ typeclass_search(self, *args, **kwargs)
 
 
 
-
 ### TypedObjectManager.create_tag
 
 ```python
@@ -332,7 +307,6 @@ create_tag(self, key=None, category=None, data=None, tagtype=None)
 > new tag will not be created, but an old one returned.  A data
 > keyword is not part of the uniqueness of the tag and setting one
 > on an existing tag will overwrite the old data field.
-
 ### TypedObjectManager.dbref
 
 ```python
@@ -346,7 +320,6 @@ dbref(self, dbref, reqhash=True)
 > Output is the integer part.
 > reqhash - require input to be on form "#N" to be
 > identified as a dbref
-
 ### TypedObjectManager.dbref_search
 
 ```python
@@ -356,7 +329,6 @@ dbref_search(self, dbref=None)
 [evennia/typeclasses/managers.py#L228](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)
 
 > Alias to get_id
-
 ### TypedObjectManager.get_alias
 
 ```python
@@ -366,7 +338,6 @@ get_alias(self, key=None, category=None, obj=None)
 [evennia/typeclasses/managers.py#L136](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L136)
 
 > 
-
 ### TypedObjectManager.get_attribute
 
 ```python
@@ -380,7 +351,6 @@ get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None
 > those criteria.
 > 
 > attrtype - one of None (normal Attributes) or "nick"
-
 ### TypedObjectManager.get_by_alias
 
 ```python
@@ -390,7 +360,6 @@ get_by_alias(self, key=None, category=None)
 [evennia/typeclasses/managers.py#L162](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L162)
 
 > 
-
 ### TypedObjectManager.get_by_attribute
 
 ```python
@@ -401,7 +370,6 @@ get_by_attribute(self, *args, **kwargs)
 
 > Return objects having attributes with the given key, category, value,
 > strvalue or combination of those criteria.
-
 ### TypedObjectManager.get_by_nick
 
 ```python
@@ -411,7 +379,6 @@ get_by_nick(self, key=None, nick=None, category="inputline")
 [evennia/typeclasses/managers.py#L94](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L94)
 
 > Get object based on its key or nick.
-
 ### TypedObjectManager.get_by_permission
 
 ```python
@@ -421,7 +388,6 @@ get_by_permission(self, key=None, category=None)
 [evennia/typeclasses/managers.py#L159](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L159)
 
 > 
-
 ### TypedObjectManager.get_by_tag
 
 ```python
@@ -439,7 +405,6 @@ get_by_tag(self, *args, **kwargs)
 >  - **tagtype** (str or None, optional):  'type' of Tag, by default
 >   this is either `None` (a normal Tag), `alias` or
 >   `permission`.
-
 ### TypedObjectManager.get_dbref_range
 
 ```python
@@ -450,7 +415,6 @@ get_dbref_range(self, *args, **kwargs)
 
 > Return all objects inside and including the
 > given boundaries.
-
 ### TypedObjectManager.get_id
 
 ```python
@@ -460,7 +424,6 @@ get_id(self, *args, **kwargs)
 [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
 
 > Find object with given dbref
-
 ### TypedObjectManager.get_nick
 
 ```python
@@ -470,7 +433,6 @@ get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None)
 [evennia/typeclasses/managers.py#L73](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)
 
 > 
-
 ### TypedObjectManager.get_permission
 
 ```python
@@ -480,7 +442,6 @@ get_permission(self, key=None, category=None, obj=None)
 [evennia/typeclasses/managers.py#L133](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L133)
 
 > 
-
 ### TypedObjectManager.get_tag
 
 ```python
@@ -495,7 +456,6 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=Fal
 > tagtype - one of None (normal tags), "alias" or "permission"
 > global_search - include all possible tags, not just tags on
 >   this object
-
 ### TypedObjectManager.object_totals
 
 ```python
@@ -507,7 +467,6 @@ object_totals(self)
 > Returns a dictionary with all the typeclasses active in-game
 > as well as the number of such objects defined (i.e. the number
 > of database object having that typeclass set on themselves).
-
 ### TypedObjectManager.typeclass_search
 
 ```python

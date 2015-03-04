@@ -1,4 +1,3 @@
-
 [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) (**[^](evennia.utils)**)
 
 -------------------
@@ -26,7 +25,6 @@
 > This script repeatedly saves server times so
 > it can be retrieved after server downtime.
 
-
 ### `__init__`
 
 ```python
@@ -42,7 +40,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### GameTime.at_repeat
 
 ```python
@@ -52,7 +49,6 @@ at_repeat(self)
 [evennia/utils/gametime.py#L60](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)
 
 > Called every minute to update the timers.
-
 ### GameTime.at_script_creation
 
 ```python
@@ -62,7 +58,6 @@ at_script_creation(self)
 [evennia/utils/gametime.py#L48](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)
 
 > Setup the script
-
 ### GameTime.at_start
 
 ```python

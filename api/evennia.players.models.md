@@ -1,4 +1,3 @@
-
 [evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0) (**[^](evennia.players)**)
 
 -------------------
@@ -66,7 +65,6 @@
 >   is_superuser - bool if this player is a superuser
 >   is_bot - bool if this player is a bot and not a real player
 
-
 ### `__init__`
 
 ```python
@@ -82,7 +80,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
 ### PlayerDB.cmdset_storage_del
 
 ```python
@@ -92,7 +89,6 @@ cmdset_storage_del(self)
 [evennia/players/models.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132)
 
 > Deleter. Allows for del self.name
-
 ### PlayerDB.cmdset_storage_get
 
 ```python
@@ -102,7 +98,6 @@ cmdset_storage_get(self)
 [evennia/players/models.py#L114](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114)
 
 > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
-
 ### PlayerDB.cmdset_storage_set
 
 ```python
