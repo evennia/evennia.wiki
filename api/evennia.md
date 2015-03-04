@@ -1,0 +1,21 @@
+
+This is a the Evennia API.
+
+*These pages are automatically generated
+from sources, so any manual changes you make will be lost.*
+
+## Evennia directory overview
+
+ - [evennia.objects](evennia.objects)
+ - [evennia.players](evennia.players)
+ - [evennia.scripts](evennia.scripts)
+ - [evennia.comms](evennia.comms)
+ - [evennia.commands](evennia.commands)
+ - [evennia.help](evennia.help)
+ - [evennia.locks](evennia.locks)
+ - [evennia.utils](evennia.utils)
+ - [evennia.server](evennia.server)
+ - [evennia.web](evennia.web)
+ - [evennia.typeclasses](evennia.typeclasses)
+ - [evennia.contrib](evennia.contrib)
+

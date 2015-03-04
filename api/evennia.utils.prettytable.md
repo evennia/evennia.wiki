@@ -1,0 +1,249 @@
+
+([evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L0))
+
+
+
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - object (_builtin_)
+     - _**[PrettyTable](evennia.utils.prettytable#PrettyTable)**_
+     - [imap](itertools#imap)
+     - [izip](itertools#izip)
+   - [ParserBase](markupbase#ParserBase)
+     - [HTMLParser](HTMLParser#HTMLParser)
+       - _**[TableHandler](evennia.utils.prettytable#TableHandler)**_
+
+
+## PrettyTable
+
+([evennia/utils/prettytable.py#L106](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L106))
+
+
+
+
+### wrapper
+
+```python
+wrapper(self, *args, **kwargs)
+```
+
+([evennia/utils/prettytable.py#L80](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80))
+
+
+
+
+
+
+
+### PrettyTable.wrapper
+
+```python
+wrapper(self, *args, **kwargs)
+```
+
+([evennia/utils/prettytable.py#L80](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80))
+
+
+
+### PrettyTable.wrapper
+
+```python
+wrapper(self, *args, **kwargs)
+```
+
+([evennia/utils/prettytable.py#L80](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80))
+
+
+
+### PrettyTable.clear
+
+```python
+clear(self)
+```
+
+([evennia/utils/prettytable.py#L894](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L894))
+
+Delete all rows and field names from the table, maintaining nothing but styling options
+
+### PrettyTable.clear_rows
+
+```python
+clear_rows(self)
+```
+
+([evennia/utils/prettytable.py#L888](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L888))
+
+Delete all rows from the table but keep the current field names
+
+### PrettyTable.copy
+
+```python
+copy(self)
+```
+
+([evennia/utils/prettytable.py#L906](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L906))
+
+
+
+### PrettyTable.del_row
+
+```python
+del_row(self, row_index=None)
+```
+
+([evennia/utils/prettytable.py#L850](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L850))
+
+Delete a row to the table
+
+#### Arguments:
+
+row_index - The index of the row you want to delete.  Indexing starts at 0.
+
+### PrettyTable.get_html_string
+
+```python
+get_html_string(self, **kwargs)
+```
+
+([evennia/utils/prettytable.py#L1188](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1188))
+
+Return string representation of HTML formatted version of table in current state.
+
+#### Arguments:
+
+start - index of first data row to include in output
+end - index of last data row to include in output PLUS ONE (list slice style)
+fields - names of fields (columns) to include
+header - print a header showing field names (True or False)
+border - print a border around the table (True or False)
+hrules - controls printing of horizontal rules after rows.  Allowed values: ALL, FRAME, HEADER, NONE
+vrules - controls printing of vertical rules between columns.  Allowed values: FRAME, ALL, NONE
+int_format - controls formatting of integer data
+float_format - controls formatting of floating point data
+padding_width - number of spaces on either side of column data (only used if left and right paddings are None)
+left_padding_width - number of spaces on left hand side of column data
+right_padding_width - number of spaces on right hand side of column data
+sortby - name of field to sort rows by
+sort_key - sorting key function, applied to data points before sorting
+attributes - dictionary of name/value pairs to include as HTML attributes in the <table> tag
+xhtml - print <br/> tags if True, <br> tags if false
+
+### PrettyTable.get_string
+
+```python
+get_string(self, **kwargs)
+```
+
+([evennia/utils/prettytable.py#L976](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L976))
+
+Return string representation of table in current state.
+
+#### Arguments:
+
+start - index of first data row to include in output
+end - index of last data row to include in output PLUS ONE (list slice style)
+fields - names of fields (columns) to include
+header - print a header showing field names (True or False)
+border - print a border around the table (True or False)
+hrules - controls printing of horizontal rules after rows.  Allowed values: ALL, FRAME, HEADER, NONE
+vrules - controls printing of vertical rules between columns.  Allowed values: FRAME, ALL, NONE
+int_format - controls formatting of integer data
+float_format - controls formatting of floating point data
+padding_width - number of spaces on either side of column data (only used if left and right paddings are None)
+left_padding_width - number of spaces on left hand side of column data
+right_padding_width - number of spaces on right hand side of column data
+vertical_char - single character string used to draw vertical lines
+horizontal_char - single character string used to draw horizontal lines
+junction_char - single character string used to draw line junctions
+sortby - name of field to sort rows by
+sort_key - sorting key function, applied to data points before sorting
+reversesort - True or False to sort in descending or ascending order
+print empty - if True, stringify just the header for an empty table, if False return an empty string 
+
+### PrettyTable.set_style
+
+```python
+set_style(self, style=None)
+```
+
+([evennia/utils/prettytable.py#L773](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L773))
+
+
+
+
+
+## TableHandler
+
+([evennia/utils/prettytable.py#L1394](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1394))
+
+
+
+
+### `__init__`
+
+```python
+__init__(self, **kwargs)
+```
+
+([evennia/utils/prettytable.py#L1396](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396))
+
+
+
+
+
+
+
+### TableHandler.generate_table
+
+```python
+generate_table(self, rows=None)
+```
+
+([evennia/utils/prettytable.py#L1433](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1433))
+
+Generates from a list of rows a PrettyTable object.
+
+### TableHandler.handle_data
+
+```python
+handle_data(self, data=None)
+```
+
+([evennia/utils/prettytable.py#L1430](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1430))
+
+
+
+### TableHandler.handle_endtag
+
+```python
+handle_endtag(self, tag=None)
+```
+
+([evennia/utils/prettytable.py#L1412](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1412))
+
+
+
+### TableHandler.handle_starttag
+
+```python
+handle_starttag(self, tag, attrs=None)
+```
+
+([evennia/utils/prettytable.py#L1407](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1407))
+
+
+
+### TableHandler.make_fields_unique
+
+```python
+make_fields_unique(self, fields=None)
+```
+
+([evennia/utils/prettytable.py#L1451](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1451))
+
+iterates over the row and make each field unique
+
+
+
+

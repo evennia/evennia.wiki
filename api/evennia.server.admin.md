@@ -1,0 +1,28 @@
+
+([evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0))
+
+
+
+## module inheritance tree
+(_**bold**_ classes are found in this module)
+
+   - [ModelAdmin](django.contrib.admin.options#ModelAdmin)
+     - _**[ServerConfigAdmin](evennia.server.admin#ServerConfigAdmin)**_
+   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
+     - [ServerConfig](evennia.server.models#ServerConfig)
+
+
+## ServerConfigAdmin
+
+([evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10))
+
+Custom admin for server configs
+
+
+
+
+
+
+
+
+
