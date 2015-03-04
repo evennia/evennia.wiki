@@ -10,7 +10,11 @@ everyone joined with a particular guild or everyone currently dead.
 *Tags* are database entities intended just for the task of marking
 ("tagging") objects in order to organize them. 
 
-## Properties of Tags
+In Evennia, Tags are also used to implement `Aliases` (alternative names
+for objects) and `Permissions` (simple strings for [Locks](Locks) to 
+check for. 
+
+## Properties of Tags (and Aliases and Permissions)
 
 Tags are *unique*. This means that there is only ever one Tag object
 with a given key and category. When Tags are assigned to game
@@ -70,14 +74,18 @@ This searches for [Objects](Objects). There are also search methods
 for searching for the other entities, like `search_tag_channel` or
 `search_tag_player`. 
 
-## Other Tag handlers
+## Using Aliases and Permissions
 
-The Tag is a very useful thing and as such they are used under the
-hood to implement *Aliases* and *Permissions*. These are accessed via
-their own versons of taghandlers, named logically `aliases` and
-`permissions`. The only difference between them and what the handler
+Aliases are implemented with their own handlers, named logically `aliases`
+and `permissions` on all Objects. They are used in the same way:
+
+```python
+    boy.aliases.add("rascal")
+    boy.permissions.add("Builders")
+```
+and so on. The only difference between them and what the handler
 `tags` does is that they use the `tagattr` database field to separate
-these from other Tags.
+themselves from each other and from the base Tags.
 
 ## Using Tag categories
 
