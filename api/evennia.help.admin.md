@@ -14,7 +14,7 @@
 
 -------------------
 
-This defines how to edit help entries in Admin.
+>This defines how to edit help entries in Admin.
 
 
 -------------------
@@ -22,7 +22,7 @@ This defines how to edit help entries in Admin.
 
 ([evennia/help/admin.py#L21](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21))
 
-Sets up the admin manaager for help entries
+>Sets up the admin manaager for help entries
 
 
 
@@ -36,7 +36,7 @@ Sets up the admin manaager for help entries
 
 ([evennia/help/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10))
 
-Defines how to display the help entry
+>Defines how to display the help entry
 
 
 

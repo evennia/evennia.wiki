@@ -26,7 +26,7 @@
 
 -------------------
 
-This is the *abstract* django models for many of the database objects
+>This is the *abstract* django models for many of the database objects
 >in Evennia. A django abstract (obs, not the same as a Python metaclass!) is
 >a model which is not actually created in the database, but which only exists
 >for other models to inherit from, to avoid code duplication. Any model can
@@ -57,7 +57,7 @@ This is the *abstract* django models for many of the database objects
 
 ([evennia/typeclasses/models.py#L79](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79))
 
-Metaclass which should be set for the root of model proxies
+>Metaclass which should be set for the root of model proxies
 >that don't define any new fields, like Object, Script etc. This
 >is the basis for the typeclassing system.
 
@@ -73,7 +73,7 @@ Metaclass which should be set for the root of model proxies
 
 ([evennia/typeclasses/models.py#L120](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120))
 
-Abstract Django model.
+>Abstract Django model.
 >
 >This is the basis for a typed object. It also contains all the
 >mechanics for managing connected attributes.
@@ -98,7 +98,7 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
-This is the main function of the typeclass system -
+>This is the main function of the typeclass system -
 >to dynamically re-apply a class based on the
 >db_typeclass_path rather than use the one in the model.
 
@@ -120,7 +120,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
 ([evennia/typeclasses/models.py#L392](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392))
 
-Determines if another object has permission to access.
+>Determines if another object has permission to access.
 >accessing_obj - object trying to access this one
 >access_type - type of access sought
 >default - what to return if no lock of access_type was found
@@ -135,7 +135,7 @@ check_permstring(self, permstring=None)
 
 ([evennia/typeclasses/models.py#L403](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403))
 
-This explicitly checks if we hold particular permission without
+>This explicitly checks if we hold particular permission without
 >involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
@@ -146,7 +146,7 @@ delete(self)
 
 ([evennia/typeclasses/models.py#L437](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437))
 
-Cleaning up handlers on the typeclass level
+>Cleaning up handlers on the typeclass level
 
 ### TypedObject.flush_from_cache
 
@@ -156,7 +156,7 @@ flush_from_cache(self)
 
 ([evennia/typeclasses/models.py#L457](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457))
 
-Flush this object instance from cache, forcing an object reload.
+>Flush this object instance from cache, forcing an object reload.
 >Note that this will kill all temporary attributes on this object
 >since it will be recreated as a new Typeclass instance.
 
@@ -168,7 +168,7 @@ is_typeclass(self, typeclass, exact=True)
 
 ([evennia/typeclasses/models.py#L294](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294))
 
-Returns true if this object has this type OR has a typeclass
+>Returns true if this object has this type OR has a typeclass
 >which is an subclass of the given typeclass. This operates on
 >the actually loaded typeclass (this is important since a
 >failing typeclass may instead have its default currently
@@ -188,7 +188,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, run_start_hooks=True
 
 ([evennia/typeclasses/models.py#L318](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318))
 
-This performs an in-situ swap of the typeclass. This means
+>This performs an in-situ swap of the typeclass. This means
 >that in-game, this object will suddenly be something else.
 >Player will not be affected. To 'move' a player to a different
 >object entirely (while retaining this object's type), use

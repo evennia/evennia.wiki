@@ -18,7 +18,7 @@
 
 -------------------
 
-Models for the help system.
+>Models for the help system.
 >
 >The database-tied help system is only half of Evennia's help
 >functionality, the other one being the auto-generated command help
@@ -33,7 +33,7 @@ Models for the help system.
 
 ([evennia/help/models.py#L27](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27))
 
-A generic help entry.
+>A generic help entry.
 >
 >An HelpEntry object has the following properties defined:
 >  key - main name of entry
@@ -59,7 +59,7 @@ access(self, accessing_obj, access_type="read", default=False)
 
 ([evennia/help/models.py#L97](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97))
 
-Determines if another object has permission to access.
+>Determines if another object has permission to access.
 >accessing_obj - object trying to access this one
 >access_type - type of access sought
 >default - what to return if no lock of access_type was found

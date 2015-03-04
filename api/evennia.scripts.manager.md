@@ -16,7 +16,7 @@
 
 -------------------
 
-The custom manager for Scripts.
+>The custom manager for Scripts.
 
 
 -------------------
@@ -24,7 +24,7 @@ The custom manager for Scripts.
 
 ([evennia/scripts/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L15))
 
-This Scriptmanager implements methods for searching
+>This Scriptmanager implements methods for searching
 >and manipulating Scripts directly from the database.
 >
 >Evennia-specific search methods (will return Typeclasses or
@@ -57,7 +57,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
 
 ([evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219))
 
-Make an identical copy of the original_script
+>Make an identical copy of the original_script
 
 ### ScriptDBManager.delete_script
 
@@ -67,7 +67,7 @@ delete_script(self, dbref=None)
 
 ([evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80))
 
-This stops and deletes a specific script directly
+>This stops and deletes a specific script directly
 >from the script database. This might be
 >needed for global scripts not tied to
 >a specific game object.
@@ -80,7 +80,7 @@ get_all_scripts(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Return all scripts, alternative only
+>Return all scripts, alternative only
 >scripts with a certain key/dbref
 
 ### ScriptDBManager.get_all_scripts_on_obj
@@ -91,7 +91,7 @@ get_all_scripts_on_obj(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns as result all the Scripts related to a particular object.
+>Returns as result all the Scripts related to a particular object.
 >key can be given as a dbref or name string. If given, only scripts
 >matching the key on the object will be returned.
 
@@ -103,7 +103,7 @@ remove_non_persistent(self, obj=None)
 
 ([evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L91))
 
-This cleans up the script database of all non-persistent
+>This cleans up the script database of all non-persistent
 >scripts, or only those on obj. It is called every time the server
 >restarts.
 
@@ -115,7 +115,7 @@ script_search(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Search for a particular script.
+>Search for a particular script.
 >
 >ostring - search criterion - a script ID or key
 >obj - limit search to scripts defined on this object
@@ -130,7 +130,7 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
 
 ([evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110))
 
-This will step through the script database and make sure
+>This will step through the script database and make sure
 >all objects run scripts that are still valid in the context
 >they are in. This is called by the game engine at regular
 >intervals but can also be initiated by player scripts.
@@ -162,7 +162,7 @@ This will step through the script database and make sure
 
 ([evennia/scripts/manager.py#L233](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L233))
 
-
+>
 
 
 
@@ -177,7 +177,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, new_locks=None)
 
 ([evennia/scripts/manager.py#L219](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L219))
 
-Make an identical copy of the original_script
+>Make an identical copy of the original_script
 
 ### ScriptManager.delete_script
 
@@ -187,7 +187,7 @@ delete_script(self, dbref=None)
 
 ([evennia/scripts/manager.py#L80](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80))
 
-This stops and deletes a specific script directly
+>This stops and deletes a specific script directly
 >from the script database. This might be
 >needed for global scripts not tied to
 >a specific game object.
@@ -200,7 +200,7 @@ get_all_scripts(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Return all scripts, alternative only
+>Return all scripts, alternative only
 >scripts with a certain key/dbref
 
 ### ScriptManager.get_all_scripts_on_obj
@@ -211,7 +211,7 @@ get_all_scripts_on_obj(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns as result all the Scripts related to a particular object.
+>Returns as result all the Scripts related to a particular object.
 >key can be given as a dbref or name string. If given, only scripts
 >matching the key on the object will be returned.
 
@@ -223,7 +223,7 @@ remove_non_persistent(self, obj=None)
 
 ([evennia/scripts/manager.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L91))
 
-This cleans up the script database of all non-persistent
+>This cleans up the script database of all non-persistent
 >scripts, or only those on obj. It is called every time the server
 >restarts.
 
@@ -235,7 +235,7 @@ script_search(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Search for a particular script.
+>Search for a particular script.
 >
 >ostring - search criterion - a script ID or key
 >obj - limit search to scripts defined on this object
@@ -250,7 +250,7 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, init_mode=False)
 
 ([evennia/scripts/manager.py#L110](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L110))
 
-This will step through the script database and make sure
+>This will step through the script database and make sure
 >all objects run scripts that are still valid in the context
 >they are in. This is called by the game engine at regular
 >intervals but can also be initiated by player scripts.

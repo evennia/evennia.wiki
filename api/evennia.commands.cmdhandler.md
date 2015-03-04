@@ -14,7 +14,7 @@
 
 -------------------
 
-Command handler
+>Command handler
 >
 >This module contains the infrastructure for accepting commands on the
 >command line. The process is as follows:
@@ -53,7 +53,7 @@ Command handler
 
 ([evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120))
 
-Re-raised when a subsructure already reported the error
+>Re-raised when a subsructure already reported the error
 
 
 
@@ -67,7 +67,7 @@ Re-raised when a subsructure already reported the error
 
 ([evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113))
 
-Run a system command
+>Run a system command
 
 
 ### `__init__`
@@ -78,7 +78,7 @@ __init__(self, syscmd, sysarg=None)
 
 ([evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115))
 
-
+>
 
 
 
@@ -91,7 +91,7 @@ __init__(self, syscmd, sysarg=None)
 
 ([evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108))
 
-No cmdsets found. Critical error.
+>No cmdsets found. Critical error.
 
 
 

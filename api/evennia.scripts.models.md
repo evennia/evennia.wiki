@@ -15,7 +15,7 @@
 
 -------------------
 
-Scripts are entities that perform some sort of action, either only
+>Scripts are entities that perform some sort of action, either only
 >once or repeatedly. They can be directly linked to a particular
 >Evennia Object or be stand-alonw (in the latter case it is considered
 >a 'global' script). Scripts can indicate both actions related to the
@@ -45,7 +45,7 @@ Scripts are entities that perform some sort of action, either only
 
 ([evennia/scripts/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45))
 
-The Script database representation.
+>The Script database representation.
 >
 >The TypedObject supplies the following (inherited) properties:
 >  key - main name
@@ -77,7 +77,7 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
-This is the main function of the typeclass system -
+>This is the main function of the typeclass system -
 >to dynamically re-apply a class based on the
 >db_typeclass_path rather than use the one in the model.
 

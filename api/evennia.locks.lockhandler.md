@@ -12,7 +12,7 @@
 
 -------------------
 
-Locks
+>Locks
 >
 >A lock defines access to a particular subsystem or property of
 >Evennia. For example, the "owner" property can be impmemented as a
@@ -122,7 +122,7 @@ Locks
 
 ([evennia/locks/lockhandler.py#L123](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L123))
 
-raised during an error in a lock.
+>raised during an error in a lock.
 
 
 
@@ -136,7 +136,7 @@ raised during an error in a lock.
 
 ([evennia/locks/lockhandler.py#L160](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L160))
 
-This handler should be attached to all objects implementing
+>This handler should be attached to all objects implementing
 >permission checks, under the property 'lockhandler'.
 
 
@@ -148,7 +148,7 @@ __init__(self, obj=None)
 
 ([evennia/locks/lockhandler.py#L166](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166))
 
-Loads and pre-caches all relevant locks and their
+>Loads and pre-caches all relevant locks and their
 >functions.
 
 
@@ -163,7 +163,7 @@ add(self, lockstring=None)
 
 ([evennia/locks/lockhandler.py#L266](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L266))
 
-Add a new lockstring on the form '<access_type>:<functions>'. Multiple
+>Add a new lockstring on the form '<access_type>:<functions>'. Multiple
 >access types should be separated by semicolon (;).
 
 ### LockHandler.cache_lock_bypass
@@ -174,7 +174,7 @@ cache_lock_bypass(self, obj=None)
 
 ([evennia/locks/lockhandler.py#L255](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L255))
 
-We cache superuser bypass checks here for efficiency. This needs to
+>We cache superuser bypass checks here for efficiency. This needs to
 >be re-run when a player is assigned to a character.
 >We need to grant access to superusers. We need to check both directly
 >on the object (players), through obj.player and using the get_player()
@@ -189,7 +189,7 @@ check(self, accessing_obj, access_type, default=False, no_superuser_bypass=False
 
 ([evennia/locks/lockhandler.py#L336](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L336))
 
-Checks a lock of the correct type by passing execution
+>Checks a lock of the correct type by passing execution
 >off to the lock function(s).
 >
 >accessing_obj - the object seeking access
@@ -222,7 +222,7 @@ check_lockstring(self, accessing_obj, lockstring, no_superuser_bypass=False, def
 
 ([evennia/locks/lockhandler.py#L393](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L393))
 
-Do a direct check against a lockstring ('atype:func()..'), without any
+>Do a direct check against a lockstring ('atype:func()..'), without any
 >intermediary storage on the accessed object (this can be left
 >to None if the lock functions called don't access it). atype can also be
 >put to a dummy value since no lock selection is made.
@@ -235,7 +235,7 @@ clear(self)
 
 ([evennia/locks/lockhandler.py#L322](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L322))
 
-Remove all locks
+>Remove all locks
 
 ### LockHandler.delete
 
@@ -245,7 +245,7 @@ delete(self, access_type=None)
 
 ([evennia/locks/lockhandler.py#L314](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L314))
 
-Remove a lock from the handler
+>Remove a lock from the handler
 
 ### LockHandler.get
 
@@ -255,7 +255,7 @@ get(self, access_type=None)
 
 ([evennia/locks/lockhandler.py#L308](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L308))
 
-get the full lockstring or the lockstring of a particular access type.
+>get the full lockstring or the lockstring of a particular access type.
 
 ### LockHandler.replace
 
@@ -265,7 +265,7 @@ replace(self, lockstring=None)
 
 ([evennia/locks/lockhandler.py#L298](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L298))
 
-Replaces the lockstring entirely.
+>Replaces the lockstring entirely.
 
 ### LockHandler.reset
 
@@ -275,7 +275,7 @@ reset(self)
 
 ([evennia/locks/lockhandler.py#L328](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L328))
 
-Set the reset flag, so the the lock will be re-cached at next checking.
+>Set the reset flag, so the the lock will be re-cached at next checking.
 >This is usually set by @reload.
 
 

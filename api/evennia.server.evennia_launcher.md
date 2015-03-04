@@ -16,7 +16,7 @@
 
 -------------------
 
-EVENNIA SERVER LAUNCHER SCRIPT
+>EVENNIA SERVER LAUNCHER SCRIPT
 >
 >This is the start point for running Evennia.
 >

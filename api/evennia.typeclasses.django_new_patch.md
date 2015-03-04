@@ -20,7 +20,7 @@
 
 -------------------
 
-This is a patch of django.db.models.base.py:__new__, to allow for the
+>This is a patch of django.db.models.base.py:__new__, to allow for the
 >proxy system to allow multiple inheritance when both parents are of
 >the same base model.
 >

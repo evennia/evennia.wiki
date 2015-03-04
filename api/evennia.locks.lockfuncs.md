@@ -9,7 +9,7 @@
 
 -------------------
 
-This module provides a set of permission lock functions for use
+>This module provides a set of permission lock functions for use
 >with Evennia's permissions system.
 >
 >To call these locks, make sure this module is included in the

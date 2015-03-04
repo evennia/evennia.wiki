@@ -10,7 +10,7 @@
 
 -------------------
 
-Spawner
+>Spawner
 >
 >The spawner takes input files containing object definitions in
 >dictionary forms. These use a prototype architechture to define

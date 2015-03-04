@@ -30,7 +30,7 @@
 
 -------------------
 
-This module handles serialization of arbitrary python structural data,
+>This module handles serialization of arbitrary python structural data,
 >intended primarily to be stored in the database. It also supports
 >storing Django model instances (which plain pickle cannot do).
 >

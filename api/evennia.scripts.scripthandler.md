@@ -12,7 +12,7 @@
 
 -------------------
 
-The script handler makes sure to check through all stored scripts
+>The script handler makes sure to check through all stored scripts
 >to make sure they are still relevant.
 >An scripthandler is automatically added to all game objects. You
 >access it through the property 'scripts' on the game object.
@@ -23,7 +23,7 @@ The script handler makes sure to check through all stored scripts
 
 ([evennia/scripts/scripthandler.py#L14](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L14))
 
-Implements the handler.  This sits on each game object.
+>Implements the handler.  This sits on each game object.
 
 
 ### `__init__`
@@ -34,7 +34,7 @@ __init__(self, obj=None)
 
 ([evennia/scripts/scripthandler.py#L18](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18))
 
-Set up internal state.
+>Set up internal state.
 >obj - a reference to the object this handler is attached to.
 >
 >We retrieve all scripts attached to this object and check
@@ -53,7 +53,7 @@ add(self, scriptclass, key=None, autostart=True)
 
 ([evennia/scripts/scripthandler.py#L50](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L50))
 
-Add an script to this object.
+>Add an script to this object.
 >
 >scriptclass - either a class object
 >  inheriting from Script, an instantiated script object
@@ -70,7 +70,7 @@ all(self, scriptid=None)
 
 ([evennia/scripts/scripthandler.py#L114](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L114))
 
-Get all scripts stored in the handler, alternatively all matching a key.
+>Get all scripts stored in the handler, alternatively all matching a key.
 
 ### ScriptHandler.delete
 
@@ -80,7 +80,7 @@ delete(self, scriptid=None)
 
 ([evennia/scripts/scripthandler.py#L91](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L91))
 
-Forcibly delete a script from this object.
+>Forcibly delete a script from this object.
 >
 >scriptid can be a script key or the path to a script (in the
 >  latter case all scripts with this path will be deleted!)
@@ -94,7 +94,7 @@ get(self, scriptid=None)
 
 ([evennia/scripts/scripthandler.py#L84](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L84))
 
-Return one or all scripts on this object matching scriptid. Will return
+>Return one or all scripts on this object matching scriptid. Will return
 >a list.
 
 ### ScriptHandler.start
@@ -105,7 +105,7 @@ start(self, scriptid=None)
 
 ([evennia/scripts/scripthandler.py#L74](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L74))
 
-Find an already added script and force-start it
+>Find an already added script and force-start it
 
 ### ScriptHandler.stop
 
@@ -115,7 +115,7 @@ stop(self, scriptid=None)
 
 ([evennia/scripts/scripthandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L108))
 
-Alias for delete. scriptid can be a script key or a script path string.
+>Alias for delete. scriptid can be a script key or a script path string.
 
 ### ScriptHandler.validate
 
@@ -125,7 +125,7 @@ validate(self, init_mode=False)
 
 ([evennia/scripts/scripthandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L120))
 
-Runs a validation on this object's scripts only.
+>Runs a validation on this object's scripts only.
 >This should be called regularly to crank the wheels.
 
 

@@ -9,7 +9,7 @@
 
 -------------------
 
-Out-of-band default plugin commands available for OOB handler.
+>Out-of-band default plugin commands available for OOB handler.
 >
 >This module implements commands as defined by the MSDP standard
 >(http://tintin.sourceforge.net/msdp/), but is independent of the

@@ -10,7 +10,7 @@
 
 -------------------
 
-This module gathers all the essential database-creation
+>This module gathers all the essential database-creation
 >functions for the game engine's various object types.
 >
 >Only objects created 'stand-alone' are in here, e.g. object Attributes

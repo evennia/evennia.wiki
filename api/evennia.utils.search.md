@@ -21,7 +21,7 @@
 
 -------------------
 
-This is a convenient container gathering all the main
+>This is a convenient container gathering all the main
 >search methods for the various database tables.
 >
 >It is intended to be used e.g. as

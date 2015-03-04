@@ -21,7 +21,7 @@
 
 -------------------
 
-Player
+>Player
 >
 >The player class is an extension of the default Django user class,
 >and is customized for the needs of Evennia.
@@ -42,7 +42,7 @@ Player
 
 ([evennia/players/models.py#L48](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L48))
 
-This is a special model using Django's 'profile' functionality
+>This is a special model using Django's 'profile' functionality
 >and extends the default Django User model. It is defined as such
 >by use of the variable AUTH_PROFILE_MODULE in the settings.
 >One accesses the fields/methods. We try use this model as much
@@ -75,7 +75,7 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
-This is the main function of the typeclass system -
+>This is the main function of the typeclass system -
 >to dynamically re-apply a class based on the
 >db_typeclass_path rather than use the one in the model.
 
@@ -91,7 +91,7 @@ cmdset_storage_del(self)
 
 ([evennia/players/models.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132))
 
-Deleter. Allows for del self.name
+>Deleter. Allows for del self.name
 
 ### PlayerDB.cmdset_storage_get
 
@@ -101,7 +101,7 @@ cmdset_storage_get(self)
 
 ([evennia/players/models.py#L114](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114))
 
-Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+>Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
 ### PlayerDB.cmdset_storage_set
 
@@ -111,7 +111,7 @@ cmdset_storage_set(self, value=None)
 
 ([evennia/players/models.py#L123](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123))
 
-Setter. Allows for self.name = value. Stores as a comma-separated
+>Setter. Allows for self.name = value. Stores as a comma-separated
 >string.
 
 

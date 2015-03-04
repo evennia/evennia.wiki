@@ -13,7 +13,7 @@
 
 -------------------
 
-Server Configuration flags
+>Server Configuration flags
 >
 >This holds persistent server configuration flags.
 >
@@ -26,7 +26,7 @@ Server Configuration flags
 
 ([evennia/server/models.py#L28](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28))
 
-On-the fly storage of global settings.
+>On-the fly storage of global settings.
 >
 >Properties defined on ServerConfig:
 >  key - main identifier
@@ -45,7 +45,7 @@ store(self, key, value=None)
 
 ([evennia/server/models.py#L113](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113))
 
-Wrap the storage (handles pickling)
+>Wrap the storage (handles pickling)
 
 
 

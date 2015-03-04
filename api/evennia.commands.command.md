@@ -14,7 +14,7 @@
 
 -------------------
 
-The base Command class.
+>The base Command class.
 >
 >All commands in Evennia inherit from the 'Command' class in this module.
 
@@ -24,7 +24,7 @@ The base Command class.
 
 ([evennia/commands/command.py#L90](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90))
 
-Base command
+>Base command
 >
 >Usage:
 >  command [args]
@@ -70,7 +70,7 @@ __init__(self, **kwargs)
 
 ([evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152))
 
-the lockhandler works the same as for objects.
+>the lockhandler works the same as for objects.
 >optional kwargs will be set as properties on the Command at runtime,
 >overloading evential same-named class properties.
 
@@ -87,7 +87,7 @@ access(self, srcobj, access_type="cmd", default=False)
 
 ([evennia/commands/command.py#L213](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213))
 
-This hook is called by the cmdhandler to determine if srcobj
+>This hook is called by the cmdhandler to determine if srcobj
 >is allowed to execute this command. It should return a boolean
 >value and is not normally something that need to be changed since
 >it's using the Evennia permission system directly.
@@ -100,7 +100,7 @@ at_post_cmd(self)
 
 ([evennia/commands/command.py#L272](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272))
 
-This hook is called after the command has finished executing
+>This hook is called after the command has finished executing
 >(after self.func()).
 
 ### Command.at_pre_cmd
@@ -111,7 +111,7 @@ at_pre_cmd(self)
 
 ([evennia/commands/command.py#L264](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264))
 
-This hook is called before self.parse() on all commands.
+>This hook is called before self.parse() on all commands.
 >If this hook returns anything but False/None, the command
 >sequence is aborted.
 
@@ -123,7 +123,7 @@ func(self)
 
 ([evennia/commands/command.py#L291](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291))
 
-This is the actual executing part of the command.
+>This is the actual executing part of the command.
 >It is called directly after self.parse(). See the docstring
 >of this module for which object properties are available
 >(beyond those set in self.parse())
@@ -136,7 +136,7 @@ match(self, cmdname=None)
 
 ([evennia/commands/command.py#L202](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202))
 
-This is called by the system when searching the available commands,
+>This is called by the system when searching the available commands,
 >in order to determine if this is the one we wanted. cmdname was
 >previously extracted from the raw string by the system.
 >
@@ -150,7 +150,7 @@ msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, *
 
 ([evennia/commands/command.py#L222](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222))
 
-This is a shortcut instad of calling msg() directly on an object - it
+>This is a shortcut instad of calling msg() directly on an object - it
 >will detect if caller is an Object or a Player and also appends
 >self.sessid automatically.
 >
@@ -172,7 +172,7 @@ parse(self)
 
 ([evennia/commands/command.py#L279](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279))
 
-Once the cmdhandler has identified this as the command we
+>Once the cmdhandler has identified this as the command we
 >want, this function is run. If many of your commands have
 >a similar syntax (for example 'cmd arg1 = arg2') you should simply
 >define this once and just let other commands of the same form
@@ -187,7 +187,7 @@ Once the cmdhandler has identified this as the command we
 
 ([evennia/commands/command.py#L74](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74))
 
-The metaclass cleans up all properties on the class
+>The metaclass cleans up all properties on the class
 
 
 ### `__init__`
@@ -198,7 +198,7 @@ __init__(mcs=None, *args, **kwargs)
 
 ([evennia/commands/command.py#L78](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78))
 
-
+>
 
 
 
