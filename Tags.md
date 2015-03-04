@@ -76,13 +76,18 @@ for searching for the other entities, like `search_tag_channel` or
 
 ## Using Aliases and Permissions
 
-Aliases are implemented with their own handlers, named logically `aliases`
-and `permissions` on all Objects. They are used in the same way:
+Aliases are implemented using Tag handlers that simply save Tags with a 
+different `tagtype`. These, handlers are named logically `aliases`
+and `permissions` on all Objects. They are used in the same way as Tags above:
 
 ```python
     boy.aliases.add("rascal")
     boy.permissions.add("Builders")
+    boy.permissions.remove("Builders)
+
+    all_aliases = boy.aliases.all()
 ```
+
 and so on. The only difference between them and what the handler
 `tags` does is that they use the `tagattr` database field to separate
 themselves from each other and from the base Tags.
