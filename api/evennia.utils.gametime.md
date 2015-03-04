@@ -3,6 +3,14 @@
 
 -------------------
 
+ - [gametime](evennia.utils.gametime#gametime)
+ - [gametime_to_realtime](evennia.utils.gametime#gametime_to_realtime)
+ - [init_gametime](evennia.utils.gametime#init_gametime)
+ - [realtime_to_gametime](evennia.utils.gametime#realtime_to_gametime)
+ - [runtime](evennia.utils.gametime#runtime)
+ - [save](evennia.utils.gametime#save)
+ - [uptime](evennia.utils.gametime#uptime)
+
    - [ScriptBase](evennia.scripts.scripts#scriptbase)
      - [DefaultScript](evennia.scripts.scripts#defaultscript)
        - _**[GameTime](evennia.utils.gametime#gametime)**_
@@ -16,6 +24,90 @@ _(**bold** classes are found in this module)_
 > It also supplies some useful methods to convert between
 > in-mud time and real-world time as well allows to get the
 > total runtime of the server and the current uptime.
+
+### gametime
+
+```python
+gametime(format=False)
+```
+[evennia/utils/gametime.py#L126](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L126)
+
+> Get the total gametime of the server since first start (minus downtimes)
+
+
+### gametime_to_realtime
+
+```python
+gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False)
+```
+[evennia/utils/gametime.py#L134](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L134)
+
+> This method helps to figure out the real-world time it will take until an
+> in-game time has passed. E.g. if an event should take place a month later
+> in-game, you will be able to find the number of real-world seconds this
+> corresponds to (hint: Interval events deal with real life seconds).
+> 
+> Example:
+> gametime_to_realtime(days=2) -> number of seconds in real life from
+>   now after which 2 in-game days will have passed.
+
+
+### init_gametime
+
+```python
+init_gametime()
+```
+[evennia/utils/gametime.py#L173](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L173)
+
+> This is called once, when the server starts for the very first time.
+
+
+### realtime_to_gametime
+
+```python
+realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False)
+```
+[evennia/utils/gametime.py#L153](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L153)
+
+> This method calculates how much in-game time a real-world time
+> interval would correspond to. This is usually a lot less interesting
+> than the other way around.
+> 
+> Example:
+>   realtime_to_gametime(days=2) -> number of game-world seconds
+>   corresponding to 2 real days.
+
+
+### runtime
+
+```python
+runtime(format=False)
+```
+[evennia/utils/gametime.py#L112](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L112)
+
+> Get the total runtime of the server since first start (minus downtimes)
+
+
+### save
+
+```python
+save()
+```
+[evennia/utils/gametime.py#L76](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L76)
+
+> Force save of time. This is called by server when shutting down/reloading.
+
+
+### uptime
+
+```python
+uptime(format=False)
+```
+[evennia/utils/gametime.py#L119](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L119)
+
+> Get the current uptime of the server since last reload
+
+
 
 -------------------
 

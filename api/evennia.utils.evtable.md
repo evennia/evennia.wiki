@@ -3,6 +3,10 @@
 
 -------------------
 
+ - [fill](evennia.utils.evtable#fill)
+ - [make_iter](evennia.utils.evtable#make_iter)
+ - [wrap](evennia.utils.evtable#wrap)
+
    - basestring (_builtin_)
      - unicode (_builtin_)
        - [ANSIString](evennia.utils.ansi#ansistring)
@@ -115,6 +119,50 @@ _(**bold** classes are found in this module)_
 > sequences will be put at the end of each wrapped line. This means that
 > the colour of a wrapped cell will not "bleed", but it also means that
 > eventual colour outside
+
+### fill
+
+```python
+fill(text, width=70, **kwargs)
+```
+[evennia/utils/evtable.py#L256](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L256)
+
+> Fill a single paragraph of text, returning a new string.
+> 
+> Reformat the single paragraph in 'text' to fit in lines of no more
+> than 'width' columns, and return a new string containing the entire
+> wrapped paragraph.  As with wrap(), tabs are expanded and other
+> whitespace characters converted to space.  See TextWrapper class for
+> available keyword args to customize wrapping behaviour.
+
+
+### make_iter
+
+```python
+make_iter(obj=None)
+```
+[evennia/utils/evtable.py#L109](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L109)
+
+> Makes sure that the object is always iterable.
+
+
+### wrap
+
+```python
+wrap(text, width=70, **kwargs)
+```
+[evennia/utils/evtable.py#L243](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L243)
+
+> Wrap a single paragraph of text, returning a list of wrapped lines.
+> 
+> Reformat the single paragraph in 'text' so it fits in lines of no
+> more than 'width' columns, and return a list of wrapped lines.  By
+> default, tabs in 'text' are expanded with string.expandtabs(), and
+> all other whitespace characters (including newline) are converted to
+> space.  See TextWrapper class for available keyword args to customize
+> wrapping behaviour.
+
+
 
 -------------------
 

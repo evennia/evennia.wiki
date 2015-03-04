@@ -3,6 +3,8 @@
 
 -------------------
 
+ - [post_save](evennia.typeclasses.models#post_save)
+
    - object (_builtin_)
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
@@ -50,6 +52,17 @@ _(**bold** classes are found in this module)_
 > 
 > This module also contains the Managers for the respective models; inherit from
 > these to create custom managers.
+
+### post_save
+
+```python
+post_save(sender, instance, created=None, **kwargs)
+```
+[evennia/typeclasses/models.py#L70](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L70)
+
+> Receives a signal just after the object is saved.
+
+
 
 -------------------
 

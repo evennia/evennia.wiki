@@ -3,6 +3,12 @@
 
 -------------------
 
+ - [cache_size](evennia.utils.idmapper.models#cache_size)
+ - [conditional_flush](evennia.utils.idmapper.models#conditional_flush)
+ - [flush_cache](evennia.utils.idmapper.models#flush_cache)
+ - [flush_cached_instance](evennia.utils.idmapper.models#flush_cached_instance)
+ - [update_cached_instance](evennia.utils.idmapper.models#update_cached_instance)
+
    - UserDict
      - WeakValueDictionary
    - object (_builtin_)
@@ -29,6 +35,79 @@ _(**bold** classes are found in this module)_
 > leave caching unexpectedly (no use of WeakRefs).
 > 
 > Also adds cache_size() for monitoring the size of the cache.
+
+### cache_size
+
+```python
+cache_size(mb=True)
+```
+[evennia/utils/idmapper/models.py#L515](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L515)
+
+> Calculate statistics about the cache.
+> 
+> Note: we cannot get reliable memory statistics from the cache -
+> whereas we could do getsizof each object in cache, the result is
+> highly imprecise and for a large number of object the result is
+> many times larger than the actual memory use of the entire server;
+> Python is clearly reusing memory behind the scenes that we cannot
+> catch in an easy way here.  Ideas are appreciated. /Griatch
+> 
+> Returns
+>   total_num, {objclass:total_num, ...}
+
+
+### conditional_flush
+
+```python
+conditional_flush(max_rmem, force=False)
+```
+[evennia/utils/idmapper/models.py#L453](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L453)
+
+> Flush the cache if the estimated memory usage exceeds max_rmem.
+> 
+> The flusher has a timeout to avoid flushing over and over
+> in particular situations (this means that for some setups
+> the memory usage will exceed the requirement and a server with
+> more memory is probably required for the given game)
+> 
+> force - forces a flush, regardless of timeout.
+
+
+### flush_cache
+
+```python
+flush_cache(**kwargs)
+```
+[evennia/utils/idmapper/models.py#L402](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L402)
+
+> Flush idmapper cache. When doing so the cache will
+> look for a property _idmapper_cache_flush_safe on the
+> class/subclass instance and only flush if this
+> is True.
+> 
+> Uses a signal so we make sure to catch cascades.
+
+
+### flush_cached_instance
+
+```python
+flush_cached_instance(sender, instance=None, **kwargs)
+```
+[evennia/utils/idmapper/models.py#L431](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L431)
+
+> Flush the idmapper cache only for a given instance
+
+
+### update_cached_instance
+
+```python
+update_cached_instance(sender, instance=None, **kwargs)
+```
+[evennia/utils/idmapper/models.py#L442](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L442)
+
+> Re-cache the given instance in the idmapper cache
+
+
 
 -------------------
 

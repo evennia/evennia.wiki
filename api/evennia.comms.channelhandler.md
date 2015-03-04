@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
    - [Command](evennia.commands.command#command)
@@ -36,6 +38,8 @@ _(**bold** classes are found in this module)_
 > To delete a channel cleanly, delete the channel object, then call
 > update() on the channelhandler. Or use Channel.objects.delete() which
 > does this for you.
+
+
 
 -------------------
 

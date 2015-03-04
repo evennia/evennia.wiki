@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - BaseUserManager
      - UserManager
        - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
@@ -19,6 +21,8 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > The managers for the custom Player object and permissions.
+
+
 
 -------------------
 

@@ -3,6 +3,8 @@
 
 -------------------
 
+ - [spawn](evennia.utils.spawner#spawn)
+
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ObjectDB](evennia.objects.models#objectdb)
 
@@ -77,6 +79,29 @@ _(**bold** classes are found in this module)_
 > The goblin archwizard will have some different attacks, but will
 > otherwise have the same spells as a goblin wizard who in turn shares
 > many traits with a normal goblin.
+
+### spawn
+
+```python
+spawn(*prototypes**kwargs)
+```
+[evennia/utils/spawner.py#L158](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L158)
+
+> Spawn a number of prototyped objects. Each argument should be a
+> prototype dictionary.
+> 
+> keyword args:
+>   prototype_modules - a python-path to a
+>   prototype module, or a list of such paths. These will be used
+>   to build the global protparents dictionary accessible by the
+>   input prototypes. If not given, it will instead look for modules
+>   defined by settings.PROTOTYPE_MODULES.
+>   prototype_parents - a dictionary holding a custom prototype-parent dictionary. Will
+>   overload same-named prototypes from prototype_modules.
+>   return_prototypes - only return a list of the prototype-parents
+>   (no object creation happens)
+
+
 
 
 

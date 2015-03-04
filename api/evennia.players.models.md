@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - AbstractBaseUser
      - AbstractUser
        - _**[PlayerDB](evennia.players.models#playerdb)**_
@@ -35,6 +37,8 @@ _(**bold** classes are found in this module)_
 > To make the Player model more flexible for your own game, it can also
 > persistently store attributes of its own. This is ideal for extra
 > account info and OOC account configuration variables etc.
+
+
 
 -------------------
 

@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
      - _**[TickerHandler](evennia.scripts.tickerhandler#tickerhandler)**_
@@ -65,6 +67,8 @@ _(**bold** classes are found in this module)_
 > If one wants to duplicate TICKER_HANDLER's auto-saving feature in
 > a  custom handler one can make a custom AT_STARTSTOP_MODULE entry to
 > call the handler's save() and restore() methods when the server reboots.
+
+
 
 -------------------
 

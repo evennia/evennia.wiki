@@ -3,6 +3,10 @@
 
 -------------------
 
+ - [dbref](evennia.comms.managers#dbref)
+ - [identify_object](evennia.comms.managers#identify_object)
+ - [to_object](evennia.comms.managers#to_object)
+
    - Manager
      - _**[MsgManager](evennia.comms.managers#msgmanager)**_
    - Node
@@ -21,6 +25,43 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > These managers handles the
+
+### dbref
+
+```python
+dbref(dbref, reqhash=True)
+```
+[evennia/comms/managers.py#L28](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L28)
+
+> Valid forms of dbref (database reference number)
+> are either a string '#N' or an integer N.
+> Output is the integer part.
+
+
+### identify_object
+
+```python
+identify_object(inp=None)
+```
+[evennia/comms/managers.py#L46](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L46)
+
+> identify if an object is a player or an object; return its database model
+
+
+### to_object
+
+```python
+to_object(inp, objtype="player")
+```
+[evennia/comms/managers.py#L64](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L64)
+
+> Locates the object related to the given
+> playername or channel key. If input was already
+> the correct object, return it.
+> inp - the input object/string
+> objtype - 'player' or 'channel'
+
+
 
 -------------------
 

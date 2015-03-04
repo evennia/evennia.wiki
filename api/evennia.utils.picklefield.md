@@ -3,6 +3,10 @@
 
 -------------------
 
+ - [dbsafe_decode](evennia.utils.picklefield#dbsafe_decode)
+ - [dbsafe_encode](evennia.utils.picklefield#dbsafe_encode)
+ - [wrap_conflictual_object](evennia.utils.picklefield#wrap_conflictual_object)
+
    - object (_builtin_)
      - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
    - str (_builtin_)
@@ -25,6 +29,37 @@ _(**bold** classes are found in this module)_
 > Pickle field implementation for Django.
 > 
 > Modified for Evennia by Griatch.
+
+### dbsafe_decode
+
+```python
+dbsafe_decode(value, compress_object=False)
+```
+[evennia/utils/picklefield.py#L110](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L110)
+
+> 
+
+
+### dbsafe_encode
+
+```python
+dbsafe_encode(value, compress_object=False, pickle_protocol=2)
+```
+[evennia/utils/picklefield.py#L96](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L96)
+
+> 
+
+
+### wrap_conflictual_object
+
+```python
+wrap_conflictual_object(obj=None)
+```
+[evennia/utils/picklefield.py#L90](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L90)
+
+> 
+
+
 
 -------------------
 

@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - Manager
      - _**[ServerConfigManager](evennia.server.manager#serverconfigmanager)**_
 
@@ -11,6 +13,8 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > Custom manager for ServerConfig objects.
+
+
 
 -------------------
 

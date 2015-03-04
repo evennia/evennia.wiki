@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - ModelAdmin
      - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
    - ModelForm
@@ -15,6 +17,8 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > This defines how to edit help entries in Admin.
+
+
 
 -------------------
 

@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
      - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -38,6 +40,8 @@ _(**bold** classes are found in this module)_
 > - merge a new cmdset with the default one for changing which
 >   commands are available at a particular time
 > - give the player/object a time-limited bonus/effect
+
+
 
 -------------------
 

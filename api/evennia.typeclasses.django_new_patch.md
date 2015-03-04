@@ -3,6 +3,8 @@
 
 -------------------
 
+ - [patched_new](evennia.typeclasses.django_new_patch#patched_new)
+
    - object (_builtin_)
      - Options
    - type (_builtin_)
@@ -27,6 +29,17 @@ _(**bold** classes are found in this module)_
 > This patch is implemented as per
 > https://code.djangoproject.com/ticket/11560 and will hopefully be
 > possibe to remove as it gets adde to django's main branch.
+
+### patched_new
+
+```python
+patched_new(cls, name, bases, attrs=None)
+```
+[evennia/typeclasses/django_new_patch.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L25)
+
+> Patched version of __new__
+
+
 
 
 

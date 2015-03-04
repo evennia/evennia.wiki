@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - LoopingCall
        - _**[ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)**_
@@ -32,6 +34,8 @@ _(**bold** classes are found in this module)_
 > scripts are inheriting from.
 > 
 > It also defines a few common scripts.
+
+
 
 -------------------
 

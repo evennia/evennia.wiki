@@ -3,6 +3,12 @@
 
 -------------------
 
+ - [from_csv](evennia.utils.prettytable#from_csv)
+ - [from_db_cursor](evennia.utils.prettytable#from_db_cursor)
+ - [from_html](evennia.utils.prettytable#from_html)
+ - [from_html_one](evennia.utils.prettytable#from_html_one)
+ - [main](evennia.utils.prettytable#main)
+
    - object (_builtin_)
      - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
      - imap
@@ -16,6 +22,59 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > 
+
+### from_csv
+
+```python
+from_csv(fp, field_names=None, **kwargs)
+```
+[evennia/utils/prettytable.py#L1365](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1365)
+
+> 
+
+
+### from_db_cursor
+
+```python
+from_db_cursor(cursor=None, **kwargs)
+```
+[evennia/utils/prettytable.py#L1385](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1385)
+
+> 
+
+
+### from_html
+
+```python
+from_html(html_code=None, **kwargs)
+```
+[evennia/utils/prettytable.py#L1460](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1460)
+
+> Generates a list of PrettyTables from a string of HTML code. Each <table> in
+> the HTML becomes one PrettyTable object.
+
+
+### from_html_one
+
+```python
+from_html_one(html_code=None, **kwargs)
+```
+[evennia/utils/prettytable.py#L1470](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1470)
+
+> Generates a PrettyTables from a string of HTML code which contains only a
+> single <table>
+
+
+### main
+
+```python
+main()
+```
+[evennia/utils/prettytable.py#L1487](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1487)
+
+> 
+
+
 
 -------------------
 

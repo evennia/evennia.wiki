@@ -3,6 +3,8 @@
 
 -------------------
 
+ - [delayed_import](evennia.server.sessionhandler#delayed_import)
+
    - object (_builtin_)
      - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
        - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
@@ -21,6 +23,17 @@ _(**bold** classes are found in this module)_
 >   PortalSessionHandler - this stores sessions created by
 >   twisted protocols. These are dumb connectors that
 >   handle network communication but holds no game info.
+
+### delayed_import
+
+```python
+delayed_import()
+```
+[evennia/server/sessionhandler.py#L59](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L59)
+
+> Helper method for delayed import of all needed entities
+
+
 
 -------------------
 

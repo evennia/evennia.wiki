@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
      - _**[SessidHandler](evennia.objects.objects#sessidhandler)**_
@@ -41,6 +43,8 @@ _(**bold** classes are found in this module)_
 > That an object is controlled by a player/user is just defined by its
 > 'user' property being set.  This means a user may switch which object
 > they control by simply linking to a new object's user property.
+
+
 
 -------------------
 

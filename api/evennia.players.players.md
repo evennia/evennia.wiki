@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
      - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
@@ -38,6 +40,8 @@ _(**bold** classes are found in this module)_
 > game world (this is handled by the associated
 > character object, so you should customize that
 > instead for most things).
+
+
 
 -------------------
 

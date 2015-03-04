@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[TempMsg](evennia.comms.models#tempmsg)**_
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
@@ -37,6 +39,8 @@ _(**bold** classes are found in this module)_
 > Msgs. Players can connect to channels by use of a
 > ChannelConnect object (this object is necessary to easily
 > be able to delete connections on the fly).
+
+
 
 -------------------
 

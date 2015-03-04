@@ -3,6 +3,11 @@
 
 -------------------
 
+ - [group](evennia.utils.ansi#group)
+ - [parse_ansi](evennia.utils.ansi#parse_ansi)
+ - [raw](evennia.utils.ansi#raw)
+ - [strip_raw_ansi](evennia.utils.ansi#strip_raw_ansi)
+
    - dict (_builtin_)
      - OrderedDict
    - object (_builtin_)
@@ -28,6 +33,47 @@ _(**bold** classes are found in this module)_
 > Mostly you should not need to call parse_ansi() explicitly;
 > it is run by Evennia just before returning data to/from the
 > user.
+
+### group
+
+```python
+group(lst, n=None)
+```
+[evennia/utils/ansi.py#L363](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L363)
+
+> 
+
+
+### parse_ansi
+
+```python
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4c>, xterm256=False, mxp=False)
+```
+[evennia/utils/ansi.py#L341](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L341)
+
+> Parses a string, subbing color codes as needed.
+
+
+### raw
+
+```python
+raw(string=None)
+```
+[evennia/utils/ansi.py#L356](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L356)
+
+> Escapes a string into a form which won't be colorized by the ansi parser.
+
+
+### strip_raw_ansi
+
+```python
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4c>)
+```
+[evennia/utils/ansi.py#L349](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L349)
+
+> Remove raw ansi codes from string
+
+
 
 -------------------
 

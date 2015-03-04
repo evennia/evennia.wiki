@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - BaseManagerFromQuerySet
      - Manager
        - _**[SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)**_
@@ -12,6 +14,8 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > IDmapper extension to the default manager.
+
+
 
 -------------------
 

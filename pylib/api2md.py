@@ -56,13 +56,17 @@ _MODULE = \
 
 -------------------
 
-{tree}
+{functree}
+
+{clstree}
 
 _(**bold** classes are found in this module)_
 
 -------------------
 
 {doc}
+
+{functions}
 
 {classes}
 
@@ -216,6 +220,11 @@ def getsourcepath(obj):
     using in a markdown link
     """
     path = getsourcefile(obj)
+    if not "evennia" in path:
+        # this can happen with e.g.
+        # inlinefunc-wrapped functions
+        path = "%s.%s" % (obj.__module__, obj.__name__)
+        path = path.replace(".", "/")
     pre, post = path.rsplit("evennia/", 1)
     try:
         lineno = "#L%s" % getsourcelines(obj)[1]
@@ -385,16 +394,26 @@ def module2md(module, depth=1):
     path = getsourcepath(module)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
     doc = doc2md(module)
-    tree = clstree(module)
+    ctree = clstree(module)
+    ftree = []
+    functions = []
     classes = []
     for name, obj in getmembers(module, inspect.isclass):
+        # handle classes
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
             classes.append(class2md(obj))
+    for name, obj in getmembers(module, inspect.isfunction):
+        # handle functions
+        if not name.startswith("_") and  hasattr(obj, "__module__") and obj.__module__ == modname:
+            functions.append(func2md(obj))
+            ftree.append(" - [%s](%s#%s)" % (name, mdfilename(obj.__module__), name.lower()))
 
     string = _MODULE.format(path=path,
                             up=parentlink(modname),
                             doc=doc,
-                            tree="".join(tree),
+                            clstree="".join(ctree),
+                            functree="\n".join(ftree),
+                            functions="\n".join(functions),
                             classes="".join(classes))
     return string
 

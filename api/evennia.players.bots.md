@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - [CmdSet](evennia.commands.cmdset#cmdset)
        - _**[BotCmdSet](evennia.players.bots#botcmdset)**_
@@ -24,6 +26,8 @@ _(**bold** classes are found in this module)_
 
 > Bots are a special child typeclasses of
 > Player that are  controlled by the server.
+
+
 
 -------------------
 

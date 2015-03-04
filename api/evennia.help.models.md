@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [TagHandler](evennia.typeclasses.tags#taghandler)
@@ -26,6 +28,8 @@ _(**bold** classes are found in this module)_
 > persistent database system defined here is intended for all other
 > forms of help that do not concern commands, like information about the
 > game world, policy info, rules and similar.
+
+
 
 -------------------
 

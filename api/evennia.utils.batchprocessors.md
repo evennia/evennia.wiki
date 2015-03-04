@@ -3,6 +3,10 @@
 
 -------------------
 
+ - [read_batchfile](evennia.utils.batchprocessors#read_batchfile)
+ - [tb_filename](evennia.utils.batchprocessors#tb_filename)
+ - [tb_iter](evennia.utils.batchprocessors#tb_iter)
+
    - object (_builtin_)
      - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
      - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
@@ -175,6 +179,43 @@ _(**bold** classes are found in this module)_
 > #CODE
 > 
 > script = create.create_script()
+
+### read_batchfile
+
+```python
+read_batchfile(pythonpath, file_ending=".py")
+```
+[evennia/utils/batchprocessors.py#L190](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L190)
+
+> This reads the contents of a batch-file.
+> Filename is considered to be a python path to a batch file
+> relative the directory specified in settings.py.
+> 
+> file_ending specify which batchfile ending should be
+> assumed (.ev or .py). The ending should not be included
+> in the python path.
+
+
+### tb_filename
+
+```python
+tb_filename(tb=None)
+```
+[evennia/utils/batchprocessors.py#L287](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L287)
+
+> Helper to get filename from traceback
+
+
+### tb_iter
+
+```python
+tb_iter(tb=None)
+```
+[evennia/utils/batchprocessors.py#L292](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)
+
+> 
+
+
 
 -------------------
 

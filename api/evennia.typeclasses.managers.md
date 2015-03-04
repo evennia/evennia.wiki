@@ -3,6 +3,9 @@
 
 -------------------
 
+ - [returns_typeclass](evennia.typeclasses.managers#returns_typeclass)
+ - [returns_typeclass_list](evennia.typeclasses.managers#returns_typeclass_list)
+
    - Node
      - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
@@ -16,6 +19,28 @@ _(**bold** classes are found in this module)_
 > This implements the common managers that are used by the
 > abstract models in dbobjects.py (and which are thus shared by
 > all Attributes and TypedObjects).
+
+### returns_typeclass
+
+```python
+returns_typeclass(method=None)
+```
+[evennia/typeclasses/managers.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L30)
+
+> Decorator: Returns a single match or None
+
+
+### returns_typeclass_list
+
+```python
+returns_typeclass_list(method=None)
+```
+[evennia/typeclasses/managers.py#L19](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L19)
+
+> Decorator: Always returns a list, even
+> if it is empty.
+
+
 
 -------------------
 

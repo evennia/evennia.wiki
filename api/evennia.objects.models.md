@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
      - [lazy_property](evennia.utils.utils#lazy_property)
@@ -31,6 +33,8 @@ _(**bold** classes are found in this module)_
 > Attributes are separate objects that store values persistently onto
 > the database object. Like everything else, they can be accessed
 > transparently through the decorating TypeClass.
+
+
 
 -------------------
 

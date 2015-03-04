@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - Node
      - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
@@ -17,6 +19,8 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > The custom manager for Scripts.
+
+
 
 -------------------
 

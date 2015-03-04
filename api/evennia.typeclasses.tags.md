@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
        - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
@@ -21,6 +23,8 @@ _(**bold** classes are found in this module)_
 > Tags are used for tagging, obviously, but the data structure
 > is also used for storing Aliases and Permissions. This module
 > contains the respective handlers.
+
+
 
 -------------------
 

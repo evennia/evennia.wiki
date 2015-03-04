@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
    - Exception
@@ -115,6 +117,8 @@ _(**bold** classes are found in this module)_
 > taking into account settings.PERMISSION_HIERARCHY. Also, the
 > restricted @perm command sets them, but otherwise they are identical
 > to any other identifier you can use.
+
+
 
 -------------------
 

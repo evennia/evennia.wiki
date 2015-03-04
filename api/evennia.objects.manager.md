@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - chain
    - Node
@@ -19,6 +21,8 @@ _(**bold** classes are found in this module)_
 -------------------
 
 > Custom manager for Objects.
+
+
 
 -------------------
 

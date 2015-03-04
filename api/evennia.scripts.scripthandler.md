@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[ScriptHandler](evennia.scripts.scripthandler#scripthandler)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)
@@ -16,6 +18,8 @@ _(**bold** classes are found in this module)_
 > to make sure they are still relevant.
 > An scripthandler is automatically added to all game objects. You
 > access it through the property 'scripts' on the game object.
+
+
 
 -------------------
 

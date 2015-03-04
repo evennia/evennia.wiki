@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - Manager
      - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -19,6 +21,8 @@ _(**bold** classes are found in this module)_
 > 
 > Config values should usually be set through the
 > manager's conf() method.
+
+
 
 -------------------
 

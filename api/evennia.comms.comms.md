@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - [TempMsg](evennia.comms.models#tempmsg)
    - [ChannelDBManager](evennia.comms.managers#channeldbmanager)
@@ -24,6 +26,8 @@ _(**bold** classes are found in this module)_
 > Default Typeclass for Comms.
 > 
 > See objects.objects for more information on Typeclassing.
+
+
 
 -------------------
 

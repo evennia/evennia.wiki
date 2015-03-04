@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
@@ -25,6 +27,8 @@ _(**bold** classes are found in this module)_
 > Attributes are also used to implement Nicks. This module also contains
 > the Attribute- and NickHandlers as well as the NAttributeHandler,
 > which is a non-db version of Attributes.
+
+
 
 -------------------
 

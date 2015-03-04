@@ -3,6 +3,8 @@
 
 -------------------
 
+ - [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
+
    - object (_builtin_)
      - [CmdSet](evennia.commands.cmdset#cmdset)
        - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
@@ -78,6 +80,29 @@ _(**bold** classes are found in this module)_
 > can then implement separate sets for different situations. For
 > example, you can have a 'On a boat' set, onto which you then tack on
 > the 'Fishing' set. Fishing from a boat? No problem!
+
+### import_cmdset
+
+```python
+import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
+```
+[evennia/commands/cmdsethandler.py#L88](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L88)
+
+> This helper function is used by the cmdsethandler to load a cmdset
+> instance from a python module, given a python_path. It's usually accessed
+> through the cmdsethandler's add() and add_default() methods.
+> path - This is the full path to the cmdset object on python dot-form
+> cmdsetobj - the database object/typeclass on which this cmdset is to be
+>   assigned (this can be also channels and exits, as well as players
+>   but there will always be such an object)
+> emit_to_obj - if given, error is emitted to this object (in addition
+>   to logging)
+> no_logging - don't log/send error messages. This can be useful
+>   if import_cmdset is just used to check if this is a
+>   valid python path or not.
+> function returns None if an error was encountered or path not found.
+
+
 
 -------------------
 

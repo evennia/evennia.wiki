@@ -3,6 +3,8 @@
 
 -------------------
 
+
+
    - object (_builtin_)
      - _**[Command](evennia.commands.command#command)**_
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
@@ -17,6 +19,8 @@ _(**bold** classes are found in this module)_
 > The base Command class.
 > 
 > All commands in Evennia inherit from the 'Command' class in this module.
+
+
 
 -------------------
 
