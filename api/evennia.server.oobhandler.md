@@ -5,15 +5,15 @@
 
 
 
-   - dict (_builtin_)
-     - defaultdict
-   - object (_builtin_)
-     - [TickerHandler](evennia.scripts.tickerhandler#tickerhandler)
-       - _**[OOBHandler](evennia.server.oobhandler#oobhandler)**_
-     - _**[OOBAtRepeater](evennia.server.oobhandler#oobatrepeater)**_
-     - _**[OOBFieldMonitor](evennia.server.oobhandler#oobfieldmonitor)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-     - [ServerConfig](evennia.server.models#serverconfig)
+- dict (_builtin_)
+  - defaultdict
+- object (_builtin_)
+  - [TickerHandler](evennia.scripts.tickerhandler#tickerhandler)
+    - _**[OOBHandler](evennia.server.oobhandler#oobhandler)**_
+  - _**[OOBAtRepeater](evennia.server.oobhandler#oobatrepeater)**_
+  - _**[OOBFieldMonitor](evennia.server.oobhandler#oobfieldmonitor)**_
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
 
 _(**bold** classes are found in this module)_
 

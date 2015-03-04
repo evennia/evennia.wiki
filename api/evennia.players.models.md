@@ -5,19 +5,19 @@
 
 
 
-   - AbstractBaseUser
-     - AbstractUser
-       - _**[PlayerDB](evennia.players.models#playerdb)**_
-   - PermissionsMixin
-     - AbstractUser
-       - _**[PlayerDB](evennia.players.models#playerdb)**_
-   - UserManager
-     - [PlayerDBManager](evennia.players.manager#playerdbmanager)
-   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-     - [PlayerDBManager](evennia.players.manager#playerdbmanager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-     - [TypedObject](evennia.typeclasses.models#typedobject)
-       - _**[PlayerDB](evennia.players.models#playerdb)**_
+- AbstractBaseUser
+  - AbstractUser
+    - _**[PlayerDB](evennia.players.models#playerdb)**_
+- PermissionsMixin
+  - AbstractUser
+    - _**[PlayerDB](evennia.players.models#playerdb)**_
+- UserManager
+  - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+- [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+  - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [TypedObject](evennia.typeclasses.models#typedobject)
+    - _**[PlayerDB](evennia.players.models#playerdb)**_
 
 _(**bold** classes are found in this module)_
 

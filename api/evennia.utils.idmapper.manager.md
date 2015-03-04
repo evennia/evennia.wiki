@@ -5,9 +5,9 @@
 
 
 
-   - BaseManagerFromQuerySet
-     - Manager
-       - _**[SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)**_
+- BaseManagerFromQuerySet
+  - Manager
+    - _**[SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)**_
 
 _(**bold** classes are found in this module)_
 

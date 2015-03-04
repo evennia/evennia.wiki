@@ -3,16 +3,16 @@
 
 -------------------
 
- - [oob_echo](evennia.server.oob_cmds#oob_echo)
- - [oob_error](evennia.server.oob_cmds#oob_error)
- - [oob_list](evennia.server.oob_cmds#oob_list)
- - [oob_repeat](evennia.server.oob_cmds#oob_repeat)
- - [oob_report](evennia.server.oob_cmds#oob_report)
- - [oob_return_attribute_report](evennia.server.oob_cmds#oob_return_attribute_report)
- - [oob_return_field_report](evennia.server.oob_cmds#oob_return_field_report)
- - [oob_send](evennia.server.oob_cmds#oob_send)
- - [oob_unrepeat](evennia.server.oob_cmds#oob_unrepeat)
- - [oob_unreport](evennia.server.oob_cmds#oob_unreport)
+- [oob_echo](evennia.server.oob_cmds#oob_echo)
+- [oob_error](evennia.server.oob_cmds#oob_error)
+- [oob_list](evennia.server.oob_cmds#oob_list)
+- [oob_repeat](evennia.server.oob_cmds#oob_repeat)
+- [oob_report](evennia.server.oob_cmds#oob_report)
+- [oob_return_attribute_report](evennia.server.oob_cmds#oob_return_attribute_report)
+- [oob_return_field_report](evennia.server.oob_cmds#oob_return_field_report)
+- [oob_send](evennia.server.oob_cmds#oob_send)
+- [oob_unrepeat](evennia.server.oob_cmds#oob_unrepeat)
+- [oob_unreport](evennia.server.oob_cmds#oob_unreport)
 
 
 

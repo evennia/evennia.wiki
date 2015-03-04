@@ -3,17 +3,17 @@
 
 -------------------
 
- - [gametime](evennia.utils.gametime#gametime)
- - [gametime_to_realtime](evennia.utils.gametime#gametime_to_realtime)
- - [init_gametime](evennia.utils.gametime#init_gametime)
- - [realtime_to_gametime](evennia.utils.gametime#realtime_to_gametime)
- - [runtime](evennia.utils.gametime#runtime)
- - [save](evennia.utils.gametime#save)
- - [uptime](evennia.utils.gametime#uptime)
+- [gametime](evennia.utils.gametime#gametime)
+- [gametime_to_realtime](evennia.utils.gametime#gametime_to_realtime)
+- [init_gametime](evennia.utils.gametime#init_gametime)
+- [realtime_to_gametime](evennia.utils.gametime#realtime_to_gametime)
+- [runtime](evennia.utils.gametime#runtime)
+- [save](evennia.utils.gametime#save)
+- [uptime](evennia.utils.gametime#uptime)
 
-   - [ScriptBase](evennia.scripts.scripts#scriptbase)
-     - [DefaultScript](evennia.scripts.scripts#defaultscript)
-       - _**[GameTime](evennia.utils.gametime#gametime)**_
+- [ScriptBase](evennia.scripts.scripts#scriptbase)
+  - [DefaultScript](evennia.scripts.scripts#defaultscript)
+    - _**[GameTime](evennia.utils.gametime#gametime)**_
 
 _(**bold** classes are found in this module)_
 

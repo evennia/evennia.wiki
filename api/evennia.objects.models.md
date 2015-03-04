@@ -5,16 +5,16 @@
 
 
 
-   - object (_builtin_)
-     - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-     - [ObjectDBManager](evennia.objects.manager#objectdbmanager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-     - [TypedObject](evennia.typeclasses.models#typedobject)
-       - _**[ObjectDB](evennia.objects.models#objectdb)**_
-   - Exception
-     - ObjectDoesNotExist
+- object (_builtin_)
+  - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+  - [ObjectDBManager](evennia.objects.manager#objectdbmanager)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [TypedObject](evennia.typeclasses.models#typedobject)
+    - _**[ObjectDB](evennia.objects.models#objectdb)**_
+- Exception
+  - ObjectDoesNotExist
 
 _(**bold** classes are found in this module)_
 

@@ -5,12 +5,12 @@
 
 
 
-   - object (_builtin_)
-     - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
-       - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
-       - _**[PermissionHandler](evennia.typeclasses.tags#permissionhandler)**_
-   - Model
-     - _**[Tag](evennia.typeclasses.tags#tag)**_
+- object (_builtin_)
+  - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
+    - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
+    - _**[PermissionHandler](evennia.typeclasses.tags#permissionhandler)**_
+- Model
+  - _**[Tag](evennia.typeclasses.tags#tag)**_
 
 _(**bold** classes are found in this module)_
 

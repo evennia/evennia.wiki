@@ -4,13 +4,13 @@
 
 -------------------
 
-   - [evennia.server.admin](evennia.server.admin)
-   - [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
-   - [evennia.server.manager](evennia.server.manager)
-   - [evennia.server.models](evennia.server.models)
-   - [evennia.server.oob_cmds](evennia.server.oob_cmds)
-   - [evennia.server.oobhandler](evennia.server.oobhandler)
-   - [evennia.server.sessionhandler](evennia.server.sessionhandler)
+- [evennia.server.admin](evennia.server.admin)
+- [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
+- [evennia.server.manager](evennia.server.manager)
+- [evennia.server.models](evennia.server.models)
+- [evennia.server.oob_cmds](evennia.server.oob_cmds)
+- [evennia.server.oobhandler](evennia.server.oobhandler)
+- [evennia.server.sessionhandler](evennia.server.sessionhandler)
 
 -------------------
 

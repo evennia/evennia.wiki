@@ -5,15 +5,15 @@
 
 
 
-   - ModelAdmin
-     - _**[ScriptDBAdmin](evennia.scripts.admin#scriptdbadmin)**_
-   - TabularInline
-     - [AttributeInline](evennia.typeclasses.admin#attributeinline)
-       - _**[ScriptAttributeInline](evennia.scripts.admin#scriptattributeinline)**_
-     - [TagInline](evennia.typeclasses.admin#taginline)
-       - _**[ScriptTagInline](evennia.scripts.admin#scripttaginline)**_
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ScriptDB](evennia.scripts.models#scriptdb)
+- ModelAdmin
+  - _**[ScriptDBAdmin](evennia.scripts.admin#scriptdbadmin)**_
+- TabularInline
+  - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+    - _**[ScriptAttributeInline](evennia.scripts.admin#scriptattributeinline)**_
+  - [TagInline](evennia.typeclasses.admin#taginline)
+    - _**[ScriptTagInline](evennia.scripts.admin#scripttaginline)**_
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ScriptDB](evennia.scripts.models#scriptdb)
 
 _(**bold** classes are found in this module)_
 

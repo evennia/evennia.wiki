@@ -4,8 +4,8 @@
 
 -------------------
 
-   - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
-   - [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
+- [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
+- [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
 
 -------------------
 

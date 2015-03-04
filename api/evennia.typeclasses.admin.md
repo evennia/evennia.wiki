@@ -5,17 +5,17 @@
 
 
 
-   - BaseModelAdmin
-     - ModelAdmin
-       - _**[AttributeAdmin](evennia.typeclasses.admin#attributeadmin)**_
-       - _**[TagAdmin](evennia.typeclasses.admin#tagadmin)**_
-   - TabularInline
-     - _**[AttributeInline](evennia.typeclasses.admin#attributeinline)**_
-     - _**[TagInline](evennia.typeclasses.admin#taginline)**_
-   - Model
-     - [Tag](evennia.typeclasses.tags#tag)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-     - [Attribute](evennia.typeclasses.attributes#attribute)
+- BaseModelAdmin
+  - ModelAdmin
+    - _**[AttributeAdmin](evennia.typeclasses.admin#attributeadmin)**_
+    - _**[TagAdmin](evennia.typeclasses.admin#tagadmin)**_
+- TabularInline
+  - _**[AttributeInline](evennia.typeclasses.admin#attributeinline)**_
+  - _**[TagInline](evennia.typeclasses.admin#taginline)**_
+- Model
+  - [Tag](evennia.typeclasses.tags#tag)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [Attribute](evennia.typeclasses.attributes#attribute)
 
 _(**bold** classes are found in this module)_
 

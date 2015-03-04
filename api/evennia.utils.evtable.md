@@ -3,19 +3,19 @@
 
 -------------------
 
- - [fill](evennia.utils.evtable#fill)
- - [make_iter](evennia.utils.evtable#make_iter)
- - [wrap](evennia.utils.evtable#wrap)
+- [fill](evennia.utils.evtable#fill)
+- [make_iter](evennia.utils.evtable#make_iter)
+- [wrap](evennia.utils.evtable#wrap)
 
-   - basestring (_builtin_)
-     - unicode (_builtin_)
-       - [ANSIString](evennia.utils.ansi#ansistring)
-   - object (_builtin_)
-     - _**[EvCell](evennia.utils.evtable#evcell)**_
-     - _**[EvColumn](evennia.utils.evtable#evcolumn)**_
-     - _**[EvTable](evennia.utils.evtable#evtable)**_
-   - TextWrapper
-     - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
+- basestring (_builtin_)
+  - unicode (_builtin_)
+    - [ANSIString](evennia.utils.ansi#ansistring)
+- object (_builtin_)
+  - _**[EvCell](evennia.utils.evtable#evcell)**_
+  - _**[EvColumn](evennia.utils.evtable#evcolumn)**_
+  - _**[EvTable](evennia.utils.evtable#evtable)**_
+- TextWrapper
+  - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
 
 _(**bold** classes are found in this module)_
 

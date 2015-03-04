@@ -5,26 +5,26 @@
 
 
 
-   - ModelAdmin
-     - UserAdmin
-       - _**[PlayerDBAdmin](evennia.players.admin#playerdbadmin)**_
-   - StackedInline
-     - _**[PlayerInline](evennia.players.admin#playerinline)**_
-   - TabularInline
-     - [AttributeInline](evennia.typeclasses.admin#attributeinline)
-       - _**[PlayerAttributeInline](evennia.players.admin#playerattributeinline)**_
-     - [TagInline](evennia.typeclasses.admin#taginline)
-       - _**[PlayerTagInline](evennia.players.admin#playertaginline)**_
-   - AbstractUser
-     - [PlayerDB](evennia.players.models#playerdb)
-   - ModelForm
-     - UserChangeForm
-       - _**[PlayerDBChangeForm](evennia.players.admin#playerdbchangeform)**_
-     - UserCreationForm
-       - _**[PlayerDBCreationForm](evennia.players.admin#playerdbcreationform)**_
-     - _**[PlayerForm](evennia.players.admin#playerform)**_
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [PlayerDB](evennia.players.models#playerdb)
+- ModelAdmin
+  - UserAdmin
+    - _**[PlayerDBAdmin](evennia.players.admin#playerdbadmin)**_
+- StackedInline
+  - _**[PlayerInline](evennia.players.admin#playerinline)**_
+- TabularInline
+  - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+    - _**[PlayerAttributeInline](evennia.players.admin#playerattributeinline)**_
+  - [TagInline](evennia.typeclasses.admin#taginline)
+    - _**[PlayerTagInline](evennia.players.admin#playertaginline)**_
+- AbstractUser
+  - [PlayerDB](evennia.players.models#playerdb)
+- ModelForm
+  - UserChangeForm
+    - _**[PlayerDBChangeForm](evennia.players.admin#playerdbchangeform)**_
+  - UserCreationForm
+    - _**[PlayerDBCreationForm](evennia.players.admin#playerdbcreationform)**_
+  - _**[PlayerForm](evennia.players.admin#playerform)**_
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [PlayerDB](evennia.players.models#playerdb)
 
 _(**bold** classes are found in this module)_
 

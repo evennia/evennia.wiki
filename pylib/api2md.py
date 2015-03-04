@@ -8,7 +8,7 @@ run the api2md() function.
 
 import os
 import re
-import importlib
+import textwrap
 import inspect
 from inspect import (getdoc, getargspec, getsourcefile,
                      getsourcelines, getmembers, getclasstree)
@@ -167,7 +167,7 @@ def modtree(package):
             mname = module.__name__
             out.append(" " * indent + "- [%s](%s)" % (mname, mdfilename(mname)))
     _recursive(package, out, track, indent)
-    return "\n".join(out)
+    return textwrap.dedent("\n".join(out))
 
 
 def clstree(module):
@@ -212,7 +212,7 @@ def clstree(module):
                 out.append(" " * indent + "- %s (_builtin_)" % cname)
     _recursive(tree, out, indent)
 
-    return "\n".join(out)
+    return textwrap.dedent("\n".join(out))
 
 def getsourcepath(obj):
     """
@@ -406,7 +406,7 @@ def module2md(module, depth=1):
         # handle functions
         if not name.startswith("_") and  hasattr(obj, "__module__") and obj.__module__ == modname:
             functions.append(func2md(obj))
-            ftree.append(" - [%s](%s#%s)" % (name, mdfilename(obj.__module__), name.lower()))
+            ftree.append("- [%s](%s#%s)" % (name, mdfilename(obj.__module__), name.lower()))
 
     string = _MODULE.format(path=path,
                             up=parentlink(modname),

@@ -3,19 +3,19 @@
 
 -------------------
 
- - [from_csv](evennia.utils.prettytable#from_csv)
- - [from_db_cursor](evennia.utils.prettytable#from_db_cursor)
- - [from_html](evennia.utils.prettytable#from_html)
- - [from_html_one](evennia.utils.prettytable#from_html_one)
- - [main](evennia.utils.prettytable#main)
+- [from_csv](evennia.utils.prettytable#from_csv)
+- [from_db_cursor](evennia.utils.prettytable#from_db_cursor)
+- [from_html](evennia.utils.prettytable#from_html)
+- [from_html_one](evennia.utils.prettytable#from_html_one)
+- [main](evennia.utils.prettytable#main)
 
-   - object (_builtin_)
-     - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
-     - imap
-     - izip
-   - ParserBase
-     - HTMLParser
-       - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
+- object (_builtin_)
+  - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
+  - imap
+  - izip
+- ParserBase
+  - HTMLParser
+    - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
 
 _(**bold** classes are found in this module)_
 

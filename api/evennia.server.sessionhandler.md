@@ -3,11 +3,11 @@
 
 -------------------
 
- - [delayed_import](evennia.server.sessionhandler#delayed_import)
+- [delayed_import](evennia.server.sessionhandler#delayed_import)
 
-   - object (_builtin_)
-     - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
-       - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
+- object (_builtin_)
+  - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
+    - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
 
 _(**bold** classes are found in this module)_
 

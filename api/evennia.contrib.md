@@ -4,7 +4,7 @@
 
 -------------------
 
- - [evennia.contrib](evennia.contrib)
+- [evennia.contrib](evennia.contrib)
 
 -------------------
 

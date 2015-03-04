@@ -3,20 +3,20 @@
 
 -------------------
 
- - [log_dep](evennia.utils.logger#log_dep)
- - [log_depmsg](evennia.utils.logger#log_depmsg)
- - [log_err](evennia.utils.logger#log_err)
- - [log_errmsg](evennia.utils.logger#log_errmsg)
- - [log_file](evennia.utils.logger#log_file)
- - [log_info](evennia.utils.logger#log_info)
- - [log_infomsg](evennia.utils.logger#log_infomsg)
- - [log_trace](evennia.utils.logger#log_trace)
- - [log_tracemsg](evennia.utils.logger#log_tracemsg)
- - [log_warn](evennia.utils.logger#log_warn)
- - [log_warnmsg](evennia.utils.logger#log_warnmsg)
+- [log_dep](evennia.utils.logger#log_dep)
+- [log_depmsg](evennia.utils.logger#log_depmsg)
+- [log_err](evennia.utils.logger#log_err)
+- [log_errmsg](evennia.utils.logger#log_errmsg)
+- [log_file](evennia.utils.logger#log_file)
+- [log_info](evennia.utils.logger#log_info)
+- [log_infomsg](evennia.utils.logger#log_infomsg)
+- [log_trace](evennia.utils.logger#log_trace)
+- [log_tracemsg](evennia.utils.logger#log_tracemsg)
+- [log_warn](evennia.utils.logger#log_warn)
+- [log_warnmsg](evennia.utils.logger#log_warnmsg)
 
-   - date
-     - datetime
+- date
+  - datetime
 
 _(**bold** classes are found in this module)_
 

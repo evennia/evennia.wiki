@@ -5,14 +5,14 @@
 
 
 
-   - Node
-     - Q
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
-     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-       - _**[ScriptDBManager](evennia.scripts.manager#scriptdbmanager)**_
-         - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-         - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
+- Node
+  - Q
+- [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+  - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+    - _**[ScriptDBManager](evennia.scripts.manager#scriptdbmanager)**_
+      - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
+    - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+      - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
 
 _(**bold** classes are found in this module)_
 

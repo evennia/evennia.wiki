@@ -4,12 +4,12 @@
 
 -------------------
 
-   - [evennia.typeclasses.admin](evennia.typeclasses.admin)
-   - [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
-   - [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
-   - [evennia.typeclasses.managers](evennia.typeclasses.managers)
-   - [evennia.typeclasses.models](evennia.typeclasses.models)
-   - [evennia.typeclasses.tags](evennia.typeclasses.tags)
+- [evennia.typeclasses.admin](evennia.typeclasses.admin)
+- [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
+- [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
+- [evennia.typeclasses.managers](evennia.typeclasses.managers)
+- [evennia.typeclasses.models](evennia.typeclasses.models)
+- [evennia.typeclasses.tags](evennia.typeclasses.tags)
 
 -------------------
 

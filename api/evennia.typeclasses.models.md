@@ -3,26 +3,26 @@
 
 -------------------
 
- - [post_save](evennia.typeclasses.models#post_save)
+- [post_save](evennia.typeclasses.models#post_save)
 
-   - object (_builtin_)
-     - [LockHandler](evennia.locks.lockhandler#lockhandler)
-     - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
-     - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
-     - [TagHandler](evennia.typeclasses.tags#taghandler)
-       - [AliasHandler](evennia.typeclasses.tags#aliashandler)
-       - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - Model
-     - [Tag](evennia.typeclasses.tags#tag)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-       - [Attribute](evennia.typeclasses.attributes#attribute)
-       - _**[TypedObject](evennia.typeclasses.models#typedobject)**_
-   - ModelBase
-     - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
-       - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
-   - Exception
-     - ObjectDoesNotExist
+- object (_builtin_)
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+  - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
+  - [TagHandler](evennia.typeclasses.tags#taghandler)
+    - [AliasHandler](evennia.typeclasses.tags#aliashandler)
+    - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- Model
+  - [Tag](evennia.typeclasses.tags#tag)
+  - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+    - [Attribute](evennia.typeclasses.attributes#attribute)
+    - _**[TypedObject](evennia.typeclasses.models#typedobject)**_
+- ModelBase
+  - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+    - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
+- Exception
+  - ObjectDoesNotExist
 
 _(**bold** classes are found in this module)_
 

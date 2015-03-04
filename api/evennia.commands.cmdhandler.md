@@ -3,15 +3,15 @@
 
 -------------------
 
- - [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
- - [get_and_merge_cmdsets](evennia.commands.cmdhandler#get_and_merge_cmdsets)
+- [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
+- [get_and_merge_cmdsets](evennia.commands.cmdhandler#get_and_merge_cmdsets)
 
-   - UserDict
-     - WeakValueDictionary
-   - Exception
-     - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
-     - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
-     - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
+- UserDict
+  - WeakValueDictionary
+- Exception
+  - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
+  - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
+  - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
 
 _(**bold** classes are found in this module)_
 

@@ -5,16 +5,16 @@
 
 
 
-   - object (_builtin_)
-     - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
-     - _**[TickerHandler](evennia.scripts.tickerhandler#tickerhandler)**_
-     - _**[TickerPool](evennia.scripts.tickerhandler#tickerpool)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-     - [ServerConfig](evennia.server.models#serverconfig)
-   - Exception
-     - ObjectDoesNotExist
-   - LoopingCall
-     - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
+- object (_builtin_)
+  - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
+  - _**[TickerHandler](evennia.scripts.tickerhandler#tickerhandler)**_
+  - _**[TickerPool](evennia.scripts.tickerhandler#tickerpool)**_
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
+- Exception
+  - ObjectDoesNotExist
+- LoopingCall
+  - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
 
 _(**bold** classes are found in this module)_
 

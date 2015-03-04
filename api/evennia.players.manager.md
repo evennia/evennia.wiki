@@ -5,16 +5,16 @@
 
 
 
-   - BaseUserManager
-     - UserManager
-       - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
-         - _**[PlayerManager](evennia.players.manager#playermanager)**_
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
-     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-       - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
-         - _**[PlayerManager](evennia.players.manager#playermanager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-         - _**[PlayerManager](evennia.players.manager#playermanager)**_
+- BaseUserManager
+  - UserManager
+    - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
+      - _**[PlayerManager](evennia.players.manager#playermanager)**_
+- [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+  - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+    - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
+      - _**[PlayerManager](evennia.players.manager#playermanager)**_
+    - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+      - _**[PlayerManager](evennia.players.manager#playermanager)**_
 
 _(**bold** classes are found in this module)_
 

@@ -3,10 +3,10 @@
 
 -------------------
 
- - [spawn](evennia.utils.spawner#spawn)
+- [spawn](evennia.utils.spawner#spawn)
 
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ObjectDB](evennia.objects.models#objectdb)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ObjectDB](evennia.objects.models#objectdb)
 
 _(**bold** classes are found in this module)_
 

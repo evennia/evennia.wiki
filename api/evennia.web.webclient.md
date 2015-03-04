@@ -4,7 +4,7 @@
 
 -------------------
 
-   - [evennia.web.webclient.models](evennia.web.webclient.models)
+- [evennia.web.webclient.models](evennia.web.webclient.models)
 
 -------------------
 

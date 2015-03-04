@@ -3,19 +3,19 @@
 
 -------------------
 
- - [group](evennia.utils.ansi#group)
- - [parse_ansi](evennia.utils.ansi#parse_ansi)
- - [raw](evennia.utils.ansi#raw)
- - [strip_raw_ansi](evennia.utils.ansi#strip_raw_ansi)
+- [group](evennia.utils.ansi#group)
+- [parse_ansi](evennia.utils.ansi#parse_ansi)
+- [raw](evennia.utils.ansi#raw)
+- [strip_raw_ansi](evennia.utils.ansi#strip_raw_ansi)
 
-   - dict (_builtin_)
-     - OrderedDict
-   - object (_builtin_)
-     - _**[ANSIParser](evennia.utils.ansi#ansiparser)**_
-   - type (_builtin_)
-     - _**[ANSIMeta](evennia.utils.ansi#ansimeta)**_
-   - unicode (_builtin_)
-     - _**[ANSIString](evennia.utils.ansi#ansistring)**_
+- dict (_builtin_)
+  - OrderedDict
+- object (_builtin_)
+  - _**[ANSIParser](evennia.utils.ansi#ansiparser)**_
+- type (_builtin_)
+  - _**[ANSIMeta](evennia.utils.ansi#ansimeta)**_
+- unicode (_builtin_)
+  - _**[ANSIString](evennia.utils.ansi#ansistring)**_
 
 _(**bold** classes are found in this module)_
 

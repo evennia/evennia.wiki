@@ -5,13 +5,13 @@
 
 
 
-   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-     - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-     - [TypedObject](evennia.typeclasses.models#typedobject)
-       - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
-   - Exception
-     - ObjectDoesNotExist
+- [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+  - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [TypedObject](evennia.typeclasses.models#typedobject)
+    - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
+- Exception
+  - ObjectDoesNotExist
 
 _(**bold** classes are found in this module)_
 

@@ -5,10 +5,10 @@
 
 
 
-   - object (_builtin_)
-     - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
-   - Exception
-     - _**[LockException](evennia.locks.lockhandler#lockexception)**_
+- object (_builtin_)
+  - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
+- Exception
+  - _**[LockException](evennia.locks.lockhandler#lockexception)**_
 
 _(**bold** classes are found in this module)_
 

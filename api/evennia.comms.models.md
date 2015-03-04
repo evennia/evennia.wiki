@@ -5,17 +5,17 @@
 
 
 
-   - object (_builtin_)
-     - _**[TempMsg](evennia.comms.models#tempmsg)**_
-     - [LockHandler](evennia.locks.lockhandler#lockhandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - date
-     - datetime
-   - Model
-     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-       - _**[Msg](evennia.comms.models#msg)**_
-       - [TypedObject](evennia.typeclasses.models#typedobject)
-         - _**[ChannelDB](evennia.comms.models#channeldb)**_
+- object (_builtin_)
+  - _**[TempMsg](evennia.comms.models#tempmsg)**_
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- date
+  - datetime
+- Model
+  - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+    - _**[Msg](evennia.comms.models#msg)**_
+    - [TypedObject](evennia.typeclasses.models#typedobject)
+      - _**[ChannelDB](evennia.comms.models#channeldb)**_
 
 _(**bold** classes are found in this module)_
 

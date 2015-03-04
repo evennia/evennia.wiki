@@ -3,14 +3,14 @@
 
 -------------------
 
- - [returns_typeclass](evennia.typeclasses.managers#returns_typeclass)
- - [returns_typeclass_list](evennia.typeclasses.managers#returns_typeclass_list)
+- [returns_typeclass](evennia.typeclasses.managers#returns_typeclass)
+- [returns_typeclass_list](evennia.typeclasses.managers#returns_typeclass_list)
 
-   - Node
-     - Q
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
-     - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
-       - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_
+- Node
+  - Q
+- [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+  - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
+    - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_
 
 _(**bold** classes are found in this module)_
 

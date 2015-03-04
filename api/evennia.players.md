@@ -4,11 +4,11 @@
 
 -------------------
 
-   - [evennia.players.admin](evennia.players.admin)
-   - [evennia.players.bots](evennia.players.bots)
-   - [evennia.players.manager](evennia.players.manager)
-   - [evennia.players.models](evennia.players.models)
-   - [evennia.players.players](evennia.players.players)
+- [evennia.players.admin](evennia.players.admin)
+- [evennia.players.bots](evennia.players.bots)
+- [evennia.players.manager](evennia.players.manager)
+- [evennia.players.models](evennia.players.models)
+- [evennia.players.players](evennia.players.players)
 
 -------------------
 

@@ -3,29 +3,29 @@
 
 -------------------
 
- - [search_channel_attribute](evennia.utils.search#search_channel_attribute)
- - [search_channel_tag](evennia.utils.search#search_channel_tag)
- - [search_object_attribute](evennia.utils.search#search_object_attribute)
- - [search_object_tag](evennia.utils.search#search_object_tag)
- - [search_player_attribute](evennia.utils.search#search_player_attribute)
- - [search_player_tag](evennia.utils.search#search_player_tag)
- - [search_script_attribute](evennia.utils.search#search_script_attribute)
- - [search_script_tag](evennia.utils.search#search_script_tag)
- - [search_tag](evennia.utils.search#search_tag)
+- [search_channel_attribute](evennia.utils.search#search_channel_attribute)
+- [search_channel_tag](evennia.utils.search#search_channel_tag)
+- [search_object_attribute](evennia.utils.search#search_object_attribute)
+- [search_object_tag](evennia.utils.search#search_object_tag)
+- [search_player_attribute](evennia.utils.search#search_player_attribute)
+- [search_player_tag](evennia.utils.search#search_player_tag)
+- [search_script_attribute](evennia.utils.search#search_script_attribute)
+- [search_script_tag](evennia.utils.search#search_script_tag)
+- [search_tag](evennia.utils.search#search_tag)
 
-   - AbstractUser
-     - [PlayerDB](evennia.players.models#playerdb)
-   - Model
-     - ContentType
-     - [Tag](evennia.typeclasses.tags#tag)
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ChannelDB](evennia.comms.models#channeldb)
-     - [ObjectDB](evennia.objects.models#objectdb)
-     - [PlayerDB](evennia.players.models#playerdb)
-     - [ScriptDB](evennia.scripts.models#scriptdb)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-     - [Msg](evennia.comms.models#msg)
-     - [HelpEntry](evennia.help.models#helpentry)
+- AbstractUser
+  - [PlayerDB](evennia.players.models#playerdb)
+- Model
+  - ContentType
+  - [Tag](evennia.typeclasses.tags#tag)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ChannelDB](evennia.comms.models#channeldb)
+  - [ObjectDB](evennia.objects.models#objectdb)
+  - [PlayerDB](evennia.players.models#playerdb)
+  - [ScriptDB](evennia.scripts.models#scriptdb)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [Msg](evennia.comms.models#msg)
+  - [HelpEntry](evennia.help.models#helpentry)
 
 _(**bold** classes are found in this module)_
 

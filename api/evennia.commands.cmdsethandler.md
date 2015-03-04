@@ -3,15 +3,15 @@
 
 -------------------
 
- - [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
+- [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
 
-   - object (_builtin_)
-     - [CmdSet](evennia.commands.cmdset#cmdset)
-       - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
-       - _**[_ErrorCmdSet](evennia.commands.cmdsethandler#_errorcmdset)**_
-     - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-     - [ServerConfig](evennia.server.models#serverconfig)
+- object (_builtin_)
+  - [CmdSet](evennia.commands.cmdset#cmdset)
+    - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
+    - _**[_ErrorCmdSet](evennia.commands.cmdsethandler#_errorcmdset)**_
+  - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
 
 _(**bold** classes are found in this module)_
 

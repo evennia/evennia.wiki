@@ -5,12 +5,12 @@
 
 
 
-   - object (_builtin_)
-     - _**[Command](evennia.commands.command#command)**_
-     - [LockHandler](evennia.locks.lockhandler#lockhandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - type (_builtin_)
-     - _**[CommandMeta](evennia.commands.command#commandmeta)**_
+- object (_builtin_)
+  - _**[Command](evennia.commands.command#command)**_
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- type (_builtin_)
+  - _**[CommandMeta](evennia.commands.command#commandmeta)**_
 
 _(**bold** classes are found in this module)_
 

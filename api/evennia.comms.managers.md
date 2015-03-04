@@ -3,22 +3,22 @@
 
 -------------------
 
- - [dbref](evennia.comms.managers#dbref)
- - [identify_object](evennia.comms.managers#identify_object)
- - [to_object](evennia.comms.managers#to_object)
+- [dbref](evennia.comms.managers#dbref)
+- [identify_object](evennia.comms.managers#identify_object)
+- [to_object](evennia.comms.managers#to_object)
 
-   - Manager
-     - _**[MsgManager](evennia.comms.managers#msgmanager)**_
-   - Node
-     - Q
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
-     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-       - _**[ChannelDBManager](evennia.comms.managers#channeldbmanager)**_
-         - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-         - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
-   - Exception
-     - _**[CommError](evennia.comms.managers#commerror)**_
+- Manager
+  - _**[MsgManager](evennia.comms.managers#msgmanager)**_
+- Node
+  - Q
+- [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+  - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+    - _**[ChannelDBManager](evennia.comms.managers#channeldbmanager)**_
+      - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
+    - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+      - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
+- Exception
+  - _**[CommError](evennia.comms.managers#commerror)**_
 
 _(**bold** classes are found in this module)_
 

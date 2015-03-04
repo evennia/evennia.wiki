@@ -5,18 +5,18 @@
 
 
 
-   - ModelAdmin
-     - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
-   - TabularInline
-     - [AttributeInline](evennia.typeclasses.admin#attributeinline)
-       - _**[ObjectAttributeInline](evennia.objects.admin#objectattributeinline)**_
-     - [TagInline](evennia.typeclasses.admin#taginline)
-       - _**[ObjectTagInline](evennia.objects.admin#objecttaginline)**_
-   - ModelForm
-     - _**[ObjectCreateForm](evennia.objects.admin#objectcreateform)**_
-       - _**[ObjectEditForm](evennia.objects.admin#objecteditform)**_
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ObjectDB](evennia.objects.models#objectdb)
+- ModelAdmin
+  - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
+- TabularInline
+  - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+    - _**[ObjectAttributeInline](evennia.objects.admin#objectattributeinline)**_
+  - [TagInline](evennia.typeclasses.admin#taginline)
+    - _**[ObjectTagInline](evennia.objects.admin#objecttaginline)**_
+- ModelForm
+  - _**[ObjectCreateForm](evennia.objects.admin#objectcreateform)**_
+    - _**[ObjectEditForm](evennia.objects.admin#objecteditform)**_
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ObjectDB](evennia.objects.models#objectdb)
 
 _(**bold** classes are found in this module)_
 

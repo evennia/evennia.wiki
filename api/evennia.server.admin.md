@@ -5,10 +5,10 @@
 
 
 
-   - ModelAdmin
-     - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-     - [ServerConfig](evennia.server.models#serverconfig)
+- ModelAdmin
+  - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
 
 _(**bold** classes are found in this module)_
 

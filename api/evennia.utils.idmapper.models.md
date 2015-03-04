@@ -3,27 +3,27 @@
 
 -------------------
 
- - [cache_size](evennia.utils.idmapper.models#cache_size)
- - [conditional_flush](evennia.utils.idmapper.models#conditional_flush)
- - [flush_cache](evennia.utils.idmapper.models#flush_cache)
- - [flush_cached_instance](evennia.utils.idmapper.models#flush_cached_instance)
- - [update_cached_instance](evennia.utils.idmapper.models#update_cached_instance)
+- [cache_size](evennia.utils.idmapper.models#cache_size)
+- [conditional_flush](evennia.utils.idmapper.models#conditional_flush)
+- [flush_cache](evennia.utils.idmapper.models#flush_cache)
+- [flush_cached_instance](evennia.utils.idmapper.models#flush_cached_instance)
+- [update_cached_instance](evennia.utils.idmapper.models#update_cached_instance)
 
-   - UserDict
-     - WeakValueDictionary
-   - object (_builtin_)
-     - Model
-       - _**[SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)**_
-         - _**[WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)**_
-   - type (_builtin_)
-     - ModelBase
-       - _**[SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)**_
-         - _**[WeakSharedMemoryModelBase](evennia.utils.idmapper.models#weaksharedmemorymodelbase)**_
-   - Manager
-     - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
-   - Exception
-     - FieldError
-     - ObjectDoesNotExist
+- UserDict
+  - WeakValueDictionary
+- object (_builtin_)
+  - Model
+    - _**[SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)**_
+      - _**[WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)**_
+- type (_builtin_)
+  - ModelBase
+    - _**[SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)**_
+      - _**[WeakSharedMemoryModelBase](evennia.utils.idmapper.models#weaksharedmemorymodelbase)**_
+- Manager
+  - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+- Exception
+  - FieldError
+  - ObjectDoesNotExist
 
 _(**bold** classes are found in this module)_
 

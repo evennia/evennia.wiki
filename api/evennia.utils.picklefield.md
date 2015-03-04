@@ -3,24 +3,24 @@
 
 -------------------
 
- - [dbsafe_decode](evennia.utils.picklefield#dbsafe_decode)
- - [dbsafe_encode](evennia.utils.picklefield#dbsafe_encode)
- - [wrap_conflictual_object](evennia.utils.picklefield#wrap_conflictual_object)
+- [dbsafe_decode](evennia.utils.picklefield#dbsafe_decode)
+- [dbsafe_encode](evennia.utils.picklefield#dbsafe_encode)
+- [wrap_conflictual_object](evennia.utils.picklefield#wrap_conflictual_object)
 
-   - object (_builtin_)
-     - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
-   - str (_builtin_)
-     - _**[PickledObject](evennia.utils.picklefield#pickledobject)**_
-   - NewBase
-     - _**[PickledObjectField](evennia.utils.picklefield#pickledobjectfield)**_
-   - Field
-     - CharField
-       - _**[PickledFormField](evennia.utils.picklefield#pickledformfield)**_
-   - Widget
-     - Textarea
-       - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
-   - Exception
-     - ValidationError
+- object (_builtin_)
+  - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
+- str (_builtin_)
+  - _**[PickledObject](evennia.utils.picklefield#pickledobject)**_
+- NewBase
+  - _**[PickledObjectField](evennia.utils.picklefield#pickledobjectfield)**_
+- Field
+  - CharField
+    - _**[PickledFormField](evennia.utils.picklefield#pickledformfield)**_
+- Widget
+  - Textarea
+    - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
+- Exception
+  - ValidationError
 
 _(**bold** classes are found in this module)_
 

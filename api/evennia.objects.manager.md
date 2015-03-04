@@ -5,16 +5,16 @@
 
 
 
-   - object (_builtin_)
-     - chain
-   - Node
-     - Q
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
-     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-       - _**[ObjectDBManager](evennia.objects.manager#objectdbmanager)**_
-         - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-         - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
+- object (_builtin_)
+  - chain
+- Node
+  - Q
+- [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+  - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+    - _**[ObjectDBManager](evennia.objects.manager#objectdbmanager)**_
+      - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
+    - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+      - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
 
 _(**bold** classes are found in this module)_
 

@@ -5,8 +5,8 @@
 
 
 
-   - Manager
-     - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
+- Manager
+  - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
 
 _(**bold** classes are found in this module)_
 

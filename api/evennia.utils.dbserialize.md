@@ -3,37 +3,37 @@
 
 -------------------
 
- - [dbserialize](evennia.utils.dbserialize#dbserialize)
- - [dbunserialize](evennia.utils.dbserialize#dbunserialize)
- - [do_pickle](evennia.utils.dbserialize#do_pickle)
- - [do_unpickle](evennia.utils.dbserialize#do_unpickle)
- - [from_pickle](evennia.utils.dbserialize#from_pickle)
- - [pack_dbobj](evennia.utils.dbserialize#pack_dbobj)
- - [to_pickle](evennia.utils.dbserialize#to_pickle)
- - [unpack_dbobj](evennia.utils.dbserialize#unpack_dbobj)
+- [dbserialize](evennia.utils.dbserialize#dbserialize)
+- [dbunserialize](evennia.utils.dbserialize#dbunserialize)
+- [do_pickle](evennia.utils.dbserialize#do_pickle)
+- [do_unpickle](evennia.utils.dbserialize#do_unpickle)
+- [from_pickle](evennia.utils.dbserialize#from_pickle)
+- [pack_dbobj](evennia.utils.dbserialize#pack_dbobj)
+- [to_pickle](evennia.utils.dbserialize#to_pickle)
+- [unpack_dbobj](evennia.utils.dbserialize#unpack_dbobj)
 
-   - dict (_builtin_)
-     - defaultdict
-   - object (_builtin_)
-     - _**[_SaverMutable](evennia.utils.dbserialize#_savermutable)**_
-       - _**[_SaverDict](evennia.utils.dbserialize#_saverdict)**_
-       - _**[_SaverList](evennia.utils.dbserialize#_saverlist)**_
-       - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
-   - Mapping
-     - MutableMapping
-       - _**[_SaverDict](evennia.utils.dbserialize#_saverdict)**_
-   - Sequence
-     - MutableSequence
-       - _**[_SaverList](evennia.utils.dbserialize#_saverlist)**_
-   - Set
-     - MutableSet
-       - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
-   - Model
-     - ContentType
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-     - [ServerConfig](evennia.server.models#serverconfig)
-   - Exception
-     - ObjectDoesNotExist
+- dict (_builtin_)
+  - defaultdict
+- object (_builtin_)
+  - _**[_SaverMutable](evennia.utils.dbserialize#_savermutable)**_
+    - _**[_SaverDict](evennia.utils.dbserialize#_saverdict)**_
+    - _**[_SaverList](evennia.utils.dbserialize#_saverlist)**_
+    - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
+- Mapping
+  - MutableMapping
+    - _**[_SaverDict](evennia.utils.dbserialize#_saverdict)**_
+- Sequence
+  - MutableSequence
+    - _**[_SaverList](evennia.utils.dbserialize#_saverlist)**_
+- Set
+  - MutableSet
+    - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
+- Model
+  - ContentType
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
+- Exception
+  - ObjectDoesNotExist
 
 _(**bold** classes are found in this module)_
 

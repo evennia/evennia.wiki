@@ -5,17 +5,17 @@
 
 
 
-   - object (_builtin_)
-     - [LockHandler](evennia.locks.lockhandler#lockhandler)
-     - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
-       - _**[NickHandler](evennia.typeclasses.attributes#nickhandler)**_
-     - _**[NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)**_
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - Model
-     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-       - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
-   - NewBase
-     - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
+- object (_builtin_)
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
+    - _**[NickHandler](evennia.typeclasses.attributes#nickhandler)**_
+  - _**[NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)**_
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- Model
+  - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+    - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
+- NewBase
+  - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
 
 _(**bold** classes are found in this module)_
 

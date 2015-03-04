@@ -5,25 +5,25 @@
 
 
 
-   - object (_builtin_)
-     - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
-     - _**[SessidHandler](evennia.objects.objects#sessidhandler)**_
-     - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - [ObjectDBManager](evennia.objects.manager#objectdbmanager)
-     - [ObjectManager](evennia.objects.manager#objectmanager)
-   - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
-     - [NickHandler](evennia.typeclasses.attributes#nickhandler)
-   - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-     - [ObjectManager](evennia.objects.manager#objectmanager)
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ObjectDB](evennia.objects.models#objectdb)
-       - _**[DefaultObject](evennia.objects.objects#defaultobject)**_
-         - _**[DefaultCharacter](evennia.objects.objects#defaultcharacter)**_
-         - _**[DefaultExit](evennia.objects.objects#defaultexit)**_
-         - _**[DefaultRoom](evennia.objects.objects#defaultroom)**_
-   - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
-     - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+- object (_builtin_)
+  - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
+  - _**[SessidHandler](evennia.objects.objects#sessidhandler)**_
+  - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- [ObjectDBManager](evennia.objects.manager#objectdbmanager)
+  - [ObjectManager](evennia.objects.manager#objectmanager)
+- [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+  - [NickHandler](evennia.typeclasses.attributes#nickhandler)
+- [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+  - [ObjectManager](evennia.objects.manager#objectmanager)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ObjectDB](evennia.objects.models#objectdb)
+    - _**[DefaultObject](evennia.objects.objects#defaultobject)**_
+      - _**[DefaultCharacter](evennia.objects.objects#defaultcharacter)**_
+      - _**[DefaultExit](evennia.objects.objects#defaultexit)**_
+      - _**[DefaultRoom](evennia.objects.objects#defaultroom)**_
+- [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+  - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
 _(**bold** classes are found in this module)_
 

@@ -5,26 +5,26 @@
 
 
 
-   - object (_builtin_)
-     - LoopingCall
-       - _**[ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)**_
-   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
-     - [ScriptManager](evennia.scripts.manager#scriptmanager)
-   - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-     - [ScriptManager](evennia.scripts.manager#scriptmanager)
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ScriptDB](evennia.scripts.models#scriptdb)
-       - _**[ScriptBase](evennia.scripts.scripts#scriptbase)**_
-         - _**[DefaultScript](evennia.scripts.scripts#defaultscript)**_
-           - _**[CheckSessions](evennia.scripts.scripts#checksessions)**_
-           - _**[DoNothing](evennia.scripts.scripts#donothing)**_
-           - _**[Store](evennia.scripts.scripts#store)**_
-           - _**[ValidateChannelHandler](evennia.scripts.scripts#validatechannelhandler)**_
-           - _**[ValidateIdmapperCache](evennia.scripts.scripts#validateidmappercache)**_
-           - _**[ValidateScripts](evennia.scripts.scripts#validatescripts)**_
-   - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
-     - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
-   - Deferred
+- object (_builtin_)
+  - LoopingCall
+    - _**[ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)**_
+- [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
+  - [ScriptManager](evennia.scripts.manager#scriptmanager)
+- [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+  - [ScriptManager](evennia.scripts.manager#scriptmanager)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ScriptDB](evennia.scripts.models#scriptdb)
+    - _**[ScriptBase](evennia.scripts.scripts#scriptbase)**_
+      - _**[DefaultScript](evennia.scripts.scripts#defaultscript)**_
+        - _**[CheckSessions](evennia.scripts.scripts#checksessions)**_
+        - _**[DoNothing](evennia.scripts.scripts#donothing)**_
+        - _**[Store](evennia.scripts.scripts#store)**_
+        - _**[ValidateChannelHandler](evennia.scripts.scripts#validatechannelhandler)**_
+        - _**[ValidateIdmapperCache](evennia.scripts.scripts#validateidmappercache)**_
+        - _**[ValidateScripts](evennia.scripts.scripts#validatescripts)**_
+- [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+  - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+- Deferred
 
 _(**bold** classes are found in this module)_
 

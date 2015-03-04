@@ -5,11 +5,11 @@
 
 
 
-   - Manager
-     - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-     - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-       - _**[ServerConfig](evennia.server.models#serverconfig)**_
+- Manager
+  - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+    - _**[ServerConfig](evennia.server.models#serverconfig)**_
 
 _(**bold** classes are found in this module)_
 

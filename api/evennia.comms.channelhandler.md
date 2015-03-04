@@ -5,12 +5,12 @@
 
 
 
-   - object (_builtin_)
-     - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
-   - [Command](evennia.commands.command#command)
-     - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ChannelDB](evennia.comms.models#channeldb)
+- object (_builtin_)
+  - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
+- [Command](evennia.commands.command#command)
+  - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ChannelDB](evennia.comms.models#channeldb)
 
 _(**bold** classes are found in this module)_
 

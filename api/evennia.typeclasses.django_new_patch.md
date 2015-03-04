@@ -3,20 +3,20 @@
 
 -------------------
 
- - [patched_new](evennia.typeclasses.django_new_patch#patched_new)
+- [patched_new](evennia.typeclasses.django_new_patch#patched_new)
 
-   - object (_builtin_)
-     - Options
-   - type (_builtin_)
-     - ModelBase
-   - ForeignKey
-     - OneToOneField
-   - Exception
-     - FieldError
-     - MultipleObjectsReturned
-     - ObjectDoesNotExist
-   - PendingDeprecationWarning
-     - RemovedInDjango19Warning
+- object (_builtin_)
+  - Options
+- type (_builtin_)
+  - ModelBase
+- ForeignKey
+  - OneToOneField
+- Exception
+  - FieldError
+  - MultipleObjectsReturned
+  - ObjectDoesNotExist
+- PendingDeprecationWarning
+  - RemovedInDjango19Warning
 
 _(**bold** classes are found in this module)_
 

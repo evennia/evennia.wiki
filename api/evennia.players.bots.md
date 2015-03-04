@@ -5,20 +5,20 @@
 
 
 
-   - object (_builtin_)
-     - [CmdSet](evennia.commands.cmdset#cmdset)
-       - _**[BotCmdSet](evennia.players.bots#botcmdset)**_
-     - [Command](evennia.commands.command#command)
-       - _**[CmdBotListen](evennia.players.bots#cmdbotlisten)**_
-   - [PlayerDB](evennia.players.models#playerdb)
-     - [DefaultPlayer](evennia.players.players#defaultplayer)
-       - _**[Bot](evennia.players.bots#bot)**_
-         - _**[IMC2Bot](evennia.players.bots#imc2bot)**_
-         - _**[IRCBot](evennia.players.bots#ircbot)**_
-         - _**[RSSBot](evennia.players.bots#rssbot)**_
-   - [ScriptBase](evennia.scripts.scripts#scriptbase)
-     - [DefaultScript](evennia.scripts.scripts#defaultscript)
-       - _**[BotStarter](evennia.players.bots#botstarter)**_
+- object (_builtin_)
+  - [CmdSet](evennia.commands.cmdset#cmdset)
+    - _**[BotCmdSet](evennia.players.bots#botcmdset)**_
+  - [Command](evennia.commands.command#command)
+    - _**[CmdBotListen](evennia.players.bots#cmdbotlisten)**_
+- [PlayerDB](evennia.players.models#playerdb)
+  - [DefaultPlayer](evennia.players.players#defaultplayer)
+    - _**[Bot](evennia.players.bots#bot)**_
+      - _**[IMC2Bot](evennia.players.bots#imc2bot)**_
+      - _**[IRCBot](evennia.players.bots#ircbot)**_
+      - _**[RSSBot](evennia.players.bots#rssbot)**_
+- [ScriptBase](evennia.scripts.scripts#scriptbase)
+  - [DefaultScript](evennia.scripts.scripts#defaultscript)
+    - _**[BotStarter](evennia.players.bots#botstarter)**_
 
 _(**bold** classes are found in this module)_
 

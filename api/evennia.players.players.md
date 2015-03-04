@@ -5,27 +5,27 @@
 
 
 
-   - object (_builtin_)
-     - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
-     - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
-     - [lazy_property](evennia.utils.utils#lazy_property)
-   - AbstractUser
-     - [PlayerDB](evennia.players.models#playerdb)
-       - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
-         - _**[DefaultGuest](evennia.players.players#defaultguest)**_
-   - [PlayerDBManager](evennia.players.manager#playerdbmanager)
-     - [PlayerManager](evennia.players.manager#playermanager)
-   - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
-     - [NickHandler](evennia.typeclasses.attributes#nickhandler)
-   - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
-     - [PlayerManager](evennia.players.manager#playermanager)
-   - [TypedObject](evennia.typeclasses.models#typedobject)
-     - [ChannelDB](evennia.comms.models#channeldb)
-     - [PlayerDB](evennia.players.models#playerdb)
-       - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
-         - _**[DefaultGuest](evennia.players.players#defaultguest)**_
-   - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
-     - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+- object (_builtin_)
+  - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
+  - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
+- AbstractUser
+  - [PlayerDB](evennia.players.models#playerdb)
+    - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
+      - _**[DefaultGuest](evennia.players.players#defaultguest)**_
+- [PlayerDBManager](evennia.players.manager#playerdbmanager)
+  - [PlayerManager](evennia.players.manager#playermanager)
+- [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+  - [NickHandler](evennia.typeclasses.attributes#nickhandler)
+- [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+  - [PlayerManager](evennia.players.manager#playermanager)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ChannelDB](evennia.comms.models#channeldb)
+  - [PlayerDB](evennia.players.models#playerdb)
+    - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
+      - _**[DefaultGuest](evennia.players.players#defaultguest)**_
+- [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+  - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
 _(**bold** classes are found in this module)_
 

@@ -3,34 +3,34 @@
 
 -------------------
 
- - [check_database](evennia.server.evennia_launcher#check_database)
- - [check_main_evennia_dependencies](evennia.server.evennia_launcher#check_main_evennia_dependencies)
- - [create_game_directory](evennia.server.evennia_launcher#create_game_directory)
- - [create_secret_key](evennia.server.evennia_launcher#create_secret_key)
- - [create_settings_file](evennia.server.evennia_launcher#create_settings_file)
- - [create_superuser](evennia.server.evennia_launcher#create_superuser)
- - [del_pid](evennia.server.evennia_launcher#del_pid)
- - [error_check_python_modules](evennia.server.evennia_launcher#error_check_python_modules)
- - [evennia_version](evennia.server.evennia_launcher#evennia_version)
- - [get_pid](evennia.server.evennia_launcher#get_pid)
- - [getenv](evennia.server.evennia_launcher#getenv)
- - [init_game_directory](evennia.server.evennia_launcher#init_game_directory)
- - [kill](evennia.server.evennia_launcher#kill)
- - [main](evennia.server.evennia_launcher#main)
- - [run_dummyrunner](evennia.server.evennia_launcher#run_dummyrunner)
- - [run_menu](evennia.server.evennia_launcher#run_menu)
- - [server_operation](evennia.server.evennia_launcher#server_operation)
- - [set_gamedir](evennia.server.evennia_launcher#set_gamedir)
- - [show_version_info](evennia.server.evennia_launcher#show_version_info)
+- [check_database](evennia.server.evennia_launcher#check_database)
+- [check_main_evennia_dependencies](evennia.server.evennia_launcher#check_main_evennia_dependencies)
+- [create_game_directory](evennia.server.evennia_launcher#create_game_directory)
+- [create_secret_key](evennia.server.evennia_launcher#create_secret_key)
+- [create_settings_file](evennia.server.evennia_launcher#create_settings_file)
+- [create_superuser](evennia.server.evennia_launcher#create_superuser)
+- [del_pid](evennia.server.evennia_launcher#del_pid)
+- [error_check_python_modules](evennia.server.evennia_launcher#error_check_python_modules)
+- [evennia_version](evennia.server.evennia_launcher#evennia_version)
+- [get_pid](evennia.server.evennia_launcher#get_pid)
+- [getenv](evennia.server.evennia_launcher#getenv)
+- [init_game_directory](evennia.server.evennia_launcher#init_game_directory)
+- [kill](evennia.server.evennia_launcher#kill)
+- [main](evennia.server.evennia_launcher#main)
+- [run_dummyrunner](evennia.server.evennia_launcher#run_dummyrunner)
+- [run_menu](evennia.server.evennia_launcher#run_menu)
+- [server_operation](evennia.server.evennia_launcher#server_operation)
+- [set_gamedir](evennia.server.evennia_launcher#set_gamedir)
+- [show_version_info](evennia.server.evennia_launcher#show_version_info)
 
-   - object (_builtin_)
-     - Popen
-   - _ActionsContainer
-     - ArgumentParser
-   - _AttributeHolder
-     - ArgumentParser
-   - Exception
-     - CalledProcessError
+- object (_builtin_)
+  - Popen
+- _ActionsContainer
+  - ArgumentParser
+- _AttributeHolder
+  - ArgumentParser
+- Exception
+  - CalledProcessError
 
 _(**bold** classes are found in this module)_
 

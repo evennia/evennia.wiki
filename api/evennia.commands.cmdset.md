@@ -5,12 +5,12 @@
 
 
 
-   - UserDict
-     - WeakKeyDictionary
-   - object (_builtin_)
-     - _**[CmdSet](evennia.commands.cmdset#cmdset)**_
-   - type (_builtin_)
-     - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
+- UserDict
+  - WeakKeyDictionary
+- object (_builtin_)
+  - _**[CmdSet](evennia.commands.cmdset#cmdset)**_
+- type (_builtin_)
+  - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
 
 _(**bold** classes are found in this module)_
 

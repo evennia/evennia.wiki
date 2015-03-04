@@ -3,21 +3,21 @@
 
 -------------------
 
- - [channel](evennia.utils.create#channel)
- - [create_channel](evennia.utils.create#create_channel)
- - [create_help_entry](evennia.utils.create#create_help_entry)
- - [create_message](evennia.utils.create#create_message)
- - [create_object](evennia.utils.create#create_object)
- - [create_player](evennia.utils.create#create_player)
- - [create_script](evennia.utils.create#create_script)
- - [help_entry](evennia.utils.create#help_entry)
- - [message](evennia.utils.create#message)
- - [object](evennia.utils.create#object)
- - [player](evennia.utils.create#player)
- - [script](evennia.utils.create#script)
+- [channel](evennia.utils.create#channel)
+- [create_channel](evennia.utils.create#create_channel)
+- [create_help_entry](evennia.utils.create#create_help_entry)
+- [create_message](evennia.utils.create#create_message)
+- [create_object](evennia.utils.create#create_object)
+- [create_player](evennia.utils.create#create_player)
+- [create_script](evennia.utils.create#create_script)
+- [help_entry](evennia.utils.create#help_entry)
+- [message](evennia.utils.create#message)
+- [object](evennia.utils.create#object)
+- [player](evennia.utils.create#player)
+- [script](evennia.utils.create#script)
 
-   - DatabaseError
-     - IntegrityError
+- DatabaseError
+  - IntegrityError
 
 _(**bold** classes are found in this module)_
 
