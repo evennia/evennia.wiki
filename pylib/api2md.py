@@ -431,9 +431,10 @@ def api2md():
     tree = []
     for package in packages:
         print " <Package>: ", package
-        tree.append(" - [%s](%s)" % (package.__name__, mdfilename(package)))
         package2md(package, dirname, depth=2)
-
+    for package in packages:
+        if not package.__name__ in ("evennia.web.webclient", "evennia.utils.idmapper"):
+            tree.append(" - [%s](%s)" % (package.__name__, mdfilename(package)))
     # write api top file
     string = _API.format(tree="\n".join(tree))
     tomdfile(string, filename, dirname)
