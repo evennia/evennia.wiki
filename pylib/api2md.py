@@ -400,7 +400,7 @@ def package2md(package, dirname, depth=1):
     path = getsourcepath(package)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
     doc = doc2md(package)
-    tree = []
+    tree = modtree(package)
     for name, mod in inspect.getmembers(package, inspect.ismodule):
         if not "evennia" in mod.__name__:
             continue
@@ -414,11 +414,10 @@ def package2md(package, dirname, depth=1):
         #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
         # write md module files
         tomdfile(module2md(mod), filename, dirname)
-        tree.append(modtree(package))
 
     string = _PACKAGE.format(path=path,
                              doc=doc,
-                             tree="\n".join(tree))
+                             tree=tree)
     # write package index page
     tomdfile(string, mdfilename(pname), dirname)
 
