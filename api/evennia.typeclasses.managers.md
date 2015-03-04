@@ -4,11 +4,11 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Node](django.utils.tree#Node)
-     - [Q](django.db.models.query_utils#Q)
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#SharedMemoryManager)
-     - _**[TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)**_
-       - _**[TypeclassManager](evennia.typeclasses.managers#TypeclassManager)**_
+   - [Node](django.utils.tree#node)
+     - [Q](django.db.models.query_utils#q)
+   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+     - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
+       - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_
 
 This implements the common managers that are used by the
 abstract models in dbobjects.py (and which are thus shared by

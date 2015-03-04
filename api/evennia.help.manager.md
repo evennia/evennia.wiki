@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Manager](django.db.models.manager#Manager)
-     - _**[HelpEntryManager](evennia.help.manager#HelpEntryManager)**_
+   - [Manager](django.db.models.manager#manager)
+     - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
 
 Custom manager for HelpEntry objects.
 

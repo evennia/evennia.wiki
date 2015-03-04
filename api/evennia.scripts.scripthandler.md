@@ -5,9 +5,9 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[ScriptHandler](evennia.scripts.scripthandler#ScriptHandler)**_
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ScriptDB](evennia.scripts.models#ScriptDB)
+     - _**[ScriptHandler](evennia.scripts.scripthandler#scripthandler)**_
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ScriptDB](evennia.scripts.models#scriptdb)
 
 The script handler makes sure to check through all stored scripts
 to make sure they are still relevant.

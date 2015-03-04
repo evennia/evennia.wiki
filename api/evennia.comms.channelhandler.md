@@ -5,11 +5,11 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[ChannelHandler](evennia.comms.channelhandler#ChannelHandler)**_
-   - [Command](evennia.commands.command#Command)
-     - _**[ChannelCommand](evennia.comms.channelhandler#ChannelCommand)**_
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ChannelDB](evennia.comms.models#ChannelDB)
+     - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
+   - [Command](evennia.commands.command#command)
+     - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ChannelDB](evennia.comms.models#channeldb)
 
 The channel handler handles the stored set of channels
 and how they are represented against the cmdhandler.

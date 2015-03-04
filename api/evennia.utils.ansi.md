@@ -5,13 +5,13 @@
 (_**bold**_ classes are found in this module)
 
    - dict (_builtin_)
-     - [OrderedDict](collections#OrderedDict)
+     - [OrderedDict](collections#ordereddict)
    - object (_builtin_)
-     - _**[ANSIParser](evennia.utils.ansi#ANSIParser)**_
+     - _**[ANSIParser](evennia.utils.ansi#ansiparser)**_
    - type (_builtin_)
-     - _**[ANSIMeta](evennia.utils.ansi#ANSIMeta)**_
+     - _**[ANSIMeta](evennia.utils.ansi#ansimeta)**_
    - unicode (_builtin_)
-     - _**[ANSIString](evennia.utils.ansi#ANSIString)**_
+     - _**[ANSIString](evennia.utils.ansi#ansistring)**_
 
 ANSI - Gives colour to text.
 

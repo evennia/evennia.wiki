@@ -4,16 +4,16 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [BaseUserManager](django.contrib.auth.models#BaseUserManager)
-     - [UserManager](django.contrib.auth.models#UserManager)
-       - _**[PlayerDBManager](evennia.players.manager#PlayerDBManager)**_
-         - _**[PlayerManager](evennia.players.manager#PlayerManager)**_
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#SharedMemoryManager)
-     - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-       - _**[PlayerDBManager](evennia.players.manager#PlayerDBManager)**_
-         - _**[PlayerManager](evennia.players.manager#PlayerManager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
-         - _**[PlayerManager](evennia.players.manager#PlayerManager)**_
+   - [BaseUserManager](django.contrib.auth.models#baseusermanager)
+     - [UserManager](django.contrib.auth.models#usermanager)
+       - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
+         - _**[PlayerManager](evennia.players.manager#playermanager)**_
+   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+       - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
+         - _**[PlayerManager](evennia.players.manager#playermanager)**_
+       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+         - _**[PlayerManager](evennia.players.manager#playermanager)**_
 
 The managers for the custom Player object and permissions.
 

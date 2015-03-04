@@ -5,23 +5,23 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
-     - [AttributeHandler](evennia.typeclasses.attributes#AttributeHandler)
-     - [NAttributeHandler](evennia.typeclasses.attributes#NAttributeHandler)
-     - [TagHandler](evennia.typeclasses.tags#TagHandler)
-       - [AliasHandler](evennia.typeclasses.tags#AliasHandler)
-       - [PermissionHandler](evennia.typeclasses.tags#PermissionHandler)
+     - [LockHandler](evennia.locks.lockhandler#lockhandler)
+     - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+     - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
+     - [TagHandler](evennia.typeclasses.tags#taghandler)
+       - [AliasHandler](evennia.typeclasses.tags#aliashandler)
+       - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#Model)
-     - [Tag](evennia.typeclasses.tags#Tag)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-       - [Attribute](evennia.typeclasses.attributes#Attribute)
-       - _**[TypedObject](evennia.typeclasses.models#TypedObject)**_
-   - [ModelBase](django.db.models.base#ModelBase)
-     - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
-       - _**[TypeclassBase](evennia.typeclasses.models#TypeclassBase)**_
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+   - [Model](django.db.models.base#model)
+     - [Tag](evennia.typeclasses.tags#tag)
+     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+       - [Attribute](evennia.typeclasses.attributes#attribute)
+       - _**[TypedObject](evennia.typeclasses.models#typedobject)**_
+   - [ModelBase](django.db.models.base#modelbase)
+     - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+       - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
+   - [Exception](exceptions#exception)
+     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
 
 This is the *abstract* django models for many of the database objects
 in Evennia. A django abstract (obs, not the same as a Python metaclass!) is

@@ -6,13 +6,13 @@
 
    - basestring (_builtin_)
      - unicode (_builtin_)
-       - [ANSIString](evennia.utils.ansi#ANSIString)
+       - [ANSIString](evennia.utils.ansi#ansistring)
    - object (_builtin_)
-     - _**[EvCell](evennia.utils.evtable#EvCell)**_
-     - _**[EvColumn](evennia.utils.evtable#EvColumn)**_
-     - _**[EvTable](evennia.utils.evtable#EvTable)**_
-   - [TextWrapper](textwrap#TextWrapper)
-     - _**[ANSITextWrapper](evennia.utils.evtable#ANSITextWrapper)**_
+     - _**[EvCell](evennia.utils.evtable#evcell)**_
+     - _**[EvColumn](evennia.utils.evtable#evcolumn)**_
+     - _**[EvTable](evennia.utils.evtable#evtable)**_
+   - [TextWrapper](textwrap#textwrapper)
+     - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
 
 EvTable
 

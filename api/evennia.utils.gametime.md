@@ -4,9 +4,9 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ScriptBase](evennia.scripts.scripts#ScriptBase)
-     - [DefaultScript](evennia.scripts.scripts#DefaultScript)
-       - _**[GameTime](evennia.utils.gametime#GameTime)**_
+   - [ScriptBase](evennia.scripts.scripts#scriptbase)
+     - [DefaultScript](evennia.scripts.scripts#defaultscript)
+       - _**[GameTime](evennia.utils.gametime#gametime)**_
 
 The gametime module handles the global passage of time in the mud.
 

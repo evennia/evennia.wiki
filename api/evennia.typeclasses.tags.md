@@ -5,11 +5,11 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[TagHandler](evennia.typeclasses.tags#TagHandler)**_
-       - _**[AliasHandler](evennia.typeclasses.tags#AliasHandler)**_
-       - _**[PermissionHandler](evennia.typeclasses.tags#PermissionHandler)**_
-   - [Model](django.db.models.base#Model)
-     - _**[Tag](evennia.typeclasses.tags#Tag)**_
+     - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
+       - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
+       - _**[PermissionHandler](evennia.typeclasses.tags#permissionhandler)**_
+   - [Model](django.db.models.base#model)
+     - _**[Tag](evennia.typeclasses.tags#tag)**_
 
 Tags are entities that are attached to objects like Attributes but
 which are unique to an individual object - any number of objects

@@ -4,18 +4,18 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#ModelAdmin)
-     - _**[ObjectDBAdmin](evennia.objects.admin#ObjectDBAdmin)**_
-   - [TabularInline](django.contrib.admin.options#TabularInline)
-     - [AttributeInline](evennia.typeclasses.admin#AttributeInline)
-       - _**[ObjectAttributeInline](evennia.objects.admin#ObjectAttributeInline)**_
-     - [TagInline](evennia.typeclasses.admin#TagInline)
-       - _**[ObjectTagInline](evennia.objects.admin#ObjectTagInline)**_
-   - [ModelForm](django.forms.models#ModelForm)
-     - _**[ObjectCreateForm](evennia.objects.admin#ObjectCreateForm)**_
-       - _**[ObjectEditForm](evennia.objects.admin#ObjectEditForm)**_
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ObjectDB](evennia.objects.models#ObjectDB)
+   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+     - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
+   - [TabularInline](django.contrib.admin.options#tabularinline)
+     - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+       - _**[ObjectAttributeInline](evennia.objects.admin#objectattributeinline)**_
+     - [TagInline](evennia.typeclasses.admin#taginline)
+       - _**[ObjectTagInline](evennia.objects.admin#objecttaginline)**_
+   - [ModelForm](django.forms.models#modelform)
+     - _**[ObjectCreateForm](evennia.objects.admin#objectcreateform)**_
+       - _**[ObjectEditForm](evennia.objects.admin#objecteditform)**_
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ObjectDB](evennia.objects.models#objectdb)
 
 
 

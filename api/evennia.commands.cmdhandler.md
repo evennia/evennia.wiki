@@ -4,12 +4,12 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [UserDict](UserDict#UserDict)
-     - [WeakValueDictionary](weakref#WeakValueDictionary)
-   - [Exception](exceptions#Exception)
-     - _**[ErrorReported](evennia.commands.cmdhandler#ErrorReported)**_
-     - _**[ExecSystemCommand](evennia.commands.cmdhandler#ExecSystemCommand)**_
-     - _**[NoCmdSets](evennia.commands.cmdhandler#NoCmdSets)**_
+   - [UserDict](UserDict#userdict)
+     - [WeakValueDictionary](weakref#weakvaluedictionary)
+   - [Exception](exceptions#exception)
+     - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
+     - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
+     - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
 
 Command handler
 

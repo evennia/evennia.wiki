@@ -4,13 +4,13 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-     - [ScriptDBManager](evennia.scripts.manager#ScriptDBManager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [TypedObject](evennia.typeclasses.models#TypedObject)
-       - _**[ScriptDB](evennia.scripts.models#ScriptDB)**_
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+     - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [TypedObject](evennia.typeclasses.models#typedobject)
+       - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
+   - [Exception](exceptions#exception)
+     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
 
 Scripts are entities that perform some sort of action, either only
 once or repeatedly. They can be directly linked to a particular

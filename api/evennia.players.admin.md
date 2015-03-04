@@ -4,26 +4,26 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#ModelAdmin)
-     - [UserAdmin](django.contrib.auth.admin#UserAdmin)
-       - _**[PlayerDBAdmin](evennia.players.admin#PlayerDBAdmin)**_
-   - [StackedInline](django.contrib.admin.options#StackedInline)
-     - _**[PlayerInline](evennia.players.admin#PlayerInline)**_
-   - [TabularInline](django.contrib.admin.options#TabularInline)
-     - [AttributeInline](evennia.typeclasses.admin#AttributeInline)
-       - _**[PlayerAttributeInline](evennia.players.admin#PlayerAttributeInline)**_
-     - [TagInline](evennia.typeclasses.admin#TagInline)
-       - _**[PlayerTagInline](evennia.players.admin#PlayerTagInline)**_
-   - [AbstractUser](django.contrib.auth.models#AbstractUser)
-     - [PlayerDB](evennia.players.models#PlayerDB)
-   - [ModelForm](django.forms.models#ModelForm)
-     - [UserChangeForm](django.contrib.auth.forms#UserChangeForm)
-       - _**[PlayerDBChangeForm](evennia.players.admin#PlayerDBChangeForm)**_
-     - [UserCreationForm](django.contrib.auth.forms#UserCreationForm)
-       - _**[PlayerDBCreationForm](evennia.players.admin#PlayerDBCreationForm)**_
-     - _**[PlayerForm](evennia.players.admin#PlayerForm)**_
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [PlayerDB](evennia.players.models#PlayerDB)
+   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+     - [UserAdmin](django.contrib.auth.admin#useradmin)
+       - _**[PlayerDBAdmin](evennia.players.admin#playerdbadmin)**_
+   - [StackedInline](django.contrib.admin.options#stackedinline)
+     - _**[PlayerInline](evennia.players.admin#playerinline)**_
+   - [TabularInline](django.contrib.admin.options#tabularinline)
+     - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+       - _**[PlayerAttributeInline](evennia.players.admin#playerattributeinline)**_
+     - [TagInline](evennia.typeclasses.admin#taginline)
+       - _**[PlayerTagInline](evennia.players.admin#playertaginline)**_
+   - [AbstractUser](django.contrib.auth.models#abstractuser)
+     - [PlayerDB](evennia.players.models#playerdb)
+   - [ModelForm](django.forms.models#modelform)
+     - [UserChangeForm](django.contrib.auth.forms#userchangeform)
+       - _**[PlayerDBChangeForm](evennia.players.admin#playerdbchangeform)**_
+     - [UserCreationForm](django.contrib.auth.forms#usercreationform)
+       - _**[PlayerDBCreationForm](evennia.players.admin#playerdbcreationform)**_
+     - _**[PlayerForm](evennia.players.admin#playerform)**_
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [PlayerDB](evennia.players.models#playerdb)
 
 
 

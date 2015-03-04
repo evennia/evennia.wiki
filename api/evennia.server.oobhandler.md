@@ -7,12 +7,12 @@
    - dict (_builtin_)
      - [defaultdict](collections#defaultdict)
    - object (_builtin_)
-     - [TickerHandler](evennia.scripts.tickerhandler#TickerHandler)
-       - _**[OOBHandler](evennia.server.oobhandler#OOBHandler)**_
-     - _**[OOBAtRepeater](evennia.server.oobhandler#OOBAtRepeater)**_
-     - _**[OOBFieldMonitor](evennia.server.oobhandler#OOBFieldMonitor)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
-     - [ServerConfig](evennia.server.models#ServerConfig)
+     - [TickerHandler](evennia.scripts.tickerhandler#tickerhandler)
+       - _**[OOBHandler](evennia.server.oobhandler#oobhandler)**_
+     - _**[OOBAtRepeater](evennia.server.oobhandler#oobatrepeater)**_
+     - _**[OOBFieldMonitor](evennia.server.oobhandler#oobfieldmonitor)**_
+   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+     - [ServerConfig](evennia.server.models#serverconfig)
 
 OOBHandler - Out Of Band Handler
 

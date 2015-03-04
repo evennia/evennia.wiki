@@ -5,26 +5,26 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [CmdSetHandler](evennia.commands.cmdsethandler#CmdSetHandler)
-     - [ScriptHandler](evennia.scripts.scripthandler#ScriptHandler)
+     - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
+     - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [AbstractUser](django.contrib.auth.models#AbstractUser)
-     - [PlayerDB](evennia.players.models#PlayerDB)
-       - _**[DefaultPlayer](evennia.players.players#DefaultPlayer)**_
-         - _**[DefaultGuest](evennia.players.players#DefaultGuest)**_
-   - [PlayerDBManager](evennia.players.manager#PlayerDBManager)
-     - [PlayerManager](evennia.players.manager#PlayerManager)
-   - [AttributeHandler](evennia.typeclasses.attributes#AttributeHandler)
-     - [NickHandler](evennia.typeclasses.attributes#NickHandler)
-   - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
-     - [PlayerManager](evennia.players.manager#PlayerManager)
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ChannelDB](evennia.comms.models#ChannelDB)
-     - [PlayerDB](evennia.players.models#PlayerDB)
-       - _**[DefaultPlayer](evennia.players.players#DefaultPlayer)**_
-         - _**[DefaultGuest](evennia.players.players#DefaultGuest)**_
-   - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
-     - [TypeclassBase](evennia.typeclasses.models#TypeclassBase)
+   - [AbstractUser](django.contrib.auth.models#abstractuser)
+     - [PlayerDB](evennia.players.models#playerdb)
+       - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
+         - _**[DefaultGuest](evennia.players.players#defaultguest)**_
+   - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+     - [PlayerManager](evennia.players.manager#playermanager)
+   - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+     - [NickHandler](evennia.typeclasses.attributes#nickhandler)
+   - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+     - [PlayerManager](evennia.players.manager#playermanager)
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ChannelDB](evennia.comms.models#channeldb)
+     - [PlayerDB](evennia.players.models#playerdb)
+       - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
+         - _**[DefaultGuest](evennia.players.players#defaultguest)**_
+   - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+     - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
 Typeclass for Player objects
 

@@ -5,16 +5,16 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
-     - _**[AttributeHandler](evennia.typeclasses.attributes#AttributeHandler)**_
-       - _**[NickHandler](evennia.typeclasses.attributes#NickHandler)**_
-     - _**[NAttributeHandler](evennia.typeclasses.attributes#NAttributeHandler)**_
+     - [LockHandler](evennia.locks.lockhandler#lockhandler)
+     - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
+       - _**[NickHandler](evennia.typeclasses.attributes#nickhandler)**_
+     - _**[NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)**_
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#Model)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-       - _**[Attribute](evennia.typeclasses.attributes#Attribute)**_
-   - [NewBase](django.db.models.fields.subclassing#NewBase)
-     - [PickledObjectField](evennia.utils.picklefield#PickledObjectField)
+   - [Model](django.db.models.base#model)
+     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+       - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
+   - [NewBase](django.db.models.fields.subclassing#newbase)
+     - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
 
 Attributes are arbitrary data stored on objects. Attributes supports
 both pure-string values and pickled arbitrary data.

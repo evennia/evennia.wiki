@@ -6,14 +6,14 @@
 
    - object (_builtin_)
      - [chain](itertools#chain)
-   - [Node](django.utils.tree#Node)
-     - [Q](django.db.models.query_utils#Q)
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#SharedMemoryManager)
-     - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-       - _**[ObjectDBManager](evennia.objects.manager#ObjectDBManager)**_
-         - _**[ObjectManager](evennia.objects.manager#ObjectManager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
-         - _**[ObjectManager](evennia.objects.manager#ObjectManager)**_
+   - [Node](django.utils.tree#node)
+     - [Q](django.db.models.query_utils#q)
+   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+       - _**[ObjectDBManager](evennia.objects.manager#objectdbmanager)**_
+         - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
+       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+         - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
 
 Custom manager for Objects.
 

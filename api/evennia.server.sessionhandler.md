@@ -5,8 +5,8 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[SessionHandler](evennia.server.sessionhandler#SessionHandler)**_
-       - _**[ServerSessionHandler](evennia.server.sessionhandler#ServerSessionHandler)**_
+     - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
+       - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
 
 This module defines handlers for storing sessions when handles
 sessions of users connecting to the server.

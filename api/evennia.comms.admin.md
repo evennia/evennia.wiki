@@ -4,16 +4,16 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#ModelAdmin)
-     - _**[ChannelAdmin](evennia.comms.admin#ChannelAdmin)**_
-     - _**[MsgAdmin](evennia.comms.admin#MsgAdmin)**_
-   - [TabularInline](django.contrib.admin.options#TabularInline)
-     - [AttributeInline](evennia.typeclasses.admin#AttributeInline)
-       - _**[ChannelAttributeInline](evennia.comms.admin#ChannelAttributeInline)**_
-     - [TagInline](evennia.typeclasses.admin#TagInline)
-       - _**[ChannelTagInline](evennia.comms.admin#ChannelTagInline)**_
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ChannelDB](evennia.comms.models#ChannelDB)
+   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+     - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_
+     - _**[MsgAdmin](evennia.comms.admin#msgadmin)**_
+   - [TabularInline](django.contrib.admin.options#tabularinline)
+     - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+       - _**[ChannelAttributeInline](evennia.comms.admin#channelattributeinline)**_
+     - [TagInline](evennia.typeclasses.admin#taginline)
+       - _**[ChannelTagInline](evennia.comms.admin#channeltaginline)**_
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ChannelDB](evennia.comms.models#channeldb)
 
 
 

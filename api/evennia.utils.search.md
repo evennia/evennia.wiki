@@ -4,19 +4,19 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [AbstractUser](django.contrib.auth.models#AbstractUser)
-     - [PlayerDB](evennia.players.models#PlayerDB)
-   - [Model](django.db.models.base#Model)
-     - [ContentType](django.contrib.contenttypes.models#ContentType)
-     - [Tag](evennia.typeclasses.tags#Tag)
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ChannelDB](evennia.comms.models#ChannelDB)
-     - [ObjectDB](evennia.objects.models#ObjectDB)
-     - [PlayerDB](evennia.players.models#PlayerDB)
-     - [ScriptDB](evennia.scripts.models#ScriptDB)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [Msg](evennia.comms.models#Msg)
-     - [HelpEntry](evennia.help.models#HelpEntry)
+   - [AbstractUser](django.contrib.auth.models#abstractuser)
+     - [PlayerDB](evennia.players.models#playerdb)
+   - [Model](django.db.models.base#model)
+     - [ContentType](django.contrib.contenttypes.models#contenttype)
+     - [Tag](evennia.typeclasses.tags#tag)
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ChannelDB](evennia.comms.models#channeldb)
+     - [ObjectDB](evennia.objects.models#objectdb)
+     - [PlayerDB](evennia.players.models#playerdb)
+     - [ScriptDB](evennia.scripts.models#scriptdb)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [Msg](evennia.comms.models#msg)
+     - [HelpEntry](evennia.help.models#helpentry)
 
 This is a convenient container gathering all the main
 search methods for the various database tables.

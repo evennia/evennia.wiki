@@ -5,15 +5,15 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[ContentsHandler](evennia.objects.models#ContentsHandler)**_
+     - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-     - [ObjectDBManager](evennia.objects.manager#ObjectDBManager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [TypedObject](evennia.typeclasses.models#TypedObject)
-       - _**[ObjectDB](evennia.objects.models#ObjectDB)**_
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
+   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+     - [ObjectDBManager](evennia.objects.manager#objectdbmanager)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [TypedObject](evennia.typeclasses.models#typedobject)
+       - _**[ObjectDB](evennia.objects.models#objectdb)**_
+   - [Exception](exceptions#exception)
+     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
 
 This module defines the database models for all in-game objects, that
 is, all objects that has an actual existence in-game.

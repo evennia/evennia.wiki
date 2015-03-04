@@ -5,8 +5,8 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[BatchCodeProcessor](evennia.utils.batchprocessors#BatchCodeProcessor)**_
-     - _**[BatchCommandProcessor](evennia.utils.batchprocessors#BatchCommandProcessor)**_
+     - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
+     - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
 
 This file contains the core methods for the Batch-command- and
 Batch-code-processors respectively. In short, these are two different

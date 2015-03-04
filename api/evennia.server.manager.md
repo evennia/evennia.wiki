@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Manager](django.db.models.manager#Manager)
-     - _**[ServerConfigManager](evennia.server.manager#ServerConfigManager)**_
+   - [Manager](django.db.models.manager#manager)
+     - _**[ServerConfigManager](evennia.server.manager#serverconfigmanager)**_
 
 Custom manager for ServerConfig objects.
 

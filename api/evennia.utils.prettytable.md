@@ -5,12 +5,12 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[PrettyTable](evennia.utils.prettytable#PrettyTable)**_
+     - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
      - [imap](itertools#imap)
      - [izip](itertools#izip)
-   - [ParserBase](markupbase#ParserBase)
-     - [HTMLParser](HTMLParser#HTMLParser)
-       - _**[TableHandler](evennia.utils.prettytable#TableHandler)**_
+   - [ParserBase](markupbase#parserbase)
+     - [HTMLParser](HTMLParser#htmlparser)
+       - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
 
 
 

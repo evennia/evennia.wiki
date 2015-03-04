@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ObjectDB](evennia.objects.models#ObjectDB)
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ObjectDB](evennia.objects.models#objectdb)
 
 Spawner
 

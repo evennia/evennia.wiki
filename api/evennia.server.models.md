@@ -4,11 +4,11 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Manager](django.db.models.manager#Manager)
-     - [ServerConfigManager](evennia.server.manager#ServerConfigManager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
-       - _**[ServerConfig](evennia.server.models#ServerConfig)**_
+   - [Manager](django.db.models.manager#manager)
+     - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+       - _**[ServerConfig](evennia.server.models#serverconfig)**_
 
 Server Configuration flags
 

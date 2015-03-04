@@ -5,15 +5,15 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
-     - [TagHandler](evennia.typeclasses.tags#TagHandler)
+     - [LockHandler](evennia.locks.lockhandler#lockhandler)
+     - [TagHandler](evennia.typeclasses.tags#taghandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#Model)
-     - [Tag](evennia.typeclasses.tags#Tag)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-       - _**[HelpEntry](evennia.help.models#HelpEntry)**_
-   - [Manager](django.db.models.manager#Manager)
-     - [HelpEntryManager](evennia.help.manager#HelpEntryManager)
+   - [Model](django.db.models.base#model)
+     - [Tag](evennia.typeclasses.tags#tag)
+     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+       - _**[HelpEntry](evennia.help.models#helpentry)**_
+   - [Manager](django.db.models.manager#manager)
+     - [HelpEntryManager](evennia.help.manager#helpentrymanager)
 
 Models for the help system.
 

@@ -5,16 +5,16 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[TempMsg](evennia.comms.models#TempMsg)**_
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
+     - _**[TempMsg](evennia.comms.models#tempmsg)**_
+     - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
    - [date](datetime#date)
      - [datetime](datetime#datetime)
-   - [Model](django.db.models.base#Model)
-     - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-       - _**[Msg](evennia.comms.models#Msg)**_
-       - [TypedObject](evennia.typeclasses.models#TypedObject)
-         - _**[ChannelDB](evennia.comms.models#ChannelDB)**_
+   - [Model](django.db.models.base#model)
+     - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+       - _**[Msg](evennia.comms.models#msg)**_
+       - [TypedObject](evennia.typeclasses.models#typedobject)
+         - _**[ChannelDB](evennia.comms.models#channeldb)**_
 
 Models for the comsystem. The Commsystem is intended to be
 used by Players (thematic IC communication is probably

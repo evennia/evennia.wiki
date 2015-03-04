@@ -5,25 +5,25 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [LoopingCall](twisted.internet.task#LoopingCall)
-       - _**[ExtendedLoopingCall](evennia.scripts.scripts#ExtendedLoopingCall)**_
-   - [ScriptDBManager](evennia.scripts.manager#ScriptDBManager)
-     - [ScriptManager](evennia.scripts.manager#ScriptManager)
-   - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
-     - [ScriptManager](evennia.scripts.manager#ScriptManager)
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ScriptDB](evennia.scripts.models#ScriptDB)
-       - _**[ScriptBase](evennia.scripts.scripts#ScriptBase)**_
-         - _**[DefaultScript](evennia.scripts.scripts#DefaultScript)**_
-           - _**[CheckSessions](evennia.scripts.scripts#CheckSessions)**_
-           - _**[DoNothing](evennia.scripts.scripts#DoNothing)**_
-           - _**[Store](evennia.scripts.scripts#Store)**_
-           - _**[ValidateChannelHandler](evennia.scripts.scripts#ValidateChannelHandler)**_
-           - _**[ValidateIdmapperCache](evennia.scripts.scripts#ValidateIdmapperCache)**_
-           - _**[ValidateScripts](evennia.scripts.scripts#ValidateScripts)**_
-   - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
-     - [TypeclassBase](evennia.typeclasses.models#TypeclassBase)
-   - [Deferred](twisted.internet.defer#Deferred)
+     - [LoopingCall](twisted.internet.task#loopingcall)
+       - _**[ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)**_
+   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
+     - [ScriptManager](evennia.scripts.manager#scriptmanager)
+   - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+     - [ScriptManager](evennia.scripts.manager#scriptmanager)
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ScriptDB](evennia.scripts.models#scriptdb)
+       - _**[ScriptBase](evennia.scripts.scripts#scriptbase)**_
+         - _**[DefaultScript](evennia.scripts.scripts#defaultscript)**_
+           - _**[CheckSessions](evennia.scripts.scripts#checksessions)**_
+           - _**[DoNothing](evennia.scripts.scripts#donothing)**_
+           - _**[Store](evennia.scripts.scripts#store)**_
+           - _**[ValidateChannelHandler](evennia.scripts.scripts#validatechannelhandler)**_
+           - _**[ValidateIdmapperCache](evennia.scripts.scripts#validateidmappercache)**_
+           - _**[ValidateScripts](evennia.scripts.scripts#validatescripts)**_
+   - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+     - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+   - [Deferred](twisted.internet.defer#deferred)
 
 This module contains the base Script class that all
 scripts are inheriting from.

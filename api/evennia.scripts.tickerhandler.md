@@ -5,15 +5,15 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[Ticker](evennia.scripts.tickerhandler#Ticker)**_
-     - _**[TickerHandler](evennia.scripts.tickerhandler#TickerHandler)**_
-     - _**[TickerPool](evennia.scripts.tickerhandler#TickerPool)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
-     - [ServerConfig](evennia.server.models#ServerConfig)
-   - [Exception](exceptions#Exception)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
-   - [LoopingCall](twisted.internet.task#LoopingCall)
-     - [ExtendedLoopingCall](evennia.scripts.scripts#ExtendedLoopingCall)
+     - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
+     - _**[TickerHandler](evennia.scripts.tickerhandler#tickerhandler)**_
+     - _**[TickerPool](evennia.scripts.tickerhandler#tickerpool)**_
+   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+     - [ServerConfig](evennia.server.models#serverconfig)
+   - [Exception](exceptions#exception)
+     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
+   - [LoopingCall](twisted.internet.task#loopingcall)
+     - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
 
 TickerHandler
 

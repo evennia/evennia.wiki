@@ -5,13 +5,13 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [Popen](subprocess#Popen)
-   - [_ActionsContainer](argparse#_ActionsContainer)
-     - [ArgumentParser](argparse#ArgumentParser)
-   - [_AttributeHolder](argparse#_AttributeHolder)
-     - [ArgumentParser](argparse#ArgumentParser)
-   - [Exception](exceptions#Exception)
-     - [CalledProcessError](subprocess#CalledProcessError)
+     - [Popen](subprocess#popen)
+   - [_ActionsContainer](argparse#_actionscontainer)
+     - [ArgumentParser](argparse#argumentparser)
+   - [_AttributeHolder](argparse#_attributeholder)
+     - [ArgumentParser](argparse#argumentparser)
+   - [Exception](exceptions#exception)
+     - [CalledProcessError](subprocess#calledprocesserror)
 
 EVENNIA SERVER LAUNCHER SCRIPT
 

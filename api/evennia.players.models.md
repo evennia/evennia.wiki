@@ -4,19 +4,19 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [AbstractBaseUser](django.contrib.auth.models#AbstractBaseUser)
-     - [AbstractUser](django.contrib.auth.models#AbstractUser)
-       - _**[PlayerDB](evennia.players.models#PlayerDB)**_
-   - [PermissionsMixin](django.contrib.auth.models#PermissionsMixin)
-     - [AbstractUser](django.contrib.auth.models#AbstractUser)
-       - _**[PlayerDB](evennia.players.models#PlayerDB)**_
-   - [UserManager](django.contrib.auth.models#UserManager)
-     - [PlayerDBManager](evennia.players.manager#PlayerDBManager)
-   - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-     - [PlayerDBManager](evennia.players.manager#PlayerDBManager)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [TypedObject](evennia.typeclasses.models#TypedObject)
-       - _**[PlayerDB](evennia.players.models#PlayerDB)**_
+   - [AbstractBaseUser](django.contrib.auth.models#abstractbaseuser)
+     - [AbstractUser](django.contrib.auth.models#abstractuser)
+       - _**[PlayerDB](evennia.players.models#playerdb)**_
+   - [PermissionsMixin](django.contrib.auth.models#permissionsmixin)
+     - [AbstractUser](django.contrib.auth.models#abstractuser)
+       - _**[PlayerDB](evennia.players.models#playerdb)**_
+   - [UserManager](django.contrib.auth.models#usermanager)
+     - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+     - [PlayerDBManager](evennia.players.manager#playerdbmanager)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [TypedObject](evennia.typeclasses.models#typedobject)
+       - _**[PlayerDB](evennia.players.models#playerdb)**_
 
 Player
 

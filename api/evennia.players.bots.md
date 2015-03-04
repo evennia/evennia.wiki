@@ -5,19 +5,19 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [CmdSet](evennia.commands.cmdset#CmdSet)
-       - _**[BotCmdSet](evennia.players.bots#BotCmdSet)**_
-     - [Command](evennia.commands.command#Command)
-       - _**[CmdBotListen](evennia.players.bots#CmdBotListen)**_
-   - [PlayerDB](evennia.players.models#PlayerDB)
-     - [DefaultPlayer](evennia.players.players#DefaultPlayer)
-       - _**[Bot](evennia.players.bots#Bot)**_
-         - _**[IMC2Bot](evennia.players.bots#IMC2Bot)**_
-         - _**[IRCBot](evennia.players.bots#IRCBot)**_
-         - _**[RSSBot](evennia.players.bots#RSSBot)**_
-   - [ScriptBase](evennia.scripts.scripts#ScriptBase)
-     - [DefaultScript](evennia.scripts.scripts#DefaultScript)
-       - _**[BotStarter](evennia.players.bots#BotStarter)**_
+     - [CmdSet](evennia.commands.cmdset#cmdset)
+       - _**[BotCmdSet](evennia.players.bots#botcmdset)**_
+     - [Command](evennia.commands.command#command)
+       - _**[CmdBotListen](evennia.players.bots#cmdbotlisten)**_
+   - [PlayerDB](evennia.players.models#playerdb)
+     - [DefaultPlayer](evennia.players.players#defaultplayer)
+       - _**[Bot](evennia.players.bots#bot)**_
+         - _**[IMC2Bot](evennia.players.bots#imc2bot)**_
+         - _**[IRCBot](evennia.players.bots#ircbot)**_
+         - _**[RSSBot](evennia.players.bots#rssbot)**_
+   - [ScriptBase](evennia.scripts.scripts#scriptbase)
+     - [DefaultScript](evennia.scripts.scripts#defaultscript)
+       - _**[BotStarter](evennia.players.bots#botstarter)**_
 
 Bots are a special child typeclasses of
 Player that are  controlled by the server.

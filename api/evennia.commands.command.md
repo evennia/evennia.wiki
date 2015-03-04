@@ -5,11 +5,11 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[Command](evennia.commands.command#Command)**_
-     - [LockHandler](evennia.locks.lockhandler#LockHandler)
+     - _**[Command](evennia.commands.command#command)**_
+     - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
    - type (_builtin_)
-     - _**[CommandMeta](evennia.commands.command#CommandMeta)**_
+     - _**[CommandMeta](evennia.commands.command#commandmeta)**_
 
 The base Command class.
 

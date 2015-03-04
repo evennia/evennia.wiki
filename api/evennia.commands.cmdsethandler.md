@@ -5,12 +5,12 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [CmdSet](evennia.commands.cmdset#CmdSet)
-       - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_EmptyCmdSet)**_
-       - _**[_ErrorCmdSet](evennia.commands.cmdsethandler#_ErrorCmdSet)**_
-     - _**[CmdSetHandler](evennia.commands.cmdsethandler#CmdSetHandler)**_
-   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#WeakSharedMemoryModel)
-     - [ServerConfig](evennia.server.models#ServerConfig)
+     - [CmdSet](evennia.commands.cmdset#cmdset)
+       - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
+       - _**[_ErrorCmdSet](evennia.commands.cmdsethandler#_errorcmdset)**_
+     - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
+   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+     - [ServerConfig](evennia.server.models#serverconfig)
 
 CmdSethandler
 

@@ -5,19 +5,19 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[_ObjectWrapper](evennia.utils.picklefield#_ObjectWrapper)**_
+     - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
    - str (_builtin_)
-     - _**[PickledObject](evennia.utils.picklefield#PickledObject)**_
-   - [NewBase](django.db.models.fields.subclassing#NewBase)
-     - _**[PickledObjectField](evennia.utils.picklefield#PickledObjectField)**_
-   - [Field](django.forms.fields#Field)
-     - [CharField](django.forms.fields#CharField)
-       - _**[PickledFormField](evennia.utils.picklefield#PickledFormField)**_
-   - [Widget](django.forms.widgets#Widget)
-     - [Textarea](django.forms.widgets#Textarea)
-       - _**[PickledWidget](evennia.utils.picklefield#PickledWidget)**_
-   - [Exception](exceptions#Exception)
-     - [ValidationError](django.core.exceptions#ValidationError)
+     - _**[PickledObject](evennia.utils.picklefield#pickledobject)**_
+   - [NewBase](django.db.models.fields.subclassing#newbase)
+     - _**[PickledObjectField](evennia.utils.picklefield#pickledobjectfield)**_
+   - [Field](django.forms.fields#field)
+     - [CharField](django.forms.fields#charfield)
+       - _**[PickledFormField](evennia.utils.picklefield#pickledformfield)**_
+   - [Widget](django.forms.widgets#widget)
+     - [Textarea](django.forms.widgets#textarea)
+       - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
+   - [Exception](exceptions#exception)
+     - [ValidationError](django.core.exceptions#validationerror)
 
 Pickle field implementation for Django.
 

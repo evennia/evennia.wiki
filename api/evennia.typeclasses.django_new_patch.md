@@ -5,17 +5,17 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [Options](django.db.models.options#Options)
+     - [Options](django.db.models.options#options)
    - type (_builtin_)
-     - [ModelBase](django.db.models.base#ModelBase)
-   - [ForeignKey](django.db.models.fields.related#ForeignKey)
-     - [OneToOneField](django.db.models.fields.related#OneToOneField)
-   - [Exception](exceptions#Exception)
-     - [FieldError](django.core.exceptions#FieldError)
-     - [MultipleObjectsReturned](django.core.exceptions#MultipleObjectsReturned)
-     - [ObjectDoesNotExist](django.core.exceptions#ObjectDoesNotExist)
-   - [PendingDeprecationWarning](exceptions#PendingDeprecationWarning)
-     - [RemovedInDjango19Warning](django.utils.deprecation#RemovedInDjango19Warning)
+     - [ModelBase](django.db.models.base#modelbase)
+   - [ForeignKey](django.db.models.fields.related#foreignkey)
+     - [OneToOneField](django.db.models.fields.related#onetoonefield)
+   - [Exception](exceptions#exception)
+     - [FieldError](django.core.exceptions#fielderror)
+     - [MultipleObjectsReturned](django.core.exceptions#multipleobjectsreturned)
+     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
+   - [PendingDeprecationWarning](exceptions#pendingdeprecationwarning)
+     - [RemovedInDjango19Warning](django.utils.deprecation#removedindjango19warning)
 
 This is a patch of django.db.models.base.py:__new__, to allow for the
 proxy system to allow multiple inheritance when both parents are of

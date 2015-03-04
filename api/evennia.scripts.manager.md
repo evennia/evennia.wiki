@@ -4,14 +4,14 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Node](django.utils.tree#Node)
-     - [Q](django.db.models.query_utils#Q)
-   - [SharedMemoryManager](evennia.utils.idmapper.manager#SharedMemoryManager)
-     - [TypedObjectManager](evennia.typeclasses.managers#TypedObjectManager)
-       - _**[ScriptDBManager](evennia.scripts.manager#ScriptDBManager)**_
-         - _**[ScriptManager](evennia.scripts.manager#ScriptManager)**_
-       - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
-         - _**[ScriptManager](evennia.scripts.manager#ScriptManager)**_
+   - [Node](django.utils.tree#node)
+     - [Q](django.db.models.query_utils#q)
+   - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
+     - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+       - _**[ScriptDBManager](evennia.scripts.manager#scriptdbmanager)**_
+         - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
+       - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+         - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
 
 The custom manager for Scripts.
 

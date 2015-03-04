@@ -163,7 +163,7 @@ def clstree(module):
                 else:
                     # include but don't emphasize
                     link = "- [%s](%s#%s)"
-                link = link % (cls.__name__, mdfilename(cfilename), cname)
+                link = link % (cls.__name__, mdfilename(cfilename), cname.lower())
                 out.append(" " * indent + link)
             else:
                 out.append(" " * indent + "- %s (_builtin_)" % cname)

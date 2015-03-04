@@ -4,12 +4,12 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [UserDict](UserDict#UserDict)
-     - [WeakKeyDictionary](weakref#WeakKeyDictionary)
+   - [UserDict](UserDict#userdict)
+     - [WeakKeyDictionary](weakref#weakkeydictionary)
    - object (_builtin_)
-     - _**[CmdSet](evennia.commands.cmdset#CmdSet)**_
+     - _**[CmdSet](evennia.commands.cmdset#cmdset)**_
    - type (_builtin_)
-     - _**[_CmdSetMeta](evennia.commands.cmdset#_CmdSetMeta)**_
+     - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
 
 A cmdset holds a set of commands available to the object or to other
 objects near it. All the commands a player can give (look, @create etc)

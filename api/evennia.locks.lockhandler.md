@@ -5,9 +5,9 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - _**[LockHandler](evennia.locks.lockhandler#LockHandler)**_
-   - [Exception](exceptions#Exception)
-     - _**[LockException](evennia.locks.lockhandler#LockException)**_
+     - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
+   - [Exception](exceptions#exception)
+     - _**[LockException](evennia.locks.lockhandler#lockexception)**_
 
 Locks
 

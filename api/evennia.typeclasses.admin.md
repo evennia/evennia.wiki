@@ -4,17 +4,17 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [BaseModelAdmin](django.contrib.admin.options#BaseModelAdmin)
-     - [ModelAdmin](django.contrib.admin.options#ModelAdmin)
-       - _**[AttributeAdmin](evennia.typeclasses.admin#AttributeAdmin)**_
-       - _**[TagAdmin](evennia.typeclasses.admin#TagAdmin)**_
-   - [TabularInline](django.contrib.admin.options#TabularInline)
-     - _**[AttributeInline](evennia.typeclasses.admin#AttributeInline)**_
-     - _**[TagInline](evennia.typeclasses.admin#TagInline)**_
-   - [Model](django.db.models.base#Model)
-     - [Tag](evennia.typeclasses.tags#Tag)
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [Attribute](evennia.typeclasses.attributes#Attribute)
+   - [BaseModelAdmin](django.contrib.admin.options#basemodeladmin)
+     - [ModelAdmin](django.contrib.admin.options#modeladmin)
+       - _**[AttributeAdmin](evennia.typeclasses.admin#attributeadmin)**_
+       - _**[TagAdmin](evennia.typeclasses.admin#tagadmin)**_
+   - [TabularInline](django.contrib.admin.options#tabularinline)
+     - _**[AttributeInline](evennia.typeclasses.admin#attributeinline)**_
+     - _**[TagInline](evennia.typeclasses.admin#taginline)**_
+   - [Model](django.db.models.base#model)
+     - [Tag](evennia.typeclasses.tags#tag)
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [Attribute](evennia.typeclasses.attributes#attribute)
 
 
 

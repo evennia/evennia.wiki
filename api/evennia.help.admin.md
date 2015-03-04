@@ -4,12 +4,12 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#ModelAdmin)
-     - _**[HelpEntryAdmin](evennia.help.admin#HelpEntryAdmin)**_
-   - [ModelForm](django.forms.models#ModelForm)
-     - _**[HelpEntryForm](evennia.help.admin#HelpEntryForm)**_
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [HelpEntry](evennia.help.models#HelpEntry)
+   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+     - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
+   - [ModelForm](django.forms.models#modelform)
+     - _**[HelpEntryForm](evennia.help.admin#helpentryform)**_
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [HelpEntry](evennia.help.models#helpentry)
 
 This defines how to edit help entries in Admin.
 

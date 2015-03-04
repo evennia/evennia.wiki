@@ -5,18 +5,18 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [TempMsg](evennia.comms.models#TempMsg)
-   - [ChannelDBManager](evennia.comms.managers#ChannelDBManager)
-     - [ChannelManager](evennia.comms.managers#ChannelManager)
-   - [TypeclassManager](evennia.typeclasses.managers#TypeclassManager)
-     - [ChannelManager](evennia.comms.managers#ChannelManager)
-   - [TypedObject](evennia.typeclasses.models#TypedObject)
-     - [ChannelDB](evennia.comms.models#ChannelDB)
-       - _**[DefaultChannel](evennia.comms.comms#DefaultChannel)**_
-   - [SharedMemoryModel](evennia.utils.idmapper.models#SharedMemoryModel)
-     - [Msg](evennia.comms.models#Msg)
-   - [SharedMemoryModelBase](evennia.utils.idmapper.models#SharedMemoryModelBase)
-     - [TypeclassBase](evennia.typeclasses.models#TypeclassBase)
+     - [TempMsg](evennia.comms.models#tempmsg)
+   - [ChannelDBManager](evennia.comms.managers#channeldbmanager)
+     - [ChannelManager](evennia.comms.managers#channelmanager)
+   - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
+     - [ChannelManager](evennia.comms.managers#channelmanager)
+   - [TypedObject](evennia.typeclasses.models#typedobject)
+     - [ChannelDB](evennia.comms.models#channeldb)
+       - _**[DefaultChannel](evennia.comms.comms#defaultchannel)**_
+   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+     - [Msg](evennia.comms.models#msg)
+   - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
+     - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
 Default Typeclass for Comms.
 
