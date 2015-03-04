@@ -13,7 +13,7 @@ Source: [evennia/commands/default/__init__.py#L0](https://github.com/evennia/eve
 
 
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

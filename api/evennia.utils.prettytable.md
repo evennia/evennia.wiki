@@ -23,7 +23,7 @@ Source: [evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blo
   - HTMLParser
     - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

@@ -27,7 +27,7 @@ Source: [evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/mas
   - [DefaultScript](evennia.scripts.scripts#defaultscript)
     - _**[BotStarter](evennia.players.bots#botstarter)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

@@ -45,7 +45,7 @@ Source: [evennia/utils/create.py#L0](https://github.com/evennia/evennia/blob/mas
 - DatabaseError
   - IntegrityError
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

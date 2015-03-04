@@ -50,7 +50,7 @@ Source: [evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/b
   - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
   - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

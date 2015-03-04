@@ -34,7 +34,7 @@ Source: [evennia/utils/ansi.py#L0](https://github.com/evennia/evennia/blob/maste
 - unicode (_builtin_)
   - _**[ANSIString](evennia.utils.ansi#ansistring)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

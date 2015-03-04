@@ -53,7 +53,7 @@ Source: [evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/mas
   - [Msg](evennia.comms.models#msg)
   - [HelpEntry](evennia.help.models#helpentry)
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

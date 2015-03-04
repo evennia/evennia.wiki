@@ -20,7 +20,7 @@ Source: [evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob
 - type (_builtin_)
   - _**[CommandMeta](evennia.commands.command#commandmeta)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 
