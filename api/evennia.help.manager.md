@@ -1,4 +1,8 @@
 
+> Custom manager for HelpEntry objects.
+
+-------------------
+
 [evennia/help/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L0) | **[^up](evennia.help)**
 
 -------------------
@@ -14,7 +18,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> Custom manager for HelpEntry objects.
 
 
 

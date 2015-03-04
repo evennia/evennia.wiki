@@ -1,4 +1,10 @@
 
+> Default Typeclass for Comms.
+> 
+> See objects.objects for more information on Typeclassing.
+
+-------------------
+
 [evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0) | **[^up](evennia.comms)**
 
 -------------------
@@ -25,9 +31,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> Default Typeclass for Comms.
-> 
-> See objects.objects for more information on Typeclassing.
 
 
 

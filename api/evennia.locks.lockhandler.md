@@ -1,21 +1,4 @@
 
-[evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0) | **[^up](evennia.locks)**
-
--------------------
-
-
-
--------------------
-
-- object (_builtin_)
-  - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
-- Exception
-  - _**[LockException](evennia.locks.lockhandler#lockexception)**_
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > Locks
 > 
 > A lock defines access to a particular subsystem or property of
@@ -119,6 +102,26 @@ _(**bold** classes are found in this module)_
 > taking into account settings.PERMISSION_HIERARCHY. Also, the
 > restricted @perm command sets them, but otherwise they are identical
 > to any other identifier you can use.
+
+-------------------
+
+[evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0) | **[^up](evennia.locks)**
+
+-------------------
+
+
+
+-------------------
+
+- object (_builtin_)
+  - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
+- Exception
+  - _**[LockException](evennia.locks.lockhandler#lockexception)**_
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 
 

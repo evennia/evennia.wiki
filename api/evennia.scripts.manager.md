@@ -1,4 +1,8 @@
 
+> The custom manager for Scripts.
+
+-------------------
+
 [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0) | **[^up](evennia.scripts)**
 
 -------------------
@@ -20,7 +24,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> The custom manager for Scripts.
 
 
 

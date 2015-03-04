@@ -1,4 +1,25 @@
 
+> Models for the comsystem. The Commsystem is intended to be
+> used by Players (thematic IC communication is probably
+> best handled by custom commands instead).
+> 
+> The comm system could take the form of channels, but can also
+> be adopted for storing tells or in-game mail.
+> 
+> The comsystem's main component is the Message (Msg), which
+> carries the actual information between two parties.
+> Msgs are stored in the database and usually not
+> deleted.
+> A Msg always have one sender (a user), but can have
+> any number targets, both users and channels.
+> 
+> Channels are central objects that act as targets for
+> Msgs. Players can connect to channels by use of a
+> ChannelConnect object (this object is necessary to easily
+> be able to delete connections on the fly).
+
+-------------------
+
 [evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) | **[^up](evennia.comms)**
 
 -------------------
@@ -23,24 +44,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> Models for the comsystem. The Commsystem is intended to be
-> used by Players (thematic IC communication is probably
-> best handled by custom commands instead).
-> 
-> The comm system could take the form of channels, but can also
-> be adopted for storing tells or in-game mail.
-> 
-> The comsystem's main component is the Message (Msg), which
-> carries the actual information between two parties.
-> Msgs are stored in the database and usually not
-> deleted.
-> A Msg always have one sender (a user), but can have
-> any number targets, both users and channels.
-> 
-> Channels are central objects that act as targets for
-> Msgs. Players can connect to channels by use of a
-> ChannelConnect object (this object is necessary to easily
-> be able to delete connections on the fly).
 
 
 

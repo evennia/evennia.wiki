@@ -1,24 +1,4 @@
 
-[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
-
--------------------
-
-
-
--------------------
-
-- [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
-  - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
-- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
-  - [TypedObject](evennia.typeclasses.models#typedobject)
-    - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
-- Exception
-  - ObjectDoesNotExist
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > Scripts are entities that perform some sort of action, either only
 > once or repeatedly. They can be directly linked to a particular
 > Evennia Object or be stand-alonw (in the latter case it is considered
@@ -42,6 +22,29 @@ _(**bold** classes are found in this module)_
 > - merge a new cmdset with the default one for changing which
 >   commands are available at a particular time
 > - give the player/object a time-limited bonus/effect
+
+-------------------
+
+[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
+
+-------------------
+
+
+
+-------------------
+
+- [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
+  - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
+- [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
+  - [TypedObject](evennia.typeclasses.models#typedobject)
+    - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
+- Exception
+  - ObjectDoesNotExist
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 
 

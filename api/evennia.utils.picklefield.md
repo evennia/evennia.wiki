@@ -1,4 +1,10 @@
 
+> Pickle field implementation for Django.
+> 
+> Modified for Evennia by Griatch.
+
+-------------------
+
 [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0) | **[^up](evennia.utils)**
 
 -------------------
@@ -28,9 +34,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> Pickle field implementation for Django.
-> 
-> Modified for Evennia by Griatch.
 
 ### dbsafe_decode
 

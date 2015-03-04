@@ -1,27 +1,4 @@
 
-[evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0) | **[^up](evennia.server)**
-
--------------------
-
-- [oob_echo](evennia.server.oob_cmds#oob_echo)
-- [oob_error](evennia.server.oob_cmds#oob_error)
-- [oob_list](evennia.server.oob_cmds#oob_list)
-- [oob_repeat](evennia.server.oob_cmds#oob_repeat)
-- [oob_report](evennia.server.oob_cmds#oob_report)
-- [oob_return_attribute_report](evennia.server.oob_cmds#oob_return_attribute_report)
-- [oob_return_field_report](evennia.server.oob_cmds#oob_return_field_report)
-- [oob_send](evennia.server.oob_cmds#oob_send)
-- [oob_unrepeat](evennia.server.oob_cmds#oob_unrepeat)
-- [oob_unreport](evennia.server.oob_cmds#oob_unreport)
-
--------------------
-
-
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > Out-of-band default plugin commands available for OOB handler.
 > 
 > This module implements commands as defined by the MSDP standard
@@ -76,6 +53,32 @@ _(**bold** classes are found in this module)_
 > protocol), but tells the Evennia OOB Protocol that you want to send a
 > "bare" array or table to the client, without prepending any command
 > name.
+
+-------------------
+
+[evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L0) | **[^up](evennia.server)**
+
+-------------------
+
+- [oob_echo](evennia.server.oob_cmds#oob_echo)
+- [oob_error](evennia.server.oob_cmds#oob_error)
+- [oob_list](evennia.server.oob_cmds#oob_list)
+- [oob_repeat](evennia.server.oob_cmds#oob_repeat)
+- [oob_report](evennia.server.oob_cmds#oob_report)
+- [oob_return_attribute_report](evennia.server.oob_cmds#oob_return_attribute_report)
+- [oob_return_field_report](evennia.server.oob_cmds#oob_return_field_report)
+- [oob_send](evennia.server.oob_cmds#oob_send)
+- [oob_unrepeat](evennia.server.oob_cmds#oob_unrepeat)
+- [oob_unreport](evennia.server.oob_cmds#oob_unreport)
+
+-------------------
+
+
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 ### oob_echo
 

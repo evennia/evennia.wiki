@@ -1,4 +1,11 @@
 
+> General helper functions that don't fit neatly under any given category.
+> 
+> They provide some useful string and conversion methods that might
+> be of use when designing your own game.
+
+-------------------
+
 [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L0) | **[^up](evennia.utils)**
 
 -------------------
@@ -59,10 +66,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> General helper functions that don't fit neatly under any given category.
-> 
-> They provide some useful string and conversion methods that might
-> be of use when designing your own game.
 
 ### all_from_module
 

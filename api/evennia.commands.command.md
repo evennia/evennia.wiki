@@ -1,4 +1,10 @@
 
+> The base Command class.
+> 
+> All commands in Evennia inherit from the 'Command' class in this module.
+
+-------------------
+
 [evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) | **[^up](evennia.commands)**
 
 -------------------
@@ -18,9 +24,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> The base Command class.
-> 
-> All commands in Evennia inherit from the 'Command' class in this module.
 
 
 

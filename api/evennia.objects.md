@@ -1,3 +1,7 @@
+
+> This sub-package defines the basic in-game "Object". All in-game
+> objects inherit from classes in this package.
+
 -----------------
 
 [evennia/objects/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/__init__.py#L0) | **[^up](evennia)**
@@ -8,9 +12,4 @@
 - [evennia.objects.manager](evennia.objects.manager)
 - [evennia.objects.models](evennia.objects.models)
 - [evennia.objects.objects](evennia.objects.objects)
-
--------------------
-
-> This sub-package defines the basic in-game "Object". All in-game
-> objects inherit from classes in this package.
 

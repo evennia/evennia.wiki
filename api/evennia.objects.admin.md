@@ -1,4 +1,8 @@
 
+> 
+
+-------------------
+
 [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) | **[^up](evennia.objects)**
 
 -------------------
@@ -24,7 +28,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> 
 
 
 

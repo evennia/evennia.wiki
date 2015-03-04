@@ -1,28 +1,4 @@
 
-[evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0) | **[^up](evennia.utils)**
-
--------------------
-
-- [fill](evennia.utils.evtable#fill)
-- [make_iter](evennia.utils.evtable#make_iter)
-- [wrap](evennia.utils.evtable#wrap)
-
--------------------
-
-- basestring (_builtin_)
-  - unicode (_builtin_)
-    - [ANSIString](evennia.utils.ansi#ansistring)
-- object (_builtin_)
-  - _**[EvCell](evennia.utils.evtable#evcell)**_
-  - _**[EvColumn](evennia.utils.evtable#evcolumn)**_
-  - _**[EvTable](evennia.utils.evtable#evtable)**_
-- TextWrapper
-  - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > EvTable
 > 
 > This is an advanced ASCII table creator. It was inspired
@@ -121,6 +97,33 @@ _(**bold** classes are found in this module)_
 > sequences will be put at the end of each wrapped line. This means that
 > the colour of a wrapped cell will not "bleed", but it also means that
 > eventual colour outside
+
+-------------------
+
+[evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
+- [fill](evennia.utils.evtable#fill)
+- [make_iter](evennia.utils.evtable#make_iter)
+- [wrap](evennia.utils.evtable#wrap)
+
+-------------------
+
+- basestring (_builtin_)
+  - unicode (_builtin_)
+    - [ANSIString](evennia.utils.ansi#ansistring)
+- object (_builtin_)
+  - _**[EvCell](evennia.utils.evtable#evcell)**_
+  - _**[EvColumn](evennia.utils.evtable#evcolumn)**_
+  - _**[EvTable](evennia.utils.evtable#evtable)**_
+- TextWrapper
+  - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 ### fill
 

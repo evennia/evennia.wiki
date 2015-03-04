@@ -1,4 +1,12 @@
 
+> The gametime module handles the global passage of time in the mud.
+> 
+> It also supplies some useful methods to convert between
+> in-mud time and real-world time as well allows to get the
+> total runtime of the server and the current uptime.
+
+-------------------
+
 [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) | **[^up](evennia.utils)**
 
 -------------------
@@ -21,11 +29,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> The gametime module handles the global passage of time in the mud.
-> 
-> It also supplies some useful methods to convert between
-> in-mud time and real-world time as well allows to get the
-> total runtime of the server and the current uptime.
 
 ### gametime
 

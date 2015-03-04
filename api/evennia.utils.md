@@ -1,3 +1,8 @@
+
+> This sub-package holds the miscelaneous utilities used by other
+> modules in Evennia. It also holds the idmapper in-memory caching
+> functionality.
+
 -----------------
 
 [evennia/utils/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/__init__.py#L0) | **[^up](evennia)**
@@ -18,10 +23,4 @@
 - [evennia.utils.search](evennia.utils.search)
 - [evennia.utils.spawner](evennia.utils.spawner)
 - [evennia.utils.utils](evennia.utils.utils)
-
--------------------
-
-> This sub-package holds the miscelaneous utilities used by other
-> modules in Evennia. It also holds the idmapper in-memory caching
-> functionality.
 

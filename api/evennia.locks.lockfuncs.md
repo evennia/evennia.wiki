@@ -1,47 +1,4 @@
 
-[evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0) | **[^up](evennia.locks)**
-
--------------------
-
-- [all](evennia.locks.lockfuncs#all)
-- [attr](evennia.locks.lockfuncs#attr)
-- [attr_eq](evennia.locks.lockfuncs#attr_eq)
-- [attr_ge](evennia.locks.lockfuncs#attr_ge)
-- [attr_gt](evennia.locks.lockfuncs#attr_gt)
-- [attr_le](evennia.locks.lockfuncs#attr_le)
-- [attr_lt](evennia.locks.lockfuncs#attr_lt)
-- [attr_ne](evennia.locks.lockfuncs#attr_ne)
-- [dbref](evennia.locks.lockfuncs#dbref)
-- [false](evennia.locks.lockfuncs#false)
-- [has_player](evennia.locks.lockfuncs#has_player)
-- [holds](evennia.locks.lockfuncs#holds)
-- [id](evennia.locks.lockfuncs#id)
-- [inside](evennia.locks.lockfuncs#inside)
-- [locattr](evennia.locks.lockfuncs#locattr)
-- [none](evennia.locks.lockfuncs#none)
-- [objattr](evennia.locks.lockfuncs#objattr)
-- [objlocattr](evennia.locks.lockfuncs#objlocattr)
-- [objtag](evennia.locks.lockfuncs#objtag)
-- [pdbref](evennia.locks.lockfuncs#pdbref)
-- [perm](evennia.locks.lockfuncs#perm)
-- [perm_above](evennia.locks.lockfuncs#perm_above)
-- [pid](evennia.locks.lockfuncs#pid)
-- [pperm](evennia.locks.lockfuncs#pperm)
-- [pperm_above](evennia.locks.lockfuncs#pperm_above)
-- [self](evennia.locks.lockfuncs#self)
-- [serversetting](evennia.locks.lockfuncs#serversetting)
-- [superuser](evennia.locks.lockfuncs#superuser)
-- [tag](evennia.locks.lockfuncs#tag)
-- [true](evennia.locks.lockfuncs#true)
-
--------------------
-
-
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > This module provides a set of permission lock functions for use
 > with Evennia's permissions system.
 > 
@@ -122,6 +79,52 @@ _(**bold** classes are found in this module)_
 >   set LIGHT and the viewer must pass the
 >   VisibleLock.
 >   Evennia: Room typeclass with Dark/light script
+
+-------------------
+
+[evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0) | **[^up](evennia.locks)**
+
+-------------------
+
+- [all](evennia.locks.lockfuncs#all)
+- [attr](evennia.locks.lockfuncs#attr)
+- [attr_eq](evennia.locks.lockfuncs#attr_eq)
+- [attr_ge](evennia.locks.lockfuncs#attr_ge)
+- [attr_gt](evennia.locks.lockfuncs#attr_gt)
+- [attr_le](evennia.locks.lockfuncs#attr_le)
+- [attr_lt](evennia.locks.lockfuncs#attr_lt)
+- [attr_ne](evennia.locks.lockfuncs#attr_ne)
+- [dbref](evennia.locks.lockfuncs#dbref)
+- [false](evennia.locks.lockfuncs#false)
+- [has_player](evennia.locks.lockfuncs#has_player)
+- [holds](evennia.locks.lockfuncs#holds)
+- [id](evennia.locks.lockfuncs#id)
+- [inside](evennia.locks.lockfuncs#inside)
+- [locattr](evennia.locks.lockfuncs#locattr)
+- [none](evennia.locks.lockfuncs#none)
+- [objattr](evennia.locks.lockfuncs#objattr)
+- [objlocattr](evennia.locks.lockfuncs#objlocattr)
+- [objtag](evennia.locks.lockfuncs#objtag)
+- [pdbref](evennia.locks.lockfuncs#pdbref)
+- [perm](evennia.locks.lockfuncs#perm)
+- [perm_above](evennia.locks.lockfuncs#perm_above)
+- [pid](evennia.locks.lockfuncs#pid)
+- [pperm](evennia.locks.lockfuncs#pperm)
+- [pperm_above](evennia.locks.lockfuncs#pperm_above)
+- [self](evennia.locks.lockfuncs#self)
+- [serversetting](evennia.locks.lockfuncs#serversetting)
+- [superuser](evennia.locks.lockfuncs#superuser)
+- [tag](evennia.locks.lockfuncs#tag)
+- [true](evennia.locks.lockfuncs#true)
+
+-------------------
+
+
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 ### all
 

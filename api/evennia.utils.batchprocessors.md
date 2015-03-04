@@ -1,22 +1,4 @@
 
-[evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0) | **[^up](evennia.utils)**
-
--------------------
-
-- [read_batchfile](evennia.utils.batchprocessors#read_batchfile)
-- [tb_filename](evennia.utils.batchprocessors#tb_filename)
-- [tb_iter](evennia.utils.batchprocessors#tb_iter)
-
--------------------
-
-- object (_builtin_)
-  - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
-  - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > This file contains the core methods for the Batch-command- and
 > Batch-code-processors respectively. In short, these are two different
 > ways to build a game world using a normal text-editor without having
@@ -181,6 +163,27 @@ _(**bold** classes are found in this module)_
 > #CODE
 > 
 > script = create.create_script()
+
+-------------------
+
+[evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
+- [read_batchfile](evennia.utils.batchprocessors#read_batchfile)
+- [tb_filename](evennia.utils.batchprocessors#tb_filename)
+- [tb_iter](evennia.utils.batchprocessors#tb_iter)
+
+-------------------
+
+- object (_builtin_)
+  - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
+  - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 ### read_batchfile
 

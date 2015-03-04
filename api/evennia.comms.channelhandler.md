@@ -1,23 +1,4 @@
 
-[evennia/comms/channelhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L0) | **[^up](evennia.comms)**
-
--------------------
-
-
-
--------------------
-
-- object (_builtin_)
-  - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
-- [Command](evennia.commands.command#command)
-  - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
-- [TypedObject](evennia.typeclasses.models#typedobject)
-  - [ChannelDB](evennia.comms.models#channeldb)
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > The channel handler handles the stored set of channels
 > and how they are represented against the cmdhandler.
 > 
@@ -40,6 +21,28 @@ _(**bold** classes are found in this module)_
 > To delete a channel cleanly, delete the channel object, then call
 > update() on the channelhandler. Or use Channel.objects.delete() which
 > does this for you.
+
+-------------------
+
+[evennia/comms/channelhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L0) | **[^up](evennia.comms)**
+
+-------------------
+
+
+
+-------------------
+
+- object (_builtin_)
+  - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
+- [Command](evennia.commands.command#command)
+  - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ChannelDB](evennia.comms.models#channeldb)
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 
 

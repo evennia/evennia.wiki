@@ -1,24 +1,4 @@
 
-[evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) | **[^up](evennia.commands)**
-
--------------------
-
-- [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
-
--------------------
-
-- object (_builtin_)
-  - [CmdSet](evennia.commands.cmdset#cmdset)
-    - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
-    - _**[_ErrorCmdSet](evennia.commands.cmdsethandler#_errorcmdset)**_
-  - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
-- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-  - [ServerConfig](evennia.server.models#serverconfig)
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > CmdSethandler
 > 
 > The Cmdsethandler tracks an object's 'Current CmdSet', which is the
@@ -82,6 +62,29 @@ _(**bold** classes are found in this module)_
 > can then implement separate sets for different situations. For
 > example, you can have a 'On a boat' set, onto which you then tack on
 > the 'Fishing' set. Fishing from a boat? No problem!
+
+-------------------
+
+[evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) | **[^up](evennia.commands)**
+
+-------------------
+
+- [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
+
+-------------------
+
+- object (_builtin_)
+  - [CmdSet](evennia.commands.cmdset#cmdset)
+    - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
+    - _**[_ErrorCmdSet](evennia.commands.cmdsethandler#_errorcmdset)**_
+  - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 ### import_cmdset
 

@@ -1,4 +1,20 @@
 
+> A cmdset holds a set of commands available to the object or to other
+> objects near it. All the commands a player can give (look, @create etc)
+> are stored as the default cmdset on the player object and managed using the
+> CmdHandler object (see cmdhandler.py).
+> 
+> The power of having command sets in CmdSets like this is that CmdSets
+> can be merged together according to individual rules to create a new
+> on-the-fly CmdSet that is some combination of the
+> previous ones. Their function are borrowed to a large parts from mathematical
+> Set theory, it should not be much of a problem to understand.
+> 
+> See CmdHandler for practical examples on how to apply cmdsets
+> together to create interesting in-game effects.
+
+-------------------
+
 [evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0) | **[^up](evennia.commands)**
 
 -------------------
@@ -18,19 +34,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> A cmdset holds a set of commands available to the object or to other
-> objects near it. All the commands a player can give (look, @create etc)
-> are stored as the default cmdset on the player object and managed using the
-> CmdHandler object (see cmdhandler.py).
-> 
-> The power of having command sets in CmdSets like this is that CmdSets
-> can be merged together according to individual rules to create a new
-> on-the-fly CmdSet that is some combination of the
-> previous ones. Their function are borrowed to a large parts from mathematical
-> Set theory, it should not be much of a problem to understand.
-> 
-> See CmdHandler for practical examples on how to apply cmdsets
-> together to create interesting in-game effects.
 
 
 

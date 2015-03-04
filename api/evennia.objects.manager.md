@@ -1,4 +1,8 @@
 
+> Custom manager for Objects.
+
+-------------------
+
 [evennia/objects/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L0) | **[^up](evennia.objects)**
 
 -------------------
@@ -22,7 +26,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> Custom manager for Objects.
 
 
 

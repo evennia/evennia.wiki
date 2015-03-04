@@ -1,4 +1,10 @@
 
+> This implements the common managers that are used by the
+> abstract models in dbobjects.py (and which are thus shared by
+> all Attributes and TypedObjects).
+
+-------------------
+
 [evennia/typeclasses/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L0) | **[^up](evennia.typeclasses)**
 
 -------------------
@@ -18,9 +24,6 @@ _(**bold** classes are found in this module)_
 
 -------------------
 
-> This implements the common managers that are used by the
-> abstract models in dbobjects.py (and which are thus shared by
-> all Attributes and TypedObjects).
 
 ### returns_typeclass
 

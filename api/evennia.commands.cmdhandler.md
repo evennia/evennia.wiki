@@ -1,24 +1,4 @@
 
-[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
-
--------------------
-
-- [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
-- [get_and_merge_cmdsets](evennia.commands.cmdhandler#get_and_merge_cmdsets)
-
--------------------
-
-- UserDict
-  - WeakValueDictionary
-- Exception
-  - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
-  - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
-  - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
-
-_(**bold** classes are found in this module)_
-
--------------------
-
 > Command handler
 > 
 > This module contains the infrastructure for accepting commands on the
@@ -51,6 +31,29 @@ _(**bold** classes are found in this module)_
 >   will be available to the command coder at run-time.
 > 12) We have a unique cmdobject, primed for use. Call all hooks:
 >   at_pre_cmd(), cmdobj.parse(), cmdobj.func() and finally at_post_cmd().
+
+-------------------
+
+[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
+
+-------------------
+
+- [cmdhandler](evennia.commands.cmdhandler#cmdhandler)
+- [get_and_merge_cmdsets](evennia.commands.cmdhandler#get_and_merge_cmdsets)
+
+-------------------
+
+- UserDict
+  - WeakValueDictionary
+- Exception
+  - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
+  - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
+  - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
+
+_(**bold** classes are found in this module)_
+
+-------------------
+
 
 ### cmdhandler
 
