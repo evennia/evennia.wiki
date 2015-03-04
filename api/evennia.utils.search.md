@@ -21,7 +21,7 @@
 
 -------------------
 
-*>This is a convenient container gathering all the main> 
+>This is a convenient container gathering all the main> 
 search methods for the various database tables.> 
 > 
 It is intended to be used e.g. as> 
@@ -41,7 +41,7 @@ Example: To reach the search method 'get_object_with_player'>
   in evennia/objects/managers.py:> 
 > 
 > from evennia.objects.models import ObjectDB> 
-> match = Object.objects.get_object_with_player(...)*
+> match = Object.objects.get_object_with_player(...)
 
 
 

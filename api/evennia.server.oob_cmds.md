@@ -9,7 +9,7 @@
 
 -------------------
 
-*>Out-of-band default plugin commands available for OOB handler.> 
+>Out-of-band default plugin commands available for OOB handler.> 
 > 
 This module implements commands as defined by the MSDP standard> 
 (http://tintin.sourceforge.net/msdp/), but is independent of the> 
@@ -62,7 +62,7 @@ MSDP_ARRAY and MSDP_TABLE commands. These are never sent across the>
 wire to the client (so this is fully compliant with the MSDP> 
 protocol), but tells the Evennia OOB Protocol that you want to send a> 
 "bare" array or table to the client, without prepending any command> 
-name.*
+name.
 
 
 

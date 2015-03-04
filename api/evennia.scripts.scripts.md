@@ -28,10 +28,10 @@
 
 -------------------
 
-*>This module contains the base Script class that all> 
+>This module contains the base Script class that all> 
 scripts are inheriting from.> 
 > 
-It also defines a few common scripts.*
+It also defines a few common scripts.
 
 
 -------------------

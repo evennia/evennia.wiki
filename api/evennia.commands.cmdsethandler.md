@@ -15,7 +15,7 @@
 
 -------------------
 
-*>CmdSethandler> 
+>CmdSethandler> 
 > 
 The Cmdsethandler tracks an object's 'Current CmdSet', which is the> 
 current merged sum of all CmdSets added to it.> 
@@ -77,7 +77,7 @@ so that we are back at defaults (and can throw rocks again).>
 Since any number of CommandSets can be piled on top of each other, you> 
 can then implement separate sets for different situations. For> 
 example, you can have a 'On a boat' set, onto which you then tack on> 
-the 'Fishing' set. Fishing from a boat? No problem!*
+the 'Fishing' set. Fishing from a boat? No problem!
 
 
 -------------------

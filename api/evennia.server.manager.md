@@ -10,7 +10,7 @@
 
 -------------------
 
-*>Custom manager for ServerConfig objects.*
+>Custom manager for ServerConfig objects.
 
 
 -------------------

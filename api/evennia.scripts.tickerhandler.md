@@ -18,7 +18,7 @@
 
 -------------------
 
-*>TickerHandler> 
+>TickerHandler> 
 > 
 This implements an efficient Ticker which uses a subscription> 
 model to 'tick' subscribed objects at regular intervals.> 
@@ -64,7 +64,7 @@ class MyTickerHandler(TickerHandler):>
 > 
 If one wants to duplicate TICKER_HANDLER's auto-saving feature in> 
 a  custom handler one can make a custom AT_STARTSTOP_MODULE entry to> 
-call the handler's save() and restore() methods when the server reboots.*
+call the handler's save() and restore() methods when the server reboots.
 
 
 -------------------

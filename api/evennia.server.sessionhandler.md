@@ -11,7 +11,7 @@
 
 -------------------
 
-*>This module defines handlers for storing sessions when handles> 
+>This module defines handlers for storing sessions when handles> 
 sessions of users connecting to the server.> 
 > 
 There are two similar but separate stores of sessions:> 
@@ -20,7 +20,7 @@ There are two similar but separate stores of sessions:>
   how they are connected to the world.> 
   PortalSessionHandler - this stores sessions created by> 
   twisted protocols. These are dumb connectors that> 
-  handle network communication but holds no game info.*
+  handle network communication but holds no game info.
 
 
 -------------------

@@ -18,7 +18,7 @@
 
 -------------------
 
-*>This module defines the database models for all in-game objects, that> 
+>This module defines the database models for all in-game objects, that> 
 is, all objects that has an actual existence in-game.> 
 > 
 Each database object is 'decorated' with a 'typeclass', a normal> 
@@ -30,7 +30,7 @@ object layer.>
 > 
 Attributes are separate objects that store values persistently onto> 
 the database object. Like everything else, they can be accessed> 
-transparently through the decorating TypeClass.*
+transparently through the decorating TypeClass.
 
 
 -------------------

@@ -11,11 +11,11 @@
 
 -------------------
 
-*>The gametime module handles the global passage of time in the mud.> 
+>The gametime module handles the global passage of time in the mud.> 
 > 
 It also supplies some useful methods to convert between> 
 in-mud time and real-world time as well allows to get the> 
-total runtime of the server and the current uptime.*
+total runtime of the server and the current uptime.
 
 
 -------------------

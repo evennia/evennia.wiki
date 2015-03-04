@@ -14,13 +14,13 @@
 
 -------------------
 
-*>Tags are entities that are attached to objects like Attributes but> 
+>Tags are entities that are attached to objects like Attributes but> 
 which are unique to an individual object - any number of objects> 
 can have the same Tag attached to them.> 
 > 
 Tags are used for tagging, obviously, but the data structure> 
 is also used for storing Aliases and Permissions. This module> 
-contains the respective handlers.*
+contains the respective handlers.
 
 
 -------------------

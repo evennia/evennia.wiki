@@ -14,7 +14,7 @@
 
 -------------------
 
-*>This defines how to edit help entries in Admin.*
+>This defines how to edit help entries in Admin.
 
 
 -------------------

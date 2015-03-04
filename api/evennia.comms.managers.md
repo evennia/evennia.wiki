@@ -20,7 +20,7 @@
 
 -------------------
 
-*>These managers handles the*
+>These managers handles the
 
 
 -------------------

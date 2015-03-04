@@ -18,7 +18,7 @@
 
 -------------------
 
-*>Custom manager for Objects.*
+>Custom manager for Objects.
 
 
 -------------------

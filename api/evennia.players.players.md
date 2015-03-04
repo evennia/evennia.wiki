@@ -29,7 +29,7 @@
 
 -------------------
 
-*>Typeclass for Player objects> 
+>Typeclass for Player objects> 
 > 
 Note that this object is primarily intended to> 
 store OOC information, not game info! This> 
@@ -37,7 +37,7 @@ object represents the actual user (not their>
 character) and has NO actual precence in the> 
 game world (this is handled by the associated> 
 character object, so you should customize that> 
-instead for most things).*
+instead for most things).
 
 
 -------------------

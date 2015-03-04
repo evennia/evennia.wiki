@@ -17,7 +17,7 @@
 
 -------------------
 
-*>EvTable> 
+>EvTable> 
 > 
 This is an advanced ASCII table creator. It was inspired> 
 by prettytable but shares no code.> 
@@ -114,7 +114,7 @@ ANSI-coloured string types.>
 When a cell is auto-wrapped across multiple lines, ANSI-reset> 
 sequences will be put at the end of each wrapped line. This means that> 
 the colour of a wrapped cell will not "bleed", but it also means that> 
-eventual colour outside*
+eventual colour outside
 
 
 -------------------

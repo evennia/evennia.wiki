@@ -12,10 +12,10 @@
 
 -------------------
 
-*>The script handler makes sure to check through all stored scripts> 
+>The script handler makes sure to check through all stored scripts> 
 to make sure they are still relevant.> 
 An scripthandler is automatically added to all game objects. You> 
-access it through the property 'scripts' on the game object.*
+access it through the property 'scripts' on the game object.
 
 
 -------------------

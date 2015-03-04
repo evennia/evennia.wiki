@@ -10,7 +10,7 @@
 
 -------------------
 
-*>Custom manager for HelpEntry objects.*
+>Custom manager for HelpEntry objects.
 
 
 -------------------

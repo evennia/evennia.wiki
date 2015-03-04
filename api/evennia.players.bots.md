@@ -22,8 +22,8 @@
 
 -------------------
 
-*>Bots are a special child typeclasses of> 
-Player that are  controlled by the server.*
+>Bots are a special child typeclasses of> 
+Player that are  controlled by the server.
 
 
 -------------------

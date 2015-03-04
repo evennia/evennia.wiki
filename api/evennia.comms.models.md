@@ -19,7 +19,7 @@
 
 -------------------
 
-*>Models for the comsystem. The Commsystem is intended to be> 
+>Models for the comsystem. The Commsystem is intended to be> 
 used by Players (thematic IC communication is probably> 
 best handled by custom commands instead).> 
 > 
@@ -36,7 +36,7 @@ any number targets, both users and channels.>
 Channels are central objects that act as targets for> 
 Msgs. Players can connect to channels by use of a> 
 ChannelConnect object (this object is necessary to easily> 
-be able to delete connections on the fly).*
+be able to delete connections on the fly).
 
 
 -------------------

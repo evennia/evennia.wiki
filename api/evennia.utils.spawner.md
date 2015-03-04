@@ -10,7 +10,7 @@
 
 -------------------
 
-*>Spawner> 
+>Spawner> 
 > 
 The spawner takes input files containing object definitions in> 
 dictionary forms. These use a prototype architechture to define> 
@@ -76,7 +76,7 @@ GOBLIN_ARCHWIZARD = {>
 > 
 The goblin archwizard will have some different attacks, but will> 
 otherwise have the same spells as a goblin wizard who in turn shares> 
-many traits with a normal goblin.*
+many traits with a normal goblin.
 
 
 

@@ -11,7 +11,7 @@
 
 -------------------
 
-*>This file contains the core methods for the Batch-command- and> 
+>This file contains the core methods for the Batch-command- and> 
 Batch-code-processors respectively. In short, these are two different> 
 ways to build a game world using a normal text-editor without having> 
 to do so 'on the fly' in-game. They also serve as an automatic backup> 
@@ -174,7 +174,7 @@ caller.msg("The object was created!")>
 > 
 #CODE> 
 > 
-script = create.create_script()*
+script = create.create_script()
 
 
 -------------------

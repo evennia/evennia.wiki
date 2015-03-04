@@ -14,7 +14,7 @@
 
 -------------------
 
-*>A cmdset holds a set of commands available to the object or to other> 
+>A cmdset holds a set of commands available to the object or to other> 
 objects near it. All the commands a player can give (look, @create etc)> 
 are stored as the default cmdset on the player object and managed using the> 
 CmdHandler object (see cmdhandler.py).> 
@@ -26,7 +26,7 @@ previous ones. Their function are borrowed to a large parts from mathematical>
 Set theory, it should not be much of a problem to understand.> 
 > 
 See CmdHandler for practical examples on how to apply cmdsets> 
-together to create interesting in-game effects.*
+together to create interesting in-game effects.
 
 
 -------------------

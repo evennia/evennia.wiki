@@ -18,7 +18,7 @@
 
 -------------------
 
-*>The managers for the custom Player object and permissions.*
+>The managers for the custom Player object and permissions.
 
 
 -------------------

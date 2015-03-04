@@ -13,12 +13,12 @@
 
 -------------------
 
-*>Server Configuration flags> 
+>Server Configuration flags> 
 > 
 This holds persistent server configuration flags.> 
 > 
 Config values should usually be set through the> 
-manager's conf() method.*
+manager's conf() method.
 
 
 -------------------

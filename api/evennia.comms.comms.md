@@ -21,9 +21,9 @@
 
 -------------------
 
-*>Default Typeclass for Comms.> 
+>Default Typeclass for Comms.> 
 > 
-See objects.objects for more information on Typeclassing.*
+See objects.objects for more information on Typeclassing.
 
 
 -------------------
