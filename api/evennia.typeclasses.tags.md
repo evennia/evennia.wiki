@@ -24,7 +24,7 @@ Source: [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob
 - Model
   - _**[Tag](evennia.typeclasses.tags#tag)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

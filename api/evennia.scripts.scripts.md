@@ -35,7 +35,7 @@ Source: [evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/
   - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 - Deferred
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

@@ -22,7 +22,7 @@ Source: [evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/ma
   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
     - _**[ServerConfig](evennia.server.models#serverconfig)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

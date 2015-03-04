@@ -20,7 +20,7 @@ Source: [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

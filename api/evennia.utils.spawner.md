@@ -80,7 +80,7 @@ Source: [evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/ma
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

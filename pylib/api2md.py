@@ -447,27 +447,28 @@ def package2md(package, dirname, depth=1):
     tomdfile(string, mdfilename(pname), dirname)
 
     # write subpackage files
-    track = []
-    def _recursive(module, track):
-        for name, module in inspect.getmembers(package, inspect.ismodule):
-            print "module:", module
-            if not "evennia" in module.__name__:
+    def _recursive(inmodule, track, wtrack):
+        #print "in module:", inmodule
+        for name, module in inspect.getmembers(inmodule, inspect.ismodule):
+            if (not "evennia" in module.__name__ or not
+                    module.__name__.startswith(pname) or name in wtrack):
                 continue
-            submods = inspect.getmembers(package, inspect.ismodule)
-            print "submods1:", [t[0] for t in submods]
+            submods = inspect.getmembers(module, inspect.ismodule)
             submods = [(mname, mod) for mname, mod in submods
-                        if "evennia" in mod.__name__ and module.__name__.startswith(pname) and not mname in track]
-            print "submods2:", [m for m, mod in submods]
+                        if "evennia" in mod.__name__ and
+                           module.__name__.startswith(pname) and
+                           not mname in track]
             if submods:
                 for mname, mod in submods:
                     track.append(mname)
-                    _recursive(mod, track)
+                    _recursive(mod, track, wtrack)
             else:
+                wtrack.append(name)
                 filename = mdfilename(module)
                 #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
                 # write md module files
                 tomdfile(module2md(module), filename, dirname)
-    _recursive(package, [])
+    _recursive(package, [], [])
 
 
 def api2md():

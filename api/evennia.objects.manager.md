@@ -22,7 +22,7 @@ Source: [evennia/objects/manager.py#L0](https://github.com/evennia/evennia/blob/
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

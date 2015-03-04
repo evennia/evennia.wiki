@@ -30,7 +30,7 @@ Source: [evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/
 - PendingDeprecationWarning
   - RemovedInDjango19Warning
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

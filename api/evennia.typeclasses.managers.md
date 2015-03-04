@@ -20,7 +20,7 @@ Source: [evennia/typeclasses/managers.py#L0](https://github.com/evennia/evennia/
   - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
     - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

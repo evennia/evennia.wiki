@@ -21,7 +21,7 @@ Source: [evennia/scripts/admin.py#L0](https://github.com/evennia/evennia/blob/ma
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ScriptDB](evennia.scripts.models#scriptdb)
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

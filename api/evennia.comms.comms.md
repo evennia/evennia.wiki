@@ -27,7 +27,7 @@ Source: [evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/mast
 - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
   - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

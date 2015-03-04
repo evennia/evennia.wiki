@@ -40,7 +40,7 @@ Source: [evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/mas
     - [TypedObject](evennia.typeclasses.models#typedobject)
       - _**[ChannelDB](evennia.comms.models#channeldb)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

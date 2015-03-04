@@ -26,7 +26,7 @@ Source: [evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/m
 - Exception
   - _**[CommError](evennia.comms.managers#commerror)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

@@ -180,7 +180,7 @@ Source: [evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia
   - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
   - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 

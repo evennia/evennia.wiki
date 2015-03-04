@@ -30,7 +30,7 @@ Source: [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blo
 - Exception
   - ValidationError
 
-_(**bold** classes are found in this module)_
+_(classes found in this module are marked **bold**)_
 
 -------------------
 
