@@ -226,7 +226,10 @@ def getsourcepath(obj):
     if not "evennia" in path:
         # this can happen with e.g.
         # inlinefunc-wrapped functions
-        path = "%s.%s" % (obj.__module__, obj.__name__)
+        if hasattr(obj, "__module__"):
+            path = "%s.%s" % (obj.__module__, obj.__name__)
+        else:
+            path = obj.__name__
         path = path.replace(".", "/")
     pre, post = path.rsplit("evennia/", 1)
     try:
@@ -420,7 +423,7 @@ def module2md(module, depth=1):
                             classes="".join(classes))
     return string
 
-def package2md(package, dirname, depth=1):
+def package2md(package, dirname, depth=1, track=None):
     """
     Make a package page and link it to sub pages representing the
     modules in the package. Will create md pages for each submodule.
@@ -430,20 +433,29 @@ def package2md(package, dirname, depth=1):
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
     doc = doc2md(package)
     tree = modtree(package)
-    for name, mod in inspect.getmembers(package, inspect.ismodule):
-        if not "evennia" in mod.__name__:
-            continue
-        filename = mdfilename(mod)
-        #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
-        # write md module files
-        tomdfile(module2md(mod), filename, dirname)
-
     string = _PACKAGE.format(path=path,
                              up=parentlink(pname),
                              doc=doc,
                              tree=tree)
     # write package index page
     tomdfile(string, mdfilename(pname), dirname)
+
+    for name, module in inspect.getmembers(package, inspect.ismodule):
+        if not "evennia" in module.__name__:
+            continue
+        submods = inspect.getmembers(package, inspect.ismodule)
+        submods = [(mname, mod) for mname, mod in submods
+                    if "evennia" in mod.__name__ and name.startswith(pname) and not mname in track]
+        if submods:
+            for mname, mo in submods:
+                track.append(mname)
+                package2md(mo, dirname, depth, track)
+        else:
+            filename = mdfilename(module)
+            #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
+            # write md module files
+            tomdfile(module2md(module), filename, dirname)
+
 
 
 def api2md():
@@ -477,7 +489,7 @@ def api2md():
     tree = []
     for package in packages:
         print " <Package>: ", package
-        package2md(package, dirname, depth=2)
+        package2md(package, dirname, depth=2, track=[])
     # create the tree
     for package in packages:
         if not package.__name__ in ("evennia.web.webclient", "evennia.utils.idmapper"):
