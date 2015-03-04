@@ -12,7 +12,7 @@ You can of course still build completely online should you want to - this is cer
 - The batch files might come in useful should you ever decide to distribute all or part of your world to others.
 
 
-There are two batch processors, the Batch-*command* processor and the Batch-*code* processor. The first one is the simpler of the two. It has the advantage of you not needing to know any programming - you basically just list game commands in a text file. The code-processor on the other hand is much more powerful but also more complex - it lets you to use Evennia's API to code your world in full-fledged Python code. 
+There are two batch processors, the Batch-*command* processor and the Batch-*code* processor. The first one is the simpler of the two. It doesn't require from you any programming knowledge - you basically just list game commands in a text file. The code-processor on the other hand is much more powerful but also more complex - it lets you use Evennia's API to code your world in full-fledged Python code. 
 
 - The [Batch Command Processor](Batch-command processor)
 - The [Batch Code Processor](Batch-code processor)
@@ -21,7 +21,7 @@ If you plan to use international characters in your batchfiles you are wise to r
 
 ## A note on File Encodings
 
-As mentioned, both the processors take text files as input and then proceeds to process them. As long as you stick to the standard [ASCII](http://en.wikipedia.org/wiki/Ascii) character set (which means the normal English characters, basically) you should not have to worry much about this section.
+As mentioned, both the processors take text files as input and then proceed to process them. As long as you stick to the standard [ASCII](http://en.wikipedia.org/wiki/Ascii) character set (which means the normal English characters, basically) you should not have to worry much about this section.
 
 Many languages however use characters outside the simple `ASCII` table. Common examples are various apostrophes and umlauts but also completely different symbols like those of the greek or cyrillic alphabets.
 

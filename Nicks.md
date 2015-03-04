@@ -1,26 +1,40 @@
 [](Re-naming how to access and find other entities, without modifying them.)
 
-<wiki:toc max_depth="3" />
+*Nicks*, short for *Nicknames* is a system allowing an object (usually
+a [Player](Players)) to assign custom replacement names for other game
+entities. 
 
-*Nicks*, short for *Nicknames* is a system allowing an object (usually a [Player](Players)) to assign custom replacement names for other game entities. 
+Nicks are not to be confused with *Aliases*. Setting an Alias on a
+game entity actually changes an inherent attribute on that entity, and
+everyone in the game will be able to use that alias to address the
+entity thereafter. A *Nick* on the other hand, is an alternate name
+*you alone* can use to refer to that entity. The nicknamed entity is
+not changed in any way. The principle is very simple - Evennia simply
+scans your input looking for a defined nick and replaces it with the
+full, "real" name before passing it on. In the default system nicks
+are controlled with the simple `nick` command, but the system can be
+expanded for other uses too. 
 
-Nicks are not to be confused with *Aliases*. Setting an Alias on a game entity actually changes an inherent attribute on that entity, and everyone in the game will be able to use that alias to address the entity thereafter. A *Nick* on the other hand, is an alternate name *you alone* can use to refer to that entity. The nicknamed entity is not changed in any way. The principle is very simple - Evennia simply scans your input looking for a defined nick and replaces it with the full, "real" name before passing it on. In the default system nicks are controlled with the simple `nick` command, but the system can be expanded for other uses too. 
-
-Default Evennia use Nicks in three flavours that determine when Evennia actually tries to do the substitution.
+Default Evennia use Nicks in three flavours that determine when
+Evennia actually tries to do the substitution.
 
 - inputline - replacement is attempted whenever you write anything on the command line. This is the default.
 - objects - replacement is only attempted when referring an object
 - players - replacement is only attempted when referring a player
 
-Here's how to use it in the default command set (using the `nick` command):
+Here's how to use it in the default command set (using the `nick`
+command):
 
      nick ls = look
 
-This is a good one for unix/linux users who are accustomed to using the `ls` command in their daily life. It is equivalent to `nick/inputline ls = look`.
+This is a good one for unix/linux users who are accustomed to using
+the `ls` command in their daily life. It is equivalent to
+`nick/inputline ls = look`.
 
      nick/object mycar2 = The red sports car 
 
-With this example, substitutions will only be done specifically for commands expecting an object reference, such as
+With this example, substitutions will only be done specifically for
+commands expecting an object reference, such as
 
      look mycar2 
 
@@ -32,15 +46,22 @@ This is useful for commands searching for players explicitly:
 
      @find *tom 
 
-One can use nicks to speed up input. Below we add ourselves a quicker way to build red buttons. In the future just writing *rb* will be enough to execute that whole long string.  nick rb = @create button:examples.red_button.RedButton
+One can use nicks to speed up input. Below we add ourselves a quicker
+way to build red buttons. In the future just writing *rb* will be
+enough to execute that whole long string.  nick rb = @create
+button:examples.red_button.RedButton
 
-Nicks could also be used as the start for building a "recog" system suitable for an RP mud. 
+Nicks could also be used as the start for building a "recog" system
+suitable for an RP mud. 
 
      nick/player Arnold = The mysterious hooded man
 
 ## Coding with nicks
 
-Nicks are stored as the `Nick` database model and are referred from the normal Evennia [objec](Objects) through the `nicks` property - this is known as the *NickHandler*. The NickHandler offers effective error checking, searches and conversion.  
+Nicks are stored as the `Nick` database model and are referred from
+the normal Evennia [object](Objects) through the `nicks` property -
+this is known as the *NickHandler*. The NickHandler offers effective
+error checking, searches and conversion.
 
 ```python
     # A command/channel nick:
@@ -59,9 +80,13 @@ Nicks are stored as the `Nick` database model and are referred from the normal E
      full_name = obj.nicks.get("rose", nick_type="object")
     
     # delete a previous set nick
-      object.nicks.del("rose", nick_type="object")
+      object.nicks.remove("rose", nick_type="object")
 ```
 
-In a command definition you can reach the nick handler through `self.caller.nicks`. See the `nick` command in `game/gamesrc/commands/default/general.py` for more examples. 
+In a command definition you can reach the nick handler through
+`self.caller.nicks`. See the `nick` command in
+`evennia/commands/default/general.py` for more examples. 
 
-As a last note, The Evennia [channel](Communications) alias systems are using nicks with the `nick_type="channel"` in order to allow users to create their own custom aliases to channels. 
+As a last note, The Evennia [channel](Communications) alias systems
+are using nicks with the `nick_type="channel"` in order to allow users
+to create their own custom aliases to channels. 

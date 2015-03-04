@@ -1,40 +1,145 @@
 [](Summarizes the use of Sessions.)
 
-An Evennia *Session* represents one single connection a person establishes to the server. It is possible for a person to connect multiple times, for example using different clients in multiple windows. Each such connection is represented by a Session object. 
+An Evennia *Session* represents one single established connection
+to the server. Depending on the Evennia session, it is possible for a 
+person to connect multiple times, for example using different clients in multiple
+windows. Each such connection is represented by a session object. 
 
-A Session object has its own [cmdset](Command Sets), usually the "Unloggedin" cmdset. This is what is used to show the login screen and to handle commands to create a new account (or [Player](Players) in Evennia lingo) read initial help and to log into the game with an existing account. 
+A session object has its own [cmdset](command sets), usually the
+"unloggedin" cmdset. This is what is used to show the login screen and
+to handle commands to create a new account (or [Player](Players) in
+evennia lingo) read initial help and to log into the game with an
+existing account. 
 
-A Session object can either be "logged in" or not. Logged in means that the user has authenticated. When this happens the Session is associated with a Player object (which is what holds account-centric stuff). The Player can then in turn puppet any number of Objects/Characters. The number of Sessions possible to connect to a given Player at the same time and how it works is given by the `MULTISESSION_MODE` setting:
+A session object can either be "logged in" or not. Logged in means
+that the user has authenticated. When this happens the session is
+associated with a Player object (which is what holds account-centric
+stuff). The player can then in turn puppet any number of
+objects/characters. 
 
-* `MULTISESSION_MODE=0`: One Session per Player. When connecting with a new Session the old one is disconneted. This is the default mode and emulates many classic mud code bases.
-* `MULTISESSION_MODE=1`: Many Sessions per Player, input from each Session is treated identically. This means that you could use any number of different clients to input something and all would see the same result back.
-* `MULTISESSION_MODE=2`: Many Sessions per Player, one Character per Session. This is the multi-playing mode where each Session may, through one Player account, individually puppet its own Object/Character without affecting what happens in other Sessions. 
-* `MULTISESSION_MODE=3`: Many Sessions per Player *and* Character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the Player account but multiple sessions may also puppet a single Character at the same time. It is a multi-session version of `MULTISESSION_MODE=1`. This allows multiplaying of many Characters from any number of clients at once. 
+## Multisession mode
 
-## Returning data to the Session
+The number of sessions possible to connect to a given player at the
+same time and how it works is given by the `MULTISESSION_MODE`
+setting:
 
-When you use `msg()` to return data to a user, the object on which you call the `msg()` matters. Also the `MULTISESSION_MODE` matters, especially `MULTISESSION_MODE=2`. 
+* `MULTISESSION_MODE=0`: One session per player. When connecting with a new session the old one is disconneted. This is the default mode and emulates many classic mud code bases.
+* `MULTISESSION_MODE=1`: Many sessions per player, input from each session is treated identically. This means that you could use any number of different clients to input something and all would see the same result back.
+* `MULTISESSION_MODE=2`: Many sessions per player, one character per session. This is the multi-playing mode where each session may, through one player account, individually puppet its own object/character without affecting what happens in other sessions. 
+* `MULTIPLAYER_MODE=3`: Many sessions per player *and* character. This is the full multi-puppeting mode, where multiple sessions may not only connect to the player account but multiple sessions may also puppet a single character at the same time. Tt is a multi-session version of mode 1. This allows multiplaying of many characters from any number of clients at once. 
 
-For example, if you use `Player.msg("Hello")` there is no way for Evennia to know which Session it should send the greeting to. So it will send it to all Sessions. If you want a specific Session you need to supply its session id (`sessid`) to the `msg` call. 
+## Returning data to the session
 
-On the other hand, if you call the `msg()` message on a puppeted Object, like `Character.msg("Hello"), the Character already knows the sessid of the Session that controls it - it will cleverly auto-add this for you (you can specify a different sessid if you specifically want to send stuff to another Session). 
+When you use `msg()` to return data to a user, the object on which you
+call the `msg()` matters. The `MULTISESSION_MODE` also matters,
+especially if greater than 1. 
 
-Finally, there is a wrapper for `msg()` on all Command classes: `Command.msg()`. This will transparently detect which Session was triggering the Command (if any) and redirects to that Session (this is most often what you want). If you are having trouble redirecting to a given Session, `Command.msg()` is often the safest bet.
+For example, if you use `player.msg("hello")` there is no way for
+evennia to know which session it should send the greeting to. In this case it
+will send it to all sessions. If you want a specific session you need
+to supply its session id (`sessid`) to the `msg` call. 
+
+On the other hand, if you call the `msg()` message on a puppeted
+object, like `character.msg("hello")`, the character already knows the
+sessid of the session that controls it - it will cleverly auto-add
+this for you (you can specify a different sessid if you specifically
+want to send stuff to another session). 
+
+Finally, there is a wrapper for `msg()` on all command classes:
+`command.msg()`. This will transparently detect which session was
+triggering the command (if any) and redirects to that session (this is
+most often what you want). If you are having trouble redirecting to a
+given session, `command.msg()` is often the safest bet.
 
 You can get the `sessid` in many ways. 
-* A Session stores the sessid in a property `sessid`.
-* The Player's `sessions` property holds all Sessions connected to this Player.
-* Puppeted Objects (normally Characters) has the persistent `sessid` property of the Session puppeting them.
-* Commands store the `sessid` pointing back to the Session that triggered them (will be `None` if no Session is involved, like when a mob or Script triggers the command). 
+* A session stores the sessid in a property `sessid`.
+* The player's `sessions` property holds all sessions connected to
+    this player.
+* Puppeted objects (normally Characters) have the persistent `sessid`
+    property of the session puppeting them.
+* Commands store the `sessid` pointing back to the session that
+    triggered them (will be `None` if no session is involved, like
+    when a mob or script triggers the command). 
  
-## Customizing the Session object
+## Customizing the session object
 
-When would one want to customize the Session object? Consider the following example: A Character creation system. You might decide to keep this on the out-of-character level which would mean that you create the Character at the end of some sort of menu choice. The actual char-create cmdset would then normally be put on the Player. This works fine as long as you are not `MULTISESSION_MODE=2`. If you are, replacing the Player cmdset will affect all your connected Sessions. In this case you want to instead put the Char-create cmdset on the Session level - then all other Sessions will keep working normally despite you creating a new character in one of them.
+When would one want to customize the Session object? Consider for example a
+character creation system: You might decide to
+keep this on the out-of-character level. This would mean that you
+create the character at the end of some sort of menu choice. The
+actual char-create cmdset would then normally be put on the player.
+This works fine as long as you are `MULTISESSION_MODE` below 2. 
+For higher modes, replacing the Player cmdset will affect *all* your connected
+sessions, also those not involved in character  creation. In 
+this case you want to instead put the char-create cmdset
+on the Session level - then all other sessions will keep working
+normally despite you creating a new character in one of them.
 
-By default, the Session object gets the cmdset defined by `settings.CMDSET_UNLOGGEDIN` when the user first connects. Once the Session is authenticated it has *no* default sets. To add a "logged-in" cmdset to the Session, give the path to the cmdset class with `settings.CMDSET_SESSION`. This set will always be present as soon as the player logs in. 
+By default, the session object gets the `commands.default_cmdsets.UnloggedinCmdSet` 
+when the user first connects. Once the
+session is authenticated it has *no* default sets. To add a
+"logged-in" cmdset to the Session, give the path to the cmdset class
+with `settings.CMDSET_SESSION`. This set will then henceforth always be present as
+soon as the player logs in. 
 
-To customize further you can completely override the Session with your own subclass. Such objects are not normal Typeclassed entities and it is usually not something you would need to do. If you do you need to change `settings.SERVER_SESSION_CLASS` to point to your custom Session. If you overload the Session, make sure to take heed of the [original](https://github.com/evennia/evennia/blob/master/src/server/serversession.py) and make your changes carefully.
+To customize further you can completely override the Session with your
+own subclass. To replace the default Session class, change 
+`settings.SERVER_SESSION_CLASS` to point to your custom class. This is a 
+dangerous practice and errors can easily make your game unplayable.
+Make sure to take heed of the [original](https://github.com/evennia/evennia/blob/master/src/server/serversession.py) and make your changes carefully.
 
-## Server- and Portal Sessions
+## Portal and Server Sessions
 
-The "Sessions" we normally deal with are Server-level Sessions. In code they are of the class `ServerSession`. All ServerSession instances have a `PortalSession` to go with it. Whereas the ServerSession deals with game states, the PortalSession deal with details of the connection-protocol itself. The two are also acting as backups of critical data such as when the Server reboots. See [Portal and Server](Portal And Server) for more information.
+*Note: This is considered an advanced topic. You don't need to know this on a first read-through.*
+
+Evennia is split into two parts, the [Portal and the Server](Portal-And-Server). Each
+side tracks its own Sessions, syncing them to each other. 
+
+The "Session" we normally refer to is actually the `ServerSession`. Its
+counter-part on the Portal side is the `PortalSession`. Whereas the
+server sessions deal with game states, the portal session deals with
+details of the connection-protocol itself. The two are also acting as
+backups of critical data such as when the server reboots. 
+
+New Player connections are listened for and handled by the Portal
+using the [protocols](Session Protocols) it understands (such as
+telnet, ssh, webclient etc). When a new connection is established, a
+`PortalSession` is created on the Portal side. This session object
+looks different depending on which protocol is used to connect, but
+all still have a minimum set of attributes that are generic to all
+sessions. 
+
+These common properties are piped from the Portal, through the AMP
+connection, to the Server, which is now informed a new connection
+has been established.  On the Server side, a `ServerSession` object
+is created to represent this. There is only one type of `ServerSession`;
+It looks the same regardless of how the Player connects.
+
+From now on, there is a one-to-one match between the `ServerSession` on
+one side of the AMP connection and the `PortalSession` on the other.
+Data arriving to the Portal Session is sent on to its mirror Server
+session and vice versa.
+
+During certain situations, the portal- and server-side sessions are
+"synced" with each other:
+- The Player closes their client, killing the Portal Session. The
+    Portal syncs with the Server to make sure the corresponding Server
+    Session is also deleted.
+- The Player quits from inside the game, killing the Server Session.
+    The Server then syncs with the Portal to make sure to close the
+    Portal connection cleanly.
+- The Server is rebooted/reset/shutdown - The Server Sessions are
+    copied over ("saved") to the Portal side. When the Server comes
+    back up, this data is returned by the Portal so the two are again
+    in sync. This way a Player's login status and other
+    connection-critical things can survive a server reboot (assuming
+    the Portal is not stopped at the same time, obviously).
+
+## Sessionhandlers
+
+Both the Portal and Server each have a *sessionhandler* to manage the
+connections. These handlers contain all methods for relaying data
+across the AMP bridge. All types of Sessions hold a reference to their
+respective Sessionhandler (the property is called `sessionhandler`) so
+they can relay data. See [protocols](Session Protocols) for more info
+on building new protocols.

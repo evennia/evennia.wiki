@@ -215,30 +215,51 @@ Creating a publicly visible online clone might not be what you want for all part
 GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
 =======
 [](A tutorial on using version control for your own sanity and safety.)
-Version control software allows you to track the changes you make to your code, as well as being able to 
-easily backtrack these changes, share your development efforts and more. Even if you are not contributing to Evennia itself, and only wish to develop your own MU* using Evennia, having a version control system in place is a good idea (and standard coding practice). For an introduction to the concept start with the Wikipedia article [here](http://en.wikipedia.org/wiki/Version_control). Note that this page deals with commands for Linux operating systems, and the steps below may vary for other systems, however where possible links will be provided for alternative instructions.
-  
+
+Version control software allows you to track the changes you make to
+your code, as well as being able to easily backtrack these changes,
+share your development efforts and more. Even if you are not
+contributing to Evennia itself, and only wish to develop your own MU*
+using Evennia, having a version control system in place is a good idea
+(and standard coding practice). For an introduction to the concept
+start with the Wikipedia article
+[here](http://en.wikipedia.org/wiki/Version_control). Note that this
+page deals with commands for Linux operating systems, and the steps
+below may vary for other systems, however where possible links will be
+provided for alternative instructions.
+
 For more help on using Git, please refer to the [Official Github documentation](https://help.github.com/articles/set-up-git#platform-all).
 
 ## Setting up Git
-If you have gotten Evennia installed, you will have Git already and can skip to **Step 2** below. Otherwise you will need to install Git on your platform. You can find expanded instructions for installation [here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
+
+If you have gotten Evennia installed, you will have Git already and
+can skip to **Step 2** below. Otherwise you will need to install Git
+on your platform. You can find expanded instructions for installation
+[here](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 
 ### Step 1: Install Git
-  
-- **Fedora Linux**  
+
+- **Fedora Linux**
 
         yum install git-core  
 
-- **Debian Linux** _(Ubuntu, Linux Mint, etc.)_  
+- **Debian Linux** _(Ubuntu, Linux Mint, etc.)_ 
 
         apt-get install git    
 
 - **Windows**: It is recommended to use [Git for Windows](http://msysgit.github.io/). 
-- **Mac**:  Mac platforms offer two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
-  
+- **Mac**:  Mac platforms offer two methods for installation, one via
+    MacPorts, which you can find out about
+    [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac),
+    or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
+ 
 ### Step 2: Define user/e-mail Settings for Git
-To avoid a common issue later, you will need to set a couple of settings; first you will need to tell Git your username, followed by your e-mail address, so that when you commit code later you will be properly credited.
-   
+
+To avoid a common issue later, you will need to set a couple of
+settings; first you will need to tell Git your username, followed by
+your e-mail address, so that when you commit code later you will be
+properly credited.
+ 
 1. Set the default name for git to use when you commit:
 
         git config --global user.name "Your Name Here"
@@ -248,31 +269,175 @@ To avoid a common issue later, you will need to set a couple of settings; first 
         git config --global user.email "your_email@example.com"
 
 
-## Forking from Evennia
+## Putting your game folder under version control
+
+> Note: The game folder's version control is completely 
+separate from Evennia's repository. 
+
+After you have set up your game you will have created
+a new folder to host your particular game (let's call 
+this folder `mygame` for now). 
+
+This folder is *not* under version control at this point. 
+
+   git init mygame
+
+Your mygame folder is now ready for version control! Now add all the
+content and make a first commit:
+
+   cd mygame
+   git add *
+   git commit -m "Initial commit"
+
+From now on you can 
+Read on for help on what these commands do. 
+
+
+### Tracking files
+
+When working on your code or fix bugs in your local branches you may
+end up creating new files. If you do you must tell Git to track them
+by using the add command: 
+
+```
+git add <filename>
+```
+
+You can check the current status of version control with `git status`.
+This will show if you have any modified, added or otherwise changed
+files. Some files, like database files, logs and temporary PID files
+are usually *not* tracked in version control. These should have a
+question mark in front of them. 
+
+### Controlling tracking
+
+In order to not track system settings so that you and/or your team can
+pull without worries of directory structure it is recommended to
+append your `.gitignore` file located in the root directory `evennia`.
+
+Be sure that you are NOT in the branch `master` when appending this
+file or updates will not download due to the folder `src` being
+ignored. Open `.gitignore`, which is a hidden file (note the period at
+the beginning of the file name). At the end of the file add the
+following:
+
+```
+# Custom
+settings.py
+*.log
+*.log.old
+src
+```
+
+Now you can pull and install without having to edit the files for
+system-specific data. If `settings.py` does need to be modified,
+simply share with your team what needs to be edited. The reason for
+ignoring it is because different servers may need different settings,
+especially if you are working in a team and have a remote server to
+worry about.
+
+### Committing your Code
+
+> Committing means storing the current snapshot of your code within
+git. This creates a "save point" or "history" of your development
+process. You can later jump back and forth in your history, for
+example to figure out just when a bug was introduced or see what
+results the code used to produce compared to now. 
+
+It's usually a good idea to commit your changes often. Committing is
+fast and local only - you will never commit anything online at this
+point. To commit your changes, use
+
+```
+git commit --all 
+```  
+
+This will save all changes you made since last commit. The command
+will open a text editor where you can add a message detailing the
+changes you've made. Make it brief but informative. You can see the
+history of commits with `git log`. If you don't want to use the editor
+you can set the message directly by using the `-m` flag:
+
+```
+git commit --all -m "This fixes a bug in the combat code."  
+```
+
+### Changing your mind
+
+If you have non-committed changes that you realize you want to throw
+away, you can do the following:
+
+```
+git checkout <file to revert>
+```
+
+This will revert the file to the state it was in at your last
+`commit`, throwing away the changes you did to it since. It's a good
+way to make wild experiments without having to remember just what you
+changed. If you do ` git checkout .` you will throw away _all_ changes
+since the last commit. 
+
+### Saving your code online
+
+So far your code is only located on your private machine. A good idea
+is to back it up online. The easiest way to do this is to push it to your
+own remote repository on GitHub. Github explains how to easily create your
+own online repository [here](https://help.github.com/articles/create-a-repo/). 
+
+Note that GitHub's repos are, by default publicly visible by all.
+Creating a publicly visible online clone might not be what you want
+for all parts of your development process - you may prefer a more
+private venue when sharing your revolutionary work with your team.
+
+GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your
+code on [BitBucket](https://bitbucket.org/), which offers free private
+repositories as long as your development team is [not too big](https://bitbucket.org/plans).
+
+
+## Forking Evennia
+
+This helps you set up an online *fork* of Evennia so you can easily 
+commit fixes and help with upstream development. 
 
 ### Step 1: Fork the evennia/master repository
 
-> Before proceeding with the following step, make sure you have registered and created an account on [Github.com](https://github.com/).  This is necessary in order to create a fork of Evennia's master repository, and to push your commits to your fork either for yourself or for contributing to Evennia.
+> Before proceeding with the following step, make sure you have
+registered and created an account on [Github.com](https://github.com/).  This is necessary in order to
+create a fork of Evennia's master repository, and to push your commits
+to your fork either for yourself or for contributing to Evennia.
 
-A _fork_ is a clone of the master repository that you can make your own commits and changes to. At the top of [this page](https://github.com/evennia/evennia), click the "Fork" button, as it appears below.
-  
+A _fork_ is a clone of the master repository that you can make your
+own commits and changes to. At the top of [this
+page](https://github.com/evennia/evennia), click the "Fork" button, as
+it appears below.
+ 
 ![](https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png)
-  
+
 ### Step 2: Clone your fork
-  
-The fork only exists online as of yet. In a terminal, change your directory to the folder you wish to develop in. From this directory run the following command: 
+
+The fork only exists online as of yet. In a terminal, change your
+directory to the folder you wish to develop in. From this directory
+run the following command: 
 
 ```
 git clone https://github.com/yourusername/evennia.git
 ```
 
-This will download your fork to your computer. It creates a new folder `evennia/` at your current location.
-  
+This will download your fork to your computer. It creates a new folder
+`evennia/` at your current location.
+ 
 ### Step 3: Configure remotes
 
-A _remote_ is a repository stored on another computer, in this case on GitHub's server. When a repository is cloned, it has a default remote called `origin`. This points to your fork on GitHub, not the original repository it was forked from. To easily keep track of the original repository (that is, Evennia's official repository), you need to add another remote. The standard name for this remote is "upstream".
+A _remote_ is a repository stored on another computer, in this case on
+GitHub's server. When a repository is cloned, it has a default remote
+called `origin`. This points to your fork on GitHub, not the original
+repository it was forked from. To easily keep track of the original
+repository (that is, Evennia's official repository), you need to add
+another remote. The standard name for this remote is "upstream".
 
-Below we change the active directory to the newly cloned "evennia" directory and then assign the original Evennia repository to a remote called "upstream":
+Below we change the active directory to the newly cloned "evennia"
+directory and then assign the original Evennia repository to a remote
+called "upstream":
 
 ```
 cd evennia
@@ -283,71 +448,38 @@ git remote add upstream https://github.com/evennia/evennia.git
 
 ### Making a work branch
 
-> A _branch_ is a separate instance of your code. Changes you do to code in a branch does not affect that in other branches (so if you for example add/commit a file to one branch and then switches to another branch, that file will be gone until you switch back to the first branch again). One can switch between branches at will and create as many branches as one needs for a given project. The content of branches can also be merged together or deleted without affecting other branches. This is not only a common way to organize development but also to test features without messing with existing code.
+> A _branch_ is a separate instance of your code. Changes you do to
+code in a branch does not affect that in other branches (so if you for
+example add/commit a file to one branch and then switches to another
+branch, that file will be gone until you switch back to the first
+branch again). One can switch between branches at will and create as
+many branches as one needs for a given project. The content of
+branches can also be merged together or deleted without affecting
+other branches. This is not only a common way to organize development
+but also to test features without messing with existing code.
 
-The default _branch_ of git is called the "master" branch. We will let our master branch be our "clean" Evennia install - this is a good debugging practice since it allows us to know if a bug you find is due to your changes or also visible in the core server. We'll develop our game in another branch instead, let's call it "mygame".
+The default _branch_ of git is called the "master" branch. We will let
+our master branch be our "clean" Evennia install - this is a good
+debugging practice since it allows us to know if a bug you find is due
+to your changes or also visible in the core server. 
 
 ```
-git checkout -b mygame
+git checkout -b myfixes
 ``` 
 
-This command will checkout and automatically create the new branch `mygame` on your machine. You can see which branch you are on with `git branch` and change between different branches with `git checkout <branchname>`.
+This command will checkout and automatically create the new branch
+`myfixes` on your machine. You can see which branch you are on with
+`git branch` and change between different branches with `git checkout <branchname>`.
 
-### Tracking files
-
-When working on your code or fix bugs in your local branches you may end up creating new files. If you do you must tell Git to track them by using the add command: 
-
-```
-git add <filename>
-```
-
-You can check the current status of version control with `git status`. This will show if you have any modified, added or otherwise changed files. Some files, like database files, logs and temporary PID files are usually *not* tracked in version control. These should have a question mark in front of them. 
-
-### Controlling tracking
-
-In order to not track system settings so that you and/or your team can pull without worries of directory structure it is recommended to append your `.gitignore` file located in the root directory `evennia`.
-
-Be sure that you are NOT in the branch `master` when appending this file or updates will not download due to the folder `src` being ignored. Open `.gitignore`, which is a hidden file (note the period at the beginning of the file name). At the end of the file add the following:
-
-```
-# Custom
-settings.py
-*.log
-*.log.old
-src
-```
-
-Now you can pull and install without having to edit the files for system-specific data. If `settings.py` does need to be modified, simply share with your team what needs to be edited. The reason for ignoring it is because different servers may need different settings, especially if you are working in a team and have a remote server to worry about.
-
-### Committing your Code
-
-> Committing means storing the current snapshot of your code within git. This creates a "save point" or "history" of your development process. You can later jump back and forth in your history, for example to figure out just when a bug was introduced or see what results the code used to produce compared to now. 
-
-It's usually a good idea to commit your changes often. Committing is fast and local only - you will never commit anything online at this point. To commit your changes, use
-
-```
-git commit --all 
-```  
-
-This will save all changes you made since last commit. The command will open a text editor where you can add a message detailing the changes you've made. Make it brief but informative. You can see the history of commits with `git log`. If you don't want to use the editor you can set the message directly by using the `-m` flag:
-
-```
-git commit --all -m "This fixes a bug in the combat code."  
-```
-
-### Changing your mind
-
-If you have non-committed changes that you realize you want to throw away, you can do the following:
-
-```
-git checkout <file to revert>
-```
-
-This will revert the file to the state it was in at your last `commit`, throwing away the changes you did to it since. It's a good way to make wild experiments without having to remember just what you changed. If you do ` git checkout .` you will throw away _all_ changes since the last commit. 
+Branches are fast and cheap to create and manage. It is common
+practice to create a new branch for a new bug or feature you want to
+create.
 
 ### Updating with upstream changes
 
-When Evennia's official repository updates, first make sure to commit all your changes to your branch and then checkout the "clean" master branch:
+When Evennia's official repository updates, first make sure to commit
+all your changes to your branch and then checkout the "clean" master
+branch:
 
 ```
 git commit --all
@@ -360,26 +492,49 @@ Pull the latest changes from upstream:
 git pull upstream master
 ```
 
-This should sync your local master branch with upstream Evennia's master branch (where our development happens). Now we go back to our own work-branch and _merge_ the updated master into our branch.
+This should sync your local master branch with upstream Evennia's
+master branch (where our development happens). Now we go back to our
+own work-branch (let's say it's still called "myfixes") and _merge_
+the updated master into our branch.
 
 ```
-git checkout mygame
+git checkout myfixes
 git merge master
 ```
 
-If everything went well, your `mygame` branch will now have the latest version of Evennia. Use `git log` to see what has changed. You may need to restart the server or run `manage.py migrate` if the database schema changed (this will be seen in the commit log and on the mailing list). See the [Git manuals](http://git-scm.com/documentation) for learning more about useful day-to-day commands, and special situations such as dealing with merge collisions.
+If everything went well, your `myfixes` branch will now have the
+latest version of Evennia merged with whatever changes you have done.
+Use `git log` to see what has changed. You may need to restart the
+server or run `manage.py migrate` if the database schema changed (this
+will be seen in the commit log and on the mailing list). See the [Git manuals](http://git-scm.com/documentation) for learning more about
+useful day-to-day commands, and special situations such as dealing
+with merge collisions.
 
 ## Sharing your Code Publicly
 
-Up to this point your `mygame` and `myfixes` branches only exist on your local computer. No one else can see them. If you want a copy of those branches to also appear in your online fork on github, make sure to have checked out your "mygame" branch and then run the following:
+Up to this point your `myfix` branches only exist on
+your local computer. No one else can see them. If you want a copy of
+those branches to also appear in your online fork on github, make sure
+to have checked out your "mygame" branch and then run the following:
 
 ```
 git push -u origin mygame
 ```
 
-This will create a new _remote branch_ named "mygame" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your mygame branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at Github everyone will be able to browse and download your code (same way as you can with Evennia itself). 
+This will create a new _remote branch_ named "mygame" in your online
+repository (which is refered to as "origin" by default); the `-u` flag
+makes sure to set this to the default push location. Henceforth you
+can just use `git push` from your mygame branch to push your changes
+online. This is a great way to keep your source backed-up and
+accessible. Remember though that unless you have paid for a "private"
+repository at Github everyone will be able to browse and download your
+code (same way as you can with Evennia itself). 
 
-*Note: If you hadn't setup a public key on GitHub or aren't asked for a username/password, you might get an error `403: Forbidden Access` at this stage. In that case, some users have reported that the workaround is to create a file `.netrc` under your home directory and add your credentials there:*
+*Note: If you hadn't setup a public key on GitHub or aren't asked for
+a username/password, you might get an error `403: Forbidden Access` at
+this stage. In that case, some users have reported that the workaround
+is to create a file `.netrc` under your home directory and add your
+credentials there:*
 
 ```
 machine github.com
@@ -389,59 +544,92 @@ password <my_github_password>
 
 ## Committing fixes to Evennia
 
-_Contributing_ can both bug-fixes or adding new features to Evennia. Please note that if your change is not already listed and accepted in the [Issue Tracker](https://github.com/evennia/evennia/issues), it is recommended that you first hit the developer mailing list or IRC chat to see beforehand if your feature is deemed suitable to include as a core feature in the engine. When it comes to bug-fixes, other developers may also have good input on how to go about resolving the issue.
+_Contributing_ can both bug-fixes or adding new features to Evennia.
+Please note that if your change is not already listed and accepted in
+the [Issue Tracker](https://github.com/evennia/evennia/issues), it is
+recommended that you first hit the developer mailing list or IRC chat
+to see beforehand if your feature is deemed suitable to include as a
+core feature in the engine. When it comes to bug-fixes, other
+developers may also have good input on how to go about resolving the
+issue.
 
-You want to make your changes to the "clean" Evennia, unaffected by whatever code you have changed for your own game. This makes it easier for Evennia developers to later pull in only the changes that are relevant.
+You want to make your changes to the "clean" Evennia, unaffected by
+whatever code you have changed for your own game. This makes it easier
+for Evennia developers to later pull in only the changes that are
+relevant.
 
-First commit any changes you may have made elsewhere and then update the master branch to the latest Evennia version:
+First commit any changes you may have made elsewhere and then update
+the master branch to the latest Evennia version:
 
 ```
 git checkout master
 git pull upstream
 ```
 
-Now you create a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
+Now you create a new branch to hold your contribution. Let's call it
+the "fixing_strange_bug" branch:
 
 ```
 git checkout -b fixing_strange_bug
 ```
 
-It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. Now you code and test things in here, committing as you go:
+It is wise to make separate branches for every fix or series of fixes
+you want to contribute. You are now in your new `fixing_strange_bug`
+branch. Now you code and test things in here, committing as you go:
 
 ```
 git commit --all -m "Fixed strange bug in look command. Resolves #123."
 ```
 
-Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to issue number 123, write `#123`, it will turn to a link on github. If you include the text "Resolves #123", that issue will be auto-closed on GitHub if your commit gets merged into main Evennia. Also please put commands starting with `@` within backticks \`, for example \`@examine\`. The reason for this is because github uses `@username` to refer to github users, so if you forget the ticks, any user happening to be named `examine` will get a notification. 
+Make sure to always make clear and descriptive commit messages so it's
+easy to see what you intended. To refer to issue number 123, write
+`#123`, it will turn to a link on github. If you include the text
+"Resolves #123", that issue will be auto-closed on GitHub if your
+commit gets merged into main Evennia. Also please put commands
+starting with `@` within backticks \`, for example \`@examine\`. The
+reason for this is because github uses `@username` to refer to github
+users, so if you forget the ticks, any user happening to be named
+`examine` will get a notification. 
 
-If you implement multiple separate features/bug-fixes, split them into separate commits. You can do any number of commits as you work. Once you are at a stage where you want to show the world what you did, push all the so-far committed changes to your online clone, in a new remote branch:
+If you implement multiple separate features/bug-fixes, split them into
+separate commits. You can do any number of commits as you work. Once
+you are at a stage where you want to show the world what you did, push
+all the so-far committed changes to your online clone, in a new remote
+branch:
 
 ```
 git push -u origin fixing_strange_bug
 ```
 
-The `-u` flag is only needed the first time - this tells GIT to create a remove branch. If you already created the remote branch earlier, just stand in your `fixing_strange_bug` branch and do `git push`.
+The `-u` flag is only needed the first time - this tells GIT to create
+a remove branch. If you already created the remote branch earlier,
+just stand in your `fixing_strange_bug` branch and do `git push`.
 
-You next need to tell the Evennia developers that they should merge your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your `fixing_strange_bug` branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it is deemed suitable. 
+You next need to tell the Evennia developers that they should merge
+your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the
+instructions. Make sure to specifically select your
+`fixing_strange_bug` branch to be the source of the merge. Evennia
+developers will then be able to examine your request and merge it if
+it is deemed suitable. 
 
-Once your changes have been merged into Evennia your local `fixing_strange_bug` can be deleted (since your changes are now available in the "clean" Evennia repository). Do 
+Once your changes have been merged into Evennia your local
+`fixing_strange_bug` can be deleted (since your changes are now
+available in the "clean" Evennia repository). Do 
 
 ```
 git branch -D fixing_strange_bug
 ```
 
-To delete your work branch. Create a new branch next time you want to contribute something. 
+To delete your work branch. Create a new branch next time you want to
+contribute something. 
 
 
-## Sharing your Code Privately
-
-Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
-
-GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
 
 ## GIT tips and tricks
 
-Some of the GIT commands can feel a little long and clunky if you need to do them often. Luckily you can create aliases for those. Here are some useful commands to run:
+Some of the GIT commands can feel a little long and clunky if you need
+to do them often. Luckily you can create aliases for those. Here are
+some useful commands to run:
 
 
 ```
@@ -502,4 +690,10 @@ git config --global alias.diff 'diff --word-diff'
 git config --global alias.grep 'grep -Ii'
 ```
 
+<<<<<<< HEAD
 To get a further feel for GIT there is also [a good youtube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit long but it will help you understand the underlying ideas behind GIT (which in turn makes it a lot more intuitive to use).  
+=======
+To get a further feel for GIT there is also [a good youtube talk about it](https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s) - it's a bit
+long but it will help you understand the underlying ideas behind GIT
+(which in turn makes it a lot more intuitive to use).
+>>>>>>> master

@@ -1,0 +1,124 @@
+
+**Source:** [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) | **[^up](evennia.objects)**
+
+-------------------
+
+> 
+
+-------------------
+
+**Module functions**
+
+
+
+-------------------
+
+ **Module classes**
+
+- ModelAdmin
+  - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
+- TabularInline
+  - [AttributeInline](evennia.typeclasses.admin#attributeinline)
+    - _**[ObjectAttributeInline](evennia.objects.admin#objectattributeinline)**_
+  - [TagInline](evennia.typeclasses.admin#taginline)
+    - _**[ObjectTagInline](evennia.objects.admin#objecttaginline)**_
+- ModelForm
+  - _**[ObjectCreateForm](evennia.objects.admin#objectcreateform)**_
+    - _**[ObjectEditForm](evennia.objects.admin#objecteditform)**_
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ObjectDB](evennia.objects.models#objectdb)
+
+_(classes found in this module are **bold**)_
+
+-------------------
+
+
+
+-------------------
+
+## ObjectAttributeInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14)]
+
+> 
+
+
+
+
+
+
+
+-------------------
+
+## ObjectCreateForm
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
+
+> This form details the look of the fields
+
+
+
+
+
+
+
+-------------------
+
+## ObjectDBAdmin
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)]
+
+> 
+
+
+
+
+
+### ObjectDBAdmin.get_fieldsets
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)]
+```python
+get_fieldsets(self, request, obj=None)
+```
+> 
+
+### ObjectDBAdmin.get_form
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)]
+```python
+get_form(self, request, obj=None, **kwargs)
+```
+> Use special form during creation
+
+### ObjectDBAdmin.save_model
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
+```python
+save_model(self, request, obj, form, change=None)
+```
+> 
+
+
+
+-------------------
+
+## ObjectEditForm
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L42)]
+
+> Form used for editing. Extends the create one with more fields
+
+
+
+
+
+
+
+-------------------
+
+## ObjectTagInline
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L18)]
+
+> 
+
+
+
+
+
+
+
+
+

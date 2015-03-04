@@ -39,10 +39,10 @@ batch-processors are many:
 
 There are two batch processors, the Batch-\ *command* processor and the
 Batch-\ *code* processor. The first one is the simpler of the two. It
-has the advantage of you not needing to know any programming - you
-basically just list game commands in a text file. The code-processor on
-the other hand is much more powerful but also more complex - it lets you
-to use Evennia’s API to code your world in full-fledged Python code.
+doesn’t require from you any programming knowledge - you basically just
+list game commands in a text file. The code-processor on the other hand
+is much more powerful but also more complex - it lets you use Evennia’s
+API to code your world in full-fledged Python code.
 
 -  The `Batch Command Processor`_
 -  The `Batch Code Processor`_
@@ -54,7 +54,7 @@ A note on File Encodings
 ------------------------
 
 As mentioned, both the processors take text files as input and then
-proceeds to process them. As long as you stick to the standard `ASCII`_
+proceed to process them. As long as you stick to the standard `ASCII`_
 character set (which means the normal English characters, basically) you
 should not have to worry much about this section.
 

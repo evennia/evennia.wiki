@@ -4,10 +4,14 @@
 
 ## A-Z
 
+<<<<<<< HEAD
 There are 95 entries in the wiki.
+=======
+There are 90 entries in the wiki.
+>>>>>>> master
 
-- [Adding command tutorial](Adding-Command-Tutorial) - First configuration and steps for changing commands.
-- [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes where things are in the distribution and how things are organized.
+- [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
+- [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
 - [Administrative docs](Administrative-Docs) - Administration section index.
 - [Apache config](Apache-Config) - Optional info for using Apache as a webserver instead of Evennia's own.
 - [Async process](Async-Process) - Using asynchronous techniques to avoid blocking the server (advanced).
@@ -19,11 +23,13 @@ There are 95 entries in the wiki.
 - [Builder docs](Builder-Docs) - Index for all pages related to building a game world.
 - [Building permissions](Building-Permissions) - Changing player's access and describes the permission hierarchy.
 - [Building quickstart](Building-Quickstart) - Introduces some basic commands and builds some example objects.
-- [Caches](Caches) - Description of the memory caching done under the hood (advanced).
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information about the various database systems which are supported.
-- [Coding introduction](Coding Introduction) - Some brief points to think about when starting to use the system.
+- [Coding introduction](Coding-Introduction) - Some brief points to think about when starting to use the system.
 - [Coding utils](Coding-Utils) - A non-complete list of some of the useful code utilities in src/utils.
+<<<<<<< HEAD
 - [Colours](Colours) - Describes the markup for adding colours and other tags to text.
+=======
+>>>>>>> master
 - [Command cooldown](Command-Cooldown) - A tutorial for making commands that cannot be repeated until after a cooldown time has passed.
 - [Command duration](Command-Duration) - A tutorial for creating commands that take time to complete (advanced). 
 - [Command prompt](Command-Prompt) - A little hint for how to add a command prompt for players to see.
@@ -32,18 +38,18 @@ There are 95 entries in the wiki.
 - [Communications](Communications) - How to code with Channels, Messages and other systems for sending info to others.
 - [Connection screen](Connection-Screen) - Describes how to change the connection screen you see when first logging on.
 - [Contributing](Contributing) - How to help out in the development of Evennia.
+- [Custom protocols](Custom-Protocols) - Implementing new server protocols (advanced).
 - [Default command help](Default-Command-Help) - Auto-generated list of default Evennia commands
 - [Default exit errors](Default-Exit-Errors) - A tutorial for changing what error you get when walking in a non-existing direction.
 - [Developer central](Developer-Central) - Main hub for all technical developer and coding information.
 - [Directory overview](Directory-Overview) - Shows where everything is in the codebase.
-- [Ev api](ev-API) - An alias-module, the easiest way to access and learn what is available.
+- [Evennia api](Evennia-API) - The top level evennia API module.
 - [Evennia devel](Evennia-Devel) - Changelog over Evennia development over the years.
 - [Evennia introduction](Evennia-Introduction) - The first introduction to what Evennia is. You should have read this already.
-- [Execute python code](Execute Python Code) - How to run snippets of Python code from inside the game, for testing and experimenting.
+- [Execute python code](Execute-Python-Code) - How to run snippets of Python code from inside the game, for testing and experimenting.
 - [First steps coding](First-Steps-Coding) - Tutorial describing the very first steps for setting everything up before you can start to code.
 - [Game planning](Game-Planning) - A list of things to think about before jumping into making your first game.
-- [Getting help](Getting-Help) - How to get help if you are stuck.
-- [Getting started](Getting Started) - Explains how to download, install and start Evennia for the first time.
+- [Getting started](Getting-Started) - Explains how to download, install and start Evennia for the first time.
 - [Guest logins](Guest-Logins) - A page about Guest logins.
 - [Help system](Help-System) - How to use and add help files to the game.
 - [Home](Home) - Wiki front page.
@@ -57,14 +63,13 @@ There are 95 entries in the wiki.
 - [Links](Links) - A long list of Evennia, MUD and other game-related resources.
 - [Locks](Locks) - How to check for access and define what gives access or not.
 - [Manually configuring colour](Manually-Configuring-Colour) - A tutorial on how to make it so players can turn on and off colour in your game.
-- [New models](New Models) - Expanding the database with new models (advanced). 
+- [New models](New-Models) - Expanding the database with new models (advanced). 
 - [Nicks](Nicks) - Re-naming how to access and find other entities, without modifying them.
 - [Objects](Objects) - Describes the basic Object typeclass - the base for all in-game things.
 - [Online setup](Online-Setup) - Goes through the options for getting your game visible online and how to do it.
-- [Oob](OOB) - Unfinished.
+- [Oob](OOB) - Out-of-band communication.
 - [Players](Players) - This stores passwords and acts as the 'account' that controls in-game characters.
 - [Portal and server](Portal-And-Server) - The two processes that make up the running Evennia server are described.
-- [Portal sessions and protocols](Portal-Sessions-and-Protocols) - Implementing new server protocols (advanced).
 - [Profiling](Profiling) - A page about Profiling.
 - [Quirks](Quirks) - Some less-than-intuitive things we know people have trouble getting their heads around.
 - [Roadmap](Roadmap) - A tentative list of future Evennia milestones
@@ -78,9 +83,9 @@ There are 95 entries in the wiki.
 - [Start stop reload](Start-Stop-Reload) - How to control the Server and Portal process from the terminal and inside the game.
 - [Tags](Tags) - These are used to quickly group and later retrieve game entities.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
-- [The settings file](The-Settings-File) - Describes the Settings file and some caveats.
+- [Texttags](TextTags) - Describes the markup for adding colours and other tags to text.
 - [Ticker scripts](Ticker-Scripts) - How to set up tickers that trigger objects at regular intervals.
-- [Tickerhandler](TickerHandler) - A page about Tickerhandler.
+- [Tickerhandler](TickerHandler) - Used to repeatedly 'tick' a method on an Object
 - [Turn based combat system](Turn based Combat System) - Describes how to build a combat system from scratch
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
@@ -98,6 +103,4 @@ There are 95 entries in the wiki.
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
 - [Web tutorial](Web-Tutorial) - Gives examples on how to customize the the web interface.
 - [Wiki index](Wiki-Index) - This very index.
-- [Workshop](Workshop) - A discontinued project by an old dev.
-- [Workshop default game](Workshop-Default-Game) - A discontinued project by an old dev.
 - [Zones](Zones) - Using Tags to implement game Zones.

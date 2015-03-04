@@ -1,8 +1,8 @@
 Administrative Docs
 ===================
 
-The following pages are aimed at game administrators – the higher-ups
-that possess shell access and are responsible for managing the game.
+| The following pages are aimed at game administrators – the higher-ups
+| that possess shell access and are responsible for managing the game.
 
 Installation and Early Life
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -40,11 +40,11 @@ Working with Evennia
 -  `First steps coding with Evennia`_
 
 .. _Choosing an SQL Server: Choosing-An-SQL-Server.html
-.. _Getting Started - Installing Evennia: Getting%20Started.html
+.. _Getting Started - Installing Evennia: Getting-Started.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
 .. _Keeping your game up to date: Updating-Your-Game.html
 .. _Making your game available online: Online-Setup.html
-.. _Changing the Settings: The-Settings-File.html
+.. _Changing the Settings: Server-Conf#Settings-file
 .. _Change Evennia’s language: Internationalization.html
 .. _Apache webserver configuration: Apache-Config.html
 .. _Changing text encodings used by the server: Text-Encodings.html

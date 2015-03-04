@@ -1,23 +1,73 @@
 [](Tutorial giving ideas about creating a game rule system)
 
-The simplest way to create an online roleplaying game (at least from a code perspective) is to simply grab a paperback RPG rule book, get a staff of game masters together and start to run scenes with whomever logs in. Game masters can roll their dice in front of their computers and tell the players the results. This is only one step away from a traditional tabletop game and puts heavy demands on the staff - it is unlikely staff will be able to keep up around the clock even if they are very dedicated.
+The simplest way to create an online roleplaying game (at least from a
+code perspective) is to simply grab a paperback RPG rule book, get a
+staff of game masters together and start to run scenes with whomever
+logs in. Game masters can roll their dice in front of their computers
+and tell the players the results. This is only one step away from a
+traditional tabletop game and puts heavy demands on the staff - it is
+unlikely staff will be able to keep up around the clock even if they
+are very dedicated.
 
-Many games, even the most roleplay-dedicated, thus tend to allow for players to mediate themselves to some extent. A common way to do this is to introduce *coded systems* - that is, to let the computer do some of the heavy lifting. A basic thing is to add an online dice-roller so everyone can make rolls and make sure noone is cheating. Somewhere at this level you find the most bare-bones roleplaying MUSHes.
+Many games, even the most roleplay-dedicated, thus tend to allow for
+players to mediate themselves to some extent. A common way to do this
+is to introduce *coded systems* - that is, to let the computer do some
+of the heavy lifting. A basic thing is to add an online dice-roller so
+everyone can make rolls and make sure noone is cheating. Somewhere at
+this level you find the most bare-bones roleplaying MUSHes.
 
-The advantage of a coded system is that as long as the rules are fair the computer is too - it makes no judgement calls and holds no personal grudges (and cannot be accused of holding any). Also, the computer doesn't need to sleep and can always be online regardless of when a player logs on. The drawback is that a coded system is not flexible and won't adapt to the unprogrammed actions human players may come up with in role play. For this reason many roleplay-heavy MUDs do a hybrid variation - they use coded systems for things like combat and skill progression but leave role play to be mostly freeform, overseen by staff game masters.
+The advantage of a coded system is that as long as the rules are fair
+the computer is too - it makes no judgement calls and holds no
+personal grudges (and cannot be accused of holding any). Also, the
+computer doesn't need to sleep and can always be online regardless of
+when a player logs on. The drawback is that a coded system is not
+flexible and won't adapt to the unprogrammed actions human players may
+come up with in role play. For this reason many roleplay-heavy MUDs do
+a hybrid variation - they use coded systems for things like combat and
+skill progression but leave role play to be mostly freeform, overseen
+by staff game masters.
 
-Finally, on the other end of the scale are less- or no-roleplay games, where game mechanics (and thus player fairness) is the most important aspect. In such games the only events with in-game value are those  resulting from code. Such games are very common and include everything from hack-and-slash MUDs to various tactical simulations. 
+Finally, on the other end of the scale are less- or no-roleplay games,
+where game mechanics (and thus player fairness) is the most important
+aspect. In such games the only events with in-game value are those
+resulting from code. Such games are very common and include everything
+from hack-and-slash MUDs to various tactical simulations. 
 
-So your first decision needs to be just what type of system you are aiming for. This page will try to give some ideas for how to organize the "coded" part of your system, however big that may be. 
+So your first decision needs to be just what type of system you are
+aiming for. This page will try to give some ideas for how to organize
+the "coded" part of your system, however big that may be. 
 
 ## Overall system infrastructure
 
-We strongly recommend that you code your rule system as stand-alone as possible. That is, don't spread your skill check code, race bonus calculation, die modifiers or what have you all over your game.
+We strongly recommend that you code your rule system as stand-alone as
+possible. That is, don't spread your skill check code, race bonus
+calculation, die modifiers or what have you all over your game.
 
-- Put everything you would need to look up in a rule book into a module in `game/gamesrc/world`. Hide away as much as you can. Think of it as a black box (or maybe the code representation of an all-knowing game master). The rest of your game will ask this black box questions and get answers back. Exactly how it arrives at those results should not need to be known outside the box. Doing it this way makes it easier to change and update things in one place later.
-- Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store those things on the Character - don't store how to roll or change them. 
-- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Finally you could even go with a custom django model. Which is the better depends on your game and the complexity of your system. 
-- Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check. That is, you want something similar to this: 
+- Put everything you would need to look up in a rule book into a
+    module in `mygame/world`. Hide away as much as you can.
+    Think of it as a black box (or maybe the code representation of an
+    all-knowing game master). The rest of your game will ask this
+    black box questions and get answers back. Exactly how it arrives
+    at those results should not need to be known outside the box.
+    Doing it this way makes it easier to change and update things in
+    one place later.
+- Store only the minimum stuff you need with each game object. That
+    is, if your Characters need values for Health, a list of skills
+    etc, store those things on the Character - don't store how to roll
+    or change them. 
+- Next is to determine just how you want to store things on your
+    Objects and Characters. You can choose to either store things as
+    individual [Attributes](Attributes), like `character.db.STR=34`
+    and `character.db.Hunting_skill=20`. But you could also use some
+    custom storage method, like a dictionary `character.db.skills =
+    {"Hunting:34, "Fishing":20, ...}`. Finally you could even go with
+    a custom django model. Which is the better depends on your game
+    and the complexity of your system. 
+- Make a clear
+    [API](http://en.wikipedia.org/wiki/Application_programming_interface)
+    into your rules. That is, make methods/functions that you feed
+    with, say, your Character and which skill you want to check. That
+    is, you want something similar to this: 
         
     ```python
         from game.gamesrc.world import rules
@@ -25,19 +75,40 @@ We strongly recommend that you code your rule system as stand-alone as possible.
         result = rules.roll_challenge(character1, character2, "swords")
     ```
 
-You might need to make these functions more or less complex depending on your game. For example the properties of the room might matter to the outcome of a roll (if the room is dark, burning etc). Establishing just what you need to send into your game mechanic module is a great way to also get a feel for what you need to add to your engine. 
+You might need to make these functions more or less complex depending
+on your game. For example the properties of the room might matter to
+the outcome of a roll (if the room is dark, burning etc). Establishing
+just what you need to send into your game mechanic module is a great
+way to also get a feel for what you need to add to your engine. 
 
 ## Coded systems
 
-Inspired by tabletop roleplaying games, most game systems mimic some sort of die mechanic. To this end Evennia offers a full and generic [dice roller](https://github.com/evennia/evennia/blob/master/contrib/dice.py) in its `contrib` folder. For custom implementations, Python offers many ways to randomize a result using its in-built `random` module. No matter how it's implemented we will in this text refer to the action of determining an outcome as a "roll". 
+Inspired by tabletop roleplaying games, most game systems mimic some
+sort of die mechanic. To this end Evennia offers a full and generic
+[dice roller](https://github.com/evennia/evennia/blob/master/contrib/dice.py)
+in its `contrib` folder. For custom implementations, Python offers
+many ways to randomize a result using its in-built `random` module. No
+matter how it's implemented we will in this text refer to the action
+of determining an outcome as a "roll". 
 
-In a freeform system, the result of the roll is just compared with values and people (or the game master) just agree on what it means. In a coded system the result now needs to handled. There are many things that may happen as a result of rule enforcement: 
+In a freeform system, the result of the roll is just compared with
+values and people (or the game master) just agree on what it means. In
+a coded system the result now needs to handled. There are many things
+that may happen as a result of rule enforcement: 
 
-- Health may be added or deducted. This may effect the character in various ways.
-- Experience may need to be added, and if a level-based system is used, the player might need to be informed they have increased a level.
-- Room-wide effects need to be reported to the room, possibly affecting everyone in the room.
+- Health may be added or deducted. This may effect the character in
+    various ways.
+- Experience may need to be added, and if a level-based system is
+    used, the player might need to be informed they have increased a
+    level.
+- Room-wide effects need to be reported to the room, possibly
+    affecting everyone in the room.
 
-There are also a slew of other things that fall under "Coded systems", including things like weather, NPC artificial intelligence and game economy. Basically everything about the world that a Game master would control in a tabletop roleplaying game can be mimicked to some level by coded systems. 
+There are also a slew of other things that fall under "Coded systems",
+including things like weather, NPC artificial intelligence and game
+economy. Basically everything about the world that a Game master would
+control in a tabletop roleplaying game can be mimicked to some level
+by coded systems. 
 
 
 ## Example of Rule module
@@ -59,9 +130,9 @@ The Character typeclass is simple.
 
 ```python
 from random import randint
-from ev import Character as BaseCharacter
+from evennia import DefaultCharacter
 
-class Character(BaseCharacter):
+class Character(DefaultCharacter):
     """
     Custom rule-restricted character. We randomize
     the initial skill and ability values bettween 1-10.
@@ -77,7 +148,7 @@ class Character(BaseCharacter):
 
 ### Rule module
 
-This is a module `game/gamesrc/world/rules.py`. 
+This is a module `mygame/world/rules.py`. 
 
 ```python
 from random import randint
@@ -151,15 +222,23 @@ def roll_challenge(character1, character2, skillname):
         raise RunTimeError("Skillname %s not found." % skillname)
 ```
 
-These few functions implement the entirety of our simple rule system. We have a function to check the "defeat" condition and reset the `HP` back to 100 again. We define a generic "skill" function. Multiple skills could all be added with the same signature; our `SKILLS` dictionary makes it easy to look up the skills regardless of what their actual functions are called. Finally, the access function `roll_challenge` just picks the skill and gets the result. 
+These few functions implement the entirety of our simple rule system.
+We have a function to check the "defeat" condition and reset the `HP`
+back to 100 again. We define a generic "skill" function. Multiple
+skills could all be added with the same signature; our `SKILLS`
+dictionary makes it easy to look up the skills regardless of what
+their actual functions are called. Finally, the access function
+`roll_challenge` just picks the skill and gets the result. 
 
-In this example, the skill function actually does a lot - it not only rolls results, it also informs everyone of their results via `character.msg()` calls. 
+In this example, the skill function actually does a lot - it not only
+rolls results, it also informs everyone of their results via
+`character.msg()` calls. 
 
 Here is an example of usage in a game command: 
 
 ```python
-from ev import Command
-from game.gamesrc.world import rules
+from evennia import Command
+from world import rules
 
 class CmdAttack(Command):
     """
@@ -184,4 +263,9 @@ class CmdAttack(Command):
 
         rules.roll_challenge(character1, character2, "combat")
 ```
-Note how simple the command becomes and how generic you can make it. It becomes simple to offer any number of Combat commands by just extending this functionality. And if you ever decided to, say, roll some other dice to determine hit chance, you don't have to change anything in your commands, but only inside your rules module. 
+
+Note how simple the command becomes and how generic you can make it.
+It becomes simple to offer any number of Combat commands by just
+extending this functionality. And if you ever decided to, say, roll
+some other dice to determine hit chance, you don't have to change
+anything in your commands, but only inside your rules module. 

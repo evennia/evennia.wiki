@@ -1,22 +1,31 @@
-This tutorial explains how you can create vehicles that can move around in your world. The tutorial will explain how to create a train, but this can be equally applied to create other kind of vehicles (cars, planes, boats, spaceships, submarines, ...).
+This tutorial explains how you can create vehicles that can move
+around in your world. The tutorial will explain how to create a train,
+but this can be equally applied to create other kind of vehicles
+(cars, planes, boats, spaceships, submarines, ...).
 
-###How it works
+## How it works
 
-Objects in Evennia have an interesting property: you can put any object inside another object. This is most obvious in rooms: a room in Evennia is just a specific type of object that holds other objects (including players).
+Objects in Evennia have an interesting property: you can put any
+object inside another object. This is most obvious in rooms: a room in
+Evennia is just a specific type of object that holds other objects
+(including players).
 
-Our train will be similar: it will be an object in which other objects can get inside.
+Our train will be similar: it will be an object in which other objects
+can get inside.
 
-### Creating our train object
+## Creating our train object
 
-The first step we need to do is create our train object, including a new typeclass.
-To do this, create a new file, for instance in `game/gamesrc/objects/train.py` with the following content:
+The first step we need to do is create our train object, including a
+new typeclass.
+To do this, create a new file, for instance in
+`mygame/typeclasses/train.py` with the following content:
 
 ```python
-# file objects/train.py
+# file mygame/typeclasses/train.py
 
-from ev import Object
+from evennia import DefaultObject
 
-class TrainObject(Object):
+class TrainObject(DefaultObject):
 
     def at_object_creation(self):
         #We'll add in code here later.
@@ -30,23 +39,28 @@ Now we can create our train in our game:
 @create/drop train:train.TrainObject
 ```
 
-Now this is just an object that doesn't do much yet... but we can already force our way inside it and back (assuming we created it in limbo). 
+Now this is just an object that doesn't do much yet... but we can
+already force our way inside it and back (assuming we created it in
+limbo). 
 
 ```
 @tel train 
 @tel limbo
 ```
 
-###Entering and leaving the train
+## Entering and leaving the train
 
-Using the `@tel`command like shown above is obviously not what we want: normal players will never be able to enter the train! To fix that we need to create some [commands](Commands): one for entering the train and another for leaving it again.
+Using the `@tel`command like shown above is obviously not what we
+want: normal players will never be able to enter the train! To fix
+that we need to create some [commands](Commands): one for entering the
+train and another for leaving it again.
 
-Let's create a new file in `game/gamesrc/commands/train.py`:
+Let's create a new command module as `mygame/commands/train.py`:
 
 ```python
-# file commands/train.py
+# mygame/commands/train.py
 
-from ev import Command, CmdSet
+from evennia import Command, CmdSet
 
 class CmdEnterTrain(Command):
     """
@@ -95,24 +109,29 @@ class CmdSetTrain(CmdSet):
         self.add(CmdLeaveTrain())
 ```
 
-These commands are obvious: `CmdEnterTrain` moves the location of the player to inside the train and `CmdLeaveTrain` does the opposite: it moves the player back to the current location of the train (back outside to its current location). We stacked them in a [cmdset](CmdSets) `CmdSetTrain` so they can be used.
+These commands are obvious: `CmdEnterTrain` moves the location of the
+player to inside the train and `CmdLeaveTrain` does the opposite: it
+moves the player back to the current location of the train (back
+outside to its current location). We stacked them in a
+[cmdset](CmdSets) `CmdSetTrain` so they can be used.
 
 To make the commands work we need to add this cmdset to our train typeclass:
 
 ```python
-# file objects/train.py
+# file mygame/typeclasses/train.py
 
-from ev import Object
-from game.gamesrc.commands.train import CmdSetTrain
+from evennia import DefaultObject
+from commands.train import CmdSetTrain
 
-class TrainObject(Object):
+class TrainObject(DefaultObject):
 
     def at_object_creation(self):
         self.cmdset.add_default(CmdSetTrain)
 
 ```
 
-If we now `@reload` our game and reset our train, those commands should work and we can now enter and leave the train:
+If we now `@reload` our game and reset our train, those commands
+should work and we can now enter and leave the train:
 
 ```
 @reload
@@ -121,19 +140,35 @@ enter train
 leave train
 ```
 
-Note the `@typeclass` command: this makes sure to reset already exixting train objects (instances of `train.TrainObject`). This makes sure the typeclass' `at_object_creation()` is called again (otherwise it is only called the very first an instance is created). 
+Note the `@typeclass` command: this makes sure to reset already
+exixting train objects (instances of `train.TrainObject`). This makes
+sure the typeclass' `at_object_creation()` is called again (otherwise
+it is only called the very first an instance is created). 
 
-###Locking down the commands
+## Locking down the commands
 
-If you have played around a bit, you've probably figured out that you can use `leave train` when outside the train and `enter train` when inside. This doesn't make any sense ... so let's go ahead and fix that.
-We need to tell Evennia that you can not enter the train when you're already inside or leave the train when you're outside. One solution to this is [locks](Locks): we will lock down the commands so that they can only be called if the player is at the correct location.
+If you have played around a bit, you've probably figured out that you
+can use `leave train` when outside the train and `enter train` when
+inside. This doesn't make any sense ... so let's go ahead and fix
+that.  We need to tell Evennia that you can not enter the train when
+you're already inside or leave the train when you're outside. One
+solution to this is [locks](Locks): we will lock down the commands so
+that they can only be called if the player is at the correct location.
 
-Right now commands defaults to the lock `cmd:all()`. The `cmd` lock type in combination with the `all()` lock function means that everyone can run those commands as long as they are in the same room as the train or inside the train. We're going to change this to check the location of the player and act accordingly.
+Right now commands defaults to the lock `cmd:all()`. The `cmd` lock
+type in combination with the `all()` lock function means that everyone
+can run those commands as long as they are in the same room as the
+train or inside the train. We're going to change this to check the
+location of the player and act accordingly.
 
-First of all we need to create a new lock function. Evennia comes with many builtin already, but none that we can use for locking a command in this particular case. Create a new file in `game/gamesrc/conf/lockfuncs.py`:
+First of all we need to create a new lock function. Evennia comes with
+many builtin already, but none that we can use for locking a command
+in this particular case. Create a new file in
+`mygame/server/conf/lockfuncs.py`:
 
 ```python
-# file conf/lockfuncs.py
+
+# file myconf/server/conf/lockfuncs.py
 
 def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
     """
@@ -145,21 +180,21 @@ def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
 
 ```
 
-You will also need to edit your `settings.py` file to tell Evennia that it should also look into this file for lock functions. Don't forget to also include the default lock functions:
+Our new lock function, `cmdinside`, can be used inside of functions.
+`accessed_obj` is the Command object (in our case this will be
+`CmdEnterTrain` and `CmdLeaveTrain`. Every command has an `obj`
+property: this is the owner of the command. Since we added those
+commands to our train object, the owner will be that train object.
+`accessing_obj` is the object that called the command: the Character
+entering/leaving in our case.
 
-```python
-...
-LOCK_FUNC_MODULES = ["src.locks.lockfuncs",
-                     "game.gamesrc.conf.lockfuncs"]
-...
-```
+What this function does is to check that the player's location is the
+same as the train object. If it is it means the player is inside the
+train. Otherwise it means the player is somewhere else and the check
+will fail.
 
-Our new lock function, `cmdinside`, can be used inside of functions. `accessed_obj` is the Command object (in our case this will be `CmdEnterTrain` and `CmdLeaveTrain`. Every command has an `obj` property: this is the owner of the command. Since we added those commands to our train object, the owner will be that train object.
-`accessing_obj` is the object that called the command: the Character entering/leaving in our case.
-
-What this function does is to check that the player's location is the same as the train object. If it is it means the player is inside the train. Otherwise it means the player is somewhere else and the check will fail.
-
-The next step is to actually use this new lock function to create a lock of type `cmd`:
+The next step is to actually use this new lock function to create a
+lock of type `cmd`:
 
 ```python
 # file commands/train.py
@@ -175,20 +210,29 @@ class CmdLeaveTrain(Command):
 ...
 ```
 
-Notice how we use the `not` here so that we can use the same `cmdinside` to check if we are inside and outside, without having to create two separate lock functions.
+Notice how we use the `not` here so that we can use the same
+`cmdinside` to check if we are inside and outside, without having to
+create two separate lock functions. After a `@reload` our commands
+should be locked down. 
 
-After a `@reload` our commands should be locked down. _But!_ If you're logged in as super user (the first user), then they won't work: the super user ignores lock functions. To still try it you need to `@quell` first.
+Note: If you're logged in as super user (the first user), then they
+won't work: the super user ignores lock functions. To still try it you
+need to `@quell` first.
 
-###Making our train move
+## Making our train move
 
-Now that we can enter and leave the train, it's time to make it move. There are different things we need to consider for this:
+Now that we can enter and leave the train, it's time to make it move.
+There are different things we need to consider for this:
 
 * Who can control your vehicle? The first player to enter it, only players that have a certain "drive" skill, automatically?
 * Where should it go? Can the player steer the vehicle to go somewhere else or will it always follow the same route?
 
-For our example train we're going to go with automatic movement through a predefined route. The train will stop for a bit at the start and the end of the route to allow players to enter and leave it.
+For our example train we're going to go with automatic movement
+through a predefined route. The train will stop for a bit at the start
+and the end of the route to allow players to enter and leave it.
 
-Go ahead and create some rooms for our train. Make a list of the room ids along the route (using the `@ex` command).
+Go ahead and create some rooms for our train. Make a list of the room
+ids along the route (using the `@ex` command).
 
 ```
 @dig/tel South station
@@ -212,11 +256,11 @@ Next we will tell the train how to move and which route to take.
 ```python
 # file objects/train.py
 
-from ev import Object, search_object
+from evennia import DefaultObject, search_object
 
-from game.gamesrc.commands.train import CmdSetTrain
+from commands.train import CmdSetTrain
 
-class TrainObject(Object):
+class TrainObject(DefaultObject):
 
     def at_object_creation(self):
         self.cmdset.add_default(CmdSetTrain)
@@ -248,11 +292,17 @@ class TrainObject(Object):
             self.msg_contents("The train is moving forward to %s." % (room.name, ))
 ```
 
-We added a lot of code here. Since we changed the `at_object_creation` to add in variables we will have to reset our train object like earlier (using the `@typeclass/force/reset` command).
+We added a lot of code here. Since we changed the `at_object_creation`
+to add in variables we will have to reset our train object like
+earlier (using the `@typeclass/force/reset` command).
 
-We are keeping track of a few different things now: whether the train is moving or standing still, which direction the train is heading to and what rooms the train will pass through.
+We are keeping track of a few different things now: whether the train
+is moving or standing still, which direction the train is heading to
+and what rooms the train will pass through.
 
-We also added some methods: one to start moving the train, another to stop and a third that actually moves the train to the next room in the list. Or makes it stop driving if it reaches the last stop.
+We also added some methods: one to start moving the train, another to
+stop and a third that actually moves the train to the next room in the
+list. Or makes it stop driving if it reaches the last stop.
 
 Let's try it out, using `@py` to call the new train functionality:
 
@@ -265,20 +315,26 @@ enter train
 
 You should see the train moving forward one step along the rail road.
 
-###Adding in scripts
+## Adding in scripts
 
-If we wanted full control of the train we could now just add a command to step it along the track when desired. We want the train to move on its own though, without us having to force it by manually calling the `goto_next_room` method.
+If we wanted full control of the train we could now just add a command
+to step it along the track when desired. We want the train to move on
+its own though, without us having to force it by manually calling the
+`goto_next_room` method.
 
-To do this we will create two [scripts](Scripts): one script that runs when the train has stopped at a station and is responsible for starting the train again after a while. The other script will take care of the driving.
+To do this we will create two [scripts](Scripts): one script that runs
+when the train has stopped at a station and is responsible for
+starting the train again after a while. The other script will take
+care of the driving.
 
-Let's make a new file in `game/gamesrc/scripts/train.py`
+Let's make a new file in `mygame/typeclasses/trainscript.py`
 
 ```python
-# file scripts/train.py
+# file mygame/typeclasses/trainscript.py
 
-from ev import Script
+from evennia import DefaultScript
 
-class TrainStoppedScript(Script):
+class TrainStoppedScript(DefaultScript):
 
     def at_script_creation(self):
         self.key = "trainstopped"
@@ -311,14 +367,20 @@ class TrainDrivingScript(Script):
         self.obj.scripts.add(TrainStoppedScript)
 ```
 
-Those scripts work as a state system: when the train is stopped, it waits for 30 seconds and then starts again. When the train is driving, it moves to the next room every second. The train is always in one of those two states - both scripts take care of adding the other one once they are done.
+Those scripts work as a state system: when the train is stopped, it
+waits for 30 seconds and then starts again. When the train is driving,
+it moves to the next room every second. The train is always in one of
+those two states - both scripts take care of adding the other one once
+they are done.
 
-As a last step we need to link the stopped-state script to our train, reload the game and reset our train again., and we're ready to ride it around!
+As a last step we need to link the stopped-state script to our train,
+reload the game and reset our train again., and we're ready to ride it
+around!
 
 ```python
 # file objects/train.py
 
-from game.gamesrc.scripts.train import TrainStoppedScript
+from trainscript import TrainStoppedScript
 
 class TrainObject(Object):
 
@@ -343,9 +405,10 @@ enter train
 leave train
 ```
 
-Our train will stop 30 seconds at each end station and then turn around to go back to the other end.
+Our train will stop 30 seconds at each end station and then turn
+around to go back to the other end.
 
-###Expanding
+## Expanding
 
 This train is very basic and still has some flaws. 
 

@@ -9,7 +9,10 @@ Building basics
 -  `Default in-game commands`_
 -  `Building Quick-start`_
 -  `Giving build permissions to others`_
--  `Adding colours and other text tags`_
+-  `Adding text tags`_
+-  `Colored text`_
+-  `Clickable links`_
+-  `Inline functions`_
 -  `Customizing the connection screen`_
 
 Advanced building and World building
@@ -29,7 +32,10 @@ The Tutorial world
 .. _Default in-game commands: Default-Command-Help.html
 .. _Building Quick-start: Building-Quickstart.html
 .. _Giving build permissions to others: Building-Permissions.html
-.. _Adding colours and other text tags: Colours.html
+.. _Adding text tags: TextTags.html
+.. _Colored text: https://github.com/evennia/evennia/wiki/TextTags#colored-text
+.. _Clickable links: https://github.com/evennia/evennia/wiki/TextTags#clickable-links
+.. _Inline functions: https://github.com/evennia/evennia/wiki/TextTags#inline-functions
 .. _Customizing the connection screen: Connection-Screen.html
 .. _Overview of batch processors: Batch-Processors.html
 .. _Batch-command processor: Batch-Command-Processor.html

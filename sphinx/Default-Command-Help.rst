@@ -90,14 +90,14 @@ A-Z
 -  `drop`_ - drop something
 -  `get`_ - pick up something
 -  `give`_ - give away something to someone
--  `help`_ - view help or a list of topics
--  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp>`__
-   - get help when in unconnected-in state
+-  `help`_ - get help when in unconnected-in state
+-  `help <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp>`__
+   - view help or a list of topics
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look while out-of-character
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
-   - look at location or object
+-  `look`_ - look at location or object
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
+   - look while out-of-character
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -494,7 +494,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
                   since it was first created.
 
         Create one or more copies of an object. If you don't supply any targets,
-        one exact copt of the original object will be created with the name *_copy.
+        one exact copy of the original object will be created with the name *_copy.
 
 `open source (building.py)`_
 
@@ -558,10 +558,10 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Creates one or more new objects. If typeclass is given, the object
         is created as a child of this typeclass. The typeclass script is
-        assumed to be located under game/gamesrc/objects and any further
+        assumed to be located under types/ and any further
         directory structure is given in Python notation. So if you have a
         correct typeclass 'RedButton' defined in
-        game/gamesrc/objects/examples/red_button.py, you could create a new
+        types/examples/red_button.py, you could create a new
         object of this type like this:
 
            @create/drop button;red : examples.red_button.RedButton
@@ -1152,6 +1152,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @typclass[/switch] <object> [= <typeclass.path>]
           @type                     ''
           @parent                   ''
+          @swap - this is a shorthand for using /force/reset flags.
 
         Switch:
           reset - clean out *all* the attributes on the object -
@@ -1589,7 +1590,7 @@ delcom (CmdDelCom)
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = “delcom”
--  aliases = [‘delaliaschan, delchanalias’]
+-  aliases = [‘delaliaschan’, ‘delchanalias’]
 -  `locks`_ = “cmd:not perm(channel\_banned)”
 -  `help\_category`_ = “Comms”
 -  ``__doc__`` string (`auto-help`_):
@@ -2171,7 +2172,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 -  key = `"@quit`_"
--  aliases = []
+-  aliases = [‘quit’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
@@ -2343,7 +2344,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
           inherits_from(obj, parent) : check object inheritance
 
         You can explore The evennia API from inside the game by calling
-        ev.help(), ev.managers.help() etc.
+        evennia.help(), evennia.managers.help() etc.
 
         {rNote: In the wrong hands this command is a severe security risk.
         It should only be accessible by trusted server admins/superusers.{n
@@ -2393,7 +2394,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
           @reset
 
         A cold reboot. This works like a mixture of @reload and @shutdown,
-        - all shutdown hooks will be called and non-persistent scrips will
+        - all shutdown hooks will be called and non-persistent scripts will
         be purged. But the Portal will not be affected and the server will
         automatically restart again.
 
@@ -2768,10 +2769,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _drop: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop
 .. _get: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget
 .. _give: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive
-.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp
+.. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose

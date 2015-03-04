@@ -6,22 +6,17 @@
 #
 #
 
-import os, sys, collections, glob
-from os.path import dirname, abspath, sep
+import evennia
+evennia._init()
 
-EVROOT = "%s%s%s" % (dirname(dirname(dirname(abspath(__file__)))), sep, "evennia-trunk")
-EVGAME = "%s%s%s" % (EVROOT, sep, "game")
-sys.path.insert(0, EVROOT)
-sys.path.insert(1, EVGAME)
-os.environ['DJANGO_SETTINGS_MODULE'] = 'game.settings'
+import os, collections, glob
+from os.path import sep
 
 __all__ = ("run_update")
 
-from src.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin, cmdset_session
-from src.utils.utils import all_from_module, mod_import
-from django.conf import settings
+from evennia.commands.default import cmdset_character, cmdset_player, cmdset_unloggedin, cmdset_session
+from evennia.utils.utils import all_from_module, mod_import
 
-SRC = settings.SRC_DIR
 
 HEADER = \
 """[](Auto-generated list of default Evennia commands)
@@ -80,7 +75,7 @@ def get_command_docs(directory="commands/default/"):
     """
     Loads all commands from their locations
     """
-    directory = SRC + sep + directory
+    directory = os.path.join(os.path.dirname(os.path.abspath(evennia.__file__)), directory)
     print "directory set to %s" % directory
     NOUSE = ("muxcommand.py", "syscommands.py", "tests.py")
 

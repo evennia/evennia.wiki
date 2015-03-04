@@ -1,22 +1,35 @@
 Directory Overview
 ==================
 
+Evennia library layout:
+-----------------------
+
 ::
 
+    bin/ 
     evennia/  
-      ev.py
+      __init__.py
+      commands/
+      comms/ 
       contrib/
-      docs/   
-      game/
-      locale/ 
-      src/ 
+      game_template/
+      help/
+      locale/
+      locks/
+      objects/
+      players/
+      scripts/
+      server/
+      settings_default.py
+      typeclasses/
+      utils/
+      web/
 
-Evennia’s main directory (``evennia``) is divided into five sub
-directories - ``src/``, ``game/``, ``contrib/`` , ``locale`` and
-``doc/``. The first two are the most important ones. ``game/`` is the
-place where you will create your own game, whereas ``src/`` is the home
-of the Evennia server itself. Your code should usually just import
-resources from ``src/`` and not change anything in there.
+| Evennia’s main repository (the folder you get when pulling from GIT)
+| has two main directories, ``bin/`` and ``evennia/``. The ``bin/``
+directory
+| holds install-specific things are are not relevant once you have
+| installed Evennia. The interesting stuff is in ``evennia``.
 
 All directories contain files ending in ``.py``. These are Python
 *modules* and are the basic units of Python code. The roots of
@@ -188,7 +201,7 @@ identified by containing a file ``models.py`` and usually
 
 A Django *model* is a template for how to save data to the database. In
 order to offer full-persistence, Evennia uses models extensively. They
-are defined in the respeective ``model.py`` file. The ``managers.py``
+are defined in the respective ``model.py`` file. The ``managers.py``
 contains classes for accessing existing objects in the database. The
 ``admin.py`` file tells Django’s web features to automatically build a
 nice web-based admin interface to the database. This means that you can
@@ -312,7 +325,7 @@ modules from.
 
 .. _Internationalization: Internationalization.html
 .. _Tutorial World: Tutorial-World-Introduction.html
-.. _get started: Getting%20Started.html
+.. _get started: Getting-Started.html
 .. _Object: Objects.html
 .. _Commands: Commands.html
 .. _Scripts: Scripts.html

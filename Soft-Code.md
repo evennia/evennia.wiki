@@ -1,32 +1,34 @@
 [](Details Evennia's position on using Softcode along with some history.)
 <wiki:toc max_depth="3" />
 
-Evennia was originally created in order to provide a MUX/MUSH-style development environment without the kludgery of softcode. Although it has since grown to be adaptable to any style of MU\*, it still ships with 'MUX-like' default commands. 
-
-This document will provide a quick overview of what softcode is, why it drove us to write Evennia, and why we instead use Python.
-
 Softcode is a very simple programming language that was created for in-game development on TinyMUD derivatives such as MUX, PennMUSH, TinyMUSH, and RhostMUSH. The idea is that by providing a stripped down, minimalistic language for in-game use, you can allow quick and easy building and game development to happen without having to learn C/C++. There is an added benefit of not having to have to hand out shell access to all developers, and permissions can be used to alleviate many security problems.
 
-Writing and installing softcode is done through a MUD client. Thus it is not a formatted language. Each softcode function is a single line of varying size. Some functions can be a half of a page long due to this, which is obviously not very readable. The lack of formatting is one of the big reasons Evennia exists today. Bigger projects tend to choke under their own weight after time unless your entire staff has a good understanding of functional programming practices.
+Writing and installing softcode is done through a MUD client. Thus it is not a formatted language. Each softcode function is a single line of varying size. Some functions can be a half of a page long or more which is obviously not very readable nor (easily) maintainable over time.
 
 ## Examples of Softcode
 
 Here is a simple 'Hello World!' command:
 
+```bash
     @set me=HELLO_WORLD.C:$hello:@pemit %#=Hello World!
+```
 
 Pasting this into a MUX/MUSH and typing 'hello' will theoretically yield 'Hello World!', assuming certain flags are not set on your player object.
 
 Setting attributes is done via `@set`. Softcode also allows the use of the ampersand (`&`) symbol. This shorter version looks like this:
 
+```bash
     &HELLO_WORLD.C me=$hello:@pemit %#=Hello World!
+```
 
 Perhaps I want to break the Hello World into an attribute which is retrieved when emitting:
 
+```bash
     &HELLO_VALUE.D me=Hello World
     &HELLO_WORLD.C me=$hello:@pemit %#=[v(HELLO_VALUE.D)]
+```
 
-The v() function returns the HELLO_VALUE.D attribute on the object that the command resides (`me`, which is yourself in this case). This should yield the same output as the first example.
+The `v()` function returns the `HELLO_VALUE.D` attribute on the object that the command resides (`me`, which is yourself in this case). This should yield the same output as the first example.
 
 If you are still curious about how Softcode works, take a look at some external resources:
 
@@ -35,11 +37,12 @@ If you are still curious about how Softcode works, take a look at some external 
 
 ## Problems with Softcode
 
-Softcode is excellent at what it was intended for: simple things. It is an incredible tool if used for its intended purposes - an interactive object, a room with ambiance, simple global commands, simple economies and coded systems. However, once you start to try to write something like a complex combat system or a higher end economy, you're likely to find yourself buried under a mountain of functions that span various objects and are of various length.
+Softcode is excellent at what it was intended for: *simple things*. It is a great tool for making an interactive object, a room with ambiance, simple global commands, simple economies and coded systems. 
+However, once you start to try to write something like a complex combat system or a higher end economy, you're likely to find yourself buried under a mountain of functions that span multiple objects across your entire code. 
 
-Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they were even seven or eight years ago, they can still stutter under the weight of the more complex systems if not designed properly.
+Not to mention, softcode is not an inherently fast language. It is not compiled, it is parsed with each calling of a function. While MUX and MUSH parsers have jumped light years ahead of where they once were they can still stutter under the weight of more complex systems if not designed properly. 
 
-To further illustrate the lack of readability for building larger systems in softcode, here is another example, PennMush softcode this time, for implementing an "+info" command (it allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players):
+To further illustrate the lack of readability for building larger systems in softcode, here is another example, PennMush softcode this time, for implementing a `+info` command. It allows you to store pages of extra character info that is later confirmed by admins and can be viewed by other players:
 
 ```
     &INC`SET u(ifo)=@include u(ifo)/INC`TARGET;@include  \
@@ -111,10 +114,10 @@ Softcode is great in that it allows a mid to large sized staff all work on the s
 
 ## Our Solution
 
-For the hobbyist who would like the option to use a full-featured language, we created Evennia. We are no longer bound to single lines of softcode. Game developers now have access to the entire library of Python modules out there in the wild. Our complex systems may be organized neatly into modules, sub-modules, or even broken out into entire Python packages.
+Evennia shuns in-game softcode for on-disk Python modules. Python is a popular, mature and professional programming language. You code it using the conveniences of modern text editors. Evennia developers have access to the entire library of Python modules out there in the wild - not to mention the vast online help resources available. Python code is not bound to one-line functions on objects but complex systems may be organized neatly into real source code modules, sub-modules, or even broken out into entire Python packages as desired.
 
-So what is *not* included in Evennia proper is a MUX/MOO-like online player coding system.  Advanced coding in Evennia is primarily intended to be done outside the game, in full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
+So what is *not* included in Evennia is a MUX/MOO-like online player coding system.  Advanced coding in Evennia is primarily intended to be done outside the game, in full-fledged Python modules. Advanced building is best handled by extending Evennia's command system with your own sophisticated building commands. We feel that with a small development team you are better off using a professional source-control system (svn, git, bazaar, mercurial etc) anyway.
 
 ## Your Solution
 
-Adding advanced and flexible building commands to your game is easy and will probably be enough to satisfy most creative builders. However, if you really, *really* want to offer online coding there is of course nothing stopping you from adding that to Evennia, no matter our recommendations. You could even re-implement MUX' softcode in Python should you be very ambitious. 
+Adding advanced and flexible building commands to your game is easy and will probably be enough to satisfy most creative builders. However, if you really, *really* want to offer online coding, there is of course nothing stopping you from adding that to Evennia, no matter our recommendations. You could even re-implement MUX' softcode in Python should you be very ambitious. 

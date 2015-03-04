@@ -1,14 +1,31 @@
 [](Shows where everything is in the codebase.)
 
+## Evennia library layout:
+    
+    bin/ 
     evennia/  
-      ev.py
+      __init__.py
+      commands/
+      comms/ 
       contrib/
-      docs/   
-      game/
-      locale/ 
-      src/ 
+      game_template/
+      help/
+      locale/
+      locks/
+      objects/
+      players/
+      scripts/
+      server/
+      settings_default.py
+      typeclasses/
+      utils/
+      web/
 
-Evennia's main directory (`evennia`) is divided into five sub directories -  `src/`, `game/`, `contrib/` , `locale` and `doc/`. The first two are the most important ones. `game/` is the place where you will create your own game, whereas `src/` is the home of the Evennia server itself. Your code should usually just import resources from `src/` and not change anything in there. 
+
+Evennia's main repository (the folder you get when pulling from GIT)
+has two main directories, `bin/` and `evennia/`. The `bin/` directory
+holds install-specific things are are not relevant once you have
+installed Evennia. The interesting stuff is in `evennia`. 
 
 All directories contain files ending in `.py`. These are Python *modules* and are the basic units of Python code. The roots of directories also have empty files named `__init__.py`. These are required by Python so as to be able to find and import modules in other directories. When you have run Evennia at least once you will find that there will also be `.pyc` files appearing, these are pre-compiled binary versions of the `.py` files to speed up execution.  
 

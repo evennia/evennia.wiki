@@ -1,6 +1,4 @@
 [](Out-of-band communication.)
-*This page describes out-of-band communication as per the devel
-branch of Evennia. Use with caution until devel-branch merges.*
 
 *Out-of-band data* (OOB) is data sent between Evennia and the user's
 client without this data appearing in the client's text window. The

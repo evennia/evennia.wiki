@@ -7,12 +7,16 @@ will be lost.*
 A-Z
 ---
 
-There are 95 entries in the wiki.
+| <<<<<<< HEAD
+| There are 95 entries in the wiki.
+| =======
+| There are 90 entries in the wiki.
 
--  `Adding command tutorial`_ - First configuration and steps for
-   changing commands.
--  `Adding object typeclass tutorial`_ - Describes where things are in
-   the distribution and how things are organized.
+                            master
+
+-  `Adding command tutorial`_ - First steps for changing commands.
+-  `Adding object typeclass tutorial`_ - Describes adding a simple
+   typeclass.
 -  `Administrative docs`_ - Administration section index.
 -  `Apache config`_ - Optional info for using Apache as a webserver
    instead of Evennia’s own.
@@ -33,16 +37,18 @@ There are 95 entries in the wiki.
    permission hierarchy.
 -  `Building quickstart`_ - Introduces some basic commands and builds
    some example objects.
--  `Caches`_ - Description of the memory caching done under the hood
-   (advanced).
 -  `Choosing an sql server`_ - Information about the various database
    systems which are supported.
 -  `Coding introduction`_ - Some brief points to think about when
    starting to use the system.
 -  `Coding utils`_ - A non-complete list of some of the useful code
    utilities in src/utils.
--  `Colours`_ - Describes the markup for adding colours and other tags
-   to text.
+   <<<<<<< HEAD
+-  `Colours`_ - Describes the markup for adding colours and other tags to text.
+   ============================================================================
+
+                               master
+
 -  `Command cooldown`_ - A tutorial for making commands that cannot be
    repeated until after a cooldown time has passed.
 -  `Command duration`_ - A tutorial for creating commands that take time
@@ -58,6 +64,7 @@ There are 95 entries in the wiki.
 -  `Connection screen`_ - Describes how to change the connection screen
    you see when first logging on.
 -  `Contributing`_ - How to help out in the development of Evennia.
+-  `Custom protocols`_ - Implementing new server protocols (advanced).
 -  `Default command help`_ - Auto-generated list of default Evennia
    commands
 -  `Default exit errors`_ - A tutorial for changing what error you get
@@ -65,8 +72,7 @@ There are 95 entries in the wiki.
 -  `Developer central`_ - Main hub for all technical developer and
    coding information.
 -  `Directory overview`_ - Shows where everything is in the codebase.
--  `Ev api`_ - An alias-module, the easiest way to access and learn what
-   is available.
+-  `Evennia api`_ - The top level evennia API module.
 -  `Evennia devel`_ - Changelog over Evennia development over the years.
 -  `Evennia introduction`_ - The first introduction to what Evennia is.
    You should have read this already.
@@ -76,7 +82,6 @@ There are 95 entries in the wiki.
    setting everything up before you can start to code.
 -  `Game planning`_ - A list of things to think about before jumping
    into making your first game.
--  `Getting help`_ - How to get help if you are stuck.
 -  `Getting started`_ - Explains how to download, install and start
    Evennia for the first time.
 -  `Guest logins`_ - A page about Guest logins.
@@ -107,13 +112,11 @@ There are 95 entries in the wiki.
    in-game things.
 -  `Online setup`_ - Goes through the options for getting your game
    visible online and how to do it.
--  `Oob`_ - Unfinished.
+-  `Oob`_ - Out-of-band communication.
 -  `Players`_ - This stores passwords and acts as the ‘account’ that
    controls in-game characters.
 -  `Portal and server`_ - The two processes that make up the running
    Evennia server are described.
--  `Portal sessions and protocols`_ - Implementing new server protocols
-   (advanced).
 -  `Profiling`_ - A page about Profiling.
 -  `Quirks`_ - Some less-than-intuitive things we know people have
    trouble getting their heads around.
@@ -134,10 +137,11 @@ There are 95 entries in the wiki.
    entities.
 -  `Text encodings`_ - Technical discussion about how to deal with text
    using different character sets.
--  `The settings file`_ - Describes the Settings file and some caveats.
+-  `Texttags`_ - Describes the markup for adding colours and other tags
+   to text.
 -  `Ticker scripts`_ - How to set up tickers that trigger objects at
    regular intervals.
--  `Tickerhandler`_ - A page about Tickerhandler.
+-  `Tickerhandler`_ - Used to repeatedly ‘tick’ a method on an Object
 -  `Turn based combat system`_ - Describes how to build a combat system
    from scratch
 -  `Tutorial for basic mush like game`_ - A long tutorial for building a
@@ -168,8 +172,6 @@ There are 95 entries in the wiki.
 -  `Web tutorial`_ - Gives examples on how to customize the the web
    interface.
 -  `Wiki index`_ - This very index.
--  `Workshop`_ - A discontinued project by an old dev.
--  `Workshop default game`_ - A discontinued project by an old dev.
 -  `Zones`_ - Using Tags to implement game Zones.
 
 .. _Adding command tutorial: Adding-Command-Tutorial.html
@@ -185,11 +187,10 @@ There are 95 entries in the wiki.
 .. _Builder docs: Builder-Docs.html
 .. _Building permissions: Building-Permissions.html
 .. _Building quickstart: Building-Quickstart.html
-.. _Caches: Caches.html
 .. _Choosing an sql server: Choosing-An-SQL-Server.html
-.. _Coding introduction: Coding%20Introduction.html
+.. _Coding introduction: Coding-Introduction.html
 .. _Coding utils: Coding-Utils.html
-.. _Colours: Colours.html
+.. _Colours: Colours
 .. _Command cooldown: Command-Cooldown.html
 .. _Command duration: Command-Duration.html
 .. _Command prompt: Command-Prompt.html
@@ -198,18 +199,18 @@ There are 95 entries in the wiki.
 .. _Communications: Communications.html
 .. _Connection screen: Connection-Screen.html
 .. _Contributing: Contributing.html
+.. _Custom protocols: Custom-Protocols.html
 .. _Default command help: Default-Command-Help.html
 .. _Default exit errors: Default-Exit-Errors.html
 .. _Developer central: Developer-Central.html
 .. _Directory overview: Directory-Overview.html
-.. _Ev api: ev-API.html
+.. _Evennia api: Evennia-API.html
 .. _Evennia devel: Evennia-Devel.html
 .. _Evennia introduction: Evennia-Introduction.html
-.. _Execute python code: Execute%20Python%20Code.html
+.. _Execute python code: Execute-Python-Code.html
 .. _First steps coding: First-Steps-Coding.html
 .. _Game planning: Game-Planning.html
-.. _Getting help: Getting-Help.html
-.. _Getting started: Getting%20Started.html
+.. _Getting started: Getting-Started.html
 .. _Guest logins: Guest-Logins.html
 .. _Help system: Help-System.html
 .. _Home: Home.html
@@ -223,14 +224,13 @@ There are 95 entries in the wiki.
 .. _Links: Links.html
 .. _Locks: Locks.html
 .. _Manually configuring colour: Manually-Configuring-Colour.html
-.. _New models: New%20Models.html
+.. _New models: New-Models.html
 .. _Nicks: Nicks.html
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
 .. _Oob: OOB.html
 .. _Players: Players.html
 .. _Portal and server: Portal-And-Server.html
-.. _Portal sessions and protocols: Portal-Sessions-and-Protocols.html
 .. _Profiling: Profiling.html
 .. _Quirks: Quirks.html
 .. _Roadmap: Roadmap.html
@@ -244,7 +244,7 @@ There are 95 entries in the wiki.
 .. _Start stop reload: Start-Stop-Reload.html
 .. _Tags: Tags.html
 .. _Text encodings: Text-Encodings.html
-.. _The settings file: The-Settings-File.html
+.. _Texttags: TextTags.html
 .. _Ticker scripts: Ticker-Scripts.html
 .. _Tickerhandler: TickerHandler.html
 .. _Turn based combat system: Turn%20based%20Combat%20System.html
@@ -264,6 +264,4 @@ There are 95 entries in the wiki.
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html
 .. _Wiki index: Wiki-Index.html
-.. _Workshop: Workshop.html
-.. _Workshop default game: Workshop-Default-Game.html
 .. _Zones: Zones.html

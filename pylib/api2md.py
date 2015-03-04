@@ -1,0 +1,510 @@
+"""
+Parse a module and output correct Markdown autodocs for github wiki
+
+To use, import this module from an evennia-aware shell and
+run the api2md() function.
+
+"""
+
+import os
+import re
+import textwrap
+import inspect
+from inspect import (getdoc, getargspec, getsourcefile,
+                     getsourcelines, getmembers, getclasstree)
+
+
+_RE_BLOCKSTART = re.compile(r"(Args:|Arguments:|Kwargs:|Keyword Arguments:|Returns:|Notes:|Examples:)", re.IGNORECASE)
+_RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
+
+#
+# String templates
+#
+
+_FUNC = \
+"""{section} {header}
+[{path}]
+```python
+{funcname}({args}{kwargs}{vargs}{vkwargs})
+```
+{doc}
+
+"""
+
+_CLASS = \
+"""-------------------
+
+{section} {header}
+[{path}]
+
+{doc}
+
+{init}
+
+{handlers}
+
+{methods}
+
+"""
+
+_MODULE = \
+"""
+**Source:** {path} | {up}
+
+-------------------
+
+{doc}
+
+-------------------
+
+**Module functions**
+
+{functree}
+
+-------------------
+
+ **Module classes**
+
+{clstree}
+
+_(classes found in this module are **bold**)_
+
+-------------------
+
+{functions}
+
+{classes}
+
+"""
+
+_PACKAGE = \
+"""
+**Source:** {path} | {up}
+
+-------------------
+
+{doc}
+
+-----------------
+
+**Modules**
+
+{tree}
+
+"""
+
+_API = \
+"""# Evennia Library API
+
+*These pages are automatically generated
+from sources. Manual changes will be lost.*
+
+{tree}
+
+"""
+
+
+#
+# Functions
+#
+
+def tomdfile(string, filename, outpath="."):
+    """
+    Import a module path and create an api doc from it
+
+    Args:
+        string (str): string with libe breaks to write to file.
+        filename (str): filename without the .md
+    """
+    mdfile = "%s.md" % filename
+    with open(os.path.join(outpath, mdfile), "w") as f:
+        f.write(string)
+    print "wrote %s." % mdfile
+
+
+def parentlink(modname):
+    """
+    Find parent path to modname by
+    cutting away one level up.
+    """
+    ndots = modname.count(".")
+    if not ndots:
+        # we are at the root
+        parent = "(at top)"
+    else:
+        parent, rest = modname.rsplit(".", 1)
+        parent = "**[^up](%s)**" % mdfilename(parent)
+    return parent
+
+
+def mdfilename(module):
+    """
+    Calculate the markdown file name (sans the .md) from the module
+    name.
+
+    Args:
+        module (module or str): Will extract the module name or use
+            it straight off.
+
+    """
+    if isinstance(module, basestring):
+        modfile = module
+    else:
+        modfile = module.__name__
+    mdfile = modfile
+    return mdfile
+
+
+def modtree(package):
+    """
+    Create a module tree representation with the
+    submodules of the given package
+    """
+    out = []
+    indent = 1
+    pname = package.__name__
+    track = []
+
+    def _recursive(module, out, track, indent):
+        modules = getmembers(module, inspect.ismodule)
+        modules = [(mname, mod) for mname, mod in modules if mod.__name__.startswith(pname) and mname not in track]
+        for mname, mod in modules:
+            track.append(mname)
+            _recursive(mod, out, track, indent + 2)
+        mname = module.__name__
+        out.append(" " * indent + "- [%s](%s)" % (mname, mdfilename(mname)))
+    _recursive(package, out, track, indent)
+
+    return textwrap.dedent("\n".join(reversed(out)))
+
+
+def clstree(module):
+    """
+    Create a class tree representation based on the classes
+    in a module
+
+    Args:
+        module (module): module storing classes going into the tree.
+
+    """
+    modname = module.__name__
+    out = []
+    indent = 1
+
+    classes = getmembers(module, inspect.isclass)
+    tree = getclasstree([t[1] for t in makeiter(classes)])
+
+    def _recursive(node, out, indent):
+        if isinstance(node, list):
+            # a nesting
+            for nod in node:
+                _recursive(nod, out, indent + 2)
+        else:
+            # a class
+            cls = node[0]
+            cname = cls.__name__
+            cfilename = cls.__module__
+            if not cfilename == "__builtin__":
+                if "evennia" in cls.__module__:
+                    if cls.__module__ == modname:
+                        # class is defined in this module
+                        link = "- _**[%s](%s#%s)**_"
+                    else:
+                        # include but don't emphasize
+                        link = "- [%s](%s#%s)"
+                    link = link % (cls.__name__, mdfilename(cfilename), cname.lower())
+                else:
+                    link = "- %s" % cname
+                out.append(" " * indent + link)
+            else:
+                out.append(" " * indent + "- %s (_builtin_)" % cname)
+    _recursive(tree, out, indent)
+
+    return textwrap.dedent("\n".join(out))
+
+
+def getsourcepath(obj):
+    """
+    Create a path string with line info for
+    using in a markdown link
+    """
+    path = getsourcefile(obj)
+    if not "evennia" in path:
+        # this can happen with e.g.
+        # inlinefunc-wrapped functions
+        if hasattr(obj, "__module__"):
+            path = "%s.%s" % (obj.__module__, obj.__name__)
+        else:
+            path = obj.__name__
+        path = path.replace(".", "/")
+    pre, post = path.rsplit("evennia/", 1)
+    try:
+        lineno = "#L%s" % getsourcelines(obj)[1]
+    except IOError:
+        # no code found
+        lineno = ""
+    return "evennia/" + post + lineno
+
+
+def makeiter(obj):
+    """
+    Make iterable
+    """
+    return obj if hasattr(obj, '__iter__') else [obj]
+
+
+def doc2md(func, depth=4):
+    """
+    Parse docstring (parsed with getdoc) according to Google-style
+    formatting and convert to markdown. We support the following
+    Google style syntax:
+
+    Args/Arguments
+    Kwargs/Keyword arguments
+    Returns
+    Raises
+    Notes
+    Examples
+
+    """
+    section = "#" * depth
+    doc = getdoc(func) or ""
+    blockindent = 0
+    argindent = 1
+    out = []
+
+    for line in doc.split("\n"):
+        indent = len(line) - len(line.lstrip())
+        line = line.lstrip()
+        if _RE_BLOCKSTART.match(line):
+            # start of a new block
+            blockindent = indent
+            out.append("%s %s" % (section, line))
+        elif indent > blockindent:
+            if _RE_ARGSTART.match(line):
+                # start of new argument
+                out.append(" "*blockindent + " - " + _RE_ARGSTART.sub(r"**\1** (\2): \3", line))
+                argindent = indent
+            elif indent > argindent:
+                out.append(" "*(blockindent + 2) + line)
+            else:
+                out.append(line)
+        else:
+            # free text
+            out.append(line)
+
+    return "> " + "\n> ".join(out)
+
+
+def func2md(func, clsname="", depth=3):
+    """
+    Take a function (or method) and document it.
+
+    Args:
+        clsname (str, optional): class name to prepend to funcname.
+        depth (int, optional): number of ### to append to function name
+
+    """
+    section = "#" * depth
+    funcname = func.__name__
+    escfuncname = "`%s`" % funcname if funcname.startswith("_") else funcname
+    header = "%s%s" % ("%s." % clsname if clsname else "", escfuncname)
+    path = getsourcepath(func)
+    path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
+    doc = doc2md(func, depth+1)
+    args, kwargs = [], []
+    spec = getargspec(func)
+    vargsname, kwargsname = spec.varargs, spec.keywords
+    vargs, defaults = list(makeiter(spec.args)), list(makeiter(spec.defaults))
+
+    while vargs:
+        if vargs and vargs[0] == "self":
+            args.append(vargs.pop(0))
+        elif len(vargs) > len(defaults):
+            args.append(vargs.pop(0))
+        else:
+            default = defaults.pop(0)
+            if isinstance(default, basestring):
+                default = "\"%s\"" % default
+            else:
+                default = "%s" % str(default)
+
+            kwargs.append((vargs.pop(0), default))
+
+    if args:
+        args= ", ".join("%s" % arg for arg in args)
+    if kwargs:
+        kwargs = ", ".join("%s=%s" % kwarg for kwarg in kwargs)
+        if args:
+            kwargs = ", " + kwargs
+    if vargsname:
+        vargsname = "*%s" % vargsname
+        if args or kwargs:
+            vargsname = ", " + vargsname
+    if kwargsname:
+        kwargsname = "**%s" % kwargsname
+        if args or kwargs or vargsname:
+            kwargsname = ", " + kwargsname
+
+    # build the signature
+    string = _FUNC.format(section=section,
+                          header=header,
+                          funcname=funcname,
+                          args= args or "",
+                          kwargs= kwargs or "",
+                          vargs= vargsname or "",
+                          vkwargs= kwargsname or "",
+                          path=path,
+                          doc=doc)
+    return string
+
+
+def class2md(cls, depth=2):
+    """
+    Take a class and create markdown text to document it, its
+    methods and variables.
+
+    """
+
+    section = "#" * depth
+    subsection = "#" * (depth + 2)
+    clsname = cls.__name__
+    modname = cls.__module__
+    header = clsname
+    path = getsourcepath(cls)
+    path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
+    doc = doc2md(cls)
+    try:
+        init = func2md(cls.__init__)
+    except (ValueError, TypeError):
+        # this happens if __init__ is outside the evennia repo
+        init = ""
+    handlers = []
+    for name, obj in getmembers(cls, inspect.ismethoddescriptor):
+        if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
+            handlers.append("\n%s Handler: `%s.%s`" % (subsection, clsname, name))
+    methods = []
+    for name, obj in getmembers(cls, inspect.ismethod):
+        if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname and name not in handlers:
+            methods.append(func2md(obj, clsname=clsname, depth=depth+1))
+
+    string = _CLASS.format(section=section,
+                          header=header,
+                          path=path,
+                          doc=doc,
+                          init=init,
+                          handlers="".join(handlers),
+                          methods="".join(methods))
+    return string
+
+
+def module2md(module, depth=1):
+    """
+    Take an imported module object and create a Markdown page
+    from it.
+
+    """
+    modname = module.__name__
+    path = getsourcepath(module)
+    path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
+    doc = doc2md(module)
+    ctree = clstree(module)
+    ftree = []
+    functions = []
+    classes = []
+
+    for name, obj in getmembers(module, inspect.isclass):
+        # handle classes
+        if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
+            classes.append(class2md(obj))
+    for name, obj in getmembers(module, inspect.isfunction):
+        # handle functions
+        if not name.startswith("_") and  hasattr(obj, "__module__") and obj.__module__ == modname:
+            functions.append(func2md(obj))
+            ftree.append("- [%s](%s#%s)" % (name, mdfilename(obj.__module__), name.lower()))
+
+    string = _MODULE.format(path=path,
+                            up=parentlink(modname),
+                            doc=doc,
+                            clstree="".join(ctree),
+                            functree="\n".join(ftree),
+                            functions="\n".join(functions),
+                            classes="".join(classes))
+    return string
+
+def package2md(package, dirname, depth=1):
+    """
+    Make a package page and link it to sub pages representing the
+    modules in the package. Will create md pages for each submodule.
+
+    Will only retrieve modules ONE level down (nested submodules
+    need to be assigned as separate packages)
+    """
+    pname = package.__name__
+    path = getsourcepath(package)
+    path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
+    doc = doc2md(package)
+    tree = modtree(package)
+    string = _PACKAGE.format(path=path,
+                             up=parentlink(pname),
+                             doc=doc,
+                             tree=tree)
+    # write package index page
+    tomdfile(string, mdfilename(pname), dirname)
+    # write subpackage files
+    for mname, module in inspect.getmembers(package, inspect.ismodule):
+        mpath = module.__name__
+        filename = mdfilename(module)
+        if not "evennia" in mpath or not mpath.startswith(pname):
+            continue
+        tomdfile(module2md(module), filename, dirname)
+
+def api2md():
+    """
+    This is the call function to trigger the generation of the
+    documentation. It is customized to Evennia's layout to create
+    a sane top-level overview page of all packages/modules.
+
+    """
+    dirname = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "api")
+    filename = "evennia"
+
+    import evennia
+    evennia._init()
+    from evennia.web import utils as webutils
+    from evennia.server import portal, profiling
+    from evennia.contrib import tutorial_examples, tutorial_world
+
+    packages = (evennia.objects,
+                evennia.players,
+                evennia.scripts,
+                evennia.comms,
+                evennia.commands,
+                evennia.commands.default,
+                evennia.help,
+                evennia.locks,
+                evennia.utils,
+                evennia.utils.idmapper,
+                evennia.server,
+                portal,
+                profiling,
+                evennia.web,
+                evennia.web.webclient,
+                webutils,
+                evennia.typeclasses,
+                evennia.contrib,
+                tutorial_examples,
+                tutorial_world)
+
+    tree = []
+    for package in packages:
+        print " <Package>: ", package
+        package2md(package, dirname, depth=2)
+    # create the tree
+    for package in packages:
+        if not package.__name__ in ("evennia.web.webclient", "evennia.utils.idmapper"):
+            tree.append(" - [%s](%s)" % (package.__name__, mdfilename(package)))
+            tree.append(modtree(package))
+    # write api top file
+    string = _API.format(tree="\n".join(tree))
+    tomdfile(string, filename, dirname)

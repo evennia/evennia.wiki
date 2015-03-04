@@ -1,13 +1,14 @@
 Developer Central
 =================
 
-This page serves as a central nexus for useful information regarding
-coding using the Evennia codebase or developing the codebase itself.
-Everyone is welcome to `help out`_! If you have any questions, please
-feel free to ask them in the `Forum/Discussion Group`_. If you want more
-docs on a particular issue, consider filling out our `online form`_ and
-tell us! Bugs should be reported to the `Issue tracker`_. You can find
-more links to Evennia resources from the `Links`_ page.
+| This page serves as a central nexus for useful information regarding
+| coding using the Evennia codebase or developing the codebase itself.
+| Everyone is welcome to `help out`_! If you have any
+| questions, please feel free to ask them in the `Forum/Discussion
+Group`_. If you want more docs on a particular issue, consider
+| filling out our `online form`_ and tell us! Bugs should be
+| reported to the `Issue tracker`_. You can find more links to
+| Evennia resources from the `Links`_ page.
 
 General Evennia development information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -20,102 +21,102 @@ General Evennia development information
 -  `Setting up a Git environment for coding`_
 -  `Planning your own Evennia game`_
 -  `First steps coding Evennia`_
+-  `Evennia Quirks`_ to keep in mind.
 
-Evennia Component Documentation
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Evennia API
+~~~~~~~~~~~
 
--  `ev - the flat API`_
 -  `Directory Overview`_
--  `Portal And Server`_
+-  `evennia - the flat API`_
+-  `Running and Testing Python code`_
+-  `Server and Portal`_
+-  `Adding new Portal/Server protocols`_
 -  `Sessions`_
--  `Commands`_ and `Command Sets`_
--  `Typeclass system`_
--  `Objects`_
--  `Scripts`_
--  `Players`_
--  `Channels`_
--  `Attributes`_
--  `Locks and Permissions`_
--  `Communications`_
--  `Help System`_
--  `Nicks`_
--  `Tags`_
--  `Portal Sessions and Protocols`_
--  `Caches`_
--  `Web Features`_
--  `TickerHandler`_
--  `Inlinefuncs`_
--  `Spawner`_
 -  `Out-of-band communication`_
+-  `Profiler`_
 -  `Configuration and module plugins`_
-
-Programming Evennia
-~~~~~~~~~~~~~~~~~~~
-
--  `Running and Testing Python code from inside the game`_
--  `Useful coding utilities`_
--  `Running and writing unit tests for Evennia`_
--  `Running processes asynchronously`_
 -  `Expanding Evennia with new database models`_
--  `Profiling performance of a running game`_
+-  `Running and writing unit tests for Evennia`_
+-  `Command System`_
+-  `Commands`_
+-  `Command Sets`_
+-  `Command Auto-help`_
+-  `Typeclasses`_
+-  `Attributes`_
+-  `Tags`_
+-  `Nicks`_
+-  `Objects`_
+-  `Characters`_
+-  `Rooms`_
+-  `Exits`_
+-  `Scripts`_
+-  `TickerHandler`_
+-  `Players`_
+-  `Communications`_
+-  `Channels`_
+-  `Locks and Permissions`_
+-  `Help System`_
+-  `Web`_
+-  `Utils`_
+-  `Inlinefuncs`_
+-  `Asynchronous execution`_
+-  `Spawner`_
 
 Developer brainstorms and whitepages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-*In this section, contributors may suggest, discuss and plan out new
-features and ideas. Items here may or may not make it into Evennia down
-the road.*
-
 -  `Roadmap`_, a tentative list of future major features
--  `Basic game system implementation`_ (inactive)
--  `Rtclient protocol`_ (deprecated)
 -  `Change log`_ of big Evennia updates over time
 
 .. _help out: Contributing.html
-.. _Forum/Discussion Group: http://www.evennia.com
+.. _Forum/Discussion
+Group: https://groups.google.com/forum/#!forum/evennia
 .. _online form: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
 .. _Issue tracker: https://github.com/evennia/evennia/issues
 .. _Links: Links.html
-.. _Introduction to coding with Evennia: Coding%20Introduction.html
+.. _Introduction to coding with Evennia: Coding-Introduction.html
 .. _Evennia Licensing FAQ: Licensing.html
 .. _Contributing to Evennia: Contributing.html
-.. _Code Style Guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.txt
+.. _Code Style Guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md
 .. _Policy for ‘MUX-like’ default commands: Using%20MUX%20As%20a%20Standard
 .. _Setting up a Git environment for coding: Version-Control.html
 .. _Planning your own Evennia game: Game-Planning.html
 .. _First steps coding Evennia: First-Steps-Coding.html
-.. _ev - the flat API: ev-API.html
+.. _Evennia Quirks: Quirks.html
 .. _Directory Overview: Directory-Overview.html
-.. _Portal And Server: Portal%20and%20Server
+.. _evennia - the flat API: Evennia-API.html
+.. _Running and Testing Python code: Execute-Python-Code.html
+.. _Server and Portal: Portal%20and%20Server
+.. _Adding new Portal/Server protocols: Custom-Protocols.html
 .. _Sessions: Sessions.html
+.. _Out-of-band communication: OOB.html
+.. _Profiler: Profiling.html
+.. _Configuration and module plugins: Server-Conf.html
+.. _Expanding Evennia with new database models: New-Models.html
+.. _Running and writing unit tests for Evennia: Unit-Testing.html
+.. _Command System: Command%20System
 .. _Commands: Commands.html
 .. _Command Sets: Command-Sets.html
-.. _Typeclass system: Typeclasses.html
-.. _Objects: Objects.html
-.. _Scripts: Scripts.html
-.. _Players: Players.html
-.. _Channels: Communications#Channels
+.. _Command Auto-help: Help-System#Command-Auto-help-system
+.. _Typeclasses: Typeclasses.html
 .. _Attributes: Attributes.html
-.. _Locks and Permissions: Locks.html
-.. _Communications: Communications.html
-.. _Help System: Help-System.html
-.. _Nicks: Nicks.html
 .. _Tags: Tags.html
-.. _Portal Sessions and Protocols: Portal-Sessions-and-Protocols.html
-.. _Caches: Caches.html
-.. _Web Features: Web%20features
+.. _Nicks: Nicks.html
+.. _Objects: Objects.html
+.. _Characters: Objects#Characters
+.. _Rooms: Objects#Rooms
+.. _Exits: Objects#Exits
+.. _Scripts: Scripts.html
 .. _TickerHandler: TickerHandler.html
-.. _Inlinefuncs: Colours#inline-functions
+.. _Players: Players.html
+.. _Communications: Communications.html
+.. _Channels: https://github.com/evennia/evennia/wiki/Communications#channels
+.. _Locks and Permissions: Locks.html
+.. _Help System: Help-System.html
+.. _Web: Web%20features
+.. _Utils: Coding-Utils.html
+.. _Inlinefuncs: TextTags#inline-functions
+.. _Asynchronous execution: Async-Process.html
 .. _Spawner: Spawner.html
-.. _Out-of-band communication: OOB.html
-.. _Configuration and module plugins: Server-Conf.html
-.. _Running and Testing Python code from inside the game: Execute%20Python%20Code.html
-.. _Useful coding utilities: Coding-Utils.html
-.. _Running and writing unit tests for Evennia: Unit-Testing.html
-.. _Running processes asynchronously: Async-Process.html
-.. _Expanding Evennia with new database models: New%20Models.html
-.. _Profiling performance of a running game: Profiling.html
 .. _Roadmap: Roadmap.html
-.. _Basic game system implementation: Workshop-Default-Game.html
-.. _Rtclient protocol: Workshop.html
 .. _Change log: Evennia-Devel.html

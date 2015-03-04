@@ -128,7 +128,8 @@ Standards/Protocols supported
    database as game.
 -  IRC/IMC2 - external IRC and/or IMC2 channels can be connected to
    in-game chat channels
--  RSS feeds can be echoed to in-game channels
+-  RSS feeds can be echoed to in-game channels (things like Twitter can
+   easily be added)
 -  Several different databases supported (SQLite3, MySQL, PostgreSQL, …)
 
 For more extensive feature information, see the `Developer Central`_.
@@ -215,7 +216,7 @@ also a longer article about Evennia in Volume 5, Issue 1 of the
 .. _TTYPE: http://tintin.sourceforge.net/mtts/
 .. _MSDP: http://tintin.sourceforge.net/msdp/
 .. _Developer Central: Developer-Central.html
-.. _quick start instructions: Getting%20Started.html
+.. _quick start instructions: Getting-Started.html
 .. _viewable online: https://github.com/evennia/evennia
 .. _online manual: https://github.com/evennia/evennia/wiki
 .. _tutorial: http://docs.python.org/tutorial/

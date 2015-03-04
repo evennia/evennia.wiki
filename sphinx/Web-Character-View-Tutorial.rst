@@ -1,33 +1,33 @@
 Web Character View Tutorial
 ===========================
 
-*Before doing this tutorial you should have finished the steps in the
-`Basic Web tutorial`_.*
+**Before doing this tutorial you will probably want to read the intro in
+`Basic Web tutorial`_.**
 
 In this tutorial we will create a web page that displays the stats of a
 game character. For this, and all other pages we want to make specific
 to our game, we’ll need to create our own Django “app”
 
 We’ll call our app ``character``, since it will be dealing with
-character information.
+character information. First, enter your game’s ``web`` directory, and
+then run:
 
 ::
 
-    python manage.py startapp character
+    evennia startapp character
 
 This will create a directory named ``character`` containing all basic
-files that a Django app needs. Move this directory into
-``game.gamesrc.web``. Note that we will not edit all files in this new
-directory, many of the generated files are outside the scope of this
-tutorial.
+files that a Django app needs. Note that we will not edit all files in
+this new directory, many of the generated files are outside the scope of
+this tutorial.
 
 In order for Django to find our new web app, we’ll need to add it to the
 ``INSTALLED_APPS`` setting. Evennia’s default installed apps are already
-set, so in ``game/settings.py``, we’ll just extend them:
+set, so in ``server/conf/settings.py``, we’ll just extend them:
 
 .. code:: python
 
-    INSTALLED_APPS += ('game.gamesrc.web.character',)
+    INSTALLED_APPS += ('web.character',)
 
 **Note**: That end comma is important. It makes sure that Python
 interprets the addition as a tuple instead of a string.
@@ -38,18 +38,19 @@ visitor wants to see, while the URL pattern lets Django know what URL
 should trigger the view. The pattern may also provide some information
 of its own as we shall see.
 
-Here is our ``urls.py`` file (**Note**: you may have to create this file
-if a blank one wasn’t generated for you):
+Here is our ``character/urls.py`` file (**Note**: you may have to create
+this file if a blank one wasn’t generated for you):
 
 .. code:: python
 
-    # urls.py
+    # URL patterns for the character app
 
     from django.conf.urls import url
-    from game.gamesrc.web.character.views import sheet 
+    from web.character.views import sheet 
 
     urlpatterns = [
-        url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")]
+        url(r'^sheet/(?P<object_id>\d+)/$', sheet, name="sheet")
+    ]
 
 This file contains all of the URL patterns for the application. The
 ``url`` function in the ``urlpatterns`` list are given three arguments.
@@ -79,14 +80,14 @@ Next we create ``views.py``, the view file that ``urls.py`` refers to.
 
 .. code:: python
 
-    # views.py
+    # Views for our character app
 
     from django.http import Http404
     from django.shortcuts import render
     from django.conf import settings
 
-    from src.utils.search import object_search
-    from src.utils.utils import inherits_from
+    from evennia.utils.search import object_search
+    from evennia.utils.utils import inherits_from
 
     def sheet(request, object_id):
         object_id = '#' + object_id
@@ -176,7 +177,7 @@ The first line, ``{% extends "base.html" %}``, tells Django that this
 template extends the base template that Evennia is using. The base
 template is provided by the theme. Evennia comes with the open-source
 third-party theme ``prosimii``. You can find it and its ``base.html`` in
-``src/web/templates/prosimii``. Like other templates, these can be
+``evennia/web/templates/prosimii``. Like other templates, these can be
 overwritten.
 
 The next line is ``{% block content %}``. The ``base.html`` file has
@@ -201,21 +202,20 @@ user is approved (assuming your game has an approval system).
 The last file we need to edit is the master URLs file. This is needed in
 order to smoothly integrate the URLs from your new ``character`` app
 with the URLs from Evennia’s existing pages. Find the file
-``game/gamesrc/web/urls.py`` and update its ``patterns`` list as
-follows:
+``web/urls.py`` and update its ``patterns`` list as follows:
 
 .. code:: python
 
-    # game/gamesrc/web/urls.py
+    # web/urls.py
 
     patterns = [
-        url(r'^character/', include('game.gamesrc.web.character.urls',
+        url(r'^character/', include('web.character.urls',
                                     namespace='character', app_name='character')),
         ]
 
-Now reload the server with ``python evennia.py reload`` and visit the
-page in your browser. If you haven’t changed your defaults, you should
-be able to find the sheet for character ``#1`` at
+Now reload the server with ``evennia reload`` and visit the page in your
+browser. If you haven’t changed your defaults, you should be able to
+find the sheet for character ``#1`` at
 ``http://localhost:8000/character/sheet/1/``
 
 Try updating the stats in-game and refresh the page in your browser. The
@@ -227,4 +227,4 @@ read the full Django tutorial to get a better idea of what it can do.
 
 .. _Basic Web tutorial: Web-Tutorial.html
 .. _here: https://docs.python.org/2/howto/regex.html
-.. _You can find Django’s tutorial here: https://docs.djangoproject.com/en/1.6/intro/tutorial01/
+.. _You can find Django’s tutorial here: https://docs.djangoproject.com/en/1.7/intro/tutorial01/

@@ -1,24 +1,46 @@
 [](How to modify Evennia's core strings to use another language than English.)
-*Internationalization* (often abbreviated *i18n* since there are 18 characters between the first "i" and the last "n" in that word) allows Evennia's core server to return texts in other languages than English - without anyone having to go in and add it manually. Take a look at the `locale` directory of the Evennia installation, there you will find which languages are currently supported. 
 
-Note, what is translated in this way are hard-coded strings from the server, things like "Connection closed" or "Server restarted" - things that Players will see and which game devs are not supposed to change on their own. So stuff seen in the log file or on stdout will not be translated. It also means that the default command set is *not* translated. The reason for this is that commands are *intended* to be modified by users. Adding *i18n* code to commands tend to add complexity to code that will be changed anyway. One of the goals of Evennia is to keep the user-changeable code as clean and easy-to-read as possible. 
+*Warning: This is currently not updated to work with current Evennia.*
+
+*Internationalization* (often abbreviated *i18n* since there are 18
+characters between the first "i" and the last "n" in that word) allows
+Evennia's core server to return texts in other languages than English - 
+without anyone having to go in and add it manually. Take a look at
+the `locale` directory of the Evennia installation, there you will
+find which languages are currently supported. 
+
+Note, what is translated in this way are hard-coded strings from the
+server, things like "Connection closed" or "Server restarted" - things
+that Players will see and which game devs are not supposed to change
+on their own. So stuff seen in the log file or on stdout will not be
+translated. It also means that the default command set is *not*
+translated. The reason for this is that commands are *intended* to be
+modified by users. Adding *i18n* code to commands tend to add
+complexity to code that will be changed anyway. One of the goals of
+Evennia is to keep the user-changeable code as clean and easy-to-read
+as possible. 
 
 ## Changing server language
 
-Change language by adding the following to your `game/settings.py` file:
+Change language by adding the following to your `game/settings.py`
+file:
 
 ```python
     USE_I18N = True
     LANGUAGE_CODE = 'en' 
 ```
 
-Here `'en'` should be changed to the abbreviation for one of the supported languages found in `locale/`. Restart the server to activate i18n. 
+Here `'en'` should be changed to the abbreviation for one of the
+supported languages found in `locale/`. Restart the server to activate
+i18n. 
 
-*Note: If you get errors concerning `gettext` or `xgettext` on Windows, see the [Django documentation](https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows)*
+*Note: If you get errors concerning `gettext` or `xgettext` on Windows, see the [Django documentation](https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows) | A self-installing and up-to-date version of gettext for Windows (32/64-bit) is available on GitHub: [https://github.com/mlocati/gettext-iconv-windows](https://github.com/mlocati/gettext-iconv-windows)*
 
 ## Translating Evennia
 
-If you cannot find your language in `locale/` it's because noone has translated it yet. Alternatively you might have the language but find the translation bad ... You are welcome to help improve the situation!
+If you cannot find your language in `evennia/locale/` it's because noone has
+translated it yet. Alternatively you might have the language but find
+the translation bad ... You are welcome to help improve the situation!
 
 To start a new translation, place yourself in Evennia's root directory and run
 

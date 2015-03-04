@@ -7,24 +7,8 @@ understanding of Django requires reading the Django documentation, we
 have provided this tutorial to get you running with the basics and how
 they pertain to Evennia. This text details getting everything set up.
 The `Web-based Character view Tutorial`_ gives a more explicit example
-of making a custom web page connected to your game.
-
-Evennia’s website code and configuration files are located in
-``src/web``. Since it’s not recommended to edit files in ``src/``
-directly, we need to set things up to allow website customization from
-``game/gamesrc``.
-
-#. Copy the ``urls.py`` from ``game/gamesrc/web/examples/`` to
-   ``game/gamesrc/web/``.
-#. Add the following line to your ``game/settings.py`` file:
-
-   .. code:: python
-
-       ROOT_URLCONF = 'game.gamesrc.web.urls'
-
-The example ``urls.py`` file automatically imports the default web page
-information but allows you to override it by changing the ``patterns``
-list in this file. This is important when making custom pages.
+of making a custom web page connected to your game, and you may want to
+read that after finishing this guide.
 
 A Basic Overview
 ----------------
@@ -47,6 +31,11 @@ database. We will not change any models here, take a look at the `New
 Models`_ page (as well as the `Django docs`_ on models) if you are
 interested.
 
+There is also a root ``urls.py`` that determines the URL structure for
+the entire project. A starter ``urls.py`` is included in the default
+game template, and automatically imports all of Evennia’s default URLs
+for you. This is located in ``web/urls.py``.
+
 Changing the logo on the front page
 -----------------------------------
 
@@ -60,26 +49,27 @@ and Image files. In order to make sure the final project has all the
 static files it needs, the system collects the files from every app’s
 ``static`` folder and places it in the ``STATIC_ROOT`` defined in
 ``settings.py``. By default, the Evennia ``STATIC_ROOT`` is in
-``game/gamesrc/web/static``.
+``web/static``.
 
 Because Django pulls files from all of those separate places and puts
 them in one folder, it’s possible for one file to overwrite another. We
 will use this to plug in our own files without having to change anything
-in ``src/``.
+in the Evennia itself.
 
 By default, Evennia is configured to pull files you put in the
-``game/gamesrc/web/static_overrides`` *after* all other static files.
-That means that files in ``static_overrides`` folder will overwrite any
-previously loaded files *having the same path under its static folder*.
-This last part is important to repeat: To overload the static resource
-from a standard ``static`` folder you need to replicate the path of
-folders and file names from that ``static`` folder in exactly the same
-way inside ``static_overrides``.
+``web/static_overrides`` *after* all other static files. That means that
+files in ``static_overrides`` folder will overwrite any previously
+loaded files *having the same path under its static folder*. This last
+part is important to repeat: To overload the static resource from a
+standard ``static`` folder you need to replicate the path of folders and
+file names from that ``static`` folder in exactly the same way inside
+``static_overrides``.
 
 Let’s see how this works for our logo. The default web application is in
-``src/web/``. We can see that there is a ``static`` folder here. If we
-browse down, we’ll eventually find the full path to the Evennia logo
-file: ``src/web/static/evennia_general/images/evennia_logo.png``.
+the Evennia library itself, in ``evennia/web/``. We can see that there
+is a ``static`` folder here. If we browse down, we’ll eventually find
+the full path to the Evennia logo file:
+``evennia/web/static/evennia_general/images/evennia_logo.png``.
 
 Inside our ``static_overrides`` we must replicate the part of the path
 inside the ``static`` folder, in other words, we must replicate
@@ -89,21 +79,22 @@ So, to change the logo, we need to create the folder path
 ``evennia_general/images/`` in ``static_overrides``. We then rename our
 own logo file to ``evennia_logo.png`` and copy it there. The final path
 for this file would thus be:
-``game/gamesrc/web/static_overrides/evennia_general/images/evennia_logo.png``.
+``web/static_overrides/evennia_general/images/evennia_logo.png`` in your
+local game folder.
 
 To get this file pulled in, just change to the ``game`` directory and
 reload the server:
 
 ::
 
-    python evennia.py reload
+    evennia reload
 
 This will reload the configuration and bring in the new static file(s).
 If you didn’t want to reload the server you could instead use
 
 ::
 
-    python manage.py collectstatic
+    evennia collectstatic
 
 to only update the static files without any other changes.
 
@@ -127,15 +118,16 @@ To replace the index page’s text, we’ll need to find the template for
 it. We’ll go into more detail about how to determine which template is
 used for rendering a page in the `Web-based Character view Tutorial`_.
 For now, you should know that the template we want to change is stored
-in ``src/web/templates/evennia_general/index.html``.
+in ``evennia/web/templates/evennia_general/index.html``.
 
 To replace this template file, you will put your changed template inside
-``game/gamesrc/web/template_overrides/``. In the same way as with static
-resources you must replicate the path inside the default ``template``
-directory exactly. So we must create a new directory ``evennia_general``
-and add/copy our replacement template there, named ``index.html``. The
-final path to the file should thus be:
-``game/gamesrc/web/template_overrides/evennia_general/index.html``.
+the ``web/template_overrides/`` directory in your game folder. In the
+same way as with static resources you must replicate the path inside the
+default ``template`` directory exactly. So we must create a new
+directory ``evennia_general`` and add/copy our replacement template
+there, named ``index.html``. The final path to the file should thus be:
+``web/template_overrides/evennia_general/index.html`` within your game
+directory.
 
 Note that it is usually easier to just copy the original template over
 and edit it in place. The original file already has all the markup and

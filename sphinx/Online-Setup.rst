@@ -83,10 +83,10 @@ of the client. We assume the defaults below.
    the port HTTP requests use and web browsers automatically look for.
    If you use port 80 you won’t have to specify the port number in the
    url of your browser. This would collide with any other web services
-   you are running through this router.
+   you are running through this router though.
 -  For some hardware routers you have to reboot the router for the
-   firewall changes to to take effect, so worth trying if you still
-   cannot get to the Evennia website through your browser.
+   firewall changes to to take effect. It’s worth a try if your changes
+   doesn’t seem to come into effect.
 
 #. At this point you should be able to invite people to play your game
    on ``http://230.450.0.222:8000`` or via telnet to ``230.450.0.222``
@@ -184,31 +184,17 @@ Setting up Evennia on a remote shell account/VPS
 
 Assuming you know how to connect to your account over ssh/PuTTy you
 should be able to follow the `Getting Started`_ instructions normally.
-Ports might be an issue, so make sure you know which ports are available
-to use.
-
-If you don’t have root access in a virtual machine (but just a normal
-user-shell account), you will probably *not* have all resources easily
-available. You need root to use ``apt-get`` for example. In that case
-you should be able set up a virtualenv install instead, see the last
-section of `Getting Started`_ for more info.
+You only need Python and GIT pre-installed; these are both pretty much
+standard for servers (you should at least easily be able to get them
+installed). Using ``virtualenv`` should allow you to install everything
+without actually needing to have ``root`` access. Ports might be an
+issue, so make sure you know which ports are available to use.
 
 To find commercial solutions, just scour the web for shell access/VPS in
-your region. One user has for example reported some success with
-`Webfaction`_.
-
-Worth checking out is a free hosting offer especially aimed at MUDs
-`here`_. An account and some activity at `MUDbytes`_ is required (that’s
-a good forum to join anyway if you are interested in MUDs). On this
-mud-specific server you can reserve ports to use as well. From their
-page it’s however unclear which resources are available (only gcc is
-listed), so one probably needs to use a virtualenv setup to get all
-dependencies.
+your region. There are all sorts of services available. Also cloud
+services may be an option to look into.
 
 .. _FreeDNS: http://freedns.afraid.org/
 .. _inadyn: http://www.inatech.eu/inadyn/
 .. _Dynamic: http://freedns.afraid.org/dynamic/
-.. _Getting Started: Getting%20Started.html
-.. _Webfaction: http://www.webfaction.com/
-.. _here: http://zeno.biyg.org/portal.php
-.. _MUDbytes: http://www.mudbytes.net
+.. _Getting Started: Getting-Started.html

@@ -1,5 +1,6 @@
 [](Administration section index.)
-The following pages are aimed at game administrators -- the higher-ups that possess shell access and are responsible for managing the game.
+The following pages are aimed at game administrators -- the higher-ups
+that possess shell access and are responsible for managing the game.
 
 ### Installation and Early Life
 
@@ -11,7 +12,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ### Customizing the server
 
-- [Changing the Settings](The Settings File)
+- [Changing the Settings](Server-Conf#Settings-file)
 - [Change Evennia's language](Internationalization)
 - [Apache webserver configuration](Apache Config) (optional)
 - [Changing text encodings used by the server](Text Encodings)
@@ -26,7 +27,6 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 - [Changing Permissions](Building Permissions) of users
 - [Banning](Banning) and deleting users
-
 
 ### Working with Evennia
 
