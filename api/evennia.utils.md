@@ -13,6 +13,7 @@
  - [dbserialize](evennia.utils.dbserialize)
  - [evtable](evennia.utils.evtable)
  - [gametime](evennia.utils.gametime)
+ - [idmapper](evennia.utils.idmapper)
  - [logger](evennia.utils.logger)
  - [picklefield](evennia.utils.picklefield)
  - [prettytable](evennia.utils.prettytable)

@@ -188,8 +188,12 @@ def getsourcepath(obj):
     """
     path = getsourcefile(obj)
     pre, post = path.rsplit("evennia/", 1)
-    lineno = getsourcelines(obj)[1]
-    return "evennia/" + post + "#L%s" % lineno
+    try:
+        lineno = "#L%s" % getsourcelines(obj)[1]
+    except IOError:
+        # no code found
+        lineno = ""
+    return "evennia/" + post + lineno
 
 def makeiter(obj):
     """
@@ -380,7 +384,8 @@ def package2md(package, dirname, depth=1):
             continue
         try:
             getsourcepath(mod)
-        except IOError:
+        except IOError,e:
+            print e, mod
             continue
 
         filename = mdfilename(mod)
@@ -416,8 +421,10 @@ def api2md():
                 evennia.help,
                 evennia.locks,
                 evennia.utils,
+                evennia.utils.idmapper,
                 evennia.server,
                 evennia.web,
+                evennia.web.webclient,
                 evennia.typeclasses,
                 evennia.contrib)
 
