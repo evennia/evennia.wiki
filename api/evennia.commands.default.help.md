@@ -11,10 +11,14 @@ Source: [evennia/commands/default/help.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
+**Module functions**
+
 - [format_help_entry](evennia.commands.default.help#format_help_entry)
 - [format_help_list](evennia.commands.default.help#format_help_list)
 
 -------------------
+
+**Module classes**
 
 - dict (_builtin_)
   - defaultdict

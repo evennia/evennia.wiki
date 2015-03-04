@@ -7,9 +7,13 @@ Source: [evennia/commands/default/admin.py#L0](https://github.com/evennia/evenni
 
 -------------------
 
+**Module functions**
+
 - [list_bans](evennia.commands.default.admin#list_bans)
 
 -------------------
+
+**Module classes**
 
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)

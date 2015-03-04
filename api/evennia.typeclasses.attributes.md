@@ -12,9 +12,13 @@ Source: [evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evenni
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - [LockHandler](evennia.locks.lockhandler#lockhandler)

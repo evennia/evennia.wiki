@@ -27,6 +27,8 @@ Source: [evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/mas
 
 -------------------
 
+**Module functions**
+
 - [search_channel_attribute](evennia.utils.search#search_channel_attribute)
 - [search_channel_tag](evennia.utils.search#search_channel_tag)
 - [search_object_attribute](evennia.utils.search#search_object_attribute)
@@ -38,6 +40,8 @@ Source: [evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/mas
 - [search_tag](evennia.utils.search#search_tag)
 
 -------------------
+
+**Module classes**
 
 - AbstractUser
   - [PlayerDB](evennia.players.models#playerdb)

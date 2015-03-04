@@ -9,11 +9,15 @@ Source: [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
+**Module functions**
+
 - [dbsafe_decode](evennia.utils.picklefield#dbsafe_decode)
 - [dbsafe_encode](evennia.utils.picklefield#dbsafe_encode)
 - [wrap_conflictual_object](evennia.utils.picklefield#wrap_conflictual_object)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_

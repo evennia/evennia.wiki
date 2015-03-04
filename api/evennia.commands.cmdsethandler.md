@@ -69,9 +69,13 @@ Source: [evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evenni
 
 -------------------
 
+**Module functions**
+
 - [import_cmdset](evennia.commands.cmdsethandler#import_cmdset)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)

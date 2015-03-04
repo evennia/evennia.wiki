@@ -9,9 +9,13 @@ Source: [evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - _**[Command](evennia.commands.command#command)**_

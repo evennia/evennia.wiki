@@ -104,11 +104,15 @@ Source: [evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/ma
 
 -------------------
 
+**Module functions**
+
 - [fill](evennia.utils.evtable#fill)
 - [make_iter](evennia.utils.evtable#make_iter)
 - [wrap](evennia.utils.evtable#wrap)
 
 -------------------
+
+**Module classes**
 
 - basestring (_builtin_)
   - unicode (_builtin_)

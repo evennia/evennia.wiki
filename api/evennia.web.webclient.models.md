@@ -7,9 +7,13 @@ Source: [evennia/web/webclient/models.py#L0](https://github.com/evennia/evennia/
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 
 

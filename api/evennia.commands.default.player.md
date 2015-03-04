@@ -24,9 +24,13 @@ Source: [evennia/commands/default/player.py#L0](https://github.com/evennia/evenn
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
   - [MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)

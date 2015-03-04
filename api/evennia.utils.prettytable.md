@@ -7,6 +7,8 @@ Source: [evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
+**Module functions**
+
 - [from_csv](evennia.utils.prettytable#from_csv)
 - [from_db_cursor](evennia.utils.prettytable#from_db_cursor)
 - [from_html](evennia.utils.prettytable#from_html)
@@ -14,6 +16,8 @@ Source: [evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blo
 - [main](evennia.utils.prettytable#main)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_

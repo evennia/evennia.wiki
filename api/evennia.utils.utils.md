@@ -10,6 +10,8 @@ Source: [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/mast
 
 -------------------
 
+**Module functions**
+
 - [all_from_module](evennia.utils.utils#all_from_module)
 - [calledby](evennia.utils.utils#calledby)
 - [check_evennia_dependencies](evennia.utils.utils#check_evennia_dependencies)
@@ -56,6 +58,8 @@ Source: [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/mast
 - [wrap](evennia.utils.utils#wrap)
 
 -------------------
+
+**Module classes**
 
 - dict (_builtin_)
   - defaultdict

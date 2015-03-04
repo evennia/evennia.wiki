@@ -170,11 +170,15 @@ Source: [evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
+**Module functions**
+
 - [read_batchfile](evennia.utils.batchprocessors#read_batchfile)
 - [tb_filename](evennia.utils.batchprocessors#tb_filename)
 - [tb_iter](evennia.utils.batchprocessors#tb_iter)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_

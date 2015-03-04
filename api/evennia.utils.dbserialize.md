@@ -23,6 +23,8 @@ Source: [evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blo
 
 -------------------
 
+**Module functions**
+
 - [dbserialize](evennia.utils.dbserialize#dbserialize)
 - [dbunserialize](evennia.utils.dbserialize#dbunserialize)
 - [do_pickle](evennia.utils.dbserialize#do_pickle)
@@ -33,6 +35,8 @@ Source: [evennia/utils/dbserialize.py#L0](https://github.com/evennia/evennia/blo
 - [unpack_dbobj](evennia.utils.dbserialize#unpack_dbobj)
 
 -------------------
+
+**Module classes**
 
 - dict (_builtin_)
   - defaultdict

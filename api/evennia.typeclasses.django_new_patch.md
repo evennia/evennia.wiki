@@ -13,9 +13,13 @@ Source: [evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/
 
 -------------------
 
+**Module functions**
+
 - [patched_new](evennia.typeclasses.django_new_patch#patched_new)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - Options

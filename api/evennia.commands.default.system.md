@@ -7,9 +7,13 @@ Source: [evennia/commands/default/system.py#L0](https://github.com/evennia/evenn
 
 -------------------
 
+**Module functions**
+
 - [format_script_list](evennia.commands.default.system#format_script_list)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - [EvTable](evennia.utils.evtable#evtable)

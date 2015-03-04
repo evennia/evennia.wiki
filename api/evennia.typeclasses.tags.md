@@ -13,9 +13,13 @@ Source: [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_

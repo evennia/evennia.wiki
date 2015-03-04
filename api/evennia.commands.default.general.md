@@ -7,9 +7,13 @@ Source: [evennia/commands/default/general.py#L0](https://github.com/evennia/even
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)

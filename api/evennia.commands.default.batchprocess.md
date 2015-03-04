@@ -22,6 +22,8 @@ Source: [evennia/commands/default/batchprocess.py#L0](https://github.com/evennia
 
 -------------------
 
+**Module functions**
+
 - [batch_cmd_exec](evennia.commands.default.batchprocess#batch_cmd_exec)
 - [batch_code_exec](evennia.commands.default.batchprocess#batch_code_exec)
 - [format_code](evennia.commands.default.batchprocess#format_code)
@@ -31,6 +33,8 @@ Source: [evennia/commands/default/batchprocess.py#L0](https://github.com/evennia
 - [step_pointer](evennia.commands.default.batchprocess#step_pointer)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)

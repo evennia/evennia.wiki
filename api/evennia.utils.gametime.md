@@ -11,6 +11,8 @@ Source: [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
+**Module functions**
+
 - [gametime](evennia.utils.gametime#gametime)
 - [gametime_to_realtime](evennia.utils.gametime#gametime_to_realtime)
 - [init_gametime](evennia.utils.gametime#init_gametime)
@@ -20,6 +22,8 @@ Source: [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/m
 - [uptime](evennia.utils.gametime#uptime)
 
 -------------------
+
+**Module classes**
 
 - [ScriptBase](evennia.scripts.scripts#scriptbase)
   - [DefaultScript](evennia.scripts.scripts#defaultscript)

@@ -7,9 +7,13 @@ Source: [evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/mas
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - ModelAdmin
   - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_

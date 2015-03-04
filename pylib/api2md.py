@@ -60,9 +60,13 @@ Source: {path} | {up}
 
 -------------------
 
+**Module functions**
+
 {functree}
 
 -------------------
+
+**Module classes**
 
 {clstree}
 

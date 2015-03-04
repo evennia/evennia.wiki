@@ -10,12 +10,16 @@ Source: [evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/bl
 
 -------------------
 
+**Module functions**
+
 - [at_multimatch_cmd](evennia.commands.cmdparser#at_multimatch_cmd)
 - [at_multimatch_input](evennia.commands.cmdparser#at_multimatch_input)
 - [at_search_result](evennia.commands.cmdparser#at_search_result)
 - [cmdparser](evennia.commands.cmdparser#cmdparser)
 
 -------------------
+
+**Module classes**
 
 
 

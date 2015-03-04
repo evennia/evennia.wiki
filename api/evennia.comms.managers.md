@@ -7,11 +7,15 @@ Source: [evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
+**Module functions**
+
 - [dbref](evennia.comms.managers#dbref)
 - [identify_object](evennia.comms.managers#identify_object)
 - [to_object](evennia.comms.managers#to_object)
 
 -------------------
+
+**Module classes**
 
 - Manager
   - _**[MsgManager](evennia.comms.managers#msgmanager)**_

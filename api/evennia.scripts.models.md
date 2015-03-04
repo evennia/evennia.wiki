@@ -29,9 +29,13 @@ Source: [evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/m
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)

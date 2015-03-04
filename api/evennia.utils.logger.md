@@ -17,6 +17,8 @@ Source: [evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/mas
 
 -------------------
 
+**Module functions**
+
 - [log_dep](evennia.utils.logger#log_dep)
 - [log_depmsg](evennia.utils.logger#log_depmsg)
 - [log_err](evennia.utils.logger#log_err)
@@ -30,6 +32,8 @@ Source: [evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/mas
 - [log_warnmsg](evennia.utils.logger#log_warnmsg)
 
 -------------------
+
+**Module classes**
 
 - date
   - datetime

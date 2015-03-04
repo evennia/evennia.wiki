@@ -7,9 +7,13 @@ Source: [evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/maste
 
 -------------------
 
+**Module functions**
+
 
 
 -------------------
+
+**Module classes**
 
 - ModelAdmin
   - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_

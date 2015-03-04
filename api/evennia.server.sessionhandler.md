@@ -16,9 +16,13 @@ Source: [evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia
 
 -------------------
 
+**Module functions**
+
 - [delayed_import](evennia.server.sessionhandler#delayed_import)
 
 -------------------
+
+**Module classes**
 
 - object (_builtin_)
   - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
