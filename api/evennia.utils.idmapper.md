@@ -9,6 +9,7 @@
 
 **Modules**
 
-- [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
-- [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
+- [evennia.utils.idmapper](evennia.utils.idmapper)
+  - [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
+  - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
 

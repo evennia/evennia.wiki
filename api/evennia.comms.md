@@ -11,9 +11,10 @@
 
 **Modules**
 
-- [evennia.comms.admin](evennia.comms.admin)
-- [evennia.comms.channelhandler](evennia.comms.channelhandler)
-- [evennia.comms.comms](evennia.comms.comms)
-- [evennia.comms.managers](evennia.comms.managers)
-- [evennia.comms.models](evennia.comms.models)
+- [evennia.comms](evennia.comms)
+  - [evennia.comms.models](evennia.comms.models)
+  - [evennia.comms.managers](evennia.comms.managers)
+  - [evennia.comms.comms](evennia.comms.comms)
+  - [evennia.comms.channelhandler](evennia.comms.channelhandler)
+  - [evennia.comms.admin](evennia.comms.admin)
 

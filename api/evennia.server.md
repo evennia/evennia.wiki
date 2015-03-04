@@ -12,13 +12,14 @@
 
 **Modules**
 
-- [evennia.server.admin](evennia.server.admin)
-- [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
-- [evennia.server.manager](evennia.server.manager)
-- [evennia.server.models](evennia.server.models)
-- [evennia.server.oob_cmds](evennia.server.oob_cmds)
-- [evennia.server.oobhandler](evennia.server.oobhandler)
-- [evennia.server.portal](evennia.server.portal)
-- [evennia.server.profiling](evennia.server.profiling)
-- [evennia.server.sessionhandler](evennia.server.sessionhandler)
+- [evennia.server](evennia.server)
+  - [evennia.server.sessionhandler](evennia.server.sessionhandler)
+  - [evennia.server.profiling](evennia.server.profiling)
+  - [evennia.server.portal](evennia.server.portal)
+  - [evennia.server.oobhandler](evennia.server.oobhandler)
+  - [evennia.server.oob_cmds](evennia.server.oob_cmds)
+  - [evennia.server.models](evennia.server.models)
+  - [evennia.server.manager](evennia.server.manager)
+  - [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
+  - [evennia.server.admin](evennia.server.admin)
 

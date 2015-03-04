@@ -11,6 +11,7 @@
 
 **Modules**
 
-- [evennia.locks.lockfuncs](evennia.locks.lockfuncs)
-- [evennia.locks.lockhandler](evennia.locks.lockhandler)
+- [evennia.locks](evennia.locks)
+  - [evennia.locks.lockhandler](evennia.locks.lockhandler)
+  - [evennia.locks.lockfuncs](evennia.locks.lockfuncs)
 

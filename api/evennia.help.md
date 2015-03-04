@@ -12,7 +12,8 @@
 
 **Modules**
 
-- [evennia.help.admin](evennia.help.admin)
-- [evennia.help.manager](evennia.help.manager)
-- [evennia.help.models](evennia.help.models)
+- [evennia.help](evennia.help)
+  - [evennia.help.models](evennia.help.models)
+  - [evennia.help.manager](evennia.help.manager)
+  - [evennia.help.admin](evennia.help.admin)
 

@@ -11,9 +11,10 @@
 
 **Modules**
 
-- [evennia.players.admin](evennia.players.admin)
-- [evennia.players.bots](evennia.players.bots)
-- [evennia.players.manager](evennia.players.manager)
-- [evennia.players.models](evennia.players.models)
-- [evennia.players.players](evennia.players.players)
+- [evennia.players](evennia.players)
+  - [evennia.players.players](evennia.players.players)
+  - [evennia.players.models](evennia.players.models)
+  - [evennia.players.manager](evennia.players.manager)
+  - [evennia.players.bots](evennia.players.bots)
+  - [evennia.players.admin](evennia.players.admin)
 

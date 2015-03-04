@@ -10,8 +10,9 @@
 
 **Modules**
 
-- [evennia.objects.admin](evennia.objects.admin)
-- [evennia.objects.manager](evennia.objects.manager)
-- [evennia.objects.models](evennia.objects.models)
-- [evennia.objects.objects](evennia.objects.objects)
+- [evennia.objects](evennia.objects)
+  - [evennia.objects.objects](evennia.objects.objects)
+  - [evennia.objects.models](evennia.objects.models)
+  - [evennia.objects.manager](evennia.objects.manager)
+  - [evennia.objects.admin](evennia.objects.admin)
 

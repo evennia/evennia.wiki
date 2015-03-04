@@ -14,10 +14,11 @@
 
 **Modules**
 
-- [evennia.typeclasses.admin](evennia.typeclasses.admin)
-- [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
-- [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
-- [evennia.typeclasses.managers](evennia.typeclasses.managers)
-- [evennia.typeclasses.models](evennia.typeclasses.models)
-- [evennia.typeclasses.tags](evennia.typeclasses.tags)
+- [evennia.typeclasses](evennia.typeclasses)
+  - [evennia.typeclasses.tags](evennia.typeclasses.tags)
+  - [evennia.typeclasses.models](evennia.typeclasses.models)
+  - [evennia.typeclasses.managers](evennia.typeclasses.managers)
+  - [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
+  - [evennia.typeclasses.attributes](evennia.typeclasses.attributes)
+  - [evennia.typeclasses.admin](evennia.typeclasses.admin)
 

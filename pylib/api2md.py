@@ -171,15 +171,14 @@ def modtree(package):
     def _recursive(module, out, track, indent):
         modules = getmembers(module, inspect.ismodule)
         modules = [(mname, mod) for mname, mod in modules if mod.__name__.startswith(pname) and mname not in track]
-        if modules:
-            for mname, mod in modules:
-                track.append(mname)
-                _recursive(mod, out, track, indent + 2)
-        else:
-            mname = module.__name__
-            out.append(" " * indent + "- [%s](%s)" % (mname, mdfilename(mname)))
+        for mname, mod in modules:
+            track.append(mname)
+            _recursive(mod, out, track, indent + 2)
+        mname = module.__name__
+        out.append(" " * indent + "- [%s](%s)" % (mname, mdfilename(mname)))
     _recursive(package, out, track, indent)
-    return textwrap.dedent("\n".join(out))
+
+    return textwrap.dedent("\n".join(reversed(out)))
 
 
 def clstree(module):
