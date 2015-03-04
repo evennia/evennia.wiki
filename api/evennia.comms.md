@@ -7,13 +7,23 @@
 > handlers for in-game communication via channels and messages as well
 > as code related to external communication like IRC or RSS.
 
------------------
+-------------------
 
-**Modules**
+**Module functions**
 
-- [evennia.comms.admin](evennia.comms.admin)
-- [evennia.comms.channelhandler](evennia.comms.channelhandler)
-- [evennia.comms.comms](evennia.comms.comms)
-- [evennia.comms.managers](evennia.comms.managers)
-- [evennia.comms.models](evennia.comms.models)
+
+
+-------------------
+
+ **Module classes**
+
+
+
+_(classes found in this module are **bold**)_
+
+-------------------
+
+
+
+
 

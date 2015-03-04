@@ -5,9 +5,23 @@
 
 > 
 
------------------
+-------------------
 
-**Modules**
+**Module functions**
 
-- [evennia.web.webclient.models](evennia.web.webclient.models)
+
+
+-------------------
+
+ **Module classes**
+
+
+
+_(classes found in this module are **bold**)_
+
+-------------------
+
+
+
+
 

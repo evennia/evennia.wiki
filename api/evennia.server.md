@@ -8,15 +8,23 @@
 > connected users as well as defines all the connection protocols used
 > to connect to the game.
 
------------------
+-------------------
 
-**Modules**
+**Module functions**
 
-- [evennia.server.admin](evennia.server.admin)
-- [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
-- [evennia.server.manager](evennia.server.manager)
-- [evennia.server.models](evennia.server.models)
-- [evennia.server.oob_cmds](evennia.server.oob_cmds)
-- [evennia.server.oobhandler](evennia.server.oobhandler)
-- [evennia.server.sessionhandler](evennia.server.sessionhandler)
+
+
+-------------------
+
+ **Module classes**
+
+
+
+_(classes found in this module are **bold**)_
+
+-------------------
+
+
+
+
 

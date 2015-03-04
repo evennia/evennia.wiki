@@ -8,9 +8,23 @@
 > 
 > See README.md for more info.
 
------------------
+-------------------
 
-**Modules**
+**Module functions**
 
-- [evennia.contrib](evennia.contrib)
+
+
+-------------------
+
+ **Module classes**
+
+
+
+_(classes found in this module are **bold**)_
+
+-------------------
+
+
+
+
 

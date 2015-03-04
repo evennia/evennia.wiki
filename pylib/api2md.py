@@ -416,6 +416,7 @@ def module2md(module, depth=1):
     ftree = []
     functions = []
     classes = []
+
     for name, obj in getmembers(module, inspect.isclass):
         # handle classes
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
@@ -454,26 +455,24 @@ def package2md(package, dirname, depth=1):
 
     # write subpackage files
     def _recursive(inmodule, track, wtrack):
-        #print "in module:", inmodule
-        for name, module in inspect.getmembers(inmodule, inspect.ismodule):
-            if (not "evennia" in module.__name__ or not
-                    module.__name__.startswith(pname) or name in wtrack):
-                continue
-            submods = inspect.getmembers(module, inspect.ismodule)
-            submods = [(mname, mod) for mname, mod in submods
-                        if "evennia" in mod.__name__ and
-                           module.__name__.startswith(pname) and
-                           not mname in track]
-            if submods:
-                for mname, mod in submods:
-                    track.append(mname)
-                    _recursive(mod, track, wtrack)
-            else:
-                wtrack.append(name)
-                filename = mdfilename(module)
-                #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
-                # write md module files
-                tomdfile(module2md(module), filename, dirname)
+        inname = inmodule.__name__
+        submods = inspect.getmembers(inmodule, inspect.ismodule)
+        submods = [(mname, mod) for mname, mod in submods
+                    if "evennia" in mod.__name__ and
+                      mod.__name__.startswith(pname) and
+                        not mname in track]
+        for mname, mod in submods:
+            track.append(mname)
+            _recursive(mod, track, wtrack)
+
+        if (not "evennia" in inname or not
+                inname.startswith(pname) or inname in wtrack):
+            return
+        wtrack.append(inname)
+        filename = mdfilename(inmodule)
+        #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
+        # write md module files
+        tomdfile(module2md(inmodule), filename, dirname)
     _recursive(package, [], [])
 
 
