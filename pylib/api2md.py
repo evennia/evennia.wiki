@@ -332,7 +332,7 @@ def func2md(func, clsname="", depth=3):
             vargsname = ", " + vargsname
     if kwargsname:
         kwargsname = "**%s" % kwargsname
-        if args or kwargs or vargs:
+        if args or kwargs or vargsname:
             kwargsname = ", " + kwargsname
 
     # build the signature
