@@ -1,5 +1,5 @@
 
-[evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
+Source: [evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
 
 -------------------
 
@@ -51,7 +51,7 @@ _(**bold** classes are found in this module)_
 
 ## ScriptDB
 
-[evennia/scripts/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)
+Source: [evennia/scripts/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)
 
 > The Script database representation.
 > 
@@ -81,7 +81,7 @@ _(**bold** classes are found in this module)_
 ```python
 __init__(self, *args, **kwargs)
 ```
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+Source: [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the

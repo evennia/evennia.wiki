@@ -1,5 +1,5 @@
 
-[evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0) | **[^up](evennia.utils.idmapper)**
+Source: [evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L0) | **[^up](evennia.utils.idmapper)**
 
 -------------------
 
@@ -25,7 +25,7 @@ _(**bold** classes are found in this module)_
 
 ## SharedMemoryManager
 
-[evennia/utils/idmapper/manager.py#L6](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L6)
+Source: [evennia/utils/idmapper/manager.py#L6](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L6)
 
 > 
 
@@ -38,7 +38,7 @@ _(**bold** classes are found in this module)_
 ```python
 get(self, **kwargs)
 ```
-[evennia/utils/idmapper/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)
+Source: [evennia/utils/idmapper/manager.py#L15](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)
 
 > 
 

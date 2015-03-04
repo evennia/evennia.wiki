@@ -1,5 +1,5 @@
 
-[evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) | **[^up](evennia.server)**
+Source: [evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) | **[^up](evennia.server)**
 
 -------------------
 
@@ -32,7 +32,7 @@ _(**bold** classes are found in this module)_
 
 ## ServerConfig
 
-[evennia/server/models.py#L28](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)
+Source: [evennia/server/models.py#L28](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)
 
 > On-the fly storage of global settings.
 > 
@@ -49,7 +49,7 @@ _(**bold** classes are found in this module)_
 ```python
 store(self, key, value=None)
 ```
-[evennia/server/models.py#L113](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)
+Source: [evennia/server/models.py#L113](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)
 
 > Wrap the storage (handles pickling)
 

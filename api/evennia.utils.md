@@ -1,5 +1,5 @@
 
-[evennia/utils/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/__init__.py#L0) | **[^up](evennia)**
+Source: [evennia/utils/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/__init__.py#L0) | **[^up](evennia)**
 
 -------------------
 

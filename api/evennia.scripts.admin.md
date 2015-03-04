@@ -1,5 +1,5 @@
 
-[evennia/scripts/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L0) | **[^up](evennia.scripts)**
+Source: [evennia/scripts/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L0) | **[^up](evennia.scripts)**
 
 -------------------
 
@@ -31,7 +31,7 @@ _(**bold** classes are found in this module)_
 
 ## ScriptAttributeInline
 
-[evennia/scripts/admin.py#L15](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L15)
+Source: [evennia/scripts/admin.py#L15](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L15)
 
 > 
 
@@ -45,7 +45,7 @@ _(**bold** classes are found in this module)_
 
 ## ScriptDBAdmin
 
-[evennia/scripts/admin.py#L19](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L19)
+Source: [evennia/scripts/admin.py#L19](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L19)
 
 > 
 
@@ -59,7 +59,7 @@ _(**bold** classes are found in this module)_
 
 ## ScriptTagInline
 
-[evennia/scripts/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L11)
+Source: [evennia/scripts/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L11)
 
 > 
 

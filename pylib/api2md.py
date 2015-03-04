@@ -27,7 +27,7 @@ _FUNC = \
 ```python
 {funcname}({args}{kwargs}{vargs}{vkwargs})
 ```
-{path}
+Source: {path}
 
 {doc}
 
@@ -38,7 +38,7 @@ _CLASS = \
 
 {section} {header}
 
-{path}
+Source: {path}
 
 {doc}
 
@@ -52,7 +52,7 @@ _CLASS = \
 
 _MODULE = \
 """
-{path} | {up}
+Source: {path} | {up}
 
 -------------------
 
@@ -78,7 +78,7 @@ _(**bold** classes are found in this module)_
 
 _PACKAGE = \
 """
-{path} | {up}
+Source: {path} | {up}
 
 -------------------
 

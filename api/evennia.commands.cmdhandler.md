@@ -1,5 +1,5 @@
 
-[evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
+Source: [evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
 
 -------------------
 
@@ -59,7 +59,7 @@ _(**bold** classes are found in this module)_
 ```python
 cmdhandler(*args**kwargs)
 ```
-[evennia/commands/cmdhandler/cmdhandler#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)
+Source: [evennia/commands/cmdhandler/cmdhandler#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)
 
 > This is the main function to handle any string sent to the engine.
 > 
@@ -89,7 +89,7 @@ cmdhandler(*args**kwargs)
 ```python
 get_and_merge_cmdsets(*args**kwargs)
 ```
-[evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)
+Source: [evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)
 
 > Gather all relevant cmdsets and merge them.
 > 
@@ -111,7 +111,7 @@ get_and_merge_cmdsets(*args**kwargs)
 
 ## ErrorReported
 
-[evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)
+Source: [evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)
 
 > Re-raised when a subsructure already reported the error
 
@@ -125,7 +125,7 @@ get_and_merge_cmdsets(*args**kwargs)
 
 ## ExecSystemCommand
 
-[evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)
+Source: [evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)
 
 > Run a system command
 
@@ -134,7 +134,7 @@ get_and_merge_cmdsets(*args**kwargs)
 ```python
 __init__(self, syscmd, sysarg=None)
 ```
-[evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)
+Source: [evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)
 
 > 
 
@@ -148,7 +148,7 @@ __init__(self, syscmd, sysarg=None)
 
 ## NoCmdSets
 
-[evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)
+Source: [evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)
 
 > No cmdsets found. Critical error.
 

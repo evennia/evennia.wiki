@@ -1,5 +1,5 @@
 
-[evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L0) | **[^up](evennia.commands)**
+Source: [evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L0) | **[^up](evennia.commands)**
 
 -------------------
 
@@ -28,7 +28,7 @@ _(**bold** classes are found in this module)_
 ```python
 at_multimatch_cmd(caller, matches=None)
 ```
-[evennia/commands/cmdparser.py#L250](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)
+Source: [evennia/commands/cmdparser.py#L250](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)
 
 > Format multiple command matches to a useful error.
 
@@ -38,7 +38,7 @@ at_multimatch_cmd(caller, matches=None)
 ```python
 at_multimatch_input(ostring=None)
 ```
-[evennia/commands/cmdparser.py#L196](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)
+Source: [evennia/commands/cmdparser.py#L196](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)
 
 > Parse number-identifiers.
 > 
@@ -81,7 +81,7 @@ at_multimatch_input(ostring=None)
 ```python
 at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=None, multimatch_string=None, quiet=False)
 ```
-[evennia/commands/cmdparser.py#L125](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)
+Source: [evennia/commands/cmdparser.py#L125](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)
 
 > Called by search methods after a result of any type has been found.
 > 
@@ -112,7 +112,7 @@ at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=
 ```python
 cmdparser(raw_string, cmdset, caller, match_index=None)
 ```
-[evennia/commands/cmdparser.py#L11](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)
+Source: [evennia/commands/cmdparser.py#L11](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)
 
 > This function is called by the cmdhandler once it has
 > gathered and merged all valid cmdsets valid for this particular parsing.

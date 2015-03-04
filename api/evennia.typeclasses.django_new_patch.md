@@ -1,5 +1,5 @@
 
-[evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) | **[^up](evennia.typeclasses)**
+Source: [evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) | **[^up](evennia.typeclasses)**
 
 -------------------
 
@@ -39,7 +39,7 @@ _(**bold** classes are found in this module)_
 ```python
 patched_new(cls, name, bases, attrs=None)
 ```
-[evennia/typeclasses/django_new_patch.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L25)
+Source: [evennia/typeclasses/django_new_patch.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L25)
 
 > Patched version of __new__
 

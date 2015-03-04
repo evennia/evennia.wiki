@@ -1,5 +1,5 @@
 
-[evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) | **[^up](evennia.players)**
+Source: [evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) | **[^up](evennia.players)**
 
 -------------------
 
@@ -37,7 +37,7 @@ _(**bold** classes are found in this module)_
 
 ## Bot
 
-[evennia/players/bots.py#L90](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L90)
+Source: [evennia/players/bots.py#L90](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L90)
 
 > A Bot will start itself when the server
 > starts (it will generally not do so
@@ -49,7 +49,7 @@ _(**bold** classes are found in this module)_
 ```python
 __init__(self, *args, **kwargs)
 ```
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+Source: [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -64,7 +64,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_server_shutdown(self)
 ```
-[evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
+Source: [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
 
@@ -73,7 +73,7 @@ at_server_shutdown(self)
 ```python
 basetype_setup(self)
 ```
-[evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
+Source: [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
 
@@ -82,7 +82,7 @@ basetype_setup(self)
 ```python
 execute_cmd(self, raw_string, sessid=None)
 ```
-[evennia/players/bots.py#L125](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L125)
+Source: [evennia/players/bots.py#L125](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L125)
 
 > Incoming protocol -> Evennia
 
@@ -91,7 +91,7 @@ execute_cmd(self, raw_string, sessid=None)
 ```python
 msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 ```
-[evennia/players/bots.py#L119](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L119)
+Source: [evennia/players/bots.py#L119](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L119)
 
 > Evennia -> outgoing protocol
 
@@ -100,7 +100,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 ```python
 start(self, **kwargs)
 ```
-[evennia/players/bots.py#L113](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L113)
+Source: [evennia/players/bots.py#L113](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L113)
 
 > This starts the bot, whatever that may mean.
 
@@ -110,7 +110,7 @@ start(self, **kwargs)
 
 ## BotCmdSet
 
-[evennia/players/bots.py#L81](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L81)
+Source: [evennia/players/bots.py#L81](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L81)
 
 > Holds the BotListen command
 
@@ -119,7 +119,7 @@ start(self, **kwargs)
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
-[evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
+Source: [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
 
 > Creates a new CmdSet instance.
 > 
@@ -136,7 +136,7 @@ __init__(self, cmdsetobj=None, key=None)
 ```python
 at_cmdset_creation(self)
 ```
-[evennia/players/bots.py#L84](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L84)
+Source: [evennia/players/bots.py#L84](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L84)
 
 > 
 
@@ -146,7 +146,7 @@ at_cmdset_creation(self)
 
 ## BotStarter
 
-[evennia/players/bots.py#L21](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L21)
+Source: [evennia/players/bots.py#L21](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L21)
 
 > This non-repeating script has the
 > sole purpose of kicking its bot
@@ -157,7 +157,7 @@ at_cmdset_creation(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+Source: [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -172,7 +172,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_repeat(self)
 ```
-[evennia/players/bots.py#L43](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L43)
+Source: [evennia/players/bots.py#L43](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L43)
 
 > Called self.interval seconds to keep connection. We cannot use
 > the IDLE command from inside the game since the system will
@@ -185,7 +185,7 @@ at_repeat(self)
 ```python
 at_script_creation(self)
 ```
-[evennia/players/bots.py#L27](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L27)
+Source: [evennia/players/bots.py#L27](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L27)
 
 > 
 
@@ -194,7 +194,7 @@ at_script_creation(self)
 ```python
 at_server_reload(self)
 ```
-[evennia/players/bots.py#L57](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L57)
+Source: [evennia/players/bots.py#L57](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L57)
 
 > If server reloads we don't need to reconnect the protocol
 > again, this is handled by the portal reconnect mechanism.
@@ -204,7 +204,7 @@ at_server_reload(self)
 ```python
 at_server_shutdown(self)
 ```
-[evennia/players/bots.py#L64](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L64)
+Source: [evennia/players/bots.py#L64](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L64)
 
 > Make sure we are shutdown
 
@@ -213,7 +213,7 @@ at_server_shutdown(self)
 ```python
 at_start(self)
 ```
-[evennia/players/bots.py#L37](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L37)
+Source: [evennia/players/bots.py#L37](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L37)
 
 > Kick bot into gear
 
@@ -223,7 +223,7 @@ at_start(self)
 
 ## CmdBotListen
 
-[evennia/players/bots.py#L69](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L69)
+Source: [evennia/players/bots.py#L69](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L69)
 
 > This is a command that absorbs input
 > aimed specifically at the bot. The session
@@ -235,7 +235,7 @@ at_start(self)
 ```python
 __init__(self, **kwargs)
 ```
-[evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
+Source: [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
 
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -250,7 +250,7 @@ __init__(self, **kwargs)
 ```python
 func(self)
 ```
-[evennia/players/bots.py#L77](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L77)
+Source: [evennia/players/bots.py#L77](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L77)
 
 > Relay to typeclass
 
@@ -260,7 +260,7 @@ func(self)
 
 ## IMC2Bot
 
-[evennia/players/bots.py#L263](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L263)
+Source: [evennia/players/bots.py#L263](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L263)
 
 > IMC2 Bot
 
@@ -269,7 +269,7 @@ func(self)
 ```python
 __init__(self, *args, **kwargs)
 ```
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+Source: [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -284,7 +284,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_server_shutdown(self)
 ```
-[evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
+Source: [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
 
@@ -293,7 +293,7 @@ at_server_shutdown(self)
 ```python
 basetype_setup(self)
 ```
-[evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
+Source: [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
 
@@ -302,7 +302,7 @@ basetype_setup(self)
 ```python
 execute_cmd(self, text=None, sessid=None)
 ```
-[evennia/players/bots.py#L325](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L325)
+Source: [evennia/players/bots.py#L325](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L325)
 
 > Relay incoming data to connected channel.
 
@@ -311,7 +311,7 @@ execute_cmd(self, text=None, sessid=None)
 ```python
 msg(self, text=None, **kwargs)
 ```
-[evennia/players/bots.py#L313](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L313)
+Source: [evennia/players/bots.py#L313](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L313)
 
 > Takes text from connected channel (only)
 
@@ -320,7 +320,7 @@ msg(self, text=None, **kwargs)
 ```python
 start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, imc2_port=None, imc2_client_pwd=None, imc2_server_pwd=None)
 ```
-[evennia/players/bots.py#L267](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L267)
+Source: [evennia/players/bots.py#L267](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L267)
 
 > Start by telling the portal to start a new session
 > ev_channel - key of the Evennia channel to connect to
@@ -336,7 +336,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, imc2_port=Non
 
 ## IRCBot
 
-[evennia/players/bots.py#L142](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L142)
+Source: [evennia/players/bots.py#L142](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L142)
 
 > Bot for handling IRC connections.
 
@@ -345,7 +345,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, imc2_port=Non
 ```python
 __init__(self, *args, **kwargs)
 ```
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+Source: [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -360,7 +360,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_server_shutdown(self)
 ```
-[evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
+Source: [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
 
@@ -369,7 +369,7 @@ at_server_shutdown(self)
 ```python
 basetype_setup(self)
 ```
-[evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
+Source: [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
 
@@ -378,7 +378,7 @@ basetype_setup(self)
 ```python
 execute_cmd(self, text=None, sessid=None)
 ```
-[evennia/players/bots.py#L203](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L203)
+Source: [evennia/players/bots.py#L203](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L203)
 
 > Take incoming data and send it to connected channel. This is triggered
 > by the CmdListen command in the BotCmdSet.
@@ -388,7 +388,7 @@ execute_cmd(self, text=None, sessid=None)
 ```python
 msg(self, text=None, **kwargs)
 ```
-[evennia/players/bots.py#L191](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L191)
+Source: [evennia/players/bots.py#L191](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L191)
 
 > Takes text from connected channel (only)
 
@@ -397,7 +397,7 @@ msg(self, text=None, **kwargs)
 ```python
 start(self, ev_channel=None, irc_botname=None, irc_channel=None, irc_network=None, irc_port=None)
 ```
-[evennia/players/bots.py#L146](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L146)
+Source: [evennia/players/bots.py#L146](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L146)
 
 > Start by telling the portal to start a new session.
 > 
@@ -413,7 +413,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, irc_network=Non
 
 ## RSSBot
 
-[evennia/players/bots.py#L217](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L217)
+Source: [evennia/players/bots.py#L217](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L217)
 
 > An RSS relayer. The RSS protocol itself runs a ticker to update its feed at regular
 > intervals.
@@ -423,7 +423,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, irc_network=Non
 ```python
 __init__(self, *args, **kwargs)
 ```
-[evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
+Source: [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
 
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -438,7 +438,7 @@ __init__(self, *args, **kwargs)
 ```python
 at_server_shutdown(self)
 ```
-[evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
+Source: [evennia/players/bots.py#L131](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)
 
 > We need to handle this case manually since the shutdown may be a reset
 
@@ -447,7 +447,7 @@ at_server_shutdown(self)
 ```python
 basetype_setup(self)
 ```
-[evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
+Source: [evennia/players/bots.py#L98](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L98)
 
 > This sets up the basic properties for the bot.
 
@@ -456,7 +456,7 @@ basetype_setup(self)
 ```python
 execute_cmd(self, text=None, sessid=None)
 ```
-[evennia/players/bots.py#L252](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L252)
+Source: [evennia/players/bots.py#L252](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L252)
 
 > Echo RSS input to connected channel
 
@@ -465,7 +465,7 @@ execute_cmd(self, text=None, sessid=None)
 ```python
 msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 ```
-[evennia/players/bots.py#L119](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L119)
+Source: [evennia/players/bots.py#L119](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L119)
 
 > Evennia -> outgoing protocol
 
@@ -474,7 +474,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 ```python
 start(self, ev_channel=None, rss_url=None, rss_rate=None)
 ```
-[evennia/players/bots.py#L222](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L222)
+Source: [evennia/players/bots.py#L222](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L222)
 
 > Start by telling the portal to start a new RSS session
 > 

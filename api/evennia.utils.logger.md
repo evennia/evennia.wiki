@@ -1,5 +1,5 @@
 
-[evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L0) | **[^up](evennia.utils)**
+Source: [evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L0) | **[^up](evennia.utils)**
 
 -------------------
 
@@ -43,7 +43,7 @@ _(**bold** classes are found in this module)_
 ```python
 log_dep(depmsg=None)
 ```
-[evennia/utils/logger.py#L94](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)
+Source: [evennia/utils/logger.py#L94](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)
 
 > Prints a deprecation message
 
@@ -53,7 +53,7 @@ log_dep(depmsg=None)
 ```python
 log_dep(depmsg=None)
 ```
-[evennia/utils/logger.py#L94](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)
+Source: [evennia/utils/logger.py#L94](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)
 
 > Prints a deprecation message
 
@@ -63,7 +63,7 @@ log_dep(depmsg=None)
 ```python
 log_err(errmsg=None)
 ```
-[evennia/utils/logger.py#L47](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)
+Source: [evennia/utils/logger.py#L47](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)
 
 > Prints/logs an error message to the server log.
 > 
@@ -75,7 +75,7 @@ log_err(errmsg=None)
 ```python
 log_err(errmsg=None)
 ```
-[evennia/utils/logger.py#L47](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)
+Source: [evennia/utils/logger.py#L47](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)
 
 > Prints/logs an error message to the server log.
 > 
@@ -87,7 +87,7 @@ log_err(errmsg=None)
 ```python
 log_file(msg, filename="game.log")
 ```
-[evennia/utils/logger.py#L111](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L111)
+Source: [evennia/utils/logger.py#L111](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L111)
 
 > Arbitrary file logger using threads.  Filename defaults to
 > 'game.log'. All logs will appear in the logs directory and log
@@ -99,7 +99,7 @@ log_file(msg, filename="game.log")
 ```python
 log_info(infomsg=None)
 ```
-[evennia/utils/logger.py#L79](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)
+Source: [evennia/utils/logger.py#L79](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)
 
 > Prints any generic debugging/informative info that should appear in the log.
 > 
@@ -111,7 +111,7 @@ log_info(infomsg=None)
 ```python
 log_info(infomsg=None)
 ```
-[evennia/utils/logger.py#L79](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)
+Source: [evennia/utils/logger.py#L79](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)
 
 > Prints any generic debugging/informative info that should appear in the log.
 > 
@@ -123,7 +123,7 @@ log_info(infomsg=None)
 ```python
 log_trace(errmsg=None)
 ```
-[evennia/utils/logger.py#L24](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)
+Source: [evennia/utils/logger.py#L24](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)
 
 > Log a traceback to the log. This should be called
 > from within an exception. errmsg is optional and
@@ -135,7 +135,7 @@ log_trace(errmsg=None)
 ```python
 log_trace(errmsg=None)
 ```
-[evennia/utils/logger.py#L24](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)
+Source: [evennia/utils/logger.py#L24](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)
 
 > Log a traceback to the log. This should be called
 > from within an exception. errmsg is optional and
@@ -147,7 +147,7 @@ log_trace(errmsg=None)
 ```python
 log_warn(warnmsg=None)
 ```
-[evennia/utils/logger.py#L63](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)
+Source: [evennia/utils/logger.py#L63](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)
 
 > Prints/logs any warnings that aren't critical but should be noted.
 > 
@@ -159,7 +159,7 @@ log_warn(warnmsg=None)
 ```python
 log_warn(warnmsg=None)
 ```
-[evennia/utils/logger.py#L63](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)
+Source: [evennia/utils/logger.py#L63](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)
 
 > Prints/logs any warnings that aren't critical but should be noted.
 > 
