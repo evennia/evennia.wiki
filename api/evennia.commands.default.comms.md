@@ -52,9 +52,11 @@ _(classes found in this module are **bold**)_
 
 ### find_channel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L28)]
+
 ```python
 find_channel(caller, channelname, silent=False, noaliases=False)
 ```
+
 
  > Helper function for searching for a single channel with
  > some error handling.
@@ -79,9 +81,11 @@ find_channel(caller, channelname, silent=False, noaliases=False)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -93,9 +97,11 @@ __init__(self, **kwargs)
 
 ### CmdAddCom.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L69)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the command
 
@@ -120,9 +126,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -134,9 +142,11 @@ __init__(self, **kwargs)
 
 ### CmdAllCom.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L195)]
+
 ```python
 func(self)
 ```
+
 
  > Runs the function
 
@@ -160,9 +170,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -174,9 +186,11 @@ __init__(self, **kwargs)
 
 ### CmdCBoot.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L363)]
+
 ```python
 func(self)
 ```
+
 
  > implement the function
 
@@ -197,9 +211,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -211,9 +227,11 @@ __init__(self, **kwargs)
 
 ### CmdCWho.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L464)]
+
 ```python
 func(self)
 ```
+
 
  > implement function
 
@@ -235,9 +253,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -249,9 +269,11 @@ __init__(self, **kwargs)
 
 ### CmdCdesc.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L601)]
+
 ```python
 func(self)
 ```
+
 
  > Implement command
 
@@ -272,9 +294,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -286,9 +310,11 @@ __init__(self, **kwargs)
 
 ### CmdCdestroy.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L322)]
+
 ```python
 func(self)
 ```
+
 
  > Destroy objects cleanly.
 
@@ -315,9 +341,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -329,9 +357,11 @@ __init__(self, **kwargs)
 
 ### CmdCemit.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L428)]
+
 ```python
 func(self)
 ```
+
 
  > Implement function
 
@@ -352,9 +382,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -366,9 +398,11 @@ __init__(self, **kwargs)
 
 ### CmdChannelCreate.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L504)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the command
 
@@ -393,9 +427,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -407,9 +443,11 @@ __init__(self, **kwargs)
 
 ### CmdChannels.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L261)]
+
 ```python
 func(self)
 ```
+
 
  > Implement function
 
@@ -431,9 +469,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -445,9 +485,11 @@ __init__(self, **kwargs)
 
 ### CmdClock.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L556)]
+
 ```python
 func(self)
 ```
+
 
  > run the function
 
@@ -470,9 +512,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -484,9 +528,11 @@ __init__(self, **kwargs)
 
 ### CmdDelCom.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L137)]
+
 ```python
 func(self)
 ```
+
 
  > Implementing the command. 
 
@@ -524,9 +570,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -538,9 +586,11 @@ __init__(self, **kwargs)
 
 ### CmdIRC2Chan.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L786)]
+
 ```python
 func(self)
 ```
+
 
  > Setup the irc-channel mapping
 
@@ -568,9 +618,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -582,9 +634,11 @@ __init__(self, **kwargs)
 
 ### CmdPage.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L646)]
+
 ```python
 func(self)
 ```
+
 
  > Implement function using the Msg methods
 
@@ -620,9 +674,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -634,9 +690,11 @@ __init__(self, **kwargs)
 
 ### CmdRSS2Chan.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L886)]
+
 ```python
 func(self)
 ```
+
 
  > Setup the rss-channel mapping
 

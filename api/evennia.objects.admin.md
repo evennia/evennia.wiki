@@ -77,25 +77,31 @@ _(classes found in this module are **bold**)_
 
 ### ObjectDBAdmin.get_fieldsets
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)]
+
 ```python
 get_fieldsets(self, request, obj=None)
 ```
 
 
 
+
 ### ObjectDBAdmin.get_form
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)]
+
 ```python
 get_form(self, request, obj=None, **kwargs)
 ```
+
 
  > Use special form during creation
 
 ### ObjectDBAdmin.save_model
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
+
 ```python
 save_model(self, request, obj, form, change=None)
 ```
+
 
 
 

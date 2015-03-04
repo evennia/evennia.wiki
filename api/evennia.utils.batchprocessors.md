@@ -191,9 +191,11 @@ _(classes found in this module are **bold**)_
 
 ### read_batchfile
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L190)]
+
 ```python
 read_batchfile(pythonpath, file_ending=".py")
 ```
+
 
  > This reads the contents of a batch-file.
  > Filename is considered to be a python path to a batch file
@@ -206,18 +208,22 @@ read_batchfile(pythonpath, file_ending=".py")
 
 ### tb_filename
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L287)]
+
 ```python
 tb_filename(tb=None)
 ```
+
 
  > Helper to get filename from traceback
 
 
 ### tb_iter
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)]
+
 ```python
 tb_iter(tb=None)
 ```
+
 
 
 
@@ -237,9 +243,11 @@ tb_iter(tb=None)
 
 ### BatchCodeProcessor.code_exec
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L371)]
+
 ```python
 code_exec(self, code, extra_environ=None, debug=False)
 ```
+
 
  > Execute a single code block, including imports and appending global vars
 
@@ -247,9 +255,11 @@ code_exec(self, code, extra_environ=None, debug=False)
 
 ### BatchCodeProcessor.parse_file
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
+
 ```python
 parse_file(self, pythonpath, debug=False)
 ```
+
 
  > This parses the lines of a batchfile according to the following
  > rules:
@@ -278,9 +288,11 @@ parse_file(self, pythonpath, debug=False)
 
 ### BatchCommandProcessor.parse_file
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L242)]
+
 ```python
 parse_file(self, pythonpath=None)
 ```
+
 
  > This parses the lines of a batchfile according to the following
  > rules:

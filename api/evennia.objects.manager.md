@@ -69,18 +69,24 @@ _(classes found in this module are **bold**)_
 
 ### ObjectDBManager.clear_all_sessids
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406)]
+
 ```python
 clear_all_sessids(self)
 ```
+
 
  > Clear the db_sessid field of all objects having also the db_player field
  > set.
 
 ### ObjectDBManager.copy_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L341)]
+
 ```python
-copy_object(self, original_object, new_key=None, new_location=None, new_home=None, new_permissions=None, new_locks=None, new_aliases=None, new_destination=None)
+copy_object(self, original_object, new_key=None, new_location=None, \
+    new_home=None, new_permissions=None, new_locks=None, new_aliases=None, \
+    new_destination=None)
 ```
+
 
  > Create and return a new object as a copy of the original object. All
  > will be identical to the original except for the arguments given
@@ -95,9 +101,11 @@ copy_object(self, original_object, new_key=None, new_location=None, new_home=Non
 
 ### ObjectDBManager.get_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_contents(self, *args, **kwargs)
 ```
+
 
  > Get all objects that has a location set to this one.
 
@@ -105,9 +113,11 @@ get_contents(self, *args, **kwargs)
 
 ### ObjectDBManager.get_object_with_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+
 ```python
 get_object_with_player(self, *args, **kwargs)
 ```
+
 
  > Search for an object based on its player's name or dbref.
  > This search
@@ -117,18 +127,22 @@ get_object_with_player(self, *args, **kwargs)
 
 ### ObjectDBManager.get_objs_with_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_attr(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having the given attribute_name defined at all.
  > Location should be a valid location object.
 
 ### ObjectDBManager.get_objs_with_attr_value
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_attr_value(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having the valid attrname set to the given value.
 
@@ -141,9 +155,11 @@ get_objs_with_attr_value(self, *args, **kwargs)
 
 ### ObjectDBManager.get_objs_with_db_property
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_db_property(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having a given db field property.
  > property_name = search string
@@ -151,9 +167,11 @@ get_objs_with_db_property(self, *args, **kwargs)
 
 ### ObjectDBManager.get_objs_with_db_property_value
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_db_property_value(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having a given db field property.
  > candidates - list of objects to search
@@ -161,17 +179,21 @@ get_objs_with_db_property_value(self, *args, **kwargs)
 
 ### ObjectDBManager.get_objs_with_key_and_typeclass
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_key_and_typeclass(self, *args, **kwargs)
 ```
+
 
  > Returns objects based on simultaneous key and typeclass match.
 
 ### ObjectDBManager.get_objs_with_key_or_alias
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_key_or_alias(self, *args, **kwargs)
 ```
+
 
  > Returns objects based on key or alias match. Will also do fuzzy
  > matching based on the utils.string_partial_matching function.
@@ -180,9 +202,11 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 
 ### ObjectDBManager.object_search
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 object_search(self, *args, **kwargs)
 ```
+
 
  > Search as an object globally or in a list of candidates and return
  > results. The result is always an Object. Always returns a list.
@@ -231,18 +255,24 @@ object_search(self, *args, **kwargs)
 
 ### ObjectManager.clear_all_sessids
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406)]
+
 ```python
 clear_all_sessids(self)
 ```
+
 
  > Clear the db_sessid field of all objects having also the db_player field
  > set.
 
 ### ObjectManager.copy_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L341)]
+
 ```python
-copy_object(self, original_object, new_key=None, new_location=None, new_home=None, new_permissions=None, new_locks=None, new_aliases=None, new_destination=None)
+copy_object(self, original_object, new_key=None, new_location=None, \
+    new_home=None, new_permissions=None, new_locks=None, new_aliases=None, \
+    new_destination=None)
 ```
+
 
  > Create and return a new object as a copy of the original object. All
  > will be identical to the original except for the arguments given
@@ -257,9 +287,11 @@ copy_object(self, original_object, new_key=None, new_location=None, new_home=Non
 
 ### ObjectManager.get_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_contents(self, *args, **kwargs)
 ```
+
 
  > Get all objects that has a location set to this one.
 
@@ -267,9 +299,11 @@ get_contents(self, *args, **kwargs)
 
 ### ObjectManager.get_object_with_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+
 ```python
 get_object_with_player(self, *args, **kwargs)
 ```
+
 
  > Search for an object based on its player's name or dbref.
  > This search
@@ -279,18 +313,22 @@ get_object_with_player(self, *args, **kwargs)
 
 ### ObjectManager.get_objs_with_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_attr(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having the given attribute_name defined at all.
  > Location should be a valid location object.
 
 ### ObjectManager.get_objs_with_attr_value
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_attr_value(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having the valid attrname set to the given value.
 
@@ -303,9 +341,11 @@ get_objs_with_attr_value(self, *args, **kwargs)
 
 ### ObjectManager.get_objs_with_db_property
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_db_property(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having a given db field property.
  > property_name = search string
@@ -313,9 +353,11 @@ get_objs_with_db_property(self, *args, **kwargs)
 
 ### ObjectManager.get_objs_with_db_property_value
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_db_property_value(self, *args, **kwargs)
 ```
+
 
  > Returns all objects having a given db field property.
  > candidates - list of objects to search
@@ -323,17 +365,21 @@ get_objs_with_db_property_value(self, *args, **kwargs)
 
 ### ObjectManager.get_objs_with_key_and_typeclass
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_key_and_typeclass(self, *args, **kwargs)
 ```
+
 
  > Returns objects based on simultaneous key and typeclass match.
 
 ### ObjectManager.get_objs_with_key_or_alias
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 get_objs_with_key_or_alias(self, *args, **kwargs)
 ```
+
 
  > Returns objects based on key or alias match. Will also do fuzzy
  > matching based on the utils.string_partial_matching function.
@@ -342,9 +388,11 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 
 ### ObjectManager.object_search
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+
 ```python
 object_search(self, *args, **kwargs)
 ```
+
 
  > Search as an object globally or in a list of candidates and return
  > results. The result is always an Object. Always returns a list.

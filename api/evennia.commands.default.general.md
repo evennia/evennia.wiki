@@ -52,9 +52,11 @@ _(classes found in this module are **bold**)_
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -66,9 +68,11 @@ __init__(self, **kwargs)
 
 ### CmdAccess.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L452)]
+
 ```python
 func(self)
 ```
+
 
  > Load the permission groups
 
@@ -91,9 +95,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -105,9 +111,11 @@ __init__(self, **kwargs)
 
 ### CmdDesc.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L346)]
+
 ```python
 func(self)
 ```
+
 
  > add the description
 
@@ -129,9 +137,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -143,9 +153,11 @@ __init__(self, **kwargs)
 
 ### CmdDrop.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L267)]
+
 ```python
 func(self)
 ```
+
 
  > Implement command
 
@@ -167,9 +179,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -181,9 +195,11 @@ __init__(self, **kwargs)
 
 ### CmdGet.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L220)]
+
 ```python
 func(self)
 ```
+
 
  > implements the command.
 
@@ -205,9 +221,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -219,9 +237,11 @@ __init__(self, **kwargs)
 
 ### CmdGive.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L306)]
+
 ```python
 func(self)
 ```
+
 
  > Implement give
 
@@ -242,9 +262,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -256,9 +278,11 @@ __init__(self, **kwargs)
 
 ### CmdHome.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L29)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the command
 
@@ -280,9 +304,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -294,9 +320,11 @@ __init__(self, **kwargs)
 
 ### CmdInventory.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L190)]
+
 ```python
 func(self)
 ```
+
 
  > check inventory
 
@@ -319,9 +347,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -333,9 +363,11 @@ __init__(self, **kwargs)
 
 ### CmdLook.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L57)]
+
 ```python
 func(self)
 ```
+
 
  > Handle the looking.
 
@@ -378,9 +410,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -392,9 +426,11 @@ __init__(self, **kwargs)
 
 ### CmdNick.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L121)]
+
 ```python
 func(self)
 ```
+
 
  > Create the nickname
 
@@ -422,9 +458,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -436,17 +474,21 @@ __init__(self, **kwargs)
 
 ### CmdPose.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L427)]
+
 ```python
 func(self)
 ```
+
 
  > Hook function
 
 ### CmdPose.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L414)]
+
 ```python
 parse(self)
 ```
+
 
  > Custom parse the cases where the emote
  > starts with some special letter, such
@@ -471,9 +513,11 @@ parse(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -485,9 +529,11 @@ __init__(self, **kwargs)
 
 ### CmdSay.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L370)]
+
 ```python
 func(self)
 ```
+
 
  > Run the say command
 

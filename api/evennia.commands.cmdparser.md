@@ -30,18 +30,22 @@ _(classes found in this module are **bold**)_
 
 ### at_multimatch_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)]
+
 ```python
 at_multimatch_cmd(caller, matches=None)
 ```
+
 
  > Format multiple command matches to a useful error.
 
 
 ### at_multimatch_input
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)]
+
 ```python
 at_multimatch_input(ostring=None)
 ```
+
 
  > Parse number-identifiers.
 
@@ -81,9 +85,12 @@ You get the ball.
 
 ### at_search_result
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)]
+
 ```python
-at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=None, multimatch_string=None, quiet=False)
+at_search_result(msg_obj, ostring, results, global_search=False, \
+    nofound_string=None, multimatch_string=None, quiet=False)
 ```
+
 
  > Called by search methods after a result of any type has been found.
 
@@ -111,9 +118,11 @@ at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=
 
 ### cmdparser
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)]
+
 ```python
 cmdparser(raw_string, cmdset, caller, match_index=None)
 ```
+
 
  > This function is called by the cmdhandler once it has
  > gathered and merged all valid cmdsets valid for this particular parsing.

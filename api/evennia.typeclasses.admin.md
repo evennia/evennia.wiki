@@ -48,9 +48,11 @@ _(classes found in this module are **bold**)_
 
 ### AttributeAdmin.get_readonly_fields
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L62)]
+
 ```python
 get_readonly_fields(self, request, obj=None)
 ```
+
 
 
 
@@ -70,25 +72,31 @@ get_readonly_fields(self, request, obj=None)
 
 ### AttributeInline.key
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)]
+
 ```python
 key(self, instance=None)
 ```
 
 
 
+
 ### AttributeInline.strvalue
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)]
+
 ```python
 strvalue(self, instance=None)
 ```
 
 
 
+
 ### AttributeInline.value
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)]
+
 ```python
 value(self, instance=None)
 ```
+
 
 
 

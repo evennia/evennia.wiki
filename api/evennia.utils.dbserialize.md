@@ -68,45 +68,55 @@ _(classes found in this module are **bold**)_
 
 ### dbserialize
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)]
+
 ```python
 dbserialize(data=None)
 ```
+
 
  > Serialize to pickled form in one step
 
 
 ### dbunserialize
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L385)]
+
 ```python
 dbunserialize(data, db_obj=None)
 ```
+
 
  > Un-serialize in one step. See from_pickle for help db_obj.
 
 
 ### do_pickle
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)]
+
 ```python
 do_pickle(data=None)
 ```
+
 
  > Perform pickle to string
 
 
 ### do_unpickle
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L375)]
+
 ```python
 do_unpickle(data=None)
 ```
+
 
  > Retrieve pickle from pickled string
 
 
 ### from_pickle
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L277)]
+
 ```python
 from_pickle(data, db_obj=None)
 ```
+
 
  > This should be fed a just de-pickled data object. It will be converted back
  > to a form that may contain database objects again. Note that if a database
@@ -124,9 +134,11 @@ from_pickle(data, db_obj=None)
 
 ### pack_dbobj
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L209)]
+
 ```python
 pack_dbobj(item=None)
 ```
+
 
  > Check and convert django database objects to an internal representation.
  > This either returns the original input item or a tuple
@@ -135,9 +147,11 @@ pack_dbobj(item=None)
 
 ### to_pickle
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L245)]
+
 ```python
 to_pickle(data=None)
 ```
+
 
  > This prepares data on arbitrary form to be pickled. It handles any nested
  > structure and returns data on a form that is safe to pickle (including
@@ -148,9 +162,11 @@ to_pickle(data=None)
 
 ### unpack_dbobj
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L225)]
+
 ```python
 unpack_dbobj(item=None)
 ```
+
 
  > Check and convert internal representations back to Django database models.
  > The fact that item is a packed dbobj should be checked before this call.

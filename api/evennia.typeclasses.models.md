@@ -64,9 +64,11 @@ _(classes found in this module are **bold**)_
 
 ### post_save
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L70)]
+
 ```python
 post_save(sender, instance, created=None, **kwargs)
 ```
+
 
  > Receives a signal just after the object is saved.
 
@@ -112,9 +114,11 @@ post_save(sender, instance, created=None, **kwargs)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+
 ```python
 __init__(self, *args, **kwargs)
 ```
+
 
  > This is the main function of the typeclass system -
  > to dynamically re-apply a class based on the
@@ -132,9 +136,11 @@ __init__(self, *args, **kwargs)
 
 ### TypedObject.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)]
+
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
 ```
+
 
  > Determines if another object has permission to access.
  > accessing_obj - object trying to access this one
@@ -145,26 +151,32 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
 ### TypedObject.check_permstring
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403)]
+
 ```python
 check_permstring(self, permstring=None)
 ```
+
 
  > This explicitly checks if we hold particular permission without
  > involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)]
+
 ```python
 delete(self)
 ```
+
 
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.flush_from_cache
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457)]
+
 ```python
 flush_from_cache(self)
 ```
+
 
  > Flush this object instance from cache, forcing an object reload.
  > Note that this will kill all temporary attributes on this object
@@ -172,9 +184,11 @@ since it will be recreated as a new Typeclass instance.
 
 ### TypedObject.is_typeclass
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294)]
+
 ```python
 is_typeclass(self, typeclass, exact=True)
 ```
+
 
  > Returns true if this object has this type OR has a typeclass
  > which is an subclass of the given typeclass. This operates on
@@ -190,9 +204,12 @@ is_typeclass(self, typeclass, exact=True)
 
 ### TypedObject.swap_typeclass
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318)]
+
 ```python
-swap_typeclass(self, new_typeclass, clean_attributes=False, run_start_hooks=True, no_default=True)
+swap_typeclass(self, new_typeclass, clean_attributes=False, \
+    run_start_hooks=True, no_default=True)
 ```
+
 
  > This performs an in-situ swap of the typeclass. This means
  > that in-game, this object will suddenly be something else.

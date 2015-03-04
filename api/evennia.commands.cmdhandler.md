@@ -61,9 +61,11 @@ _(classes found in this module are **bold**)_
 
 ### cmdhandler
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
+
 ```python
 cmdhandler(*args, **kwargs)
 ```
+
 
  > This is the main function to handle any string sent to the engine.
 
@@ -90,9 +92,11 @@ cmdhandler(*args, **kwargs)
 
 ### get_and_merge_cmdsets
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
+
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
 ```
+
 
  > Gather all relevant cmdsets and merge them.
 
@@ -134,9 +138,11 @@ get_and_merge_cmdsets(*args, **kwargs)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
+
 ```python
 __init__(self, syscmd, sysarg=None)
 ```
+
 
 
 

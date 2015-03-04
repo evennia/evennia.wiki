@@ -65,9 +65,11 @@ _(classes found in this module are **bold**)_
 
 ### HelpEntry.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]
+
 ```python
 access(self, accessing_obj, access_type="read", default=False)
 ```
+
 
  > Determines if another object has permission to access.
  > accessing_obj - object trying to access this one

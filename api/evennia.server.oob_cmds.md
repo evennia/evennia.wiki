@@ -86,9 +86,11 @@ _(classes found in this module are **bold**)_
 
 ### oob_echo
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L94)]
+
 ```python
 oob_echo(session=None, *args, **kwargs)
 ```
+
 
  > Test echo function. Echoes args, kwargs sent to it.
 
@@ -100,9 +102,11 @@ oob_echo(session=None, *args, **kwargs)
 
 ### oob_error
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L77)]
+
 ```python
 oob_error(session, errmsg=None, *args, **kwargs)
 ```
+
 
  > Error handling method. Error messages are relayed here.
 
@@ -119,9 +123,11 @@ oob_error(session, errmsg=None, *args, **kwargs)
 
 ### oob_list
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L311)]
+
 ```python
 oob_list(session, mode=None, *args, **kwargs)
 ```
+
 
  > Called with the `LIST <MODE>`  MSDP command.
 
@@ -147,9 +153,11 @@ oob out: (COMMANDS, (SEND, REPORT, LIST, ...)
 
 ### oob_repeat
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L107)]
+
 ```python
 oob_repeat(session, oobfuncname, interval=None, *args, **kwargs)
 ```
+
 
  > Called as REPEAT <oobfunc> <interval> <args>
  > Repeats a given OOB command with a certain frequency.
@@ -165,9 +173,11 @@ The command checks so that it cannot repeat itself.
 
 ### oob_report
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L220)]
+
 ```python
 oob_report(session=None, *args, **kwargs)
 ```
+
 
  > Called with the `REPORT PROPNAME` MSDP command.
  > Monitors the changes of given property name. Assumes reporting
@@ -194,9 +204,11 @@ to the session of the form `(SEND, fieldname, new_value)`
 
 ### oob_return_attribute_report
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L276)]
+
 ```python
 oob_return_attribute_report(session, fieldname, obj=None, *args, **kwargs)
 ```
+
 
  > This is a helper command called by the monitor when an Attribute
  > changes. We need to handle this a little differently from fields
@@ -210,9 +222,11 @@ oob_return_attribute_report(session, fieldname, obj=None, *args, **kwargs)
 
 ### oob_return_field_report
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L265)]
+
 ```python
 oob_return_field_report(session, fieldname, obj=None, *args, **kwargs)
 ```
+
 
  > This is a helper command called by the monitor when fieldname
  > changes. It is not part of the official MSDP specification but is
@@ -222,9 +236,11 @@ oob_return_field_report(session, fieldname, obj=None, *args, **kwargs)
 
 ### oob_send
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L178)]
+
 ```python
 oob_send(session=None, *args, **kwargs)
 ```
+
 
  > Called with the SEND MSDP command.
  > This function directly returns the value of the given variable to
@@ -243,9 +259,11 @@ oob output: ("MSDP_TABLE", "CHARACTER_NAME", "Amanda",
 
 ### oob_unrepeat
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L132)]
+
 ```python
 oob_unrepeat(session, oobfuncname, interval=None)
 ```
+
 
  > Called with UNREPEAT <oobfunc> <interval>
  > Disable repeating callback.
@@ -261,9 +279,11 @@ The command checks so that it cannot repeat itself.
 
 ### oob_unreport
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L292)]
+
 ```python
 oob_unreport(session=None, *args, **kwargs)
 ```
+
 
  > This removes tracking for the given data.
 

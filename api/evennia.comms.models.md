@@ -68,9 +68,11 @@ _(classes found in this module are **bold**)_
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+
 ```python
 __init__(self, *args, **kwargs)
 ```
+
 
  > This is the main function of the typeclass system -
  > to dynamically re-apply a class based on the
@@ -104,6 +106,7 @@ __init__(self, *args, **kwargs)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
+
 ```python
 __init__(self, *args, **kwargs)
 ```
@@ -114,19 +117,24 @@ __init__(self, *args, **kwargs)
 
 
 
+
 ### Msg.remove_receiver
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)]
+
 ```python
 remove_receiver(self, receivers=None)
 ```
+
 
  > Remove a single receiver or a list of receivers
 
 ### Msg.remove_sender
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)]
+
 ```python
 remove_sender(self, senders=None)
 ```
+
 
  > Remove a single sender or a list of senders
 
@@ -145,9 +153,12 @@ remove_sender(self, senders=None)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
+
 ```python
-__init__(self, senders=None, receivers=None, channels=None, message="", header="", type="", lockstring="", hide_from=None)
+__init__(self, senders=None, receivers=None, channels=None, message="", \
+    header="", type="", lockstring="", hide_from=None)
 ```
+
 
 
 
@@ -158,25 +169,31 @@ __init__(self, senders=None, receivers=None, channels=None, message="", header="
 
 ### TempMsg.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)]
+
 ```python
 access(self, accessing_obj, access_type="read", default=False)
 ```
+
 
  > checks lock access
 
 ### TempMsg.remove_receiver
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)]
+
 ```python
 remove_receiver(self, obj=None)
 ```
+
 
  > Remove a sender or a list of senders
 
 ### TempMsg.remove_sender
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)]
+
 ```python
 remove_sender(self, obj=None)
 ```
+
 
  > Remove a sender or a list of senders
 

@@ -35,9 +35,11 @@ _(classes found in this module are **bold**)_
 
 ### list_bans
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L102)]
+
 ```python
 list_bans(banlist=None)
 ```
+
 
  > Helper function to display a list of active bans. Input argument
  > is the banlist read into the two commands @ban and @unban below.
@@ -84,9 +86,11 @@ list_bans(banlist=None)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -98,9 +102,11 @@ __init__(self, **kwargs)
 
 ### CmdBan.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L159)]
+
 ```python
 func(self)
 ```
+
 
  > Bans are stored in a serverconf db object as a list of
  > dictionaries:
@@ -135,9 +141,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -149,9 +157,11 @@ __init__(self, **kwargs)
 
 ### CmdBoot.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L41)]
+
 ```python
 func(self)
 ```
+
 
  > Implementing the function
 
@@ -177,9 +187,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -191,9 +203,11 @@ __init__(self, **kwargs)
 
 ### CmdDelPlayer.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L274)]
+
 ```python
 func(self)
 ```
+
 
  > Implements the command.
 
@@ -225,9 +239,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -239,9 +255,11 @@ __init__(self, **kwargs)
 
 ### CmdEmit.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L350)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the command
 
@@ -262,9 +280,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -276,9 +296,11 @@ __init__(self, **kwargs)
 
 ### CmdNewPassword.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L418)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the function.
 
@@ -305,9 +327,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -319,9 +343,11 @@ __init__(self, **kwargs)
 
 ### CmdPerm.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L459)]
+
 ```python
 func(self)
 ```
+
 
  > Implement function
 
@@ -345,9 +371,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -359,9 +387,11 @@ __init__(self, **kwargs)
 
 ### CmdUnban.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L227)]
+
 ```python
 func(self)
 ```
+
 
  > Implement unbanning
 
@@ -382,9 +412,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -396,9 +428,11 @@ __init__(self, **kwargs)
 
 ### CmdWall.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L553)]
+
 ```python
 func(self)
 ```
+
 
  > Implements command
 

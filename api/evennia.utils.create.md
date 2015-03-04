@@ -56,9 +56,12 @@ _(classes found in this module are **bold**)_
 
 ### create_channel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L273)]
+
 ```python
-create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, typeclass=None)
+create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
+    typeclass=None)
 ```
+
 
  > Create A communication Channel. A Channel serves as a central
  > hub for distributing Msgs to groups of people without
@@ -74,9 +77,12 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, typeclas
 
 ### create_channel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L273)]
+
 ```python
-create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, typeclass=None)
+create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
+    typeclass=None)
 ```
+
 
  > Create A communication Channel. A Channel serves as a central
  > hub for distributing Msgs to groups of people without
@@ -92,9 +98,11 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, typeclas
 
 ### create_help_entry
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L193)]
+
 ```python
 create_help_entry(key, entrytext, category="General", locks=None)
 ```
+
 
  > Create a static help entry in the help database. Note that Command
  > help entries are dynamic and directly taken from the __doc__ entries
@@ -105,9 +113,12 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 ### create_message
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
+
 ```python
-create_message(senderobj, message, channels=None, receivers=None, locks=None, header=None)
+create_message(senderobj, message, channels=None, receivers=None, locks=None, \
+    header=None)
 ```
+
 
  > Create a new communication message. Msgs are used for all
  > player-to-player communication, both between individual players
@@ -131,9 +142,13 @@ create_message(senderobj, message, channels=None, receivers=None, locks=None, he
 
 ### create_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L55)]
+
 ```python
-create_object(typeclass=None, key=None, location=None, home=None, permissions=None, locks=None, aliases=None, destination=None, report_to=None, nohome=False)
+create_object(typeclass=None, key=None, location=None, home=None, \
+    permissions=None, locks=None, aliases=None, destination=None, \
+    report_to=None, nohome=False)
 ```
+
 
  > Create a new in-game object.
 
@@ -152,9 +167,12 @@ create_object(typeclass=None, key=None, location=None, home=None, permissions=No
 
 ### create_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L315)]
+
 ```python
-create_player(key, email, password, typeclass=None, is_superuser=False, locks=None, permissions=None, report_to=None)
+create_player(key, email, password, typeclass=None, is_superuser=False, \
+    locks=None, permissions=None, report_to=None)
 ```
+
 
  > This creates a new player.
 
@@ -179,9 +197,13 @@ operations and is thus not suitable for play-testing the game.
 
 ### create_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L122)]
+
 ```python
-create_script(typeclass, key=None, obj=None, player=None, locks=None, interval=None, start_delay=None, repeats=None, persistent=None, autostart=True, report_to=None)
+create_script(typeclass, key=None, obj=None, player=None, locks=None, \
+    interval=None, start_delay=None, repeats=None, persistent=None, \
+    autostart=True, report_to=None)
 ```
+
 
  > Create a new script. All scripts are a combination
  > of a database object that communicates with the
@@ -209,9 +231,11 @@ create_script(typeclass, key=None, obj=None, player=None, locks=None, interval=N
 
 ### create_help_entry
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L193)]
+
 ```python
 create_help_entry(key, entrytext, category="General", locks=None)
 ```
+
 
  > Create a static help entry in the help database. Note that Command
  > help entries are dynamic and directly taken from the __doc__ entries
@@ -222,9 +246,12 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 ### create_message
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
+
 ```python
-create_message(senderobj, message, channels=None, receivers=None, locks=None, header=None)
+create_message(senderobj, message, channels=None, receivers=None, locks=None, \
+    header=None)
 ```
+
 
  > Create a new communication message. Msgs are used for all
  > player-to-player communication, both between individual players
@@ -248,9 +275,13 @@ create_message(senderobj, message, channels=None, receivers=None, locks=None, he
 
 ### create_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L55)]
+
 ```python
-create_object(typeclass=None, key=None, location=None, home=None, permissions=None, locks=None, aliases=None, destination=None, report_to=None, nohome=False)
+create_object(typeclass=None, key=None, location=None, home=None, \
+    permissions=None, locks=None, aliases=None, destination=None, \
+    report_to=None, nohome=False)
 ```
+
 
  > Create a new in-game object.
 
@@ -269,9 +300,12 @@ create_object(typeclass=None, key=None, location=None, home=None, permissions=No
 
 ### create_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L315)]
+
 ```python
-create_player(key, email, password, typeclass=None, is_superuser=False, locks=None, permissions=None, report_to=None)
+create_player(key, email, password, typeclass=None, is_superuser=False, \
+    locks=None, permissions=None, report_to=None)
 ```
+
 
  > This creates a new player.
 
@@ -296,9 +330,13 @@ operations and is thus not suitable for play-testing the game.
 
 ### create_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L122)]
+
 ```python
-create_script(typeclass, key=None, obj=None, player=None, locks=None, interval=None, start_delay=None, repeats=None, persistent=None, autostart=True, report_to=None)
+create_script(typeclass, key=None, obj=None, player=None, locks=None, \
+    interval=None, start_delay=None, repeats=None, persistent=None, \
+    autostart=True, report_to=None)
 ```
+
 
  > Create a new script. All scripts are a combination
  > of a database object that communicates with the

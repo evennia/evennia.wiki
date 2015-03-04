@@ -24,9 +24,11 @@ _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 _FUNC = \
 """{section} {header}
 [{path}]
+
 ```python
-{funcname}({args}{kwargs}{vargs}{vkwargs})
+{funcdef}
 ```
+
 {doc}
 
 """
@@ -349,16 +351,46 @@ def func2md(func, clsname="", depth=3):
         if args or kwargs or vargsname:
             kwargsname = ", " + kwargsname
 
+    _FUNCDEF = "{funcname}({args}{kwargs}{vargs}{vkwargs})"
+    funcdef = _FUNCDEF.format(funcname=funcname,
+                    args= args or "",
+                    kwargs = kwargs or "",
+                    vargs = vargsname or "",
+                    vkwargs = kwargsname or "")
+
+    # split the function definition if it is too long
+    lmax = 70
+    if len(funcdef) > lmax:
+        # wrap in the args list
+        split = funcdef.split("(", 1)
+        # we gradually build the string again
+        rest = split[1]
+        args = rest.split(", ")
+
+        funcname = "(".join(split[:1]) + "("
+        lline = len(funcname)
+        parts = []
+        for arg in args:
+            larg = len(arg)
+            if larg > lmax - 5:
+                # not much to do if arg is so long
+                parts.append(arg)
+            elif lline + larg > lmax:
+                # the next arg is too long, break the line
+                parts.append("\\\n    " + arg)
+                lline = 0
+            else:
+                parts.append(arg)
+            lline += len(parts[-1])
+        funcdef = funcname + ", ".join(parts)
+
     # build the signature
     string = _FUNC.format(section=section,
                           header=header,
-                          funcname=funcname,
-                          args= args or "",
-                          kwargs= kwargs or "",
-                          vargs= vargsname or "",
-                          vkwargs= kwargsname or "",
+                          funcdef=funcdef,
                           path=path,
                           doc=doc)
+
     return string
 
 

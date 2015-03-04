@@ -36,9 +36,11 @@ _(classes found in this module are **bold**)_
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
+
 
  > Creates a new CmdSet instance.
 
@@ -52,9 +54,11 @@ __init__(self, cmdsetobj=None, key=None)
 
 ### SessionCmdSet.at_cmdset_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_session.py#L14)]
+
 ```python
 at_cmdset_creation(self)
 ```
+
 
  > Populate the cmdset
 

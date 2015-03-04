@@ -47,9 +47,11 @@ _(classes found in this module are **bold**)_
 
 ### ChannelAdmin.subscriptions
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
+
 ```python
 subscriptions(self, obj=None)
 ```
+
 
  > Helper method to get subs from a channel
 

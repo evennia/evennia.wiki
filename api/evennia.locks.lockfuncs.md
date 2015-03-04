@@ -132,6 +132,7 @@ _(classes found in this module are **bold**)_
 
 ### all
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L105)]
+
 ```python
 all(*args, **kwargs)
 ```
@@ -139,11 +140,14 @@ all(*args, **kwargs)
 
 
 
+
 ### attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L282)]
+
 ```python
 attr(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr(attrname)
@@ -168,9 +172,11 @@ attr(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### attr_eq
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L399)]
+
 ```python
 attr_eq(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr_gt(attrname, 54)
@@ -178,9 +184,11 @@ attr_eq(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### attr_ge
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L417)]
+
 ```python
 attr_ge(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr_gt(attrname, 54)
@@ -190,9 +198,11 @@ attr_ge(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### attr_gt
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L407)]
+
 ```python
 attr_gt(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr_gt(attrname, 54)
@@ -202,9 +212,11 @@ attr_gt(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### attr_le
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L437)]
+
 ```python
 attr_le(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr_gt(attrname, 54)
@@ -214,9 +226,11 @@ attr_le(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### attr_lt
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L427)]
+
 ```python
 attr_lt(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr_gt(attrname, 54)
@@ -226,9 +240,11 @@ attr_lt(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### attr_ne
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L447)]
+
 ```python
 attr_ne(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   attr_gt(attrname, 54)
@@ -238,9 +254,11 @@ attr_ne(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### dbref
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L234)]
+
 ```python
 dbref(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   dbref(3)
@@ -253,18 +271,22 @@ dbref(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### false
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L109)]
+
 ```python
 false(*args, **kwargs)
 ```
+
 
  > Always returns False
 
 
 ### has_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L555)]
+
 ```python
 has_player(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Only returns true if accessing_obj has_player is true, that is,
  > this is a player-controlled object. It fails on actual players!
@@ -275,9 +297,11 @@ has_player(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### holds
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L493)]
+
 ```python
 holds(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   holds()            checks if accessed_obj or accessed_obj.obj
@@ -294,18 +318,22 @@ holds(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### id
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L262)]
+
 ```python
 id(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Alias to dbref
 
 
 ### inside
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L483)]
+
 ```python
 inside(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   inside()
@@ -315,9 +343,11 @@ inside(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### locattr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L360)]
+
 ```python
 locattr(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   locattr(attrname)
@@ -333,6 +363,7 @@ locattr(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### none
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L114)]
+
 ```python
 none(*args, **kwargs)
 ```
@@ -340,11 +371,14 @@ none(*args, **kwargs)
 
 
 
+
 ### objattr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L347)]
+
 ```python
 objattr(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   objattr(attrname)
@@ -357,9 +391,11 @@ objattr(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### objlocattr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L379)]
+
 ```python
 objlocattr(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   locattr(attrname)
@@ -375,9 +411,11 @@ objlocattr(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### objtag
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L472)]
+
 ```python
 objtag(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   objtag(tagkey)
@@ -389,18 +427,22 @@ objtag(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### pdbref
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L255)]
+
 ```python
 pdbref(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Same as dbref, but making sure accessing_obj is a player.
 
 
 ### perm
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L131)]
+
 ```python
 perm(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > The basic permission-checker. Ignores case.
 
@@ -423,9 +465,11 @@ perm(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### perm_above
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L198)]
+
 ```python
 perm_above(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Only allow objects with a permission *higher* in the permission
  > hierarchy than the one given. If there is no such higher rank,
@@ -435,18 +479,22 @@ perm_above(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### pid
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L267)]
+
 ```python
 pid(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Alias to dbref, for Players
 
 
 ### pperm
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L209)]
+
 ```python
 pperm(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > The basic permission-checker only for Player objects. Ignores case.
 
@@ -461,9 +509,11 @@ pperm(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### pperm_above
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L224)]
+
 ```python
 pperm_above(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Only allow Player objects with a permission *higher* in the permission
  > hierarchy than the one given. If there is no such higher rank,
@@ -473,9 +523,11 @@ pperm_above(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### self
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L118)]
+
 ```python
 self(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Check if accessing_obj is the same as accessed_obj
 
@@ -488,9 +540,11 @@ self(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### serversetting
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L565)]
+
 ```python
 serversetting(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Only returns true if the Evennia settings exists, alternatively has
  > a certain value.
@@ -504,9 +558,11 @@ serversetting(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### superuser
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L545)]
+
 ```python
 superuser(*args, **kwargs)
 ```
+
 
  > Only accepts an accesing_obj that is superuser (e.g. user #1)
 
@@ -517,9 +573,11 @@ superuser(*args, **kwargs)
 
 ### tag
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L456)]
+
 ```python
 tag(accessing_obj, accessed_obj=None, *args, **kwargs)
 ```
+
 
  > Usage:
   tag(tagkey)
@@ -533,9 +591,11 @@ tag(accessing_obj, accessed_obj=None, *args, **kwargs)
 
 ### true
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L100)]
+
 ```python
 true(*args, **kwargs)
 ```
+
 
  > Always returns True.
 

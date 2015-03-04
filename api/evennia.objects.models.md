@@ -59,9 +59,11 @@ _(classes found in this module are **bold**)_
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
+
 ```python
 __init__(self, obj=None)
 ```
+
 
  > Sets up the contents handler.
 
@@ -75,9 +77,11 @@ __init__(self, obj=None)
 
 ### ContentsHandler.add
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)]
+
 ```python
 add(self, obj=None)
 ```
+
 
  > Add a new object to this location
 
@@ -86,17 +90,21 @@ add(self, obj=None)
 
 ### ContentsHandler.clear
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)]
+
 ```python
 clear(self)
 ```
+
 
  > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55)]
+
 ```python
 get(self, exclude=None)
 ```
+
 
  > Return the contents of the cache.
 
@@ -108,17 +116,21 @@ get(self, exclude=None)
 
 ### ContentsHandler.init
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)]
+
 ```python
 init(self)
 ```
+
 
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)]
+
 ```python
 remove(self, obj=None)
 ```
+
 
  > Remove object from this location
 
@@ -170,9 +182,11 @@ remove(self, obj=None)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+
 ```python
 __init__(self, *args, **kwargs)
 ```
+
 
  > This is the main function of the typeclass system -
  > to dynamically re-apply a class based on the
@@ -185,9 +199,11 @@ __init__(self, *args, **kwargs)
 
 ### ObjectDB.at_db_location_postsave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)]
+
 ```python
 at_db_location_postsave(self, new=None)
 ```
+
 
  > This is called automatically after the location field was
  > saved, no matter how. It checks for a variable

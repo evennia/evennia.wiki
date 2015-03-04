@@ -44,9 +44,11 @@ _(classes found in this module are **bold**)_
 
 ### format_script_list
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L212)]
+
 ```python
 format_script_list(scripts=None)
 ```
+
 
  > Takes a list of scripts and formats the output.
 
@@ -67,9 +69,11 @@ format_script_list(scripts=None)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -81,9 +85,11 @@ __init__(self, **kwargs)
 
 ### CmdAbout.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L560)]
+
 ```python
 func(self)
 ```
+
 
  > Show the version
 
@@ -106,9 +112,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -120,9 +128,11 @@ __init__(self, **kwargs)
 
 ### CmdObjects.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L357)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the command
 
@@ -145,9 +155,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -159,9 +171,11 @@ __init__(self, **kwargs)
 
 ### CmdPlayers.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L421)]
+
 ```python
 func(self)
 ```
+
 
  > List the players
 
@@ -199,9 +213,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -213,9 +229,11 @@ __init__(self, **kwargs)
 
 ### CmdPy.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L150)]
+
 ```python
 func(self)
 ```
+
 
  > hook function
 
@@ -238,9 +256,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -252,9 +272,11 @@ __init__(self, **kwargs)
 
 ### CmdReload.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L51)]
+
 ```python
 func(self)
 ```
+
 
  > Reload the system.
 
@@ -278,9 +300,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -292,9 +316,11 @@ __init__(self, **kwargs)
 
 ### CmdReset.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L79)]
+
 ```python
 func(self)
 ```
+
 
  > Reload the system.
 
@@ -327,9 +353,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -341,9 +369,11 @@ __init__(self, **kwargs)
 
 ### CmdScripts.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L271)]
+
 ```python
 func(self)
 ```
+
 
  > implement method
 
@@ -390,9 +420,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -404,9 +436,11 @@ __init__(self, **kwargs)
 
 ### CmdServerLoad.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L653)]
+
 ```python
 func(self)
 ```
+
 
  > Show list.
 
@@ -437,9 +471,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -451,9 +487,11 @@ __init__(self, **kwargs)
 
 ### CmdService.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L473)]
+
 ```python
 func(self)
 ```
+
 
  > Implement command
 
@@ -474,9 +512,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -488,9 +528,11 @@ __init__(self, **kwargs)
 
 ### CmdShutdown.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L101)]
+
 ```python
 func(self)
 ```
+
 
  > Define function
 
@@ -512,9 +554,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -526,9 +570,11 @@ __init__(self, **kwargs)
 
 ### CmdTime.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L601)]
+
 ```python
 func(self)
 ```
+
 
  > Show server time data in a table.
 

@@ -57,9 +57,11 @@ _(classes found in this module are **bold**)_
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -71,9 +73,11 @@ __init__(self, **kwargs)
 
 ### CmdUnconnectedConnect.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)]
+
 ```python
 func(self)
 ```
+
 
  > Uses the Django admin api. Note that unlogged-in commands
  > have a unique position in that their func() receives
@@ -101,9 +105,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -115,9 +121,11 @@ __init__(self, **kwargs)
 
 ### CmdUnconnectedCreate.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L151)]
+
 ```python
 func(self)
 ```
+
 
  > Do checks and create account
 
@@ -151,9 +159,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -165,9 +175,11 @@ __init__(self, **kwargs)
 
 ### CmdUnconnectedEncoding.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
+
 ```python
 func(self)
 ```
+
 
  > Sets the encoding.
 
@@ -189,9 +201,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -203,9 +217,11 @@ __init__(self, **kwargs)
 
 ### CmdUnconnectedHelp.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L295)]
+
 ```python
 func(self)
 ```
+
 
  > Shows help
 
@@ -229,9 +245,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -243,9 +261,11 @@ __init__(self, **kwargs)
 
 ### CmdUnconnectedLook.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)]
+
 ```python
 func(self)
 ```
+
 
  > Show the connect screen.
 
@@ -268,9 +288,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -282,9 +304,11 @@ __init__(self, **kwargs)
 
 ### CmdUnconnectedQuit.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L250)]
+
 ```python
 func(self)
 ```
+
 
  > Simply close the connection.
 

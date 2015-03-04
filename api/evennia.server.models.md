@@ -51,9 +51,11 @@ _(classes found in this module are **bold**)_
 
 ### ServerConfig.store
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
+
 ```python
 store(self, key, value=None)
 ```
+
 
  > Wrap the storage (handles pickling)
 

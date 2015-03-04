@@ -37,18 +37,22 @@ _(classes found in this module are **bold**)_
 
 ### format_help_entry
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)]
+
 ```python
 format_help_entry(title, help_text, aliases=None, suggested=None)
 ```
+
 
  > This visually formats the help entry.
 
 
 ### format_help_list
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
+
 ```python
 format_help_list(hdict_cmds, hdict_db=None)
 ```
+
 
  > Output a category-ordered list. The input are the
  > pre-loaded help files for commands and database-helpfiles
@@ -74,9 +78,11 @@ format_help_list(hdict_cmds, hdict_db=None)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -88,17 +94,21 @@ __init__(self, **kwargs)
 
 ### CmdHelp.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
+
 ```python
 func(self)
 ```
+
 
  > Run the dynamic help entry creator.
 
 ### CmdHelp.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
+
 ```python
 parse(self)
 ```
+
 
  > input is a string containing the command or topic to match.
 
@@ -136,9 +146,11 @@ parse(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -150,9 +162,11 @@ __init__(self, **kwargs)
 
 ### CmdSetHelp.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
+
 ```python
 func(self)
 ```
+
 
  > Implement the function
 

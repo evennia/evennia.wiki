@@ -127,9 +127,11 @@ no_channels   - ignore the name of channels when matching against
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
+
 
  > Creates a new CmdSet instance.
 
@@ -143,9 +145,11 @@ __init__(self, cmdsetobj=None, key=None)
 
 ### CmdSet.add
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)]
+
 ```python
 add(self, cmd=None)
 ```
+
 
  > Add a command, a list of commands or a cmdset to this cmdset.
 
@@ -162,9 +166,11 @@ add(self, cmd=None)
 
 ### CmdSet.at_cmdset_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456)]
+
 ```python
 at_cmdset_creation(self)
 ```
+
 
  > Hook method - this should be overloaded in the inheriting
  > class, and should take care of populating the cmdset
@@ -172,17 +178,21 @@ at_cmdset_creation(self)
 
 ### CmdSet.count
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)]
+
 ```python
 count(self)
 ```
+
 
  > Return number of commands in set
 
 ### CmdSet.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)]
+
 ```python
 get(self, cmd=None)
 ```
+
 
  > Return the command in this cmdset that matches the
  > given command. cmd may be either a command instance or
@@ -190,9 +200,11 @@ get(self, cmd=None)
 
 ### CmdSet.get_all_cmd_keys_and_aliases
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441)]
+
 ```python
 get_all_cmd_keys_and_aliases(self, caller=None)
 ```
+
 
  > Returns a list of all command keys and aliases
  > available in this cmdset. If caller is given, the
@@ -201,9 +213,11 @@ get_all_cmd_keys_and_aliases(self, caller=None)
 
 ### CmdSet.get_system_cmds
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412)]
+
 ```python
 get_system_cmds(self)
 ```
+
 
  > Return system commands in the cmdset, defined as
  > commands starting with double underscore __.
@@ -211,9 +225,11 @@ get_system_cmds(self)
 
 ### CmdSet.make_unique
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)]
+
 ```python
 make_unique(self, caller=None)
 ```
+
 
  > This is an unsafe command meant to clean out a cmdset of
  > doublet commands after it has been created. It is useful
@@ -224,9 +240,11 @@ make_unique(self, caller=None)
 
 ### CmdSet.remove
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)]
+
 ```python
 remove(self, cmd=None)
 ```
+
 
  > Remove a command instance from the cmdset.
  > cmd can be either a cmd instance or a key string.

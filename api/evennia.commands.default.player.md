@@ -71,9 +71,11 @@ _(classes found in this module are **bold**)_
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -85,9 +87,11 @@ __init__(self, **kwargs)
 
 ### CmdCharCreate.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L171)]
+
 ```python
 func(self)
 ```
+
 
  > create the new character
 
@@ -112,9 +116,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -126,17 +132,21 @@ __init__(self, **kwargs)
 
 ### CmdColorTest.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L574)]
+
 ```python
 func(self)
 ```
+
 
  > Show color tables
 
 ### CmdColorTest.table_format
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L558)]
+
 ```python
 table_format(self, table=None)
 ```
+
 
  > Helper method to format the ansi/xterm256 tables.
  > Takes a table of columns [[val,val,...],[val,val,...],...]
@@ -171,9 +181,11 @@ table_format(self, table=None)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -185,9 +197,11 @@ __init__(self, **kwargs)
 
 ### CmdEncoding.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L435)]
+
 ```python
 func(self)
 ```
+
 
  > Sets the encoding.
 
@@ -216,9 +230,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -230,9 +246,11 @@ __init__(self, **kwargs)
 
 ### CmdIC.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L231)]
+
 ```python
 func(self)
 ```
+
 
  > Main puppet method
 
@@ -255,9 +273,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -269,9 +289,11 @@ __init__(self, **kwargs)
 
 ### CmdOOC.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L276)]
+
 ```python
 func(self)
 ```
+
 
  > Implement function
 
@@ -292,9 +314,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -306,25 +330,31 @@ __init__(self, **kwargs)
 
 ### CmdOOCLook.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L139)]
+
 ```python
 func(self)
 ```
+
 
  > implement the ooc look command
 
 ### CmdOOCLook.look_target
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L67)]
+
 ```python
 look_target(self)
 ```
+
 
  > Hook method for when an argument is given.
 
 ### CmdOOCLook.no_look_target
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L80)]
+
 ```python
 no_look_target(self)
 ```
+
 
  > Hook method for default look without a specified target
 
@@ -345,9 +375,11 @@ no_look_target(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -359,9 +391,11 @@ __init__(self, **kwargs)
 
 ### CmdPassword.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L483)]
+
 ```python
 func(self)
 ```
+
 
  > hook function.
 
@@ -389,9 +423,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -403,9 +439,11 @@ __init__(self, **kwargs)
 
 ### CmdQuell.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L655)]
+
 ```python
 func(self)
 ```
+
 
  > Perform the command
 
@@ -430,9 +468,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -444,9 +484,11 @@ __init__(self, **kwargs)
 
 ### CmdQuit.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L519)]
+
 ```python
 func(self)
 ```
+
 
  > hook function
 
@@ -467,9 +509,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -481,9 +525,11 @@ __init__(self, **kwargs)
 
 ### CmdSessions.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L312)]
+
 ```python
 func(self)
 ```
+
 
  > Implement function
 
@@ -506,9 +552,11 @@ func(self)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
+
 
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
@@ -520,9 +568,11 @@ __init__(self, **kwargs)
 
 ### CmdWho.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L349)]
+
 ```python
 func(self)
 ```
+
 
  > Get all connected players by polling session.
 
