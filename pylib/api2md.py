@@ -157,13 +157,16 @@ def clstree(module):
             cname = cls.__name__
             cfilename = cls.__module__
             if not cfilename == "__builtin__":
-                if cls.__module__ == modname:
-                    # class is defined in this module
-                    link = "- _**[%s](%s#%s)**_"
+                if "evennia" in cls.__module__:
+                    if cls.__module__ == modname:
+                        # class is defined in this module
+                        link = "- _**[%s](%s#%s)**_"
+                    else:
+                        # include but don't emphasize
+                        link = "- [%s](%s#%s)"
+                    link = link % (cls.__name__, mdfilename(cfilename), cname.lower())
                 else:
-                    # include but don't emphasize
-                    link = "- [%s](%s#%s)"
-                link = link % (cls.__name__, mdfilename(cfilename), cname.lower())
+                    link = "- %s" % cname
                 out.append(" " * indent + link)
             else:
                 out.append(" " * indent + "- %s (_builtin_)" % cname)

@@ -4,10 +4,10 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+   - ModelAdmin
      - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_
      - _**[MsgAdmin](evennia.comms.admin#msgadmin)**_
-   - [TabularInline](django.contrib.admin.options#tabularinline)
+   - TabularInline
      - [AttributeInline](evennia.typeclasses.admin#attributeinline)
        - _**[ChannelAttributeInline](evennia.comms.admin#channelattributeinline)**_
      - [TagInline](evennia.typeclasses.admin#taginline)

@@ -8,7 +8,7 @@
      - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
      - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [AbstractUser](django.contrib.auth.models#abstractuser)
+   - AbstractUser
      - [PlayerDB](evennia.players.models#playerdb)
        - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
          - _**[DefaultGuest](evennia.players.players#defaultguest)**_

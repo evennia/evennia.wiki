@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [UserDict](UserDict#userdict)
-     - [WeakKeyDictionary](weakref#weakkeydictionary)
+   - UserDict
+     - WeakKeyDictionary
    - object (_builtin_)
      - _**[CmdSet](evennia.commands.cmdset#cmdset)**_
    - type (_builtin_)

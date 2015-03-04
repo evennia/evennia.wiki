@@ -6,7 +6,7 @@
 
    - object (_builtin_)
      - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
-   - [Exception](exceptions#exception)
+   - Exception
      - _**[LockException](evennia.locks.lockhandler#lockexception)**_
 
 Locks

@@ -4,22 +4,22 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#modeladmin)
-     - [UserAdmin](django.contrib.auth.admin#useradmin)
+   - ModelAdmin
+     - UserAdmin
        - _**[PlayerDBAdmin](evennia.players.admin#playerdbadmin)**_
-   - [StackedInline](django.contrib.admin.options#stackedinline)
+   - StackedInline
      - _**[PlayerInline](evennia.players.admin#playerinline)**_
-   - [TabularInline](django.contrib.admin.options#tabularinline)
+   - TabularInline
      - [AttributeInline](evennia.typeclasses.admin#attributeinline)
        - _**[PlayerAttributeInline](evennia.players.admin#playerattributeinline)**_
      - [TagInline](evennia.typeclasses.admin#taginline)
        - _**[PlayerTagInline](evennia.players.admin#playertaginline)**_
-   - [AbstractUser](django.contrib.auth.models#abstractuser)
+   - AbstractUser
      - [PlayerDB](evennia.players.models#playerdb)
-   - [ModelForm](django.forms.models#modelform)
-     - [UserChangeForm](django.contrib.auth.forms#userchangeform)
+   - ModelForm
+     - UserChangeForm
        - _**[PlayerDBChangeForm](evennia.players.admin#playerdbchangeform)**_
-     - [UserCreationForm](django.contrib.auth.forms#usercreationform)
+     - UserCreationForm
        - _**[PlayerDBCreationForm](evennia.players.admin#playerdbcreationform)**_
      - _**[PlayerForm](evennia.players.admin#playerform)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)

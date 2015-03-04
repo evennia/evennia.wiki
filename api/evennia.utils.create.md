@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [DatabaseError](django.db.utils#databaseerror)
-     - [IntegrityError](django.db.utils#integrityerror)
+   - DatabaseError
+     - IntegrityError
 
 This module gathers all the essential database-creation
 functions for the game engine's various object types.

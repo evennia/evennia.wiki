@@ -4,13 +4,13 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [AbstractBaseUser](django.contrib.auth.models#abstractbaseuser)
-     - [AbstractUser](django.contrib.auth.models#abstractuser)
+   - AbstractBaseUser
+     - AbstractUser
        - _**[PlayerDB](evennia.players.models#playerdb)**_
-   - [PermissionsMixin](django.contrib.auth.models#permissionsmixin)
-     - [AbstractUser](django.contrib.auth.models#abstractuser)
+   - PermissionsMixin
+     - AbstractUser
        - _**[PlayerDB](evennia.players.models#playerdb)**_
-   - [UserManager](django.contrib.auth.models#usermanager)
+   - UserManager
      - [PlayerDBManager](evennia.players.manager#playerdbmanager)
    - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
      - [PlayerDBManager](evennia.players.manager#playerdbmanager)

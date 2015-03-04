@@ -10,10 +10,10 @@
        - _**[NickHandler](evennia.typeclasses.attributes#nickhandler)**_
      - _**[NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)**_
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#model)
+   - Model
      - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
        - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
-   - [NewBase](django.db.models.fields.subclassing#newbase)
+   - NewBase
      - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
 
 Attributes are arbitrary data stored on objects. Attributes supports

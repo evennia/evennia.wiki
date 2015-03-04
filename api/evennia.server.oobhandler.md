@@ -5,7 +5,7 @@
 (_**bold**_ classes are found in this module)
 
    - dict (_builtin_)
-     - [defaultdict](collections#defaultdict)
+     - defaultdict
    - object (_builtin_)
      - [TickerHandler](evennia.scripts.tickerhandler#tickerhandler)
        - _**[OOBHandler](evennia.server.oobhandler#oobhandler)**_

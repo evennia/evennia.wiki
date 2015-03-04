@@ -4,14 +4,14 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [BaseModelAdmin](django.contrib.admin.options#basemodeladmin)
-     - [ModelAdmin](django.contrib.admin.options#modeladmin)
+   - BaseModelAdmin
+     - ModelAdmin
        - _**[AttributeAdmin](evennia.typeclasses.admin#attributeadmin)**_
        - _**[TagAdmin](evennia.typeclasses.admin#tagadmin)**_
-   - [TabularInline](django.contrib.admin.options#tabularinline)
+   - TabularInline
      - _**[AttributeInline](evennia.typeclasses.admin#attributeinline)**_
      - _**[TagInline](evennia.typeclasses.admin#taginline)**_
-   - [Model](django.db.models.base#model)
+   - Model
      - [Tag](evennia.typeclasses.tags#tag)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [Attribute](evennia.typeclasses.attributes#attribute)

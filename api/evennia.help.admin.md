@@ -4,9 +4,9 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+   - ModelAdmin
      - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
-   - [ModelForm](django.forms.models#modelform)
+   - ModelForm
      - _**[HelpEntryForm](evennia.help.admin#helpentryform)**_
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [HelpEntry](evennia.help.models#helpentry)

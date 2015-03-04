@@ -5,17 +5,17 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [Options](django.db.models.options#options)
+     - Options
    - type (_builtin_)
-     - [ModelBase](django.db.models.base#modelbase)
-   - [ForeignKey](django.db.models.fields.related#foreignkey)
-     - [OneToOneField](django.db.models.fields.related#onetoonefield)
-   - [Exception](exceptions#exception)
-     - [FieldError](django.core.exceptions#fielderror)
-     - [MultipleObjectsReturned](django.core.exceptions#multipleobjectsreturned)
-     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
-   - [PendingDeprecationWarning](exceptions#pendingdeprecationwarning)
-     - [RemovedInDjango19Warning](django.utils.deprecation#removedindjango19warning)
+     - ModelBase
+   - ForeignKey
+     - OneToOneField
+   - Exception
+     - FieldError
+     - MultipleObjectsReturned
+     - ObjectDoesNotExist
+   - PendingDeprecationWarning
+     - RemovedInDjango19Warning
 
 This is a patch of django.db.models.base.py:__new__, to allow for the
 proxy system to allow multiple inheritance when both parents are of

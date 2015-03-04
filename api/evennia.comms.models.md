@@ -8,9 +8,9 @@
      - _**[TempMsg](evennia.comms.models#tempmsg)**_
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [date](datetime#date)
-     - [datetime](datetime#datetime)
-   - [Model](django.db.models.base#model)
+   - date
+     - datetime
+   - Model
      - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
        - _**[Msg](evennia.comms.models#msg)**_
        - [TypedObject](evennia.typeclasses.models#typedobject)

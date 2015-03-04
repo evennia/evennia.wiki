@@ -8,11 +8,11 @@
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [TagHandler](evennia.typeclasses.tags#taghandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#model)
+   - Model
      - [Tag](evennia.typeclasses.tags#tag)
      - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
        - _**[HelpEntry](evennia.help.models#helpentry)**_
-   - [Manager](django.db.models.manager#manager)
+   - Manager
      - [HelpEntryManager](evennia.help.manager#helpentrymanager)
 
 Models for the help system.

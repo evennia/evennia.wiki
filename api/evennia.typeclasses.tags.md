@@ -8,7 +8,7 @@
      - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
        - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
        - _**[PermissionHandler](evennia.typeclasses.tags#permissionhandler)**_
-   - [Model](django.db.models.base#model)
+   - Model
      - _**[Tag](evennia.typeclasses.tags#tag)**_
 
 Tags are entities that are attached to objects like Attributes but

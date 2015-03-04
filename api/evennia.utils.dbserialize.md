@@ -5,27 +5,27 @@
 (_**bold**_ classes are found in this module)
 
    - dict (_builtin_)
-     - [defaultdict](collections#defaultdict)
+     - defaultdict
    - object (_builtin_)
      - _**[_SaverMutable](evennia.utils.dbserialize#_savermutable)**_
        - _**[_SaverDict](evennia.utils.dbserialize#_saverdict)**_
        - _**[_SaverList](evennia.utils.dbserialize#_saverlist)**_
        - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
-   - [Mapping](_abcoll#mapping)
-     - [MutableMapping](_abcoll#mutablemapping)
+   - Mapping
+     - MutableMapping
        - _**[_SaverDict](evennia.utils.dbserialize#_saverdict)**_
-   - [Sequence](_abcoll#sequence)
-     - [MutableSequence](_abcoll#mutablesequence)
+   - Sequence
+     - MutableSequence
        - _**[_SaverList](evennia.utils.dbserialize#_saverlist)**_
-   - [Set](_abcoll#set)
-     - [MutableSet](_abcoll#mutableset)
+   - Set
+     - MutableSet
        - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
-   - [Model](django.db.models.base#model)
-     - [ContentType](django.contrib.contenttypes.models#contenttype)
+   - Model
+     - ContentType
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)
-   - [Exception](exceptions#exception)
-     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
+   - Exception
+     - ObjectDoesNotExist
 
 This module handles serialization of arbitrary python structural data,
 intended primarily to be stored in the database. It also supports

@@ -6,10 +6,10 @@
 
    - object (_builtin_)
      - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
-     - [imap](itertools#imap)
-     - [izip](itertools#izip)
-   - [ParserBase](markupbase#parserbase)
-     - [HTMLParser](HTMLParser#htmlparser)
+     - imap
+     - izip
+   - ParserBase
+     - HTMLParser
        - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
 
 

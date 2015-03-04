@@ -5,7 +5,7 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [LoopingCall](twisted.internet.task#loopingcall)
+     - LoopingCall
        - _**[ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)**_
    - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
      - [ScriptManager](evennia.scripts.manager#scriptmanager)
@@ -23,7 +23,7 @@
            - _**[ValidateScripts](evennia.scripts.scripts#validatescripts)**_
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
-   - [Deferred](twisted.internet.defer#deferred)
+   - Deferred
 
 This module contains the base Script class that all
 scripts are inheriting from.

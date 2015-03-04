@@ -5,7 +5,7 @@
 (_**bold**_ classes are found in this module)
 
    - dict (_builtin_)
-     - [defaultdict](collections#defaultdict)
+     - defaultdict
    - object (_builtin_)
      - _**[lazy_property](evennia.utils.utils#lazy_property)**_
 

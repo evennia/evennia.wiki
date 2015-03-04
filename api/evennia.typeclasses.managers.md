@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Node](django.utils.tree#node)
-     - [Q](django.db.models.query_utils#q)
+   - Node
+     - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
      - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
        - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_

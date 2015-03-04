@@ -11,7 +11,7 @@
      - _**[EvCell](evennia.utils.evtable#evcell)**_
      - _**[EvColumn](evennia.utils.evtable#evcolumn)**_
      - _**[EvTable](evennia.utils.evtable#evtable)**_
-   - [TextWrapper](textwrap#textwrapper)
+   - TextWrapper
      - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
 
 EvTable

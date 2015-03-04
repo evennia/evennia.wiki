@@ -4,8 +4,8 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [date](datetime#date)
-     - [datetime](datetime#datetime)
+   - date
+     - datetime
 
 Logging facilities
 

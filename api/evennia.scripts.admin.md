@@ -4,9 +4,9 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+   - ModelAdmin
      - _**[ScriptDBAdmin](evennia.scripts.admin#scriptdbadmin)**_
-   - [TabularInline](django.contrib.admin.options#tabularinline)
+   - TabularInline
      - [AttributeInline](evennia.typeclasses.admin#attributeinline)
        - _**[ScriptAttributeInline](evennia.scripts.admin#scriptattributeinline)**_
      - [TagInline](evennia.typeclasses.admin#taginline)

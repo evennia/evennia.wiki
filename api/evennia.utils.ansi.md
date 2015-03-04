@@ -5,7 +5,7 @@
 (_**bold**_ classes are found in this module)
 
    - dict (_builtin_)
-     - [OrderedDict](collections#ordereddict)
+     - OrderedDict
    - object (_builtin_)
      - _**[ANSIParser](evennia.utils.ansi#ansiparser)**_
    - type (_builtin_)

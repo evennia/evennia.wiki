@@ -4,7 +4,7 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+   - ModelAdmin
      - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)

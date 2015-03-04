@@ -5,9 +5,9 @@
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
-     - [chain](itertools#chain)
-   - [Node](django.utils.tree#node)
-     - [Q](django.db.models.query_utils#q)
+     - chain
+   - Node
+     - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
      - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
        - _**[ObjectDBManager](evennia.objects.manager#objectdbmanager)**_

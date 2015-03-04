@@ -4,14 +4,14 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [ModelAdmin](django.contrib.admin.options#modeladmin)
+   - ModelAdmin
      - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
-   - [TabularInline](django.contrib.admin.options#tabularinline)
+   - TabularInline
      - [AttributeInline](evennia.typeclasses.admin#attributeinline)
        - _**[ObjectAttributeInline](evennia.objects.admin#objectattributeinline)**_
      - [TagInline](evennia.typeclasses.admin#taginline)
        - _**[ObjectTagInline](evennia.objects.admin#objecttaginline)**_
-   - [ModelForm](django.forms.models#modelform)
+   - ModelForm
      - _**[ObjectCreateForm](evennia.objects.admin#objectcreateform)**_
        - _**[ObjectEditForm](evennia.objects.admin#objecteditform)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)

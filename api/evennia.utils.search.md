@@ -4,10 +4,10 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [AbstractUser](django.contrib.auth.models#abstractuser)
+   - AbstractUser
      - [PlayerDB](evennia.players.models#playerdb)
-   - [Model](django.db.models.base#model)
-     - [ContentType](django.contrib.contenttypes.models#contenttype)
+   - Model
+     - ContentType
      - [Tag](evennia.typeclasses.tags#tag)
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ChannelDB](evennia.comms.models#channeldb)

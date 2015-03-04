@@ -12,8 +12,8 @@
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [TypedObject](evennia.typeclasses.models#typedobject)
        - _**[ObjectDB](evennia.objects.models#objectdb)**_
-   - [Exception](exceptions#exception)
-     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
+   - Exception
+     - ObjectDoesNotExist
 
 This module defines the database models for all in-game objects, that
 is, all objects that has an actual existence in-game.

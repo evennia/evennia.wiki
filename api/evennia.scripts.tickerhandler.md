@@ -10,9 +10,9 @@
      - _**[TickerPool](evennia.scripts.tickerhandler#tickerpool)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)
-   - [Exception](exceptions#exception)
-     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
-   - [LoopingCall](twisted.internet.task#loopingcall)
+   - Exception
+     - ObjectDoesNotExist
+   - LoopingCall
      - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
 
 TickerHandler

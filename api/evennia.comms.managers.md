@@ -4,17 +4,17 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [Manager](django.db.models.manager#manager)
+   - Manager
      - _**[MsgManager](evennia.comms.managers#msgmanager)**_
-   - [Node](django.utils.tree#node)
-     - [Q](django.db.models.query_utils#q)
+   - Node
+     - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
      - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
        - _**[ChannelDBManager](evennia.comms.managers#channeldbmanager)**_
          - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
        - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
          - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
-   - [Exception](exceptions#exception)
+   - Exception
      - _**[CommError](evennia.comms.managers#commerror)**_
 
 These managers handles the

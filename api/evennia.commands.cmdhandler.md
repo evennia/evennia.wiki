@@ -4,9 +4,9 @@
 ## module inheritance tree
 (_**bold**_ classes are found in this module)
 
-   - [UserDict](UserDict#userdict)
-     - [WeakValueDictionary](weakref#weakvaluedictionary)
-   - [Exception](exceptions#exception)
+   - UserDict
+     - WeakValueDictionary
+   - Exception
      - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
      - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
      - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_

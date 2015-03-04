@@ -9,8 +9,8 @@
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [TypedObject](evennia.typeclasses.models#typedobject)
        - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
-   - [Exception](exceptions#exception)
-     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
+   - Exception
+     - ObjectDoesNotExist
 
 Scripts are entities that perform some sort of action, either only
 once or repeatedly. They can be directly linked to a particular

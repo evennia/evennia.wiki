@@ -12,16 +12,16 @@
        - [AliasHandler](evennia.typeclasses.tags#aliashandler)
        - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
-   - [Model](django.db.models.base#model)
+   - Model
      - [Tag](evennia.typeclasses.tags#tag)
      - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
        - [Attribute](evennia.typeclasses.attributes#attribute)
        - _**[TypedObject](evennia.typeclasses.models#typedobject)**_
-   - [ModelBase](django.db.models.base#modelbase)
+   - ModelBase
      - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
        - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
-   - [Exception](exceptions#exception)
-     - [ObjectDoesNotExist](django.core.exceptions#objectdoesnotexist)
+   - Exception
+     - ObjectDoesNotExist
 
 This is the *abstract* django models for many of the database objects
 in Evennia. A django abstract (obs, not the same as a Python metaclass!) is
