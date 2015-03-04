@@ -1,5 +1,5 @@
 
-([evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0))
+([evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0))([up one level](evennia.scripts))
 
 -------------------
 

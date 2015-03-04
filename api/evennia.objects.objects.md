@@ -1,5 +1,5 @@
 
-([evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0))
+([evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0))([up one level](evennia.objects))
 
 -------------------
 

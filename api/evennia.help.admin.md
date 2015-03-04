@@ -1,5 +1,5 @@
 
-([evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L0))
+([evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L0))([up one level](evennia.help))
 
 -------------------
 

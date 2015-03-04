@@ -63,7 +63,7 @@ _CLASS = \
 
 _MODULE = \
 """
-({path})
+({path})({up})
 
 -------------------
 
@@ -79,7 +79,7 @@ _MODULE = \
 
 _PACKAGE = \
 """
-({path})
+({path})({up})
 
 {doc}
 
@@ -117,6 +117,20 @@ def tomdfile(string, filename, outpath="."):
     with open(os.path.join(outpath, mdfile), "w") as f:
         f.write(string)
     print "wrote %s." % mdfile
+
+def parentlink(modname):
+    """
+    Find parent path to modname by
+    cutting away one level up.
+    """
+    ndots = modname.count(".")
+    if not ndots:
+        # we are at the root
+        parent = "(at top)"
+    else:
+        parent, rest = modname.rsplit(".", 1)
+        parent = "[up one level](%s)" % mdfilename(parent)
+    return parent
 
 def mdfilename(module):
     """
@@ -386,6 +400,7 @@ def module2md(module, depth=1):
             classes.append(class2md(obj))
 
     string = _MODULE.format(path=path,
+                            up=parentlink(modname),
                             doc=doc,
                             tree="".join(tree),
                             classes="".join(classes))
@@ -404,18 +419,13 @@ def package2md(package, dirname, depth=1):
     for name, mod in inspect.getmembers(package, inspect.ismodule):
         if not "evennia" in mod.__name__:
             continue
-        #try:
-        #    getsourcepath(mod)
-        #except IOError,e:
-        #    print e, mod
-        #    continue
-
         filename = mdfilename(mod)
         #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
         # write md module files
         tomdfile(module2md(mod), filename, dirname)
 
     string = _PACKAGE.format(path=path,
+                             up=parentlink(pname),
                              doc=doc,
                              tree=tree)
     # write package index page

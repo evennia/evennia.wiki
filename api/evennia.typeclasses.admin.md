@@ -1,5 +1,5 @@
 
-([evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0))
+([evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0))([up one level](evennia.typeclasses))
 
 -------------------
 

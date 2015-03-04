@@ -1,5 +1,5 @@
 
-([evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L0))
+([evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L0))([up one level](evennia.utils))
 
 -------------------
 

@@ -1,5 +1,5 @@
 
-([evennia/players/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L0))
+([evennia/players/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L0))([up one level](evennia.players))
 
 -------------------
 
