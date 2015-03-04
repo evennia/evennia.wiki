@@ -28,7 +28,7 @@ Source: [evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evenni
 - NewBase
   - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

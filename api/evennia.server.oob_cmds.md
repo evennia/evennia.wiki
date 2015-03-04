@@ -75,7 +75,7 @@ Source: [evennia/server/oob_cmds.py#L0](https://github.com/evennia/evennia/blob/
 
 
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

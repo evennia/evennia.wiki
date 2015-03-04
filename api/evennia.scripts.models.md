@@ -41,7 +41,7 @@ Source: [evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/m
 - Exception
   - ObjectDoesNotExist
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

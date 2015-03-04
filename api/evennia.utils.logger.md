@@ -34,7 +34,7 @@ Source: [evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/mas
 - date
   - datetime
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

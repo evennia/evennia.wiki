@@ -30,7 +30,7 @@ Source: [evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/
 - type (_builtin_)
   - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

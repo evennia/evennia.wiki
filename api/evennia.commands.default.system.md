@@ -33,7 +33,7 @@ Source: [evennia/commands/default/system.py#L0](https://github.com/evennia/evenn
   - [PlayerDB](evennia.players.models#playerdb)
   - [ScriptDB](evennia.scripts.models#scriptdb)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

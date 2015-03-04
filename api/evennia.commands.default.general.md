@@ -25,7 +25,7 @@ Source: [evennia/commands/default/general.py#L0](https://github.com/evennia/even
     - _**[CmdPose](evennia.commands.default.general#cmdpose)**_
     - _**[CmdSay](evennia.commands.default.general#cmdsay)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

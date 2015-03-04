@@ -19,7 +19,7 @@ Source: [evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/bl
 
 
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

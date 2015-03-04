@@ -15,7 +15,7 @@ Source: [evennia/utils/idmapper/manager.py#L0](https://github.com/evennia/evenni
   - Manager
     - _**[SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

@@ -24,7 +24,7 @@ Source: [evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia
   - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
     - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

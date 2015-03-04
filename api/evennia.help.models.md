@@ -29,7 +29,7 @@ Source: [evennia/help/models.py#L0](https://github.com/evennia/evennia/blob/mast
 - Manager
   - [HelpEntryManager](evennia.help.manager#helpentrymanager)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

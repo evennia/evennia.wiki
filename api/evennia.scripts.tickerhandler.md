@@ -68,7 +68,7 @@ Source: [evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia
 - LoopingCall
   - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

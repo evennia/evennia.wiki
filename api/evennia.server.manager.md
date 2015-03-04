@@ -14,7 +14,7 @@ Source: [evennia/server/manager.py#L0](https://github.com/evennia/evennia/blob/m
 - Manager
   - _**[ServerConfigManager](evennia.server.manager#serverconfigmanager)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

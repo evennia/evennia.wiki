@@ -23,7 +23,7 @@ Source: [evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blo
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Attribute](evennia.typeclasses.attributes#attribute)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

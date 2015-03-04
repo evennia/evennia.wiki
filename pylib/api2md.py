@@ -66,7 +66,7 @@ Source: {path} | {up}
 
 {clstree}
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

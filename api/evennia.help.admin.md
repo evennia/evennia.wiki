@@ -18,7 +18,7 @@ Source: [evennia/help/admin.py#L0](https://github.com/evennia/evennia/blob/maste
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

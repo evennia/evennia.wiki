@@ -48,7 +48,7 @@ Source: [evennia/commands/default/building.py#L0](https://github.com/evennia/eve
 - Exception
   - [LockException](evennia.locks.lockhandler#lockexception)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

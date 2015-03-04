@@ -16,7 +16,7 @@ Source: [evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/mas
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

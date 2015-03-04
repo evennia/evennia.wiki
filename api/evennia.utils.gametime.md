@@ -25,7 +25,7 @@ Source: [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/m
   - [DefaultScript](evennia.scripts.scripts#defaultscript)
     - _**[GameTime](evennia.utils.gametime#gametime)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

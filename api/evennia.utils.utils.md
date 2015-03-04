@@ -62,7 +62,7 @@ Source: [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/mast
 - object (_builtin_)
   - _**[lazy_property](evennia.utils.utils#lazy_property)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

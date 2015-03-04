@@ -42,7 +42,7 @@ Source: [evennia/commands/default/player.py#L0](https://github.com/evennia/evenn
     - _**[CmdSessions](evennia.commands.default.player#cmdsessions)**_
     - _**[CmdWho](evennia.commands.default.player#cmdwho)**_
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 

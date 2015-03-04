@@ -22,7 +22,7 @@ Source: [evennia/comms/admin.py#L0](https://github.com/evennia/evennia/blob/mast
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ChannelDB](evennia.comms.models#channeldb)
 
-_(classes found in this module are marked **bold**)_
+_(classes found in this module are **bold**)_
 
 -------------------
 
