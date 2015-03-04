@@ -12,10 +12,10 @@
 
 -------------------
 
->General helper functions that don't fit neatly under any given category.
->
->They provide some useful string and conversion methods that might
->be of use when designing your own game.
+> General helper functions that don't fit neatly under any given category.
+> 
+> They provide some useful string and conversion methods that might
+> be of use when designing your own game.
 
 
 -------------------
@@ -23,19 +23,19 @@
 
 ([evennia/utils/utils.py#L1171](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1171))
 
->Delays loading of property until first access. Credit goes to
->the Implementation in the werkzeug suite:
->http://werkzeug.pocoo.org/docs/utils/#werkzeug.utils.cached_property
->
->This should be used as a decorator in a class and is in Evennia
->mainly used to lazy-load handlers:
->
->  @lazy_property
->  def attributes(self):
->  return AttributeHandler(self)
->
->Once initialized, the AttributeHandler will be available
->as a property "attributes" on the object.
+> Delays loading of property until first access. Credit goes to
+> the Implementation in the werkzeug suite:
+> http://werkzeug.pocoo.org/docs/utils/#werkzeug.utils.cached_property
+> 
+> This should be used as a decorator in a class and is in Evennia
+> mainly used to lazy-load handlers:
+> 
+>   @lazy_property
+>   def attributes(self):
+>   return AttributeHandler(self)
+> 
+> Once initialized, the AttributeHandler will be available
+> as a property "attributes" on the object.
 
 
 ### `__init__`
@@ -46,7 +46,7 @@ __init__(self, func, name=None, doc=None)
 
 ([evennia/utils/utils.py#L1188](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188))
 
->Store all properties for now
+> Store all properties for now
 
 
 

@@ -263,7 +263,7 @@ def doc2md(func, depth=4):
             # free text
             out.append(line)
 
-    return ">" + "\n>".join(out)
+    return "> " + "\n> ".join(out)
 
 
 def func2md(func, clsname="", depth=3):
@@ -404,16 +404,17 @@ def package2md(package, dirname, depth=1):
     for name, mod in inspect.getmembers(package, inspect.ismodule):
         if not "evennia" in mod.__name__:
             continue
-        try:
-            getsourcepath(mod)
-        except IOError,e:
-            print e, mod
-            continue
+        #try:
+        #    getsourcepath(mod)
+        #except IOError,e:
+        #    print e, mod
+        #    continue
 
         filename = mdfilename(mod)
-        tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
+        #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
         # write md module files
         tomdfile(module2md(mod), filename, dirname)
+        tree.append(modtree(package))
 
     string = _PACKAGE.format(path=path,
                              doc=doc,

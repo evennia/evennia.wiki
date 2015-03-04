@@ -21,20 +21,20 @@
 
 -------------------
 
->Player
->
->The player class is an extension of the default Django user class,
->and is customized for the needs of Evennia.
->
->We use the Player to store a more mud-friendly style of permission
->system as well as to allow the admin more flexibility by storing
->attributes on the Player.  Within the game we should normally use the
->Player manager's methods to create users so that permissions are set
->correctly.
->
->To make the Player model more flexible for your own game, it can also
->persistently store attributes of its own. This is ideal for extra
->account info and OOC account configuration variables etc.
+> Player
+> 
+> The player class is an extension of the default Django user class,
+> and is customized for the needs of Evennia.
+> 
+> We use the Player to store a more mud-friendly style of permission
+> system as well as to allow the admin more flexibility by storing
+> attributes on the Player.  Within the game we should normally use the
+> Player manager's methods to create users so that permissions are set
+> correctly.
+> 
+> To make the Player model more flexible for your own game, it can also
+> persistently store attributes of its own. This is ideal for extra
+> account info and OOC account configuration variables etc.
 
 
 -------------------
@@ -42,29 +42,29 @@
 
 ([evennia/players/models.py#L48](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L48))
 
->This is a special model using Django's 'profile' functionality
->and extends the default Django User model. It is defined as such
->by use of the variable AUTH_PROFILE_MODULE in the settings.
->One accesses the fields/methods. We try use this model as much
->as possible rather than User, since we can customize this to
->our liking.
->
->The TypedObject supplies the following (inherited) properties:
->  key - main name
->  typeclass_path - the path to the decorating typeclass
->  typeclass - auto-linked typeclass
->  date_created - time stamp of object creation
->  permissions - perm strings
->  dbref - #id of object
->  db - persistent attribute storage
->  ndb - non-persistent attribute storage
->
->The PlayerDB adds the following properties:
->  user - Connected User object. django field, needs to be save():d.
->  name - alias for user.username
->  sessions - sessions connected to this player
->  is_superuser - bool if this player is a superuser
->  is_bot - bool if this player is a bot and not a real player
+> This is a special model using Django's 'profile' functionality
+> and extends the default Django User model. It is defined as such
+> by use of the variable AUTH_PROFILE_MODULE in the settings.
+> One accesses the fields/methods. We try use this model as much
+> as possible rather than User, since we can customize this to
+> our liking.
+> 
+> The TypedObject supplies the following (inherited) properties:
+>   key - main name
+>   typeclass_path - the path to the decorating typeclass
+>   typeclass - auto-linked typeclass
+>   date_created - time stamp of object creation
+>   permissions - perm strings
+>   dbref - #id of object
+>   db - persistent attribute storage
+>   ndb - non-persistent attribute storage
+> 
+> The PlayerDB adds the following properties:
+>   user - Connected User object. django field, needs to be save():d.
+>   name - alias for user.username
+>   sessions - sessions connected to this player
+>   is_superuser - bool if this player is a superuser
+>   is_bot - bool if this player is a bot and not a real player
 
 
 ### `__init__`
@@ -75,9 +75,9 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
->This is the main function of the typeclass system -
->to dynamically re-apply a class based on the
->db_typeclass_path rather than use the one in the model.
+> This is the main function of the typeclass system -
+> to dynamically re-apply a class based on the
+> db_typeclass_path rather than use the one in the model.
 
 
 
@@ -91,7 +91,7 @@ cmdset_storage_del(self)
 
 ([evennia/players/models.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132))
 
->Deleter. Allows for del self.name
+> Deleter. Allows for del self.name
 
 ### PlayerDB.cmdset_storage_get
 
@@ -101,7 +101,7 @@ cmdset_storage_get(self)
 
 ([evennia/players/models.py#L114](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114))
 
->Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+> Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
 ### PlayerDB.cmdset_storage_set
 
@@ -111,8 +111,8 @@ cmdset_storage_set(self, value=None)
 
 ([evennia/players/models.py#L123](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123))
 
->Setter. Allows for self.name = value. Stores as a comma-separated
->string.
+> Setter. Allows for self.name = value. Stores as a comma-separated
+> string.
 
 
 

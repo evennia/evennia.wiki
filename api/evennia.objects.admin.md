@@ -20,7 +20,7 @@
 
 -------------------
 
->
+> 
 
 
 -------------------
@@ -28,7 +28,7 @@
 
 ([evennia/objects/admin.py#L14](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14))
 
->
+> 
 
 
 
@@ -42,7 +42,7 @@
 
 ([evennia/objects/admin.py#L22](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22))
 
->This form details the look of the fields
+> This form details the look of the fields
 
 
 
@@ -56,7 +56,7 @@
 
 ([evennia/objects/admin.py#L53](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53))
 
->
+> 
 
 
 
@@ -71,7 +71,7 @@ get_fieldsets(self, request, obj=None)
 
 ([evennia/objects/admin.py#L85](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85))
 
->
+> 
 
 ### ObjectDBAdmin.get_form
 
@@ -81,7 +81,7 @@ get_form(self, request, obj=None, **kwargs)
 
 ([evennia/objects/admin.py#L90](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90))
 
->Use special form during creation
+> Use special form during creation
 
 ### ObjectDBAdmin.save_model
 
@@ -91,7 +91,7 @@ save_model(self, request, obj, form, change=None)
 
 ([evennia/objects/admin.py#L103](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103))
 
->
+> 
 
 
 
@@ -100,7 +100,7 @@ save_model(self, request, obj, form, change=None)
 
 ([evennia/objects/admin.py#L42](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L42))
 
->Form used for editing. Extends the create one with more fields
+> Form used for editing. Extends the create one with more fields
 
 
 
@@ -114,7 +114,7 @@ save_model(self, request, obj, form, change=None)
 
 ([evennia/objects/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L18))
 
->
+> 
 
 
 
