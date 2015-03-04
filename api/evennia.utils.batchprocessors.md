@@ -191,10 +191,8 @@ _(classes found in this module are **bold**)_
 ### read_batchfile
 
 ```python
-read_batchfile(pythonpath, file_ending=".py")
+read_batchfile(pythonpath, file_ending=".py") [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L190)]
 ```
-**Source:** [evennia/utils/batchprocessors.py#L190](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L190)
-
 > This reads the contents of a batch-file.
 > Filename is considered to be a python path to a batch file
 > relative the directory specified in settings.py.
@@ -207,29 +205,23 @@ read_batchfile(pythonpath, file_ending=".py")
 ### tb_filename
 
 ```python
-tb_filename(tb=None)
+tb_filename(tb=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L287)]
 ```
-**Source:** [evennia/utils/batchprocessors.py#L287](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L287)
-
 > Helper to get filename from traceback
 
 
 ### tb_iter
 
 ```python
-tb_iter(tb=None)
+tb_iter(tb=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)]
 ```
-**Source:** [evennia/utils/batchprocessors.py#L292](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)
-
 > 
 
 
 
 -------------------
 
-## BatchCodeProcessor
-
-**Source:** [evennia/utils/batchprocessors.py#L298](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L298)
+## BatchCodeProcessor [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L298)]
 
 > This implements a batch-code processor
 
@@ -240,10 +232,8 @@ tb_iter(tb=None)
 ### BatchCodeProcessor.code_exec
 
 ```python
-code_exec(self, code, extra_environ=None, debug=False)
+code_exec(self, code, extra_environ=None, debug=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L371)]
 ```
-**Source:** [evennia/utils/batchprocessors.py#L371](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L371)
-
 > Execute a single code block, including imports and appending global vars
 > 
 > extra_environ - dict with environment variables
@@ -251,10 +241,8 @@ code_exec(self, code, extra_environ=None, debug=False)
 ### BatchCodeProcessor.parse_file
 
 ```python
-parse_file(self, pythonpath, debug=False)
+parse_file(self, pythonpath, debug=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
 ```
-**Source:** [evennia/utils/batchprocessors.py#L304](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)
-
 > This parses the lines of a batchfile according to the following
 > rules:
 > 
@@ -270,9 +258,7 @@ parse_file(self, pythonpath, debug=False)
 
 -------------------
 
-## BatchCommandProcessor
-
-**Source:** [evennia/utils/batchprocessors.py#L237](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L237)
+## BatchCommandProcessor [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L237)]
 
 > This class implements a batch-command processor.
 
@@ -283,10 +269,8 @@ parse_file(self, pythonpath, debug=False)
 ### BatchCommandProcessor.parse_file
 
 ```python
-parse_file(self, pythonpath=None)
+parse_file(self, pythonpath=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L242)]
 ```
-**Source:** [evennia/utils/batchprocessors.py#L242](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L242)
-
 > This parses the lines of a batchfile according to the following
 > rules:
 >   1) # at the beginning of a line marks the end of the command before

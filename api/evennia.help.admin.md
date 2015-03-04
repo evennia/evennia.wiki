@@ -30,9 +30,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## HelpEntryAdmin
-
-**Source:** [evennia/help/admin.py#L21](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21)
+## HelpEntryAdmin [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21)]
 
 > Sets up the admin manaager for help entries
 
@@ -44,9 +42,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## HelpEntryForm
-
-**Source:** [evennia/help/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)
+## HelpEntryForm [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)]
 
 > Defines how to display the help entry
 

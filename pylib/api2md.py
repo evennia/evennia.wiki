@@ -25,10 +25,8 @@ _FUNC = \
 """{section} {header}
 
 ```python
-{funcname}({args}{kwargs}{vargs}{vkwargs})
+{funcname}({args}{kwargs}{vargs}{vkwargs}) [{path}]
 ```
-**Source:** {path}
-
 {doc}
 
 """
@@ -36,9 +34,7 @@ _FUNC = \
 _CLASS = \
 """-------------------
 
-{section} {header}
-
-**Source:** {path}
+{section} {header} [{path}]
 
 {doc}
 
@@ -313,7 +309,7 @@ def func2md(func, clsname="", depth=3):
     escfuncname = "`%s`" % funcname if funcname.startswith("_") else funcname
     header = "%s%s" % ("%s." % clsname if clsname else "", escfuncname)
     path = getsourcepath(func)
-    path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
+    path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(func, depth+1)
     args, kwargs = [], []
     spec = getargspec(func)
@@ -375,7 +371,7 @@ def class2md(cls, depth=2):
     modname = cls.__module__
     header = clsname
     path = getsourcepath(cls)
-    path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
+    path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(cls)
     try:
         init = func2md(cls.__init__)

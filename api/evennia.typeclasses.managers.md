@@ -31,20 +31,16 @@ _(classes found in this module are **bold**)_
 ### returns_typeclass
 
 ```python
-returns_typeclass(method=None)
+returns_typeclass(method=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L30)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L30)
-
 > Decorator: Returns a single match or None
 
 
 ### returns_typeclass_list
 
 ```python
-returns_typeclass_list(method=None)
+returns_typeclass_list(method=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L19)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L19](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L19)
-
 > Decorator: Always returns a list, even
 > if it is empty.
 
@@ -52,9 +48,7 @@ returns_typeclass_list(method=None)
 
 -------------------
 
-## TypeclassManager
-
-**Source:** [evennia/typeclasses/managers.py#L304](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L304)
+## TypeclassManager [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L304)]
 
 > 
 
@@ -65,29 +59,23 @@ returns_typeclass_list(method=None)
 ### TypeclassManager.all
 
 ```python
-all(self, **kwargs)
+all(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L322)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L322](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L322)
-
 > Overload method to return all matches, filtering for typeclass
 
 ### TypeclassManager.all_family
 
 ```python
-all_family(self, **kwargs)
+all_family(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L358)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L358](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L358)
-
 > Return all matches, allowing matches from all subclasses of
 > the typeclass.
 
 ### TypeclassManager.create_tag
 
 ```python
-create_tag(self, key=None, category=None, data=None, tagtype=None)
+create_tag(self, key=None, category=None, data=None, tagtype=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L165)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L165](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L165)
-
 > Create a new Tag of the base type associated with this typedobject.
 > This makes sure to create case-insensitive tags. If the exact same
 > tag configuration (key+category+tagtype) exists on the model, a
@@ -98,10 +86,8 @@ create_tag(self, key=None, category=None, data=None, tagtype=None)
 ### TypeclassManager.dbref
 
 ```python
-dbref(self, dbref, reqhash=True)
+dbref(self, dbref, reqhash=True) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L197)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L197](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L197)
-
 > Valid forms of dbref (database reference number)
 > are either a string '#N' or an integer N.
 > Output is the integer part.
@@ -111,58 +97,46 @@ dbref(self, dbref, reqhash=True)
 ### TypeclassManager.dbref_search
 
 ```python
-dbref_search(self, dbref=None)
+dbref_search(self, dbref=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L228](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)
-
 > Alias to get_id
 
 ### TypeclassManager.filter
 
 ```python
-filter(self, **kwargs)
+filter(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L314)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L314](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L314)
-
 > Overload of the standard filter function. This filter will
 > limit itself to only the current typeclass.
 
 ### TypeclassManager.filter_family
 
 ```python
-filter_family(self, **kwargs)
+filter_family(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L347)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L347](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L347)
-
 > Variation of filter that allows results both from typeclass
 > and from subclasses of typeclass
 
 ### TypeclassManager.get
 
 ```python
-get(self, **kwargs)
+get(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L306)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L306](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L306)
-
 > Overload the standard get. This will limit itself to only
 > return the current typeclass.
 
 ### TypeclassManager.get_alias
 
 ```python
-get_alias(self, key=None, category=None, obj=None)
+get_alias(self, key=None, category=None, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L136)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L136](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L136)
-
 > 
 
 ### TypeclassManager.get_attribute
 
 ```python
-get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None, attrtype=None)
+get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None, attrtype=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L51)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L51](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L51)
-
 > Return Attribute objects by key, by category, by value, by
 > strvalue, by object (it is stored on) or with a combination of
 > those criteria.
@@ -172,47 +146,37 @@ get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None
 ### TypeclassManager.get_by_alias
 
 ```python
-get_by_alias(self, key=None, category=None)
+get_by_alias(self, key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L162)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L162](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L162)
-
 > 
 
 ### TypeclassManager.get_by_attribute
 
 ```python
-get_by_attribute(self, *args, **kwargs)
+get_by_attribute(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Return objects having attributes with the given key, category, value,
 > strvalue or combination of those criteria.
 
 ### TypeclassManager.get_by_nick
 
 ```python
-get_by_nick(self, key=None, nick=None, category="inputline")
+get_by_nick(self, key=None, nick=None, category="inputline") [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L94)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L94](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L94)
-
 > Get object based on its key or nick.
 
 ### TypeclassManager.get_by_permission
 
 ```python
-get_by_permission(self, key=None, category=None)
+get_by_permission(self, key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L159)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L159](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L159)
-
 > 
 
 ### TypeclassManager.get_by_tag
 
 ```python
-get_by_tag(self, *args, **kwargs)
+get_by_tag(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Return objects having tags with a given key or category or
 > combination of the two.
 > 
@@ -226,57 +190,45 @@ get_by_tag(self, *args, **kwargs)
 ### TypeclassManager.get_dbref_range
 
 ```python
-get_dbref_range(self, *args, **kwargs)
+get_dbref_range(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Return all objects inside and including the
 > given boundaries.
 
 ### TypeclassManager.get_family
 
 ```python
-get_family(self, **kwargs)
+get_family(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L337)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L337](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L337)
-
 > Variation of get that not only returns the current
 > typeclass but also all subclasses of that typeclass.
 
 ### TypeclassManager.get_id
 
 ```python
-get_id(self, *args, **kwargs)
+get_id(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Find object with given dbref
 
 ### TypeclassManager.get_nick
 
 ```python
-get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None)
+get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L73](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)
-
 > 
 
 ### TypeclassManager.get_permission
 
 ```python
-get_permission(self, key=None, category=None, obj=None)
+get_permission(self, key=None, category=None, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L133)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L133](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L133)
-
 > 
 
 ### TypeclassManager.get_tag
 
 ```python
-get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=False)
+get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L100)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L100](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L100)
-
 > Return Tag objects by key, by category, by object (it is
 > stored on) or with a combination of those criteria.
 > 
@@ -287,10 +239,8 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=Fal
 ### TypeclassManager.object_totals
 
 ```python
-object_totals(self)
+object_totals(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L247)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L247](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L247)
-
 > Returns a dictionary with all the typeclasses active in-game
 > as well as the number of such objects defined (i.e. the number
 > of database object having that typeclass set on themselves).
@@ -298,10 +248,8 @@ object_totals(self)
 ### TypeclassManager.typeclass_search
 
 ```python
-typeclass_search(self, *args, **kwargs)
+typeclass_search(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Searches through all objects returning those which has a
 > certain typeclass. If location is set, limit search to objects
 > in that location.
@@ -317,9 +265,7 @@ typeclass_search(self, *args, **kwargs)
 
 -------------------
 
-## TypedObjectManager
-
-**Source:** [evennia/typeclasses/managers.py#L42](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L42)
+## TypedObjectManager [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L42)]
 
 > Common ObjectManager for all dbobjects.
 
@@ -330,10 +276,8 @@ typeclass_search(self, *args, **kwargs)
 ### TypedObjectManager.create_tag
 
 ```python
-create_tag(self, key=None, category=None, data=None, tagtype=None)
+create_tag(self, key=None, category=None, data=None, tagtype=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L165)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L165](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L165)
-
 > Create a new Tag of the base type associated with this typedobject.
 > This makes sure to create case-insensitive tags. If the exact same
 > tag configuration (key+category+tagtype) exists on the model, a
@@ -344,10 +288,8 @@ create_tag(self, key=None, category=None, data=None, tagtype=None)
 ### TypedObjectManager.dbref
 
 ```python
-dbref(self, dbref, reqhash=True)
+dbref(self, dbref, reqhash=True) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L197)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L197](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L197)
-
 > Valid forms of dbref (database reference number)
 > are either a string '#N' or an integer N.
 > Output is the integer part.
@@ -357,28 +299,22 @@ dbref(self, dbref, reqhash=True)
 ### TypedObjectManager.dbref_search
 
 ```python
-dbref_search(self, dbref=None)
+dbref_search(self, dbref=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L228](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)
-
 > Alias to get_id
 
 ### TypedObjectManager.get_alias
 
 ```python
-get_alias(self, key=None, category=None, obj=None)
+get_alias(self, key=None, category=None, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L136)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L136](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L136)
-
 > 
 
 ### TypedObjectManager.get_attribute
 
 ```python
-get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None, attrtype=None)
+get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None, attrtype=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L51)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L51](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L51)
-
 > Return Attribute objects by key, by category, by value, by
 > strvalue, by object (it is stored on) or with a combination of
 > those criteria.
@@ -388,47 +324,37 @@ get_attribute(self, key=None, category=None, value=None, strvalue=None, obj=None
 ### TypedObjectManager.get_by_alias
 
 ```python
-get_by_alias(self, key=None, category=None)
+get_by_alias(self, key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L162)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L162](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L162)
-
 > 
 
 ### TypedObjectManager.get_by_attribute
 
 ```python
-get_by_attribute(self, *args, **kwargs)
+get_by_attribute(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Return objects having attributes with the given key, category, value,
 > strvalue or combination of those criteria.
 
 ### TypedObjectManager.get_by_nick
 
 ```python
-get_by_nick(self, key=None, nick=None, category="inputline")
+get_by_nick(self, key=None, nick=None, category="inputline") [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L94)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L94](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L94)
-
 > Get object based on its key or nick.
 
 ### TypedObjectManager.get_by_permission
 
 ```python
-get_by_permission(self, key=None, category=None)
+get_by_permission(self, key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L159)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L159](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L159)
-
 > 
 
 ### TypedObjectManager.get_by_tag
 
 ```python
-get_by_tag(self, *args, **kwargs)
+get_by_tag(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Return objects having tags with a given key or category or
 > combination of the two.
 > 
@@ -442,47 +368,37 @@ get_by_tag(self, *args, **kwargs)
 ### TypedObjectManager.get_dbref_range
 
 ```python
-get_dbref_range(self, *args, **kwargs)
+get_dbref_range(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Return all objects inside and including the
 > given boundaries.
 
 ### TypedObjectManager.get_id
 
 ```python
-get_id(self, *args, **kwargs)
+get_id(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Find object with given dbref
 
 ### TypedObjectManager.get_nick
 
 ```python
-get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None)
+get_nick(self, key=None, category=None, value=None, strvalue=None, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L73](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L73)
-
 > 
 
 ### TypedObjectManager.get_permission
 
 ```python
-get_permission(self, key=None, category=None, obj=None)
+get_permission(self, key=None, category=None, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L133)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L133](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L133)
-
 > 
 
 ### TypedObjectManager.get_tag
 
 ```python
-get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=False)
+get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L100)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L100](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L100)
-
 > Return Tag objects by key, by category, by object (it is
 > stored on) or with a combination of those criteria.
 > 
@@ -493,10 +409,8 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, global_search=Fal
 ### TypedObjectManager.object_totals
 
 ```python
-object_totals(self)
+object_totals(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L247)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L247](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L247)
-
 > Returns a dictionary with all the typeclasses active in-game
 > as well as the number of such objects defined (i.e. the number
 > of database object having that typeclass set on themselves).
@@ -504,10 +418,8 @@ object_totals(self)
 ### TypedObjectManager.typeclass_search
 
 ```python
-typeclass_search(self, *args, **kwargs)
+typeclass_search(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Searches through all objects returning those which has a
 > certain typeclass. If location is set, limit search to objects
 > in that location.

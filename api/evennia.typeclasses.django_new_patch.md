@@ -41,10 +41,8 @@ _(classes found in this module are **bold**)_
 ### patched_new
 
 ```python
-patched_new(cls, name, bases, attrs=None)
+patched_new(cls, name, bases, attrs=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L25)]
 ```
-**Source:** [evennia/typeclasses/django_new_patch.py#L25](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L25)
-
 > Patched version of __new__
 
 

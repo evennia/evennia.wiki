@@ -26,9 +26,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ServerConfigManager
-
-**Source:** [evennia/server/manager.py#L7](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L7)
+## ServerConfigManager [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L7)]
 
 > This ServerConfigManager implements methods for searching
 > and manipulating ServerConfigs directly from the database.
@@ -49,19 +47,15 @@ _(classes found in this module are **bold**)_
 ### ServerConfigManager.conf
 
 ```python
-conf(self, key=None, value=None, delete=False, default=None)
+conf(self, key=None, value=None, delete=False, default=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L22)]
 ```
-**Source:** [evennia/server/manager.py#L22](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L22)
-
 > Access and manipulate config values
 
 ### ServerConfigManager.get_mysql_db_version
 
 ```python
-get_mysql_db_version(self)
+get_mysql_db_version(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L44)]
 ```
-**Source:** [evennia/server/manager.py#L44](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L44)
-
 > This is a helper method for getting the version string
 > of a mysql database.
 

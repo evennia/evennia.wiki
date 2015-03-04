@@ -68,50 +68,40 @@ _(classes found in this module are **bold**)_
 ### batch_cmd_exec
 
 ```python
-batch_cmd_exec(caller=None)
+batch_cmd_exec(caller=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L110)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L110](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L110)
-
 > Helper function for executing a single batch-command entry
 
 
 ### batch_code_exec
 
 ```python
-batch_code_exec(caller=None)
+batch_code_exec(caller=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L126)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L126](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L126)
-
 > Helper function for executing a single batch-code entry
 
 
 ### format_code
 
 ```python
-format_code(entry=None)
+format_code(entry=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L100)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L100](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L100)
-
 > Formats the viewing of code and errors
 
 
 ### format_header
 
 ```python
-format_header(caller, entry=None)
+format_header(caller, entry=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L83)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L83](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L83)
-
 > Formats a header
 
 
 ### purge_processor
 
 ```python
-purge_processor(caller=None)
+purge_processor(caller=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L185)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L185](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L185)
-
 > This purges all effects running
 > on the caller.
 
@@ -119,20 +109,16 @@ purge_processor(caller=None)
 ### show_curr
 
 ```python
-show_curr(caller, showall=False)
+show_curr(caller, showall=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L162)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L162](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L162)
-
 > Show the current position in stack
 
 
 ### step_pointer
 
 ```python
-step_pointer(caller, step=1)
+step_pointer(caller, step=1) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L144)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L144](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L144)
-
 > Step in stack, returning the item located.
 > 
 > stackptr - current position in stack
@@ -143,19 +129,15 @@ step_pointer(caller, step=1)
 
 -------------------
 
-## BatchInteractiveCmdSet
-
-**Source:** [evennia/commands/default/batchprocess.py#L815](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L815)
+## BatchInteractiveCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L815)]
 
 > The cmdset for the interactive batch processor mode.
 
 ### `__init__`
 
 ```python
-__init__(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```
-**Source:** [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
-
 > Creates a new CmdSet instance.
 > 
 > cmdsetobj - this is the database object to which this particular
@@ -169,19 +151,15 @@ __init__(self, cmdsetobj=None, key=None)
 ### BatchInteractiveCmdSet.at_cmdset_creation
 
 ```python
-at_cmdset_creation(self)
+at_cmdset_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L822)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L822](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L822)
-
 > init the cmdset
 
 
 
 -------------------
 
-## BatchSafeCmdSet
-
-**Source:** [evennia/commands/default/batchprocess.py#L801](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L801)
+## BatchSafeCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L801)]
 
 > The base cmdset for the batch processor.
 > This sets a 'safe' @abort command that will
@@ -190,10 +168,8 @@ at_cmdset_creation(self)
 ### `__init__`
 
 ```python
-__init__(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```
-**Source:** [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
-
 > Creates a new CmdSet instance.
 > 
 > cmdsetobj - this is the database object to which this particular
@@ -207,19 +183,15 @@ __init__(self, cmdsetobj=None, key=None)
 ### BatchSafeCmdSet.at_cmdset_creation
 
 ```python
-at_cmdset_creation(self)
+at_cmdset_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L810)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L810](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L810)
-
 > Init the cmdset
 
 
 
 -------------------
 
-## CmdBatchCode
-
-**Source:** [evennia/commands/default/batchprocess.py#L310](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L310)
+## CmdBatchCode [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L310)]
 
 > build from batch-code file
 > 
@@ -240,10 +212,8 @@ at_cmdset_creation(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -255,19 +225,15 @@ __init__(self, **kwargs)
 ### CmdBatchCode.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L334)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L334](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L334)
-
 > Starts the processor.
 
 
 
 -------------------
 
-## CmdBatchCommands
-
-**Source:** [evennia/commands/default/batchprocess.py#L207](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L207)
+## CmdBatchCommands [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L207)]
 
 > build from batch-command file
 > 
@@ -284,10 +250,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -299,19 +263,15 @@ __init__(self, **kwargs)
 ### CmdBatchCommands.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L227)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L227](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L227)
-
 > Starts the processor.
 
 
 
 -------------------
 
-## CmdStateAbort
-
-**Source:** [evennia/commands/default/batchprocess.py#L421](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L421)
+## CmdStateAbort [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L421)]
 
 > @abort
 > 
@@ -322,10 +282,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -337,19 +295,15 @@ __init__(self, **kwargs)
 ### CmdStateAbort.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L433)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L433](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L433)
-
 > Exit back to default.
 
 
 
 -------------------
 
-## CmdStateBB
-
-**Source:** [evennia/commands/default/batchprocess.py#L561](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L561)
+## CmdStateBB [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L561)]
 
 > bb
 > 
@@ -359,10 +313,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -374,19 +326,15 @@ __init__(self, **kwargs)
 ### CmdStateBB.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L572)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L572](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L572)
-
 > 
 
 
 
 -------------------
 
-## CmdStateBL
-
-**Source:** [evennia/commands/default/batchprocess.py#L583](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L583)
+## CmdStateBL [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L583)]
 
 > bl
 > 
@@ -396,10 +344,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -411,19 +357,15 @@ __init__(self, **kwargs)
 ### CmdStateBL.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L594)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L594](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L594)
-
 > 
 
 
 
 -------------------
 
-## CmdStateCC
-
-**Source:** [evennia/commands/default/batchprocess.py#L663](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L663)
+## CmdStateCC [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L663)]
 
 > cc
 > 
@@ -433,10 +375,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -448,29 +388,23 @@ __init__(self, **kwargs)
 ### CmdStateCC.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L674)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L674](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L674)
-
 > 
 
 
 
 -------------------
 
-## CmdStateHH
-
-**Source:** [evennia/commands/default/batchprocess.py#L758](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L758)
+## CmdStateHH [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L758)]
 
 > Help command
 
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -482,19 +416,15 @@ __init__(self, **kwargs)
 ### CmdStateHH.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L765)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L765](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L765)
-
 > 
 
 
 
 -------------------
 
-## CmdStateJJ
-
-**Source:** [evennia/commands/default/batchprocess.py#L695](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L695)
+## CmdStateJJ [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L695)]
 
 > jj <command number>
 > 
@@ -503,10 +433,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -518,19 +446,15 @@ __init__(self, **kwargs)
 ### CmdStateJJ.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L705)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L705](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L705)
-
 > 
 
 
 
 -------------------
 
-## CmdStateJL
-
-**Source:** [evennia/commands/default/batchprocess.py#L719](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L719)
+## CmdStateJL [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L719)]
 
 > jl <command number>
 > 
@@ -539,10 +463,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -554,19 +476,15 @@ __init__(self, **kwargs)
 ### CmdStateJL.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L729)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L729](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L729)
-
 > 
 
 
 
 -------------------
 
-## CmdStateLL
-
-**Source:** [evennia/commands/default/batchprocess.py#L439](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L439)
+## CmdStateLL [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L439)]
 
 > ll
 > 
@@ -576,10 +494,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -591,19 +507,15 @@ __init__(self, **kwargs)
 ### CmdStateLL.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L450)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L450](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L450)
-
 > 
 
 
 
 -------------------
 
-## CmdStateNL
-
-**Source:** [evennia/commands/default/batchprocess.py#L539](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L539)
+## CmdStateNL [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L539)]
 
 > nl
 > 
@@ -613,10 +525,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -628,19 +538,15 @@ __init__(self, **kwargs)
 ### CmdStateNL.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L550)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L550](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L550)
-
 > 
 
 
 
 -------------------
 
-## CmdStateNN
-
-**Source:** [evennia/commands/default/batchprocess.py#L518](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L518)
+## CmdStateNN [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L518)]
 
 > nn
 > 
@@ -649,10 +555,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -664,19 +568,15 @@ __init__(self, **kwargs)
 ### CmdStateNN.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L528)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L528](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L528)
-
 > 
 
 
 
 -------------------
 
-## CmdStatePP
-
-**Source:** [evennia/commands/default/batchprocess.py#L453](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L453)
+## CmdStatePP [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L453)]
 
 > pp
 > 
@@ -685,10 +585,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -700,19 +598,15 @@ __init__(self, **kwargs)
 ### CmdStatePP.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L463)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L463](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L463)
-
 > This checks which type of processor we are running.
 
 
 
 -------------------
 
-## CmdStateQQ
-
-**Source:** [evennia/commands/default/batchprocess.py#L743](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L743)
+## CmdStateQQ [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L743)]
 
 > qq
 > 
@@ -721,10 +615,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -736,19 +628,15 @@ __init__(self, **kwargs)
 ### CmdStateQQ.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L753)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L753](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L753)
-
 > 
 
 
 
 -------------------
 
-## CmdStateRR
-
-**Source:** [evennia/commands/default/batchprocess.py#L474](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L474)
+## CmdStateRR [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L474)]
 
 > rr
 > 
@@ -758,10 +646,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -773,19 +659,15 @@ __init__(self, **kwargs)
 ### CmdStateRR.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L485)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L485](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L485)
-
 > 
 
 
 
 -------------------
 
-## CmdStateRRR
-
-**Source:** [evennia/commands/default/batchprocess.py#L496](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L496)
+## CmdStateRRR [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L496)]
 
 > rrr
 > 
@@ -795,10 +677,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -810,19 +690,15 @@ __init__(self, **kwargs)
 ### CmdStateRRR.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L507)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L507](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L507)
-
 > 
 
 
 
 -------------------
 
-## CmdStateSL
-
-**Source:** [evennia/commands/default/batchprocess.py#L634](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L634)
+## CmdStateSL [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L634)]
 
 > sl [steps]
 > 
@@ -833,10 +709,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -848,19 +722,15 @@ __init__(self, **kwargs)
 ### CmdStateSL.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L646)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L646](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L646)
-
 > 
 
 
 
 -------------------
 
-## CmdStateSS
-
-**Source:** [evennia/commands/default/batchprocess.py#L605](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L605)
+## CmdStateSS [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L605)]
 
 > ss [steps]
 > 
@@ -871,10 +741,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -886,10 +754,8 @@ __init__(self, **kwargs)
 ### CmdStateSS.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L617)]
 ```
-**Source:** [evennia/commands/default/batchprocess.py#L617](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L617)
-
 > 
 
 

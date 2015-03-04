@@ -53,9 +53,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ScriptDB
-
-**Source:** [evennia/scripts/models.py#L45](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)
+## ScriptDB [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)]
 
 > The Script database representation.
 > 
@@ -83,10 +81,8 @@ _(classes found in this module are **bold**)_
 ### `__init__`
 
 ```python
-__init__(self, *args, **kwargs)
+__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```
-**Source:** [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
-
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
 > db_typeclass_path rather than use the one in the model.

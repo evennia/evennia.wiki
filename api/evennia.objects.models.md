@@ -46,9 +46,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## ContentsHandler
-
-**Source:** [evennia/objects/models.py#L26](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26)
+## ContentsHandler [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26)]
 
 > Handles and caches the contents of an object
 > to avoid excessive lookups (this is done very
@@ -59,10 +57,8 @@ _(classes found in this module are **bold**)_
 ### `__init__`
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
 ```
-**Source:** [evennia/objects/models.py#L34](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)
-
 > Sets up the contents handler.
 > 
 > #### Args:
@@ -76,10 +72,8 @@ __init__(self, obj=None)
 ### ContentsHandler.add
 
 ```python
-add(self, obj=None)
+add(self, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)]
 ```
-**Source:** [evennia/objects/models.py#L71](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)
-
 > Add a new object to this location
 > 
 > #### Args:
@@ -88,19 +82,15 @@ add(self, obj=None)
 ### ContentsHandler.clear
 
 ```python
-clear(self)
+clear(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)]
 ```
-**Source:** [evennia/objects/models.py#L91](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)
-
 > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
 
 ```python
-get(self, exclude=None)
+get(self, exclude=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55)]
 ```
-**Source:** [evennia/objects/models.py#L55](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55)
-
 > Return the contents of the cache.
 > 
 > #### Args:
@@ -112,19 +102,15 @@ get(self, exclude=None)
 ### ContentsHandler.init
 
 ```python
-init(self)
+init(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)]
 ```
-**Source:** [evennia/objects/models.py#L47](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)
-
 > Re-initialize the content cache
 
 ### ContentsHandler.remove
 
 ```python
-remove(self, obj=None)
+remove(self, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)]
 ```
-**Source:** [evennia/objects/models.py#L81](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)
-
 > Remove object from this location
 > 
 > #### Args:
@@ -134,9 +120,7 @@ remove(self, obj=None)
 
 -------------------
 
-## ObjectDB
-
-**Source:** [evennia/objects/models.py#L105](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)
+## ObjectDB [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)]
 
 > All objects in the game use the ObjectDB model to store
 > data in the database. This is handled transparently through
@@ -176,10 +160,8 @@ remove(self, obj=None)
 ### `__init__`
 
 ```python
-__init__(self, *args, **kwargs)
+__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```
-**Source:** [evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)
-
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
 > db_typeclass_path rather than use the one in the model.
@@ -192,10 +174,8 @@ __init__(self, *args, **kwargs)
 ### ObjectDB.at_db_location_postsave
 
 ```python
-at_db_location_postsave(self, new=None)
+at_db_location_postsave(self, new=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)]
 ```
-**Source:** [evennia/objects/models.py#L268](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)
-
 > This is called automatically after the location field was
 > saved, no matter how. It checks for a variable
 > _safe_contents_update to know if the save was triggered via

@@ -34,9 +34,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## PlayerDBManager
-
-**Source:** [evennia/players/manager.py#L18](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L18)
+## PlayerDBManager [[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L18)]
 
 > This PlayerManager implements methods for searching
 > and manipulating Players directly from the database.
@@ -67,46 +65,36 @@ _(classes found in this module are **bold**)_
 ### PlayerDBManager.get_connected_players
 
 ```python
-get_connected_players(self, *args, **kwargs)
+get_connected_players(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Returns a list of player objects with currently connected users/players.
 
 ### PlayerDBManager.get_player_from_email
 
 ```python
-get_player_from_email(self, *args, **kwargs)
+get_player_from_email(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Returns a player object when given an email address.
 
 ### PlayerDBManager.get_player_from_name
 
 ```python
-get_player_from_name(self, *args, **kwargs)
+get_player_from_name(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Get player object based on name
 
 ### PlayerDBManager.get_player_from_uid
 
 ```python
-get_player_from_uid(self, *args, **kwargs)
+get_player_from_uid(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Returns a player object based on User id.
 
 ### PlayerDBManager.get_recently_connected_players
 
 ```python
-get_recently_connected_players(self, *args, **kwargs)
+get_recently_connected_players(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Returns a QuerySet containing the player accounts that have been
 > connected within the last <days> days.
 > 
@@ -115,29 +103,23 @@ get_recently_connected_players(self, *args, **kwargs)
 ### PlayerDBManager.get_recently_created_players
 
 ```python
-get_recently_created_players(self, *args, **kwargs)
+get_recently_created_players(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Returns a QuerySet containing the player User accounts that have been
 > connected within the last <days> days.
 
 ### PlayerDBManager.num_total_players
 
 ```python
-num_total_players(self)
+num_total_players(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L43)]
 ```
-**Source:** [evennia/players/manager.py#L43](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L43)
-
 > Returns the total number of registered players.
 
 ### PlayerDBManager.player_search
 
 ```python
-player_search(self, *args, **kwargs)
+player_search(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Searches for a particular player by name or
 > database id.
 > 
@@ -148,9 +130,7 @@ player_search(self, *args, **kwargs)
 
 -------------------
 
-## PlayerManager
-
-**Source:** [evennia/players/manager.py#L154](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L154)
+## PlayerManager [[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L154)]
 
 > 
 
@@ -161,46 +141,36 @@ player_search(self, *args, **kwargs)
 ### PlayerManager.get_connected_players
 
 ```python
-get_connected_players(self, *args, **kwargs)
+get_connected_players(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Returns a list of player objects with currently connected users/players.
 
 ### PlayerManager.get_player_from_email
 
 ```python
-get_player_from_email(self, *args, **kwargs)
+get_player_from_email(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Returns a player object when given an email address.
 
 ### PlayerManager.get_player_from_name
 
 ```python
-get_player_from_name(self, *args, **kwargs)
+get_player_from_name(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Get player object based on name
 
 ### PlayerManager.get_player_from_uid
 
 ```python
-get_player_from_uid(self, *args, **kwargs)
+get_player_from_uid(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)
-
 > Returns a player object based on User id.
 
 ### PlayerManager.get_recently_connected_players
 
 ```python
-get_recently_connected_players(self, *args, **kwargs)
+get_recently_connected_players(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Returns a QuerySet containing the player accounts that have been
 > connected within the last <days> days.
 > 
@@ -209,29 +179,23 @@ get_recently_connected_players(self, *args, **kwargs)
 ### PlayerManager.get_recently_created_players
 
 ```python
-get_recently_created_players(self, *args, **kwargs)
+get_recently_created_players(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Returns a QuerySet containing the player User accounts that have been
 > connected within the last <days> days.
 
 ### PlayerManager.num_total_players
 
 ```python
-num_total_players(self)
+num_total_players(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L43)]
 ```
-**Source:** [evennia/players/manager.py#L43](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L43)
-
 > Returns the total number of registered players.
 
 ### PlayerManager.player_search
 
 ```python
-player_search(self, *args, **kwargs)
+player_search(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
 ```
-**Source:** [evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)
-
 > Searches for a particular player by name or
 > database id.
 > 

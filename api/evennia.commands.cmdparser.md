@@ -30,20 +30,16 @@ _(classes found in this module are **bold**)_
 ### at_multimatch_cmd
 
 ```python
-at_multimatch_cmd(caller, matches=None)
+at_multimatch_cmd(caller, matches=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)]
 ```
-**Source:** [evennia/commands/cmdparser.py#L250](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)
-
 > Format multiple command matches to a useful error.
 
 
 ### at_multimatch_input
 
 ```python
-at_multimatch_input(ostring=None)
+at_multimatch_input(ostring=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)]
 ```
-**Source:** [evennia/commands/cmdparser.py#L196](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)
-
 > Parse number-identifiers.
 > 
 > This parser will be called by the engine when a user supplies
@@ -83,10 +79,8 @@ at_multimatch_input(ostring=None)
 ### at_search_result
 
 ```python
-at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=None, multimatch_string=None, quiet=False)
+at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=None, multimatch_string=None, quiet=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)]
 ```
-**Source:** [evennia/commands/cmdparser.py#L125](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L125)
-
 > Called by search methods after a result of any type has been found.
 > 
 > Takes a search result (a list) and
@@ -114,10 +108,8 @@ at_search_result(msg_obj, ostring, results, global_search=False, nofound_string=
 ### cmdparser
 
 ```python
-cmdparser(raw_string, cmdset, caller, match_index=None)
+cmdparser(raw_string, cmdset, caller, match_index=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)]
 ```
-**Source:** [evennia/commands/cmdparser.py#L11](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L11)
-
 > This function is called by the cmdhandler once it has
 > gathered and merged all valid cmdsets valid for this particular parsing.
 > 

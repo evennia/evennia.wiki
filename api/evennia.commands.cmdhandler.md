@@ -61,10 +61,8 @@ _(classes found in this module are **bold**)_
 ### cmdhandler
 
 ```python
-cmdhandler(*args, **kwargs)
+cmdhandler(*args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
 ```
-**Source:** [evennia/commands/cmdhandler/cmdhandler#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)
-
 > This is the main function to handle any string sent to the engine.
 > 
 > called_by - object on which this was called from. This is either a Session, a Player or an Object.
@@ -91,10 +89,8 @@ cmdhandler(*args, **kwargs)
 ### get_and_merge_cmdsets
 
 ```python
-get_and_merge_cmdsets(*args, **kwargs)
+get_and_merge_cmdsets(*args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
 ```
-**Source:** [evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)
-
 > Gather all relevant cmdsets and merge them.
 > 
 > callertype is one of "session", "player" or "object" dependin
@@ -113,9 +109,7 @@ get_and_merge_cmdsets(*args, **kwargs)
 
 -------------------
 
-## ErrorReported
-
-**Source:** [evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)
+## ErrorReported [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)]
 
 > Re-raised when a subsructure already reported the error
 
@@ -127,19 +121,15 @@ get_and_merge_cmdsets(*args, **kwargs)
 
 -------------------
 
-## ExecSystemCommand
-
-**Source:** [evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)
+## ExecSystemCommand [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)]
 
 > Run a system command
 
 ### `__init__`
 
 ```python
-__init__(self, syscmd, sysarg=None)
+__init__(self, syscmd, sysarg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
 ```
-**Source:** [evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)
-
 > 
 
 
@@ -150,9 +140,7 @@ __init__(self, syscmd, sysarg=None)
 
 -------------------
 
-## NoCmdSets
-
-**Source:** [evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)
+## NoCmdSets [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)]
 
 > No cmdsets found. Critical error.
 

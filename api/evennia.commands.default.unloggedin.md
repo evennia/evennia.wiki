@@ -40,9 +40,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## CmdUnconnectedConnect
-
-**Source:** [evennia/commands/default/unloggedin.py#L24](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L24)
+## CmdUnconnectedConnect [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L24)]
 
 > connect to the game
 > 
@@ -57,10 +55,8 @@ _(classes found in this module are **bold**)_
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -72,10 +68,8 @@ __init__(self, **kwargs)
 ### CmdUnconnectedConnect.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)]
 ```
-**Source:** [evennia/commands/default/unloggedin.py#L41](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)
-
 > Uses the Django admin api. Note that unlogged-in commands
 > have a unique position in that their func() receives
 > a session object instead of a source_object like all
@@ -86,9 +80,7 @@ func(self)
 
 -------------------
 
-## CmdUnconnectedCreate
-
-**Source:** [evennia/commands/default/unloggedin.py#L134](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L134)
+## CmdUnconnectedCreate [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L134)]
 
 > create a new player account
 > 
@@ -103,10 +95,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -118,19 +108,15 @@ __init__(self, **kwargs)
 ### CmdUnconnectedCreate.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L151)]
 ```
-**Source:** [evennia/commands/default/unloggedin.py#L151](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L151)
-
 > Do checks and create account
 
 
 
 -------------------
 
-## CmdUnconnectedEncoding
-
-**Source:** [evennia/commands/default/unloggedin.py#L335](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L335)
+## CmdUnconnectedEncoding [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L335)]
 
 > set which text encoding to use in unconnected-in state
 > 
@@ -155,10 +141,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -170,19 +154,15 @@ __init__(self, **kwargs)
 ### CmdUnconnectedEncoding.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
 ```
-**Source:** [evennia/commands/default/unloggedin.py#L362](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)
-
 > Sets the encoding.
 
 
 
 -------------------
 
-## CmdUnconnectedHelp
-
-**Source:** [evennia/commands/default/unloggedin.py#L281](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L281)
+## CmdUnconnectedHelp [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L281)]
 
 > get help when in unconnected-in state
 > 
@@ -195,10 +175,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -210,19 +188,15 @@ __init__(self, **kwargs)
 ### CmdUnconnectedHelp.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L295)]
 ```
-**Source:** [evennia/commands/default/unloggedin.py#L295](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L295)
-
 > Shows help
 
 
 
 -------------------
 
-## CmdUnconnectedLook
-
-**Source:** [evennia/commands/default/unloggedin.py#L257](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L257)
+## CmdUnconnectedLook [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L257)]
 
 > look when in unlogged-in state
 > 
@@ -237,10 +211,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -252,19 +224,15 @@ __init__(self, **kwargs)
 ### CmdUnconnectedLook.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)]
 ```
-**Source:** [evennia/commands/default/unloggedin.py#L273](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)
-
 > Show the connect screen.
 
 
 
 -------------------
 
-## CmdUnconnectedQuit
-
-**Source:** [evennia/commands/default/unloggedin.py#L235](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L235)
+## CmdUnconnectedQuit [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L235)]
 
 > quit when in unlogged-in state
 > 
@@ -278,10 +246,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -293,10 +259,8 @@ __init__(self, **kwargs)
 ### CmdUnconnectedQuit.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L250)]
 ```
-**Source:** [evennia/commands/default/unloggedin.py#L250](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L250)
-
 > Simply close the connection.
 
 

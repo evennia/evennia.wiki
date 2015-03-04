@@ -52,10 +52,8 @@ _(classes found in this module are **bold**)_
 ### find_channel
 
 ```python
-find_channel(caller, channelname, silent=False, noaliases=False)
+find_channel(caller, channelname, silent=False, noaliases=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L28)]
 ```
-**Source:** [evennia/commands/default/comms.py#L28](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L28)
-
 > Helper function for searching for a single channel with
 > some error handling.
 
@@ -63,9 +61,7 @@ find_channel(caller, channelname, silent=False, noaliases=False)
 
 -------------------
 
-## CmdAddCom
-
-**Source:** [evennia/commands/default/comms.py#L51](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L51)
+## CmdAddCom [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L51)]
 
 > add a channel alias and/or subscribe to a channel
 > 
@@ -80,10 +76,8 @@ find_channel(caller, channelname, silent=False, noaliases=False)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -95,19 +89,15 @@ __init__(self, **kwargs)
 ### CmdAddCom.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L69)]
 ```
-**Source:** [evennia/commands/default/comms.py#L69](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L69)
-
 > Implement the command
 
 
 
 -------------------
 
-## CmdAllCom
-
-**Source:** [evennia/commands/default/comms.py#L177](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L177)
+## CmdAllCom [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L177)]
 
 > perform admin operations on all channels
 > 
@@ -123,10 +113,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -138,19 +126,15 @@ __init__(self, **kwargs)
 ### CmdAllCom.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L195)]
 ```
-**Source:** [evennia/commands/default/comms.py#L195](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L195)
-
 > Runs the function
 
 
 
 -------------------
 
-## CmdCBoot
-
-**Source:** [evennia/commands/default/comms.py#L345](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L345)
+## CmdCBoot [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L345)]
 
 > kick a player from a channel you control
 > 
@@ -165,10 +149,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -180,19 +162,15 @@ __init__(self, **kwargs)
 ### CmdCBoot.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L363)]
 ```
-**Source:** [evennia/commands/default/comms.py#L363](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L363)
-
 > implement the function
 
 
 
 -------------------
 
-## CmdCWho
-
-**Source:** [evennia/commands/default/comms.py#L451](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L451)
+## CmdCWho [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L451)]
 
 > show who is listening to a channel
 > 
@@ -204,10 +182,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -219,19 +195,15 @@ __init__(self, **kwargs)
 ### CmdCWho.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L464)]
 ```
-**Source:** [evennia/commands/default/comms.py#L464](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L464)
-
 > implement function
 
 
 
 -------------------
 
-## CmdCdesc
-
-**Source:** [evennia/commands/default/comms.py#L586](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L586)
+## CmdCdesc [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L586)]
 
 > describe a channel you control
 > 
@@ -244,10 +216,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -259,19 +229,15 @@ __init__(self, **kwargs)
 ### CmdCdesc.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L601)]
 ```
-**Source:** [evennia/commands/default/comms.py#L601](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L601)
-
 > Implement command
 
 
 
 -------------------
 
-## CmdCdestroy
-
-**Source:** [evennia/commands/default/comms.py#L308](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L308)
+## CmdCdestroy [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L308)]
 
 > destroy a channel you created
 > 
@@ -283,10 +249,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -298,19 +262,15 @@ __init__(self, **kwargs)
 ### CmdCdestroy.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L322)]
 ```
-**Source:** [evennia/commands/default/comms.py#L322](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L322)
-
 > Destroy objects cleanly.
 
 
 
 -------------------
 
-## CmdCemit
-
-**Source:** [evennia/commands/default/comms.py#L406](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L406)
+## CmdCemit [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L406)]
 
 > send an admin message to a channel you control
 > 
@@ -328,10 +288,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -343,19 +301,15 @@ __init__(self, **kwargs)
 ### CmdCemit.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L428)]
 ```
-**Source:** [evennia/commands/default/comms.py#L428](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L428)
-
 > Implement function
 
 
 
 -------------------
 
-## CmdChannelCreate
-
-**Source:** [evennia/commands/default/comms.py#L489](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L489)
+## CmdChannelCreate [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L489)]
 
 > create a new channel
 > 
@@ -367,10 +321,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -382,19 +334,15 @@ __init__(self, **kwargs)
 ### CmdChannelCreate.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L504)]
 ```
-**Source:** [evennia/commands/default/comms.py#L504](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L504)
-
 > Implement the command
 
 
 
 -------------------
 
-## CmdChannels
-
-**Source:** [evennia/commands/default/comms.py#L243](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L243)
+## CmdChannels [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L243)]
 
 > list all channels available to you
 > 
@@ -410,10 +358,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -425,19 +371,15 @@ __init__(self, **kwargs)
 ### CmdChannels.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L261)]
 ```
-**Source:** [evennia/commands/default/comms.py#L261](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L261)
-
 > Implement function
 
 
 
 -------------------
 
-## CmdClock
-
-**Source:** [evennia/commands/default/comms.py#L540](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L540)
+## CmdClock [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L540)]
 
 > change channel locks of a channel you control
 > 
@@ -450,10 +392,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -465,19 +405,15 @@ __init__(self, **kwargs)
 ### CmdClock.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L556)]
 ```
-**Source:** [evennia/commands/default/comms.py#L556](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L556)
-
 > run the function
 
 
 
 -------------------
 
-## CmdDelCom
-
-**Source:** [evennia/commands/default/comms.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L120)
+## CmdDelCom [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L120)]
 
 > remove a channel alias and/or unsubscribe from channel
 > 
@@ -491,10 +427,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -506,19 +440,15 @@ __init__(self, **kwargs)
 ### CmdDelCom.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L137)]
 ```
-**Source:** [evennia/commands/default/comms.py#L137](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L137)
-
 > Implementing the command. 
 
 
 
 -------------------
 
-## CmdIRC2Chan
-
-**Source:** [evennia/commands/default/comms.py#L755](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L755)
+## CmdIRC2Chan [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L755)]
 
 > link an evennia channel to an external IRC channel
 > 
@@ -547,10 +477,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -562,19 +490,15 @@ __init__(self, **kwargs)
 ### CmdIRC2Chan.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L786)]
 ```
-**Source:** [evennia/commands/default/comms.py#L786](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L786)
-
 > Setup the irc-channel mapping
 
 
 
 -------------------
 
-## CmdPage
-
-**Source:** [evennia/commands/default/comms.py#L624](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L624)
+## CmdPage [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L624)]
 
 > send a private message to another player
 > 
@@ -593,10 +517,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -608,19 +530,15 @@ __init__(self, **kwargs)
 ### CmdPage.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L646)]
 ```
-**Source:** [evennia/commands/default/comms.py#L646](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L646)
-
 > Implement function using the Msg methods
 
 
 
 -------------------
 
-## CmdRSS2Chan
-
-**Source:** [evennia/commands/default/comms.py#L857](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L857)
+## CmdRSS2Chan [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L857)]
 
 > link an evennia channel to an external RSS feed
 > 
@@ -647,10 +565,8 @@ func(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -662,10 +578,8 @@ __init__(self, **kwargs)
 ### CmdRSS2Chan.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L886)]
 ```
-**Source:** [evennia/commands/default/comms.py#L886](https://github.com/evennia/evennia/blob/master/evennia/commands/default/comms.py#L886)
-
 > Setup the rss-channel mapping
 
 

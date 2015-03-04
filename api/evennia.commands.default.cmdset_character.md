@@ -30,19 +30,15 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## CharacterCmdSet
-
-**Source:** [evennia/commands/default/cmdset_character.py#L13](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)
+## CharacterCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)]
 
 > Implements the default command set.
 
 ### `__init__`
 
 ```python
-__init__(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```
-**Source:** [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
-
 > Creates a new CmdSet instance.
 > 
 > cmdsetobj - this is the database object to which this particular
@@ -56,10 +52,8 @@ __init__(self, cmdsetobj=None, key=None)
 ### CharacterCmdSet.at_cmdset_creation
 
 ```python
-at_cmdset_creation(self)
+at_cmdset_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
 ```
-**Source:** [evennia/commands/default/cmdset_character.py#L20](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)
-
 > Populates the cmdset
 
 

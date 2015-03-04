@@ -29,19 +29,15 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## UnloggedinCmdSet
-
-**Source:** [evennia/commands/default/cmdset_unloggedin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L10)
+## UnloggedinCmdSet [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L10)]
 
 > Sets up the unlogged cmdset.
 
 ### `__init__`
 
 ```python
-__init__(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```
-**Source:** [evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)
-
 > Creates a new CmdSet instance.
 > 
 > cmdsetobj - this is the database object to which this particular
@@ -55,10 +51,8 @@ __init__(self, cmdsetobj=None, key=None)
 ### UnloggedinCmdSet.at_cmdset_creation
 
 ```python
-at_cmdset_creation(self)
+at_cmdset_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L17)]
 ```
-**Source:** [evennia/commands/default/cmdset_unloggedin.py#L17](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L17)
-
 > Populate the cmdset
 
 

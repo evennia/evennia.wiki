@@ -41,9 +41,7 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-## HelpEntry
-
-**Source:** [evennia/help/models.py#L27](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27)
+## HelpEntry [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27)]
 
 > A generic help entry.
 > 
@@ -65,10 +63,8 @@ _(classes found in this module are **bold**)_
 ### HelpEntry.access
 
 ```python
-access(self, accessing_obj, access_type="read", default=False)
+access(self, accessing_obj, access_type="read", default=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]
 ```
-**Source:** [evennia/help/models.py#L97](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)
-
 > Determines if another object has permission to access.
 > accessing_obj - object trying to access this one
 > access_type - type of access sought

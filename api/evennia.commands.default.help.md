@@ -37,20 +37,16 @@ _(classes found in this module are **bold**)_
 ### format_help_entry
 
 ```python
-format_help_entry(title, help_text, aliases=None, suggested=None)
+format_help_entry(title, help_text, aliases=None, suggested=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)]
 ```
-**Source:** [evennia/commands/default/help.py#L24](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)
-
 > This visually formats the help entry.
 
 
 ### format_help_list
 
 ```python
-format_help_list(hdict_cmds, hdict_db=None)
+format_help_list(hdict_cmds, hdict_db=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
 ```
-**Source:** [evennia/commands/default/help.py#L43](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)
-
 > Output a category-ordered list. The input are the
 > pre-loaded help files for commands and database-helpfiles
 > resectively.
@@ -59,9 +55,7 @@ format_help_list(hdict_cmds, hdict_db=None)
 
 -------------------
 
-## CmdHelp
-
-**Source:** [evennia/commands/default/help.py#L63](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L63)
+## CmdHelp [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L63)]
 
 > view help or a list of topics
 > 
@@ -76,10 +70,8 @@ format_help_list(hdict_cmds, hdict_db=None)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -91,28 +83,22 @@ __init__(self, **kwargs)
 ### CmdHelp.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
 ```
-**Source:** [evennia/commands/default/help.py#L89](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)
-
 > Run the dynamic help entry creator.
 
 ### CmdHelp.parse
 
 ```python
-parse(self)
+parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
 ```
-**Source:** [evennia/commands/default/help.py#L82](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)
-
 > input is a string containing the command or topic to match.
 
 
 
 -------------------
 
-## CmdSetHelp
-
-**Source:** [evennia/commands/default/help.py#L159](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)
+## CmdSetHelp [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)]
 
 > edit the help database
 > 
@@ -141,10 +127,8 @@ parse(self)
 ### `__init__`
 
 ```python
-__init__(self, **kwargs)
+__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```
-**Source:** [evennia/commands/command.py#L152](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)
-
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
 > overloading evential same-named class properties.
@@ -156,10 +140,8 @@ __init__(self, **kwargs)
 ### CmdSetHelp.func
 
 ```python
-func(self)
+func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
 ```
-**Source:** [evennia/commands/default/help.py#L191](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)
-
 > Implement the function
 
 
