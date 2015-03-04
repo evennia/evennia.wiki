@@ -1,6 +1,8 @@
 
 [evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0) | **[^up](evennia.players)**
 
+-------------------
+
    - AbstractBaseUser
      - AbstractUser
        - _**[PlayerDB](evennia.players.models#playerdb)**_

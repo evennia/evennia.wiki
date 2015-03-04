@@ -1,6 +1,8 @@
 
 [evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0) | **[^up](evennia.utils)**
 
+-------------------
+
    - basestring (_builtin_)
      - unicode (_builtin_)
        - [ANSIString](evennia.utils.ansi#ansistring)

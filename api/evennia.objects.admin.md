@@ -1,6 +1,8 @@
 
 [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) | **[^up](evennia.objects)**
 
+-------------------
+
    - ModelAdmin
      - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
    - TabularInline

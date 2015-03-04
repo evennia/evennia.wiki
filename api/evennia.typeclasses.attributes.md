@@ -1,6 +1,8 @@
 
 [evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0) | **[^up](evennia.typeclasses)**
 
+-------------------
+
    - object (_builtin_)
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_

@@ -1,6 +1,8 @@
 
 [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0) | **[^up](evennia.utils)**
 
+-------------------
+
    - object (_builtin_)
      - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
    - str (_builtin_)

@@ -1,6 +1,8 @@
 
 [evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0) | **[^up](evennia.comms)**
 
+-------------------
+
    - object (_builtin_)
      - [TempMsg](evennia.comms.models#tempmsg)
    - [ChannelDBManager](evennia.comms.managers#channeldbmanager)

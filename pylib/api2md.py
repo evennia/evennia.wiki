@@ -54,6 +54,8 @@ _MODULE = \
 """
 {path} | {up}
 
+-------------------
+
 {tree}
 
 _(**bold** classes are found in this module)_
@@ -71,11 +73,13 @@ _PACKAGE = \
 
 {path} | {up}
 
-{doc}
-
 -------------------
 
 {tree}
+
+-------------------
+
+{doc}
 
 """
 

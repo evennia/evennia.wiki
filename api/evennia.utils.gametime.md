@@ -1,6 +1,8 @@
 
 [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) | **[^up](evennia.utils)**
 
+-------------------
+
    - [ScriptBase](evennia.scripts.scripts#scriptbase)
      - [DefaultScript](evennia.scripts.scripts#defaultscript)
        - _**[GameTime](evennia.utils.gametime#gametime)**_

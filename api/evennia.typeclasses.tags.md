@@ -1,6 +1,8 @@
 
 [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0) | **[^up](evennia.typeclasses)**
 
+-------------------
+
    - object (_builtin_)
      - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
        - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_

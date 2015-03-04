@@ -1,6 +1,8 @@
 
 [evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0) | **[^up](evennia.server)**
 
+-------------------
+
    - ModelAdmin
      - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)

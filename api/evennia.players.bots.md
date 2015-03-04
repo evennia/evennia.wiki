@@ -1,6 +1,8 @@
 
 [evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) | **[^up](evennia.players)**
 
+-------------------
+
    - object (_builtin_)
      - [CmdSet](evennia.commands.cmdset#cmdset)
        - _**[BotCmdSet](evennia.players.bots#botcmdset)**_

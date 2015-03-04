@@ -1,6 +1,8 @@
 
 [evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0) | **[^up](evennia.objects)**
 
+-------------------
+
    - object (_builtin_)
      - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
      - _**[SessidHandler](evennia.objects.objects#sessidhandler)**_

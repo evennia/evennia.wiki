@@ -1,6 +1,8 @@
 
 [evennia/comms/channelhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L0) | **[^up](evennia.comms)**
 
+-------------------
+
    - object (_builtin_)
      - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
    - [Command](evennia.commands.command#command)

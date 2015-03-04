@@ -1,6 +1,8 @@
 
 [evennia/help/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L0) | **[^up](evennia.help)**
 
+-------------------
+
    - Manager
      - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
 

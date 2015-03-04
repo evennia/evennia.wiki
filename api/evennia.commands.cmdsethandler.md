@@ -1,6 +1,8 @@
 
 [evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) | **[^up](evennia.commands)**
 
+-------------------
+
    - object (_builtin_)
      - [CmdSet](evennia.commands.cmdset#cmdset)
        - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_

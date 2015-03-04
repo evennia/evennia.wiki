@@ -1,6 +1,8 @@
 
 [evennia/server/sessionhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L0) | **[^up](evennia.server)**
 
+-------------------
+
    - object (_builtin_)
      - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
        - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_

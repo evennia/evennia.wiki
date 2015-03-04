@@ -1,6 +1,8 @@
 
 [evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) | **[^up](evennia.objects)**
 
+-------------------
+
    - object (_builtin_)
      - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
      - [lazy_property](evennia.utils.utils#lazy_property)

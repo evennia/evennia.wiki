@@ -1,6 +1,8 @@
 
 [evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) | **[^up](evennia.server)**
 
+-------------------
+
    - Manager
      - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)

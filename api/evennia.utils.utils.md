@@ -1,6 +1,8 @@
 
 [evennia/utils/utils.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L0) | **[^up](evennia.utils)**
 
+-------------------
+
    - dict (_builtin_)
      - defaultdict
    - object (_builtin_)

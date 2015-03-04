@@ -1,6 +1,8 @@
 
 [evennia/commands/cmdparser.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L0) | **[^up](evennia.commands)**
 
+-------------------
+
 
 
 _(**bold** classes are found in this module)_

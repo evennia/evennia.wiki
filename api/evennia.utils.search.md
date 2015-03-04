@@ -1,6 +1,8 @@
 
 [evennia/utils/search.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L0) | **[^up](evennia.utils)**
 
+-------------------
+
    - AbstractUser
      - [PlayerDB](evennia.players.models#playerdb)
    - Model

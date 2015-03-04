@@ -1,6 +1,8 @@
 
 [evennia/scripts/scripthandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L0) | **[^up](evennia.scripts)**
 
+-------------------
+
    - object (_builtin_)
      - _**[ScriptHandler](evennia.scripts.scripthandler#scripthandler)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)

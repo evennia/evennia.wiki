@@ -1,6 +1,8 @@
 
 [evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
 
+-------------------
+
    - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
      - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
