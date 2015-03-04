@@ -12,5 +12,6 @@
 
 **Modules**
 
-- [evennia.contrib](evennia.contrib)
+- [evennia.contrib.tutorial_examples](evennia.contrib.tutorial_examples)
+- [evennia.contrib.tutorial_world](evennia.contrib.tutorial_world)
 

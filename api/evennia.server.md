@@ -18,5 +18,7 @@
 - [evennia.server.models](evennia.server.models)
 - [evennia.server.oob_cmds](evennia.server.oob_cmds)
 - [evennia.server.oobhandler](evennia.server.oobhandler)
+- [evennia.server.portal](evennia.server.portal)
+- [evennia.server.profiling](evennia.server.profiling)
 - [evennia.server.sessionhandler](evennia.server.sessionhandler)
 

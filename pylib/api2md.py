@@ -471,8 +471,6 @@ def package2md(package, dirname, depth=1):
                 or inname == pname):
             return
         wtrack.append(filename)
-        #tree.append(" - [%s](%s)" % (name, mdfilename(mod)))
-        # write md module files
         tomdfile(module2md(inmodule), filename, dirname)
     _recursive(package, [], [])
 
@@ -489,21 +487,30 @@ def api2md():
 
     import evennia
     evennia._init()
+    from evennia.web import utils as webutils
+    from evennia.server import portal, profiling
+    from evennia.contrib import tutorial_examples, tutorial_world
 
     packages = (evennia.objects,
                 evennia.players,
                 evennia.scripts,
                 evennia.comms,
                 evennia.commands,
+                evennia.commands.default,
                 evennia.help,
                 evennia.locks,
                 evennia.utils,
                 evennia.utils.idmapper,
                 evennia.server,
+                portal,
+                profiling,
                 evennia.web,
                 evennia.web.webclient,
+                webutils,
                 evennia.typeclasses,
-                evennia.contrib)
+                evennia.contrib,
+                tutorial_examples,
+                tutorial_world)
 
     tree = []
     for package in packages:

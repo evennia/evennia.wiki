@@ -12,5 +12,6 @@
 
 **Modules**
 
-- [evennia.web.webclient.models](evennia.web.webclient.models)
+- [evennia.web.utils](evennia.web.utils)
+  - [evennia.web.webclient.models](evennia.web.webclient.models)
 
