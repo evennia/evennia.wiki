@@ -41,16 +41,17 @@ _FUNC = \
 
 ({path})
 
-{doc}
+> {doc}
 """
 
 _CLASS = \
 """
+-------------------
 {section} {header}
 
 ({path})
 
-{doc}
+> {doc}
 
 {init}
 
@@ -64,9 +65,13 @@ _MODULE = \
 """
 ({path})
 
+-------------------
+
 {tree}
 
-{doc}
+-------------------
+
+> {doc}
 
 {classes}
 
@@ -76,7 +81,9 @@ _PACKAGE = \
 """
 ({path})
 
-{doc}
+> {doc}
+
+-------------------
 
 {tree}
 

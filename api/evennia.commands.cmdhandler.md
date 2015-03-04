@@ -1,6 +1,8 @@
 
 ([evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - UserDict
@@ -10,7 +12,9 @@
      - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
      - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
 
-*Command handler
+-------------------
+
+> *Command handler
 
 This module contains the infrastructure for accepting commands on the
 command line. The process is as follows:
@@ -44,11 +48,12 @@ command line. The process is as follows:
   at_pre_cmd(), cmdobj.parse(), cmdobj.func() and finally at_post_cmd().*
 
 
+-------------------
 ## ErrorReported
 
 ([evennia/commands/cmdhandler.py#L120](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120))
 
-Re-raised when a subsructure already reported the error
+> Re-raised when a subsructure already reported the error
 
 
 
@@ -57,11 +62,12 @@ Re-raised when a subsructure already reported the error
 
 
 
+-------------------
 ## ExecSystemCommand
 
 ([evennia/commands/cmdhandler.py#L113](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113))
 
-Run a system command
+> Run a system command
 
 
 ### `__init__`
@@ -72,6 +78,7 @@ __init__(self, syscmd, sysarg=None)
 
 ([evennia/commands/cmdhandler.py#L115](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115))
 
+> 
 
 
 
@@ -79,12 +86,12 @@ __init__(self, syscmd, sysarg=None)
 
 
 
-
+-------------------
 ## NoCmdSets
 
 ([evennia/commands/cmdhandler.py#L108](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108))
 
-No cmdsets found. Critical error.
+> No cmdsets found. Critical error.
 
 
 

@@ -1,6 +1,8 @@
 
 ([evennia/server/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - ModelAdmin
@@ -8,14 +10,17 @@
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)
 
-**
+-------------------
+
+> **
 
 
+-------------------
 ## ServerConfigAdmin
 
 ([evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10))
 
-Custom admin for server configs
+> Custom admin for server configs
 
 
 

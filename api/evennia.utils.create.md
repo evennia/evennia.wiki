@@ -1,12 +1,16 @@
 
 ([evennia/utils/create.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - DatabaseError
      - IntegrityError
 
-*This module gathers all the essential database-creation
+-------------------
+
+> *This module gathers all the essential database-creation
 functions for the game engine's various object types.
 
 Only objects created 'stand-alone' are in here, e.g. object Attributes

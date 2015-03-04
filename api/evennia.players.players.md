@@ -1,6 +1,8 @@
 
 ([evennia/players/players.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -25,7 +27,9 @@
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
 
-*Typeclass for Player objects
+-------------------
+
+> *Typeclass for Player objects
 
 Note that this object is primarily intended to
 store OOC information, not game info! This
@@ -36,11 +40,12 @@ character object, so you should customize that
 instead for most things).*
 
 
+-------------------
 ## DefaultGuest
 
 ([evennia/players/players.py#L696](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L696))
 
-This class is used for guest logins. Unlike Players, Guests and their
+> This class is used for guest logins. Unlike Players, Guests and their
 characters are deleted after disconnection.
 
 
@@ -52,7 +57,7 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
-This is the main function of the typeclass system -
+> This is the main function of the typeclass system -
 to dynamically re-apply a class based on the
 db_typeclass_path rather than use the one in the model.
 
@@ -71,7 +76,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
 ([evennia/players/players.py#L484](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L484))
 
-Determines if another object has permission to access this object
+> Determines if another object has permission to access this object
 in whatever way.
 
   accessing_obj (Object)- object trying to access this one
@@ -87,7 +92,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 
 ([evennia/players/players.py#L578](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L578))
 
-This is called with the result of an access call, along with
+> This is called with the result of an access call, along with
 any kwargs used for that call. The return of this method does
 not affect the result of the lock check. It can be used e.g. to
 customize error messages in a central location or other effects
@@ -101,7 +106,7 @@ at_cmdset_get(self, **kwargs)
 
 ([evennia/players/players.py#L588](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L588))
 
-Called just before cmdsets on this player are requested by the
+> Called just before cmdsets on this player are requested by the
 command handler. If changes need to be done on the fly to the
 cmdset before passing them on to the cmdhandler, this is the
 place to do it.  This is called also if the player currently
@@ -116,7 +121,7 @@ at_disconnect(self)
 
 ([evennia/players/players.py#L709](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L709))
 
-A Guest's characters aren't meant to linger on the server. When a
+> A Guest's characters aren't meant to linger on the server. When a
 Guest disconnects, we remove its character.
 
 ### DefaultGuest.at_first_login
@@ -127,7 +132,7 @@ at_first_login(self)
 
 ([evennia/players/players.py#L599](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L599))
 
-Called the very first time this player logs into the game.
+> Called the very first time this player logs into the game.
 
 ### DefaultGuest.at_first_save
 
@@ -137,7 +142,7 @@ at_first_save(self)
 
 ([evennia/players/players.py#L556](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L556))
 
-This is a generic hook called by Evennia when this object is
+> This is a generic hook called by Evennia when this object is
 saved to the database the very first time.  You generally
 don't override this method but the hooks called by it.
 
@@ -149,7 +154,7 @@ at_init(self)
 
 ([evennia/players/players.py#L537](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L537))
 
-This is always called whenever this object is initiated --
+> This is always called whenever this object is initiated --
 that is, whenever it its typeclass is cached from memory. This
 happens on-demand first time the object is used or activated
 in some way after being created but also after each server
@@ -165,7 +170,7 @@ at_message_receive(self, message, from_obj=None)
 
 ([evennia/players/players.py#L664](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L664))
 
-Called when any text is emitted to this
+> Called when any text is emitted to this
 object. If it returns False, no text
 will be sent automatically.
 
@@ -177,7 +182,7 @@ at_message_send(self, message, to_object=None)
 
 ([evennia/players/players.py#L672](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L672))
 
-Called whenever this object tries to send text
+> Called whenever this object tries to send text
 to another object. Only called if the object supplied
 itself as a sender in the msg() call.
 
@@ -189,7 +194,7 @@ at_player_creation(self)
 
 ([evennia/players/players.py#L525](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L525))
 
-This is called once, the very first time
+> This is called once, the very first time
 the player is created (i.e. first time they
 register with the game). It's a good place
 to store attributes all players should have,
@@ -203,7 +208,7 @@ at_post_disconnect(self)
 
 ([evennia/players/players.py#L728](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L728))
 
-Guests aren't meant to linger on the server, either. We need to wait
+> Guests aren't meant to linger on the server, either. We need to wait
 until after the Guest disconnects to delete it, though.
 
 ### DefaultGuest.at_post_login
@@ -214,7 +219,7 @@ at_post_login(self, sessid=None)
 
 ([evennia/players/players.py#L701](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L701))
 
-In theory, guests only have one character regardless of which
+> In theory, guests only have one character regardless of which
 MULTISESSION_MODE we're in. They don't get a choice.
 
 ### DefaultGuest.at_pre_login
@@ -225,7 +230,7 @@ at_pre_login(self)
 
 ([evennia/players/players.py#L605](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L605))
 
-Called every time the user logs in, just before the actual
+> Called every time the user logs in, just before the actual
 login-state is set.
 
 ### DefaultGuest.at_server_reload
@@ -236,7 +241,7 @@ at_server_reload(self)
 
 ([evennia/players/players.py#L680](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L680))
 
-This hook is called whenever the server is shutting down for
+> This hook is called whenever the server is shutting down for
 restart/reboot. If you want to, for example, save non-persistent
 properties across a restart, this is the place to do it.
 
@@ -248,7 +253,7 @@ at_server_shutdown(self)
 
 ([evennia/players/players.py#L719](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L719))
 
-We repeat at_disconnect() here just to be on the safe side.
+> We repeat at_disconnect() here just to be on the safe side.
 
 ### DefaultGuest.basetype_setup
 
@@ -258,7 +263,7 @@ basetype_setup(self)
 
 ([evennia/players/players.py#L511](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L511))
 
-This sets up the basic properties for a player.
+> This sets up the basic properties for a player.
 Overload this with at_player_creation rather than
 changing this method.
 
@@ -270,7 +275,7 @@ check_permstring(self, permstring=None)
 
 ([evennia/players/players.py#L498](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L498))
 
-This explicitly checks the given string against this object's
+> This explicitly checks the given string against this object's
 'permissions' property without involving any locks.
 
 permstring (string) - permission string that need to match a permission
@@ -285,7 +290,7 @@ delete(self, *args, **kwargs)
 
 ([evennia/players/players.py#L312](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L312))
 
-Deletes the player permanently.
+> Deletes the player permanently.
 
 ### DefaultGuest.disconnect_session_from_player
 
@@ -295,7 +300,7 @@ disconnect_session_from_player(self, sessid=None)
 
 ([evennia/players/players.py#L148](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L148))
 
-Access method for disconnecting a given session from the player
+> Access method for disconnecting a given session from the player
 (connection happens automatically in the sessionhandler)
 
 ### DefaultGuest.execute_cmd
@@ -306,7 +311,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 
 ([evennia/players/players.py#L370](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L370))
 
-Do something as this player. This method is never called normally,
+> Do something as this player. This method is never called normally,
 but only when the player object itself is supposed to execute the
 command. It takes player nicks into account, but not nicks of
 eventual puppets.
@@ -326,7 +331,7 @@ get_all_puppets(self, return_dbobj=False)
 
 ([evennia/players/players.py#L286](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L286))
 
-Get all currently puppeted objects as a list
+> Get all currently puppeted objects as a list
 
 ### DefaultGuest.get_all_sessions
 
@@ -336,7 +341,7 @@ get_all_sessions(self)
 
 ([evennia/players/players.py#L140](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L140))
 
-Return all sessions connected to this player
+> Return all sessions connected to this player
 
 ### DefaultGuest.get_puppet
 
@@ -346,7 +351,7 @@ get_puppet(self, sessid, return_dbobj=False)
 
 ([evennia/players/players.py#L270](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L270))
 
-Get an object puppeted by this session through this player. This is
+> Get an object puppeted by this session through this player. This is
 the main method for retrieving the puppeted object from the
 player's end.
 
@@ -360,7 +365,7 @@ get_session(self, sessid=None)
 
 ([evennia/players/players.py#L130](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L130))
 
-Return session with given sessid connected to this player.
+> Return session with given sessid connected to this player.
 note that the sessionhandler also accepts sessid as an iterable.
 
 ### DefaultGuest.is_typeclass
@@ -371,7 +376,7 @@ is_typeclass(self, typeclass, exact=False)
 
 ([evennia/players/players.py#L431](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L431))
 
-Returns true if this object has this type
+> Returns true if this object has this type
   OR has a typeclass which is an subclass of
   the given typeclass.
 
@@ -392,7 +397,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 
 ([evennia/players/players.py#L329](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L329))
 
-Evennia -> User
+> Evennia -> User
 This is the main route for sending data back to the user from the
 server.
 
@@ -413,7 +418,7 @@ puppet_object(self, sessid, obj=None)
 
 ([evennia/players/players.py#L163](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L163))
 
-Use the given session to control (puppet) the given object (usually
+> Use the given session to control (puppet) the given object (usually
 a Character type).
 
 #### Args:
@@ -433,7 +438,7 @@ search(self, searchdata, return_puppet=False, nofound_string=None, multimatch_st
 
 ([evennia/players/players.py#L399](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L399))
 
-This is similar to the ObjectDB search method but will search for
+> This is similar to the ObjectDB search method but will search for
 Players only. Errors will be echoed, and None returned if no Player
 is found.
 searchdata - search criterion, the Player's key or dbref to search for
@@ -454,7 +459,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, no_default=True)
 
 ([evennia/players/players.py#L448](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L448))
 
-This performs an in-situ swap of the typeclass. This means
+> This performs an in-situ swap of the typeclass. This means
 that in-game, this object will suddenly be something else.
 Player will not be affected. To 'move' a player to a different
 object entirely (while retaining this object's type), use
@@ -492,7 +497,7 @@ unpuppet_all(self)
 
 ([evennia/players/players.py#L262](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L262))
 
-Disconnect all puppets. This is called by server
+> Disconnect all puppets. This is called by server
 before a reset/shutdown.
 
 ### DefaultGuest.unpuppet_object
@@ -503,7 +508,7 @@ unpuppet_object(self, sessid=None)
 
 ([evennia/players/players.py#L231](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L231))
 
-Disengage control over an object
+> Disengage control over an object
 
 #### Args:
  - **sessid** (int):  the session id to disengage
@@ -513,11 +518,12 @@ RuntimeError with message about error.
 
 
 
+-------------------
 ## DefaultPlayer
 
 ([evennia/players/players.py#L40](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L40))
 
-This is the base Typeclass for all Players. Players represent
+> This is the base Typeclass for all Players. Players represent
 the person playing the game and tracks account info, password
 etc. They are OOC entities without presence in-game. A Player
 can connect to a Character Object in order to "enter" the
@@ -595,7 +601,7 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
-This is the main function of the typeclass system -
+> This is the main function of the typeclass system -
 to dynamically re-apply a class based on the
 db_typeclass_path rather than use the one in the model.
 
@@ -614,7 +620,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
 ([evennia/players/players.py#L484](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L484))
 
-Determines if another object has permission to access this object
+> Determines if another object has permission to access this object
 in whatever way.
 
   accessing_obj (Object)- object trying to access this one
@@ -630,7 +636,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 
 ([evennia/players/players.py#L578](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L578))
 
-This is called with the result of an access call, along with
+> This is called with the result of an access call, along with
 any kwargs used for that call. The return of this method does
 not affect the result of the lock check. It can be used e.g. to
 customize error messages in a central location or other effects
@@ -644,7 +650,7 @@ at_cmdset_get(self, **kwargs)
 
 ([evennia/players/players.py#L588](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L588))
 
-Called just before cmdsets on this player are requested by the
+> Called just before cmdsets on this player are requested by the
 command handler. If changes need to be done on the fly to the
 cmdset before passing them on to the cmdhandler, this is the
 place to do it.  This is called also if the player currently
@@ -659,7 +665,7 @@ at_disconnect(self, reason=None)
 
 ([evennia/players/players.py#L647](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L647))
 
-Called just before user is disconnected.
+> Called just before user is disconnected.
 
 ### DefaultPlayer.at_first_login
 
@@ -669,7 +675,7 @@ at_first_login(self)
 
 ([evennia/players/players.py#L599](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L599))
 
-Called the very first time this player logs into the game.
+> Called the very first time this player logs into the game.
 
 ### DefaultPlayer.at_first_save
 
@@ -679,7 +685,7 @@ at_first_save(self)
 
 ([evennia/players/players.py#L556](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L556))
 
-This is a generic hook called by Evennia when this object is
+> This is a generic hook called by Evennia when this object is
 saved to the database the very first time.  You generally
 don't override this method but the hooks called by it.
 
@@ -691,7 +697,7 @@ at_init(self)
 
 ([evennia/players/players.py#L537](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L537))
 
-This is always called whenever this object is initiated --
+> This is always called whenever this object is initiated --
 that is, whenever it its typeclass is cached from memory. This
 happens on-demand first time the object is used or activated
 in some way after being created but also after each server
@@ -707,7 +713,7 @@ at_message_receive(self, message, from_obj=None)
 
 ([evennia/players/players.py#L664](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L664))
 
-Called when any text is emitted to this
+> Called when any text is emitted to this
 object. If it returns False, no text
 will be sent automatically.
 
@@ -719,7 +725,7 @@ at_message_send(self, message, to_object=None)
 
 ([evennia/players/players.py#L672](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L672))
 
-Called whenever this object tries to send text
+> Called whenever this object tries to send text
 to another object. Only called if the object supplied
 itself as a sender in the msg() call.
 
@@ -731,7 +737,7 @@ at_player_creation(self)
 
 ([evennia/players/players.py#L525](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L525))
 
-This is called once, the very first time
+> This is called once, the very first time
 the player is created (i.e. first time they
 register with the game). It's a good place
 to store attributes all players should have,
@@ -745,7 +751,7 @@ at_post_disconnect(self)
 
 ([evennia/players/players.py#L654](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L654))
 
-This is called after disconnection is complete. No messages
+> This is called after disconnection is complete. No messages
 can be relayed to the player from here. After this call, the
 player should not be accessed any more, making this a good
 spot for deleting it (in the case of a guest player account,
@@ -759,7 +765,7 @@ at_post_login(self, sessid=None)
 
 ([evennia/players/players.py#L628](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L628))
 
-Called at the end of the login process, just before letting
+> Called at the end of the login process, just before letting
 the player loose. This is called before an eventual Character's
 at_post_login hook.
 
@@ -771,7 +777,7 @@ at_pre_login(self)
 
 ([evennia/players/players.py#L605](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L605))
 
-Called every time the user logs in, just before the actual
+> Called every time the user logs in, just before the actual
 login-state is set.
 
 ### DefaultPlayer.at_server_reload
@@ -782,7 +788,7 @@ at_server_reload(self)
 
 ([evennia/players/players.py#L680](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L680))
 
-This hook is called whenever the server is shutting down for
+> This hook is called whenever the server is shutting down for
 restart/reboot. If you want to, for example, save non-persistent
 properties across a restart, this is the place to do it.
 
@@ -794,7 +800,7 @@ at_server_shutdown(self)
 
 ([evennia/players/players.py#L688](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L688))
 
-This hook is called whenever the server is shutting down fully
+> This hook is called whenever the server is shutting down fully
 (i.e. not for a restart).
 
 ### DefaultPlayer.basetype_setup
@@ -805,7 +811,7 @@ basetype_setup(self)
 
 ([evennia/players/players.py#L511](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L511))
 
-This sets up the basic properties for a player.
+> This sets up the basic properties for a player.
 Overload this with at_player_creation rather than
 changing this method.
 
@@ -817,7 +823,7 @@ check_permstring(self, permstring=None)
 
 ([evennia/players/players.py#L498](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L498))
 
-This explicitly checks the given string against this object's
+> This explicitly checks the given string against this object's
 'permissions' property without involving any locks.
 
 permstring (string) - permission string that need to match a permission
@@ -832,7 +838,7 @@ delete(self, *args, **kwargs)
 
 ([evennia/players/players.py#L312](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L312))
 
-Deletes the player permanently.
+> Deletes the player permanently.
 
 ### DefaultPlayer.disconnect_session_from_player
 
@@ -842,7 +848,7 @@ disconnect_session_from_player(self, sessid=None)
 
 ([evennia/players/players.py#L148](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L148))
 
-Access method for disconnecting a given session from the player
+> Access method for disconnecting a given session from the player
 (connection happens automatically in the sessionhandler)
 
 ### DefaultPlayer.execute_cmd
@@ -853,7 +859,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
 
 ([evennia/players/players.py#L370](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L370))
 
-Do something as this player. This method is never called normally,
+> Do something as this player. This method is never called normally,
 but only when the player object itself is supposed to execute the
 command. It takes player nicks into account, but not nicks of
 eventual puppets.
@@ -873,7 +879,7 @@ get_all_puppets(self, return_dbobj=False)
 
 ([evennia/players/players.py#L286](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L286))
 
-Get all currently puppeted objects as a list
+> Get all currently puppeted objects as a list
 
 ### DefaultPlayer.get_all_sessions
 
@@ -883,7 +889,7 @@ get_all_sessions(self)
 
 ([evennia/players/players.py#L140](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L140))
 
-Return all sessions connected to this player
+> Return all sessions connected to this player
 
 ### DefaultPlayer.get_puppet
 
@@ -893,7 +899,7 @@ get_puppet(self, sessid, return_dbobj=False)
 
 ([evennia/players/players.py#L270](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L270))
 
-Get an object puppeted by this session through this player. This is
+> Get an object puppeted by this session through this player. This is
 the main method for retrieving the puppeted object from the
 player's end.
 
@@ -907,7 +913,7 @@ get_session(self, sessid=None)
 
 ([evennia/players/players.py#L130](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L130))
 
-Return session with given sessid connected to this player.
+> Return session with given sessid connected to this player.
 note that the sessionhandler also accepts sessid as an iterable.
 
 ### DefaultPlayer.is_typeclass
@@ -918,7 +924,7 @@ is_typeclass(self, typeclass, exact=False)
 
 ([evennia/players/players.py#L431](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L431))
 
-Returns true if this object has this type
+> Returns true if this object has this type
   OR has a typeclass which is an subclass of
   the given typeclass.
 
@@ -939,7 +945,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 
 ([evennia/players/players.py#L329](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L329))
 
-Evennia -> User
+> Evennia -> User
 This is the main route for sending data back to the user from the
 server.
 
@@ -960,7 +966,7 @@ puppet_object(self, sessid, obj=None)
 
 ([evennia/players/players.py#L163](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L163))
 
-Use the given session to control (puppet) the given object (usually
+> Use the given session to control (puppet) the given object (usually
 a Character type).
 
 #### Args:
@@ -980,7 +986,7 @@ search(self, searchdata, return_puppet=False, nofound_string=None, multimatch_st
 
 ([evennia/players/players.py#L399](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L399))
 
-This is similar to the ObjectDB search method but will search for
+> This is similar to the ObjectDB search method but will search for
 Players only. Errors will be echoed, and None returned if no Player
 is found.
 searchdata - search criterion, the Player's key or dbref to search for
@@ -1001,7 +1007,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, no_default=True)
 
 ([evennia/players/players.py#L448](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L448))
 
-This performs an in-situ swap of the typeclass. This means
+> This performs an in-situ swap of the typeclass. This means
 that in-game, this object will suddenly be something else.
 Player will not be affected. To 'move' a player to a different
 object entirely (while retaining this object's type), use
@@ -1039,7 +1045,7 @@ unpuppet_all(self)
 
 ([evennia/players/players.py#L262](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L262))
 
-Disconnect all puppets. This is called by server
+> Disconnect all puppets. This is called by server
 before a reset/shutdown.
 
 ### DefaultPlayer.unpuppet_object
@@ -1050,7 +1056,7 @@ unpuppet_object(self, sessid=None)
 
 ([evennia/players/players.py#L231](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L231))
 
-Disengage control over an object
+> Disengage control over an object
 
 #### Args:
  - **sessid** (int):  the session id to disengage

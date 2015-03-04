@@ -1,12 +1,16 @@
 
 ([evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ObjectDB](evennia.objects.models#objectdb)
 
-*Spawner
+-------------------
+
+> *Spawner
 
 The spawner takes input files containing object definitions in
 dictionary forms. These use a prototype architechture to define

@@ -1,6 +1,8 @@
 
 ([evennia/objects/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -14,14 +16,17 @@
        - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
          - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
 
-*Custom manager for Objects.*
+-------------------
+
+> *Custom manager for Objects.*
 
 
+-------------------
 ## ObjectDBManager
 
 ([evennia/objects/manager.py#L25](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L25))
 
-This ObjectManager implementes methods for searching
+> This ObjectManager implementes methods for searching
 and manipulating Objects directly from the database.
 
 Evennia-specific search methods (will return Typeclasses or
@@ -58,7 +63,7 @@ clear_all_sessids(self)
 
 ([evennia/objects/manager.py#L406](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406))
 
-Clear the db_sessid field of all objects having also the db_player field
+> Clear the db_sessid field of all objects having also the db_player field
 set.
 
 ### ObjectDBManager.copy_object
@@ -69,7 +74,7 @@ copy_object(self, original_object, new_key=None, new_location=None, new_home=Non
 
 ([evennia/objects/manager.py#L341](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L341))
 
-Create and return a new object as a copy of the original object. All
+> Create and return a new object as a copy of the original object. All
 will be identical to the original except for the arguments given
 specifically to this method.
 
@@ -88,7 +93,7 @@ get_contents(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Get all objects that has a location set to this one.
+> Get all objects that has a location set to this one.
 
 excludeobj - one or more object keys to exclude from the match
 
@@ -100,7 +105,7 @@ get_object_with_player(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34))
 
-Search for an object based on its player's name or dbref.
+> Search for an object based on its player's name or dbref.
 This search
 is sometimes initiated by appending a * to the beginning of
 the search criterion (e.g. in local_and_global_search).
@@ -114,7 +119,7 @@ get_objs_with_attr(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having the given attribute_name defined at all.
+> Returns all objects having the given attribute_name defined at all.
 Location should be a valid location object.
 
 ### ObjectDBManager.get_objs_with_attr_value
@@ -125,7 +130,7 @@ get_objs_with_attr_value(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having the valid attrname set to the given value.
+> Returns all objects having the valid attrname set to the given value.
 
 candidates - list of candidate objects to search
 typeclasses - list of typeclass-path strings to restrict matches with
@@ -142,7 +147,7 @@ get_objs_with_db_property(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having a given db field property.
+> Returns all objects having a given db field property.
 property_name = search string
 candidates - list of candidate objects to search
 
@@ -154,7 +159,7 @@ get_objs_with_db_property_value(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having a given db field property.
+> Returns all objects having a given db field property.
 candidates - list of objects to search
 typeclasses - list of typeclass-path strings to restrict matches with
 
@@ -166,7 +171,7 @@ get_objs_with_key_and_typeclass(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns objects based on simultaneous key and typeclass match.
+> Returns objects based on simultaneous key and typeclass match.
 
 ### ObjectDBManager.get_objs_with_key_or_alias
 
@@ -176,7 +181,7 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns objects based on key or alias match. Will also do fuzzy
+> Returns objects based on key or alias match. Will also do fuzzy
 matching based on the utils.string_partial_matching function.
 candidates - list of candidate objects to restrict on
 typeclasses - list of typeclass path strings to restrict on
@@ -189,7 +194,7 @@ object_search(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Search as an object globally or in a list of candidates and return
+> Search as an object globally or in a list of candidates and return
 results. The result is always an Object. Always returns a list.
 
 #### Arguments:
@@ -222,11 +227,12 @@ A list of matching objects (or a list with one unique match)
 
 
 
+-------------------
 ## ObjectManager
 
 ([evennia/objects/manager.py#L414](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L414))
 
-
+> 
 
 
 
@@ -241,7 +247,7 @@ clear_all_sessids(self)
 
 ([evennia/objects/manager.py#L406](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406))
 
-Clear the db_sessid field of all objects having also the db_player field
+> Clear the db_sessid field of all objects having also the db_player field
 set.
 
 ### ObjectManager.copy_object
@@ -252,7 +258,7 @@ copy_object(self, original_object, new_key=None, new_location=None, new_home=Non
 
 ([evennia/objects/manager.py#L341](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L341))
 
-Create and return a new object as a copy of the original object. All
+> Create and return a new object as a copy of the original object. All
 will be identical to the original except for the arguments given
 specifically to this method.
 
@@ -271,7 +277,7 @@ get_contents(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Get all objects that has a location set to this one.
+> Get all objects that has a location set to this one.
 
 excludeobj - one or more object keys to exclude from the match
 
@@ -283,7 +289,7 @@ get_object_with_player(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34))
 
-Search for an object based on its player's name or dbref.
+> Search for an object based on its player's name or dbref.
 This search
 is sometimes initiated by appending a * to the beginning of
 the search criterion (e.g. in local_and_global_search).
@@ -297,7 +303,7 @@ get_objs_with_attr(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having the given attribute_name defined at all.
+> Returns all objects having the given attribute_name defined at all.
 Location should be a valid location object.
 
 ### ObjectManager.get_objs_with_attr_value
@@ -308,7 +314,7 @@ get_objs_with_attr_value(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having the valid attrname set to the given value.
+> Returns all objects having the valid attrname set to the given value.
 
 candidates - list of candidate objects to search
 typeclasses - list of typeclass-path strings to restrict matches with
@@ -325,7 +331,7 @@ get_objs_with_db_property(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having a given db field property.
+> Returns all objects having a given db field property.
 property_name = search string
 candidates - list of candidate objects to search
 
@@ -337,7 +343,7 @@ get_objs_with_db_property_value(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all objects having a given db field property.
+> Returns all objects having a given db field property.
 candidates - list of objects to search
 typeclasses - list of typeclass-path strings to restrict matches with
 
@@ -349,7 +355,7 @@ get_objs_with_key_and_typeclass(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns objects based on simultaneous key and typeclass match.
+> Returns objects based on simultaneous key and typeclass match.
 
 ### ObjectManager.get_objs_with_key_or_alias
 
@@ -359,7 +365,7 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns objects based on key or alias match. Will also do fuzzy
+> Returns objects based on key or alias match. Will also do fuzzy
 matching based on the utils.string_partial_matching function.
 candidates - list of candidate objects to restrict on
 typeclasses - list of typeclass path strings to restrict on
@@ -372,7 +378,7 @@ object_search(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Search as an object globally or in a list of candidates and return
+> Search as an object globally or in a list of candidates and return
 results. The result is always an Object. Always returns a list.
 
 #### Arguments:

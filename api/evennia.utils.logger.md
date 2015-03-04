@@ -1,12 +1,16 @@
 
 ([evennia/utils/logger.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - date
      - datetime
 
-*Logging facilities
+-------------------
+
+> *Logging facilities
 
 These are thin wrappers on top of Twisted's logging facilities; logs
 are all directed either to stdout (if Evennia is running in

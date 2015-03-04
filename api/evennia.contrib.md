@@ -1,10 +1,12 @@
 
 ([evennia/contrib/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/contrib/__init__.py#L0))
 
-This sub-package holds Evennia's contributions - code that may be
+> This sub-package holds Evennia's contributions - code that may be
 useful but are deemed too game-specific to go into the core library.
 
 See README.md for more info.
+
+-------------------
 
 
 

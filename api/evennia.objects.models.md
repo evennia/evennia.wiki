@@ -1,6 +1,8 @@
 
 ([evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
@@ -14,7 +16,9 @@
    - Exception
      - ObjectDoesNotExist
 
-*This module defines the database models for all in-game objects, that
+-------------------
+
+> *This module defines the database models for all in-game objects, that
 is, all objects that has an actual existence in-game.
 
 Each database object is 'decorated' with a 'typeclass', a normal
@@ -29,11 +33,12 @@ the database object. Like everything else, they can be accessed
 transparently through the decorating TypeClass.*
 
 
+-------------------
 ## ContentsHandler
 
 ([evennia/objects/models.py#L26](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26))
 
-Handles and caches the contents of an object
+> Handles and caches the contents of an object
 to avoid excessive lookups (this is done very
 often due to cmdhandler needing to look for
 object-cmdsets). It is stored on the 'contents_cache'
@@ -48,7 +53,7 @@ __init__(self, obj=None)
 
 ([evennia/objects/models.py#L34](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34))
 
-Sets up the contents handler.
+> Sets up the contents handler.
 
 #### Args:
  - **obj** (Object):   The object on which the
@@ -66,7 +71,7 @@ add(self, obj=None)
 
 ([evennia/objects/models.py#L71](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71))
 
-Add a new object to this location
+> Add a new object to this location
 
 #### Args:
  - **obj** (Object):  object to add
@@ -79,7 +84,7 @@ clear(self)
 
 ([evennia/objects/models.py#L91](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91))
 
-Clear the contents cache and re-initialize
+> Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
 
@@ -89,7 +94,7 @@ get(self, exclude=None)
 
 ([evennia/objects/models.py#L55](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55))
 
-Return the contents of the cache.
+> Return the contents of the cache.
 
 #### Args:
  - **exclude** (Object or list of Object):  object(s) to ignore
@@ -105,7 +110,7 @@ init(self)
 
 ([evennia/objects/models.py#L47](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47))
 
-Re-initialize the content cache
+> Re-initialize the content cache
 
 ### ContentsHandler.remove
 
@@ -115,18 +120,19 @@ remove(self, obj=None)
 
 ([evennia/objects/models.py#L81](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81))
 
-Remove object from this location
+> Remove object from this location
 
 #### Args:
  - **obj** (Object):  object to remove
 
 
 
+-------------------
 ## ObjectDB
 
 ([evennia/objects/models.py#L105](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105))
 
-All objects in the game use the ObjectDB model to store
+> All objects in the game use the ObjectDB model to store
 data in the database. This is handled transparently through
 the typeclass system.
 
@@ -170,7 +176,7 @@ __init__(self, *args, **kwargs)
 
 ([evennia/typeclasses/models.py#L174](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174))
 
-This is the main function of the typeclass system -
+> This is the main function of the typeclass system -
 to dynamically re-apply a class based on the
 db_typeclass_path rather than use the one in the model.
 
@@ -187,7 +193,7 @@ at_db_location_postsave(self, new=None)
 
 ([evennia/objects/models.py#L268](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268))
 
-This is called automatically after the location field was
+> This is called automatically after the location field was
 saved, no matter how. It checks for a variable
 _safe_contents_update to know if the save was triggered via
 the location handler (which updates the contents cache) or

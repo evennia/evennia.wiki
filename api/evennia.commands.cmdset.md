@@ -1,6 +1,8 @@
 
 ([evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - UserDict
@@ -10,7 +12,9 @@
    - type (_builtin_)
      - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
 
-*A cmdset holds a set of commands available to the object or to other
+-------------------
+
+> *A cmdset holds a set of commands available to the object or to other
 objects near it. All the commands a player can give (look, @create etc)
 are stored as the default cmdset on the player object and managed using the
 CmdHandler object (see cmdhandler.py).
@@ -25,11 +29,12 @@ See CmdHandler for practical examples on how to apply cmdsets
 together to create interesting in-game effects.*
 
 
+-------------------
 ## CmdSet
 
 ([evennia/commands/cmdset.py#L44](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L44))
 
-This class describes a unique cmdset that understands priorities. CmdSets
+> This class describes a unique cmdset that understands priorities. CmdSets
 can be merged and made to perform various set operations on each other.
 CmdSets have priorities that affect which of their ingoing commands
 gets used.
@@ -116,7 +121,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 ([evennia/commands/cmdset.py#L143](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143))
 
-Creates a new CmdSet instance.
+> Creates a new CmdSet instance.
 
 cmdsetobj - this is the database object to which this particular
   instance of cmdset is related. It is often a character but
@@ -134,7 +139,7 @@ add(self, cmd=None)
 
 ([evennia/commands/cmdset.py#L332](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332))
 
-Add a command, a list of commands or a cmdset to this cmdset.
+> Add a command, a list of commands or a cmdset to this cmdset.
 
 Note that if cmd already exists in set,
 it will replace the old one (no priority checking etc
@@ -155,7 +160,7 @@ at_cmdset_creation(self)
 
 ([evennia/commands/cmdset.py#L456](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456))
 
-Hook method - this should be overloaded in the inheriting
+> Hook method - this should be overloaded in the inheriting
 class, and should take care of populating the cmdset
 by use of self.add().
 
@@ -167,7 +172,7 @@ count(self)
 
 ([evennia/commands/cmdset.py#L408](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408))
 
-Return number of commands in set
+> Return number of commands in set
 
 ### CmdSet.get
 
@@ -177,7 +182,7 @@ get(self, cmd=None)
 
 ([evennia/commands/cmdset.py#L397](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397))
 
-Return the command in this cmdset that matches the
+> Return the command in this cmdset that matches the
 given command. cmd may be either a command instance or
 a key string.
 
@@ -189,7 +194,7 @@ get_all_cmd_keys_and_aliases(self, caller=None)
 
 ([evennia/commands/cmdset.py#L441](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441))
 
-Returns a list of all command keys and aliases
+> Returns a list of all command keys and aliases
 available in this cmdset. If caller is given, the
 commands is checked for access on the "call" type
 before being returned.
@@ -202,7 +207,7 @@ get_system_cmds(self)
 
 ([evennia/commands/cmdset.py#L412](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412))
 
-Return system commands in the cmdset, defined as
+> Return system commands in the cmdset, defined as
 commands starting with double underscore __.
 These are excempt from merge operations.
 
@@ -214,7 +219,7 @@ make_unique(self, caller=None)
 
 ([evennia/commands/cmdset.py#L421](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421))
 
-This is an unsafe command meant to clean out a cmdset of
+> This is an unsafe command meant to clean out a cmdset of
 doublet commands after it has been created. It is useful
 for commands inheriting cmdsets from the cmdhandler where
 obj-based cmdsets always are added double. Doublets will
@@ -229,7 +234,7 @@ remove(self, cmd=None)
 
 ([evennia/commands/cmdset.py#L389](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389))
 
-Remove a command instance from the cmdset.
+> Remove a command instance from the cmdset.
 cmd can be either a cmd instance or a key string.
 
 

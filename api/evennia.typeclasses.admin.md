@@ -1,6 +1,8 @@
 
 ([evennia/typeclasses/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - BaseModelAdmin
@@ -15,14 +17,17 @@
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [Attribute](evennia.typeclasses.attributes#attribute)
 
-**
+-------------------
+
+> **
 
 
+-------------------
 ## AttributeAdmin
 
 ([evennia/typeclasses/admin.py#L51](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L51))
 
-Defines how to display the attributes
+> Defines how to display the attributes
 
 
 
@@ -37,15 +42,16 @@ get_readonly_fields(self, request, obj=None)
 
 ([evennia/typeclasses/admin.py#L62](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L62))
 
+> 
 
 
 
-
+-------------------
 ## AttributeInline
 
 ([evennia/typeclasses/admin.py#L18](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L18))
 
-Inline creation of player attributes
+> Inline creation of player attributes
 
 
 
@@ -60,7 +66,7 @@ key(self, instance=None)
 
 ([evennia/typeclasses/admin.py#L30](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30))
 
-
+> 
 
 ### AttributeInline.strvalue
 
@@ -70,7 +76,7 @@ strvalue(self, instance=None)
 
 ([evennia/typeclasses/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45))
 
-
+> 
 
 ### AttributeInline.value
 
@@ -80,14 +86,16 @@ value(self, instance=None)
 
 ([evennia/typeclasses/admin.py#L40](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40))
 
+> 
 
 
 
-
+-------------------
 ## TagAdmin
 
 ([evennia/typeclasses/admin.py#L7](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L7))
 
+> 
 
 
 
@@ -96,12 +104,12 @@ value(self, instance=None)
 
 
 
-
+-------------------
 ## TagInline
 
 ([evennia/typeclasses/admin.py#L11](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L11))
 
-
+> 
 
 
 

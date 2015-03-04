@@ -1,11 +1,15 @@
 
 ([evennia/locks/lockfuncs.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
 
 
-*This module provides a set of permission lock functions for use
+-------------------
+
+> *This module provides a set of permission lock functions for use
 with Evennia's permissions system.
 
 To call these locks, make sure this module is included in the

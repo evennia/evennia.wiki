@@ -1,6 +1,8 @@
 
 ([evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - Manager
@@ -16,14 +18,17 @@
    - Exception
      - _**[CommError](evennia.comms.managers#commerror)**_
 
-*These managers handles the*
+-------------------
+
+> *These managers handles the*
 
 
+-------------------
 ## ChannelDBManager
 
 ([evennia/comms/managers.py#L242](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L242))
 
-This ChannelManager implements methods for searching
+> This ChannelManager implements methods for searching
 and manipulating Channels directly from the database.
 
 These methods will all return database objects
@@ -53,7 +58,7 @@ channel_search(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Search the channel database for a particular channel.
+> Search the channel database for a particular channel.
 
 ostring - the key or database id of the channel.
 exact - require an exact key match (still not case sensitive)
@@ -66,7 +71,7 @@ get_all_channels(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all channels in game.
+> Returns all channels in game.
 
 ### ChannelDBManager.get_channel
 
@@ -76,7 +81,7 @@ get_channel(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34))
 
-Return the channel object if given its key.
+> Return the channel object if given its key.
 Also searches its aliases.
 
 ### ChannelDBManager.get_subscriptions
@@ -87,15 +92,16 @@ get_subscriptions(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Return all channels a given player is subscribed to
+> Return all channels a given player is subscribed to
 
 
 
+-------------------
 ## ChannelManager
 
 ([evennia/comms/managers.py#L321](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321))
 
-
+> 
 
 
 
@@ -110,7 +116,7 @@ channel_search(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Search the channel database for a particular channel.
+> Search the channel database for a particular channel.
 
 ostring - the key or database id of the channel.
 exact - require an exact key match (still not case sensitive)
@@ -123,7 +129,7 @@ get_all_channels(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Returns all channels in game.
+> Returns all channels in game.
 
 ### ChannelManager.get_channel
 
@@ -133,7 +139,7 @@ get_channel(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L34](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34))
 
-Return the channel object if given its key.
+> Return the channel object if given its key.
 Also searches its aliases.
 
 ### ChannelManager.get_subscriptions
@@ -144,15 +150,16 @@ get_subscriptions(self, *args, **kwargs)
 
 ([evennia/typeclasses/managers.py#L24](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24))
 
-Return all channels a given player is subscribed to
+> Return all channels a given player is subscribed to
 
 
 
+-------------------
 ## CommError
 
 ([evennia/comms/managers.py#L19](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L19))
 
-Raise by comm system, to allow feedback to player when caught.
+> Raise by comm system, to allow feedback to player when caught.
 
 
 
@@ -161,11 +168,12 @@ Raise by comm system, to allow feedback to player when caught.
 
 
 
+-------------------
 ## MsgManager
 
 ([evennia/comms/managers.py#L105](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L105))
 
-This MsgManager implements methods for searching
+> This MsgManager implements methods for searching
 and manipulating Messages directly from the database.
 
 These methods will all return database objects
@@ -197,7 +205,7 @@ get_message_by_id(self, idnum=None)
 
 ([evennia/comms/managers.py#L131](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L131))
 
-Retrieve message by its id.
+> Retrieve message by its id.
 
 ### MsgManager.get_messages_by_channel
 
@@ -207,7 +215,7 @@ get_messages_by_channel(self, channel=None)
 
 ([evennia/comms/managers.py#L180](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180))
 
-Get all messages sent to one channel
+> Get all messages sent to one channel
 
 ### MsgManager.get_messages_by_receiver
 
@@ -217,7 +225,7 @@ get_messages_by_receiver(self, obj=None)
 
 ([evennia/comms/managers.py#L166](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166))
 
-Get all messages sent to one give recipient
+> Get all messages sent to one give recipient
 
 ### MsgManager.get_messages_by_sender
 
@@ -227,7 +235,7 @@ get_messages_by_sender(self, obj, exclude_channel_messages=False)
 
 ([evennia/comms/managers.py#L138](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L138))
 
-Get all messages sent by one entity - this could be either a
+> Get all messages sent by one entity - this could be either a
 player or an object
 
 only_non_channel: only return messages -not- aimed at a channel
@@ -241,7 +249,7 @@ identify_object(self, obj=None)
 
 ([evennia/comms/managers.py#L127](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L127))
 
-method version for easy access
+> method version for easy access
 
 ### MsgManager.message_search
 
@@ -251,7 +259,7 @@ message_search(self, sender=None, receiver=None, freetext=None, dbref=None)
 
 ([evennia/comms/managers.py#L186](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L186))
 
-Search the message database for particular messages. At least one
+> Search the message database for particular messages. At least one
 of the arguments must be given to do a search.
 
 sender - get messages sent by a particular player or object

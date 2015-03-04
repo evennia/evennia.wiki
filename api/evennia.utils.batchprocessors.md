@@ -1,13 +1,17 @@
 
 ([evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0))
 
+-------------------
+
 (_**bold**_ classes are found in this module)
 
    - object (_builtin_)
      - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
      - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
 
-*This file contains the core methods for the Batch-command- and
+-------------------
+
+> *This file contains the core methods for the Batch-command- and
 Batch-code-processors respectively. In short, these are two different
 ways to build a game world using a normal text-editor without having
 to do so 'on the fly' in-game. They also serve as an automatic backup
@@ -173,11 +177,12 @@ caller.msg("The object was created!")
 script = create.create_script()*
 
 
+-------------------
 ## BatchCodeProcessor
 
 ([evennia/utils/batchprocessors.py#L298](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L298))
 
-This implements a batch-code processor
+> This implements a batch-code processor
 
 
 
@@ -192,7 +197,7 @@ code_exec(self, code, extra_environ=None, debug=False)
 
 ([evennia/utils/batchprocessors.py#L371](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L371))
 
-Execute a single code block, including imports and appending global vars
+> Execute a single code block, including imports and appending global vars
 
 extra_environ - dict with environment variables
 
@@ -204,7 +209,7 @@ parse_file(self, pythonpath, debug=False)
 
 ([evennia/utils/batchprocessors.py#L304](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304))
 
-This parses the lines of a batchfile according to the following
+> This parses the lines of a batchfile according to the following
 rules:
 
 1) Lines starting with #HEADER starts a header block (ends other blocks)
@@ -217,11 +222,12 @@ rules:
 
 
 
+-------------------
 ## BatchCommandProcessor
 
 ([evennia/utils/batchprocessors.py#L237](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L237))
 
-This class implements a batch-command processor.
+> This class implements a batch-command processor.
 
 
 
@@ -236,7 +242,7 @@ parse_file(self, pythonpath=None)
 
 ([evennia/utils/batchprocessors.py#L242](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L242))
 
-This parses the lines of a batchfile according to the following
+> This parses the lines of a batchfile according to the following
 rules:
   1) # at the beginning of a line marks the end of the command before
   it. It is also a comment and any number of # can exist on
