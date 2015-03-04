@@ -91,12 +91,10 @@ _PACKAGE = \
 
 _API = \
 """
-# Evennia Library API (root package)
+# Evennia Library API
 
 *These pages are automatically generated
-from sources, so any manual changes you make will be lost.*
-
-## Top level packages
+from sources. Manual changes will be lost.*
 
 {tree}
 
@@ -136,6 +134,30 @@ def mdfilename(module):
         modfile = module.__name__
     mdfile = modfile
     return mdfile
+
+def modtree(package):
+    """
+    Create a module tree representation with the
+    submodules of the given package
+    """
+    out = []
+    indent = 1
+    pname = package.__name__
+    track = []
+
+    def _recursive(module, out, track, indent):
+        modules = getmembers(module, inspect.ismodule)
+        modules = [(mname, mod) for mname, mod in modules if mod.__name__.startswith(pname) and mname not in track]
+        if modules:
+            for mname, mod in modules:
+                track.append(mname)
+                _recursive(mod, out, track, indent + 2)
+        else:
+            mname = module.__name__
+            out.append(" " * indent + "- [%s](%s)" % (mname, mdfilename(mname)))
+    _recursive(package, out, track, indent)
+    return "\n".join(out)
+
 
 def clstree(module):
     """
@@ -432,9 +454,11 @@ def api2md():
     for package in packages:
         print " <Package>: ", package
         package2md(package, dirname, depth=2)
+    # create the tree
     for package in packages:
         if not package.__name__ in ("evennia.web.webclient", "evennia.utils.idmapper"):
             tree.append(" - [%s](%s)" % (package.__name__, mdfilename(package)))
+            tree.append(modtree(package))
     # write api top file
     string = _API.format(tree="\n".join(tree))
     tomdfile(string, filename, dirname)
