@@ -63,10 +63,9 @@ _(classes found in this module are **bold**)_
 >   aliases - alternative names for the channel
 >   permissions - perm strings
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
-__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+__init__(self, *args, **kwargs)
 ```
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -96,10 +95,9 @@ __init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/m
 >   hide_from_channels - list of channels objects to hide message from
 >   permissions - perm strings
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
 ```python
-__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
+__init__(self, *args, **kwargs)
 ```
 > 
 
@@ -107,17 +105,15 @@ __init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/m
 
 
 
-### Msg.remove_receiver
-
+### Msg.remove_receiver [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)]
 ```python
-remove_receiver(self, receivers=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)]
+remove_receiver(self, receivers=None)
 ```
 > Remove a single receiver or a list of receivers
 
-### Msg.remove_sender
-
+### Msg.remove_sender [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)]
 ```python
-remove_sender(self, senders=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)]
+remove_sender(self, senders=None)
 ```
 > Remove a single sender or a list of senders
 
@@ -132,10 +128,9 @@ remove_sender(self, senders=None) [[src](https://github.com/evennia/evennia/blob
 > It mimics the "real" Msg object, but don't require
 > sender to be given.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
 ```python
-__init__(self, senders=None, receivers=None, channels=None, message="", header="", type="", lockstring="", hide_from=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
+__init__(self, senders=None, receivers=None, channels=None, message="", header="", type="", lockstring="", hide_from=None)
 ```
 > 
 
@@ -144,24 +139,21 @@ __init__(self, senders=None, receivers=None, channels=None, message="", header="
 
 #### Handler: `TempMsg.locks`
 
-### TempMsg.access
-
+### TempMsg.access [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)]
 ```python
-access(self, accessing_obj, access_type="read", default=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)]
+access(self, accessing_obj, access_type="read", default=False)
 ```
 > checks lock access
 
-### TempMsg.remove_receiver
-
+### TempMsg.remove_receiver [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)]
 ```python
-remove_receiver(self, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)]
+remove_receiver(self, obj=None)
 ```
 > Remove a sender or a list of senders
 
-### TempMsg.remove_sender
-
+### TempMsg.remove_sender [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)]
 ```python
-remove_sender(self, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)]
+remove_sender(self, obj=None)
 ```
 > Remove a sender or a list of senders
 

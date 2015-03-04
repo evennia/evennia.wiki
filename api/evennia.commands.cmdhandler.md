@@ -58,10 +58,9 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### cmdhandler
-
+### cmdhandler [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
 ```python
-cmdhandler(*args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
+cmdhandler(*args, **kwargs)
 ```
 > This is the main function to handle any string sent to the engine.
 > 
@@ -86,10 +85,9 @@ cmdhandler(*args, **kwargs) [[src](https://github.com/evennia/evennia/blob/maste
 > Note that this function returns a deferred!
 
 
-### get_and_merge_cmdsets
-
+### get_and_merge_cmdsets [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
 ```python
-get_and_merge_cmdsets(*args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
+get_and_merge_cmdsets(*args, **kwargs)
 ```
 > Gather all relevant cmdsets and merge them.
 > 
@@ -125,10 +123,9 @@ get_and_merge_cmdsets(*args, **kwargs) [[src](https://github.com/evennia/evennia
 
 > Run a system command
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
 ```python
-__init__(self, syscmd, sysarg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
+__init__(self, syscmd, sysarg=None)
 ```
 > 
 

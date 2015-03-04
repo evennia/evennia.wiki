@@ -42,106 +42,95 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### log_dep
-
+### log_dep [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 ```python
-log_dep(depmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
+log_dep(depmsg=None)
 ```
 > Prints a deprecation message
 
 
-### log_dep
-
+### log_dep [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 ```python
-log_dep(depmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
+log_dep(depmsg=None)
 ```
 > Prints a deprecation message
 
 
-### log_err
-
+### log_err [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 ```python
-log_err(errmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
+log_err(errmsg=None)
 ```
 > Prints/logs an error message to the server log.
 > 
 > errormsg: (string) The message to be logged.
 
 
-### log_err
-
+### log_err [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 ```python
-log_err(errmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
+log_err(errmsg=None)
 ```
 > Prints/logs an error message to the server log.
 > 
 > errormsg: (string) The message to be logged.
 
 
-### log_file
-
+### log_file [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L111)]
 ```python
-log_file(msg, filename="game.log") [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L111)]
+log_file(msg, filename="game.log")
 ```
 > Arbitrary file logger using threads.  Filename defaults to
 > 'game.log'. All logs will appear in the logs directory and log
 > entries will start on new lines following datetime info.
 
 
-### log_info
-
+### log_info [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 ```python
-log_info(infomsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
+log_info(infomsg=None)
 ```
 > Prints any generic debugging/informative info that should appear in the log.
 > 
 > infomsg: (string) The message to be logged.
 
 
-### log_info
-
+### log_info [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 ```python
-log_info(infomsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
+log_info(infomsg=None)
 ```
 > Prints any generic debugging/informative info that should appear in the log.
 > 
 > infomsg: (string) The message to be logged.
 
 
-### log_trace
-
+### log_trace [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
 ```python
-log_trace(errmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
+log_trace(errmsg=None)
 ```
 > Log a traceback to the log. This should be called
 > from within an exception. errmsg is optional and
 > adds an extra line with added info.
 
 
-### log_trace
-
+### log_trace [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
 ```python
-log_trace(errmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L24)]
+log_trace(errmsg=None)
 ```
 > Log a traceback to the log. This should be called
 > from within an exception. errmsg is optional and
 > adds an extra line with added info.
 
 
-### log_warn
-
+### log_warn [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 ```python
-log_warn(warnmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
+log_warn(warnmsg=None)
 ```
 > Prints/logs any warnings that aren't critical but should be noted.
 > 
 > warnmsg: (string) The message to be logged.
 
 
-### log_warn
-
+### log_warn [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 ```python
-log_warn(warnmsg=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
+log_warn(warnmsg=None)
 ```
 > Prints/logs any warnings that aren't critical but should be noted.
 > 

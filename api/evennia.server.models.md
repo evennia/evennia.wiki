@@ -46,10 +46,9 @@ _(classes found in this module are **bold**)_
 
 
 
-### ServerConfig.store
-
+### ServerConfig.store [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
 ```python
-store(self, key, value=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
+store(self, key, value=None)
 ```
 > Wrap the storage (handles pickling)
 

@@ -34,10 +34,9 @@ _(classes found in this module are **bold**)_
 
 > Implements the default command set.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```python
-__init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+__init__(self, cmdsetobj=None, key=None)
 ```
 > Creates a new CmdSet instance.
 > 
@@ -49,10 +48,9 @@ __init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evenn
 
 
 
-### CharacterCmdSet.at_cmdset_creation
-
+### CharacterCmdSet.at_cmdset_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
 ```python
-at_cmdset_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
+at_cmdset_creation(self)
 ```
 > Populates the cmdset
 

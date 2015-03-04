@@ -34,18 +34,16 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### format_help_entry
-
+### format_help_entry [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)]
 ```python
-format_help_entry(title, help_text, aliases=None, suggested=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L24)]
+format_help_entry(title, help_text, aliases=None, suggested=None)
 ```
 > This visually formats the help entry.
 
 
-### format_help_list
-
+### format_help_list [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
 ```python
-format_help_list(hdict_cmds, hdict_db=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
+format_help_list(hdict_cmds, hdict_db=None)
 ```
 > Output a category-ordered list. The input are the
 > pre-loaded help files for commands and database-helpfiles
@@ -67,10 +65,9 @@ format_help_list(hdict_cmds, hdict_db=None) [[src](https://github.com/evennia/ev
 > This will search for help on commands and other
 > topics related to the game.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -80,17 +77,15 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdHelp.func
-
+### CmdHelp.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
+func(self)
 ```
 > Run the dynamic help entry creator.
 
-### CmdHelp.parse
-
+### CmdHelp.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
 ```python
-parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
+parse(self)
 ```
 > input is a string containing the command or topic to match.
 
@@ -124,10 +119,9 @@ parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/comman
 > "General" category will be used. If no lockstring is specified, default
 > is to let everyone read the help file.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -137,10 +131,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdSetHelp.func
-
+### CmdSetHelp.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
+func(self)
 ```
 > Implement the function
 

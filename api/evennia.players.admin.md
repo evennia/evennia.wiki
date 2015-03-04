@@ -64,10 +64,9 @@ _(classes found in this module are **bold**)_
 
 
 
-### PlayerDBAdmin.save_model
-
+### PlayerDBAdmin.save_model [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L203)]
 ```python
-save_model(self, request, obj, form, change=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L203)]
+save_model(self, request, obj, form, change=None)
 ```
 > 
 
@@ -83,10 +82,9 @@ save_model(self, request, obj, form, change=None) [[src](https://github.com/even
 
 
 
-### PlayerDBChangeForm.clean_username
-
+### PlayerDBChangeForm.clean_username [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L35)]
 ```python
-clean_username(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L35)]
+clean_username(self)
 ```
 > 
 
@@ -102,10 +100,9 @@ clean_username(self) [[src](https://github.com/evennia/evennia/blob/master/evenn
 
 
 
-### PlayerDBCreationForm.clean_username
-
+### PlayerDBCreationForm.clean_username [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L63)]
 ```python
-clean_username(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L63)]
+clean_username(self)
 ```
 > 
 

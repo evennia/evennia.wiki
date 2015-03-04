@@ -42,34 +42,30 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### group
-
+### group [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L363)]
 ```python
-group(lst, n=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L363)]
+group(lst, n=None)
 ```
 > 
 
 
-### parse_ansi
-
+### parse_ansi [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L341)]
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4c>, xterm256=False, mxp=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L341)]
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4c>, xterm256=False, mxp=False)
 ```
 > Parses a string, subbing color codes as needed.
 
 
-### raw
-
+### raw [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L356)]
 ```python
-raw(string=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L356)]
+raw(string=None)
 ```
 > Escapes a string into a form which won't be colorized by the ansi parser.
 
 
-### strip_raw_ansi
-
+### strip_raw_ansi [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L349)]
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4c>) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L349)]
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4c>)
 ```
 > Remove raw ansi codes from string
 
@@ -82,10 +78,9 @@ strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0xb64ecc4
 > Many functions on ANSIString are just light wrappers around the unicode
 > base class. We apply them here, as part of the classes construction.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L449)]
 ```python
-__init__(cls=None, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L449)]
+__init__(cls=None, *args, **kwargs)
 ```
 > 
 
@@ -110,42 +105,37 @@ __init__(cls=None, *args, **kwargs) [[src](https://github.com/evennia/evennia/bl
 
 
 
-### ANSIParser.parse_ansi
-
+### ANSIParser.parse_ansi [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L181)]
 ```python
-parse_ansi(self, string, strip_ansi=False, xterm256=False, mxp=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L181)]
+parse_ansi(self, string, strip_ansi=False, xterm256=False, mxp=False)
 ```
 > Parses a string, subbing color codes according to
 > the stored mapping.
 > 
 > strip_ansi flag instead removes all ansi markup.
 
-### ANSIParser.strip_mxp
-
+### ANSIParser.strip_mxp [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L175)]
 ```python
-strip_mxp(self, string=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L175)]
+strip_mxp(self, string=None)
 ```
 > Strips all MXP codes from a string.
 
-### ANSIParser.strip_raw_codes
-
+### ANSIParser.strip_raw_codes [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L169)]
 ```python
-strip_raw_codes(self, string=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L169)]
+strip_raw_codes(self, string=None)
 ```
 > Strips raw ANSI codes from a string.
 
-### ANSIParser.sub_ansi
-
+### ANSIParser.sub_ansi [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L78)]
 ```python
-sub_ansi(self, ansimatch=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L78)]
+sub_ansi(self, ansimatch=None)
 ```
 > Replacer used by re.sub to replace ansi
 > markers with correct ansi sequences
 
-### ANSIParser.sub_xterm256
-
+### ANSIParser.sub_xterm256 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L85)]
 ```python
-sub_xterm256(self, rgbmatch=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L85)]
+sub_xterm256(self, rgbmatch=None)
 ```
 > This is a replacer method called by re.sub with the matched
 > tag. It must return the correct ansi sequence.
@@ -173,10 +163,9 @@ sub_xterm256(self, rgbmatch=None) [[src](https://github.com/evennia/evennia/blob
 > Please refer to the Metaclass, ANSIMeta, which is used to apply wrappers
 > for several of the methods that need not be defined directly here.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L554)]
 ```python
-__init__(self, *_, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L554)]
+__init__(self, *_, **kwargs)
 ```
 > When the ANSIString is first initialized, a few internal variables
 > have to be set.
@@ -206,157 +195,135 @@ __init__(self, *_, **kwargs) [[src](https://github.com/evennia/evennia/blob/mast
 
 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
 ```python
-wrapped(self, width, fillchar=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
+wrapped(self, width, fillchar=None)
 ```
 > 
 
-### ANSIString.clean
-
+### ANSIString.clean [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L711)]
 ```python
-clean(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L711)]
+clean(self)
 ```
 > Return a unicode object without the ANSI escapes.
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.join
-
+### ANSIString.join [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L869)]
 ```python
-join(self, iterable=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L869)]
+join(self, iterable=None)
 ```
 > Joins together strings in an iterable.
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
 ```python
-wrapped(self, width, fillchar=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
+wrapped(self, width, fillchar=None)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.partition
-
+### ANSIString.partition [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L723)]
 ```python
-partition(self, sep, reverse=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L723)]
+partition(self, sep, reverse=False)
 ```
 > Similar to split, but always creates a tuple with three items:
 > 1. The part before the separator
@@ -366,45 +333,39 @@ partition(self, sep, reverse=False) [[src](https://github.com/evennia/evennia/bl
 > We use the same techniques we used in split() to make sure each are
 > colored.
 
-### ANSIString.raw
-
+### ANSIString.raw [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L717)]
 ```python
-raw(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L717)]
+raw(self)
 ```
 > Return a unicode object with the ANSI escapes.
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L403)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
 ```python
-wrapped(self, width, fillchar=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
+wrapped(self, width, fillchar=None)
 ```
 > 
 
-### ANSIString.rsplit
-
+### ANSIString.rsplit [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L842)]
 ```python
-rsplit(self, by, maxsplit=-1) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L842)]
+rsplit(self, by, maxsplit=-1)
 ```
 > Stolen from PyPy's pure Python string implementation, tweaked for
 > ANSIString.
@@ -412,10 +373,9 @@ rsplit(self, by, maxsplit=-1) [[src](https://github.com/evennia/evennia/blob/mas
 > PyPy is distributed under the MIT licence.
 > http://opensource.org/licenses/MIT
 
-### ANSIString.split
-
+### ANSIString.split [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L794)]
 ```python
-split(self, by, maxsplit=-1) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L794)]
+split(self, by, maxsplit=-1)
 ```
 > Stolen from PyPy's pure Python string implementation, tweaked for
 > ANSIString.
@@ -423,31 +383,27 @@ split(self, by, maxsplit=-1) [[src](https://github.com/evennia/evennia/blob/mast
 > PyPy is distributed under the MIT licence.
 > http://opensource.org/licenses/MIT
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L394)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 
-### ANSIString.wrapped
-
+### ANSIString.wrapped [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
 ```python
-wrapped(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L427)]
+wrapped(self, *args, **kwargs)
 ```
 > 
 

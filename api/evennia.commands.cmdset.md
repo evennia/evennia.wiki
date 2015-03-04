@@ -122,10 +122,9 @@ _(classes found in this module are **bold**)_
 >   player can then not even ask staff for help if
 >   something goes wrong)
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 ```python
-__init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+__init__(self, cmdsetobj=None, key=None)
 ```
 > Creates a new CmdSet instance.
 > 
@@ -137,10 +136,9 @@ __init__(self, cmdsetobj=None, key=None) [[src](https://github.com/evennia/evenn
 
 
 
-### CmdSet.add
-
+### CmdSet.add [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)]
 ```python
-add(self, cmd=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)]
+add(self, cmd=None)
 ```
 > Add a command, a list of commands or a cmdset to this cmdset.
 > 
@@ -155,54 +153,48 @@ add(self, cmd=None) [[src](https://github.com/evennia/evennia/blob/master/evenni
 > are made, rather later added commands will simply replace
 > existing ones to make a unique set.
 
-### CmdSet.at_cmdset_creation
-
+### CmdSet.at_cmdset_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456)]
 ```python
-at_cmdset_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456)]
+at_cmdset_creation(self)
 ```
 > Hook method - this should be overloaded in the inheriting
 > class, and should take care of populating the cmdset
 > by use of self.add().
 
-### CmdSet.count
-
+### CmdSet.count [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)]
 ```python
-count(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)]
+count(self)
 ```
 > Return number of commands in set
 
-### CmdSet.get
-
+### CmdSet.get [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)]
 ```python
-get(self, cmd=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)]
+get(self, cmd=None)
 ```
 > Return the command in this cmdset that matches the
 > given command. cmd may be either a command instance or
 > a key string.
 
-### CmdSet.get_all_cmd_keys_and_aliases
-
+### CmdSet.get_all_cmd_keys_and_aliases [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441)]
 ```python
-get_all_cmd_keys_and_aliases(self, caller=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441)]
+get_all_cmd_keys_and_aliases(self, caller=None)
 ```
 > Returns a list of all command keys and aliases
 > available in this cmdset. If caller is given, the
 > commands is checked for access on the "call" type
 > before being returned.
 
-### CmdSet.get_system_cmds
-
+### CmdSet.get_system_cmds [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412)]
 ```python
-get_system_cmds(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412)]
+get_system_cmds(self)
 ```
 > Return system commands in the cmdset, defined as
 > commands starting with double underscore __.
 > These are excempt from merge operations.
 
-### CmdSet.make_unique
-
+### CmdSet.make_unique [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)]
 ```python
-make_unique(self, caller=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)]
+make_unique(self, caller=None)
 ```
 > This is an unsafe command meant to clean out a cmdset of
 > doublet commands after it has been created. It is useful
@@ -211,10 +203,9 @@ make_unique(self, caller=None) [[src](https://github.com/evennia/evennia/blob/ma
 > be weeded out with preference to commands defined on caller,
 > otherwise just by first-come-first-served.
 
-### CmdSet.remove
-
+### CmdSet.remove [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)]
 ```python
-remove(self, cmd=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)]
+remove(self, cmd=None)
 ```
 > Remove a command instance from the cmdset.
 > cmd can be either a cmd instance or a key string.

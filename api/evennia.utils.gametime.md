@@ -33,18 +33,16 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### gametime
-
+### gametime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L126)]
 ```python
-gametime(format=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L126)]
+gametime(format=False)
 ```
 > Get the total gametime of the server since first start (minus downtimes)
 
 
-### gametime_to_realtime
-
+### gametime_to_realtime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L134)]
 ```python
-gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L134)]
+gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False)
 ```
 > This method helps to figure out the real-world time it will take until an
 > in-game time has passed. E.g. if an event should take place a month later
@@ -56,18 +54,16 @@ gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, fo
 >   now after which 2 in-game days will have passed.
 
 
-### init_gametime
-
+### init_gametime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L173)]
 ```python
-init_gametime() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L173)]
+init_gametime()
 ```
 > This is called once, when the server starts for the very first time.
 
 
-### realtime_to_gametime
-
+### realtime_to_gametime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L153)]
 ```python
-realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L153)]
+realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, format=False)
 ```
 > This method calculates how much in-game time a real-world time
 > interval would correspond to. This is usually a lot less interesting
@@ -78,26 +74,23 @@ realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, fo
 >   corresponding to 2 real days.
 
 
-### runtime
-
+### runtime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L112)]
 ```python
-runtime(format=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L112)]
+runtime(format=False)
 ```
 > Get the total runtime of the server since first start (minus downtimes)
 
 
-### save
-
+### save [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L76)]
 ```python
-save() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L76)]
+save()
 ```
 > Force save of time. This is called by server when shutting down/reloading.
 
 
-### uptime
-
+### uptime [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L119)]
 ```python
-uptime(format=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L119)]
+uptime(format=False)
 ```
 > Get the current uptime of the server since last reload
 
@@ -110,10 +103,9 @@ uptime(format=False) [[src](https://github.com/evennia/evennia/blob/master/evenn
 > This script repeatedly saves server times so
 > it can be retrieved after server downtime.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
-__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+__init__(self, *args, **kwargs)
 ```
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -123,24 +115,21 @@ __init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/m
 
 
 
-### GameTime.at_repeat
-
+### GameTime.at_repeat [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)]
 ```python
-at_repeat(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L60)]
+at_repeat(self)
 ```
 > Called every minute to update the timers.
 
-### GameTime.at_script_creation
-
+### GameTime.at_script_creation [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)]
 ```python
-at_script_creation(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L48)]
+at_script_creation(self)
 ```
 > Setup the script
 
-### GameTime.at_start
-
+### GameTime.at_start [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)]
 ```python
-at_start(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)]
+at_start(self)
 ```
 > This is called once every server restart.
 > We reset the up time and load the relevant

@@ -78,10 +78,9 @@ _(classes found in this module are **bold**)_
 >   persistent - if script should survive a server reboot
 >   is_active - bool if script is currently running
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
-__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+__init__(self, *args, **kwargs)
 ```
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the

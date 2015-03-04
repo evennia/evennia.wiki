@@ -22,10 +22,9 @@ _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 #
 
 _FUNC = \
-"""{section} {header}
-
+"""{section} {header} [{path}]
 ```python
-{funcname}({args}{kwargs}{vargs}{vkwargs}) [{path}]
+{funcname}({args}{kwargs}{vargs}{vkwargs})
 ```
 {doc}
 

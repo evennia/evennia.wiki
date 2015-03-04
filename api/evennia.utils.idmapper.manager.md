@@ -35,10 +35,9 @@ _(classes found in this module are **bold**)_
 
 
 
-### SharedMemoryManager.get
-
+### SharedMemoryManager.get [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)]
 ```python
-get(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)]
+get(self, **kwargs)
 ```
 > 
 

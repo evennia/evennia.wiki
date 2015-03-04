@@ -41,10 +41,9 @@ _(classes found in this module are **bold**)_
 > used by Evennia to create the automatic help entry for
 > the command, so make sure to document consistently here.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -54,44 +53,39 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### MuxCommand.at_post_cmd
-
+### MuxCommand.at_post_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L39)]
 ```python
-at_post_cmd(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L39)]
+at_post_cmd(self)
 ```
 > This hook is called after the command has finished executing
 > (after self.func()).
 
-### MuxCommand.at_pre_cmd
-
+### MuxCommand.at_pre_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L33)]
 ```python
-at_pre_cmd(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L33)]
+at_pre_cmd(self)
 ```
 > This hook is called before self.parse() on all commands
 
-### MuxCommand.func
-
+### MuxCommand.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L131)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L131)]
+func(self)
 ```
 > This is the hook function that actually does all the work. It is called
 > by the cmdhandler right after self.parser() finishes, and so has access
 > to all the variables defined therein.
 
-### MuxCommand.has_perm
-
+### MuxCommand.has_perm [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
 ```python
-has_perm(self, srcobj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
+has_perm(self, srcobj=None)
 ```
 > This is called by the cmdhandler to determine
 > if srcobj is allowed to execute this command.
 > We just show it here for completeness - we
 > are satisfied using the default check in Command.
 
-### MuxCommand.parse
-
+### MuxCommand.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L46)]
 ```python
-parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L46)]
+parse(self)
 ```
 > This method is called by the cmdhandler once the command name
 > has been identified. It creates a new set of member variables
@@ -159,10 +153,9 @@ parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/comman
 > creating a new property "character" that is set only if a
 > character is actually attached to this Player and Session.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -172,44 +165,39 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### MuxPlayerCommand.at_post_cmd
-
+### MuxPlayerCommand.at_post_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L39)]
 ```python
-at_post_cmd(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L39)]
+at_post_cmd(self)
 ```
 > This hook is called after the command has finished executing
 > (after self.func()).
 
-### MuxPlayerCommand.at_pre_cmd
-
+### MuxPlayerCommand.at_pre_cmd [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L33)]
 ```python
-at_pre_cmd(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L33)]
+at_pre_cmd(self)
 ```
 > This hook is called before self.parse() on all commands
 
-### MuxPlayerCommand.func
-
+### MuxPlayerCommand.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L131)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L131)]
+func(self)
 ```
 > This is the hook function that actually does all the work. It is called
 > by the cmdhandler right after self.parser() finishes, and so has access
 > to all the variables defined therein.
 
-### MuxPlayerCommand.has_perm
-
+### MuxPlayerCommand.has_perm [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
 ```python
-has_perm(self, srcobj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
+has_perm(self, srcobj=None)
 ```
 > This is called by the cmdhandler to determine
 > if srcobj is allowed to execute this command.
 > We just show it here for completeness - we
 > are satisfied using the default check in Command.
 
-### MuxPlayerCommand.parse
-
+### MuxPlayerCommand.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L180)]
 ```python
-parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L180)]
+parse(self)
 ```
 > We run the parent parser as usual, then fix the result
 

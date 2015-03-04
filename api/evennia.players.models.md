@@ -76,10 +76,9 @@ _(classes found in this module are **bold**)_
 >   is_superuser - bool if this player is a superuser
 >   is_bot - bool if this player is a bot and not a real player
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
 ```python
-__init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+__init__(self, *args, **kwargs)
 ```
 > This is the main function of the typeclass system -
 > to dynamically re-apply a class based on the
@@ -89,24 +88,21 @@ __init__(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/m
 
 
 
-### PlayerDB.cmdset_storage_del
-
+### PlayerDB.cmdset_storage_del [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132)]
 ```python
-cmdset_storage_del(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132)]
+cmdset_storage_del(self)
 ```
 > Deleter. Allows for del self.name
 
-### PlayerDB.cmdset_storage_get
-
+### PlayerDB.cmdset_storage_get [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114)]
 ```python
-cmdset_storage_get(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114)]
+cmdset_storage_get(self)
 ```
 > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-### PlayerDB.cmdset_storage_set
-
+### PlayerDB.cmdset_storage_set [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123)]
 ```python
-cmdset_storage_set(self, value=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123)]
+cmdset_storage_set(self, value=None)
 ```
 > Setter. Allows for self.name = value. Stores as a comma-separated
 > string.

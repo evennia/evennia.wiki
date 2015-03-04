@@ -52,10 +52,9 @@ _(classes found in this module are **bold**)_
 > 
 > If you have spaces in your name, enclose it in quotes.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -65,10 +64,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdUnconnectedConnect.func
-
+### CmdUnconnectedConnect.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)]
+func(self)
 ```
 > Uses the Django admin api. Note that unlogged-in commands
 > have a unique position in that their func() receives
@@ -92,10 +90,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > 
 > If you have spaces in your name, enclose it in quotes.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -105,10 +102,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdUnconnectedCreate.func
-
+### CmdUnconnectedCreate.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L151)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L151)]
+func(self)
 ```
 > Do checks and create account
 
@@ -138,10 +134,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > If you don't submit an encoding, the current encoding will be displayed
 > instead.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -151,10 +146,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdUnconnectedEncoding.func
-
+### CmdUnconnectedEncoding.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
+func(self)
 ```
 > Sets the encoding.
 
@@ -172,10 +166,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > This is an unconnected version of the help command,
 > for simplicity. It shows a pane of info.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -185,10 +178,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdUnconnectedHelp.func
-
+### CmdUnconnectedHelp.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L295)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L295)]
+func(self)
 ```
 > Shows help
 
@@ -208,10 +200,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > This is called by the server and kicks everything in gear.
 > All it does is display the connect screen.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -221,10 +212,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdUnconnectedLook.func
-
+### CmdUnconnectedLook.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)]
+func(self)
 ```
 > Show the connect screen.
 
@@ -243,10 +233,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > here for unconnected players for the sake of simplicity. The logged in
 > version is a bit more complicated.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -256,10 +245,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdUnconnectedQuit.func
-
+### CmdUnconnectedQuit.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L250)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L250)]
+func(self)
 ```
 > Simply close the connection.
 

@@ -70,19 +70,17 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### all_from_module
-
+### all_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L823)]
 ```python
-all_from_module(module=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L823)]
+all_from_module(module=None)
 ```
 > Return all global-level variables from a module as a dict.
 > Ignores modules and variable names starting with an underscore.
 
 
-### calledby
-
+### calledby [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1216)]
 ```python
-calledby(callerdepth=1) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1216)]
+calledby(callerdepth=1)
 ```
 > Only to be used for debug purposes.
 > Insert this debug function in another function; it will print
@@ -90,20 +88,18 @@ calledby(callerdepth=1) [[src](https://github.com/evennia/evennia/blob/master/ev
 > caller of the caller etc.
 
 
-### check_evennia_dependencies
-
+### check_evennia_dependencies [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L669)]
 ```python
-check_evennia_dependencies() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L669)]
+check_evennia_dependencies()
 ```
 > Checks the versions of Evennia's dependencies.
 > 
 > Returns False if a show-stopping version mismatch is found.
 
 
-### class_from_module
-
+### class_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L923)]
 ```python
-class_from_module(path, defaultpaths=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L923)]
+class_from_module(path, defaultpaths=None)
 ```
 > Return a class from a module, given the module's path. This is
 > primarily used to convert db_typeclass_path:s to classes.
@@ -112,18 +108,16 @@ class_from_module(path, defaultpaths=None) [[src](https://github.com/evennia/eve
 > prepending those paths to the given path.
 
 
-### clean_object_caches
-
+### clean_object_caches [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L572)]
 ```python
-clean_object_caches(obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L572)]
+clean_object_caches(obj=None)
 ```
 > Clean all object caches on the given object
 
 
-### crop
-
+### crop [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L88)]
 ```python
-crop(text, width=78, suffix="[...]") [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L88)]
+crop(text, width=78, suffix="[...]")
 ```
 > Crop text to a certain width, adding suffix to show the line
 > continues. Cropping will be done so that the suffix will also fit
@@ -131,19 +125,17 @@ crop(text, width=78, suffix="[...]") [[src](https://github.com/evennia/evennia/b
 > and suffix, crop without the suffix.
 
 
-### datetime_format
-
+### datetime_format [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L269)]
 ```python
-datetime_format(dtobj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L269)]
+datetime_format(dtobj=None)
 ```
 > Takes a datetime object instance (e.g. from django's DateTimeField)
 > and returns a string describing how long ago that date was.
 
 
-### dbid_to_obj
-
+### dbid_to_obj [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L360)]
 ```python
-dbid_to_obj(inp, objclass, raise_errors=True) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L360)]
+dbid_to_obj(inp, objclass, raise_errors=True)
 ```
 > Convert a #dbid to a valid object of objclass. objclass
 > should be a valid object class to filter against (objclass.filter ...)
@@ -151,10 +143,9 @@ dbid_to_obj(inp, objclass, raise_errors=True) [[src](https://github.com/evennia/
 > objects.
 
 
-### dbref
-
+### dbref [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L339)]
 ```python
-dbref(dbref, reqhash=True) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L339)]
+dbref(dbref, reqhash=True)
 ```
 > Converts/checks if input is a valid dbref.  If reqhash is set,
 > only input strings on the form '#N', where N is an integer is
@@ -163,10 +154,9 @@ dbref(dbref, reqhash=True) [[src](https://github.com/evennia/evennia/blob/master
 > Output is the integer part.
 
 
-### dedent
-
+### dedent [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L106)]
 ```python
-dedent(text=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L106)]
+dedent(text=None)
 ```
 > Safely clean all whitespace at the left
 > of a paragraph. This is useful for preserving
@@ -175,10 +165,9 @@ dedent(text=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/
 > the display.
 
 
-### deepsize
-
+### deepsize [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1142)]
 ```python
-deepsize(obj, max_depth=4) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1142)]
+deepsize(obj, max_depth=4)
 ```
 > Get not only size of the given object, but also the
 > size of objects referenced by the object, down to
@@ -192,10 +181,9 @@ deepsize(obj, max_depth=4) [[src](https://github.com/evennia/evennia/blob/master
 > Returns size in Bytes
 
 
-### delay
-
+### delay [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L548)]
 ```python
-delay(delay=2, callback=None, retval=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L548)]
+delay(delay=2, callback=None, retval=None)
 ```
 > Delay the return of a value.
 > Inputs:
@@ -211,10 +199,9 @@ delay(delay=2, callback=None, retval=None) [[src](https://github.com/evennia/eve
 >   specified here.
 
 
-### wrap
-
+### wrap [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L57)]
 ```python
-wrap(text, width=78, indent=0) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L57)]
+wrap(text, width=78, indent=0)
 ```
 > Safely wrap text to a certain number of characters.
 > 
@@ -224,10 +211,9 @@ wrap(text, width=78, indent=0) [[src](https://github.com/evennia/evennia/blob/ma
 >   will not be indented)
 
 
-### format_table
-
+### format_table [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1076)]
 ```python
-format_table(table, extra_space=1) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1076)]
+format_table(table, extra_space=1)
 ```
 >   Note: evennia.utils.prettytable is more powerful than this, but this
 >   function can be useful when the number of columns and rows are
@@ -259,10 +245,9 @@ format_table(table, extra_space=1) [[src](https://github.com/evennia/evennia/blo
 >   
 
 
-### fuzzy_import_from_module
-
+### fuzzy_import_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L899)]
 ```python
-fuzzy_import_from_module(path, variable, default=None, defaultpaths=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L899)]
+fuzzy_import_from_module(path, variable, default=None, defaultpaths=None)
 ```
 > Import a variable based on a fuzzy path. First the literal
 > path will be tried, then all given defaultdirs will be
@@ -275,10 +260,9 @@ fuzzy_import_from_module(path, variable, default=None, defaultpaths=None) [[src]
 >   path does not work.
 
 
-### get_evennia_pids
-
+### get_evennia_pids [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1114)]
 ```python
-get_evennia_pids() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1114)]
+get_evennia_pids()
 ```
 > Get the currently valids PIDs (Process IDs) of the Portal and Server
 > by trying to access an PID file. This can be used to determine if we
@@ -289,26 +273,23 @@ get_evennia_pids() [[src](https://github.com/evennia/evennia/blob/master/evennia
 > is_subprocess = self_pid not in (server_pid, portal_pid)
 
 
-### get_evennia_version
-
+### get_evennia_version [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L307)]
 ```python
-get_evennia_version() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L307)]
+get_evennia_version()
 ```
 > 
 
 
-### has_parent
-
+### has_parent [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L735)]
 ```python
-has_parent(basepath, obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L735)]
+has_parent(basepath, obj=None)
 ```
 > Checks if basepath is somewhere in objs parent tree.
 
 
-### host_os_is
-
+### host_os_is [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L295)]
 ```python
-host_os_is(osname=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L295)]
+host_os_is(osname=None)
 ```
 > Check to see if the host OS matches the query.
 > Common osnames are
@@ -316,10 +297,9 @@ host_os_is(osname=None) [[src](https://github.com/evennia/evennia/blob/master/ev
 >   nt
 
 
-### inherits_from
-
+### inherits_from [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L492)]
 ```python
-inherits_from(obj, parent=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L492)]
+inherits_from(obj, parent=None)
 ```
 > Takes an object and tries to determine if it inherits at any distance
 > from parent. What differs this function from e.g. isinstance()
@@ -328,19 +308,17 @@ inherits_from(obj, parent=None) [[src](https://github.com/evennia/evennia/blob/m
 > from the evennia root directory).
 
 
-### init_new_player
-
+### init_new_player [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L972)]
 ```python
-init_new_player(player=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L972)]
+init_new_player(player=None)
 ```
 > Helper method to call all hooks, set flags etc on a newly created
 > player (and potentially their character, if it exists already)
 
 
-### is_iter
-
+### is_iter [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L36)]
 ```python
-is_iter(iterable=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L36)]
+is_iter(iterable=None)
 ```
 > Checks if an object behaves iterably. However,
 > strings are not accepted as iterable (although
@@ -348,10 +326,9 @@ is_iter(iterable=None) [[src](https://github.com/evennia/evennia/blob/master/eve
 > are usually not what we want to do with a string.
 
 
-### list_to_string
-
+### list_to_string [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L119)]
 ```python
-list_to_string(inlist, endsep="and", addquote=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L119)]
+list_to_string(inlist, endsep="and", addquote=False)
 ```
 > This pretty-formats a list as string output, adding
 > an optional alternative separator to the second to last entry.
@@ -366,18 +343,16 @@ list_to_string(inlist, endsep="and", addquote=False) [[src](https://github.com/e
 >   [1,2,3] -> '"1", "2" and "3"'
 
 
-### make_iter
-
+### make_iter [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L52)]
 ```python
-make_iter(obj=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L52)]
+make_iter(obj=None)
 ```
 > Makes sure that the object is always iterable.
 
 
-### mod_import
-
+### mod_import [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L746)]
 ```python
-mod_import(module=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L746)]
+mod_import(module=None)
 ```
 > A generic Python module loader.
 > 
@@ -393,10 +368,9 @@ mod_import(module=None) [[src](https://github.com/evennia/evennia/blob/master/ev
 >   returns None. The error is also logged.
 
 
-### class_from_module
-
+### class_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L923)]
 ```python
-class_from_module(path, defaultpaths=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L923)]
+class_from_module(path, defaultpaths=None)
 ```
 > Return a class from a module, given the module's path. This is
 > primarily used to convert db_typeclass_path:s to classes.
@@ -405,19 +379,17 @@ class_from_module(path, defaultpaths=None) [[src](https://github.com/evennia/eve
 > prepending those paths to the given path.
 
 
-### pad
-
+### pad [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L74)]
 ```python
-pad(text, width=78, align="c", fillchar=" ") [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L74)]
+pad(text, width=78, align="c", fillchar=" ")
 ```
 > Pads to a given width, align is one of c,l,r
 > and fillchar defaults to the empty string
 
 
-### pypath_to_realpath
-
+### pypath_to_realpath [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L312)]
 ```python
-pypath_to_realpath(python_path, file_ending=".py") [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L312)]
+pypath_to_realpath(python_path, file_ending=".py")
 ```
 > Converts a dotted Python path to an absolute path under the
 > Evennia library directory or under the current game directory.
@@ -432,18 +404,16 @@ pypath_to_realpath(python_path, file_ending=".py") [[src](https://github.com/eve
 >   existence before being returned, so this may be an empty list.
 
 
-### random_string_from_module
-
+### random_string_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L893)]
 ```python
-random_string_from_module(module=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L893)]
+random_string_from_module(module=None)
 ```
 > Returns a random global string from a module
 
 
-### run_async
-
+### run_async [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L604)]
 ```python
-run_async(to_execute=None, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L604)]
+run_async(to_execute=None, *args, **kwargs)
 ```
 > Runs a function or executes a code snippet asynchronously.
 > 
@@ -488,20 +458,18 @@ run_async(to_execute=None, *args, **kwargs) [[src](https://github.com/evennia/ev
 > tracebacks.
 
 
-### server_services
-
+### server_services [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L518)]
 ```python
-server_services() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L518)]
+server_services()
 ```
 > Lists all services active on the Server. Observe that
 > since services are launced in memory, this function will
 > only return any results if called from inside the game.
 
 
-### string_from_module
-
+### string_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L877)]
 ```python
-string_from_module(module, variable=None, default=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L877)]
+string_from_module(module, variable=None, default=None)
 ```
 > This is a wrapper for variable_from_module that requires return
 > value to be a string to pass. It's primarily used by login screen.
@@ -509,10 +477,9 @@ string_from_module(module, variable=None, default=None) [[src](https://github.co
 > module
 
 
-### string_partial_matching
-
+### string_partial_matching [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1028)]
 ```python
-string_partial_matching(alternatives, inp, ret_index=True) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1028)]
+string_partial_matching(alternatives, inp, ret_index=True)
 ```
 > Partially matches a string based on a list of alternatives. Matching
 > is made from the start of each subword in each alternative. Case is not
@@ -529,10 +496,9 @@ string_partial_matching(alternatives, inp, ret_index=True) [[src](https://github
 >   list of matching indices or strings, or an empty list
 
 
-### string_similarity
-
+### string_similarity [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L984)]
 ```python
-string_similarity(string1, string2=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L984)]
+string_similarity(string1, string2=None)
 ```
 > This implements a "cosine-similarity" algorithm as described for example in
 >   Proceedings of the 22nd International Conference on Computation
@@ -544,10 +510,9 @@ string_similarity(string1, string2=None) [[src](https://github.com/evennia/evenn
 > are. The strings can contain multiple words.
 
 
-### string_suggestions
-
+### string_suggestions [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1007)]
 ```python
-string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1007)]
+string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3)
 ```
 > Given a string and a vocabulary, return a match or a list of suggestsion
 > based on string similarity.
@@ -563,18 +528,16 @@ string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3) [[src](https://gith
 >   no matches)
 
 
-### strip_control_sequences
-
+### strip_control_sequences [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1207)]
 ```python
-strip_control_sequences(string=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1207)]
+strip_control_sequences(string=None)
 ```
 > remove non-print text sequences from string.
 
 
-### time_format
-
+### time_format [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L174)]
 ```python
-time_format(seconds, style=0) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L174)]
+time_format(seconds, style=0)
 ```
 > Function to return a 'prettified' version of a value in seconds.
 > 
@@ -584,10 +547,9 @@ time_format(seconds, style=0) [[src](https://github.com/evennia/evennia/blob/mas
 > Style 3: 1 day, 8 hours, 30 minutes, 10 seconds
 
 
-### to_str
-
+### to_str [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L420)]
 ```python
-to_str(obj, encoding="utf-8", force_string=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L420)]
+to_str(obj, encoding="utf-8", force_string=False)
 ```
 > This encodes a unicode string back to byte-representation,
 > for printing, writing to disk etc. Note that non-string
@@ -596,10 +558,9 @@ to_str(obj, encoding="utf-8", force_string=False) [[src](https://github.com/even
 > conversion of objects to strings.
 
 
-### to_unicode
-
+### to_unicode [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L385)]
 ```python
-to_unicode(obj, encoding="utf-8", force_string=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L385)]
+to_unicode(obj, encoding="utf-8", force_string=False)
 ```
 > This decodes a suitable object to the unicode format. Note that
 > one needs to encode it back to utf-8 before writing to disk or
@@ -608,10 +569,9 @@ to_unicode(obj, encoding="utf-8", force_string=False) [[src](https://github.com/
 > force_string to enforce conversion of objects to string. .
 
 
-### uses_database
-
+### uses_database [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L534)]
 ```python
-uses_database(name="sqlite3") [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L534)]
+uses_database(name="sqlite3")
 ```
 > Checks if the game is currently using a given database. This is a
 > shortcut to having to use the full backend name
@@ -619,10 +579,9 @@ uses_database(name="sqlite3") [[src](https://github.com/evennia/evennia/blob/mas
 > name - one of 'sqlite3', 'mysql', 'postgresql_psycopg2' or 'oracle'
 
 
-### validate_email_address
-
+### validate_email_address [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L452)]
 ```python
-validate_email_address(emailaddress=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L452)]
+validate_email_address(emailaddress=None)
 ```
 > Checks if an email address is syntactically correct.
 > 
@@ -630,10 +589,9 @@ validate_email_address(emailaddress=None) [[src](https://github.com/evennia/even
 > http://commandline.org.uk/python/email-syntax-check.)
 
 
-### variable_from_module
-
+### variable_from_module [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L835)]
 ```python
-variable_from_module(module, variable=None, default=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L835)]
+variable_from_module(module, variable=None, default=None)
 ```
 > Retrieve a variable or list of variables from a module. The variable(s)
 > must be defined globally in the module. If no variable is given (or a
@@ -654,10 +612,9 @@ variable_from_module(module, variable=None, default=None) [[src](https://github.
 >   'default' argument.
 
 
-### wildcard_to_regexp
-
+### wildcard_to_regexp [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L149)]
 ```python
-wildcard_to_regexp(instring=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L149)]
+wildcard_to_regexp(instring=None)
 ```
 > Converts a player-supplied string that may have wildcards in it to regular
 > expressions. This is useful for name matching.
@@ -665,10 +622,9 @@ wildcard_to_regexp(instring=None) [[src](https://github.com/evennia/evennia/blob
 > instring: (string) A string that may potentially contain wildcards (* or ?).
 
 
-### wrap
-
+### wrap [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L57)]
 ```python
-wrap(text, width=78, indent=0) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L57)]
+wrap(text, width=78, indent=0)
 ```
 > Safely wrap text to a certain number of characters.
 > 
@@ -697,10 +653,9 @@ wrap(text, width=78, indent=0) [[src](https://github.com/evennia/evennia/blob/ma
 > Once initialized, the AttributeHandler will be available
 > as a property "attributes" on the object.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188)]
 ```python
-__init__(self, func, name=None, doc=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188)]
+__init__(self, func, name=None, doc=None)
 ```
 > Store all properties for now
 

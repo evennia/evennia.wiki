@@ -31,44 +31,39 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### from_csv
-
+### from_csv [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1365)]
 ```python
-from_csv(fp, field_names=None, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1365)]
+from_csv(fp, field_names=None, **kwargs)
 ```
 > 
 
 
-### from_db_cursor
-
+### from_db_cursor [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1385)]
 ```python
-from_db_cursor(cursor=None, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1385)]
+from_db_cursor(cursor=None, **kwargs)
 ```
 > 
 
 
-### from_html
-
+### from_html [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1460)]
 ```python
-from_html(html_code=None, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1460)]
+from_html(html_code=None, **kwargs)
 ```
 > Generates a list of PrettyTables from a string of HTML code. Each <table> in
 > the HTML becomes one PrettyTable object.
 
 
-### from_html_one
-
+### from_html_one [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1470)]
 ```python
-from_html_one(html_code=None, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1470)]
+from_html_one(html_code=None, **kwargs)
 ```
 > Generates a PrettyTables from a string of HTML code which contains only a
 > single <table>
 
 
-### main
-
+### main [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1487)]
 ```python
-main() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1487)]
+main()
 ```
 > 
 
@@ -80,10 +75,9 @@ main() [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prett
 
 > 
 
-### wrapper
-
+### wrapper [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
 ```python
-wrapper(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
+wrapper(self, *args, **kwargs)
 ```
 > 
 
@@ -91,45 +85,39 @@ wrapper(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/ma
 
 
 
-### PrettyTable.wrapper
-
+### PrettyTable.wrapper [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
 ```python
-wrapper(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
+wrapper(self, *args, **kwargs)
 ```
 > 
 
-### PrettyTable.wrapper
-
+### PrettyTable.wrapper [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
 ```python
-wrapper(self, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
+wrapper(self, *args, **kwargs)
 ```
 > 
 
-### PrettyTable.clear
-
+### PrettyTable.clear [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L894)]
 ```python
-clear(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L894)]
+clear(self)
 ```
 > Delete all rows and field names from the table, maintaining nothing but styling options
 
-### PrettyTable.clear_rows
-
+### PrettyTable.clear_rows [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L888)]
 ```python
-clear_rows(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L888)]
+clear_rows(self)
 ```
 > Delete all rows from the table but keep the current field names
 
-### PrettyTable.copy
-
+### PrettyTable.copy [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L906)]
 ```python
-copy(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L906)]
+copy(self)
 ```
 > 
 
-### PrettyTable.del_row
-
+### PrettyTable.del_row [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L850)]
 ```python
-del_row(self, row_index=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L850)]
+del_row(self, row_index=None)
 ```
 > Delete a row to the table
 > 
@@ -137,10 +125,9 @@ del_row(self, row_index=None) [[src](https://github.com/evennia/evennia/blob/mas
 > 
 > row_index - The index of the row you want to delete.  Indexing starts at 0.
 
-### PrettyTable.get_html_string
-
+### PrettyTable.get_html_string [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1188)]
 ```python
-get_html_string(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1188)]
+get_html_string(self, **kwargs)
 ```
 > Return string representation of HTML formatted version of table in current state.
 > 
@@ -163,10 +150,9 @@ get_html_string(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/m
 > attributes - dictionary of name/value pairs to include as HTML attributes in the <table> tag
 > xhtml - print <br/> tags if True, <br> tags if false
 
-### PrettyTable.get_string
-
+### PrettyTable.get_string [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L976)]
 ```python
-get_string(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L976)]
+get_string(self, **kwargs)
 ```
 > Return string representation of table in current state.
 > 
@@ -192,10 +178,9 @@ get_string(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master
 > reversesort - True or False to sort in descending or ascending order
 > print empty - if True, stringify just the header for an empty table, if False return an empty string 
 
-### PrettyTable.set_style
-
+### PrettyTable.set_style [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L773)]
 ```python
-set_style(self, style=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L773)]
+set_style(self, style=None)
 ```
 > 
 
@@ -207,10 +192,9 @@ set_style(self, style=None) [[src](https://github.com/evennia/evennia/blob/maste
 
 > 
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
+__init__(self, **kwargs)
 ```
 > 
 
@@ -218,38 +202,33 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### TableHandler.generate_table
-
+### TableHandler.generate_table [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1433)]
 ```python
-generate_table(self, rows=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1433)]
+generate_table(self, rows=None)
 ```
 > Generates from a list of rows a PrettyTable object.
 
-### TableHandler.handle_data
-
+### TableHandler.handle_data [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1430)]
 ```python
-handle_data(self, data=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1430)]
+handle_data(self, data=None)
 ```
 > 
 
-### TableHandler.handle_endtag
-
+### TableHandler.handle_endtag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1412)]
 ```python
-handle_endtag(self, tag=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1412)]
+handle_endtag(self, tag=None)
 ```
 > 
 
-### TableHandler.handle_starttag
-
+### TableHandler.handle_starttag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1407)]
 ```python
-handle_starttag(self, tag, attrs=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1407)]
+handle_starttag(self, tag, attrs=None)
 ```
 > 
 
-### TableHandler.make_fields_unique
-
+### TableHandler.make_fields_unique [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1451)]
 ```python
-make_fields_unique(self, fields=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1451)]
+make_fields_unique(self, fields=None)
 ```
 > iterates over the row and make each field unique
 

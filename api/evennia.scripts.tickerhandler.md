@@ -86,10 +86,9 @@ _(classes found in this module are **bold**)_
 > hooks repeatedly. Overload _callback to change the
 > way it operates.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L102)]
 ```python
-__init__(self, interval=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L102)]
+__init__(self, interval=None)
 ```
 > Set up the ticker
 
@@ -97,33 +96,29 @@ __init__(self, interval=None) [[src](https://github.com/evennia/evennia/blob/mas
 
 
 
-### Ticker.add
-
+### Ticker.add [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L127)]
 ```python
-add(self, store_key, obj=None, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L127)]
+add(self, store_key, obj=None, *args, **kwargs)
 ```
 > Sign up a subscriber to this ticker. If kwargs contains
 > a keyword _start_delay, this will be used to delay the start
 > of the trigger instead of interval.
 
-### Ticker.remove
-
+### Ticker.remove [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L137)]
 ```python
-remove(self, store_key=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L137)]
+remove(self, store_key=None)
 ```
 > Unsubscribe object from this ticker
 
-### Ticker.stop
-
+### Ticker.stop [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L144)]
 ```python
-stop(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L144)]
+stop(self)
 ```
 > Kill the Task, regardless of subscriptions
 
-### Ticker.validate
-
+### Ticker.validate [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L111)]
 ```python
-validate(self, start_delay=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L111)]
+validate(self, start_delay=None)
 ```
 > Start/stop the task depending on how many
 > subscribers we have using it.
@@ -138,10 +133,9 @@ validate(self, start_delay=None) [[src](https://github.com/evennia/evennia/blob/
 > objects to various tick rates.  The pool maintains creation
 > instructions and and re-applies them at a server restart.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L204)]
 ```python
-__init__(self, save_name="ticker_storage") [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L204)]
+__init__(self, save_name="ticker_storage")
 ```
 > Initialize handler
 
@@ -149,10 +143,9 @@ __init__(self, save_name="ticker_storage") [[src](https://github.com/evennia/eve
 
 
 
-### TickerHandler.add
-
+### TickerHandler.add [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L271)]
 ```python
-add(self, obj, interval, idstring="", hook_key="at_tick", *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L271)]
+add(self, obj, interval, idstring="", hook_key="at_tick", *args, **kwargs)
 ```
 > Add object to tickerhandler
 > 
@@ -177,29 +170,26 @@ add(self, obj, interval, idstring="", hook_key="at_tick", *args, **kwargs) [[src
 > must all be supplied in order to unsubscribe from it
 > later.
 
-### TickerHandler.all
-
+### TickerHandler.all [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L352)]
 ```python
-all(self, interval=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L352)]
+all(self, interval=None)
 ```
 > Get the subsciptions for a given interval. If interval
 > is not given, return a dictionary with lists for every
 > interval in the tickerhandler.
 
-### TickerHandler.clear
-
+### TickerHandler.clear [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L338)]
 ```python
-clear(self, interval=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L338)]
+clear(self, interval=None)
 ```
 > Stop/remove all tickers from handler, or the ones
 > with a given interval. This is the only supported
 > way to kill tickers for non-db objects. If interval
 > is given, only stop tickers with this interval.
 
-### TickerHandler.remove
-
+### TickerHandler.remove [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L304)]
 ```python
-remove(self, obj, interval=None, idstring="") [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L304)]
+remove(self, obj, interval=None, idstring="")
 ```
 > Remove object from ticker or only remove it from tickers with
 > a given interval.
@@ -211,17 +201,15 @@ remove(self, obj, interval=None, idstring="") [[src](https://github.com/evennia/
 >   will be removed, regardless of their `interval` setting.
 >  - **idstring** (str, optional):  Identifier id of ticker to remove.
 
-### TickerHandler.restore
-
+### TickerHandler.restore [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L256)]
 ```python
-restore(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L256)]
+restore(self)
 ```
 > Restore ticker_storage from database and re-initialize the handler from storage. This is triggered by the server at restart.
 
-### TickerHandler.save
-
+### TickerHandler.save [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L234)]
 ```python
-save(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L234)]
+save(self)
 ```
 > Save ticker_storage as a serialized string into a temporary
 > ServerConf field. Whereas saving is done on the fly, if called by
@@ -237,10 +225,9 @@ save(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts
 > This maintains a pool of Twisted LoopingCall tasks
 > for calling subscribed objects at given times.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L159)]
 ```python
-__init__(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L159)]
+__init__(self)
 ```
 > Initialize the pool
 
@@ -248,24 +235,21 @@ __init__(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/scr
 
 
 
-### TickerPool.add
-
+### TickerPool.add [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L163)]
 ```python
-add(self, store_key, obj, interval=None, *args, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L163)]
+add(self, store_key, obj, interval=None, *args, **kwargs)
 ```
 > Add new ticker subscriber
 
-### TickerPool.remove
-
+### TickerPool.remove [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L176)]
 ```python
-remove(self, store_key, interval=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L176)]
+remove(self, store_key, interval=None)
 ```
 > Remove subscription from pool
 
-### TickerPool.stop
-
+### TickerPool.stop [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L183)]
 ```python
-stop(self, interval=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L183)]
+stop(self, interval=None)
 ```
 > Stop all scripts in pool. This is done at server reload since
 > restoring the pool will automatically re-populate the pool.

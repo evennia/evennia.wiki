@@ -46,65 +46,57 @@ _(classes found in this module are **bold**)_
 
 
 
-### HelpEntryManager.all_to_category
-
+### HelpEntryManager.all_to_category [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L73)]
 ```python
-all_to_category(self, default_category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L73)]
+all_to_category(self, default_category=None)
 ```
 > Shifts all help entries in database to default_category.
 > This action cannot be reverted. It is used primarily by
 > the engine when importing a default help database, making
 > sure this ends up in one easily separated category.
 
-### HelpEntryManager.find_apropos
-
+### HelpEntryManager.find_apropos [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L40)]
 ```python
-find_apropos(self, topicstr=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L40)]
+find_apropos(self, topicstr=None)
 ```
 > Do a very loose search, returning all help entries containing
 > the search criterion in their titles.
 
-### HelpEntryManager.find_topicmatch
-
+### HelpEntryManager.find_topicmatch [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L26)]
 ```python
-find_topicmatch(self, topicstr, exact=False) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L26)]
+find_topicmatch(self, topicstr, exact=False)
 ```
 > Searches for matching topics based on player's input.
 
-### HelpEntryManager.find_topics_with_category
-
+### HelpEntryManager.find_topics_with_category [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L54)]
 ```python
-find_topics_with_category(self, help_category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L54)]
+find_topics_with_category(self, help_category=None)
 ```
 > Search topics having a particular category
 
-### HelpEntryManager.find_topicsuggestions
-
+### HelpEntryManager.find_topicsuggestions [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L47)]
 ```python
-find_topicsuggestions(self, topicstr=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L47)]
+find_topicsuggestions(self, topicstr=None)
 ```
 > Do a fuzzy match, preferably within the category of the
 > current topic.
 
-### HelpEntryManager.get_all_categories
-
+### HelpEntryManager.get_all_categories [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L66)]
 ```python
-get_all_categories(self, pobject=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L66)]
+get_all_categories(self, pobject=None)
 ```
 > Return all defined category names with at least one
 > topic in them.
 
-### HelpEntryManager.get_all_topics
-
+### HelpEntryManager.get_all_topics [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L60)]
 ```python
-get_all_topics(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L60)]
+get_all_topics(self)
 ```
 > Return all topics.
 
-### HelpEntryManager.search_help
-
+### HelpEntryManager.search_help [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L87)]
 ```python
-search_help(self, ostring, help_category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L87)]
+search_help(self, ostring, help_category=None)
 ```
 > Retrieve a search entry object.
 > 

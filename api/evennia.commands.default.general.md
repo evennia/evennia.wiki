@@ -47,10 +47,9 @@ _(classes found in this module are **bold**)_
 > This command shows you the permission hierarchy and
 > which permission groups you are a member of.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -60,10 +59,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdAccess.func
-
+### CmdAccess.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L452)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L452)]
+func(self)
 ```
 > Load the permission groups
 
@@ -82,10 +80,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > will be visible to people when they
 > look at you.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -95,10 +92,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdDesc.func
-
+### CmdDesc.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L346)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L346)]
+func(self)
 ```
 > add the description
 
@@ -116,10 +112,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > Lets you drop an object from your inventory into the
 > location you are currently in.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -129,10 +124,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdDrop.func
-
+### CmdDrop.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L267)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L267)]
+func(self)
 ```
 > Implement command
 
@@ -150,10 +144,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > Picks up an object from your location and puts it in
 > your inventory.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -163,10 +156,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdGet.func
-
+### CmdGet.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L220)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L220)]
+func(self)
 ```
 > implements the command.
 
@@ -184,10 +176,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > Gives an items from your inventory to another character,
 > placing it in their inventory.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -197,10 +188,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdGive.func
-
+### CmdGive.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L306)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L306)]
+func(self)
 ```
 > Implement give
 
@@ -217,10 +207,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > 
 > Teleports you to your home location.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -230,10 +219,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdHome.func
-
+### CmdHome.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L29)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L29)]
+func(self)
 ```
 > Implement the command
 
@@ -251,10 +239,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > 
 > Shows your inventory.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -264,10 +251,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdInventory.func
-
+### CmdInventory.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L190)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L190)]
+func(self)
 ```
 > check inventory
 
@@ -286,10 +272,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > 
 > Observes your location or objects in your vicinity.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -299,10 +284,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdLook.func
-
+### CmdLook.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L57)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L57)]
+func(self)
 ```
 > Handle the looking.
 
@@ -341,10 +325,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > permanently add keywords to an object for everyone to use, you
 > need build privileges and to use the @alias command.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -354,10 +337,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdNick.func
-
+### CmdNick.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L121)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L121)]
+func(self)
 ```
 > Create the nickname
 
@@ -381,10 +363,9 @@ func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/command
 > Describe an action being taken. The pose text will
 > automatically begin with your name.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -394,17 +375,15 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdPose.func
-
+### CmdPose.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L427)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L427)]
+func(self)
 ```
 > Hook function
 
-### CmdPose.parse
-
+### CmdPose.parse [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L414)]
 ```python
-parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L414)]
+parse(self)
 ```
 > Custom parse the cases where the emote
 > starts with some special letter, such
@@ -425,10 +404,9 @@ parse(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/comman
 > 
 > Talk to those in your current location.
 
-### `__init__`
-
+### `__init__` [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 ```python
-__init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+__init__(self, **kwargs)
 ```
 > the lockhandler works the same as for objects.
 > optional kwargs will be set as properties on the Command at runtime,
@@ -438,10 +416,9 @@ __init__(self, **kwargs) [[src](https://github.com/evennia/evennia/blob/master/e
 
 
 
-### CmdSay.func
-
+### CmdSay.func [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L370)]
 ```python
-func(self) [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L370)]
+func(self)
 ```
 > Run the say command
 

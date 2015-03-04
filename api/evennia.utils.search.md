@@ -61,74 +61,65 @@ _(classes found in this module are **bold**)_
 
 -------------------
 
-### search_channel_attribute
-
+### search_channel_attribute [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L200)]
 ```python
-search_channel_attribute(key=None, category=None, value=None, strvalue=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L200)]
+search_channel_attribute(key=None, category=None, value=None, strvalue=None)
 ```
 > 
 
 
-### search_channel_tag
-
+### search_channel_tag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L222)]
 ```python
-search_channel_tag(key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L222)]
+search_channel_tag(key=None, category=None)
 ```
 > 
 
 
-### search_object_attribute
-
+### search_object_attribute [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L194)]
 ```python
-search_object_attribute(key=None, category=None, value=None, strvalue=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L194)]
+search_object_attribute(key=None, category=None, value=None, strvalue=None)
 ```
 > 
 
 
-### search_object_tag
-
+### search_object_tag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)]
 ```python
-search_object_tag(key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)]
+search_object_tag(key=None, category=None)
 ```
 > 
 
 
-### search_player_attribute
-
+### search_player_attribute [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L196)]
 ```python
-search_player_attribute(key=None, category=None, value=None, strvalue=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L196)]
+search_player_attribute(key=None, category=None, value=None, strvalue=None)
 ```
 > 
 
 
-### search_player_tag
-
+### search_player_tag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L218)]
 ```python
-search_player_tag(key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L218)]
+search_player_tag(key=None, category=None)
 ```
 > 
 
 
-### search_script_attribute
-
+### search_script_attribute [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L198)]
 ```python
-search_script_attribute(key=None, category=None, value=None, strvalue=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L198)]
+search_script_attribute(key=None, category=None, value=None, strvalue=None)
 ```
 > 
 
 
-### search_script_tag
-
+### search_script_tag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L220)]
 ```python
-search_script_tag(key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L220)]
+search_script_tag(key=None, category=None)
 ```
 > 
 
 
-### search_object_tag
-
+### search_object_tag [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)]
 ```python
-search_object_tag(key=None, category=None) [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L215)]
+search_object_tag(key=None, category=None)
 ```
 > 
 
