@@ -1,8 +1,6 @@
 
 [evennia/objects/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L0) | **[^up](evennia.objects)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
      - [lazy_property](evennia.utils.utils#lazy_property)
@@ -13,6 +11,8 @@
        - _**[ObjectDB](evennia.objects.models#objectdb)**_
    - Exception
      - ObjectDoesNotExist
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

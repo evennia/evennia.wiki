@@ -1,8 +1,6 @@
 
 [evennia/players/players.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L0) | **[^up](evennia.players)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
      - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
@@ -24,6 +22,8 @@
          - _**[DefaultGuest](evennia.players.players#defaultguest)**_
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

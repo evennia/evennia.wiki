@@ -1,8 +1,6 @@
 
 [evennia/objects/objects.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L0) | **[^up](evennia.objects)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
      - _**[SessidHandler](evennia.objects.objects#sessidhandler)**_
@@ -22,6 +20,8 @@
          - _**[DefaultRoom](evennia.objects.objects#defaultroom)**_
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

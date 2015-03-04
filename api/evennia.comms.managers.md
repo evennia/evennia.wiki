@@ -1,8 +1,6 @@
 
 [evennia/comms/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L0) | **[^up](evennia.comms)**
 
-(_**bold**_ classes are found in this module)
-
    - Manager
      - _**[MsgManager](evennia.comms.managers#msgmanager)**_
    - Node
@@ -15,6 +13,8 @@
          - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
    - Exception
      - _**[CommError](evennia.comms.managers#commerror)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

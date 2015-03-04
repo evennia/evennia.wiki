@@ -1,8 +1,6 @@
 
 [evennia/players/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L0) | **[^up](evennia.players)**
 
-(_**bold**_ classes are found in this module)
-
    - BaseUserManager
      - UserManager
        - _**[PlayerDBManager](evennia.players.manager#playerdbmanager)**_
@@ -13,6 +11,8 @@
          - _**[PlayerManager](evennia.players.manager#playermanager)**_
        - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
          - _**[PlayerManager](evennia.players.manager#playermanager)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

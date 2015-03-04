@@ -1,8 +1,6 @@
 
 [evennia/utils/ansi.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - dict (_builtin_)
      - OrderedDict
    - object (_builtin_)
@@ -11,6 +9,8 @@
      - _**[ANSIMeta](evennia.utils.ansi#ansimeta)**_
    - unicode (_builtin_)
      - _**[ANSIString](evennia.utils.ansi#ansistring)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,12 +1,12 @@
 
 [evennia/locks/lockhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L0) | **[^up](evennia.locks)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[LockHandler](evennia.locks.lockhandler#lockhandler)**_
    - Exception
      - _**[LockException](evennia.locks.lockhandler#lockexception)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

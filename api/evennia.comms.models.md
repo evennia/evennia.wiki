@@ -1,8 +1,6 @@
 
 [evennia/comms/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L0) | **[^up](evennia.comms)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[TempMsg](evennia.comms.models#tempmsg)**_
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
@@ -14,6 +12,8 @@
        - _**[Msg](evennia.comms.models#msg)**_
        - [TypedObject](evennia.typeclasses.models#typedobject)
          - _**[ChannelDB](evennia.comms.models#channeldb)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

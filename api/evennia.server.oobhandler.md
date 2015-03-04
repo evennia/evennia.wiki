@@ -1,8 +1,6 @@
 
 [evennia/server/oobhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L0) | **[^up](evennia.server)**
 
-(_**bold**_ classes are found in this module)
-
    - dict (_builtin_)
      - defaultdict
    - object (_builtin_)
@@ -12,6 +10,8 @@
      - _**[OOBFieldMonitor](evennia.server.oobhandler#oobfieldmonitor)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

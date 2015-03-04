@@ -1,8 +1,6 @@
 
 [evennia/players/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L0) | **[^up](evennia.players)**
 
-(_**bold**_ classes are found in this module)
-
    - AbstractBaseUser
      - AbstractUser
        - _**[PlayerDB](evennia.players.models#playerdb)**_
@@ -16,6 +14,8 @@
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [TypedObject](evennia.typeclasses.models#typedobject)
        - _**[PlayerDB](evennia.players.models#playerdb)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

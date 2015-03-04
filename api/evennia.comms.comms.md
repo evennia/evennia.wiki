@@ -1,8 +1,6 @@
 
 [evennia/comms/comms.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L0) | **[^up](evennia.comms)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [TempMsg](evennia.comms.models#tempmsg)
    - [ChannelDBManager](evennia.comms.managers#channeldbmanager)
@@ -16,6 +14,8 @@
      - [Msg](evennia.comms.models#msg)
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

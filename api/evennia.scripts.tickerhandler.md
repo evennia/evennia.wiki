@@ -1,8 +1,6 @@
 
 [evennia/scripts/tickerhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L0) | **[^up](evennia.scripts)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
      - _**[TickerHandler](evennia.scripts.tickerhandler#tickerhandler)**_
@@ -13,6 +11,8 @@
      - ObjectDoesNotExist
    - LoopingCall
      - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,8 +1,6 @@
 
 [evennia/utils/picklefield.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
    - str (_builtin_)
@@ -17,6 +15,8 @@
        - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
    - Exception
      - ValidationError
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

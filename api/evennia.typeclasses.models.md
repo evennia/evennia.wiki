@@ -1,8 +1,6 @@
 
 [evennia/typeclasses/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L0) | **[^up](evennia.typeclasses)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
@@ -21,6 +19,8 @@
        - _**[TypeclassBase](evennia.typeclasses.models#typeclassbase)**_
    - Exception
      - ObjectDoesNotExist
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,8 +1,6 @@
 
 [evennia/scripts/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L0) | **[^up](evennia.scripts)**
 
-(_**bold**_ classes are found in this module)
-
    - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
      - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -10,6 +8,8 @@
        - _**[ScriptDB](evennia.scripts.models#scriptdb)**_
    - Exception
      - ObjectDoesNotExist
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

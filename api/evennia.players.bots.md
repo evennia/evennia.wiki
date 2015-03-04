@@ -1,8 +1,6 @@
 
 [evennia/players/bots.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L0) | **[^up](evennia.players)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [CmdSet](evennia.commands.cmdset#cmdset)
        - _**[BotCmdSet](evennia.players.bots#botcmdset)**_
@@ -17,6 +15,8 @@
    - [ScriptBase](evennia.scripts.scripts#scriptbase)
      - [DefaultScript](evennia.scripts.scripts#defaultscript)
        - _**[BotStarter](evennia.players.bots#botstarter)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

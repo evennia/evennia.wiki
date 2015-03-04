@@ -1,8 +1,6 @@
 
 [evennia/commands/cmdsethandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L0) | **[^up](evennia.commands)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [CmdSet](evennia.commands.cmdset#cmdset)
        - _**[_EmptyCmdSet](evennia.commands.cmdsethandler#_emptycmdset)**_
@@ -10,6 +8,8 @@
      - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
    - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
      - [ServerConfig](evennia.server.models#serverconfig)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

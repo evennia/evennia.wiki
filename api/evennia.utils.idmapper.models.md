@@ -1,8 +1,6 @@
 
 [evennia/utils/idmapper/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L0) | **[^up](evennia.utils.idmapper)**
 
-(_**bold**_ classes are found in this module)
-
    - UserDict
      - WeakValueDictionary
    - object (_builtin_)
@@ -18,6 +16,8 @@
    - Exception
      - FieldError
      - ObjectDoesNotExist
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

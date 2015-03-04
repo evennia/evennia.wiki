@@ -1,10 +1,10 @@
 
 [evennia/utils/spawner.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ObjectDB](evennia.objects.models#objectdb)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,8 +1,6 @@
 
 [evennia/utils/evtable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - basestring (_builtin_)
      - unicode (_builtin_)
        - [ANSIString](evennia.utils.ansi#ansistring)
@@ -12,6 +10,8 @@
      - _**[EvTable](evennia.utils.evtable#evtable)**_
    - TextWrapper
      - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,14 +1,14 @@
 
 [evennia/commands/cmdset.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L0) | **[^up](evennia.commands)**
 
-(_**bold**_ classes are found in this module)
-
    - UserDict
      - WeakKeyDictionary
    - object (_builtin_)
      - _**[CmdSet](evennia.commands.cmdset#cmdset)**_
    - type (_builtin_)
      - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

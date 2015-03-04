@@ -1,8 +1,6 @@
 
 [evennia/scripts/scripts.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L0) | **[^up](evennia.scripts)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - LoopingCall
        - _**[ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)**_
@@ -23,6 +21,8 @@
    - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
      - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
    - Deferred
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

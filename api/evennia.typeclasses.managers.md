@@ -1,13 +1,13 @@
 
 [evennia/typeclasses/managers.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L0) | **[^up](evennia.typeclasses)**
 
-(_**bold**_ classes are found in this module)
-
    - Node
      - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
      - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
        - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,14 +1,14 @@
 
 [evennia/commands/cmdhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L0) | **[^up](evennia.commands)**
 
-(_**bold**_ classes are found in this module)
-
    - UserDict
      - WeakValueDictionary
    - Exception
      - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
      - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
      - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

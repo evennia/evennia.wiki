@@ -1,8 +1,6 @@
 
 [evennia/typeclasses/django_new_patch.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L0) | **[^up](evennia.typeclasses)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - Options
    - type (_builtin_)
@@ -15,6 +13,8 @@
      - ObjectDoesNotExist
    - PendingDeprecationWarning
      - RemovedInDjango19Warning
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

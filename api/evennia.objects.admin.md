@@ -1,8 +1,6 @@
 
 [evennia/objects/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L0) | **[^up](evennia.objects)**
 
-(_**bold**_ classes are found in this module)
-
    - ModelAdmin
      - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
    - TabularInline
@@ -15,6 +13,8 @@
        - _**[ObjectEditForm](evennia.objects.admin#objecteditform)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ObjectDB](evennia.objects.models#objectdb)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

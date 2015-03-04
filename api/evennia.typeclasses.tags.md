@@ -1,14 +1,14 @@
 
 [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0) | **[^up](evennia.typeclasses)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
        - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
        - _**[PermissionHandler](evennia.typeclasses.tags#permissionhandler)**_
    - Model
      - _**[Tag](evennia.typeclasses.tags#tag)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

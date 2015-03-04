@@ -1,8 +1,6 @@
 
 [evennia/utils/prettytable.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
      - imap
@@ -10,6 +8,8 @@
    - ParserBase
      - HTMLParser
        - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

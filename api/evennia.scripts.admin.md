@@ -1,8 +1,6 @@
 
 [evennia/scripts/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L0) | **[^up](evennia.scripts)**
 
-(_**bold**_ classes are found in this module)
-
    - ModelAdmin
      - _**[ScriptDBAdmin](evennia.scripts.admin#scriptdbadmin)**_
    - TabularInline
@@ -12,6 +10,8 @@
        - _**[ScriptTagInline](evennia.scripts.admin#scripttaginline)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ScriptDB](evennia.scripts.models#scriptdb)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

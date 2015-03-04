@@ -1,8 +1,6 @@
 
 [evennia/scripts/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L0) | **[^up](evennia.scripts)**
 
-(_**bold**_ classes are found in this module)
-
    - Node
      - Q
    - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
@@ -11,6 +9,8 @@
          - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
        - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
          - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

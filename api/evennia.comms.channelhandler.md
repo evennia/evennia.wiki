@@ -1,14 +1,14 @@
 
 [evennia/comms/channelhandler.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L0) | **[^up](evennia.comms)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
    - [Command](evennia.commands.command#command)
      - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ChannelDB](evennia.comms.models#channeldb)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

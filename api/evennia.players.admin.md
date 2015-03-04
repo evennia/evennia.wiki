@@ -1,8 +1,6 @@
 
 [evennia/players/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L0) | **[^up](evennia.players)**
 
-(_**bold**_ classes are found in this module)
-
    - ModelAdmin
      - UserAdmin
        - _**[PlayerDBAdmin](evennia.players.admin#playerdbadmin)**_
@@ -23,6 +21,8 @@
      - _**[PlayerForm](evennia.players.admin#playerform)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [PlayerDB](evennia.players.models#playerdb)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

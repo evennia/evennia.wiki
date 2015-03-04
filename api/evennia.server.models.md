@@ -1,13 +1,13 @@
 
 [evennia/server/models.py#L0](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L0) | **[^up](evennia.server)**
 
-(_**bold**_ classes are found in this module)
-
    - Manager
      - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
    - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
      - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
        - _**[ServerConfig](evennia.server.models#serverconfig)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

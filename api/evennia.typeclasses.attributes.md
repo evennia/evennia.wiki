@@ -1,8 +1,6 @@
 
 [evennia/typeclasses/attributes.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L0) | **[^up](evennia.typeclasses)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
@@ -14,6 +12,8 @@
        - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
    - NewBase
      - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

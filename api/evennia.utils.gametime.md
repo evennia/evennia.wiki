@@ -1,11 +1,11 @@
 
 [evennia/utils/gametime.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - [ScriptBase](evennia.scripts.scripts#scriptbase)
      - [DefaultScript](evennia.scripts.scripts#defaultscript)
        - _**[GameTime](evennia.utils.gametime#gametime)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

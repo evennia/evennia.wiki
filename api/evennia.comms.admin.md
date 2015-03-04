@@ -1,8 +1,6 @@
 
 [evennia/comms/admin.py#L0](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L0) | **[^up](evennia.comms)**
 
-(_**bold**_ classes are found in this module)
-
    - ModelAdmin
      - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_
      - _**[MsgAdmin](evennia.comms.admin#msgadmin)**_
@@ -13,6 +11,8 @@
        - _**[ChannelTagInline](evennia.comms.admin#channeltaginline)**_
    - [TypedObject](evennia.typeclasses.models#typedobject)
      - [ChannelDB](evennia.comms.models#channeldb)
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

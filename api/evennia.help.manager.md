@@ -1,10 +1,10 @@
 
 [evennia/help/manager.py#L0](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L0) | **[^up](evennia.help)**
 
-(_**bold**_ classes are found in this module)
-
    - Manager
      - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

@@ -1,14 +1,14 @@
 
 [evennia/commands/command.py#L0](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L0) | **[^up](evennia.commands)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[Command](evennia.commands.command#command)**_
      - [LockHandler](evennia.locks.lockhandler#lockhandler)
      - [lazy_property](evennia.utils.utils#lazy_property)
    - type (_builtin_)
      - _**[CommandMeta](evennia.commands.command#commandmeta)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

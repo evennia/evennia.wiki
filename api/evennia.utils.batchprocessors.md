@@ -1,11 +1,11 @@
 
 [evennia/utils/batchprocessors.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L0) | **[^up](evennia.utils)**
 
-(_**bold**_ classes are found in this module)
-
    - object (_builtin_)
      - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
      - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
+
+_(**bold** classes are found in this module)_
 
 -------------------
 

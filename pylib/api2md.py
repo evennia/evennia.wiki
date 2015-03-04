@@ -1,19 +1,9 @@
 """
 Parse a module and output correct Markdown autodocs for github wiki
 
-The section management used for markdown as as follows:
+To use, import this module from an evennia-aware shell and
+run the api2md() function.
 
-----------
-
-Doc string
-
-## Global classes or functions
-
-### Methods on classes
-
-#### Args,Kwargs,Notes etc in docstring
-
-----------
 """
 
 import os
@@ -65,6 +55,8 @@ _MODULE = \
 {path} | {up}
 
 {tree}
+
+_(**bold** classes are found in this module)_
 
 -------------------
 
@@ -389,8 +381,7 @@ def module2md(module, depth=1):
     path = getsourcepath(module)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
     doc = doc2md(module)
-    tree = "(_**bold**_ classes are found in this module)\n\n"
-    tree += clstree(module)
+    tree = clstree(module)
     classes = []
     for name, obj in getmembers(module, inspect.isclass):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
