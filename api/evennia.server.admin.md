@@ -12,7 +12,7 @@
 
 -------------------
 
-> **
+*>*
 
 
 -------------------
@@ -20,7 +20,7 @@
 
 ([evennia/server/admin.py#L10](https://github.com/evennia/evennia/blob/master/evennia/server/admin.py#L10))
 
-> Custom admin for server configs
+>Custom admin for server configs
 
 
 

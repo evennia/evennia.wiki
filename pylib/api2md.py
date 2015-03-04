@@ -41,7 +41,7 @@ _FUNC = \
 
 ({path})
 
-> {doc}
+{doc}
 """
 
 _CLASS = \
@@ -51,7 +51,7 @@ _CLASS = \
 
 ({path})
 
-> {doc}
+{doc}
 
 {init}
 
@@ -71,7 +71,7 @@ _MODULE = \
 
 -------------------
 
-> {doc}
+{doc}
 
 {classes}
 
@@ -81,7 +81,7 @@ _PACKAGE = \
 """
 ({path})
 
-> {doc}
+{doc}
 
 -------------------
 
@@ -237,7 +237,7 @@ def doc2md(func, depth=4):
             # free text
             out.append(line)
 
-    return "\n".join(out)
+    return ">" + "> \n".join(out)
 
 
 def func2md(func, clsname="", depth=3):

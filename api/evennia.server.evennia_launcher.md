@@ -16,12 +16,12 @@
 
 -------------------
 
-> *EVENNIA SERVER LAUNCHER SCRIPT
-
-This is the start point for running Evennia.
-
-Sets the appropriate environmental variables and launches the server
-and portal through the evennia_runner. Run without arguments to get a
+*>EVENNIA SERVER LAUNCHER SCRIPT> 
+> 
+This is the start point for running Evennia.> 
+> 
+Sets the appropriate environmental variables and launches the server> 
+and portal through the evennia_runner. Run without arguments to get a> 
 menu. Run the script with the -h flag to see usage information.*
 
 
