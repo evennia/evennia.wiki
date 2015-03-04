@@ -13,12 +13,12 @@
 
 -------------------
 
->Server Configuration flags> 
-> 
-This holds persistent server configuration flags.> 
-> 
-Config values should usually be set through the> 
-manager's conf() method.
+Server Configuration flags
+>
+>This holds persistent server configuration flags.
+>
+>Config values should usually be set through the
+>manager's conf() method.
 
 
 -------------------
@@ -26,11 +26,11 @@ manager's conf() method.
 
 ([evennia/server/models.py#L28](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28))
 
->On-the fly storage of global settings.> 
-> 
-Properties defined on ServerConfig:> 
-  key - main identifier> 
-  value - value stored in key. This is a pickled storage.
+On-the fly storage of global settings.
+>
+>Properties defined on ServerConfig:
+>  key - main identifier
+>  value - value stored in key. This is a pickled storage.
 
 
 
@@ -45,7 +45,7 @@ store(self, key, value=None)
 
 ([evennia/server/models.py#L113](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113))
 
->Wrap the storage (handles pickling)
+Wrap the storage (handles pickling)
 
 
 

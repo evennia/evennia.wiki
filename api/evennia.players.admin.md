@@ -28,7 +28,7 @@
 
 -------------------
 
->
+
 
 
 -------------------
@@ -36,7 +36,7 @@
 
 ([evennia/players/admin.py#L158](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L158))
 
->
+
 
 
 
@@ -50,7 +50,7 @@
 
 ([evennia/players/admin.py#L162](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L162))
 
->This is the main creation screen for Users/players
+This is the main creation screen for Users/players
 
 
 
@@ -65,7 +65,7 @@ save_model(self, request, obj, form, change=None)
 
 ([evennia/players/admin.py#L203](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L203))
 
->
+
 
 
 
@@ -74,7 +74,7 @@ save_model(self, request, obj, form, change=None)
 
 ([evennia/players/admin.py#L17](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L17))
 
->
+
 
 
 
@@ -89,7 +89,7 @@ clean_username(self)
 
 ([evennia/players/admin.py#L35](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L35))
 
->
+
 
 
 
@@ -98,7 +98,7 @@ clean_username(self)
 
 ([evennia/players/admin.py#L45](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L45))
 
->
+
 
 
 
@@ -113,7 +113,7 @@ clean_username(self)
 
 ([evennia/players/admin.py#L63](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L63))
 
->
+
 
 
 
@@ -122,7 +122,7 @@ clean_username(self)
 
 ([evennia/players/admin.py#L71](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L71))
 
->Defines how to display Players
+Defines how to display Players
 
 
 
@@ -136,7 +136,7 @@ clean_username(self)
 
 ([evennia/players/admin.py#L132](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L132))
 
->Inline creation of Player
+Inline creation of Player
 
 
 
@@ -150,7 +150,7 @@ clean_username(self)
 
 ([evennia/players/admin.py#L154](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L154))
 
->
+
 
 
 

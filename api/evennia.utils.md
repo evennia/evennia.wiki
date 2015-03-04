@@ -1,9 +1,9 @@
 
 ([evennia/utils/__init__.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/__init__.py#L0))
 
->This sub-package holds the miscelaneous utilities used by other> 
-modules in Evennia. It also holds the idmapper in-memory caching> 
-functionality.
+This sub-package holds the miscelaneous utilities used by other
+>modules in Evennia. It also holds the idmapper in-memory caching
+>functionality.
 
 -------------------
 

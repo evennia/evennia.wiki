@@ -237,7 +237,7 @@ def doc2md(func, depth=4):
             # free text
             out.append(line)
 
-    return ">" + "> \n".join(out)
+    return "\n>".join(out)
 
 
 def func2md(func, clsname="", depth=3):
