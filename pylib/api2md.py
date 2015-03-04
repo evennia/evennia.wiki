@@ -440,6 +440,9 @@ def package2md(package, dirname, depth=1):
     """
     Make a package page and link it to sub pages representing the
     modules in the package. Will create md pages for each submodule.
+
+    Will only retrieve modules ONE level down (nested submodules
+    need to be assigned as separate packages)
     """
     pname = package.__name__
     path = getsourcepath(package)
@@ -452,28 +455,13 @@ def package2md(package, dirname, depth=1):
                              tree=tree)
     # write package index page
     tomdfile(string, mdfilename(pname), dirname)
-
     # write subpackage files
-    def _recursive(inmodule, track, wtrack):
-        inname = inmodule.__name__
-        submods = inspect.getmembers(inmodule, inspect.ismodule)
-        submods = [(mname, mod) for mname, mod in submods
-                    if "evennia" in mod.__name__ and
-                      mod.__name__.startswith(pname) and
-                        not mname in track]
-        for mname, mod in submods:
-            track.append(mname)
-            _recursive(mod, track, wtrack)
-
-        filename = mdfilename(inmodule)
-        if (not "evennia" in inname or not
-                inname.startswith(pname) or filename in wtrack
-                or inname == pname):
-            return
-        wtrack.append(filename)
-        tomdfile(module2md(inmodule), filename, dirname)
-    _recursive(package, [], [])
-
+    for mname, module in inspect.getmembers(package, inspect.ismodule):
+        mpath = module.__name__
+        filename = mdfilename(module)
+        if not "evennia" in mpath or not mpath.startswith(pname):
+            continue
+        tomdfile(module2md(module), filename, dirname)
 
 def api2md():
     """
