@@ -287,6 +287,6 @@ from being a little solo-adventure in its own right, the tutorial
 world is a good source for learning Evennia building (and coding). 
 
 Read [the batch
-file](https://github.com/evennia/evennia/blob/master/contrib/tutorial_world/build.ev)
+file](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/build.ev)
 to see exactly how it's built, step by step. See also more info about
 the tutorial world [here](Tutorial World Introduction).
