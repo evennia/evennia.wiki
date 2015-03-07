@@ -77,7 +77,7 @@ There are 90 entries in the wiki.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
 - [Texttags](TextTags) - Describes the markup for adding colours and other tags to text.
 - [Ticker scripts](Ticker-Scripts) - How to set up tickers that trigger objects at regular intervals.
-- [Tickerhandler](TickerHandler) - Used to repeatedly 'tick' a method on an Object
+- [Tickerhandler](TickerHandler) - Used to repeatedly 'tick' a method on an Object.
 - [Turn based combat system](Turn based Combat System) - Describes how to build a combat system from scratch
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
