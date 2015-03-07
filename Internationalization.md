@@ -9,7 +9,7 @@ find which languages are currently supported.
 
 ## Changing server language
 
-Change language by adding the following to your `game/settings.py`
+Change language by adding the following to your `mygame/server/conf/settings.py`
 file:
 
 ```python
@@ -19,9 +19,9 @@ file:
 
 Here `'en'` should be changed to the abbreviation for one of the
 supported languages found in `locale/`. Restart the server to activate
-i18n. 
+i18n. The two-character international language codes are found [here](http://www.science.co.il/Language/Codes.asp).
 
-*Note: If you get errors concerning `gettext` or `xgettext` on Windows, see the [Django documentation](https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows) | A self-installing and up-to-date version of gettext for Windows (32/64-bit) is available on GitHub: [https://github.com/mlocati/gettext-iconv-windows](https://github.com/mlocati/gettext-iconv-windows)*
+> Windows Note: If you get errors concerning `gettext` or `xgettext` on Windows, see the [Django documentation](https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows). A self-installing and up-to-date version of gettext for Windows (32/64-bit) is available on [Github](https://github.com/mlocati/gettext-iconv-windows).
 
 ## Translating Evennia
 
@@ -50,7 +50,7 @@ in the right place. From here you run:
 
      django-admin makemessages -l <language-code>
 
-where `<language-code>` is the two-letter locale code for the language you want, like 'sv' for Swedish or 'es' for Spanish. After a moment it will tell you the language has been processed. If you started a new 
+where `<language-code>` is the [two-letter locale code](http://www.science.co.il/Language/Codes.asp) for the language you want, like 'sv' for Swedish or 'es' for Spanish. After a moment it will tell you the language has been processed. If you started a new 
 language a new folder for that language will have emerged in the `locale/` folder. Otherwise the system
 will just have updated the existing translation with eventual new strings found in the server. Running
 this command will not overwrite any existing strings so you can run it as much as you want. 
