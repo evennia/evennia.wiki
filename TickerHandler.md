@@ -70,8 +70,8 @@ Tickers are identified and stored as a combination of the `obj`, their
 interval and their `idstring` (the latter being an empty string
 when not given explicitly). Note that the `hook_key` is not part of this
 identification, so if you add two tickers with the same interval and
-want to have them call different hooks, you must use `idstring` to
-separate them, or the second you add will overwrite the first. 
+want them to call different hooks, you must use `idstring` to
+separate them, otherwise the second ticker you add will overwrite the first one. 
 
 The hook method, which you have to manually pre-define on your
 [Typeclass](Typeclasses), has the form `hook_key(*args, **kwargs)`
