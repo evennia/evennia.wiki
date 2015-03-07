@@ -107,9 +107,9 @@ every object in the database*. Every second. Just to maintain status
 quo ...
 
 Rather than checking over and over on the off-chance that something
-changed, consider a more proactive approach. Can you maybe implement
-your rarely changing system to *itself* report its change whenever it
-happens? It's almost always much cheaper/efficient if you can do
+changed, consider a more proactive approach. Could you implement
+your rarely changing system to report *itself* its changes whenever they occur? 
+It's almost always much cheaper/efficient if you can do
 things "on demand". Evennia itself uses hook methods for this very
 reason. The only real "ticker"-like thing in the default set is the
 one that saves the uptime (which of course always changes every call).
