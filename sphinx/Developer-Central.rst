@@ -21,6 +21,7 @@ General Evennia development information
 -  `Setting up a Git environment for coding`_
 -  `Planning your own Evennia game`_
 -  `First steps coding Evennia`_
+-  `Translating Evennia`_
 -  `Evennia Quirks`_ to keep in mind.
 
 Evennia API
@@ -43,8 +44,11 @@ Evennia API
 -  `Command Auto-help`_
 -  `Typeclasses`_
 -  `Attributes`_
--  `Tags`_
 -  `Nicks`_
+-  `Tags`_
+
+   -  `Aliases and Permissions`_
+
 -  `Objects`_
 -  `Characters`_
 -  `Rooms`_
@@ -82,6 +86,7 @@ Group: https://groups.google.com/forum/#!forum/evennia
 .. _Setting up a Git environment for coding: Version-Control.html
 .. _Planning your own Evennia game: Game-Planning.html
 .. _First steps coding Evennia: First-Steps-Coding.html
+.. _Translating Evennia: Internationalization#translating-evennia
 .. _Evennia Quirks: Quirks.html
 .. _Directory Overview: Directory-Overview.html
 .. _evennia - the flat API: Evennia-API.html
@@ -100,8 +105,9 @@ Group: https://groups.google.com/forum/#!forum/evennia
 .. _Command Auto-help: Help-System#Command-Auto-help-system
 .. _Typeclasses: Typeclasses.html
 .. _Attributes: Attributes.html
-.. _Tags: Tags.html
 .. _Nicks: Nicks.html
+.. _Tags: Tags.html
+.. _Aliases and Permissions: Tags#using-aliases-and-permissions
 .. _Objects: Objects.html
 .. _Characters: Objects#Characters
 .. _Rooms: Objects#Rooms

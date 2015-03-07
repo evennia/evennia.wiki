@@ -17,7 +17,7 @@ Customizing the server
 ~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Changing the Settings`_
--  `Change Evennia’s language`_
+-  `Change Evennia’s language`_ (internationalization)
 -  `Apache webserver configuration`_ (optional)
 -  `Changing text encodings used by the server`_
 -  `The Connection Screen`_

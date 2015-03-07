@@ -11,8 +11,13 @@ dungeon”, but not those “outside”. Another would be to quickly find
 | *Tags* are database entities intended just for the task of marking
 | (“tagging”) objects in order to organize them.
 
-Properties of Tags
-------------------
+| In Evennia, Tags are also used to implement ``Aliases`` (alternative
+names
+| for objects) and ``Permissions`` (simple strings for `Locks`_ to
+| check for.
+
+Properties of Tags (and Aliases and Permissions)
+------------------------------------------------
 
 | Tags are *unique*. This means that there is only ever one Tag object
 | with a given key and category. When Tags are assigned to game
@@ -95,16 +100,27 @@ or
 | for searching for the other entities, like ``search_tag_channel`` or
 | ``search_tag_player``.
 
-Other Tag handlers
-------------------
+Using Aliases and Permissions
+-----------------------------
 
-| The Tag is a very useful thing and as such they are used under the
-| hood to implement *Aliases* and *Permissions*. These are accessed via
-| their own versons of taghandlers, named logically ``aliases`` and
-| ``permissions``. The only difference between them and what the handler
+| Aliases are implemented using Tag handlers that simply save Tags with
+a
+| different ``tagtype``. These, handlers are named logically ``aliases``
+| and ``permissions`` on all Objects. They are used in the same way as
+Tags above:
+
+.. code:: python
+
+        boy.aliases.add("rascal")
+        boy.permissions.add("Builders")
+        boy.permissions.remove("Builders)
+
+        all_aliases = boy.aliases.all()
+
+| and so on. The only difference between them and what the handler
 | ``tags`` does is that they use the ``tagattr`` database field to
 separate
-| these from other Tags.
+| themselves from each other and from the base Tags.
 
 Using Tag categories
 --------------------
@@ -119,6 +135,7 @@ Using Tag categories
 | that uses tags and you want to make sure to *only* find those tags
 | when searching. An example of this is found in the `Zones tutorial`_.
 
+.. _Locks: Locks.html
 .. _Attribute: Attributes.html
 .. _Objects: Objects.html
 .. _Players: Players.html

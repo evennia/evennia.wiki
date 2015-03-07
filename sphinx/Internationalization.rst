@@ -1,31 +1,19 @@
 Internationalization
 ====================
 
-*Warning: This is currently not updated to work with current Evennia.*
-
 | *Internationalization* (often abbreviated *i18n* since there are 18
 | characters between the first “i” and the last “n” in that word) allows
 | Evennia’s core server to return texts in other languages than English
 -
-| without anyone having to go in and add it manually. Take a look at
+| without anyone having to edit the source code. Take a look at
 | the ``locale`` directory of the Evennia installation, there you will
 | find which languages are currently supported.
-
-| Note, what is translated in this way are hard-coded strings from the
-| server, things like “Connection closed” or “Server restarted” - things
-| that Players will see and which game devs are not supposed to change
-| on their own. So stuff seen in the log file or on stdout will not be
-| translated. It also means that the default command set is *not*
-| translated. The reason for this is that commands are *intended* to be
-| modified by users. Adding *i18n* code to commands tend to add
-| complexity to code that will be changed anyway. One of the goals of
-| Evennia is to keep the user-changeable code as clean and easy-to-read
-| as possible.
 
 Changing server language
 ------------------------
 
-| Change language by adding the following to your ``game/settings.py``
+| Change language by adding the following to your
+``mygame/server/conf/settings.py``
 | file:
 
 .. code:: python
@@ -36,35 +24,77 @@ Changing server language
 | Here ``'en'`` should be changed to the abbreviation for one of the
 | supported languages found in ``locale/``. Restart the server to
 activate
-| i18n.
+| i18n. The two-character international language codes are found
+`here`_.
 
-*Note: If you get errors concerning ``gettext`` or ``xgettext`` on
-Windows, see the `Django documentation`_ \| A self-installing and
-up-to-date version of gettext for Windows (32/64-bit) is available on
-GitHub: `https://github.com/mlocati/gettext-iconv-windows`_*
+    Windows Note: If you get errors concerning ``gettext`` or
+    ``xgettext`` on Windows, see the `Django documentation`_. A
+    self-installing and up-to-date version of gettext for Windows
+    (32/64-bit) is available on `Github`_.
 
 Translating Evennia
 -------------------
+
+    | **Important Note:** Evennia offers translations of hard-coded
+    strings in the
+    | server, things like “Connection closed” or “Server restarted”,
+    strings
+    | that end users will see and which game devs are not supposed to
+    change
+    | on their own. This means that text you see in the log file or on
+    the
+    | command line are not translated. More importantly it means that
+    text in
+    | default Commands as well as in default Typeclasses are not and
+    will not
+    | be translated this way. If you want to make your commands in a
+    different
+    | language you overload the Command classes and Typeclass parents
+    with your
+    | own versions and output strings - this is their whole purpose
+    after all.
+    | From Evennia’s perspective, adding *i18n* code to commands tend to
+    add complexity
+    | to code that will be changed anyway. One of the goals of Evennia
+    is to keep
+    | the user-changeable code as clean and easy-to-read as possible.
 
 | If you cannot find your language in ``evennia/locale/`` it’s because
 noone has
 | translated it yet. Alternatively you might have the language but find
 | the translation bad … You are welcome to help improve the situation!
 
-To start a new translation, place yourself in Evennia’s root directory
-and run
+| To start a new translation you need to first have cloned the Evennia
+repositry with
+| GIT and activated a python virtualenv as described on the `Getting
+Started`_
+| page. You now need to ``cd`` to the ``evennia/`` directory. This is
+*not* your created game
+| folder but the main Evennia library folder. If you see a folder
+``locale/`` then you are
+| in the right place. From here you run:
 
 ::
 
      django-admin makemessages -l <language-code>
 
-where ``<language-code>`` is the two-letter locale code for the language
-you want, like ‘sv’ for Swedish or ‘es’ for Spanish.
+| where ``<language-code>`` is the `two-letter locale code`_ for the
+language you want, like ‘sv’ for Swedish or ‘es’ for Spanish. After a
+moment it will tell you the language has been processed. If you started
+a new
+| language a new folder for that language will have emerged in the
+``locale/`` folder. Otherwise the system
+| will just have updated the existing translation with eventual new
+strings found in the server. Running
+| this command will not overwrite any existing strings so you can run it
+as much as you want.
 
-Next head to ``locale/<language-code>/LC_MESSAGES`` and edit the
-``**.po`` file you find there. There is no need to edit this file using
-a normal text editor – best is to use a po-file editor from the web
-(search the web for “po editor” for many free alternatives).
+| Next head to ``locale/<language-code>/LC_MESSAGES`` and edit the
+``**.po`` file you find there.
+| You can edit this with a normal text editor but it is easiest if you
+use a special po-file
+| editor from the web (search the web for “po editor” for many free
+alternatives).
 
 The concept of translating is simple, it’s just a matter of taking the
 english strings you find in the ``**.po`` file and add your language’s
@@ -72,10 +102,12 @@ translation best you can. The ``**.po`` format (and many supporting
 editors) allow you to mark translations as “fuzzy”. This tells the
 system (and future translators) that you are unsure about the
 translation, or that you couldn’t find a translation that exactly
-matched the intention of the original text.
+matched the intention of the original text. Other translators will see
+this and might be able to improve it later.
 
-Finally, you need to compile your translation into a more efficient
-form.
+| Finally, you need to compile your translation into a more efficient
+form. Do so from the ``evennia`` folder
+| again:
 
 ::
 
@@ -89,5 +121,8 @@ When you are done, send the ``**.po`` and ``*.mo`` file to the Evennia
 developer list (or push it into your own repository clone) so we can
 integrate your translation into Evennia!
 
+.. _here: http://www.science.co.il/Language/Codes.asp
 .. _Django documentation: https://docs.djangoproject.com/en/1.7/topics/i18n/translation/#gettext-on-windows
-.. _`https://github.com/mlocati/gettext-iconv-windows`: https://github.com/mlocati/gettext-iconv-windows
+.. _Github: https://github.com/mlocati/gettext-iconv-windows
+.. _Getting Started: Getting-Started.html
+.. _two-letter locale code: http://www.science.co.il/Language/Codes.asp

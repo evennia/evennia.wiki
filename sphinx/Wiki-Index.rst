@@ -141,7 +141,7 @@ A-Z
    to text.
 -  `Ticker scripts`_ - How to set up tickers that trigger objects at
    regular intervals.
--  `Tickerhandler`_ - Used to repeatedly ‘tick’ a method on an Object
+-  `Tickerhandler`_ - Used to repeatedly ‘tick’ a method on an Object.
 -  `Turn based combat system`_ - Describes how to build a combat system
    from scratch
 -  `Tutorial for basic mush like game`_ - A long tutorial for building a

@@ -379,5 +379,5 @@ file`_
 .. _Commands: Commands.html
 .. _Typeclass: Typeclasses.html
 .. _the batch
-file: https://github.com/evennia/evennia/blob/master/contrib/tutorial_world/build.ev
+file: https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/build.ev
 .. _here: Tutorial-World-Introduction.html

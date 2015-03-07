@@ -28,9 +28,9 @@ Scripts can be used for many different things in Evennia:
 
 | A Script is very powerful and together with its ability to hold
 | Attributes you can use it for data storage in various ways. However,
-| if you just want to have an object method called repeatedly may rather
-| want to look at the `TickerHandler`_ which is more
-| limited but which is specialized on just this task.
+| if all you want is just to have an object method called repeatedly,
+| you should consider using the `TickerHandler`_ which
+| is more limited but is specialized on just this task.
 
 How to create and test your own Script types
 --------------------------------------------
