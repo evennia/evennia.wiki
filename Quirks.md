@@ -62,7 +62,7 @@ If you don't want this, convert the mutable object to its normal Python form.
 ```
 
 The property `blist` is now `[1,2,3,4]` whereas `object.db.mylist`
-remains unchanged. You'd need to explicitly re-assign to the `mylist`
+remains unchanged. You'd need to explicitly re-assign it to the `mylist`
 Attribute in order to update the database. If you store nested
 mutables you only need to convert the "outermost" one in order to
 "break" the connection to the database like this. See
