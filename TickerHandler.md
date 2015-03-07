@@ -67,8 +67,8 @@ To remove these you must make sure to supply the correct combination
 of `interval` and `idstring`.
 
 Tickers are identified and stored as a combination of the `obj`, their
-interval and their `idstring` (the latter of which is an empty string
-if not given explicitly. Note that the `hook_key` is not part of this
+interval and their `idstring` (the latter being an empty string
+when not given explicitly). Note that the `hook_key` is not part of this
 identification, so if you add two tickers with the same interval and
 want to have them call different hooks, you must use `idstring` to
 separate them, or the second you add will overwrite the first. 
