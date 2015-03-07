@@ -13,7 +13,7 @@ that possess shell access and are responsible for managing the game.
 ### Customizing the server
 
 - [Changing the Settings](Server-Conf#Settings-file)
-- [Change Evennia's language](Internationalization)
+- [Change Evennia's language](Internationalization) (internationalization)
 - [Apache webserver configuration](Apache Config) (optional)
 - [Changing text encodings used by the server](Text Encodings)
 - [The Connection Screen](Connection Screen)
