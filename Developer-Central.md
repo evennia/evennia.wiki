@@ -19,6 +19,7 @@ Evennia resources from the [Links](Links) page.
 - [Setting up a Git environment for coding](Version Control)
 - [Planning your own Evennia game](Game Planning)
 - [First steps coding Evennia](First Steps Coding)
+- [Translating Evennia](Internationalization#translating-evennia)
 - [Evennia Quirks](Quirks) to keep in mind.
 
 ### Evennia API
