@@ -16,7 +16,7 @@ your changes.
 
 ### Web admin to create new Player
 
-If you use the default login system and is trying to use the Web admin
+If you use the default login system and are trying to use the Web admin
 to create a new Player account, you need to consider which
 `MULTIPLAYER_MODE` you are in. If you are in `MULTIPLAYER_MODE` `0` or
 `1`, the login system expects each Player to also have a Character
