@@ -19,7 +19,7 @@ online softcode language (a policy explained [here](Soft Code)). The
 MUX syntax has also grown organically over a very long time and is,
 frankly, rather arcane in places. So Evennia does not shy from
 changing the syntax when necessary. The default command syntax should
-a most be referred to as "MUX-like". 
+at most be referred to as "MUX-like". 
 
 ## Documentation policy
 
