@@ -1,7 +1,5 @@
 [](How to modify Evennia's core strings to use another language than English.)
 
-*Warning: This is currently not updated to work with current Evennia.*
-
 *Internationalization* (often abbreviated *i18n* since there are 18
 characters between the first "i" and the last "n" in that word) allows
 Evennia's core server to return texts in other languages than English - 
@@ -42,7 +40,11 @@ If you cannot find your language in `evennia/locale/` it's because noone has
 translated it yet. Alternatively you might have the language but find
 the translation bad ... You are welcome to help improve the situation!
 
-To start a new translation, place yourself in Evennia's root directory and run
+To start a new translation you need to first have cloned the Evennia repositry with
+GIT and activated a python virtualenv as described on the [Getting Started](Getting Started) 
+page. You now need to `cd` to the `evennia/` directory. This is *not* your created game 
+folder but the main Evennia library folder. If you see a folder `locale/` then you are 
+in the right place. You need to also have activated your virtual python From here run:
 
      django-admin makemessages -l <language-code>
 
@@ -52,7 +54,8 @@ Next head to `locale/<language-code>/LC_MESSAGES` and edit the `**.po` file you 
 
 The concept of translating is simple, it's just a matter of taking the english strings you find in the `**.po` file and add your language's translation best you can. The `**.po` format (and many supporting editors) allow you to mark translations as "fuzzy". This tells the system (and future translators) that you are unsure about the translation, or that you couldn't find a translation that exactly matched the intention of the original text. 
 
-Finally, you need to compile your translation into a more efficient form.
+Finally, you need to compile your translation into a more efficient form. Do so from the `evennia` folder
+again:
 
     django-admin compilemessages
 
