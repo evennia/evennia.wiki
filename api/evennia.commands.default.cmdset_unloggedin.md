@@ -3,9 +3,16 @@
 
 -------------------
 
-> This module describes the unlogged state of the default game.
-> The setting STATE_UNLOGGED should be set to the python path
-> of the state instance in this module.
+
+ > This module describes the unlogged state of the default game.
+ > The setting STATE_UNLOGGED should be set to the python path
+ > of the state instance in this module.
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -32,18 +39,24 @@ _(classes found in this module are **bold**)_
 ## UnloggedinCmdSet
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L10)]
 
-> Sets up the unlogged cmdset.
+
+ > Sets up the unlogged cmdset.
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+
 ```python
 __init__(self, cmdsetobj=None, key=None)
 ```
-> Creates a new CmdSet instance.
-> 
-> cmdsetobj - this is the database object to which this particular
->   instance of cmdset is related. It is often a character but
->   may also be a regular object.
+
+
+ > Creates a new CmdSet instance.
+
+ > cmdsetobj - this is the database object to which this particular
+  instance of cmdset is related. It is often a character but
+  may also be a regular object.
+
+
 
 
 
@@ -51,10 +64,13 @@ __init__(self, cmdsetobj=None, key=None)
 
 ### UnloggedinCmdSet.at_cmdset_creation
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_unloggedin.py#L17)]
+
 ```python
 at_cmdset_creation(self)
 ```
-> Populate the cmdset
+
+
+ > Populate the cmdset
 
 
 

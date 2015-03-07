@@ -3,7 +3,14 @@
 
 -------------------
 
-> This defines how to edit help entries in Admin.
+
+ > This defines how to edit help entries in Admin.
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -33,9 +40,15 @@ _(classes found in this module are **bold**)_
 ## HelpEntryAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21)]
 
-> Sets up the admin manaager for help entries
+
+ > Sets up the admin manaager for help entries
 
 
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 
@@ -46,9 +59,15 @@ _(classes found in this module are **bold**)_
 ## HelpEntryForm
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)]
 
-> Defines how to display the help entry
+
+ > Defines how to display the help entry
 
 
+
+
+ - **changed_data**
+ - **errors**
+ - **media**
 
 
 

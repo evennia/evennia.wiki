@@ -3,7 +3,14 @@
 
 -------------------
 
-> IDmapper extension to the default manager.
+
+ > IDmapper extension to the default manager.
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -30,18 +37,25 @@ _(classes found in this module are **bold**)_
 ## SharedMemoryManager
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L6)]
 
-> 
 
 
+
+
+
+
+ - **db**
 
 
 
 ### SharedMemoryManager.get
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)]
+
 ```python
 get(self, **kwargs)
 ```
-> 
+
+
+
 
 
 

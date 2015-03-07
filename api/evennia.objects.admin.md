@@ -3,7 +3,14 @@
 
 -------------------
 
-> 
+
+
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -39,9 +46,14 @@ _(classes found in this module are **bold**)_
 ## ObjectAttributeInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 
@@ -52,9 +64,15 @@ _(classes found in this module are **bold**)_
 ## ObjectCreateForm
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
 
-> This form details the look of the fields
+
+ > This form details the look of the fields
 
 
+
+
+ - **changed_data**
+ - **errors**
+ - **media**
 
 
 
@@ -65,32 +83,47 @@ _(classes found in this module are **bold**)_
 ## ObjectDBAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 
 ### ObjectDBAdmin.get_fieldsets
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)]
+
 ```python
 get_fieldsets(self, request, obj=None)
 ```
-> 
+
+
+
 
 ### ObjectDBAdmin.get_form
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)]
+
 ```python
 get_form(self, request, obj=None, **kwargs)
 ```
-> Use special form during creation
+
+
+ > Use special form during creation
 
 ### ObjectDBAdmin.save_model
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
+
 ```python
 save_model(self, request, obj, form, change=None)
 ```
-> 
+
+
+
 
 
 
@@ -99,9 +132,15 @@ save_model(self, request, obj, form, change=None)
 ## ObjectEditForm
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L42)]
 
-> Form used for editing. Extends the create one with more fields
+
+ > Form used for editing. Extends the create one with more fields
 
 
+
+
+ - **changed_data**
+ - **errors**
+ - **media**
 
 
 
@@ -112,9 +151,14 @@ save_model(self, request, obj, form, change=None)
 ## ObjectTagInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L18)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 

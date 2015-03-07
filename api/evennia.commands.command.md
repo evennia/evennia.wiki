@@ -3,9 +3,16 @@
 
 -------------------
 
-> The base Command class.
-> 
-> All commands in Evennia inherit from the 'Command' class in this module.
+
+ > The base Command class.
+
+ > All commands in Evennia inherit from the 'Command' class in this module.
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -35,51 +42,57 @@ _(classes found in this module are **bold**)_
 ## Command
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90)]
 
-> Base command
-> 
-> Usage:
->   command [args]
-> 
-> This is the base command class. Inherit from this
-> to create new commands.
-> 
-> The cmdhandler makes the following variables available to the
-> command methods (so you can always assume them to be there):
-> self.caller - the game object calling the command
-> self.cmdstring - the command name used to trigger this command (allows
->   you to know which alias was used, for example)
-> cmd.args - everything supplied to the command following the cmdstring
->   (this is usually what is parsed in self.parse())
-> cmd.cmdset - the cmdset from which this command was matched (useful only
->   seldomly, notably for help-type commands, to create dynamic
->   help entries and lists)
-> cmd.obj - the object on which this command is defined. If a default command,
->   this is usually the same as caller.
-> 
-> The following class properties can/should be defined on your child class:
-> 
-> key - identifier for command (e.g. "look")
-> aliases - (optional) list of aliases (e.g. ["l", "loo"])
-> locks - lock string (default is "cmd:all()")
-> help_category - how to organize this help entry in help system
->   (default is "General")
-> auto_help - defaults to True. Allows for turning off auto-help generation
-> arg_regex - (optional) raw string regex defining how the argument part of
->   the command should look in order to match for this command
->   (e.g. must it be a space between cmdname and arg?)
-> 
-> (Note that if auto_help is on, this initial string is also used by the
-> system to create the help entry for the command, so it's a good idea to
-> format it similar to this one)
+
+ > Base command
+
+ > Usage:
+  command [args]
+
+ > This is the base command class. Inherit from this
+ > to create new commands.
+
+ > The cmdhandler makes the following variables available to the
+ > command methods (so you can always assume them to be there):
+ > self.caller - the game object calling the command
+ > self.cmdstring - the command name used to trigger this command (allows
+  you to know which alias was used, for example)
+ > cmd.args - everything supplied to the command following the cmdstring
+  (this is usually what is parsed in self.parse())
+ > cmd.cmdset - the cmdset from which this command was matched (useful only
+  seldomly, notably for help-type commands, to create dynamic
+  help entries and lists)
+ > cmd.obj - the object on which this command is defined. If a default command,
+  this is usually the same as caller.
+
+ > The following class properties can/should be defined on your child class:
+
+ > key - identifier for command (e.g. "look")
+ > aliases - (optional) list of aliases (e.g. ["l", "loo"])
+ > locks - lock string (default is "cmd:all()")
+ > help_category - how to organize this help entry in help system
+  (default is "General")
+ > auto_help - defaults to True. Allows for turning off auto-help generation
+ > arg_regex - (optional) raw string regex defining how the argument part of
+  the command should look in order to match for this command
+  (e.g. must it be a space between cmdname and arg?)
+
+ > (Note that if auto_help is on, this initial string is also used by the
+ > system to create the help entry for the command, so it's a good idea to
+ > format it similar to this one)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
 ```python
 __init__(self, **kwargs)
 ```
-> the lockhandler works the same as for objects.
-> optional kwargs will be set as properties on the Command at runtime,
-> overloading evential same-named class properties.
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -88,83 +101,105 @@ __init__(self, **kwargs)
 
 ### Command.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)]
+
 ```python
 access(self, srcobj, access_type="cmd", default=False)
 ```
-> This hook is called by the cmdhandler to determine if srcobj
-> is allowed to execute this command. It should return a boolean
-> value and is not normally something that need to be changed since
-> it's using the Evennia permission system directly.
+
+
+ > This hook is called by the cmdhandler to determine if srcobj
+ > is allowed to execute this command. It should return a boolean
+ > value and is not normally something that need to be changed since
+ > it's using the Evennia permission system directly.
 
 ### Command.at_post_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272)]
+
 ```python
 at_post_cmd(self)
 ```
-> This hook is called after the command has finished executing
-> (after self.func()).
+
+
+ > This hook is called after the command has finished executing
+ > (after self.func()).
 
 ### Command.at_pre_cmd
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264)]
+
 ```python
 at_pre_cmd(self)
 ```
-> This hook is called before self.parse() on all commands.
-> If this hook returns anything but False/None, the command
-> sequence is aborted.
+
+
+ > This hook is called before self.parse() on all commands.
+ > If this hook returns anything but False/None, the command
+ > sequence is aborted.
 
 ### Command.func
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291)]
+
 ```python
 func(self)
 ```
-> This is the actual executing part of the command.
-> It is called directly after self.parse(). See the docstring
-> of this module for which object properties are available
-> (beyond those set in self.parse())
+
+
+ > This is the actual executing part of the command.
+ > It is called directly after self.parse(). See the docstring
+ > of this module for which object properties are available
+ > (beyond those set in self.parse())
 
 ### Command.match
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)]
+
 ```python
 match(self, cmdname=None)
 ```
-> This is called by the system when searching the available commands,
-> in order to determine if this is the one we wanted. cmdname was
-> previously extracted from the raw string by the system.
-> 
-> cmdname (str) is always lowercase when reaching this point.
+
+
+ > This is called by the system when searching the available commands,
+ > in order to determine if this is the one we wanted. cmdname was
+ > previously extracted from the raw string by the system.
+
+ > cmdname (str) is always lowercase when reaching this point.
 
 ### Command.msg
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)]
+
 ```python
-msg(self, msg="", to_obj=None, from_obj=None, sessid=None, all_sessions=False, **kwargs)
+msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
+    all_sessions=False, **kwargs)
 ```
-> This is a shortcut instad of calling msg() directly on an object - it
-> will detect if caller is an Object or a Player and also appends
-> self.sessid automatically.
-> 
-> msg - text string of message to send
-> to_obj - target object of message. Defaults to self.caller
-> from_obj - source of message. Defaults to to_obj
-> data - optional dictionary of data
-> sessid - supply data only to a unique sessid (normally not used -
->   this is only potentially useful if to_obj is a Player object
->   different from self.caller or self.caller.player)
-> all_sessions (bool) - default is to send only to the session
->   connected to the target object
+
+
+ > This is a shortcut instad of calling msg() directly on an object - it
+ > will detect if caller is an Object or a Player and also appends
+ > self.sessid automatically.
+
+ > msg - text string of message to send
+ > to_obj - target object of message. Defaults to self.caller
+ > from_obj - source of message. Defaults to to_obj
+ > data - optional dictionary of data
+ > sessid - supply data only to a unique sessid (normally not used -
+  this is only potentially useful if to_obj is a Player object
+  different from self.caller or self.caller.player)
+ > all_sessions (bool) - default is to send only to the session
+  connected to the target object
 
 ### Command.parse
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279)]
+
 ```python
 parse(self)
 ```
-> Once the cmdhandler has identified this as the command we
-> want, this function is run. If many of your commands have
-> a similar syntax (for example 'cmd arg1 = arg2') you should simply
-> define this once and just let other commands of the same form
-> inherit from this. See the docstring of this module for
-> which object properties are available to use
-> (notably self.args).
+
+
+ > Once the cmdhandler has identified this as the command we
+ > want, this function is run. If many of your commands have
+ > a similar syntax (for example 'cmd arg1 = arg2') you should simply
+ > define this once and just let other commands of the same form
+ > inherit from this. See the docstring of this module for
+ > which object properties are available to use
+ > (notably self.args).
 
 
 
@@ -173,14 +208,20 @@ parse(self)
 ## CommandMeta
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)]
 
-> The metaclass cleans up all properties on the class
+
+ > The metaclass cleans up all properties on the class
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
+
 ```python
 __init__(mcs=None, *args, **kwargs)
 ```
-> 
+
+
+
+
+
 
 
 

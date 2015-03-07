@@ -3,14 +3,21 @@
 
 -------------------
 
-> Models for the help system.
-> 
-> The database-tied help system is only half of Evennia's help
-> functionality, the other one being the auto-generated command help
-> that is created on the fly from each command's __doc__ string. The
-> persistent database system defined here is intended for all other
-> forms of help that do not concern commands, like information about the
-> game world, policy info, rules and similar.
+
+ > Models for the help system.
+
+ > The database-tied help system is only half of Evennia's help
+ > functionality, the other one being the auto-generated command help
+ > that is created on the fly from each command's __doc__ string. The
+ > persistent database system defined here is intended for all other
+ > forms of help that do not concern commands, like information about the
+ > game world, policy info, rules and similar.
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -44,18 +51,28 @@ _(classes found in this module are **bold**)_
 ## HelpEntry
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27)]
 
-> A generic help entry.
-> 
-> An HelpEntry object has the following properties defined:
->   key - main name of entry
->   help_category - which category entry belongs to (defaults to General)
->   entrytext - the actual help text
->   permissions - perm strings
-> 
-> Method:
->   access
+
+ > A generic help entry.
+
+ > An HelpEntry object has the following properties defined:
+  key - main name of entry
+  help_category - which category entry belongs to (defaults to General)
+  entrytext - the actual help text
+  permissions - perm strings
+
+ > Method:
+  access
 
 
+
+
+ - **db_tags**
+ - **entrytext**
+ - **help_category**
+ - **key**
+ - **lock_storage**
+ - **pk**
+ - **staff_only**
 
 
 #### Handler: `HelpEntry.locks`
@@ -63,13 +80,16 @@ _(classes found in this module are **bold**)_
 
 ### HelpEntry.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]
+
 ```python
 access(self, accessing_obj, access_type="read", default=False)
 ```
-> Determines if another object has permission to access.
-> accessing_obj - object trying to access this one
-> access_type - type of access sought
-> default - what to return if no lock of access_type was found
+
+
+ > Determines if another object has permission to access.
+ > accessing_obj - object trying to access this one
+ > access_type - type of access sought
+ > default - what to return if no lock of access_type was found
 
 
 

@@ -3,7 +3,14 @@
 
 -------------------
 
-> 
+
+
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -37,18 +44,27 @@ _(classes found in this module are **bold**)_
 ## ChannelAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 
 ### ChannelAdmin.subscriptions
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
+
 ```python
 subscriptions(self, obj=None)
 ```
-> Helper method to get subs from a channel
+
+
+ > Helper method to get subs from a channel
 
 
 
@@ -57,9 +73,14 @@ subscriptions(self, obj=None)
 ## ChannelAttributeInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 
@@ -70,9 +91,14 @@ subscriptions(self, obj=None)
 ## ChannelTagInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 
@@ -83,9 +109,15 @@ subscriptions(self, obj=None)
 ## MsgAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 

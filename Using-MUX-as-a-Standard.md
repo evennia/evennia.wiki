@@ -1,6 +1,6 @@
 [](A policy discussion about how why the default commands look the way they do.)
 
-Evennia allows for any command syntax. If you like the way, DikuMUDs,
+Evennia allows for any command syntax. If you like the way DikuMUDs,
 LPMuds or MOOs handle things, you could emulate that with Evennia. If
 you are ambitious you could even design a whole new style, perfectly
 fitting your own dreams of the ideal game. 
@@ -19,7 +19,7 @@ online softcode language (a policy explained [here](Soft Code)). The
 MUX syntax has also grown organically over a very long time and is,
 frankly, rather arcane in places. So Evennia does not shy from
 changing the syntax when necessary. The default command syntax should
-a most be referred to as "MUX-like". 
+at most be referred to as "MUX-like". 
 
 ## Documentation policy
 

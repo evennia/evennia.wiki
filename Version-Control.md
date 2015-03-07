@@ -280,14 +280,14 @@ this folder `mygame` for now).
 
 This folder is *not* under version control at this point. 
 
-   git init mygame
+    git init mygame
 
 Your mygame folder is now ready for version control! Now add all the
 content and make a first commit:
 
-   cd mygame
-   git add *
-   git commit -m "Initial commit"
+    cd mygame
+    git add *
+    git commit -m "Initial commit"
 
 From now on you can 
 Read on for help on what these commands do. 

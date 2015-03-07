@@ -3,7 +3,14 @@
 
 -------------------
 
-> 
+
+
+
+-------------------
+
+**Module global variables**
+
+
 
 -------------------
 
@@ -36,9 +43,14 @@ _(classes found in this module are **bold**)_
 ## ScriptAttributeInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L15)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 
@@ -49,9 +61,15 @@ _(classes found in this module are **bold**)_
 ## ScriptDBAdmin
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L19)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
+ - **urls**
 
 
 
@@ -62,9 +80,14 @@ _(classes found in this module are **bold**)_
 ## ScriptTagInline
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L11)]
 
-> 
 
 
+
+
+
+
+ - **declared_fieldsets**
+ - **media**
 
 
 

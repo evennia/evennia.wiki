@@ -1,4 +1,4 @@
-[](Used to repeatedly 'tick' a method on an Object.
+[](Used to repeatedly 'tick' a method on an Object.)
 
 One way to implement a dynamic MUD is by using "tickers", also known
 as "heartbeats". A ticker is a timer that fires ("ticks") at a given
@@ -67,11 +67,11 @@ To remove these you must make sure to supply the correct combination
 of `interval` and `idstring`.
 
 Tickers are identified and stored as a combination of the `obj`, their
-interval and their `idstring` (the latter of which is the empty string
-if not given explicitly. Note that the `hook_key` is not part of this
+interval and their `idstring` (the latter being an empty string
+when not given explicitly). Note that the `hook_key` is not part of this
 identification, so if you add two tickers with the same interval and
-want to have them call different hooks, you must use `idstring` to
-separate them, or the second you add will overwrite the first. 
+want them to call different hooks, you must use `idstring` to
+separate them, otherwise the second ticker you add will overwrite the first one. 
 
 The hook method, which you have to manually pre-define on your
 [Typeclass](Typeclasses), has the form `hook_key(*args, **kwargs)`
@@ -99,7 +99,7 @@ about what you really need it for. This is the main point:
 
 Think about it - you might have to run the ticker every second to
 react to the change fast enough. Most likely nothing will have changed
-most of the time. So you are doing pointless calls (since skipping the
+at a given moment. So you are doing pointless calls (since skipping the
 call gives the same result as doing it). Making sure nothing's changed
 might even be computationally expensive depending on the complexity of
 your system. Not to mention that you might need to run the check *on
@@ -107,15 +107,14 @@ every object in the database*. Every second. Just to maintain status
 quo ...
 
 Rather than checking over and over on the off-chance that something
-changed, consider a more proactive approach. Can you maybe implement
-your rarely changing system to *itself* report its change whenever it
-happens? It's almost always much cheaper/efficient if you can do
+changed, consider a more proactive approach. Could you implement
+your rarely changing system to *itself* report when its status changes?
+It's almost always much cheaper/efficient if you can do
 things "on demand". Evennia itself uses hook methods for this very
-reason. The only real "ticker"-like thing in the default set is the
-one that saves the uptime (which of course always changes every call).
+reason.
 
 So, if you consider a ticker that will fire very often but which you
-expect to cause no effects 99% of the time, ponder if you can handle
+expect to have no effect 99% of the time, consider handling things
 things some other way. A self-reporting on-demand solution is usually
 cheaper also for fast-updating properties. Also remember that some
 things may not need to be updated until someone actually is examining
@@ -127,6 +126,7 @@ to multiple objects at the same time without input from something
 else. 
 
 ### Extending TickerHandler
+
 *This is considered an advanced topic.*
 
 The TickerHandler is meant for efficiently updating large swathes of
@@ -138,7 +138,7 @@ You might however decide to make a child of TickerHandler for some
 reason, so here is how that is done. 
 
 The main `TickerHandler` class sits in `src/scripts/tickerhandler.py`.
-It actually doesn't use Scripts, but Twisted primitives directly. It
+It doesn't actually use Scripts, but Twisted primitives directly. It
 consists of three parts. The upper level is the `TickerHandler` class
 itself, which offers the API towards the user. This makes use of a
 `TickerPool`. The pool dynamically grows and shrinks with `Tickers`
