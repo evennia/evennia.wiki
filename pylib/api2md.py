@@ -14,7 +14,7 @@ from inspect import (getdoc, getargspec, getsourcefile,
                      getsourcelines, getmembers, getclasstree)
 
 
-_RE_BLOCKSTART = re.compile(r"(Args:|Arguments:|Kwargs:|Keyword Arguments:|Returns:|Notes:|Examples:)", re.IGNORECASE)
+_RE_BLOCKSTART = re.compile(r"(Args:|Returns:|Notes:|Examples:)", re.IGNORECASE)
 _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 
 #
@@ -457,7 +457,7 @@ def module2md(module, depth=1):
     modname = module.__name__
     path = getsourcepath(module)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = doc2md(module)
+    doc = getdoc(module) or "No documentation was found for this module."
     ctree = clstree(module)
     ftree = []
     found = []

@@ -3,11 +3,10 @@
 
 -------------------
 
+General helper functions that don't fit neatly under any given category.
 
- > General helper functions that don't fit neatly under any given category.
-
- > They provide some useful string and conversion methods that might
- > be of use when designing your own game.
+They provide some useful string and conversion methods that might
+be of use when designing your own game.
 
 -------------------
 
@@ -337,7 +336,7 @@ get_evennia_pids()
 ```
 
 
- > Get the currently valids PIDs (Process IDs) of the Portal and Server
+ > Get the currently valid PIDs (Process IDs) of the Portal and Server
  > by trying to access an PID file. This can be used to determine if we
  > are in a subprocess by something like
 
@@ -663,7 +662,7 @@ string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3)
 ```
 
 
- > Given a string and a vocabulary, return a match or a list of suggestsion
+ > Given a string and a vocabulary, return a match or a list of suggestions
  > based on string similarity.
 
 #### Args:

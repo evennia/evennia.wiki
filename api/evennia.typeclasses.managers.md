@@ -3,10 +3,9 @@
 
 -------------------
 
-
- > This implements the common managers that are used by the
- > abstract models in dbobjects.py (and which are thus shared by
- > all Attributes and TypedObjects).
+This implements the common managers that are used by the
+abstract models in dbobjects.py (and which are thus shared by
+all Attributes and TypedObjects).
 
 -------------------
 

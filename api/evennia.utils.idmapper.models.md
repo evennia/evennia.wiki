@@ -3,13 +3,12 @@
 
 -------------------
 
+Django ID mapper
 
- > Django ID mapper
+Modified for Evennia by making sure that no model references
+leave caching unexpectedly (no use of WeakRefs).
 
- > Modified for Evennia by making sure that no model references
- > leave caching unexpectedly (no use of WeakRefs).
-
- > Also adds cache_size() for monitoring the size of the cache.
+Also adds cache_size() for monitoring the size of the cache.
 
 -------------------
 

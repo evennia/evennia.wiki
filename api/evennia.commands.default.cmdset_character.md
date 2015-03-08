@@ -3,11 +3,10 @@
 
 -------------------
 
-
- > This module ties together all the commands default Character objects have
- > available (i.e. IC commands). Note that some commands, such as
- > communication-commands are instead put on the player level, in the
- > Player cmdset. Player commands remain available also to Characters.
+This module ties together all the commands default Character objects have
+available (i.e. IC commands). Note that some commands, such as
+communication-commands are instead put on the player level, in the
+Player cmdset. Player commands remain available also to Characters.
 
 -------------------
 

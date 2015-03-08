@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > The custom manager for Scripts.
+The custom manager for Scripts.
 
 -------------------
 

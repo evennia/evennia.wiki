@@ -3,8 +3,7 @@
 
 -------------------
 
-
-
+No documentation was found for this module.
 
 -------------------
 
@@ -214,7 +213,7 @@ del_row(self, row_index=None)
 
  > Delete a row to the table
 
-#### Arguments:
+ > Arguments:
 
  > row_index - The index of the row you want to delete.  Indexing starts at 0.
 
@@ -228,7 +227,7 @@ get_html_string(self, **kwargs)
 
  > Return string representation of HTML formatted version of table in current state.
 
-#### Arguments:
+ > Arguments:
 
  > start - index of first data row to include in output
  > end - index of last data row to include in output PLUS ONE (list slice style)
@@ -257,7 +256,7 @@ get_string(self, **kwargs)
 
  > Return string representation of table in current state.
 
-#### Arguments:
+ > Arguments:
 
  > start - index of first data row to include in output
  > end - index of last data row to include in output PLUS ONE (list slice style)

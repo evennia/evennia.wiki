@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > This module stores session-level commands.
+This module stores session-level commands.
 
 -------------------
 

@@ -3,10 +3,9 @@
 
 -------------------
 
+import sys
 
- > import sys
-
- > Building and world design commands
+Building and world design commands
 
 -------------------
 

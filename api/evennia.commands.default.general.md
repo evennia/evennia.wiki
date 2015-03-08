@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > General Character commands usually availabe to all characters
+General Character commands usually availabe to all characters
 
 -------------------
 

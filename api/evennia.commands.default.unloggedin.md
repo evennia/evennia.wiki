@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > Commands that are available from the connect screen.
+Commands that are available from the connect screen.
 
 -------------------
 
@@ -24,6 +23,8 @@
 
  **Module classes**
 
+- dict (_builtin_)
+  - defaultdict
 - AbstractUser
   - [PlayerDB](evennia.players.models#playerdb)
 - [Command](evennia.commands.command#command)
@@ -50,7 +51,7 @@ _(classes found in this module are **bold**)_
 -------------------
 
 ## CmdUnconnectedConnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L76)]
 
 
  > connect to the game
@@ -82,7 +83,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedConnect.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L41)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L93)]
 
 ```python
 func(self)
@@ -100,7 +101,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L192)]
 
 
  > create a new player account
@@ -132,7 +133,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L151)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L209)]
 
 ```python
 func(self)
@@ -146,7 +147,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedEncoding
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L335)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L376)]
 
 
  > set which text encoding to use in unconnected-in state
@@ -188,7 +189,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedEncoding.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L362)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L403)]
 
 ```python
 func(self)
@@ -202,7 +203,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L281)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L338)]
 
 
  > get help when in unconnected-in state
@@ -232,7 +233,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L295)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L352)]
 
 ```python
 func(self)
@@ -246,7 +247,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L257)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L314)]
 
 
  > look when in unlogged-in state
@@ -278,7 +279,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L330)]
 
 ```python
 func(self)
@@ -292,7 +293,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L235)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L292)]
 
 
  > quit when in unlogged-in state
@@ -323,7 +324,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L250)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L307)]
 
 ```python
 func(self)

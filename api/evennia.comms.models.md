@@ -3,25 +3,24 @@
 
 -------------------
 
+Models for the comsystem. The Commsystem is intended to be
+used by Players (thematic IC communication is probably
+best handled by custom commands instead).
 
- > Models for the comsystem. The Commsystem is intended to be
- > used by Players (thematic IC communication is probably
- > best handled by custom commands instead).
+The comm system could take the form of channels, but can also
+be adopted for storing tells or in-game mail.
 
- > The comm system could take the form of channels, but can also
- > be adopted for storing tells or in-game mail.
+The comsystem's main component is the Message (Msg), which
+carries the actual information between two parties.
+Msgs are stored in the database and usually not
+deleted.
+A Msg always have one sender (a user), but can have
+any number targets, both users and channels.
 
- > The comsystem's main component is the Message (Msg), which
- > carries the actual information between two parties.
- > Msgs are stored in the database and usually not
- > deleted.
- > A Msg always have one sender (a user), but can have
- > any number targets, both users and channels.
-
- > Channels are central objects that act as targets for
- > Msgs. Players can connect to channels by use of a
- > ChannelConnect object (this object is necessary to easily
- > be able to delete connections on the fly).
+Channels are central objects that act as targets for
+Msgs. Players can connect to channels by use of a
+ChannelConnect object (this object is necessary to easily
+be able to delete connections on the fly).
 
 -------------------
 
@@ -73,7 +72,7 @@ _(classes found in this module are **bold**)_
   permissions - perm strings
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)

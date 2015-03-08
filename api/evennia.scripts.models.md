@@ -3,30 +3,29 @@
 
 -------------------
 
+Scripts are entities that perform some sort of action, either only
+once or repeatedly. They can be directly linked to a particular
+Evennia Object or be stand-alonw (in the latter case it is considered
+a 'global' script). Scripts can indicate both actions related to the
+game world as well as pure behind-the-scenes events and
+effects. Everything that has a time component in the game (i.e. is not
+hard-coded at startup or directly created/controlled by players) is
+handled by Scripts.
 
- > Scripts are entities that perform some sort of action, either only
- > once or repeatedly. They can be directly linked to a particular
- > Evennia Object or be stand-alonw (in the latter case it is considered
- > a 'global' script). Scripts can indicate both actions related to the
- > game world as well as pure behind-the-scenes events and
- > effects. Everything that has a time component in the game (i.e. is not
- > hard-coded at startup or directly created/controlled by players) is
- > handled by Scripts.
+Scripts have to check for themselves that they should be applied at a
+particular moment of time; this is handled by the is_valid() hook.
+Scripts can also implement at_start and at_end hooks for preparing and
+cleaning whatever effect they have had on the game object.
 
- > Scripts have to check for themselves that they should be applied at a
- > particular moment of time; this is handled by the is_valid() hook.
- > Scripts can also implement at_start and at_end hooks for preparing and
- > cleaning whatever effect they have had on the game object.
-
- > Common examples of uses of Scripts:
- > - load the default cmdset to the player object's cmdhandler
+Common examples of uses of Scripts:
+- load the default cmdset to the player object's cmdhandler
   when logging in.
- > - switch to a different state, such as entering a text editor,
+- switch to a different state, such as entering a text editor,
   start combat or enter a dark room.
- > - Weather patterns in-game
- > - merge a new cmdset with the default one for changing which
+- Weather patterns in-game
+- merge a new cmdset with the default one for changing which
   commands are available at a particular time
- > - give the player/object a time-limited bonus/effect
+- give the player/object a time-limited bonus/effect
 
 -------------------
 
@@ -88,7 +87,7 @@ _(classes found in this module are **bold**)_
   is_active - bool if script is currently running
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)

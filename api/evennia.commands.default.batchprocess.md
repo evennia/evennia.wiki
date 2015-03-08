@@ -3,23 +3,22 @@
 
 -------------------
 
+Batch processors
 
- > Batch processors
+These commands implements the 'batch-command' and 'batch-code'
+processors, using the functionality in evennia.utils.batchprocessors.
+They allow for offline world-building.
 
- > These commands implements the 'batch-command' and 'batch-code'
- > processors, using the functionality in evennia.utils.batchprocessors.
- > They allow for offline world-building.
+Batch-command is the simpler system. This reads a file (*.ev)
+containing a list of in-game commands and executes them in sequence as
+if they had been entered in the game (including permission checks
+etc).
 
- > Batch-command is the simpler system. This reads a file (*.ev)
- > containing a list of in-game commands and executes them in sequence as
- > if they had been entered in the game (including permission checks
- > etc).
-
- > Batch-code is a full-fledged python code interpreter that reads blocks
- > of python code (*.py) and executes them in sequence. This allows for
- > much more power than Batch-command, but requires knowing Python and
- > the Evennia API.  It is also a severe security risk and should
- > therefore always be limited to superusers only.
+Batch-code is a full-fledged python code interpreter that reads blocks
+of python code (*.py) and executes them in sequence. This allows for
+much more power than Batch-command, but requires knowing Python and
+the Evennia API.  It is also a severe security risk and should
+therefore always be limited to superusers only.
 
 -------------------
 

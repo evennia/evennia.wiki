@@ -3,21 +3,20 @@
 
 -------------------
 
+This is the basis of the typeclass system.
 
- > This is the basis of the typeclass system.
+The idea is have the object as a normal class with the
+database-connection tied to itself through a property.
 
- > The idea is have the object as a normal class with the
- > database-connection tied to itself through a property.
+The instances of all the different object types are all tied to their
+own database object stored in the 'dbobj' property.  All attribute
+get/set operations are channeled transparently to the database object
+as desired. You should normally never have to worry about the database
+abstraction, just do everything on the TypeClass object.
 
- > The instances of all the different object types are all tied to their
- > own database object stored in the 'dbobj' property.  All attribute
- > get/set operations are channeled transparently to the database object
- > as desired. You should normally never have to worry about the database
- > abstraction, just do everything on the TypeClass object.
-
- > That an object is controlled by a player/user is just defined by its
- > 'user' property being set.  This means a user may switch which object
- > they control by simply linking to a new object's user property.
+That an object is controlled by a player/user is just defined by its
+'user' property being set.  This means a user may switch which object
+they control by simply linking to a new object's user property.
 
 -------------------
 
@@ -72,7 +71,7 @@ _(classes found in this module are **bold**)_
  > that adds the default cmdset to the object.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -831,7 +830,7 @@ search_player(self, searchdata, quiet=False)
  > exits simply by giving the exit-object's name on its own.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -990,7 +989,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is actually extracted. If no Exit-cmdset is cached, create
  > it now.
 
-#### kwargs:
+ > kwargs:
   force_init=True - force a re-build of the cmdset (for example to update aliases)
 
 ### DefaultExit.at_desc
@@ -1748,7 +1747,7 @@ at_say(speaker, message)  - by default, called if an object inside
 
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2510,7 +2509,7 @@ search_player(self, searchdata, quiet=False)
  > location is None.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)

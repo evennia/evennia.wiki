@@ -3,20 +3,19 @@
 
 -------------------
 
+This module defines the database models for all in-game objects, that
+is, all objects that has an actual existence in-game.
 
- > This module defines the database models for all in-game objects, that
- > is, all objects that has an actual existence in-game.
+Each database object is 'decorated' with a 'typeclass', a normal
+python class that implements all the various logics needed by the game
+in question. Objects created of this class transparently communicate
+with its related database object for storing all attributes. The
+admin should usually not have to deal directly with this database
+object layer.
 
- > Each database object is 'decorated' with a 'typeclass', a normal
- > python class that implements all the various logics needed by the game
- > in question. Objects created of this class transparently communicate
- > with its related database object for storing all attributes. The
- > admin should usually not have to deal directly with this database
- > object layer.
-
- > Attributes are separate objects that store values persistently onto
- > the database object. Like everything else, they can be accessed
- > transparently through the decorating TypeClass.
+Attributes are separate objects that store values persistently onto
+the database object. Like everything else, they can be accessed
+transparently through the decorating TypeClass.
 
 -------------------
 
@@ -189,7 +188,7 @@ remove(self, obj=None)
   exits - exits from this object
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)

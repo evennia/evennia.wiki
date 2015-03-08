@@ -3,105 +3,106 @@
 
 -------------------
 
+EvTable
 
- > EvTable
+This is an advanced ASCII table creator. It was inspired
+by prettytable but shares no code.
 
- > This is an advanced ASCII table creator. It was inspired
- > by prettytable but shares no code.
+Note: to test ANSI colors on the command line you need to
+call the printed table in a unicode() call, like print unicode(table).
+This is due to a bug in the python interpreter and print.
 
- > Note: to test ANSI colors on the command line you need to
- > call the printed table in a unicode() call, like print unicode(table).
- > This is due to a bug in the python interpreter and print.
+Example usage:
 
- > Example usage:
+    table = EvTable("Heading1", "Heading2", table=[[1,2,3],[4,5,6],[7,8,9]], border="cells")
+    table.add_column("This is long data", "This is even longer data")
+    table.add_row("This is a single row")
+    print table
 
-  table = EvTable("Heading1", "Heading2", table=[[1,2,3],[4,5,6],[7,8,9]], border="cells")
-  table.add_column("This is long data", "This is even longer data")
-  table.add_row("This is a single row")
-  print table
+Result:
 
- > Result:
++----------------------+----------+---+--------------------------+
+|       Heading1       | Heading2 |   |                          |
++~~~~~~~~~~~~~~~~~~~~~~+~~~~~~~~~~+~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~+
+|           1          |     4    | 7 |     This is long data    |
++----------------------+----------+---+--------------------------+
+|           2          |     5    | 8 | This is even longer data |
++----------------------+----------+---+--------------------------+
+|           3          |     6    | 9 |                          |
++----------------------+----------+---+--------------------------+
+| This is a single row |          |   |                          |
++----------------------+----------+---+--------------------------+
 
- > +----------------------+----------+---+--------------------------+
- > |       Heading1       | Heading2 |   |                          |
- > +~~~~~~~~~~~~~~~~~~~~~~+~~~~~~~~~~+~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~+
- > |           1          |     4    | 7 |     This is long data    |
- > +----------------------+----------+---+--------------------------+
- > |           2          |     5    | 8 | This is even longer data |
- > +----------------------+----------+---+--------------------------+
- > |           3          |     6    | 9 |                          |
- > +----------------------+----------+---+--------------------------+
- > | This is a single row |          |   |                          |
- > +----------------------+----------+---+--------------------------+
+As seen, the table will automatically expand with empty cells to make
+the table symmetric.
 
- > As seen, the table will automatically expand with empty cells to make
- > the table symmetric.
+Tables can be restricted to a given width.
 
- > Tables can be restricted to a given width.
+table.reformat(width=50, align="l")
 
- > table.reformat(width=50, align="l")
+(We could just have added these keywords to the table creation call)
 
- > (We could just have added these keywords to the table creation call)
+This yields the following result:
 
- > This yields the following result:
++-----------+------------+-----------+-----------+
+| Heading1  | Heading2   |           |           |
++~~~~~~~~~~~+~~~~~~~~~~~~+~~~~~~~~~~~+~~~~~~~~~~~+
+| 1         | 4          | 7         | This is   |
+|           |            |           | long data |
++-----------+------------+-----------+-----------+
+|           |            |           | This is   |
+| 2         | 5          | 8         | even      |
+|           |            |           | longer    |
+|           |            |           | data      |
++-----------+------------+-----------+-----------+
+| 3         | 6          | 9         |           |
++-----------+------------+-----------+-----------+
+| This is a |            |           |           |
+|  single   |            |           |           |
+| row       |            |           |           |
++-----------+------------+-----------+-----------+
 
- > +-----------+------------+-----------+-----------+
- > | Heading1  | Heading2   |           |           |
- > +~~~~~~~~~~~+~~~~~~~~~~~~+~~~~~~~~~~~+~~~~~~~~~~~+
- > | 1         | 4          | 7         | This is   |
- > |           |            |           | long data |
- > +-----------+------------+-----------+-----------+
- > |           |            |           | This is   |
- > | 2         | 5          | 8         | even      |
- > |           |            |           | longer    |
- > |           |            |           | data      |
- > +-----------+------------+-----------+-----------+
- > | 3         | 6          | 9         |           |
- > +-----------+------------+-----------+-----------+
- > | This is a |            |           |           |
- > |  single   |            |           |           |
- > | row       |            |           |           |
- > +-----------+------------+-----------+-----------+
+Table-columns can be individually formatted. Note that if an
+individual column is set with a specific width, table auto-balancing
+will not affect this column (this may lead to the full table being too
+wide, so be careful mixing fixed-width columns with auto- balancing).
+Here we change the width and alignment of the column at index 3
+(Python starts from 0):
 
- > Table-columns can be individually formatted. Note that if an
- > individual column is set with a specific width, table auto-balancing
- > will not affect this column (this may lead to the full table being too
- > wide, so be careful mixing fixed-width columns with auto- balancing).
- > Here we change the width and alignment of the column at index 3
- > (Python starts from 0):
+table.reformat_column(3, width=30, align="r")
+print table
 
- > table.reformat_column(3, width=30, align="r")
- > print table
++-----------+-------+-----+-----------------------------+---------+
+| Heading1  | Headi |     |                             |         |
+|           | ng2   |     |                             |         |
++~~~~~~~~~~~+~~~~~~~+~~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+~~~~~~~~~+
+| 1         | 4     | 7   |           This is long data | Test1   |
++-----------+-------+-----+-----------------------------+---------+
+| 2         | 5     | 8   |    This is even longer data | Test3   |
++-----------+-------+-----+-----------------------------+---------+
+| 3         | 6     | 9   |                             | Test4   |
++-----------+-------+-----+-----------------------------+---------+
+| This is a |       |     |                             |         |
+|  single   |       |     |                             |         |
+| row       |       |     |                             |         |
++-----------+-------+-----+-----------------------------+---------+
 
- > +-----------+-------+-----+-----------------------------+---------+
- > | Heading1  | Headi |     |                             |         |
- > |           | ng2   |     |                             |         |
- > +~~~~~~~~~~~+~~~~~~~+~~~~~+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+~~~~~~~~~+
- > | 1         | 4     | 7   |           This is long data | Test1   |
- > +-----------+-------+-----+-----------------------------+---------+
- > | 2         | 5     | 8   |    This is even longer data | Test3   |
- > +-----------+-------+-----+-----------------------------+---------+
- > | 3         | 6     | 9   |                             | Test4   |
- > +-----------+-------+-----+-----------------------------+---------+
- > | This is a |       |     |                             |         |
- > |  single   |       |     |                             |         |
- > | row       |       |     |                             |         |
- > +-----------+-------+-----+-----------------------------+---------+
+When adding new rows/columns their data can have its own alignments
+(left/center/right, top/center/bottom).
 
- > When adding new rows/columns their data can have its own alignments
- > (left/center/right, top/center/bottom).
+If the height is restricted, cells will be restricted from expanding
+vertically. This will lead to text contents being cropped. Each cell
+can only shrink to a minimum width and height of 1.
 
- > If the height is restricted, cells will be restricted from expanding
- > vertically. This will lead to text contents being cropped. Each cell
- > can only shrink to a minimum width and height of 1.
+EvTable is intended to be used with ANSIString for supporting
+ANSI-coloured string types.
 
- > EvTable is intended to be used with ANSIString for supporting
- > ANSI-coloured string types.
-
- > When a cell is auto-wrapped across multiple lines, ANSI-reset
- > sequences will be put at the end of each wrapped line. This means that
- > the colour of a wrapped cell will not "bleed", but it also means that
- > eventual colour outside
+When a cell is auto-wrapped across multiple lines, ANSI-reset
+sequences will be put at the end of each wrapped line. This means that
+the colour of a wrapped cell will not "bleed", but it also means that
+eventual colour outside the table will not transfer "across" a table,
+you need to re-set the color to have it appear on both sides of the
+table string.
 
 -------------------
 
@@ -136,7 +137,7 @@ _(classes found in this module are **bold**)_
 -------------------
 
 ### fill
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L256)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L255)]
 
 ```python
 fill(text, width=70, **kwargs)
@@ -153,7 +154,7 @@ fill(text, width=70, **kwargs)
 
 
 ### make_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L108)]
 
 ```python
 make_iter(obj=None)
@@ -164,7 +165,7 @@ make_iter(obj=None)
 
 
 ### wrap
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L243)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L242)]
 
 ```python
 wrap(text, width=70, **kwargs)
@@ -185,7 +186,7 @@ wrap(text, width=70, **kwargs)
 -------------------
 
 ## ANSITextWrapper
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L122)]
 
 
 
@@ -201,7 +202,7 @@ wrap(text, width=70, **kwargs)
 -------------------
 
 ## EvCell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L269)]
 
 
  > Holds a single data cell for the table. A cell has a certain width
@@ -209,7 +210,7 @@ wrap(text, width=70, **kwargs)
  > and resize as needed.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L275)]
 
 ```python
 __init__(self, data=None, **kwargs)
@@ -217,7 +218,7 @@ __init__(self, data=None, **kwargs)
 
 
  > data - the un-padded data of the entry.
-#### kwargs:
+ > kwargs:
   width - desired width of cell. It will pad
   to this size.
   height - desired height of cell. it will pad
@@ -285,7 +286,7 @@ __init__(self, data=None, **kwargs)
 
 
 ### EvCell.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L655)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L654)]
 
 ```python
 get(self)
@@ -295,7 +296,7 @@ get(self)
  > Get data, padded and aligned in the form of a list of lines.
 
 ### EvCell.get_height
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L563)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L562)]
 
 ```python
 get_height(self)
@@ -305,7 +306,7 @@ get_height(self)
  > Get natural height of cell, including padding
 
 ### EvCell.get_min_height
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L549)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L548)]
 
 ```python
 get_min_height(self)
@@ -316,7 +317,7 @@ get_min_height(self)
  > one line for data.
 
 ### EvCell.get_min_width
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L556)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L555)]
 
 ```python
 get_min_width(self)
@@ -327,7 +328,7 @@ get_min_width(self)
  > character-width for data.
 
 ### EvCell.get_width
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L567)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L566)]
 
 ```python
 get_width(self)
@@ -337,7 +338,7 @@ get_width(self)
  > Get natural width of cell, including padding
 
 ### EvCell.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L583)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L582)]
 
 ```python
 reformat(self, **kwargs)
@@ -345,11 +346,11 @@ reformat(self, **kwargs)
 
 
  > Reformat the EvCell with new options
-#### kwargs:
+ > kwargs:
   as the class __init__
 
 ### EvCell.replace_data
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L571)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L570)]
 
 ```python
 replace_data(self, data=None, **kwargs)
@@ -365,7 +366,7 @@ replace_data(self, data=None, **kwargs)
 -------------------
 
 ## EvColumn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L679)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L678)]
 
 
  > Column class
@@ -378,7 +379,7 @@ replace_data(self, data=None, **kwargs)
  > incorporated into an EvTable (like EvCells)
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L690)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L689)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -398,7 +399,7 @@ __init__(self, *args, **kwargs)
 
 
 ### EvColumn.add_rows
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L716)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L715)]
 
 ```python
 add_rows(self, *args, **kwargs)
@@ -419,7 +420,7 @@ add_rows(self, *args, **kwargs)
   of the column.
 
 ### EvColumn.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L742)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L741)]
 
 ```python
 reformat(self, **kwargs)
@@ -429,7 +430,7 @@ reformat(self, **kwargs)
  > Change the options for the collumn.
 
 ### EvColumn.reformat_cell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L748)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L747)]
 
 ```python
 reformat_cell(self, index=None, **kwargs)
@@ -444,7 +445,7 @@ reformat_cell(self, index=None, **kwargs)
 -------------------
 
 ## EvTable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L772)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L771)]
 
 
  > Table class.
@@ -453,7 +454,7 @@ reformat_cell(self, index=None, **kwargs)
  > that the result is a 2D matrix.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L780)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L779)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -525,7 +526,7 @@ __init__(self, *args, **kwargs)
 
 
 ### EvTable.add_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1168)]
 
 ```python
 add_column(self, *args, **kwargs)
@@ -550,7 +551,7 @@ add_column(self, *args, **kwargs)
  > See Cell class for other keyword arguments
 
 ### EvTable.add_header
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1159)]
 
 ```python
 add_header(self, *args, **kwargs)
@@ -562,7 +563,7 @@ add_header(self, *args, **kwargs)
  > an existing header.
 
 ### EvTable.add_row
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1226)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1225)]
 
 ```python
 add_row(self, *args, **kwargs)
@@ -584,7 +585,7 @@ add_row(self, *args, **kwargs)
  > See EvCell class for other keyword arguments
 
 ### EvTable.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1308)]
 
 ```python
 get(self)
@@ -594,7 +595,7 @@ get(self)
  > Return lines of table as a list
 
 ### EvTable.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1272)]
 
 ```python
 reformat(self, **kwargs)
@@ -604,7 +605,7 @@ reformat(self, **kwargs)
  > Force a re-shape of the entire table
 
 ### EvTable.reformat_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1297)]
 
 ```python
 reformat_column(self, index=None, **kwargs)

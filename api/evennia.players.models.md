@@ -3,21 +3,20 @@
 
 -------------------
 
+Player
 
- > Player
+The player class is an extension of the default Django user class,
+and is customized for the needs of Evennia.
 
- > The player class is an extension of the default Django user class,
- > and is customized for the needs of Evennia.
+We use the Player to store a more mud-friendly style of permission
+system as well as to allow the admin more flexibility by storing
+attributes on the Player.  Within the game we should normally use the
+Player manager's methods to create users so that permissions are set
+correctly.
 
- > We use the Player to store a more mud-friendly style of permission
- > system as well as to allow the admin more flexibility by storing
- > attributes on the Player.  Within the game we should normally use the
- > Player manager's methods to create users so that permissions are set
- > correctly.
-
- > To make the Player model more flexible for your own game, it can also
- > persistently store attributes of its own. This is ideal for extra
- > account info and OOC account configuration variables etc.
+To make the Player model more flexible for your own game, it can also
+persistently store attributes of its own. This is ideal for extra
+account info and OOC account configuration variables etc.
 
 -------------------
 
@@ -86,7 +85,7 @@ _(classes found in this module are **bold**)_
   is_bot - bool if this player is a bot and not a real player
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)

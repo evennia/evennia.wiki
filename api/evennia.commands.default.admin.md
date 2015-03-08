@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > Admin commands
+Admin commands
 
 -------------------
 

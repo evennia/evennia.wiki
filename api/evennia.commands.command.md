@@ -3,10 +3,9 @@
 
 -------------------
 
+The base Command class.
 
- > The base Command class.
-
- > All commands in Evennia inherit from the 'Command' class in this module.
+All commands in Evennia inherit from the 'Command' class in this module.
 
 -------------------
 

@@ -3,13 +3,12 @@
 
 -------------------
 
+Comsystem command module.
 
- > Comsystem command module.
-
- > Comm commands are OOC commands and intended to be made available to
- > the Player at all times (they go into the PlayerCmdSet). So we
- > make sure to homogenize self.caller to always be the player object
- > for easy handling.
+Comm commands are OOC commands and intended to be made available to
+the Player at all times (they go into the PlayerCmdSet). So we
+make sure to homogenize self.caller to always be the player object
+for easy handling.
 
 -------------------
 

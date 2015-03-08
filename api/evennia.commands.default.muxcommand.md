@@ -3,9 +3,8 @@
 
 -------------------
 
-
- > The command template for the default MUX-style command set. There
- > is also an Player/OOC version that makes sure caller is a Player object.
+The command template for the default MUX-style command set. There
+is also an Player/OOC version that makes sure caller is a Player object.
 
 -------------------
 

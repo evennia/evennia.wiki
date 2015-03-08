@@ -3,9 +3,8 @@
 
 -------------------
 
-
- > Bots are a special child typeclasses of
- > Player that are  controlled by the server.
+Bots are a special child typeclasses of
+Player that are  controlled by the server.
 
 -------------------
 
@@ -56,7 +55,7 @@ _(classes found in this module are **bold**)_
  > normal Portal session resync)
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -205,7 +204,7 @@ at_cmdset_creation(self)
  > into gear when it is initialized.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -346,13 +345,13 @@ func(self)
 -------------------
 
 ## IMC2Bot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L263)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L264)]
 
 
  > IMC2 Bot
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -419,7 +418,7 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### IMC2Bot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L325)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L326)]
 
 ```python
 execute_cmd(self, text=None, sessid=None)
@@ -429,7 +428,7 @@ execute_cmd(self, text=None, sessid=None)
  > Relay incoming data to connected channel.
 
 ### IMC2Bot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L314)]
 
 ```python
 msg(self, text=None, **kwargs)
@@ -439,7 +438,7 @@ msg(self, text=None, **kwargs)
  > Takes text from connected channel (only)
 
 ### IMC2Bot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L267)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L268)]
 
 ```python
 start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
@@ -466,7 +465,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
  > Bot for handling IRC connections.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -575,14 +574,14 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 -------------------
 
 ## RSSBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L217)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L216)]
 
 
  > An RSS relayer. The RSS protocol itself runs a ticker to update its feed at regular
  > intervals.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -649,7 +648,7 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### RSSBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L252)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L251)]
 
 ```python
 execute_cmd(self, text=None, sessid=None)
@@ -669,7 +668,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
  > Evennia -> outgoing protocol
 
 ### RSSBot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L222)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L221)]
 
 ```python
 start(self, ev_channel=None, rss_url=None, rss_rate=None)

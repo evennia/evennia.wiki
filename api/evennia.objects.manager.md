@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > Custom manager for Objects.
+Custom manager for Objects.
 
 -------------------
 
@@ -220,7 +219,7 @@ object_search(self, *args, **kwargs)
  > Search as an object globally or in a list of candidates and return
  > results. The result is always an Object. Always returns a list.
 
-#### Arguments:
+ > Arguments:
  > searchdata: (str or obj) The entity to match for. This is usually a
   key string but may also be an object itself. By default (if
   not attribute_name is set), this will search object.key and
@@ -409,7 +408,7 @@ object_search(self, *args, **kwargs)
  > Search as an object globally or in a list of candidates and return
  > results. The result is always an Object. Always returns a list.
 
-#### Arguments:
+ > Arguments:
  > searchdata: (str or obj) The entity to match for. This is usually a
   key string but may also be an object itself. By default (if
   not attribute_name is set), this will search object.key and

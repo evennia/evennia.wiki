@@ -11,4 +11,5 @@
 **Modules**
 
 - [evennia.server.profiling](evennia.server.profiling)
+  - [evennia.server.profiling.settings_mixin](evennia.server.profiling.settings_mixin)
 

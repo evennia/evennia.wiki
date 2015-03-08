@@ -3,13 +3,12 @@
 
 -------------------
 
+Attributes are arbitrary data stored on objects. Attributes supports
+both pure-string values and pickled arbitrary data.
 
- > Attributes are arbitrary data stored on objects. Attributes supports
- > both pure-string values and pickled arbitrary data.
-
- > Attributes are also used to implement Nicks. This module also contains
- > the Attribute- and NickHandlers as well as the NAttributeHandler,
- > which is a non-db version of Attributes.
+Attributes are also used to implement Nicks. This module also contains
+the Attribute- and NickHandlers as well as the NAttributeHandler,
+which is a non-db version of Attributes.
 
 -------------------
 

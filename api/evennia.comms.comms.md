@@ -3,10 +3,9 @@
 
 -------------------
 
+Default Typeclass for Comms.
 
- > Default Typeclass for Comms.
-
- > See objects.objects for more information on Typeclassing.
+See objects.objects for more information on Typeclassing.
 
 -------------------
 
@@ -54,7 +53,7 @@ _(classes found in this module are **bold**)_
  > types of communication channels.
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)

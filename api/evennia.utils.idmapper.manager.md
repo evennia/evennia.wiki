@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > IDmapper extension to the default manager.
+IDmapper extension to the default manager.
 
 -------------------
 

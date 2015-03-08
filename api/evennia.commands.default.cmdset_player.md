@@ -3,14 +3,13 @@
 
 -------------------
 
+This is the cmdset for Player (OOC) commands.  These are
+stored on the Player object and should thus be able to handle getting
+a Player object as caller rather than a Character.
 
- > This is the cmdset for Player (OOC) commands.  These are
- > stored on the Player object and should thus be able to handle getting
- > a Player object as caller rather than a Character.
-
- > Note - in order for session-rerouting (in MULTISESSION_MODE=2) to
- > function, all commands in this cmdset should use the self.msg()
- > command method rather than caller.msg().
+Note - in order for session-rerouting (in MULTISESSION_MODE=2) to
+function, all commands in this cmdset should use the self.msg()
+command method rather than caller.msg().
 
 -------------------
 

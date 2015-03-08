@@ -3,31 +3,30 @@
 
 -------------------
 
+This is the *abstract* django models for many of the database objects
+in Evennia. A django abstract (obs, not the same as a Python metaclass!) is
+a model which is not actually created in the database, but which only exists
+for other models to inherit from, to avoid code duplication. Any model can
+import and inherit from these classes.
 
- > This is the *abstract* django models for many of the database objects
- > in Evennia. A django abstract (obs, not the same as a Python metaclass!) is
- > a model which is not actually created in the database, but which only exists
- > for other models to inherit from, to avoid code duplication. Any model can
- > import and inherit from these classes.
+Attributes are database objects stored on other objects. The implementing
+class needs to supply a ForeignKey field attr_object pointing to the kind
+of object being mapped. Attributes storing iterables actually store special
+types of iterables named PackedList/PackedDict respectively. These make
+sure to save changes to them to database - this is criticial in order to
+allow for obj.db.mylist[2] = data. Also, all dbobjects are saved as
+dbrefs but are also aggressively cached.
 
- > Attributes are database objects stored on other objects. The implementing
- > class needs to supply a ForeignKey field attr_object pointing to the kind
- > of object being mapped. Attributes storing iterables actually store special
- > types of iterables named PackedList/PackedDict respectively. These make
- > sure to save changes to them to database - this is criticial in order to
- > allow for obj.db.mylist[2] = data. Also, all dbobjects are saved as
- > dbrefs but are also aggressively cached.
+TypedObjects are objects 'decorated' with a typeclass - that is, the typeclass
+(which is a normal Python class implementing some special tricks with its
+get/set attribute methods, allows for the creation of all sorts of different
+objects all with the same database object underneath. Usually attributes are
+used to permanently store things not hard-coded as field on the database object.
+The admin should usually not have to deal directly  with the database object
+layer.
 
- > TypedObjects are objects 'decorated' with a typeclass - that is, the typeclass
- > (which is a normal Python class implementing some special tricks with its
- > get/set attribute methods, allows for the creation of all sorts of different
- > objects all with the same database object underneath. Usually attributes are
- > used to permanently store things not hard-coded as field on the database object.
- > The admin should usually not have to deal directly  with the database object
- > layer.
-
- > This module also contains the Managers for the respective models; inherit from
- > these to create custom managers.
+This module also contains the Managers for the respective models; inherit from
+these to create custom managers.
 
 -------------------
 
@@ -70,7 +69,7 @@ _(classes found in this module are **bold**)_
 -------------------
 
 ### post_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L70)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L71)]
 
 ```python
 post_save(sender, instance, created=None, **kwargs)
@@ -84,7 +83,7 @@ post_save(sender, instance, created=None, **kwargs)
 -------------------
 
 ## TypeclassBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L78)]
 
 
  > Metaclass which should be set for the root of model proxies
@@ -102,7 +101,7 @@ post_save(sender, instance, created=None, **kwargs)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L119)]
 
 
  > Abstract Django model.
@@ -122,7 +121,7 @@ post_save(sender, instance, created=None, **kwargs)
   ndb - non-persistent attribute storage
 
 ### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -158,7 +157,7 @@ __init__(self, *args, **kwargs)
 #### Handler: `TypedObject.tags`
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L398)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -173,7 +172,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   object-typeclass method access, which use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L403)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L409)]
 
 ```python
 check_permstring(self, permstring=None)
@@ -184,7 +183,7 @@ check_permstring(self, permstring=None)
  > involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L437)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L443)]
 
 ```python
 delete(self)
@@ -194,7 +193,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L457)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L463)]
 
 ```python
 flush_from_cache(self)
@@ -206,7 +205,7 @@ flush_from_cache(self)
 since it will be recreated as a new Typeclass instance.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L294)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L300)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -226,7 +225,7 @@ is_typeclass(self, typeclass, exact=True)
   parents.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L324)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
@@ -247,7 +246,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
  > to create a new object and just swap the player over to
  > that one instead.
 
-#### Arguments:
+ > Arguments:
  > new_typeclass (path/classobj) - type to switch to
  > clean_attributes (bool/list) - will delete all attributes
   stored on this object (but not any

@@ -3,54 +3,53 @@
 
 -------------------
 
+TickerHandler
 
- > TickerHandler
+This implements an efficient Ticker which uses a subscription
+model to 'tick' subscribed objects at regular intervals.
 
- > This implements an efficient Ticker which uses a subscription
- > model to 'tick' subscribed objects at regular intervals.
+The ticker mechanism is used by importing and accessing
+the instantiated TICKER_HANDLER instance in this module. This
+instance is run by the server; it will save its status across
+server reloads and be started automaticall on boot.
 
- > The ticker mechanism is used by importing and accessing
- > the instantiated TICKER_HANDLER instance in this module. This
- > instance is run by the server; it will save its status across
- > server reloads and be started automaticall on boot.
+Example:
 
- > Example:
+    from evennia.scripts.tickerhandler import TICKER_HANDLER
 
-  from evennia.scripts.tickerhandler import TICKER_HANDLER
+    # tick myobj every 15 seconds
+    TICKER_HANDLER.add(myobj, 15)
 
-  # tick myobj every 15 seconds
-  TICKER_HANDLER.add(myobj, 15)
+The handler will by default try to call a hook "at_tick()"
+on the subscribing object. The hook's name can be changed
+if the "hook_key" keyword is given to the add() method (only
+one such alternate name per interval though). The
+handler will transparently set up and add new timers behind
+the scenes to tick at given intervals, using a TickerPool.
 
- > The handler will by default try to call a hook "at_tick()"
- > on the subscribing object. The hook's name can be changed
- > if the "hook_key" keyword is given to the add() method (only
- > one such alternate name per interval though). The
- > handler will transparently set up and add new timers behind
- > the scenes to tick at given intervals, using a TickerPool.
+To remove:
 
- > To remove:
+    TICKER_HANDLER.remove(myobj, 15)
 
-  TICKER_HANDLER.remove(myobj, 15)
-
- > The interval must be given since a single object can be subcribed
- > to many different tickers at the same time.
+The interval must be given since a single object can be subcribed
+to many different tickers at the same time.
 
 
- > The TickerHandler's functionality can be overloaded by modifying the
- > Ticker class and then changing TickerPool and TickerHandler to use the
- > custom classes
+The TickerHandler's functionality can be overloaded by modifying the
+Ticker class and then changing TickerPool and TickerHandler to use the
+custom classes
 
- > class MyTicker(Ticker):
-  # [doing custom stuff]
+class MyTicker(Ticker):
+    # [doing custom stuff]
 
- > class MyTickerPool(TickerPool):
-  ticker_class = MyTicker
- > class MyTickerHandler(TickerHandler):
-  ticker_pool_class = MyTickerPool
+class MyTickerPool(TickerPool):
+    ticker_class = MyTicker
+class MyTickerHandler(TickerHandler):
+    ticker_pool_class = MyTickerPool
 
- > If one wants to duplicate TICKER_HANDLER's auto-saving feature in
- > a  custom handler one can make a custom AT_STARTSTOP_MODULE entry to
- > call the handler's save() and restore() methods when the server reboots.
+If one wants to duplicate TICKER_HANDLER's auto-saving feature in
+a  custom handler one can make a custom AT_STARTSTOP_MODULE entry to
+call the handler's save() and restore() methods when the server reboots.
 
 -------------------
 

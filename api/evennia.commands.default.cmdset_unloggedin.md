@@ -3,10 +3,9 @@
 
 -------------------
 
-
- > This module describes the unlogged state of the default game.
- > The setting STATE_UNLOGGED should be set to the python path
- > of the state instance in this module.
+This module describes the unlogged state of the default game.
+The setting STATE_UNLOGGED should be set to the python path
+of the state instance in this module.
 
 -------------------
 
