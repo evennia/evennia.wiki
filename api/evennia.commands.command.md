@@ -151,7 +151,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)]
 
 ```python
-match(self, cmdname=None)
+match(self, cmdname)
 ```
 
 
@@ -214,7 +214,7 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
 
 ```python
-__init__(mcs=None, *args, **kwargs)
+__init__(mcs, *args, **kwargs)
 ```
 
 

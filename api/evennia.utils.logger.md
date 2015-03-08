@@ -52,7 +52,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 
 ```python
-log_dep(depmsg=None)
+log_dep(depmsg)
 ```
 
 
@@ -63,7 +63,7 @@ log_dep(depmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 
 ```python
-log_dep(depmsg=None)
+log_dep(depmsg)
 ```
 
 
@@ -74,7 +74,7 @@ log_dep(depmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 
 ```python
-log_err(errmsg=None)
+log_err(errmsg)
 ```
 
 
@@ -87,7 +87,7 @@ log_err(errmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 
 ```python
-log_err(errmsg=None)
+log_err(errmsg)
 ```
 
 
@@ -113,7 +113,7 @@ log_file(msg, filename="game.log")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 
 ```python
-log_info(infomsg=None)
+log_info(infomsg)
 ```
 
 
@@ -126,7 +126,7 @@ log_info(infomsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 
 ```python
-log_info(infomsg=None)
+log_info(infomsg)
 ```
 
 
@@ -165,7 +165,7 @@ log_trace(errmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 
 ```python
-log_warn(warnmsg=None)
+log_warn(warnmsg)
 ```
 
 
@@ -178,7 +178,7 @@ log_warn(warnmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 
 ```python
-log_warn(warnmsg=None)
+log_warn(warnmsg)
 ```
 
 

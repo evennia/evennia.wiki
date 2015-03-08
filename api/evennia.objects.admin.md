@@ -118,7 +118,7 @@ get_form(self, request, obj=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
 
 ```python
-save_model(self, request, obj, form, change=None)
+save_model(self, request, obj, form, change)
 ```
 
 

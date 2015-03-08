@@ -148,7 +148,7 @@ channel_prefix(self, msg=None, emit=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L66)]
 
 ```python
-connect(self, player=None)
+connect(self, player)
 ```
 
 
@@ -168,7 +168,7 @@ delete(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L83)]
 
 ```python
-disconnect(self, player=None)
+disconnect(self, player)
 ```
 
 
@@ -232,7 +232,7 @@ format_senders(self, senders=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L57)]
 
 ```python
-has_connection(self, player=None)
+has_connection(self, player)
 ```
 
 
@@ -289,7 +289,7 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L230)]
 
 ```python
-pose_transform(self, msg, sender_string=None)
+pose_transform(self, msg, sender_string)
 ```
 
 
@@ -299,7 +299,7 @@ pose_transform(self, msg, sender_string=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L291)]
 
 ```python
-post_join_channel(self, joiner=None)
+post_join_channel(self, joiner)
 ```
 
 
@@ -309,7 +309,7 @@ post_join_channel(self, joiner=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L304)]
 
 ```python
-post_leave_channel(self, leaver=None)
+post_leave_channel(self, leaver)
 ```
 
 
@@ -319,7 +319,7 @@ post_leave_channel(self, leaver=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L319)]
 
 ```python
-post_send_message(self, msg=None)
+post_send_message(self, msg)
 ```
 
 
@@ -329,7 +329,7 @@ post_send_message(self, msg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L284)]
 
 ```python
-pre_join_channel(self, joiner=None)
+pre_join_channel(self, joiner)
 ```
 
 
@@ -340,7 +340,7 @@ pre_join_channel(self, joiner=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L297)]
 
 ```python
-pre_leave_channel(self, leaver=None)
+pre_leave_channel(self, leaver)
 ```
 
 
@@ -351,7 +351,7 @@ pre_leave_channel(self, leaver=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L310)]
 
 ```python
-pre_send_message(self, msg=None)
+pre_send_message(self, msg)
 ```
 
 

@@ -55,7 +55,7 @@ format_help_entry(title, help_text, aliases=None, suggested=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
 
 ```python
-format_help_list(hdict_cmds, hdict_db=None)
+format_help_list(hdict_cmds, hdict_db)
 ```
 
 

@@ -158,7 +158,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L558)]
 
 ```python
-table_format(self, table=None)
+table_format(self, table)
 ```
 
 

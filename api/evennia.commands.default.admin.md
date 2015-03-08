@@ -44,7 +44,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/admin.py#L102)]
 
 ```python
-list_bans(banlist=None)
+list_bans(banlist)
 ```
 
 

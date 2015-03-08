@@ -338,7 +338,8 @@ def func2md(func, clsname="", depth=3):
     args, kwargs = [], []
     spec = getargspec(func)
     vargsname, kwargsname = spec.varargs, spec.keywords
-    vargs, defaults = list(makeiter(spec.args)), list(makeiter(spec.defaults))
+    vargs = list(makeiter(spec.args)) if spec.args else []
+    defaults = list(makeiter(spec.defaults)) if spec.defaults else []
 
     while vargs:
         if vargs and vargs[0] == "self":

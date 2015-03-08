@@ -72,7 +72,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L71)]
 
 ```python
-post_save(sender, instance, created=None, **kwargs)
+post_save(sender, instance, created, **kwargs)
 ```
 
 
@@ -175,7 +175,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L409)]
 
 ```python
-check_permstring(self, permstring=None)
+check_permstring(self, permstring)
 ```
 
 

@@ -119,7 +119,7 @@ all_sessions_portal_sync(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L431)]
 
 ```python
-announce_all(self, message=None)
+announce_all(self, message)
 ```
 
 
@@ -207,7 +207,7 @@ get_all_sync_data(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L98)]
 
 ```python
-get_session(self, sessid=None)
+get_session(self, sessid)
 ```
 
 
@@ -262,7 +262,7 @@ player_count(self, count=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L139)]
 
 ```python
-portal_connect(self, portalsession=None)
+portal_connect(self, portalsession)
 ```
 
 
@@ -277,7 +277,7 @@ portal_connect(self, portalsession=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L179)]
 
 ```python
-portal_disconnect(self, sessid=None)
+portal_disconnect(self, sessid)
 ```
 
 
@@ -288,7 +288,7 @@ portal_disconnect(self, sessid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L164)]
 
 ```python
-portal_session_sync(self, portalsessiondata=None)
+portal_session_sync(self, portalsessiondata)
 ```
 
 
@@ -299,7 +299,7 @@ portal_session_sync(self, portalsessiondata=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L189)]
 
 ```python
-portal_sessions_sync(self, portalsessions=None)
+portal_sessions_sync(self, portalsessions)
 ```
 
 
@@ -324,7 +324,7 @@ portal_shutdown(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L403)]
 
 ```python
-session_from_player(self, player, sessid=None)
+session_from_player(self, player, sessid)
 ```
 
 
@@ -334,7 +334,7 @@ session_from_player(self, player, sessid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L395)]
 
 ```python
-session_from_sessid(self, sessid=None)
+session_from_sessid(self, sessid)
 ```
 
 
@@ -344,7 +344,7 @@ session_from_sessid(self, sessid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L421)]
 
 ```python
-sessions_from_puppet(self, puppet=None)
+sessions_from_puppet(self, puppet)
 ```
 
 
@@ -354,7 +354,7 @@ sessions_from_puppet(self, puppet=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L414)]
 
 ```python
-sessions_from_player(self, player=None)
+sessions_from_player(self, player)
 ```
 
 
@@ -364,7 +364,7 @@ sessions_from_player(self, player=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L421)]
 
 ```python
-sessions_from_puppet(self, puppet=None)
+sessions_from_puppet(self, puppet)
 ```
 
 
@@ -374,7 +374,7 @@ sessions_from_puppet(self, puppet=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L225)]
 
 ```python
-start_bot_session(self, protocol_path, configdict=None)
+start_bot_session(self, protocol_path, configdict)
 ```
 
 
@@ -439,7 +439,7 @@ get_all_sync_data(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L98)]
 
 ```python
-get_session(self, sessid=None)
+get_session(self, sessid)
 ```
 
 

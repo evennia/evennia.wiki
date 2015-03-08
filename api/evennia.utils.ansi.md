@@ -83,7 +83,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L382)]
 
 ```python
-group(lst, n=None)
+group(lst, n)
 ```
 
 
@@ -95,7 +95,7 @@ group(lst, n=None)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6456f8c>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb64a3f8c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -107,7 +107,7 @@ parse_ansi(string, strip_ansi=False, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L375)]
 
 ```python
-raw(string=None)
+raw(string)
 ```
 
 
@@ -119,7 +119,7 @@ raw(string=None)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6456f8c>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb64a3f8c>)
 ```
 
 
@@ -140,7 +140,7 @@ strip_raw_ansi(string, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L468)]
 
 ```python
-__init__(cls=None, *args, **kwargs)
+__init__(cls, *args, **kwargs)
 ```
 
 
@@ -190,7 +190,7 @@ parse_ansi(self, string, strip_ansi=False, xterm256=False, mxp=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L175)]
 
 ```python
-strip_mxp(self, string=None)
+strip_mxp(self, string)
 ```
 
 
@@ -200,7 +200,7 @@ strip_mxp(self, string=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L169)]
 
 ```python
-strip_raw_codes(self, string=None)
+strip_raw_codes(self, string)
 ```
 
 
@@ -210,7 +210,7 @@ strip_raw_codes(self, string=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L78)]
 
 ```python
-sub_ansi(self, ansimatch=None)
+sub_ansi(self, ansimatch)
 ```
 
 
@@ -221,7 +221,7 @@ sub_ansi(self, ansimatch=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L85)]
 
 ```python
-sub_xterm256(self, rgbmatch=None)
+sub_xterm256(self, rgbmatch)
 ```
 
 
@@ -475,7 +475,7 @@ wrapped(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L889)]
 
 ```python
-join(self, iterable=None)
+join(self, iterable)
 ```
 
 

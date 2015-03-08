@@ -227,7 +227,7 @@ wrapping behaviour.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L313)]
 
 ```python
-__init__(self, data=None, **kwargs)
+__init__(self, data, **kwargs)
 ```
 
 
@@ -379,7 +379,7 @@ reformat(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L700)]
 
 ```python
-replace_data(self, data=None, **kwargs)
+replace_data(self, data, **kwargs)
 ```
 
 
@@ -469,7 +469,7 @@ reformat(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L901)]
 
 ```python
-reformat_cell(self, index=None, **kwargs)
+reformat_cell(self, index, **kwargs)
 ```
 
 
@@ -661,7 +661,7 @@ reformat(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1480)]
 
 ```python
-reformat_column(self, index=None, **kwargs)
+reformat_column(self, index, **kwargs)
 ```
 
 

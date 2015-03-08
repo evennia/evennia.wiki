@@ -116,7 +116,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -254,7 +254,7 @@ remove(self, key, raise_exception=False, category=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L483)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -270,7 +270,7 @@ __init__(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L496)]
 
 ```python
-add(self, key, value=None)
+add(self, key, value)
 ```
 
 
@@ -300,7 +300,7 @@ clear(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L492)]
 
 ```python
-get(self, key=None)
+get(self, key)
 ```
 
 
@@ -310,7 +310,7 @@ get(self, key=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L488)]
 
 ```python
-has(self, key=None)
+has(self, key)
 ```
 
 
@@ -320,7 +320,7 @@ has(self, key=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L501)]
 
 ```python
-remove(self, key=None)
+remove(self, key)
 ```
 
 
@@ -344,7 +344,7 @@ remove(self, key=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 

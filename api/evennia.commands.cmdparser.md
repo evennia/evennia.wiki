@@ -37,7 +37,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)]
 
 ```python
-at_multimatch_cmd(caller, matches=None)
+at_multimatch_cmd(caller, matches)
 ```
 
 
@@ -48,7 +48,7 @@ at_multimatch_cmd(caller, matches=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)]
 
 ```python
-at_multimatch_input(ostring=None)
+at_multimatch_input(ostring)
 ```
 
 

@@ -87,7 +87,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L203)]
 
 ```python
-save_model(self, request, obj, form, change=None)
+save_model(self, request, obj, form, change)
 ```
 
 

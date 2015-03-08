@@ -164,7 +164,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)]
 
 ```python
-remove_receiver(self, receivers=None)
+remove_receiver(self, receivers)
 ```
 
 
@@ -174,7 +174,7 @@ remove_receiver(self, receivers=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)]
 
 ```python
-remove_sender(self, senders=None)
+remove_sender(self, senders)
 ```
 
 
@@ -225,7 +225,7 @@ access(self, accessing_obj, access_type="read", default=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)]
 
 ```python
-remove_receiver(self, obj=None)
+remove_receiver(self, obj)
 ```
 
 
@@ -235,7 +235,7 @@ remove_receiver(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)]
 
 ```python
-remove_sender(self, obj=None)
+remove_sender(self, obj)
 ```
 
 

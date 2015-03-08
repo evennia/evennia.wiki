@@ -152,7 +152,7 @@ cmdset_storage_get(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123)]
 
 ```python
-cmdset_storage_set(self, value=None)
+cmdset_storage_set(self, value)
 ```
 
 

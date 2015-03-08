@@ -85,7 +85,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L61)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -104,7 +104,7 @@ __init__(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L83)]
 
 ```python
-add(self, sessid, oobfuncname=None, *args, **kwargs)
+add(self, sessid, oobfuncname, *args, **kwargs)
 ```
 
 
@@ -166,7 +166,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L333)]
 
 ```python
-add_attribute_monitor(self, obj, sessid, attr_name, oobfuncname=None, *args, \
+add_attribute_monitor(self, obj, sessid, attr_name, oobfuncname, *args, \
     **kwargs)
 ```
 
@@ -184,7 +184,7 @@ add_attribute_monitor(self, obj, sessid, attr_name, oobfuncname=None, *args, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L278)]
 
 ```python
-add_field_monitor(self, obj, sessid, field_name, oobfuncname=None, *args, \
+add_field_monitor(self, obj, sessid, field_name, oobfuncname, *args, \
     **kwargs)
 ```
 
@@ -229,7 +229,7 @@ add_repeater(self, obj, sessid, oobfuncname, interval=20, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L392)]
 
 ```python
-execute_cmd(self, session, oobfuncname=None, *args, **kwargs)
+execute_cmd(self, session, oobfuncname, *args, **kwargs)
 ```
 
 
@@ -248,7 +248,7 @@ If the oobfuncname is a valid oob function, `args` and
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L371)]
 
 ```python
-get_all_monitors(self, sessid=None)
+get_all_monitors(self, sessid)
 ```
 
 
@@ -265,7 +265,7 @@ the monitoring the Session with the given sessid is doing.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L353)]
 
 ```python
-remove_attribute_monitor(self, obj, sessid, attr_name, oobfuncname=None)
+remove_attribute_monitor(self, obj, sessid, attr_name, oobfuncname)
 ```
 
 

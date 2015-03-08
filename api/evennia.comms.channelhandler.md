@@ -146,7 +146,7 @@ __init__(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L129)]
 
 ```python
-add_channel(self, channel=None)
+add_channel(self, channel)
 ```
 
 
@@ -169,7 +169,7 @@ clear(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
 
 ```python
-get_cmdset(self, source_object=None)
+get_cmdset(self, source_object)
 ```
 
 

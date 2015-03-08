@@ -88,7 +88,7 @@ get_readonly_fields(self, request, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)]
 
 ```python
-key(self, instance=None)
+key(self, instance)
 ```
 
 
@@ -98,7 +98,7 @@ key(self, instance=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)]
 
 ```python
-strvalue(self, instance=None)
+strvalue(self, instance)
 ```
 
 
@@ -108,7 +108,7 @@ strvalue(self, instance=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)]
 
 ```python
-value(self, instance=None)
+value(self, instance)
 ```
 
 

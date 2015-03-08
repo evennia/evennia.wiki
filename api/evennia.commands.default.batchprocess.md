@@ -75,7 +75,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L110)]
 
 ```python
-batch_cmd_exec(caller=None)
+batch_cmd_exec(caller)
 ```
 
 
@@ -86,7 +86,7 @@ batch_cmd_exec(caller=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L126)]
 
 ```python
-batch_code_exec(caller=None)
+batch_code_exec(caller)
 ```
 
 
@@ -97,7 +97,7 @@ batch_code_exec(caller=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L100)]
 
 ```python
-format_code(entry=None)
+format_code(entry)
 ```
 
 
@@ -108,7 +108,7 @@ format_code(entry=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L83)]
 
 ```python
-format_header(caller, entry=None)
+format_header(caller, entry)
 ```
 
 
@@ -119,7 +119,7 @@ format_header(caller, entry=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/batchprocess.py#L185)]
 
 ```python
-purge_processor(caller=None)
+purge_processor(caller)
 ```
 
 

@@ -189,7 +189,7 @@ check_from_attr(self, obj, attr, clear=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L299)]
 
 ```python
-check_has_attr(self, obj, attr=None)
+check_has_attr(self, obj, attr)
 ```
 
 
@@ -200,7 +200,7 @@ check_has_attr(self, obj, attr=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L290)]
 
 ```python
-check_to_attr(self, obj, attr=None)
+check_to_attr(self, obj, attr)
 ```
 
 
@@ -223,7 +223,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L311)]
 
 ```python
-get_attr(self, obj, attr=None)
+get_attr(self, obj, attr)
 ```
 
 
@@ -528,7 +528,7 @@ format_attributes(self, obj, attrname=None, crop=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1756)]
 
 ```python
-format_output(self, obj, avail_cmdset=None)
+format_output(self, obj, avail_cmdset)
 ```
 
 
@@ -550,7 +550,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1713)]
 
 ```python
-list_attribute(self, crop, attr, value=None)
+list_attribute(self, crop, attr, value)
 ```
 
 
@@ -1089,7 +1089,7 @@ __init__(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1346)]
 
 ```python
-check_attr(self, obj, attr_name=None)
+check_attr(self, obj, attr_name)
 ```
 
 
@@ -1104,7 +1104,7 @@ check_attr(self, obj, attr_name=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1334)]
 
 ```python
-check_obj(self, obj=None)
+check_obj(self, obj)
 ```
 
 
@@ -1141,7 +1141,7 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1367)]
 
 ```python
-rm_attr(self, obj, attr=None)
+rm_attr(self, obj, attr)
 ```
 
 
@@ -1151,7 +1151,7 @@ rm_attr(self, obj, attr=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1378)]
 
 ```python
-set_attr(self, obj, attr, value=None)
+set_attr(self, obj, attr, value)
 ```
 
 
@@ -1161,7 +1161,7 @@ set_attr(self, obj, attr, value=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1357)]
 
 ```python
-view_attr(self, obj, attr=None)
+view_attr(self, obj, attr)
 ```
 
 

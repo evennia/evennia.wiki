@@ -154,7 +154,7 @@ __init__(self, cmdsetobj=None, key=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)]
 
 ```python
-add(self, cmd=None)
+add(self, cmd)
 ```
 
 
@@ -197,7 +197,7 @@ count(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)]
 
 ```python
-get(self, cmd=None)
+get(self, cmd)
 ```
 
 
@@ -234,7 +234,7 @@ get_system_cmds(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)]
 
 ```python
-make_unique(self, caller=None)
+make_unique(self, caller)
 ```
 
 
@@ -249,7 +249,7 @@ make_unique(self, caller=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)]
 
 ```python
-remove(self, cmd=None)
+remove(self, cmd)
 ```
 
 

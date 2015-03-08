@@ -129,7 +129,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1059)]
 
 ```python
-announce_move_from(self, destination=None)
+announce_move_from(self, destination)
 ```
 
 
@@ -143,7 +143,7 @@ announce_move_from(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1076)]
 
 ```python
-announce_move_to(self, source_location=None)
+announce_move_to(self, source_location)
 ```
 
 
@@ -156,7 +156,7 @@ announce_move_to(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1033)]
 
 ```python
-at_access(self, result, accessing_obj, access_type=None, **kwargs)
+at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
@@ -170,7 +170,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1302)]
 
 ```python
-at_after_move(self, source_location=None)
+at_after_move(self, source_location)
 ```
 
 
@@ -180,7 +180,7 @@ at_after_move(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1145)]
 
 ```python
-at_after_traverse(self, traversing_object, source_location=None)
+at_after_traverse(self, traversing_object, source_location)
 ```
 
 
@@ -193,7 +193,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1046)]
 
 ```python
-at_before_move(self, destination=None)
+at_before_move(self, destination)
 ```
 
 
@@ -209,7 +209,7 @@ at_before_move(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1126)]
 
 ```python
-at_before_traverse(self, traversing_object=None)
+at_before_traverse(self, traversing_object)
 ```
 
 
@@ -250,7 +250,7 @@ at_desc(self, looker=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1246)]
 
 ```python
-at_drop(self, dropper=None)
+at_drop(self, dropper)
 ```
 
 
@@ -262,7 +262,7 @@ at_drop(self, dropper=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1154)]
 
 ```python
-at_failed_traverse(self, traversing_object=None)
+at_failed_traverse(self, traversing_object)
 ```
 
 
@@ -288,7 +288,7 @@ at_first_save(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1236)]
 
 ```python
-at_get(self, getter=None)
+at_get(self, getter)
 ```
 
 
@@ -383,7 +383,7 @@ at_object_delete(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1108)]
 
 ```python
-at_object_leave(self, moved_obj, target_location=None)
+at_object_leave(self, moved_obj, target_location)
 ```
 
 
@@ -396,7 +396,7 @@ at_object_leave(self, moved_obj, target_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1117)]
 
 ```python
-at_object_receive(self, moved_obj, source_location=None)
+at_object_receive(self, moved_obj, source_location)
 ```
 
 
@@ -453,7 +453,7 @@ at_pre_unpuppet(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1254)]
 
 ```python
-at_say(self, speaker, message=None)
+at_say(self, speaker, message)
 ```
 
 
@@ -492,7 +492,7 @@ at_server_shutdown(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
 
 ```python
-at_traverse(self, traversing_object, target_location=None)
+at_traverse(self, traversing_object, target_location)
 ```
 
 
@@ -705,7 +705,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1198)]
 
 ```python
-return_appearance(self, pobject=None)
+return_appearance(self, pobject)
 ```
 
 
@@ -888,7 +888,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1059)]
 
 ```python
-announce_move_from(self, destination=None)
+announce_move_from(self, destination)
 ```
 
 
@@ -902,7 +902,7 @@ announce_move_from(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1076)]
 
 ```python
-announce_move_to(self, source_location=None)
+announce_move_to(self, source_location)
 ```
 
 
@@ -915,7 +915,7 @@ announce_move_to(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1033)]
 
 ```python
-at_access(self, result, accessing_obj, access_type=None, **kwargs)
+at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
@@ -929,7 +929,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1099)]
 
 ```python
-at_after_move(self, source_location=None)
+at_after_move(self, source_location)
 ```
 
 
@@ -942,7 +942,7 @@ at_after_move(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1492)]
 
 ```python
-at_after_traverse(self, traversing_object, source_location=None)
+at_after_traverse(self, traversing_object, source_location)
 ```
 
 
@@ -952,7 +952,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1046)]
 
 ```python
-at_before_move(self, destination=None)
+at_before_move(self, destination)
 ```
 
 
@@ -968,7 +968,7 @@ at_before_move(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1126)]
 
 ```python
-at_before_traverse(self, traversing_object=None)
+at_before_traverse(self, traversing_object)
 ```
 
 
@@ -1008,7 +1008,7 @@ at_desc(self, looker=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1246)]
 
 ```python
-at_drop(self, dropper=None)
+at_drop(self, dropper)
 ```
 
 
@@ -1020,7 +1020,7 @@ at_drop(self, dropper=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1498)]
 
 ```python
-at_failed_traverse(self, traversing_object=None)
+at_failed_traverse(self, traversing_object)
 ```
 
 
@@ -1049,7 +1049,7 @@ at_first_save(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1236)]
 
 ```python
-at_get(self, getter=None)
+at_get(self, getter)
 ```
 
 
@@ -1141,7 +1141,7 @@ at_object_delete(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1108)]
 
 ```python
-at_object_leave(self, moved_obj, target_location=None)
+at_object_leave(self, moved_obj, target_location)
 ```
 
 
@@ -1154,7 +1154,7 @@ at_object_leave(self, moved_obj, target_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1117)]
 
 ```python
-at_object_receive(self, moved_obj, source_location=None)
+at_object_receive(self, moved_obj, source_location)
 ```
 
 
@@ -1218,7 +1218,7 @@ at_pre_unpuppet(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1254)]
 
 ```python
-at_say(self, speaker, message=None)
+at_say(self, speaker, message)
 ```
 
 
@@ -1257,7 +1257,7 @@ at_server_shutdown(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1476)]
 
 ```python
-at_traverse(self, traversing_object, target_location=None)
+at_traverse(self, traversing_object, target_location)
 ```
 
 
@@ -1349,7 +1349,7 @@ copy(self, new_key=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1384)]
 
 ```python
-create_exit_cmdset(self, exidbobj=None)
+create_exit_cmdset(self, exidbobj)
 ```
 
 
@@ -1484,7 +1484,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1198)]
 
 ```python
-return_appearance(self, pobject=None)
+return_appearance(self, pobject)
 ```
 
 
@@ -1805,7 +1805,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1059)]
 
 ```python
-announce_move_from(self, destination=None)
+announce_move_from(self, destination)
 ```
 
 
@@ -1819,7 +1819,7 @@ announce_move_from(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1076)]
 
 ```python
-announce_move_to(self, source_location=None)
+announce_move_to(self, source_location)
 ```
 
 
@@ -1832,7 +1832,7 @@ announce_move_to(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1033)]
 
 ```python
-at_access(self, result, accessing_obj, access_type=None, **kwargs)
+at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
@@ -1846,7 +1846,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1099)]
 
 ```python
-at_after_move(self, source_location=None)
+at_after_move(self, source_location)
 ```
 
 
@@ -1859,7 +1859,7 @@ at_after_move(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1145)]
 
 ```python
-at_after_traverse(self, traversing_object, source_location=None)
+at_after_traverse(self, traversing_object, source_location)
 ```
 
 
@@ -1872,7 +1872,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1046)]
 
 ```python
-at_before_move(self, destination=None)
+at_before_move(self, destination)
 ```
 
 
@@ -1888,7 +1888,7 @@ at_before_move(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1126)]
 
 ```python
-at_before_traverse(self, traversing_object=None)
+at_before_traverse(self, traversing_object)
 ```
 
 
@@ -1929,7 +1929,7 @@ at_desc(self, looker=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1246)]
 
 ```python
-at_drop(self, dropper=None)
+at_drop(self, dropper)
 ```
 
 
@@ -1941,7 +1941,7 @@ at_drop(self, dropper=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1154)]
 
 ```python
-at_failed_traverse(self, traversing_object=None)
+at_failed_traverse(self, traversing_object)
 ```
 
 
@@ -1967,7 +1967,7 @@ at_first_save(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1236)]
 
 ```python
-at_get(self, getter=None)
+at_get(self, getter)
 ```
 
 
@@ -2060,7 +2060,7 @@ at_object_delete(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1108)]
 
 ```python
-at_object_leave(self, moved_obj, target_location=None)
+at_object_leave(self, moved_obj, target_location)
 ```
 
 
@@ -2073,7 +2073,7 @@ at_object_leave(self, moved_obj, target_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1117)]
 
 ```python
-at_object_receive(self, moved_obj, source_location=None)
+at_object_receive(self, moved_obj, source_location)
 ```
 
 
@@ -2137,7 +2137,7 @@ at_pre_unpuppet(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1254)]
 
 ```python
-at_say(self, speaker, message=None)
+at_say(self, speaker, message)
 ```
 
 
@@ -2176,7 +2176,7 @@ at_server_shutdown(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
 
 ```python
-at_traverse(self, traversing_object, target_location=None)
+at_traverse(self, traversing_object, target_location)
 ```
 
 
@@ -2389,7 +2389,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1198)]
 
 ```python
-return_appearance(self, pobject=None)
+return_appearance(self, pobject)
 ```
 
 
@@ -2567,7 +2567,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1059)]
 
 ```python
-announce_move_from(self, destination=None)
+announce_move_from(self, destination)
 ```
 
 
@@ -2581,7 +2581,7 @@ announce_move_from(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1076)]
 
 ```python
-announce_move_to(self, source_location=None)
+announce_move_to(self, source_location)
 ```
 
 
@@ -2594,7 +2594,7 @@ announce_move_to(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1033)]
 
 ```python
-at_access(self, result, accessing_obj, access_type=None, **kwargs)
+at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
@@ -2608,7 +2608,7 @@ at_access(self, result, accessing_obj, access_type=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1099)]
 
 ```python
-at_after_move(self, source_location=None)
+at_after_move(self, source_location)
 ```
 
 
@@ -2621,7 +2621,7 @@ at_after_move(self, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1145)]
 
 ```python
-at_after_traverse(self, traversing_object, source_location=None)
+at_after_traverse(self, traversing_object, source_location)
 ```
 
 
@@ -2634,7 +2634,7 @@ at_after_traverse(self, traversing_object, source_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1046)]
 
 ```python
-at_before_move(self, destination=None)
+at_before_move(self, destination)
 ```
 
 
@@ -2650,7 +2650,7 @@ at_before_move(self, destination=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1126)]
 
 ```python
-at_before_traverse(self, traversing_object=None)
+at_before_traverse(self, traversing_object)
 ```
 
 
@@ -2691,7 +2691,7 @@ at_desc(self, looker=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1246)]
 
 ```python
-at_drop(self, dropper=None)
+at_drop(self, dropper)
 ```
 
 
@@ -2703,7 +2703,7 @@ at_drop(self, dropper=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1154)]
 
 ```python
-at_failed_traverse(self, traversing_object=None)
+at_failed_traverse(self, traversing_object)
 ```
 
 
@@ -2729,7 +2729,7 @@ at_first_save(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1236)]
 
 ```python
-at_get(self, getter=None)
+at_get(self, getter)
 ```
 
 
@@ -2822,7 +2822,7 @@ at_object_delete(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1108)]
 
 ```python
-at_object_leave(self, moved_obj, target_location=None)
+at_object_leave(self, moved_obj, target_location)
 ```
 
 
@@ -2835,7 +2835,7 @@ at_object_leave(self, moved_obj, target_location=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1117)]
 
 ```python
-at_object_receive(self, moved_obj, source_location=None)
+at_object_receive(self, moved_obj, source_location)
 ```
 
 
@@ -2899,7 +2899,7 @@ at_pre_unpuppet(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1254)]
 
 ```python
-at_say(self, speaker, message=None)
+at_say(self, speaker, message)
 ```
 
 
@@ -2938,7 +2938,7 @@ at_server_shutdown(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1135)]
 
 ```python
-at_traverse(self, traversing_object, target_location=None)
+at_traverse(self, traversing_object, target_location)
 ```
 
 
@@ -3148,7 +3148,7 @@ msg_contents(self, message, exclude=None, from_obj=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1198)]
 
 ```python
-return_appearance(self, pobject=None)
+return_appearance(self, pobject)
 ```
 
 
@@ -3271,7 +3271,7 @@ no match or multimatch:
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -3287,7 +3287,7 @@ __init__(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L62)]
 
 ```python
-add(self, sessid=None)
+add(self, sessid)
 ```
 
 
@@ -3337,7 +3337,7 @@ get(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L72)]
 
 ```python
-remove(self, sessid=None)
+remove(self, sessid)
 ```
 
 

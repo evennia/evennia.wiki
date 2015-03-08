@@ -98,7 +98,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L102)]
 
 ```python
-__init__(self, interval=None)
+__init__(self, interval)
 ```
 
 
@@ -114,7 +114,7 @@ __init__(self, interval=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L127)]
 
 ```python
-add(self, store_key, obj=None, *args, **kwargs)
+add(self, store_key, obj, *args, **kwargs)
 ```
 
 
@@ -126,7 +126,7 @@ add(self, store_key, obj=None, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L137)]
 
 ```python
-remove(self, store_key=None)
+remove(self, store_key)
 ```
 
 
@@ -309,7 +309,7 @@ __init__(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L163)]
 
 ```python
-add(self, store_key, obj, interval=None, *args, **kwargs)
+add(self, store_key, obj, interval, *args, **kwargs)
 ```
 
 
@@ -319,7 +319,7 @@ add(self, store_key, obj, interval=None, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L176)]
 
 ```python
-remove(self, store_key, interval=None)
+remove(self, store_key, interval)
 ```
 
 

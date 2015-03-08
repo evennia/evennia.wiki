@@ -136,7 +136,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L581)]
 
 ```python
-at_access(self, result, accessing_obj, access_type=None, **kwargs)
+at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
@@ -226,7 +226,7 @@ at_message_receive(self, message, from_obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L675)]
 
 ```python
-at_message_send(self, message, to_object=None)
+at_message_send(self, message, to_object)
 ```
 
 
@@ -319,7 +319,7 @@ basetype_setup(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L501)]
 
 ```python
-check_permstring(self, permstring=None)
+check_permstring(self, permstring)
 ```
 
 
@@ -344,7 +344,7 @@ delete(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L148)]
 
 ```python
-disconnect_session_from_player(self, sessid=None)
+disconnect_session_from_player(self, sessid)
 ```
 
 
@@ -409,7 +409,7 @@ get_puppet(self, sessid, return_dbobj=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L130)]
 
 ```python
-get_session(self, sessid=None)
+get_session(self, sessid)
 ```
 
 
@@ -462,7 +462,7 @@ All other keywords are passed on to the protocol.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L163)]
 
 ```python
-puppet_object(self, sessid, obj=None)
+puppet_object(self, sessid, obj)
 ```
 
 
@@ -554,7 +554,7 @@ unpuppet_all(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L231)]
 
 ```python
-unpuppet_object(self, sessid=None)
+unpuppet_object(self, sessid)
 ```
 
 
@@ -713,7 +713,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L581)]
 
 ```python
-at_access(self, result, accessing_obj, access_type=None, **kwargs)
+at_access(self, result, accessing_obj, access_type, **kwargs)
 ```
 
 
@@ -802,7 +802,7 @@ at_message_receive(self, message, from_obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L675)]
 
 ```python
-at_message_send(self, message, to_object=None)
+at_message_send(self, message, to_object)
 ```
 
 
@@ -900,7 +900,7 @@ basetype_setup(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L501)]
 
 ```python
-check_permstring(self, permstring=None)
+check_permstring(self, permstring)
 ```
 
 
@@ -925,7 +925,7 @@ delete(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L148)]
 
 ```python
-disconnect_session_from_player(self, sessid=None)
+disconnect_session_from_player(self, sessid)
 ```
 
 
@@ -990,7 +990,7 @@ get_puppet(self, sessid, return_dbobj=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L130)]
 
 ```python
-get_session(self, sessid=None)
+get_session(self, sessid)
 ```
 
 
@@ -1043,7 +1043,7 @@ All other keywords are passed on to the protocol.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L163)]
 
 ```python
-puppet_object(self, sessid, obj=None)
+puppet_object(self, sessid, obj)
 ```
 
 
@@ -1135,7 +1135,7 @@ unpuppet_all(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L231)]
 
 ```python
-unpuppet_object(self, sessid=None)
+unpuppet_object(self, sessid)
 ```
 
 

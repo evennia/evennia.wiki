@@ -84,7 +84,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)]
 
 ```python
-delete_script(self, dbref=None)
+delete_script(self, dbref)
 ```
 
 
@@ -209,7 +209,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)]
 
 ```python
-delete_script(self, dbref=None)
+delete_script(self, dbref)
 ```
 
 

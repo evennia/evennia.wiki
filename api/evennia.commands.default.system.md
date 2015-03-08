@@ -51,7 +51,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/system.py#L211)]
 
 ```python
-format_script_list(scripts=None)
+format_script_list(scripts)
 ```
 
 

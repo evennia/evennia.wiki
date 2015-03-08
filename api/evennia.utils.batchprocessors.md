@@ -222,7 +222,7 @@ read_batchfile(pythonpath, file_ending=".py")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L287)]
 
 ```python
-tb_filename(tb=None)
+tb_filename(tb)
 ```
 
 
@@ -233,7 +233,7 @@ tb_filename(tb=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)]
 
 ```python
-tb_iter(tb=None)
+tb_iter(tb)
 ```
 
 
@@ -306,7 +306,7 @@ parse_file(self, pythonpath, debug=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L242)]
 
 ```python
-parse_file(self, pythonpath=None)
+parse_file(self, pythonpath)
 ```
 
 

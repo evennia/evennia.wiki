@@ -38,7 +38,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L30)]
 
 ```python
-returns_typeclass(method=None)
+returns_typeclass(method)
 ```
 
 
@@ -49,7 +49,7 @@ returns_typeclass(method=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L19)]
 
 ```python
-returns_typeclass_list(method=None)
+returns_typeclass_list(method)
 ```
 
 
@@ -127,7 +127,7 @@ dbref(self, dbref, reqhash=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)]
 
 ```python
-dbref_search(self, dbref=None)
+dbref_search(self, dbref)
 ```
 
 
@@ -400,7 +400,7 @@ dbref(self, dbref, reqhash=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L228)]
 
 ```python
-dbref_search(self, dbref=None)
+dbref_search(self, dbref)
 ```
 
 

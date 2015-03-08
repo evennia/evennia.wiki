@@ -104,7 +104,7 @@ to all the variables defined therein.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
 
 ```python
-has_perm(self, srcobj=None)
+has_perm(self, srcobj)
 ```
 
 
@@ -244,7 +244,7 @@ to all the variables defined therein.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
 
 ```python
-has_perm(self, srcobj=None)
+has_perm(self, srcobj)
 ```
 
 

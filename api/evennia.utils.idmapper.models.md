@@ -111,7 +111,7 @@ flush_cache(**kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L431)]
 
 ```python
-flush_cached_instance(sender, instance=None, **kwargs)
+flush_cached_instance(sender, instance, **kwargs)
 ```
 
 
@@ -122,7 +122,7 @@ flush_cached_instance(sender, instance=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L442)]
 
 ```python
-update_cached_instance(sender, instance=None, **kwargs)
+update_cached_instance(sender, instance, **kwargs)
 ```
 
 
@@ -210,7 +210,7 @@ flush_instance_cache(cls, force=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L270)]
 
 ```python
-get_all_cached_instances(cls=None)
+get_all_cached_instances(cls)
 ```
 
 
@@ -220,7 +220,7 @@ get_all_cached_instances(cls=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L239)]
 
 ```python
-get_cached_instance(cls, id=None)
+get_cached_instance(cls, id)
 ```
 
 
@@ -353,7 +353,7 @@ flush_instance_cache(cls, force=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L270)]
 
 ```python
-get_all_cached_instances(cls=None)
+get_all_cached_instances(cls)
 ```
 
 
@@ -363,7 +363,7 @@ get_all_cached_instances(cls=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/models.py#L239)]
 
 ```python
-get_cached_instance(cls, id=None)
+get_cached_instance(cls, id)
 ```
 
 

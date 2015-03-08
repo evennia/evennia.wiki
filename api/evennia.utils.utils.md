@@ -81,7 +81,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L823)]
 
 ```python
-all_from_module(module=None)
+all_from_module(module)
 ```
 
 
@@ -135,7 +135,7 @@ class_from_module(path, defaultpaths=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L572)]
 
 ```python
-clean_object_caches(obj=None)
+clean_object_caches(obj)
 ```
 
 
@@ -160,7 +160,7 @@ crop(text, width=78, suffix="[...]")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L269)]
 
 ```python
-datetime_format(dtobj=None)
+datetime_format(dtobj)
 ```
 
 
@@ -201,7 +201,7 @@ Output is the integer part.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L106)]
 
 ```python
-dedent(text=None)
+dedent(text)
 ```
 
 
@@ -360,7 +360,7 @@ get_evennia_version()
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L735)]
 
 ```python
-has_parent(basepath, obj=None)
+has_parent(basepath, obj)
 ```
 
 
@@ -371,7 +371,7 @@ has_parent(basepath, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L295)]
 
 ```python
-host_os_is(osname=None)
+host_os_is(osname)
 ```
 
 
@@ -385,7 +385,7 @@ host_os_is(osname=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L492)]
 
 ```python
-inherits_from(obj, parent=None)
+inherits_from(obj, parent)
 ```
 
 
@@ -400,7 +400,7 @@ inherits_from(obj, parent=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L972)]
 
 ```python
-init_new_player(player=None)
+init_new_player(player)
 ```
 
 
@@ -412,7 +412,7 @@ init_new_player(player=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L36)]
 
 ```python
-is_iter(iterable=None)
+is_iter(iterable)
 ```
 
 
@@ -447,7 +447,7 @@ with addquote and endsep
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L52)]
 
 ```python
-make_iter(obj=None)
+make_iter(obj)
 ```
 
 
@@ -458,7 +458,7 @@ make_iter(obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L746)]
 
 ```python
-mod_import(module=None)
+mod_import(module)
 ```
 
 
@@ -528,7 +528,7 @@ pypath_to_realpath(python_path, file_ending=".py")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L893)]
 
 ```python
-random_string_from_module(module=None)
+random_string_from_module(module)
 ```
 
 
@@ -539,7 +539,7 @@ random_string_from_module(module=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L604)]
 
 ```python
-run_async(to_execute=None, *args, **kwargs)
+run_async(to_execute, *args, **kwargs)
 ```
 
 
@@ -640,7 +640,7 @@ string_partial_matching(alternatives, inp, ret_index=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L984)]
 
 ```python
-string_similarity(string1, string2=None)
+string_similarity(string1, string2)
 ```
 
 
@@ -680,7 +680,7 @@ string_suggestions(string, vocabulary, cutoff=0.6, maxnum=3)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1207)]
 
 ```python
-strip_control_sequences(string=None)
+strip_control_sequences(string)
 ```
 
 
@@ -751,7 +751,7 @@ uses_database(name="sqlite3")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L452)]
 
 ```python
-validate_email_address(emailaddress=None)
+validate_email_address(emailaddress)
 ```
 
 
@@ -792,7 +792,7 @@ variable_from_module(module, variable=None, default=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L149)]
 
 ```python
-wildcard_to_regexp(instring=None)
+wildcard_to_regexp(instring)
 ```
 
 

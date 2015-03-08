@@ -47,7 +47,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -109,7 +109,7 @@ delete(self, scriptid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L84)]
 
 ```python
-get(self, scriptid=None)
+get(self, scriptid)
 ```
 
 
@@ -120,7 +120,7 @@ get(self, scriptid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L74)]
 
 ```python
-start(self, scriptid=None)
+start(self, scriptid)
 ```
 
 

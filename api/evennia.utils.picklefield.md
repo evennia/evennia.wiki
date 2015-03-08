@@ -70,7 +70,7 @@ dbsafe_encode(value, compress_object=False, pickle_protocol=2)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L90)]
 
 ```python
-wrap_conflictual_object(obj=None)
+wrap_conflictual_object(obj)
 ```
 
 
@@ -106,7 +106,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L160)]
 
 ```python
-clean(self, value=None)
+clean(self, value)
 ```
 
 
@@ -240,7 +240,7 @@ get_internal_type(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L232)]
 
 ```python
-pre_save(self, model_instance, add=None)
+pre_save(self, model_instance, add)
 ```
 
 
@@ -250,7 +250,7 @@ pre_save(self, model_instance, add=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L206)]
 
 ```python
-to_python(self, value=None)
+to_python(self, value)
 ```
 
 
@@ -265,7 +265,7 @@ to_python(self, value=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L257)]
 
 ```python
-value_to_string(self, obj=None)
+value_to_string(self, obj)
 ```
 
 

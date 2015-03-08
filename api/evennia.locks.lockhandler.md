@@ -165,7 +165,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -182,7 +182,7 @@ __init__(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L266)]
 
 ```python
-add(self, lockstring=None)
+add(self, lockstring)
 ```
 
 
@@ -193,7 +193,7 @@ add(self, lockstring=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L255)]
 
 ```python
-cache_lock_bypass(self, obj=None)
+cache_lock_bypass(self, obj)
 ```
 
 
@@ -266,7 +266,7 @@ clear(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L314)]
 
 ```python
-delete(self, access_type=None)
+delete(self, access_type)
 ```
 
 
@@ -286,7 +286,7 @@ get(self, access_type=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L298)]
 
 ```python
-replace(self, lockstring=None)
+replace(self, lockstring)
 ```
 
 

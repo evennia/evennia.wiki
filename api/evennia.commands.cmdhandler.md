@@ -153,7 +153,7 @@ get_and_merge_cmdsets(*args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
 
 ```python
-__init__(self, syscmd, sysarg=None)
+__init__(self, syscmd, sysarg)
 ```
 
 

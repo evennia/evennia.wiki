@@ -60,7 +60,7 @@ from_csv(fp, field_names=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1385)]
 
 ```python
-from_db_cursor(cursor=None, **kwargs)
+from_db_cursor(cursor, **kwargs)
 ```
 
 
@@ -71,7 +71,7 @@ from_db_cursor(cursor=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1460)]
 
 ```python
-from_html(html_code=None, **kwargs)
+from_html(html_code, **kwargs)
 ```
 
 
@@ -83,7 +83,7 @@ from_html(html_code=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1470)]
 
 ```python
-from_html_one(html_code=None, **kwargs)
+from_html_one(html_code, **kwargs)
 ```
 
 
@@ -207,7 +207,7 @@ copy(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L850)]
 
 ```python
-del_row(self, row_index=None)
+del_row(self, row_index)
 ```
 
 
@@ -282,7 +282,7 @@ get_string(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L773)]
 
 ```python
-set_style(self, style=None)
+set_style(self, style)
 ```
 
 
@@ -318,7 +318,7 @@ __init__(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1433)]
 
 ```python
-generate_table(self, rows=None)
+generate_table(self, rows)
 ```
 
 
@@ -328,7 +328,7 @@ generate_table(self, rows=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1430)]
 
 ```python
-handle_data(self, data=None)
+handle_data(self, data)
 ```
 
 
@@ -338,7 +338,7 @@ handle_data(self, data=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1412)]
 
 ```python
-handle_endtag(self, tag=None)
+handle_endtag(self, tag)
 ```
 
 
@@ -348,7 +348,7 @@ handle_endtag(self, tag=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1407)]
 
 ```python
-handle_starttag(self, tag, attrs=None)
+handle_starttag(self, tag, attrs)
 ```
 
 
@@ -358,7 +358,7 @@ handle_starttag(self, tag, attrs=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1451)]
 
 ```python
-make_fields_unique(self, fields=None)
+make_fields_unique(self, fields)
 ```
 
 

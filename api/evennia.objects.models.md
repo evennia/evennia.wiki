@@ -66,7 +66,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -86,7 +86,7 @@ __init__(self, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)]
 
 ```python
-add(self, obj=None)
+add(self, obj)
 ```
 
 
@@ -135,7 +135,7 @@ init(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)]
 
 ```python
-remove(self, obj=None)
+remove(self, obj)
 ```
 
 
@@ -239,7 +239,7 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)]
 
 ```python
-at_db_location_postsave(self, new=None)
+at_db_location_postsave(self, new)
 ```
 
 

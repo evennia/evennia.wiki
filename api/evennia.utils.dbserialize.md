@@ -75,7 +75,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)]
 
 ```python
-dbserialize(data=None)
+dbserialize(data)
 ```
 
 
@@ -97,7 +97,7 @@ dbunserialize(data, db_obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)]
 
 ```python
-do_pickle(data=None)
+do_pickle(data)
 ```
 
 
@@ -108,7 +108,7 @@ do_pickle(data=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L375)]
 
 ```python
-do_unpickle(data=None)
+do_unpickle(data)
 ```
 
 
@@ -141,7 +141,7 @@ from_pickle(data, db_obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L209)]
 
 ```python
-pack_dbobj(item=None)
+pack_dbobj(item)
 ```
 
 
@@ -154,7 +154,7 @@ pack_dbobj(item=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L245)]
 
 ```python
-to_pickle(data=None)
+to_pickle(data)
 ```
 
 
@@ -169,7 +169,7 @@ to_pickle(data=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L225)]
 
 ```python
-unpack_dbobj(item=None)
+unpack_dbobj(item)
 ```
 
 

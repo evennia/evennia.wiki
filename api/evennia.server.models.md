@@ -63,7 +63,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
 
 ```python
-store(self, key, value=None)
+store(self, key, value)
 ```
 
 

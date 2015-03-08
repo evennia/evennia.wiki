@@ -57,7 +57,7 @@ dbref(dbref, reqhash=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L46)]
 
 ```python
-identify_object(inp=None)
+identify_object(inp)
 ```
 
 
@@ -271,7 +271,7 @@ message_search (equivalent to evennia.search_messages)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L131)]
 
 ```python
-get_message_by_id(self, idnum=None)
+get_message_by_id(self, idnum)
 ```
 
 
@@ -281,7 +281,7 @@ get_message_by_id(self, idnum=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180)]
 
 ```python
-get_messages_by_channel(self, channel=None)
+get_messages_by_channel(self, channel)
 ```
 
 
@@ -291,7 +291,7 @@ get_messages_by_channel(self, channel=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166)]
 
 ```python
-get_messages_by_receiver(self, obj=None)
+get_messages_by_receiver(self, obj)
 ```
 
 
@@ -315,7 +315,7 @@ get_messages_by_sender(self, obj, exclude_channel_messages=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L127)]
 
 ```python
-identify_object(self, obj=None)
+identify_object(self, obj)
 ```
 
 
