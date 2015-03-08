@@ -77,17 +77,7 @@ delayed_import()
  > the session together with the related player is sent to the login()
  > method.
 
-ServerSessionHandler.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L131)]
-
-```python
-__init__(self)
-```
-
-
- > Init the handler.
-
-
+('ServerSessionHandler', '### ServerSessionHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L131)]\n\n```python\n`__init__`(self)\n```\n\n\n > Init the handler.\n\n')
 
 
 
@@ -408,17 +398,7 @@ validate_sessions(self)
 
  > This handler holds a stack of sessions.
 
-SessionHandler.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L83)]
-
-```python
-__init__(self)
-```
-
-
- > Init the handler.
-
-
+('SessionHandler', '### SessionHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L83)]\n\n```python\n`__init__`(self)\n```\n\n\n > Init the handler.\n\n')
 
 
 

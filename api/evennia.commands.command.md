@@ -79,19 +79,7 @@ _(classes found in this module are **bold**)_
  > system to create the help entry for the command, so it's a good idea to
  > format it similar to this one)
 
-Command.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > the lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
+('Command', '### Command.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
 
 
 
@@ -210,17 +198,7 @@ parse(self)
 
  > The metaclass cleans up all properties on the class
 
-CommandMeta.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
-
-```python
-__init__(mcs=None, *args, **kwargs)
-```
-
-
-
-
-
+('CommandMeta', '### CommandMeta.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]\n\n```python\n`__init__`(mcs=None, *args, **kwargs)\n```\n\n\n\n\n')
 
 
 

@@ -95,7 +95,7 @@ group(lst, n=None)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6461f8c>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6475f8c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -119,7 +119,7 @@ raw(string=None)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6461f8c>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6475f8c>)
 ```
 
 
@@ -136,17 +136,7 @@ strip_raw_ansi(string, \
  > Many functions on ANSIString are just light wrappers around the unicode
  > base class. We apply them here, as part of the classes construction.
 
-ANSIMeta.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L468)]
-
-```python
-__init__(cls=None, *args, **kwargs)
-```
-
-
-
-
-
+('ANSIMeta', '### ANSIMeta.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L468)]\n\n```python\n`__init__`(cls=None, *args, **kwargs)\n```\n\n\n\n\n')
 
 
 
@@ -253,39 +243,7 @@ sub_xterm256(self, rgbmatch=None)
  > Please refer to the Metaclass, ANSIMeta, which is used to apply wrappers
  > for several of the methods that need not be defined directly here.
 
-ANSIString.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L573)]
-
-```python
-__init__(self, *_, **kwargs)
-```
-
-
- > When the ANSIString is first initialized, a few internal variables
- > have to be set.
-
- > The first is the parser. It is possible to replace Evennia's standard
- > ANSI parser with one of your own syntax if you wish, so long as it
- > implements the same interface.
-
- > The second is the _raw_string. It should be noted that the ANSIStrings
- > are unicode based. This seemed more reasonable than basing it off of
- > the string class, because if someone were to use a unicode character,
- > the benefits of knowing the indexes of the ANSI characters would be
- > negated by the fact that a character within the string might require
- > more than one byte to be represented. The raw string is, then, a
- > unicode object rather than a true encoded string. If you need the
- > encoded string for sending over the wire, try using the .encode()
- > method.
-
- > The third thing to set is the _clean_string. This is a unicode object
- > that is devoid of all ANSI Escapes.
-
- > Finally, _code_indexes and _char_indexes are defined. These are lookup
- > tables for which characters in the raw string are related to ANSI
- > escapes, and which are for the readable text.
-
-
+('ANSIString', "### ANSIString.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L573)]\n\n```python\n`__init__`(self, *_, **kwargs)\n```\n\n\n > When the ANSIString is first initialized, a few internal variables\n > have to be set.\n\n > The first is the parser. It is possible to replace Evennia's standard\n > ANSI parser with one of your own syntax if you wish, so long as it\n > implements the same interface.\n\n > The second is the _raw_string. It should be noted that the ANSIStrings\n > are unicode based. This seemed more reasonable than basing it off of\n > the string class, because if someone were to use a unicode character,\n > the benefits of knowing the indexes of the ANSI characters would be\n > negated by the fact that a character within the string might require\n > more than one byte to be represented. The raw string is, then, a\n > unicode object rather than a true encoded string. If you need the\n > encoded string for sending over the wire, try using the .encode()\n > method.\n\n > The third thing to set is the _clean_string. This is a unicode object\n > that is devoid of all ANSI Escapes.\n\n > Finally, _code_indexes and _char_indexes are defined. These are lookup\n > tables for which characters in the raw string are related to ANSI\n > escapes, and which are for the readable text.\n\n")
 
 
 

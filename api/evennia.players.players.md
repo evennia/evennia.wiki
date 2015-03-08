@@ -66,19 +66,7 @@ _(classes found in this module are **bold**)_
  > This class is used for guest logins. Unlike Players, Guests and their
  > characters are deleted after disconnection.
 
-DefaultGuest.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('DefaultGuest', '### DefaultGuest.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **character**
@@ -643,19 +631,7 @@ at_server_shutdown()
 
 
 
-DefaultPlayer.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('DefaultPlayer', '### DefaultPlayer.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **character**

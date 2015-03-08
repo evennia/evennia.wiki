@@ -210,69 +210,7 @@ wrap(text, width=70, **kwargs)
  > and height and contains one or more lines of data. It can shrink
  > and resize as needed.
 
-EvCell.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L297)]
-
-```python
-__init__(self, data=None, **kwargs)
-```
-
-
-#### Args:
- - **data** (str):  The un-padded data of the entry.
- - **width** (int, optional):  Desired width of cell. It will pad
-  to this size.
- - **height** (int, optional):  Desired height of cell. it will pad
-  to this size.
- - **pad_width** (int, optional):  General padding width. This can be overruled
-  by individual settings below.
- - **pad_left** (int, optional):  Number of extra pad characters on the left.
- - **pad_right** (int, optional):  Number of extra pad characters on the right.
- - **pad_top** (int, optional):   Number of extra pad lines top (will pad with `vpad_char`).
- - **pad_bottom** (int, optional):  Number of extra pad lines bottom (will pad with `vpad_char`).
-pad_char (str, optional)- pad character to use for padding. This is overruled
-  by individual settings below (default `" "`).
- - **hpad_char** (str, optional):  Pad character to use both for extra horizontal
-  padding (default `" "`).
- - **vpad_char** (str, optional):  Pad character to use for extra vertical padding
-  and for vertical fill (default `" "`).
- - **fill_char** (str, optional):  Character used to filling (expanding cells to
-  desired size). This can be overruled by individual settings below.
- - **hfill_char** (str, optional):  Character used for horizontal fill (default `" "`).
- - **vfill_char** (str, optional):  Character used for vertical fill (default `" "`).
- - **align** (str, optional):  Should be one of "l", "r" or  "c" for left-, right- or center
-  horizontal alignment respectively. Default is left-aligned.
- - **valign** (str, optional):  Should be one of "t", "b" or "c" for top-, bottom and center
-  vertical alignment respectively. Default is centered.
- - **border_width** (int, optional):  General border width. This is overruled
-  by individual settings below.
- - **border_left** (int, optional):  Left border width.
- - **border_right** (int, optional):  Right border width.
- - **border_top** (int, optional):  Top border width.
- - **border_bottom** (int, optional):  Bottom border width.
- - **border_char** (str, optional):  This will use a single border char for all borders.
-  overruled by individual settings below.
- - **border_left_char** (str, optional):  Char used for left border.
- - **border_right_char** (str, optional):  Char used for right border.
- - **border_top_char** (str, optional):  Char used for top border.
- - **border_bottom_char** (str, optional):  Char user for bottom border.
- - **corner_char** (str, optional):  Character used when two borders cross.  (default is "").
-  This is overruled by individual settings below.
- - **corner_top_left_char** (str, optional):  Char used for "nw" corner.
- - **corner_top_right_char** (str, optional):   Char used for "ne" corner.
- - **corner_bottom_left_char** (str, optional):  Char used for "sw" corner.
- - **corner_bottom_right_char** (str, optional=):  Char used for "se" corner.
- - **crop_string** (str, optional):  String to use when cropping sideways, default is `'[...]'`.
- - **crop** (bool, optional):  Crop contentof cell rather than expand vertically, default=`False`.
- - **enforce_size** (bool, optional):  If true, the width/height of the cell is
-  strictly enforced and extra text will be cropped rather than the
-  cell growing vertically.
-
-#### Raises:
- - **sizeerror** (Exception):  raised for impossible cell size requirements where
-  the border width or height cannot fit, or the content is too small.
-
-
+('EvCell', '### EvCell.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L297)]\n\n```python\n`__init__`(self, data=None, **kwargs)\n```\n\n\n#### Args:\n - **data** (str):  The un-padded data of the entry.\n - **width** (int, optional):  Desired width of cell. It will pad\n  to this size.\n - **height** (int, optional):  Desired height of cell. it will pad\n  to this size.\n - **pad_width** (int, optional):  General padding width. This can be overruled\n  by individual settings below.\n - **pad_left** (int, optional):  Number of extra pad characters on the left.\n - **pad_right** (int, optional):  Number of extra pad characters on the right.\n - **pad_top** (int, optional):   Number of extra pad lines top (will pad with `vpad_char`).\n - **pad_bottom** (int, optional):  Number of extra pad lines bottom (will pad with `vpad_char`).\npad_char (str, optional)- pad character to use for padding. This is overruled\n  by individual settings below (default `" "`).\n - **hpad_char** (str, optional):  Pad character to use both for extra horizontal\n  padding (default `" "`).\n - **vpad_char** (str, optional):  Pad character to use for extra vertical padding\n  and for vertical fill (default `" "`).\n - **fill_char** (str, optional):  Character used to filling (expanding cells to\n  desired size). This can be overruled by individual settings below.\n - **hfill_char** (str, optional):  Character used for horizontal fill (default `" "`).\n - **vfill_char** (str, optional):  Character used for vertical fill (default `" "`).\n - **align** (str, optional):  Should be one of "l", "r" or  "c" for left-, right- or center\n  horizontal alignment respectively. Default is left-aligned.\n - **valign** (str, optional):  Should be one of "t", "b" or "c" for top-, bottom and center\n  vertical alignment respectively. Default is centered.\n - **border_width** (int, optional):  General border width. This is overruled\n  by individual settings below.\n - **border_left** (int, optional):  Left border width.\n - **border_right** (int, optional):  Right border width.\n - **border_top** (int, optional):  Top border width.\n - **border_bottom** (int, optional):  Bottom border width.\n - **border_char** (str, optional):  This will use a single border char for all borders.\n  overruled by individual settings below.\n - **border_left_char** (str, optional):  Char used for left border.\n - **border_right_char** (str, optional):  Char used for right border.\n - **border_top_char** (str, optional):  Char used for top border.\n - **border_bottom_char** (str, optional):  Char user for bottom border.\n - **corner_char** (str, optional):  Character used when two borders cross.  (default is "").\n  This is overruled by individual settings below.\n - **corner_top_left_char** (str, optional):  Char used for "nw" corner.\n - **corner_top_right_char** (str, optional):   Char used for "ne" corner.\n - **corner_bottom_left_char** (str, optional):  Char used for "sw" corner.\n - **corner_bottom_right_char** (str, optional=):  Char used for "se" corner.\n - **crop_string** (str, optional):  String to use when cropping sideways, default is `\'[...]\'`.\n - **crop** (bool, optional):  Crop contentof cell rather than expand vertically, default=`False`.\n - **enforce_size** (bool, optional):  If true, the width/height of the cell is\n  strictly enforced and extra text will be cropped rather than the\n  cell growing vertically.\n\n#### Raises:\n - **sizeerror** (Exception):  raised for impossible cell size requirements where\n  the border width or height cannot fit, or the content is too small.\n\n')
 
 
 
@@ -392,21 +330,7 @@ The available keyword arguments are the same as for
  > Columns are not intended to be used stand-alone; they should be
  > incorporated into an EvTable (like EvCells)
 
-EvColumn.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L811)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
-#### Args:
- - **args** (str):  Text for each row in the column
- - **kwargs** (various, optional):  All `EvCell.__init_` keywords are
-  available, these settings will be persistently applied to
-  every Cell in the column.
-
-
+('EvColumn', '### EvColumn.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L811)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n#### Args:\n - **args** (str):  Text for each row in the column\n - **kwargs** (various, optional):  All `EvCell.__init_` keywords are\n  available, these settings will be persistently applied to\n  every Cell in the column.\n\n')
 
 
 
@@ -473,73 +397,7 @@ reformat_cell(self, index=None, **kwargs)
  > The table class holds a list of EvColumns, each consisting of EvCells so
  > that the result is a 2D matrix.
 
-EvTable.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L915)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
-#### Args:
-  - **args** (str):  Header texts for the table.
-  - **table** (list of lists or list of `EvColumns`, optional): 
-   This is used to build the table in a quick way.  If not
-   given, the table will start out empty and `add_` methods
-   need to be used to add rows/columns.
-  - **header** (bool, optional):  `True`/`False` - turn off the
-   header texts (`*args`) being treated as a header (such as
-   not adding extra underlining)
-  - **pad_width** (int, optional):  How much empty space to pad your cells with
-   (default is 1)
-  - **border** (str, optional)):  The border style to use. This is one of
-   - `None` - No border drawing at all.
-   - "table" - only a border around the whole table.
-   - "tablecols" - table and column borders. (default)
-   - "header" - only border under header.
-   - "cols" - only vertical borders.
-   - "incols" - vertical borders, no outer edges.
-   - "rows" - only borders between rows.
-   - "cells" - border around all cells.
-  - **border_width** (int, optional):  Width of table borders, if border is active.
-   Note that widths wider than 1 may give artifacts in the corners. Default is 1.
-  - **corner_char** (str, optional):  Character to use in corners when border is active.
-   Default is `+`.
-  - **corner_top_left_char** (str, optional):  Character used for "nw" corner of table.
-   Defaults to `corner_char`.
-  - **corner_top_right_char** (str, optional):  Character used for "ne" corner of table.
-   Defaults to `corner_char`.
-  - **corner_bottom_left_char** (str, optional):  Character used for "sw" corner of table.
-   Defaults to `corner_char`.
-  - **corner_bottom_right_char** (str, optional):  Character used for "se" corner of table.
-   Defaults to `corner_char`.
-  - **pretty_corners** (bool, optional):  Use custom characters to
-   make the table corners look "rounded". Uses UTF-8
-   characters. Defaults to `False` for maximum compatibility with various displays
-   that may occationally have issues with UTF-8 characters.
-  - **header_line_char** (str, optional):  Character to use for underlining
-   the header row (default is '~'). Requires `border` to not be `None`.
-  - **width** (int, optional):  Dixed width of table. If not set,
-   width is set by the total width of each column.  This will
-   resize individual columns in the vertical direction to fit.
-  - **height** (int, optional):  Fixed height of table. Defaults to being unset. Width is
-   still given precedence. If given, table cells will crop text rather
-   than expand vertically.
-  - **evenwidth** (bool, optional):  Used with the `width` keyword. Adjusts collumns to have as even width as
-   possible. This often looks best also for mixed-length tables. Default is `False`.
-  - **maxwidth** (int, optional):   This will set a maximum width
-   of the table while allowing it to be smaller. Only if it grows wider than this
-   size will it be resized by expanding horizontally (or crop `height` is given).
-   This keyword has no meaning if `width` is set.
-
-#### Raises:
- - **errors** (Exception):  If given erroneous input or width settings for the data.
-
-#### Notes:
-Beyond those table-specific keywords, the non-overlapping keywords of `EcCell.__init__` are
-also available. These will be passed down to every cell in the table.
-
-
+('EvTable', '### EvTable.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L915)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n#### Args:\n  - **args** (str):  Header texts for the table.\n  - **table** (list of lists or list of `EvColumns`, optional): \n   This is used to build the table in a quick way.  If not\n   given, the table will start out empty and `add_` methods\n   need to be used to add rows/columns.\n  - **header** (bool, optional):  `True`/`False` - turn off the\n   header texts (`*args`) being treated as a header (such as\n   not adding extra underlining)\n  - **pad_width** (int, optional):  How much empty space to pad your cells with\n   (default is 1)\n  - **border** (str, optional)):  The border style to use. This is one of\n   - `None` - No border drawing at all.\n   - "table" - only a border around the whole table.\n   - "tablecols" - table and column borders. (default)\n   - "header" - only border under header.\n   - "cols" - only vertical borders.\n   - "incols" - vertical borders, no outer edges.\n   - "rows" - only borders between rows.\n   - "cells" - border around all cells.\n  - **border_width** (int, optional):  Width of table borders, if border is active.\n   Note that widths wider than 1 may give artifacts in the corners. Default is 1.\n  - **corner_char** (str, optional):  Character to use in corners when border is active.\n   Default is `+`.\n  - **corner_top_left_char** (str, optional):  Character used for "nw" corner of table.\n   Defaults to `corner_char`.\n  - **corner_top_right_char** (str, optional):  Character used for "ne" corner of table.\n   Defaults to `corner_char`.\n  - **corner_bottom_left_char** (str, optional):  Character used for "sw" corner of table.\n   Defaults to `corner_char`.\n  - **corner_bottom_right_char** (str, optional):  Character used for "se" corner of table.\n   Defaults to `corner_char`.\n  - **pretty_corners** (bool, optional):  Use custom characters to\n   make the table corners look "rounded". Uses UTF-8\n   characters. Defaults to `False` for maximum compatibility with various displays\n   that may occationally have issues with UTF-8 characters.\n  - **header_line_char** (str, optional):  Character to use for underlining\n   the header row (default is \'~\'). Requires `border` to not be `None`.\n  - **width** (int, optional):  Dixed width of table. If not set,\n   width is set by the total width of each column.  This will\n   resize individual columns in the vertical direction to fit.\n  - **height** (int, optional):  Fixed height of table. Defaults to being unset. Width is\n   still given precedence. If given, table cells will crop text rather\n   than expand vertically.\n  - **evenwidth** (bool, optional):  Used with the `width` keyword. Adjusts collumns to have as even width as\n   possible. This often looks best also for mixed-length tables. Default is `False`.\n  - **maxwidth** (int, optional):   This will set a maximum width\n   of the table while allowing it to be smaller. Only if it grows wider than this\n   size will it be resized by expanding horizontally (or crop `height` is given).\n   This keyword has no meaning if `width` is set.\n\n#### Raises:\n - **errors** (Exception):  If given erroneous input or width settings for the data.\n\n#### Notes:\nBeyond those table-specific keywords, the non-overlapping keywords of `EcCell.__init__` are\nalso available. These will be passed down to every cell in the table.\n\n')
 
 
 

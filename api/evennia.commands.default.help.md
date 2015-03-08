@@ -81,19 +81,7 @@ format_help_list(hdict_cmds, hdict_db=None)
  > This will search for help on commands and other
  > topics related to the game.
 
-CmdHelp.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > the lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
+('CmdHelp', '### CmdHelp.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
 
 
 
@@ -151,19 +139,7 @@ parse(self)
  > "General" category will be used. If no lockstring is specified, default
  > is to let everyone read the help file.
 
-CmdSetHelp.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > the lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
+('CmdSetHelp', '### CmdSetHelp.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
 
 
 

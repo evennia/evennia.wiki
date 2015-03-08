@@ -149,17 +149,7 @@ get_and_merge_cmdsets(*args, **kwargs)
 
  > Run a system command
 
-ExecSystemCommand.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
-
-```python
-__init__(self, syscmd, sysarg=None)
-```
-
-
-
-
-
+('ExecSystemCommand', '### ExecSystemCommand.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]\n\n```python\n`__init__`(self, syscmd, sysarg=None)\n```\n\n\n\n\n')
 
 
  - **args**

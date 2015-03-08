@@ -320,8 +320,8 @@ def func2md(func, clsname="", depth=3):
     """
     section = "#" * depth
     funcname = func.__name__
-    escfuncname = "`%s`" % funcname if funcname.startswith("_") else funcname
-    header = "%s%s" % ("%s." % clsname if clsname else "", escfuncname)
+    funcname = "`%s`" % funcname if funcname.startswith("_") else funcname
+    header = "%s%s" % ("%s." % clsname if clsname else "", funcname)
     path = getsourcepath(func)
     path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(func, depth+1)
@@ -418,7 +418,7 @@ def class2md(cls, depth=2):
     path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(cls)
     try:
-        init = "%s.%s" % (clsname, func2md(cls.__init__))
+        init = clsname, func2md(cls.__init__, clsname=clsname)
     except (ValueError, TypeError):
         # this happens if __init__ is outside the evennia repo
         init = ""

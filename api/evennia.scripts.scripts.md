@@ -132,19 +132,7 @@ is_valid() - is called to check if the script is valid to be running
   temporary variables you want should survive a reload.
   at_server_shutdown() - called at a full server shutdown.
 
-DefaultScript.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('DefaultScript', '### DefaultScript.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **date_created**
@@ -371,19 +359,7 @@ unpause(self)
 
  > An script that does nothing. Used as default fallback.
 
-DoNothing.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('DoNothing', '### DoNothing.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **date_created**
@@ -672,19 +648,7 @@ start(self, interval, now=True, start_delay=None, count_start=0)
  > Base class for scripts. Don't inherit from this, inherit
  > from the class 'Script'  instead.
 
-ScriptBase.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('ScriptBase', '### ScriptBase.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **date_created**
@@ -870,19 +834,7 @@ unpause(self)
 
  > Simple storage script
 
-Store.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('Store', '### Store.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **date_created**

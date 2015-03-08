@@ -81,20 +81,7 @@ _(classes found in this module are **bold**)_
  > save mechanism, which in turn will call the
  > user-customizable func()
 
-OOBFieldMonitor.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L61)]
-
-```python
-__init__(self, obj=None)
-```
-
-
- > This initializes the monitor with the object it sits on.
-
-#### Args:
- - **obj** (Object):  object handler is defined on.
-
-
+('OOBFieldMonitor', '### OOBFieldMonitor.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L61)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > This initializes the monitor with the object it sits on.\n\n#### Args:\n - **obj** (Object):  object handler is defined on.\n\n')
 
 
 
@@ -146,17 +133,7 @@ remove(self, sessid, oobfuncname=None)
 
  > The OOBHandler manages all server-side OOB functionality
 
-OOBHandler.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L141)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
-
-
-
+('OOBHandler', '### OOBHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L141)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n\n\n')
 
 
 

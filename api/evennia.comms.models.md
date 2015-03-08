@@ -71,19 +71,7 @@ _(classes found in this module are **bold**)_
   aliases - alternative names for the channel
   permissions - perm strings
 
-ChannelDB.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('ChannelDB', '### ChannelDB.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **channel_set**
@@ -126,17 +114,7 @@ __init__(self, *args, **kwargs)
   hide_from_channels - list of channels objects to hide message from
   permissions - perm strings
 
-Msg.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
-
-
-
+('Msg', '### Msg.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n\n\n')
 
 
  - **channels**
@@ -193,18 +171,7 @@ remove_sender(self, senders=None)
  > It mimics the "real" Msg object, but don't require
  > sender to be given.
 
-TempMsg.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
-
-```python
-__init__(self, senders=None, receivers=None, channels=None, message="", \
-    header="", type="", lockstring="", hide_from=None)
-```
-
-
-
-
-
+('TempMsg', '### TempMsg.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]\n\n```python\n`__init__`(self, senders=None, receivers=None, channels=None, message="", \\\n    header="", type="", lockstring="", hide_from=None)\n```\n\n\n\n\n')
 
 
 

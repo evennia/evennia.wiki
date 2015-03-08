@@ -54,19 +54,7 @@ _(classes found in this module are **bold**)_
  > on a reload - that will be handled by the
  > normal Portal session resync)
 
-Bot.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('Bot', '### Bot.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **character**
@@ -161,21 +149,7 @@ start(self, **kwargs)
 
  > Holds the BotListen command
 
-BotCmdSet.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
-
-```python
-__init__(self, cmdsetobj=None, key=None)
-```
-
-
- > Creates a new CmdSet instance.
-
- > cmdsetobj - this is the database object to which this particular
-  instance of cmdset is related. It is often a character but
-  may also be a regular object.
-
-
+('BotCmdSet', '### BotCmdSet.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]\n\n```python\n`__init__`(self, cmdsetobj=None, key=None)\n```\n\n\n > Creates a new CmdSet instance.\n\n > cmdsetobj - this is the database object to which this particular\n  instance of cmdset is related. It is often a character but\n  may also be a regular object.\n\n')
 
 
 
@@ -203,19 +177,7 @@ at_cmdset_creation(self)
  > sole purpose of kicking its bot
  > into gear when it is initialized.
 
-BotStarter.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('BotStarter', '### BotStarter.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **date_created**
@@ -312,19 +274,7 @@ at_start(self)
  > must prepend its data with bot_data_in for
  > this to trigger.
 
-CmdBotListen.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > the lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
+('CmdBotListen', '### CmdBotListen.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
 
 
 
@@ -350,19 +300,7 @@ func(self)
 
  > IMC2 Bot
 
-IMC2Bot.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('IMC2Bot', '### IMC2Bot.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **character**
@@ -464,19 +402,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
 
  > Bot for handling IRC connections.
 
-IRCBot.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('IRCBot', '### IRCBot.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **character**
@@ -580,19 +506,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
  > An RSS relayer. The RSS protocol itself runs a ticker to update its feed at regular
  > intervals.
 
-RSSBot.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('RSSBot', '### RSSBot.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **character**

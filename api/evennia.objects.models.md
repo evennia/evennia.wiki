@@ -62,21 +62,7 @@ _(classes found in this module are **bold**)_
  > object-cmdsets). It is stored on the 'contents_cache'
  > property of the ObjectDB.
 
-ContentsHandler.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
-
-```python
-__init__(self, obj=None)
-```
-
-
- > Sets up the contents handler.
-
-#### Args:
- - **obj** (Object):   The object on which the
-  handler is defined
-
-
+('ContentsHandler', '### ContentsHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > Sets up the contents handler.\n\n#### Args:\n - **obj** (Object):   The object on which the\n  handler is defined\n\n')
 
 
 
@@ -187,19 +173,7 @@ remove(self, obj=None)
   contents - other objects having this object as location
   exits - exits from this object
 
-ObjectDB.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
-
-
+('ObjectDB', '### ObjectDB.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
 
 
  - **cmdset_storage**

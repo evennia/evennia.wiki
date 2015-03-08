@@ -94,17 +94,7 @@ _(classes found in this module are **bold**)_
  > hooks repeatedly. Overload _callback to change the
  > way it operates.
 
-Ticker.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L102)]
-
-```python
-__init__(self, interval=None)
-```
-
-
- > Set up the ticker
-
-
+('Ticker', '### Ticker.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L102)]\n\n```python\n`__init__`(self, interval=None)\n```\n\n\n > Set up the ticker\n\n')
 
 
 
@@ -165,17 +155,7 @@ validate(self, start_delay=None)
  > objects to various tick rates.  The pool maintains creation
  > instructions and and re-applies them at a server restart.
 
-TickerHandler.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L204)]
-
-```python
-__init__(self, save_name="ticker_storage")
-```
-
-
- > Initialize handler
-
-
+('TickerHandler', '### TickerHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L204)]\n\n```python\n`__init__`(self, save_name="ticker_storage")\n```\n\n\n > Initialize handler\n\n')
 
 
 
@@ -289,17 +269,7 @@ save(self)
  > This maintains a pool of Twisted LoopingCall tasks
  > for calling subscribed objects at given times.
 
-TickerPool.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L159)]
-
-```python
-__init__(self)
-```
-
-
- > Initialize the pool
-
-
+('TickerPool', '### TickerPool.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L159)]\n\n```python\n`__init__`(self)\n```\n\n\n > Initialize the pool\n\n')
 
 
 

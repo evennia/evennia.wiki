@@ -71,19 +71,7 @@ _(classes found in this module are **bold**)_
  > it by entering its name or alias, followed by the text you want to
  > send.
 
-ChannelCommand.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > the lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
+('ChannelCommand', '### ChannelCommand.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
 
 
 
@@ -126,17 +114,7 @@ parse(self)
  > done automatically if creating the channel with
  > evennia.create_channel())
 
-ChannelHandler.### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
-
-```python
-__init__(self)
-```
-
-
- > Initializes the channel handler's internal state.
-
-
+('ChannelHandler', "### ChannelHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]\n\n```python\n`__init__`(self)\n```\n\n\n > Initializes the channel handler's internal state.\n\n")
 
 
 
