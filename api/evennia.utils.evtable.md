@@ -4,7 +4,7 @@
 -------------------
 
 This is an advanced ASCII table creator. It was inspired by
-prettytable but shares no code.
+[prettytable](https://code.google.com/p/prettytable/) but shares no code.
 
 > Note: to test ANSI colors on the command line you need to call the
 printed table in a unicode() call, like print unicode(table).  This is
