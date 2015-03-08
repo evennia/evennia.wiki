@@ -95,7 +95,7 @@ group(lst, n=None)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb642cf8c>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb64d6f8c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -119,7 +119,7 @@ raw(string=None)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb642cf8c>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb64d6f8c>)
 ```
 
 
