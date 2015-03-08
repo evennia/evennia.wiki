@@ -1,8 +1,16 @@
 """
 Parse a module and output correct Markdown autodocs for github wiki
 
-To use, import this module from an evennia-aware shell and
-run the api2md() function.
+To use, import this module from an evennia-aware shell.
+With ipython:
+
+cd <initialized game folder>
+evennia shell
+cd <evennia.wiki>/pylib
+import api2md
+api2md.api2md()
+
+The updated *.md files will appear in <evennia.wiki>/api/.
 
 """
 
