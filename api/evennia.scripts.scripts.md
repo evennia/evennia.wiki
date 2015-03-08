@@ -136,7 +136,7 @@ is_valid() - is called to check if the script is valid to be running
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -375,7 +375,7 @@ unpause(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -676,7 +676,7 @@ start(self, interval, now=True, start_delay=None, count_start=0)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -874,7 +874,7 @@ unpause(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 

@@ -85,7 +85,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L61)]
 
 ```python
-`__init__`(self, obj=None)
+__init__(self, obj=None)
 ```
 
 
@@ -150,7 +150,7 @@ remove(self, sessid, oobfuncname=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L141)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 

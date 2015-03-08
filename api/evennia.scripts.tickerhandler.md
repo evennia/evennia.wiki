@@ -98,7 +98,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L102)]
 
 ```python
-`__init__`(self, interval=None)
+__init__(self, interval=None)
 ```
 
 
@@ -169,7 +169,7 @@ validate(self, start_delay=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L204)]
 
 ```python
-`__init__`(self, save_name="ticker_storage")
+__init__(self, save_name="ticker_storage")
 ```
 
 
@@ -293,7 +293,7 @@ save(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L159)]
 
 ```python
-`__init__`(self)
+__init__(self)
 ```
 
 

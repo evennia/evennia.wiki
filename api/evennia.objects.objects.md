@@ -74,7 +74,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -805,12 +805,12 @@ search_player(self, searchdata, quiet=False)
   auto-echoes errors to self.msg, then returns None
   (results are handled by settings.SEARCH_AT_RESULT
   and settings.SEARCH_AT_MULTIMATCH_INPUT)
-  match:
+ - **match**: 
   a unique player match
-  quiet=True:
-  no match or multimatch:
+quiet=True:
+no match or multimatch:
   returns None or list of multi-matches
-  match:
+ - **match**: 
   a unique object match
 
 
@@ -833,7 +833,7 @@ search_player(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -1584,12 +1584,12 @@ search_player(self, searchdata, quiet=False)
   auto-echoes errors to self.msg, then returns None
   (results are handled by settings.SEARCH_AT_RESULT
   and settings.SEARCH_AT_MULTIMATCH_INPUT)
-  match:
+ - **match**: 
   a unique player match
-  quiet=True:
-  no match or multimatch:
+quiet=True:
+no match or multimatch:
   returns None or list of multi-matches
-  match:
+ - **match**: 
   a unique object match
 
 
@@ -1750,7 +1750,7 @@ at_say(speaker, message)  - by default, called if an object inside
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -2489,12 +2489,12 @@ search_player(self, searchdata, quiet=False)
   auto-echoes errors to self.msg, then returns None
   (results are handled by settings.SEARCH_AT_RESULT
   and settings.SEARCH_AT_MULTIMATCH_INPUT)
-  match:
+ - **match**: 
   a unique player match
-  quiet=True:
-  no match or multimatch:
+quiet=True:
+no match or multimatch:
   returns None or list of multi-matches
-  match:
+ - **match**: 
   a unique object match
 
 
@@ -2512,7 +2512,7 @@ search_player(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -3248,12 +3248,12 @@ search_player(self, searchdata, quiet=False)
   auto-echoes errors to self.msg, then returns None
   (results are handled by settings.SEARCH_AT_RESULT
   and settings.SEARCH_AT_MULTIMATCH_INPUT)
-  match:
+ - **match**: 
   a unique player match
-  quiet=True:
-  no match or multimatch:
+quiet=True:
+no match or multimatch:
   returns None or list of multi-matches
-  match:
+ - **match**: 
   a unique object match
 
 
@@ -3271,7 +3271,7 @@ search_player(self, searchdata, quiet=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]
 
 ```python
-`__init__`(self, obj=None)
+__init__(self, obj=None)
 ```
 
 

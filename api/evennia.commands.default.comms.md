@@ -88,7 +88,7 @@ find_channel(caller, channelname, silent=False, noaliases=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -135,7 +135,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -181,7 +181,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -224,7 +224,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -268,7 +268,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -311,7 +311,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -360,7 +360,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -403,7 +403,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -450,7 +450,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -494,7 +494,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -539,7 +539,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -599,7 +599,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -649,7 +649,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -707,7 +707,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 

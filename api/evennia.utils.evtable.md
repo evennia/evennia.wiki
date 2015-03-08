@@ -147,7 +147,7 @@ _(classes found in this module are **bold**)_
 -------------------
 
 ### fill
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L284)]
 
 ```python
 fill(text, width=70, **kwargs)
@@ -159,8 +159,15 @@ fill(text, width=70, **kwargs)
  > Reformat the single paragraph in 'text' to fit in lines of no more
  > than 'width' columns, and return a new string containing the entire
  > wrapped paragraph.  As with wrap(), tabs are expanded and other
- > whitespace characters converted to space.  See TextWrapper class for
- > available keyword args to customize wrapping behaviour.
+ > whitespace characters converted to space.
+
+#### Args:
+ - **text** (str):  Text to fill.
+ - **width** (int, optional):  Width of fill area.
+
+#### Kwargs:
+See TextWrapper class for available keyword args to customize
+filling behaviour.
 
 
 ### wrap
@@ -177,8 +184,14 @@ wrap(text, width=70, **kwargs)
  > more than 'width' columns, and return a list of wrapped lines.  By
  > default, tabs in 'text' are expanded with string.expandtabs(), and
  > all other whitespace characters (including newline) are converted to
- > space.  See TextWrapper class for available keyword args to customize
- > wrapping behaviour.
+
+#### Args:
+ - **text** (str):  Text to wrap.
+ - **width** (int, optional):  Width to wrap `text` to.
+
+#### Kwargs:
+See TextWrapper class for available keyword args to customize
+wrapping behaviour.
 
 
 
@@ -203,7 +216,7 @@ wrap(text, width=70, **kwargs)
 -------------------
 
 ## EvCell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L306)]
 
 
  > Holds a single data cell for the table. A cell has a certain width
@@ -211,66 +224,69 @@ wrap(text, width=70, **kwargs)
  > and resize as needed.
 
 ### EvCell.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L313)]
 
 ```python
-`__init__`(self, data=None, **kwargs)
+__init__(self, data=None, **kwargs)
 ```
 
 
 #### Args:
  - **data** (str):  The un-padded data of the entry.
- - **width** (int, optional):  Desired width of cell. It will pad
+
+#### Kwargs:
+ - **width** (int):  Desired width of cell. It will pad
   to this size.
- - **height** (int, optional):  Desired height of cell. it will pad
+ - **height** (int):  Desired height of cell. it will pad
   to this size.
- - **pad_width** (int, optional):  General padding width. This can be overruled
+ - **pad_width** (int):  General padding width. This can be overruled
   by individual settings below.
- - **pad_left** (int, optional):  Number of extra pad characters on the left.
- - **pad_right** (int, optional):  Number of extra pad characters on the right.
- - **pad_top** (int, optional):   Number of extra pad lines top (will pad with `vpad_char`).
- - **pad_bottom** (int, optional):  Number of extra pad lines bottom (will pad with `vpad_char`).
-pad_char (str, optional)- pad character to use for padding. This is overruled
+ - **pad_left** (int):  Number of extra pad characters on the left.
+ - **pad_right** (int):  Number of extra pad characters on the right.
+ - **pad_top** (int):   Number of extra pad lines top (will pad with `vpad_char`).
+ - **pad_bottom** (int):  Number of extra pad lines bottom (will pad with `vpad_char`).
+pad_char (str)- pad character to use for padding. This is overruled
   by individual settings below (default `" "`).
- - **hpad_char** (str, optional):  Pad character to use both for extra horizontal
+ - **hpad_char** (str):  Pad character to use both for extra horizontal
   padding (default `" "`).
- - **vpad_char** (str, optional):  Pad character to use for extra vertical padding
+ - **vpad_char** (str):  Pad character to use for extra vertical padding
   and for vertical fill (default `" "`).
- - **fill_char** (str, optional):  Character used to filling (expanding cells to
+ - **fill_char** (str):  Character used to filling (expanding cells to
   desired size). This can be overruled by individual settings below.
- - **hfill_char** (str, optional):  Character used for horizontal fill (default `" "`).
- - **vfill_char** (str, optional):  Character used for vertical fill (default `" "`).
- - **align** (str, optional):  Should be one of "l", "r" or  "c" for left-, right- or center
+ - **hfill_char** (str):  Character used for horizontal fill (default `" "`).
+ - **vfill_char** (str):  Character used for vertical fill (default `" "`).
+ - **align** (str):  Should be one of "l", "r" or  "c" for left-, right- or center
   horizontal alignment respectively. Default is left-aligned.
- - **valign** (str, optional):  Should be one of "t", "b" or "c" for top-, bottom and center
+ - **valign** (str):  Should be one of "t", "b" or "c" for top-, bottom and center
   vertical alignment respectively. Default is centered.
- - **border_width** (int, optional):  General border width. This is overruled
+ - **border_width** (int):  General border width. This is overruled
   by individual settings below.
- - **border_left** (int, optional):  Left border width.
- - **border_right** (int, optional):  Right border width.
- - **border_top** (int, optional):  Top border width.
- - **border_bottom** (int, optional):  Bottom border width.
- - **border_char** (str, optional):  This will use a single border char for all borders.
+ - **border_left** (int):  Left border width.
+ - **border_right** (int):  Right border width.
+ - **border_top** (int):  Top border width.
+ - **border_bottom** (int):  Bottom border width.
+ - **border_char** (str):  This will use a single border char for all borders.
   overruled by individual settings below.
- - **border_left_char** (str, optional):  Char used for left border.
- - **border_right_char** (str, optional):  Char used for right border.
- - **border_top_char** (str, optional):  Char used for top border.
- - **border_bottom_char** (str, optional):  Char user for bottom border.
- - **corner_char** (str, optional):  Character used when two borders cross.  (default is "").
+ - **border_left_char** (str):  Char used for left border.
+ - **border_right_char** (str):  Char used for right border.
+ - **border_top_char** (str):  Char used for top border.
+ - **border_bottom_char** (str):  Char user for bottom border.
+ - **corner_char** (str):  Character used when two borders cross.  (default is "").
   This is overruled by individual settings below.
- - **corner_top_left_char** (str, optional):  Char used for "nw" corner.
- - **corner_top_right_char** (str, optional):   Char used for "ne" corner.
- - **corner_bottom_left_char** (str, optional):  Char used for "sw" corner.
- - **corner_bottom_right_char** (str, optional=):  Char used for "se" corner.
- - **crop_string** (str, optional):  String to use when cropping sideways, default is `'[...]'`.
- - **crop** (bool, optional):  Crop contentof cell rather than expand vertically, default=`False`.
- - **enforce_size** (bool, optional):  If true, the width/height of the cell is
+ - **corner_top_left_char** (str):  Char used for "nw" corner.
+ - **corner_top_right_char** (str):   Char used for "ne" corner.
+ - **corner_bottom_left_char** (str):  Char used for "sw" corner.
+ - **corner_bottom_right_char** (str=):  Char used for "se" corner.
+ - **crop_string** (str):  String to use when cropping sideways, default is `'[...]'`.
+ - **crop** (bool):  Crop contentof cell rather than expand vertically, default=`False`.
+ - **enforce_size** (bool):  If true, the width/height of the cell is
   strictly enforced and extra text will be cropped rather than the
   cell growing vertically.
 
 #### Raises:
- - **sizeerror** (Exception):  raised for impossible cell size requirements where
-  the border width or height cannot fit, or the content is too small.
+ - **Exception**:  for impossible cell size requirements where the
+  border width or height cannot fit, or the content is too
+  small.
 
 
 
@@ -279,7 +295,7 @@ pad_char (str, optional)- pad character to use for padding. This is overruled
 
 
 ### EvCell.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L776)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L794)]
 
 ```python
 get(self)
@@ -289,7 +305,7 @@ get(self)
  > Get data, padded and aligned in the form of a list of lines.
 
 ### EvCell.get_height
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L661)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L680)]
 
 ```python
 get_height(self)
@@ -302,7 +318,7 @@ get_height(self)
  - **natural_height** (int):  Height of cell.
 
 ### EvCell.get_min_height
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L639)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L658)]
 
 ```python
 get_min_height(self)
@@ -316,7 +332,7 @@ get_min_height(self)
  - **min_height** (int):  The mininum height of cell.
 
 ### EvCell.get_min_width
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L650)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L669)]
 
 ```python
 get_min_width(self)
@@ -330,7 +346,7 @@ get_min_width(self)
  - **min_width** (int):  The minimum width of cell.
 
 ### EvCell.get_width
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L671)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L690)]
 
 ```python
 get_width(self)
@@ -343,7 +359,7 @@ get_width(self)
  - **natural_width** (int):  Width of cell.
 
 ### EvCell.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L699)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L718)]
 
 ```python
 reformat(self, **kwargs)
@@ -352,16 +368,15 @@ reformat(self, **kwargs)
 
  > Reformat the EvCell with new options
 
-#### Args:
- - **kwargs** (various, optional):  The available keyword arguments are the same as for
-`EvCell.__init__`.
+#### Kwargs:
+  The available keyword arguments are the same as for `EvCell.__init__`.
 
 #### Raises:
- - **cellsize_error** (Exception):  If the cells cannot shrink
-  enough to accomodate the options or the data given.
+ - **Exception**:  If the cells cannot shrink enough to accomodate
+  the options or the data given.
 
 ### EvCell.replace_data
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L681)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L700)]
 
 ```python
 replace_data(self, data=None, **kwargs)
@@ -382,7 +397,7 @@ The available keyword arguments are the same as for
 -------------------
 
 ## EvColumn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L801)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L819)]
 
 
  > This class holds a list of Cells to represent a column of a table.
@@ -393,18 +408,20 @@ The available keyword arguments are the same as for
  > incorporated into an EvTable (like EvCells)
 
 ### EvColumn.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L811)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L829)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
 #### Args:
- - **args** (str):  Text for each row in the column
- - **kwargs** (various, optional):  All `EvCell.__init_` keywords are
-  available, these settings will be persistently applied to
-  every Cell in the column.
+  Text for each row in the column
+
+#### Kwargs:
+  All `EvCell.__init_` keywords are available, these
+  settings will be persistently applied to every Cell in the
+  column.
 
 
 
@@ -413,7 +430,7 @@ The available keyword arguments are the same as for
 
 
 ### EvColumn.add_rows
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L842)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L862)]
 
 ```python
 add_rows(self, *args, **kwargs)
@@ -426,7 +443,9 @@ add_rows(self, *args, **kwargs)
  > options).
 
 #### Args:
- - **args** (str):  Texts for the new cells
+  Texts for the new cells
+
+#### Kwargs:
  - **ypos** (int, optional):  Index position in table before which to insert the
   new column. Uses Python indexing, so to insert at the top,
   use `ypos=0`. If not given, data will be inserted at the end
@@ -434,7 +453,7 @@ add_rows(self, *args, **kwargs)
  - **kwargs** (various, optional):  Available keywods as per `EvCell.__init__`.
 
 ### EvColumn.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L869)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L891)]
 
 ```python
 reformat(self, **kwargs)
@@ -443,11 +462,11 @@ reformat(self, **kwargs)
 
  > Change the options for the collumn.
 
-#### Args:
- - **kwargs** (various, optional):  Keywords as per `EvCell.__init__`.
+#### Kwargs:
+  Keywords as per `EvCell.__init__`.
 
 ### EvColumn.reformat_cell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L879)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L901)]
 
 ```python
 reformat_cell(self, index=None, **kwargs)
@@ -460,80 +479,84 @@ reformat_cell(self, index=None, **kwargs)
 #### Args:
  - **index** (int):  Index location of the cell in the column,
   starting from 0 for the first row to Nrows-1.
- - **kwargs** (various, optional):  Keywords as per `EvCell.__init__`.
+
+#### Kwargs:
+Keywords as per `EvCell.__init__`.
 
 
 
 -------------------
 
 ## EvTable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L909)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L933)]
 
 
  > The table class holds a list of EvColumns, each consisting of EvCells so
  > that the result is a 2D matrix.
 
 ### EvTable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L915)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L939)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
 #### Args:
-  - **args** (str):  Header texts for the table.
-  - **table** (list of lists or list of `EvColumns`, optional): 
-   This is used to build the table in a quick way.  If not
-   given, the table will start out empty and `add_` methods
-   need to be used to add rows/columns.
-  - **header** (bool, optional):  `True`/`False` - turn off the
-   header texts (`*args`) being treated as a header (such as
-   not adding extra underlining)
-  - **pad_width** (int, optional):  How much empty space to pad your cells with
-   (default is 1)
-  - **border** (str, optional)):  The border style to use. This is one of
-   - `None` - No border drawing at all.
-   - "table" - only a border around the whole table.
-   - "tablecols" - table and column borders. (default)
-   - "header" - only border under header.
-   - "cols" - only vertical borders.
-   - "incols" - vertical borders, no outer edges.
-   - "rows" - only borders between rows.
-   - "cells" - border around all cells.
-  - **border_width** (int, optional):  Width of table borders, if border is active.
-   Note that widths wider than 1 may give artifacts in the corners. Default is 1.
-  - **corner_char** (str, optional):  Character to use in corners when border is active.
-   Default is `+`.
-  - **corner_top_left_char** (str, optional):  Character used for "nw" corner of table.
-   Defaults to `corner_char`.
-  - **corner_top_right_char** (str, optional):  Character used for "ne" corner of table.
-   Defaults to `corner_char`.
-  - **corner_bottom_left_char** (str, optional):  Character used for "sw" corner of table.
-   Defaults to `corner_char`.
-  - **corner_bottom_right_char** (str, optional):  Character used for "se" corner of table.
-   Defaults to `corner_char`.
-  - **pretty_corners** (bool, optional):  Use custom characters to
-   make the table corners look "rounded". Uses UTF-8
-   characters. Defaults to `False` for maximum compatibility with various displays
-   that may occationally have issues with UTF-8 characters.
-  - **header_line_char** (str, optional):  Character to use for underlining
-   the header row (default is '~'). Requires `border` to not be `None`.
-  - **width** (int, optional):  Dixed width of table. If not set,
-   width is set by the total width of each column.  This will
-   resize individual columns in the vertical direction to fit.
-  - **height** (int, optional):  Fixed height of table. Defaults to being unset. Width is
-   still given precedence. If given, table cells will crop text rather
-   than expand vertically.
-  - **evenwidth** (bool, optional):  Used with the `width` keyword. Adjusts collumns to have as even width as
-   possible. This often looks best also for mixed-length tables. Default is `False`.
-  - **maxwidth** (int, optional):   This will set a maximum width
-   of the table while allowing it to be smaller. Only if it grows wider than this
-   size will it be resized by expanding horizontally (or crop `height` is given).
-   This keyword has no meaning if `width` is set.
+  Header texts for the table.
+
+#### Kwargs:
+ - **table** (list of lists or list of `EvColumns`, optional): 
+  This is used to build the table in a quick way.  If not
+  given, the table will start out empty and `add_` methods
+  need to be used to add rows/columns.
+ - **header** (bool, optional):  `True`/`False` - turn off the
+  header texts (`*args`) being treated as a header (such as
+  not adding extra underlining)
+ - **pad_width** (int, optional):  How much empty space to pad your cells with
+  (default is 1)
+ - **border** (str, optional)):  The border style to use. This is one of
+  - `None` - No border drawing at all.
+  - "table" - only a border around the whole table.
+  - "tablecols" - table and column borders. (default)
+  - "header" - only border under header.
+  - "cols" - only vertical borders.
+  - "incols" - vertical borders, no outer edges.
+  - "rows" - only borders between rows.
+  - "cells" - border around all cells.
+ - **border_width** (int, optional):  Width of table borders, if border is active.
+  Note that widths wider than 1 may give artifacts in the corners. Default is 1.
+ - **corner_char** (str, optional):  Character to use in corners when border is active.
+  Default is `+`.
+ - **corner_top_left_char** (str, optional):  Character used for "nw" corner of table.
+  Defaults to `corner_char`.
+ - **corner_top_right_char** (str, optional):  Character used for "ne" corner of table.
+  Defaults to `corner_char`.
+ - **corner_bottom_left_char** (str, optional):  Character used for "sw" corner of table.
+  Defaults to `corner_char`.
+ - **corner_bottom_right_char** (str, optional):  Character used for "se" corner of table.
+  Defaults to `corner_char`.
+ - **pretty_corners** (bool, optional):  Use custom characters to
+  make the table corners look "rounded". Uses UTF-8
+  characters. Defaults to `False` for maximum compatibility with various displays
+  that may occationally have issues with UTF-8 characters.
+ - **header_line_char** (str, optional):  Character to use for underlining
+  the header row (default is '~'). Requires `border` to not be `None`.
+ - **width** (int, optional):  Dixed width of table. If not set,
+  width is set by the total width of each column.  This will
+  resize individual columns in the vertical direction to fit.
+ - **height** (int, optional):  Fixed height of table. Defaults to being unset. Width is
+  still given precedence. If given, table cells will crop text rather
+  than expand vertically.
+ - **evenwidth** (bool, optional):  Used with the `width` keyword. Adjusts collumns to have as even width as
+  possible. This often looks best also for mixed-length tables. Default is `False`.
+ - **maxwidth** (int, optional):   This will set a maximum width
+  of the table while allowing it to be smaller. Only if it grows wider than this
+  size will it be resized by expanding horizontally (or crop `height` is given).
+  This keyword has no meaning if `width` is set.
 
 #### Raises:
- - **errors** (Exception):  If given erroneous input or width settings for the data.
+ - **Exception**:  If given erroneous input or width settings for the data.
 
 #### Notes:
 Beyond those table-specific keywords, the non-overlapping keywords of `EcCell.__init__` are
@@ -546,7 +569,7 @@ also available. These will be passed down to every cell in the table.
 
 
 ### EvTable.add_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1320)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1346)]
 
 ```python
 add_column(self, *args, **kwargs)
@@ -569,7 +592,7 @@ add_column(self, *args, **kwargs)
  - **kwargs** (various, optional):  Same keywords as per `Cell.__init__`.
 
 ### EvTable.add_header
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1307)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1333)]
 
 ```python
 add_header(self, *args, **kwargs)
@@ -585,7 +608,7 @@ add_header(self, *args, **kwargs)
   be applied to the new header's cells.
 
 ### EvTable.add_row
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1376)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1402)]
 
 ```python
 add_row(self, *args, **kwargs)
@@ -608,7 +631,7 @@ add_row(self, *args, **kwargs)
  - **kwargs** (various, optional):  Available keywords are as per `EvCell.__init__`.
 
 ### EvTable.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1471)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1498)]
 
 ```python
 get(self)
@@ -621,7 +644,7 @@ get(self)
  - **table_lines** (list):  The lines of the table, in order.
 
 ### EvTable.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1425)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1451)]
 
 ```python
 reformat(self, **kwargs)
@@ -635,7 +658,7 @@ reformat(self, **kwargs)
 `EvTable.__init__`.
 
 ### EvTable.reformat_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1454)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1480)]
 
 ```python
 reformat_column(self, index=None, **kwargs)
@@ -650,7 +673,7 @@ reformat_column(self, index=None, **kwargs)
  - **kwargs** (various, optional):  Column options as per `EvCell.__init__`.
 
 #### Raises:
- - **invalid_index** (Exception):  If an invalid index is found.
+ - **Exception**:  if an invalid index is found.
 
 
 

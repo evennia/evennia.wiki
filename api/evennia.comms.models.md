@@ -75,7 +75,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -130,7 +130,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -197,7 +197,7 @@ remove_sender(self, senders=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
 
 ```python
-`__init__`(self, senders=None, receivers=None, channels=None, message="", \
+__init__(self, senders=None, receivers=None, channels=None, message="", \
     header="", type="", lockstring="", hide_from=None)
 ```
 

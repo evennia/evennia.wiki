@@ -68,21 +68,21 @@ _(classes found in this module are **bold**)_
   commands as possible of each cmdset ends up in the
   merged cmdset. Same-name commands are merged by
   priority.  This is the most common default.
-  Ex: A1,A3 + B1,B2,B4,B5 = A1,B2,A3,B4,B5
-  Intersect - Only commands found in *both* cmdsets
-  (i.e. which have same names) end up in the merged
-  cmdset, with the higher-priority cmdset replacing the
-  lower one.  Ex: A1,A3 + B1,B2,B4,B5 = A1
-  Replace -   The commands of this cmdset completely replaces
-  the lower-priority cmdset's commands, regardless
-  of if same-name commands exist.
-  Ex: A1,A3 + B1,B2,B4,B5 = A1,A3
-  Remove -    This removes the relevant commands from the
-  lower-priority cmdset completely.  They are not
-  replaced with anything, so this in effects uses the
-  high-priority cmdset as a filter to affect the
-  low-priority cmdset.
-  Ex: A1,A3 + B1,B2,B4,B5 = B2,B4,B5
+ - **Ex**:  A1,A3 + B1,B2,B4,B5 = A1,B2,A3,B4,B5
+Intersect - Only commands found in *both* cmdsets
+(i.e. which have same names) end up in the merged
+cmdset, with the higher-priority cmdset replacing the
+lower one.  Ex: A1,A3 + B1,B2,B4,B5 = A1
+Replace -   The commands of this cmdset completely replaces
+the lower-priority cmdset's commands, regardless
+of if same-name commands exist.
+ - **Ex**:  A1,A3 + B1,B2,B4,B5 = A1,A3
+Remove -    This removes the relevant commands from the
+lower-priority cmdset completely.  They are not
+replaced with anything, so this in effects uses the
+high-priority cmdset as a filter to affect the
+low-priority cmdset.
+ - **Ex**:  A1,A3 + B1,B2,B4,B5 = B2,B4,B5
 
 #### Note: Commands longer than 2 characters and starting
                    with double underscrores, like '__noinput_command'
@@ -122,7 +122,7 @@ _(classes found in this module are **bold**)_
  > has.
 
  > no_objs  - don't include any commands from nearby objects
-               when searching for suitable commands
+when searching for suitable commands
  > no_exits  - ignore the names of exits when matching against
                commands
  > no_channels   - ignore the name of channels when matching against
@@ -134,7 +134,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
-`__init__`(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None)
 ```
 
 

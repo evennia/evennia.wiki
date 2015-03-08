@@ -47,7 +47,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
 
 ```python
-`__init__`(self, obj=None)
+__init__(self, obj=None)
 ```
 
 

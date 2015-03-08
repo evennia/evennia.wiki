@@ -85,7 +85,7 @@ format_help_list(hdict_cmds, hdict_db=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -155,7 +155,7 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 

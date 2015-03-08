@@ -45,7 +45,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
-`__init__`(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None)
 ```
 
 

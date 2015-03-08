@@ -165,7 +165,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
 
 ```python
-`__init__`(self, obj=None)
+__init__(self, obj=None)
 ```
 
 

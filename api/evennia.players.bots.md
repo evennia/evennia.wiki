@@ -58,7 +58,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -165,7 +165,7 @@ start(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
-`__init__`(self, cmdsetobj=None, key=None)
+__init__(self, cmdsetobj=None, key=None)
 ```
 
 
@@ -207,7 +207,7 @@ at_cmdset_creation(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -316,7 +316,7 @@ at_start(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -354,7 +354,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -468,7 +468,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -584,7 +584,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 

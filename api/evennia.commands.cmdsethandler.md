@@ -142,7 +142,7 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L172)]
 
 ```python
-`__init__`(self, obj, init_true=True)
+__init__(self, obj, init_true=True)
 ```
 
 

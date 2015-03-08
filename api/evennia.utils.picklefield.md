@@ -90,7 +90,7 @@ wrap_conflictual_object(obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L155)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 
@@ -156,7 +156,7 @@ clean(self, value=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L182)]
 
 ```python
-`__init__`(self, *args, **kwargs)
+__init__(self, *args, **kwargs)
 ```
 
 

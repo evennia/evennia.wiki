@@ -14,8 +14,9 @@ from inspect import (getdoc, getargspec, getsourcefile,
                      getsourcelines, getmembers, getclasstree)
 
 
-_RE_BLOCKSTART = re.compile(r"(Args:|Arg:|Returns:|Yields:|Kwargs:|Raises:|Notes:|Note:|Examples:|Example:)", re.IGNORECASE)
+_RE_BLOCKSTART = re.compile(r"(Args:|Arg:|Kwargs:|Returns:|Yields:|Kwargs:|Raises:|Notes:|Note:|Examples:|Example:)", re.IGNORECASE)
 _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
+_RE_EXCSTART = re.compile(r"(\w*?):(.*)", re.IGNORECASE)
 
 #
 # String templates
@@ -269,12 +270,17 @@ def doc2md(func, depth=4):
     formatting and convert to markdown. We support the following
     Google style syntax:
 
-    Args/Arguments
-    Kwargs/Keyword arguments
-    Returns
-    Raises
-    Notes
-    Examples
+    Args, Kwargs:
+        argname (type): text
+        freeform text
+    Returns, Yields:
+        retname (type): text
+        freeform text
+    Raises:
+        exceptiontype: text
+        freeform text
+    Notes, Examples:
+        freeform text
 
     """
     section = "#" * depth
@@ -294,6 +300,10 @@ def doc2md(func, depth=4):
             if _RE_ARGSTART.match(line):
                 # start of new argument
                 out.append("\n" + " "*blockindent + " - " + _RE_ARGSTART.sub(r"**\1** (\2): \3", line))
+                argindent = indent
+            elif _RE_EXCSTART.match(line):
+                # start of an exception-type block
+                out.append("\n" + " "*blockindent + " - " + _RE_EXCSTART.sub(r"**\1**: \2", line))
                 argindent = indent
             elif indent > argindent:
                 out.append("\n" + " "*(blockindent + 2) + line)
@@ -320,8 +330,8 @@ def func2md(func, clsname="", depth=3):
     """
     section = "#" * depth
     funcname = func.__name__
-    funcname = "`%s`" % funcname if funcname.startswith("_") else funcname
-    header = "%s%s" % ("%s." % clsname if clsname else "", funcname)
+    escfuncname = "`%s`" % funcname if funcname.startswith("_") else funcname
+    header = "%s%s" % ("%s." % clsname if clsname else "", escfuncname)
     path = getsourcepath(func)
     path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(func, depth+1)

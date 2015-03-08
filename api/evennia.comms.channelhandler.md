@@ -75,7 +75,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 
@@ -130,7 +130,7 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
 
 ```python
-`__init__`(self)
+__init__(self)
 ```
 
 

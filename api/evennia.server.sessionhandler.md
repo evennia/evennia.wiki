@@ -81,7 +81,7 @@ delayed_import()
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L131)]
 
 ```python
-`__init__`(self)
+__init__(self)
 ```
 
 
@@ -412,7 +412,7 @@ validate_sessions(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L83)]
 
 ```python
-`__init__`(self)
+__init__(self)
 ```
 
 

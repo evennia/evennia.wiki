@@ -302,7 +302,7 @@ set_style(self, style=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
 
 ```python
-`__init__`(self, **kwargs)
+__init__(self, **kwargs)
 ```
 
 

@@ -300,7 +300,7 @@ format_table(table, extra_space=1)
       # make first row white
       string += "
  > {w" + ""join(row) + "{n"
-      else:
+     - **else**: 
       string += "
  > " + "".join(row)
  > print string
@@ -843,7 +843,7 @@ wrap(text, width=78, indent=0)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188)]
 
 ```python
-`__init__`(self, func, name=None, doc=None)
+__init__(self, func, name=None, doc=None)
 ```
 
 
