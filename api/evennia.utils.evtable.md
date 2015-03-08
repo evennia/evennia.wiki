@@ -279,7 +279,7 @@ pad_char (str, optional)- pad character to use for padding. This is overruled
   cell growing vertically.
 
 #### Raises:
-size error (Exception): raised for impossible cell size requirements where
+ - **sizeerror** (Exception):  raised for impossible cell size requirements where
   the border width or height cannot fit, or the content is too small.
 
 
@@ -660,7 +660,7 @@ reformat_column(self, index=None, **kwargs)
  - **kwargs** (various, optional):  Column options as per `EvCell.__init__`.
 
 #### Raises:
-invalid index (Exception): If an invalid index is found.
+ - **invalid_index** (Exception):  If an invalid index is found.
 
 
 
