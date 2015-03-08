@@ -3,23 +3,23 @@
 
 -------------------
 
-No documentation was found for this module.
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_
@@ -32,11 +32,9 @@ No documentation was found for this module.
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ChannelDB](evennia.comms.models#channeldb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

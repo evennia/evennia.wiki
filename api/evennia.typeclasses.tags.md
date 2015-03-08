@@ -15,17 +15,17 @@ contains the respective handlers.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
@@ -34,11 +34,9 @@ contains the respective handlers.
 - Model
   - _**[Tag](evennia.typeclasses.tags#tag)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

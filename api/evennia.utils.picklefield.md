@@ -23,7 +23,7 @@ Modified for Evennia by Griatch.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
@@ -39,8 +39,6 @@ Modified for Evennia by Griatch.
     - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
 - Exception
   - ValidationError
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

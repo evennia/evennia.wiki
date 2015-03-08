@@ -24,7 +24,7 @@ creation of other help topics such as RP help or game-world aides.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - dict (_builtin_)
   - defaultdict
@@ -35,8 +35,6 @@ creation of other help topics such as RP help or game-world aides.
       - _**[CmdSetHelp](evennia.commands.default.help#cmdsethelp)**_
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

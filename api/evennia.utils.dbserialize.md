@@ -42,7 +42,7 @@ be out of sync with the database.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - dict (_builtin_)
   - defaultdict
@@ -66,8 +66,6 @@ be out of sync with the database.
   - [ServerConfig](evennia.server.models#serverconfig)
 - Exception
   - ObjectDoesNotExist
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -180,5 +178,5 @@ unpack_dbobj(item)
 
 
 
-
+*No classes found*
 

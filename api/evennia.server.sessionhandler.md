@@ -40,13 +40,11 @@ There are two similar but separate stores of sessions:
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[SessionHandler](evennia.server.sessionhandler#sessionhandler)**_
     - _**[ServerSessionHandler](evennia.server.sessionhandler#serversessionhandler)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

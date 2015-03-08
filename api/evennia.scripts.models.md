@@ -31,17 +31,17 @@ Common examples of uses of Scripts:
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
@@ -51,11 +51,9 @@ Common examples of uses of Scripts:
 - Exception
   - ObjectDoesNotExist
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

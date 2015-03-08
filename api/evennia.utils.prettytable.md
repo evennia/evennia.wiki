@@ -3,7 +3,7 @@
 
 -------------------
 
-No documentation was found for this module.
+*No documentation found for this module.*
 
 -------------------
 
@@ -31,7 +31,7 @@ No documentation was found for this module.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
@@ -40,8 +40,6 @@ No documentation was found for this module.
 - ParserBase
   - HTMLParser
     - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

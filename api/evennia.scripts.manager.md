@@ -15,11 +15,11 @@ The custom manager for Scripts.
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Node
   - Q
@@ -30,11 +30,9 @@ The custom manager for Scripts.
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

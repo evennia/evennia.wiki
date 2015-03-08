@@ -14,17 +14,17 @@ which is a non-db version of Attributes.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
@@ -38,11 +38,9 @@ which is a non-db version of Attributes.
 - NewBase
   - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

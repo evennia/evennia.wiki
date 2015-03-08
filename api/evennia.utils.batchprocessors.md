@@ -191,13 +191,11 @@ script = create.create_script()
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[BatchCodeProcessor](evennia.utils.batchprocessors#batchcodeprocessor)**_
   - _**[BatchCommandProcessor](evennia.utils.batchprocessors#batchcommandprocessor)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

@@ -11,17 +11,17 @@ All commands in Evennia inherit from the 'Command' class in this module.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[Command](evennia.commands.command#command)**_
@@ -30,11 +30,9 @@ All commands in Evennia inherit from the 'Command' class in this module.
 - type (_builtin_)
   - _**[CommandMeta](evennia.commands.command#commandmeta)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

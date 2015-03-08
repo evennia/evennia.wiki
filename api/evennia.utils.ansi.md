@@ -64,7 +64,7 @@ user.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - dict (_builtin_)
   - OrderedDict
@@ -74,8 +74,6 @@ user.
   - _**[ANSIMeta](evennia.utils.ansi#ansimeta)**_
 - unicode (_builtin_)
   - _**[ANSIString](evennia.utils.ansi#ansistring)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -95,7 +93,7 @@ group(lst, n)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6516f8c>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6444f8c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -119,7 +117,7 @@ raw(string)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6516f8c>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6444f8c>)
 ```
 
 

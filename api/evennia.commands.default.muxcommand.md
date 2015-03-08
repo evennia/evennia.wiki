@@ -10,28 +10,26 @@ is also an Player/OOC version that makes sure caller is a Player object.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [Command](evennia.commands.command#command)
     - _**[MuxCommand](evennia.commands.default.muxcommand#muxcommand)**_
       - _**[MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

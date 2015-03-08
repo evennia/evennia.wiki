@@ -75,7 +75,7 @@ many traits with a normal goblin.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -85,12 +85,10 @@ many traits with a normal goblin.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -118,5 +116,5 @@ spawn(*prototypes, **kwargs)
 
 
 
-
+*No classes found*
 

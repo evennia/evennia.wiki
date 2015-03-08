@@ -55,7 +55,7 @@ command line. The process is as follows:
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - UserDict
   - WeakValueDictionary
@@ -63,8 +63,6 @@ command line. The process is as follows:
   - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
   - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
   - _**[NoCmdSets](evennia.commands.cmdhandler#nocmdsets)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

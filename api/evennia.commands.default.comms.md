@@ -14,7 +14,7 @@ for easy handling.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -24,7 +24,7 @@ for easy handling.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractUser
   - [PlayerDB](evennia.players.models#playerdb)
@@ -50,8 +50,6 @@ for easy handling.
   - [PlayerDB](evennia.players.models#playerdb)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Msg](evennia.comms.models#msg)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

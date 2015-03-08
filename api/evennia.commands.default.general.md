@@ -9,17 +9,17 @@ General Character commands usually availabe to all characters
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
@@ -35,11 +35,9 @@ General Character commands usually availabe to all characters
     - _**[CmdPose](evennia.commands.default.general#cmdpose)**_
     - _**[CmdSay](evennia.commands.default.general#cmdsay)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

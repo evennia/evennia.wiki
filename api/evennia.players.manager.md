@@ -9,17 +9,17 @@ The managers for the custom Player object and permissions.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - BaseUserManager
   - UserManager
@@ -32,11 +32,9 @@ The managers for the custom Player object and permissions.
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[PlayerManager](evennia.players.manager#playermanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

@@ -3,31 +3,29 @@
 
 -------------------
 
-No documentation was found for this module.
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
-
--------------------
-
- **Module classes**
-
-
-
-_(classes found in this module are **bold**)_
+*No functions in this module.*
 
 -------------------
 
+ **Module classes** (classes defined in this module are _**bold**_)
 
+*No classes in this module.*
 
+-------------------
 
+*No functions found.*
+
+*No classes found*
 

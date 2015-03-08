@@ -9,7 +9,7 @@ These managers handles the
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -21,7 +21,7 @@ These managers handles the
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Manager
   - _**[MsgManager](evennia.comms.managers#msgmanager)**_
@@ -35,8 +35,6 @@ These managers handles the
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
 - Exception
   - _**[CommError](evennia.comms.managers#commerror)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

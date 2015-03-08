@@ -84,11 +84,9 @@ name.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
-
-
-_(classes found in this module are **bold**)_
+*No classes in this module.*
 
 -------------------
 
@@ -297,5 +295,5 @@ oob_unreport(session, *args, **kwargs)
 
 
 
-
+*No classes found*
 

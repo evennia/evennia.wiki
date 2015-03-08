@@ -21,17 +21,17 @@ together to create interesting in-game effects.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - UserDict
   - WeakKeyDictionary
@@ -40,11 +40,9 @@ together to create interesting in-game effects.
 - type (_builtin_)
   - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

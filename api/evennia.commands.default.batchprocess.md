@@ -24,7 +24,7 @@ therefore always be limited to superusers only.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -40,7 +40,7 @@ therefore always be limited to superusers only.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)
@@ -66,8 +66,6 @@ therefore always be limited to superusers only.
     - _**[CmdStateRRR](evennia.commands.default.batchprocess#cmdstaterrr)**_
     - _**[CmdStateSL](evennia.commands.default.batchprocess#cmdstatesl)**_
     - _**[CmdStateSS](evennia.commands.default.batchprocess#cmdstatess)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

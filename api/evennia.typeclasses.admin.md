@@ -3,23 +3,23 @@
 
 -------------------
 
-No documentation was found for this module.
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - BaseModelAdmin
   - ModelAdmin
@@ -33,11 +33,9 @@ No documentation was found for this module.
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Attribute](evennia.typeclasses.attributes#attribute)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

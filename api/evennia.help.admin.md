@@ -9,17 +9,17 @@ This defines how to edit help entries in Admin.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
@@ -28,11 +28,9 @@ This defines how to edit help entries in Admin.
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

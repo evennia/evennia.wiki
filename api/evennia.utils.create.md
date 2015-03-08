@@ -29,7 +29,7 @@ Models covered:
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -50,12 +50,10 @@ Models covered:
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - DatabaseError
   - IntegrityError
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -368,5 +366,5 @@ create_script(typeclass, key=None, obj=None, player=None, locks=None, \
 
 
 
-
+*No classes found*
 

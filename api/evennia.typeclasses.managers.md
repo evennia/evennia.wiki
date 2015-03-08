@@ -11,7 +11,7 @@ all Attributes and TypedObjects).
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -22,15 +22,13 @@ all Attributes and TypedObjects).
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
   - _**[TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)**_
     - _**[TypeclassManager](evennia.typeclasses.managers#typeclassmanager)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

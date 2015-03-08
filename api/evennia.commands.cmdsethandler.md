@@ -71,7 +71,7 @@ the 'Fishing' set. Fishing from a boat? No problem!
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -81,7 +81,7 @@ the 'Fishing' set. Fishing from a boat? No problem!
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)
@@ -90,8 +90,6 @@ the 'Fishing' set. Fishing from a boat? No problem!
   - _**[CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

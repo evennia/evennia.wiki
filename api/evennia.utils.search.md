@@ -29,7 +29,7 @@ Example: To reach the search method 'get_object_with_player'
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -47,7 +47,7 @@ Example: To reach the search method 'get_object_with_player'
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractUser
   - [PlayerDB](evennia.players.models#playerdb)
@@ -62,8 +62,6 @@ Example: To reach the search method 'get_object_with_player'
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Msg](evennia.comms.models#msg)
   - [HelpEntry](evennia.help.models#helpentry)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -171,5 +169,5 @@ search_object_tag(key=None, category=None)
 
 
 
-
+*No classes found*
 

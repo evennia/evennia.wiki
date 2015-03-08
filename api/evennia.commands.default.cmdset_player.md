@@ -15,27 +15,25 @@ command method rather than caller.msg().
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [CmdSet](evennia.commands.cmdset#cmdset)
     - _**[PlayerCmdSet](evennia.commands.default.cmdset_player#playercmdset)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

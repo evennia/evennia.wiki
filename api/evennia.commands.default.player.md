@@ -37,11 +37,11 @@ method. Otherwise all text will be returned to all connected sessions.
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
   - [MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)
@@ -57,11 +57,9 @@ method. Otherwise all text will be returned to all connected sessions.
     - _**[CmdSessions](evennia.commands.default.player#cmdsessions)**_
     - _**[CmdWho](evennia.commands.default.player#cmdwho)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

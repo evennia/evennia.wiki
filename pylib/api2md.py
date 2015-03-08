@@ -74,11 +74,9 @@ _MODULE = \
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 {clstree}
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -408,7 +406,7 @@ def func2md(func, clsname="", depth=3):
                           header=header,
                           funcdef=funcdef,
                           path=path,
-                          doc=doc)
+                          doc=doc if doc else "*No documentation found.*")
 
     return string
 
@@ -451,7 +449,7 @@ def class2md(cls, depth=2):
     string = _CLASS.format(section=section,
                           header=header,
                           path=path,
-                          doc=doc,
+                          doc=doc if doc else "*No documentation found for this class.*",
                           init=init,
                           variables="".join(variables),
                           handlers="".join(handlers),
@@ -468,7 +466,7 @@ def module2md(module, depth=1):
     modname = module.__name__
     path = getsourcepath(module)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = getdoc(module) or "No documentation was found for this module."
+    doc = getdoc(module)
     ctree = clstree(module)
     ftree = []
     found = []
@@ -500,12 +498,12 @@ def module2md(module, depth=1):
 
     string = _MODULE.format(path=path,
                             up=parentlink(modname),
-                            doc=doc,
-                            clstree="".join(ctree),
-                            functree="\n".join(ftree),
-                            variables="\n".join(variables),
-                            functions="\n".join(functions),
-                            classes="".join(classes))
+                            doc=doc if doc else "*No documentation found for this module.*",
+                            clstree="".join(ctree) if ctree else "*No classes in this module.*",
+                            functree="\n".join(ftree) if ftree else "*No functions in this module.*",
+                            variables="\n".join(variables) if variables else "*No variables found.*",
+                            functions="\n".join(functions) if functions else "*No functions found.*",
+                            classes="".join(classes) if classes else "*No classes found*")
     return string
 
 def package2md(package, dirname, depth=1):

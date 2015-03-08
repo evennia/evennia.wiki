@@ -25,7 +25,7 @@ possibe to remove as it gets adde to django's main branch.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - Options
@@ -39,8 +39,6 @@ possibe to remove as it gets adde to django's main branch.
   - ObjectDoesNotExist
 - PendingDeprecationWarning
   - RemovedInDjango19Warning
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -56,5 +54,5 @@ patched_new(cls, name, bases, attrs)
 
 
 
-
+*No classes found*
 

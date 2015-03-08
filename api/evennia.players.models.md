@@ -22,17 +22,17 @@ account info and OOC account configuration variables etc.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - AbstractBaseUser
   - AbstractUser
@@ -48,11 +48,9 @@ account info and OOC account configuration variables etc.
   - [TypedObject](evennia.typeclasses.models#typedobject)
     - _**[PlayerDB](evennia.players.models#playerdb)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

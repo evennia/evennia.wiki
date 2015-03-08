@@ -119,7 +119,7 @@ table string.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -130,7 +130,7 @@ table string.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - basestring (_builtin_)
   - unicode (_builtin_)
@@ -141,8 +141,6 @@ table string.
   - _**[EvTable](evennia.utils.evtable#evtable)**_
 - TextWrapper
   - _**[ANSITextWrapper](evennia.utils.evtable#ansitextwrapper)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -444,13 +442,13 @@ add_rows(self, *args, **kwargs)
 
 #### Args:
   Texts for the new cells
-
-#### Kwargs:
  - **ypos** (int, optional):  Index position in table before which to insert the
   new column. Uses Python indexing, so to insert at the top,
   use `ypos=0`. If not given, data will be inserted at the end
   of the column.
- - **kwargs** (various, optional):  Available keywods as per `EvCell.__init__`.
+
+#### Kwargs:
+Available keywods as per `EvCell.__init__`.
 
 ### EvColumn.reformat
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L891)]
@@ -569,7 +567,7 @@ also available. These will be passed down to every cell in the table.
 
 
 ### EvTable.add_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1346)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1351)]
 
 ```python
 add_column(self, *args, **kwargs)
@@ -589,10 +587,12 @@ add_column(self, *args, **kwargs)
  - **xpos** (int, optional):  Index position in table *before* which
   to input new column. If not given, column will be added to the end
   of the table. Uses Python indexing (so first column is `xpos=0`)
- - **kwargs** (various, optional):  Same keywords as per `Cell.__init__`.
+
+#### Kwargs:
+Other keywords as per `Cell.__init__`.
 
 ### EvTable.add_header
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1335)]
 
 ```python
 add_header(self, *args, **kwargs)
@@ -604,11 +604,13 @@ add_header(self, *args, **kwargs)
 
 #### Args:
  - **args** (str):  These strings will be used as the header texts.
- - **kwawrgs** (various, optional):  Same keywords as per `EvTable.__init__`. Will
-  be applied to the new header's cells.
+
+#### Kwargs:
+Same keywords as per `EvTable.__init__`. Will be applied
+to the new header's cells.
 
 ### EvTable.add_row
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1402)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1409)]
 
 ```python
 add_row(self, *args, **kwargs)
@@ -628,10 +630,12 @@ add_row(self, *args, **kwargs)
  - **ypos** (int, optional):  Index position in table before which to
   input new row. If not given, will be added to the end of the table.
   Uses Python indexing (so first row is `ypos=0`)
- - **kwargs** (various, optional):  Available keywords are as per `EvCell.__init__`.
+
+#### Kwargs:
+Other keywords are as per `EvCell.__init__`.
 
 ### EvTable.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1498)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1508)]
 
 ```python
 get(self)
@@ -644,7 +648,7 @@ get(self)
  - **table_lines** (list):  The lines of the table, in order.
 
 ### EvTable.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1460)]
 
 ```python
 reformat(self, **kwargs)
@@ -653,12 +657,11 @@ reformat(self, **kwargs)
 
  > Force a re-shape of the entire table.
 
-#### Args:
- - **kwargs** (various, optional):  Table options as per
-`EvTable.__init__`.
+#### Kwargs:
+  Table options as per `EvTable.__init__`.
 
 ### EvTable.reformat_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1480)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1488)]
 
 ```python
 reformat_column(self, index, **kwargs)
@@ -670,7 +673,9 @@ reformat_column(self, index, **kwargs)
 #### Args:
  - **index** (int):  Which column to reformat. The column index is
   given from 0 to Ncolumns-1.
- - **kwargs** (various, optional):  Column options as per `EvCell.__init__`.
+
+#### Kwargs:
+Column options as per `EvCell.__init__`.
 
 #### Raises:
  - **Exception**:  if an invalid index is found.

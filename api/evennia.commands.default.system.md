@@ -19,7 +19,7 @@ System commands
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [EvTable](evennia.utils.evtable#evtable)
@@ -42,8 +42,6 @@ System commands
   - [ObjectDB](evennia.objects.models#objectdb)
   - [PlayerDB](evennia.players.models#playerdb)
   - [ScriptDB](evennia.scripts.models#scriptdb)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

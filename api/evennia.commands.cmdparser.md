@@ -12,7 +12,7 @@ on the sme form as the default cmdparser.
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -25,11 +25,9 @@ on the sme form as the default cmdparser.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
-
-
-_(classes found in this module are **bold**)_
+*No classes in this module.*
 
 -------------------
 
@@ -153,5 +151,5 @@ cmdparser(raw_string, cmdset, caller, match_index=None)
 
 
 
-
+*No classes found*
 

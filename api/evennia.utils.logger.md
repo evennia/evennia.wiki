@@ -39,12 +39,10 @@ log_typemsg(). This is for historical, back-compatible reasons.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - date
   - datetime
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -188,5 +186,5 @@ log_warn(warnmsg)
 
 
 
-
+*No classes found*
 

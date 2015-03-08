@@ -30,7 +30,7 @@ Also adds cache_size() for monitoring the size of the cache.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - UserDict
   - WeakValueDictionary
@@ -47,8 +47,6 @@ Also adds cache_size() for monitoring the size of the cache.
 - Exception
   - FieldError
   - ObjectDoesNotExist
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

@@ -61,11 +61,11 @@ call the handler's save() and restore() methods when the server reboots.
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[Ticker](evennia.scripts.tickerhandler#ticker)**_
@@ -78,11 +78,9 @@ call the handler's save() and restore() methods when the server reboots.
 - LoopingCall
   - [ExtendedLoopingCall](evennia.scripts.scripts#extendedloopingcall)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

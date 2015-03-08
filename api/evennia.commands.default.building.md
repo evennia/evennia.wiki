@@ -19,11 +19,11 @@ Building and world design commands
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Node
   - Q
@@ -60,11 +60,9 @@ Building and world design commands
 - Exception
   - [LockException](evennia.locks.lockhandler#lockexception)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 

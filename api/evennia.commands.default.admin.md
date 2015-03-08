@@ -21,7 +21,7 @@ Admin commands
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [Command](evennia.commands.command#command)
   - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
@@ -35,8 +35,6 @@ Admin commands
     - _**[CmdWall](evennia.commands.default.admin#cmdwall)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

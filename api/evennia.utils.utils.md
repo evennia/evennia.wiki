@@ -66,14 +66,12 @@ be of use when designing your own game.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - dict (_builtin_)
   - defaultdict
 - object (_builtin_)
   - _**[lazy_property](evennia.utils.utils#lazy_property)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 

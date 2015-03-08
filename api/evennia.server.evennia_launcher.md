@@ -95,7 +95,7 @@ menu. Run the script with the -h flag to see usage information.
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - Popen
@@ -105,8 +105,6 @@ menu. Run the script with the -h flag to see usage information.
   - ArgumentParser
 - Exception
   - CalledProcessError
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -357,5 +355,5 @@ show_version_info(about=False)
 
 
 
-
+*No classes found*
 
