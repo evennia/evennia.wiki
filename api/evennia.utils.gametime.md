@@ -70,7 +70,7 @@ gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
  > in-game, you will be able to find the number of real-world seconds this
  > corresponds to (hint: Interval events deal with real life seconds).
 
- > Example:
+#### Example:
 gametime_to_realtime(days=2) -> number of seconds in real life from
   now after which 2 in-game days will have passed.
 
@@ -88,9 +88,9 @@ realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
  > interval would correspond to. This is usually a lot less interesting
  > than the other way around.
 
-Example:
-  realtime_to_gametime(days=2) -> number of game-world seconds
-  corresponding to 2 real days.
+#### Example:
+   realtime_to_gametime(days=2) -> number of game-world seconds
+   corresponding to 2 real days.
 
 
 ### runtime

@@ -14,7 +14,7 @@ from inspect import (getdoc, getargspec, getsourcefile,
                      getsourcelines, getmembers, getclasstree)
 
 
-_RE_BLOCKSTART = re.compile(r"(Args:|Returns:|Notes:|Examples:)", re.IGNORECASE)
+_RE_BLOCKSTART = re.compile(r"(Args:|Arg:|Returns:|Yields:|Kwargs:|Raises:|Notes:|Note:|Examples:|Example:)", re.IGNORECASE)
 _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
 
 #

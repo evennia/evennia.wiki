@@ -143,7 +143,7 @@ parse(self)
  > Switches:
   move - delete the attribute from the source object after copying.
 
- > Example:
+#### Example:
   @cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
   ->
   copies the coolness attribute (defined on yourself), to attributes
@@ -1284,7 +1284,7 @@ func(self)
   noloc - allow location to be None if not specified explicitly. Otherwise,
   location will default to caller's current location.
 
- > Example:
+#### Example:
   @spawn GOBLIN
   @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
 
@@ -1466,7 +1466,7 @@ func(self)
   oneway - do not create an exit back to the current location
   tel - teleport to the newly created room
 
- > Example:
+#### Example:
   @tunnel n
   @tunnel n = house;mike's place;green building
 
@@ -1530,7 +1530,7 @@ func(self)
   basically making this a new clean object.
   force - change to the typeclass also if the object
   already has a typeclass of the same name.
- > Example:
+#### Example:
   @type button = examples.red_button.RedButton
 
  > View or set an object's typeclass. If setting, the creation hooks
@@ -1632,7 +1632,7 @@ func(self)
  > Usage:
   @wipe <object>[/attribute[/attribute...]]
 
- > Example:
+#### Example:
   @wipe box
   @wipe box/colour
 

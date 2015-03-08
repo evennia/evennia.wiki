@@ -336,11 +336,11 @@ message_search(self, sender=None, receiver=None, freetext=None, \
  > sender - get messages sent by a particular player or object
  > receiver - get messages received by a certain player,object or channel
  > freetext - Search for a text string in a message.
-  NOTE: This can potentially be slow, so make sure to supply
-  one of the other arguments to limit the search.
+#### NOTE: This can potentially be slow, so make sure to supply
+ > one of the other arguments to limit the search.
  > dbref - (int) the exact database id of the message. This will override
-  all other search criteria since it's unique and
-  always gives a list with only one match.
+ > all other search criteria since it's unique and
+ > always gives a list with only one match.
 
 
 

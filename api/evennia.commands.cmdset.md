@@ -84,51 +84,51 @@ _(classes found in this module are **bold**)_
   low-priority cmdset.
   Ex: A1,A3 + B1,B2,B4,B5 = B2,B4,B5
 
-  Note: Commands longer than 2 characters and starting
-  with double underscrores, like '__noinput_command'
-  are considered 'system commands' and are
-  excempt from all merge operations - they are
-  ALWAYS included across mergers and only affected
-  if same-named system commands replace them.
+#### Note: Commands longer than 2 characters and starting
+                   with double underscrores, like '__noinput_command'
+                   are considered 'system commands' and are
+                   excempt from all merge operations - they are
+                   ALWAYS included across mergers and only affected
+                   if same-named system commands replace them.
 
-priority- All cmdsets are always merged in pairs of two so that
-  the higher set's mergetype is applied to the
-  lower-priority cmdset. Default commands have priority 0,
-  high-priority ones like Exits and Channels have 10 and 9.
-  Priorities can be negative as well to give default
-  commands preference.
+ > priority- All cmdsets are always merged in pairs of two so that
+ > the higher set's mergetype is applied to the
+ > lower-priority cmdset. Default commands have priority 0,
+ > high-priority ones like Exits and Channels have 10 and 9.
+ > Priorities can be negative as well to give default
+ > commands preference.
 
-duplicates - determines what happens when two sets of equal
-  priority merge. Default has the first of them in the
-  merger (i.e. A above) automatically taking
-  precedence. But if allow_duplicates is true, the
-  result will be a merger with more than one of each
-  name match.  This will usually lead to the player
-  receiving a multiple-match error higher up the road,
-  but can be good for things like cmdsets on non-player
-  objects in a room, to allow the system to warn that
-  more than one 'ball' in the room has the same 'kick'
-  command defined on it, so it may offer a chance to
-  select which ball to kick ...  Allowing duplicates
-  only makes sense for Union and Intersect, the setting
-  is ignored for the other mergetypes.
+ > duplicates - determines what happens when two sets of equal
+ > priority merge. Default has the first of them in the
+ > merger (i.e. A above) automatically taking
+ > precedence. But if allow_duplicates is true, the
+ > result will be a merger with more than one of each
+ > name match.  This will usually lead to the player
+ > receiving a multiple-match error higher up the road,
+ > but can be good for things like cmdsets on non-player
+ > objects in a room, to allow the system to warn that
+ > more than one 'ball' in the room has the same 'kick'
+ > command defined on it, so it may offer a chance to
+ > select which ball to kick ...  Allowing duplicates
+ > only makes sense for Union and Intersect, the setting
+ > is ignored for the other mergetypes.
 
-key_mergetype (dict) - allows the cmdset to define a unique
-  mergetype for particular cmdsets.  Format is
-  {CmdSetkeystring:mergetype}. Priorities still apply.
-  Example: {'Myevilcmdset','Replace'} which would make
-  sure for this set to always use 'Replace' on
-  Myevilcmdset no matter what overall mergetype this set
-  has.
+ > key_mergetype (dict) - allows the cmdset to define a unique
+ > mergetype for particular cmdsets.  Format is
+ > {CmdSetkeystring:mergetype}. Priorities still apply.
+#### Example: {'Myevilcmdset','Replace'} which would make
+ > sure for this set to always use 'Replace' on
+ > Myevilcmdset no matter what overall mergetype this set
+ > has.
 
-no_objs  - don't include any commands from nearby objects
-  when searching for suitable commands
-no_exits  - ignore the names of exits when matching against
-  commands
-no_channels   - ignore the name of channels when matching against
-  commands (WARNING- this is dangerous since the
-  player can then not even ask staff for help if
-  something goes wrong)
+ > no_objs  - don't include any commands from nearby objects
+               when searching for suitable commands
+ > no_exits  - ignore the names of exits when matching against
+               commands
+ > no_channels   - ignore the name of channels when matching against
+               commands (WARNING- this is dangerous since the
+               player can then not even ask staff for help if
+               something goes wrong)
 
 ### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]

@@ -62,7 +62,7 @@ cache_size(mb=True)
 
  > Calculate statistics about the cache.
 
- > Note: we cannot get reliable memory statistics from the cache -
+#### Note: we cannot get reliable memory statistics from the cache -
  > whereas we could do getsizof each object in cache, the result is
  > highly imprecise and for a large number of object the result is
  > many times larger than the actual memory use of the entire server;

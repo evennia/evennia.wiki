@@ -278,34 +278,34 @@ format_table(table, extra_space=1)
 ```
 
 
-  Note: evennia.utils.prettytable is more powerful than this, but this
-  function can be useful when the number of columns and rows are
-  unknown and must be calculated on the fly.
+#### Note: evennia.utils.prettytable is more powerful than this, but this
+ > function can be useful when the number of columns and rows are
+ > unknown and must be calculated on the fly.
 
-  Takes a table of collumns: [[val,val,val,...], [val,val,val,...], ...]
-  where each val will be placed on a separate row in the column. All
-  collumns must have the same number of rows (some positions may be
-  empty though).
+ > Takes a table of collumns: [[val,val,val,...], [val,val,val,...], ...]
+ > where each val will be placed on a separate row in the column. All
+ > collumns must have the same number of rows (some positions may be
+ > empty though).
 
-  The function formats the columns to be as wide as the widest member
-  of each column.
+ > The function formats the columns to be as wide as the widest member
+ > of each column.
 
-  extra_space defines how much extra padding should minimum be left between
-  collumns.
+ > extra_space defines how much extra padding should minimum be left between
+ > collumns.
 
-  print the resulting list e.g. with
+ > print the resulting list e.g. with
 
-  for ir, row in enumarate(ftable):
-  if ir == 0:
-  # make first row white
-  string += "
+ > for ir, row in enumarate(ftable):
+      if ir == 0:
+      # make first row white
+      string += "
  > {w" + ""join(row) + "{n"
-  else:
-  string += "
+      else:
+      string += "
  > " + "".join(row)
-  print string
+ > print string
 
-  
+
 
 
 ### fuzzy_import_from_module

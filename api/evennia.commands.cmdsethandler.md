@@ -174,7 +174,7 @@ add(self, cmdset, emit_to_obj=None, permanent=False)
  > emit_to_obj - an object to receive error messages.
  > permanent - this cmdset will remain across a server reboot
 
- > Note: An interesting feature of this method is if you were to
+#### Note: An interesting feature of this method is if you were to
  > send it an *already instantiated cmdset* (i.e. not a class),
  > the current cmdsethandler's obj attribute will then *not* be
  > transferred over to this already instantiated set (this is

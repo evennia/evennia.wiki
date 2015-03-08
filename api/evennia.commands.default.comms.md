@@ -585,7 +585,7 @@ func(self)
   /disconnect -        "
   /list       - show all irc<->evennia mappings
 
- > Example:
+#### Example:
   @irc2chan myircchan = irc.dalnet.net 6667 myevennia-channel evennia-bot
 
  > This creates an IRC bot that connects to a given IRC network and channel.
@@ -692,7 +692,7 @@ func(self)
   /remove     -                                 "
   /list       - show all rss->evennia mappings
 
- > Example:
+#### Example:
   @rss2chan rsschan = http://code.google.com/feeds/p/evennia/updates/basic
 
  > This creates an RSS reader  that connects to a given RSS feed url. Updates

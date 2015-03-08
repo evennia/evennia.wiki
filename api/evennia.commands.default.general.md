@@ -471,7 +471,7 @@ func(self)
   pose <pose text>
   pose's <pose text>
 
- > Example:
+#### Example:
   pose is standing by the wall, smiling.
   -> others will see:
   Tom is standing by the wall, smiling.

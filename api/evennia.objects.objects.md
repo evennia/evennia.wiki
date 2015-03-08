@@ -989,7 +989,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is actually extracted. If no Exit-cmdset is cached, create
  > it now.
 
- > kwargs:
+#### kwargs:
   force_init=True - force a re-build of the cmdset (for example to update aliases)
 
 ### DefaultExit.at_desc

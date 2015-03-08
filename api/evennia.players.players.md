@@ -473,7 +473,7 @@ puppet_object(self, sessid, obj=None)
  - **sessid** (int):  session id of session to connect
  - **obj** (Object):  the object to start puppeting
 
- > Raises:
+#### Raises:
 RuntimeError with message if puppeting is not possible
 
  > returns True if successful, False otherwise
@@ -563,7 +563,7 @@ unpuppet_object(self, sessid=None)
 #### Args:
  - **sessid** (int):  the session id to disengage
 
- > Raises:
+#### Raises:
 RuntimeError with message about error.
 
 
@@ -1054,7 +1054,7 @@ puppet_object(self, sessid, obj=None)
  - **sessid** (int):  session id of session to connect
  - **obj** (Object):  the object to start puppeting
 
- > Raises:
+#### Raises:
 RuntimeError with message if puppeting is not possible
 
  > returns True if successful, False otherwise
@@ -1144,7 +1144,7 @@ unpuppet_object(self, sessid=None)
 #### Args:
  - **sessid** (int):  the session id to disengage
 
- > Raises:
+#### Raises:
 RuntimeError with message about error.
 
 
