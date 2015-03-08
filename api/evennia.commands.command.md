@@ -79,7 +79,7 @@ _(classes found in this module are **bold**)_
  > system to create the help entry for the command, so it's a good idea to
  > format it similar to this one)
 
-### `__init__`
+Command.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -210,7 +210,7 @@ parse(self)
 
  > The metaclass cleans up all properties on the class
 
-### `__init__`
+CommandMeta.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
 
 ```python

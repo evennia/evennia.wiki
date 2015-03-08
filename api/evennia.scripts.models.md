@@ -86,7 +86,7 @@ _(classes found in this module are **bold**)_
   persistent - if script should survive a server reboot
   is_active - bool if script is currently running
 
-### `__init__`
+ScriptDB.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

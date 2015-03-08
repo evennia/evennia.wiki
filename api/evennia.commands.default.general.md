@@ -55,7 +55,7 @@ _(classes found in this module are **bold**)_
  > This command shows you the permission hierarchy and
  > which permission groups you are a member of.
 
-### `__init__`
+CmdAccess.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -100,7 +100,7 @@ func(self)
  > will be visible to people when they
  > look at you.
 
-### `__init__`
+CmdDesc.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -144,7 +144,7 @@ func(self)
  > Lets you drop an object from your inventory into the
  > location you are currently in.
 
-### `__init__`
+CmdDrop.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -188,7 +188,7 @@ func(self)
  > Picks up an object from your location and puts it in
  > your inventory.
 
-### `__init__`
+CmdGet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -232,7 +232,7 @@ func(self)
  > Gives an items from your inventory to another character,
  > placing it in their inventory.
 
-### `__init__`
+CmdGive.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -275,7 +275,7 @@ func(self)
 
  > Teleports you to your home location.
 
-### `__init__`
+CmdHome.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -319,7 +319,7 @@ func(self)
 
  > Shows your inventory.
 
-### `__init__`
+CmdInventory.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -364,7 +364,7 @@ func(self)
 
  > Observes your location or objects in your vicinity.
 
-### `__init__`
+CmdLook.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -429,7 +429,7 @@ func(self)
  > permanently add keywords to an object for everyone to use, you
  > need build privileges and to use the @alias command.
 
-### `__init__`
+CmdNick.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -479,7 +479,7 @@ func(self)
  > Describe an action being taken. The pose text will
  > automatically begin with your name.
 
-### `__init__`
+CmdPose.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -536,7 +536,7 @@ parse(self)
 
  > Talk to those in your current location.
 
-### `__init__`
+CmdSay.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

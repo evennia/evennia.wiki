@@ -71,7 +71,7 @@ _(classes found in this module are **bold**)_
   aliases - alternative names for the channel
   permissions - perm strings
 
-### `__init__`
+ChannelDB.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -126,7 +126,7 @@ __init__(self, *args, **kwargs)
   hide_from_channels - list of channels objects to hide message from
   permissions - perm strings
 
-### `__init__`
+Msg.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
 
 ```python
@@ -193,7 +193,7 @@ remove_sender(self, senders=None)
  > It mimics the "real" Msg object, but don't require
  > sender to be given.
 
-### `__init__`
+TempMsg.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
 
 ```python

@@ -84,7 +84,7 @@ find_channel(caller, channelname, silent=False, noaliases=False)
  > name. Subsequent calls of this command can be used to add multiple
  > aliases to an already joined channel.
 
-### `__init__`
+CmdAddCom.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -131,7 +131,7 @@ func(self)
 
  > Without argument, works like comlist.
 
-### `__init__`
+CmdAllCom.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -177,7 +177,7 @@ func(self)
 
  > Kicks a player or object from a channel you control.
 
-### `__init__`
+CmdCBoot.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -220,7 +220,7 @@ func(self)
 
  > List who is connected to a given channel you have access to.
 
-### `__init__`
+CmdCWho.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -264,7 +264,7 @@ func(self)
  > Changes the description of the channel as shown in
  > channel lists.
 
-### `__init__`
+CmdCdesc.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -307,7 +307,7 @@ func(self)
 
  > Destroys a channel that you control.
 
-### `__init__`
+CmdCdestroy.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -356,7 +356,7 @@ func(self)
  > they control it. It does not show the user's name unless they
  > provide the /sendername switch.
 
-### `__init__`
+CmdCemit.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -399,7 +399,7 @@ func(self)
 
  > Creates a new channel owned by you.
 
-### `__init__`
+CmdChannelCreate.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -446,7 +446,7 @@ func(self)
  > Use 'comlist' to only view your current channel subscriptions.
  > Use addcom/delcom to join and leave channels
 
-### `__init__`
+CmdChannels.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -490,7 +490,7 @@ func(self)
  > Changes the lock access restrictions of a channel. If no
  > lockstring was given, view the current lock definitions.
 
-### `__init__`
+CmdClock.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -535,7 +535,7 @@ func(self)
  > channel. If an alias is given, remove the alias but don't
  > unsubscribe.
 
-### `__init__`
+CmdDelCom.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -595,7 +595,7 @@ func(self)
  > delete the bot. To only temporarily deactivate it, use the  {w@services{n
  > command instead.
 
-### `__init__`
+CmdIRC2Chan.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -645,7 +645,7 @@ func(self)
  > Send a message to target user (if online). If no
  > argument is given, you will get a list of your latest messages.
 
-### `__init__`
+CmdPage.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -703,7 +703,7 @@ func(self)
  > When disconnecting you need to supply both the channel and url again so as
  > to identify the connection uniquely.
 
-### `__init__`
+CmdRSS2Chan.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

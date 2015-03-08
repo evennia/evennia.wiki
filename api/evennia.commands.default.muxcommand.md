@@ -49,7 +49,7 @@ _(classes found in this module are **bold**)_
  > used by Evennia to create the automatic help entry for
  > the command, so make sure to document consistently here.
 
-### `__init__`
+MuxCommand.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -189,7 +189,7 @@ parse(self)
  > creating a new property "character" that is set only if a
  > character is actually attached to this Player and Session.
 
-### `__init__`
+MuxPlayerCommand.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

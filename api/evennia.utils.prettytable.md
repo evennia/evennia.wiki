@@ -111,7 +111,7 @@ main()
 
 
 
-### wrapper
+PrettyTable.### wrapper
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
 
 ```python
@@ -298,7 +298,7 @@ set_style(self, style=None)
 
 
 
-### `__init__`
+TableHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
 
 ```python

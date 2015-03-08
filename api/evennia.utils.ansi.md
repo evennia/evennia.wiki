@@ -95,7 +95,7 @@ group(lst, n=None)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb646ff8c>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6461f8c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -119,7 +119,7 @@ raw(string=None)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb646ff8c>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6461f8c>)
 ```
 
 
@@ -136,7 +136,7 @@ strip_raw_ansi(string, \
  > Many functions on ANSIString are just light wrappers around the unicode
  > base class. We apply them here, as part of the classes construction.
 
-### `__init__`
+ANSIMeta.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L468)]
 
 ```python
@@ -253,7 +253,7 @@ sub_xterm256(self, rgbmatch=None)
  > Please refer to the Metaclass, ANSIMeta, which is used to apply wrappers
  > for several of the methods that need not be defined directly here.
 
-### `__init__`
+ANSIString.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L573)]
 
 ```python

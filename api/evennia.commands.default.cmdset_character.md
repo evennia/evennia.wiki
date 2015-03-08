@@ -42,7 +42,7 @@ _(classes found in this module are **bold**)_
 
  > Implements the default command set.
 
-### `__init__`
+CharacterCmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python

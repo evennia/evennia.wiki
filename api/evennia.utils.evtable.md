@@ -210,7 +210,7 @@ wrap(text, width=70, **kwargs)
  > and height and contains one or more lines of data. It can shrink
  > and resize as needed.
 
-### `__init__`
+EvCell.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L297)]
 
 ```python
@@ -392,7 +392,7 @@ The available keyword arguments are the same as for
  > Columns are not intended to be used stand-alone; they should be
  > incorporated into an EvTable (like EvCells)
 
-### `__init__`
+EvColumn.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L811)]
 
 ```python
@@ -473,7 +473,7 @@ reformat_cell(self, index=None, **kwargs)
  > The table class holds a list of EvColumns, each consisting of EvCells so
  > that the result is a 2D matrix.
 
-### `__init__`
+EvTable.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L915)]
 
 ```python

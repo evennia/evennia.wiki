@@ -79,7 +79,7 @@ _(classes found in this module are **bold**)_
  > always be able to access your character using lower-case letters
  > if you want.
 
-### `__init__`
+CmdCharCreate.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -126,7 +126,7 @@ func(self)
  > standard. No checking is done to determine your client supports
  > color - if not you will see rubbish appear.
 
-### `__init__`
+CmdColorTest.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -193,7 +193,7 @@ table_format(self, table=None)
  > If you don't submit an encoding, the current encoding will be displayed
  > instead.
 
-### `__init__`
+CmdEncoding.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -244,7 +244,7 @@ func(self)
  > player. In principle <character> can be any in-game object as long
  > as you the player have access right to puppet it.
 
-### `__init__`
+CmdIC.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -289,7 +289,7 @@ func(self)
 
  > This will leave your current character and put you in a incorporeal OOC state.
 
-### `__init__`
+CmdOOC.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -332,7 +332,7 @@ func(self)
 
  > Look in the ooc state.
 
-### `__init__`
+CmdOOCLook.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -395,7 +395,7 @@ no_look_target(self)
 
  > Changes your password. Make sure to pick a safe one.
 
-### `__init__`
+CmdPassword.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -445,7 +445,7 @@ func(self)
  > use a higher-permission Character to escalate their permission level.
  > Use the unquell command to revert back to normal operation.
 
-### `__init__`
+CmdQuell.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -492,7 +492,7 @@ func(self)
  > Gracefully disconnect your current session from the
  > game. Use the /all switch to disconnect from all sessions.
 
-### `__init__`
+CmdQuit.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -535,7 +535,7 @@ func(self)
 
  > Lists the sessions currently connected to your account.
 
-### `__init__`
+CmdSessions.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -580,7 +580,7 @@ func(self)
  > Shows who is currently online. Doing is an alias that limits info
  > also for those with all permissions.
 
-### `__init__`
+CmdWho.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

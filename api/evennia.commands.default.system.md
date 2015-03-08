@@ -72,7 +72,7 @@ format_script_list(scripts=None)
 
  > Display info about the game engine.
 
-### `__init__`
+CmdAbout.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -117,7 +117,7 @@ func(self)
  > a list of <nr> latest objects in database. If not
  > given, <nr> defaults to 10.
 
-### `__init__`
+CmdObjects.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -162,7 +162,7 @@ func(self)
  > It will list the <nr> amount of latest registered players
  > If not given, <nr> defaults to 10.
 
-### `__init__`
+CmdPlayers.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -222,7 +222,7 @@ func(self)
  > {rNote: In the wrong hands this command is a severe security risk.
  > It should only be accessible by trusted server admins/superusers.{n
 
-### `__init__`
+CmdPy.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -267,7 +267,7 @@ func(self)
  > affected. Non-persistent scripts will survive a @reload (use
  > @reset to purge) and at_reload() hooks will be called.
 
-### `__init__`
+CmdReload.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -313,7 +313,7 @@ func(self)
  > be purged. But the Portal will not be affected and the server will
  > automatically restart again.
 
-### `__init__`
+CmdReset.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -368,7 +368,7 @@ func(self)
 
  > Use @script for managing commands on objects.
 
-### `__init__`
+CmdScripts.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -437,7 +437,7 @@ func(self)
  > caches may not show you a lower Residual/Virtual memory footprint,
  > the released memory will instead be re-used by the program.
 
-### `__init__`
+CmdServerLoad.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -490,7 +490,7 @@ func(self)
  > service you have to supply the full (green or red) name as given
  > in the list.
 
-### `__init__`
+CmdService.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -533,7 +533,7 @@ func(self)
 
  > Gracefully shut down both Server and Portal.
 
-### `__init__`
+CmdShutdown.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -577,7 +577,7 @@ func(self)
  > List Server time statistics such as uptime
  > and the current time stamp.
 
-### `__init__`
+CmdTime.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

@@ -86,7 +86,7 @@ wrap_conflictual_object(obj=None)
 
 
 
-### `__init__`
+PickledFormField.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L155)]
 
 ```python
@@ -152,7 +152,7 @@ clean(self, value=None)
  > can still do lookups using None). This way, it is still possible to
  > use the ``isnull`` lookup type correctly.
 
-### `__init__`
+PickledObjectField.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L182)]
 
 ```python

@@ -162,7 +162,7 @@ step_pointer(caller, step=1)
 
  > The cmdset for the interactive batch processor mode.
 
-### `__init__`
+BatchInteractiveCmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
@@ -204,7 +204,7 @@ at_cmdset_creation(self)
  > This sets a 'safe' @abort command that will
  > always be available to get out of everything.
 
-### `__init__`
+BatchSafeCmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
@@ -258,7 +258,7 @@ at_cmdset_creation(self)
 
  > Runs batches of commands from a batch-code text file (*.py).
 
-### `__init__`
+CmdBatchCode.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -306,7 +306,7 @@ func(self)
 
  > Runs batches of commands from a batch-cmd text file (*.ev).
 
-### `__init__`
+CmdBatchCommands.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -348,7 +348,7 @@ func(self)
  > the default cmdset, regardless of what current cmdset the processor might
  > have put us in (e.g. when testing buggy scripts etc).
 
-### `__init__`
+CmdStateAbort.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -389,7 +389,7 @@ func(self)
  > Backwards to previous command. No commands
  > are executed.
 
-### `__init__`
+CmdStateBB.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -430,7 +430,7 @@ func(self)
  > Backwards to previous command, viewing its full
  > source. No commands are executed.
 
-### `__init__`
+CmdStateBL.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -471,7 +471,7 @@ func(self)
  > Continue to process all remaining
  > commands.
 
-### `__init__`
+CmdStateCC.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -509,7 +509,7 @@ func(self)
 
  > Help command
 
-### `__init__`
+CmdStateHH.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -549,7 +549,7 @@ func(self)
 
  > Jump to specific command number
 
-### `__init__`
+CmdStateJJ.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -589,7 +589,7 @@ func(self)
 
  > Jump to specific command number and view its full source.
 
-### `__init__`
+CmdStateJL.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -630,7 +630,7 @@ func(self)
  > Look at the full source for the current
  > command definition.
 
-### `__init__`
+CmdStateLL.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -671,7 +671,7 @@ func(self)
  > Go to next command, viewing its full source.
  > No commands are executed.
 
-### `__init__`
+CmdStateNL.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -711,7 +711,7 @@ func(self)
 
  > Go to next command. No commands are executed.
 
-### `__init__`
+CmdStateNN.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -751,7 +751,7 @@ func(self)
 
  > Process the currently shown command definition.
 
-### `__init__`
+CmdStatePP.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -791,7 +791,7 @@ func(self)
 
  > Quit the batchprocessor.
 
-### `__init__`
+CmdStateQQ.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -832,7 +832,7 @@ func(self)
  > Reload the batch file, keeping the current
  > position in it.
 
-### `__init__`
+CmdStateRR.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -873,7 +873,7 @@ func(self)
  > Reload the batch file, starting over
  > from the beginning.
 
-### `__init__`
+CmdStateRRR.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -915,7 +915,7 @@ func(self)
  > one, viewing its full source. If steps is given,
  > process this many commands.
 
-### `__init__`
+CmdStateSL.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -957,7 +957,7 @@ func(self)
  > one. If steps is given,
  > process this many commands.
 
-### `__init__`
+CmdStateSS.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

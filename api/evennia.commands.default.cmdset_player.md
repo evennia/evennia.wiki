@@ -45,7 +45,7 @@ _(classes found in this module are **bold**)_
 
  > Implements the player command set.
 
-### `__init__`
+PlayerCmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python

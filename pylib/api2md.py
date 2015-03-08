@@ -418,7 +418,7 @@ def class2md(cls, depth=2):
     path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(cls)
     try:
-        init = func2md(cls.__init__)
+        init = "%s.%s" % (clsname, func2md(cls.__init__))
     except (ValueError, TypeError):
         # this happens if __init__ is outside the evennia repo
         init = ""

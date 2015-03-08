@@ -39,7 +39,7 @@ _(classes found in this module are **bold**)_
 
  > Sets up the unlogged cmdset.
 
-### `__init__`
+SessionCmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python

@@ -81,7 +81,7 @@ _(classes found in this module are **bold**)_
  > save mechanism, which in turn will call the
  > user-customizable func()
 
-### `__init__`
+OOBFieldMonitor.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L61)]
 
 ```python
@@ -146,7 +146,7 @@ remove(self, sessid, oobfuncname=None)
 
  > The OOBHandler manages all server-side OOB functionality
 
-### `__init__`
+OOBHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L141)]
 
 ```python

@@ -66,7 +66,7 @@ _(classes found in this module are **bold**)_
  > This class is used for guest logins. Unlike Players, Guests and their
  > characters are deleted after disconnection.
 
-### `__init__`
+DefaultGuest.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -643,7 +643,7 @@ at_server_shutdown()
 
 
 
-### `__init__`
+DefaultPlayer.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

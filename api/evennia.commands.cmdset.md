@@ -130,7 +130,7 @@ _(classes found in this module are **bold**)_
                player can then not even ask staff for help if
                something goes wrong)
 
-### `__init__`
+CmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python

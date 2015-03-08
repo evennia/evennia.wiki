@@ -71,7 +71,7 @@ _(classes found in this module are **bold**)_
  > it by entering its name or alias, followed by the text you want to
  > send.
 
-### `__init__`
+ChannelCommand.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -126,7 +126,7 @@ parse(self)
  > done automatically if creating the channel with
  > evennia.create_channel())
 
-### `__init__`
+ChannelHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
 
 ```python

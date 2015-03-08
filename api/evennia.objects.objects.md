@@ -70,7 +70,7 @@ _(classes found in this module are **bold**)_
  > version of the at_object_creation to set up the script
  > that adds the default cmdset to the object.
 
-### `__init__`
+DefaultCharacter.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -829,7 +829,7 @@ search_player(self, searchdata, quiet=False)
  > command (which has a high priority) will thus allow us to traverse
  > exits simply by giving the exit-object's name on its own.
 
-### `__init__`
+DefaultExit.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -1746,7 +1746,7 @@ at_say(speaker, message)  - by default, called if an object inside
 
 
 
-### `__init__`
+DefaultObject.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -2508,7 +2508,7 @@ search_player(self, searchdata, quiet=False)
  > This is the base room object. It's just like any Object except its
  > location is None.
 
-### `__init__`
+DefaultRoom.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -3267,7 +3267,7 @@ search_player(self, searchdata, quiet=False)
  > Handles the get/setting of the sessid
  > comma-separated integer field
 
-### `__init__`
+SessidHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]
 
 ```python

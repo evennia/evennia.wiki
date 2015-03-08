@@ -84,7 +84,7 @@ _(classes found in this module are **bold**)_
   is_superuser - bool if this player is a superuser
   is_bot - bool if this player is a bot and not a real player
 
-### `__init__`
+PlayerDB.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

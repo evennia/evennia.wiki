@@ -132,7 +132,7 @@ is_valid() - is called to check if the script is valid to be running
   temporary variables you want should survive a reload.
   at_server_shutdown() - called at a full server shutdown.
 
-### `__init__`
+DefaultScript.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -371,7 +371,7 @@ unpause(self)
 
  > An script that does nothing. Used as default fallback.
 
-### `__init__`
+DoNothing.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -672,7 +672,7 @@ start(self, interval, now=True, start_delay=None, count_start=0)
  > Base class for scripts. Don't inherit from this, inherit
  > from the class 'Script'  instead.
 
-### `__init__`
+ScriptBase.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -870,7 +870,7 @@ unpause(self)
 
  > Simple storage script
 
-### `__init__`
+Store.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

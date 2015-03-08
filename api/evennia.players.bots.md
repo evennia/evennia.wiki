@@ -54,7 +54,7 @@ _(classes found in this module are **bold**)_
  > on a reload - that will be handled by the
  > normal Portal session resync)
 
-### `__init__`
+Bot.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -161,7 +161,7 @@ start(self, **kwargs)
 
  > Holds the BotListen command
 
-### `__init__`
+BotCmdSet.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
@@ -203,7 +203,7 @@ at_cmdset_creation(self)
  > sole purpose of kicking its bot
  > into gear when it is initialized.
 
-### `__init__`
+BotStarter.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -312,7 +312,7 @@ at_start(self)
  > must prepend its data with bot_data_in for
  > this to trigger.
 
-### `__init__`
+CmdBotListen.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -350,7 +350,7 @@ func(self)
 
  > IMC2 Bot
 
-### `__init__`
+IMC2Bot.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -464,7 +464,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
 
  > Bot for handling IRC connections.
 
-### `__init__`
+IRCBot.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
@@ -580,7 +580,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
  > An RSS relayer. The RSS protocol itself runs a ticker to update its feed at regular
  > intervals.
 
-### `__init__`
+RSSBot.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

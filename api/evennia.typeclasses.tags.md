@@ -48,7 +48,7 @@ _(classes found in this module are **bold**)_
 
 
 
-### `__init__`
+AliasHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
 ```python
@@ -131,7 +131,7 @@ remove(self, key, category=None)
 
 
 
-### `__init__`
+PermissionHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
 ```python
@@ -253,7 +253,7 @@ remove(self, key, category=None)
 
  > Generic tag-handler. Accessed via TypedObject.tags.
 
-### `__init__`
+TagHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
 ```python

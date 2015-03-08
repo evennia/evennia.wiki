@@ -62,7 +62,7 @@ _(classes found in this module are **bold**)_
  > object-cmdsets). It is stored on the 'contents_cache'
  > property of the ObjectDB.
 
-### `__init__`
+ContentsHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
 
 ```python
@@ -187,7 +187,7 @@ remove(self, obj=None)
   contents - other objects having this object as location
   exits - exits from this object
 
-### `__init__`
+ObjectDB.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

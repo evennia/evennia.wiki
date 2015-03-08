@@ -81,7 +81,7 @@ format_help_list(hdict_cmds, hdict_db=None)
  > This will search for help on commands and other
  > topics related to the game.
 
-### `__init__`
+CmdHelp.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -151,7 +151,7 @@ parse(self)
  > "General" category will be used. If no lockstring is specified, default
  > is to let everyone read the help file.
 
-### `__init__`
+CmdSetHelp.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

@@ -112,7 +112,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
  > Handler for adding Attributes to the object.
 
-### `__init__`
+AttributeHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
 
 ```python
@@ -250,7 +250,7 @@ remove(self, key, raise_exception=False, category=None, \
  > by the .ndb handler in the same way as .db does
  > for the AttributeHandler.
 
-### `__init__`
+NAttributeHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L483)]
 
 ```python
@@ -340,7 +340,7 @@ remove(self, key=None)
  > Nicks are stored as Attributes
  > with categories nick_<nicktype>
 
-### `__init__`
+NickHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
 
 ```python

@@ -91,7 +91,7 @@ list_bans(banlist=None)
  > also block innocent users connecting from the same country and
  > region.
 
-### `__init__`
+CmdBan.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -148,7 +148,7 @@ func(self)
  > Boot a player object from the server. If a reason is
  > supplied it will be echoed to the user unless /quiet is set.
 
-### `__init__`
+CmdBoot.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -196,7 +196,7 @@ func(self)
  > Completely deletes a user from the server database,
  > making their nick and e-mail again available.
 
-### `__init__`
+CmdDelPlayer.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -250,7 +250,7 @@ func(self)
  > limited forms of @emit, for sending to rooms and
  > to players respectively.
 
-### `__init__`
+CmdEmit.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -293,7 +293,7 @@ func(self)
 
  > Set a player's password.
 
-### `__init__`
+CmdNewPassword.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -342,7 +342,7 @@ func(self)
  > This command sets/clears individual permission strings on an object
  > or player. If no permission is given, list all permissions on <object>.
 
-### `__init__`
+CmdPerm.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -388,7 +388,7 @@ func(self)
  > list of bans. Use the numbers in this list to select which one to
  > unban.
 
-### `__init__`
+CmdUnban.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -431,7 +431,7 @@ func(self)
 
  > Announces a message to all connected players.
 
-### `__init__`
+CmdWall.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python

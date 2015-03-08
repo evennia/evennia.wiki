@@ -43,7 +43,7 @@ _(classes found in this module are **bold**)_
 
  > Implements the handler.  This sits on each game object.
 
-### `__init__`
+ScriptHandler.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
 
 ```python

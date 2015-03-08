@@ -120,7 +120,7 @@ post_save(sender, instance, created=None, **kwargs)
   db - persistent attribute storage
   ndb - non-persistent attribute storage
 
-### `__init__`
+TypedObject.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python

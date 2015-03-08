@@ -52,7 +52,7 @@ _(classes found in this module are **bold**)_
  > This is the base class for all Comms. Inherit from this to create different
  > types of communication channels.
 
-### `__init__`
+DefaultChannel.### `__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
 ```python
