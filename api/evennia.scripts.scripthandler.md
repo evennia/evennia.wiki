@@ -43,7 +43,22 @@ _(classes found in this module are **bold**)_
 
  > Implements the handler.  This sits on each game object.
 
-('ScriptHandler', '### ScriptHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > Set up internal state.\n > obj - a reference to the object this handler is attached to.\n\n > We retrieve all scripts attached to this object and check\n > if they are all peristent. If they are not, they are just\n > cruft left over from a server shutdown.\n\n')
+### ScriptHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
+
+```python
+`__init__`(self, obj=None)
+```
+
+
+ > Set up internal state.
+ > obj - a reference to the object this handler is attached to.
+
+ > We retrieve all scripts attached to this object and check
+ > if they are all peristent. If they are not, they are just
+ > cruft left over from a server shutdown.
+
+
 
 
 

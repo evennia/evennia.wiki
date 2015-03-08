@@ -111,7 +111,17 @@ main()
 
 
 
-('PrettyTable', '### PrettyTable.wrapper\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]\n\n```python\nwrapper(self, *args, **kwargs)\n```\n\n\n\n\n')
+### PrettyTable.wrapper
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
+
+```python
+wrapper(self, *args, **kwargs)
+```
+
+
+
+
+
 
 
  - **align**
@@ -288,7 +298,17 @@ set_style(self, style=None)
 
 
 
-('TableHandler', '### TableHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n\n\n')
+### TableHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+
+
+
 
 
 

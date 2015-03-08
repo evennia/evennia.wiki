@@ -72,7 +72,19 @@ format_script_list(scripts=None)
 
  > Display info about the game engine.
 
-('CmdAbout', '### CmdAbout.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdAbout.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -105,7 +117,19 @@ func(self)
  > a list of <nr> latest objects in database. If not
  > given, <nr> defaults to 10.
 
-('CmdObjects', '### CmdObjects.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdObjects.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -138,7 +162,19 @@ func(self)
  > It will list the <nr> amount of latest registered players
  > If not given, <nr> defaults to 10.
 
-('CmdPlayers', '### CmdPlayers.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdPlayers.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -186,7 +222,19 @@ func(self)
  > {rNote: In the wrong hands this command is a severe security risk.
  > It should only be accessible by trusted server admins/superusers.{n
 
-('CmdPy', '### CmdPy.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdPy.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -219,7 +267,19 @@ func(self)
  > affected. Non-persistent scripts will survive a @reload (use
  > @reset to purge) and at_reload() hooks will be called.
 
-('CmdReload', '### CmdReload.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdReload.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -253,7 +313,19 @@ func(self)
  > be purged. But the Portal will not be affected and the server will
  > automatically restart again.
 
-('CmdReset', '### CmdReset.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdReset.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -296,7 +368,19 @@ func(self)
 
  > Use @script for managing commands on objects.
 
-('CmdScripts', '### CmdScripts.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdScripts.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -353,7 +437,19 @@ func(self)
  > caches may not show you a lower Residual/Virtual memory footprint,
  > the released memory will instead be re-used by the program.
 
-('CmdServerLoad', '### CmdServerLoad.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdServerLoad.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -394,7 +490,19 @@ func(self)
  > service you have to supply the full (green or red) name as given
  > in the list.
 
-('CmdService', '### CmdService.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdService.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -425,7 +533,19 @@ func(self)
 
  > Gracefully shut down both Server and Portal.
 
-('CmdShutdown', '### CmdShutdown.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdShutdown.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -457,7 +577,19 @@ func(self)
  > List Server time statistics such as uptime
  > and the current time stamp.
 
-('CmdTime', '### CmdTime.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdTime.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 

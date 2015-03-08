@@ -161,7 +161,18 @@ _(classes found in this module are **bold**)_
  > This handler should be attached to all objects implementing
  > permission checks, under the property 'lockhandler'.
 
-('LockHandler', '### LockHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > Loads and pre-caches all relevant locks and their\n > functions.\n\n')
+### LockHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
+
+```python
+`__init__`(self, obj=None)
+```
+
+
+ > Loads and pre-caches all relevant locks and their
+ > functions.
+
+
 
 
 

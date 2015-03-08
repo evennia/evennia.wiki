@@ -79,7 +79,19 @@ _(classes found in this module are **bold**)_
  > always be able to access your character using lower-case letters
  > if you want.
 
-('CmdCharCreate', '### CmdCharCreate.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdCharCreate.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -114,7 +126,19 @@ func(self)
  > standard. No checking is done to determine your client supports
  > color - if not you will see rubbish appear.
 
-('CmdColorTest', '### CmdColorTest.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdColorTest.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -169,7 +193,19 @@ table_format(self, table=None)
  > If you don't submit an encoding, the current encoding will be displayed
  > instead.
 
-('CmdEncoding', '### CmdEncoding.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdEncoding.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -208,7 +244,19 @@ func(self)
  > player. In principle <character> can be any in-game object as long
  > as you the player have access right to puppet it.
 
-('CmdIC', '### CmdIC.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdIC.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -241,7 +289,19 @@ func(self)
 
  > This will leave your current character and put you in a incorporeal OOC state.
 
-('CmdOOC', '### CmdOOC.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdOOC.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -272,7 +332,19 @@ func(self)
 
  > Look in the ooc state.
 
-('CmdOOCLook', '### CmdOOCLook.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdOOCLook.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -323,7 +395,19 @@ no_look_target(self)
 
  > Changes your password. Make sure to pick a safe one.
 
-('CmdPassword', '### CmdPassword.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdPassword.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -361,7 +445,19 @@ func(self)
  > use a higher-permission Character to escalate their permission level.
  > Use the unquell command to revert back to normal operation.
 
-('CmdQuell', '### CmdQuell.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdQuell.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -396,7 +492,19 @@ func(self)
  > Gracefully disconnect your current session from the
  > game. Use the /all switch to disconnect from all sessions.
 
-('CmdQuit', '### CmdQuit.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdQuit.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -427,7 +535,19 @@ func(self)
 
  > Lists the sessions currently connected to your account.
 
-('CmdSessions', '### CmdSessions.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdSessions.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 
@@ -460,7 +580,19 @@ func(self)
  > Shows who is currently online. Doing is an alias that limits info
  > also for those with all permissions.
 
-('CmdWho', '### CmdWho.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]\n\n```python\n`__init__`(self, **kwargs)\n```\n\n\n > the lockhandler works the same as for objects.\n > optional kwargs will be set as properties on the Command at runtime,\n > overloading evential same-named class properties.\n\n')
+### CmdWho.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+`__init__`(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
 
 
 

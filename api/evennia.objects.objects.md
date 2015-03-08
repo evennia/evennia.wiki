@@ -70,7 +70,19 @@ _(classes found in this module are **bold**)_
  > version of the at_object_creation to set up the script
  > that adds the default cmdset to the object.
 
-('DefaultCharacter', '### DefaultCharacter.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
+### DefaultCharacter.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+
+```python
+`__init__`(self, *args, **kwargs)
+```
+
+
+ > This is the main function of the typeclass system -
+ > to dynamically re-apply a class based on the
+ > db_typeclass_path rather than use the one in the model.
+
+
 
 
  - **cmdset_storage**
@@ -817,7 +829,19 @@ search_player(self, searchdata, quiet=False)
  > command (which has a high priority) will thus allow us to traverse
  > exits simply by giving the exit-object's name on its own.
 
-('DefaultExit', '### DefaultExit.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
+### DefaultExit.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+
+```python
+`__init__`(self, *args, **kwargs)
+```
+
+
+ > This is the main function of the typeclass system -
+ > to dynamically re-apply a class based on the
+ > db_typeclass_path rather than use the one in the model.
+
+
 
 
  - **cmdset_storage**
@@ -1722,7 +1746,19 @@ at_say(speaker, message)  - by default, called if an object inside
 
 
 
-('DefaultObject', '### DefaultObject.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
+### DefaultObject.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+
+```python
+`__init__`(self, *args, **kwargs)
+```
+
+
+ > This is the main function of the typeclass system -
+ > to dynamically re-apply a class based on the
+ > db_typeclass_path rather than use the one in the model.
+
+
 
 
  - **cmdset_storage**
@@ -2472,7 +2508,19 @@ search_player(self, searchdata, quiet=False)
  > This is the base room object. It's just like any Object except its
  > location is None.
 
-('DefaultRoom', '### DefaultRoom.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
+### DefaultRoom.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+
+```python
+`__init__`(self, *args, **kwargs)
+```
+
+
+ > This is the main function of the typeclass system -
+ > to dynamically re-apply a class based on the
+ > db_typeclass_path rather than use the one in the model.
+
+
 
 
  - **cmdset_storage**
@@ -3219,7 +3267,17 @@ search_player(self, searchdata, quiet=False)
  > Handles the get/setting of the sessid
  > comma-separated integer field
 
-('SessidHandler', '### SessidHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n\n\n')
+### SessidHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L49)]
+
+```python
+`__init__`(self, obj=None)
+```
+
+
+
+
+
 
 
 

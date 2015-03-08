@@ -112,7 +112,17 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
  > Handler for adding Attributes to the object.
 
-('AttributeHandler', '### AttributeHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > Initialize handler\n\n')
+### AttributeHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
+
+```python
+`__init__`(self, obj=None)
+```
+
+
+ > Initialize handler
+
+
 
 
 
@@ -240,7 +250,17 @@ remove(self, key, raise_exception=False, category=None, \
  > by the .ndb handler in the same way as .db does
  > for the AttributeHandler.
 
-('NAttributeHandler', '### NAttributeHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L483)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > initialized on the object\n\n')
+### NAttributeHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L483)]
+
+```python
+`__init__`(self, obj=None)
+```
+
+
+ > initialized on the object
+
+
 
 
 
@@ -320,7 +340,17 @@ remove(self, key=None)
  > Nicks are stored as Attributes
  > with categories nick_<nicktype>
 
-('NickHandler', '### NickHandler.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]\n\n```python\n`__init__`(self, obj=None)\n```\n\n\n > Initialize handler\n\n')
+### NickHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
+
+```python
+`__init__`(self, obj=None)
+```
+
+
+ > Initialize handler
+
+
 
 
 

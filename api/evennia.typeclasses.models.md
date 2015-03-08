@@ -120,7 +120,19 @@ post_save(sender, instance, created=None, **kwargs)
   db - persistent attribute storage
   ndb - non-persistent attribute storage
 
-('TypedObject', '### TypedObject.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]\n\n```python\n`__init__`(self, *args, **kwargs)\n```\n\n\n > This is the main function of the typeclass system -\n > to dynamically re-apply a class based on the\n > db_typeclass_path rather than use the one in the model.\n\n')
+### TypedObject.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+
+```python
+`__init__`(self, *args, **kwargs)
+```
+
+
+ > This is the main function of the typeclass system -
+ > to dynamically re-apply a class based on the
+ > db_typeclass_path rather than use the one in the model.
+
+
 
 
  - **date_created**

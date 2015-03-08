@@ -45,7 +45,21 @@ _(classes found in this module are **bold**)_
 
  > Implements the player command set.
 
-('PlayerCmdSet', '### PlayerCmdSet.`__init__`\n[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]\n\n```python\n`__init__`(self, cmdsetobj=None, key=None)\n```\n\n\n > Creates a new CmdSet instance.\n\n > cmdsetobj - this is the database object to which this particular\n  instance of cmdset is related. It is often a character but\n  may also be a regular object.\n\n')
+### PlayerCmdSet.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+
+```python
+`__init__`(self, cmdsetobj=None, key=None)
+```
+
+
+ > Creates a new CmdSet instance.
+
+ > cmdsetobj - this is the database object to which this particular
+  instance of cmdset is related. It is often a character but
+  may also be a regular object.
+
+
 
 
 
