@@ -137,9 +137,12 @@ update_cached_instance(sender, instance, **kwargs)
  > Base class for idmapped objects. Inherit from this.
 
 
+#### pk
+ 
 
 
- - **pk**
+
+
 
 
 
@@ -280,9 +283,12 @@ set_recache_protection(self, mode=True)
  > Uses a WeakValue dictionary for caching instead of a regular one
 
 
+#### pk
+ 
 
 
- - **pk**
+
+
 
 
 

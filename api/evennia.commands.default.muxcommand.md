@@ -47,6 +47,8 @@ is also an Player/OOC version that makes sure caller is a Player object.
  > used by Evennia to create the automatic help entry for
  > the command, so make sure to document consistently here.
 
+
+
 ### MuxCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -58,8 +60,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -187,6 +187,8 @@ parse(self)
  > creating a new property "character" that is set only if a
  > character is actually attached to this Player and Session.
 
+
+
 ### MuxPlayerCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -198,8 +200,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

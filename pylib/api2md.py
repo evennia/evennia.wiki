@@ -50,9 +50,9 @@ _CLASS = \
 
 {doc}
 
-{init}
-
 {variables}
+
+{init}
 
 {handlers}
 
@@ -442,9 +442,9 @@ def class2md(cls, depth=2):
     variables = []
     for name, obj in getmembers(cls, lambda a:not(inspect.isroutine(a) or inspect.ismethod(a))):
         if not name.startswith("_") and type(obj) == property:
-            comments = getdoc(obj) or inspect.getcomments(obj)
-            comments = ": %s" % comments.strip() if comments else ""
-            variables.append("\n - **%s**%s" % (name, comments))
+            comments = doc2md(obj, depth=depth+3) or inspect.getcomments(obj)
+            comments = "\n %s" % comments if comments else ""
+            variables.append("\n" + "#" * (depth+2) + " %s%s\n" % (name, comments))
     handlers = []
     for name, obj in getmembers(cls, inspect.ismethoddescriptor):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:

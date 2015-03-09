@@ -136,6 +136,8 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
  > all CmdSets to allow the handler to remove/add cmdsets at will. Doing so
  > will re-calculate the 'current' cmdset.
 
+
+
 ### CmdSetHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L172)]
 
@@ -148,8 +150,6 @@ __init__(self, obj, init_true=True)
 
  > obj - this is a reference to the game object this handler
   belongs to.
-
-
 
 
 

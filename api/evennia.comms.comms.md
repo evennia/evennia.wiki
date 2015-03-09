@@ -50,6 +50,60 @@ See objects.objects for more information on Typeclassing.
  > This is the base class for all Comms. Inherit from this to create different
  > types of communication channels.
 
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### DefaultChannel.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -63,30 +117,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **key**: A wrapper for getting database field `db_key`.
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 

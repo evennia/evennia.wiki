@@ -102,9 +102,12 @@ to_object(inp, objtype="player")
  > channel_search (equivalent to evennia.search_channel)
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -163,9 +166,12 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -257,9 +263,12 @@ text_search
 message_search (equivalent to evennia.search_messages)
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 

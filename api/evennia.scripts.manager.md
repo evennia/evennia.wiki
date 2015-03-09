@@ -61,9 +61,12 @@ The custom manager for Scripts.
  > copy_script
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -186,9 +189,12 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
 
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 

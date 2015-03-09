@@ -64,6 +64,98 @@ instead for most things).
  > This class is used for guest logins. Unlike Players, Guests and their
  > characters are deleted after disconnection.
 
+
+#### character
+ 
+ > This is a legacy convenience link for users of
+ > MULTISESSION_MODE 0 or 1. It will return
+ > only the first puppet. For mode 2, this returns
+ > a list of all characters.
+
+#### characters
+ 
+
+
+#### cmdset_storage
+ 
+ > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### is_bot
+ 
+ > A wrapper for getting database field `db_is_bot`.
+
+#### is_connected
+ 
+ > A wrapper for getting database field `db_is_connected`.
+
+#### key
+ 
+
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### puppet
+ 
+ > This is a legacy convenience link for users of
+ > MULTISESSION_MODE 0 or 1. It will return
+ > only the first puppet. For mode 2, this returns
+ > a list of all characters.
+
+#### sessions
+ 
+ > Return all sessions connected to this player
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+#### uid
+ 
+ > Getter. Retrieves the user id
+
+
 ### DefaultGuest.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -77,44 +169,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **character**: This is a legacy convenience link for users of
-MULTISESSION_MODE 0 or 1. It will return
-only the first puppet. For mode 2, this returns
-a list of all characters.
- - **characters**
- - **cmdset_storage**: Getter. Allows for value = self.name. Returns a list of cmdset_storage.
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **is_bot**: A wrapper for getting database field `db_is_bot`.
- - **is_connected**: A wrapper for getting database field `db_is_connected`.
- - **key**
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **puppet**: This is a legacy convenience link for users of
-MULTISESSION_MODE 0 or 1. It will return
-only the first puppet. For mode 2, this returns
-a list of all characters.
- - **sessions**: Return all sessions connected to this player
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
- - **uid**: Getter. Retrieves the user id
 
 
 #### Handler: `DefaultGuest.cmdset`
@@ -648,6 +702,98 @@ at_server_shutdown()
 
 
 
+
+#### character
+ 
+ > This is a legacy convenience link for users of
+ > MULTISESSION_MODE 0 or 1. It will return
+ > only the first puppet. For mode 2, this returns
+ > a list of all characters.
+
+#### characters
+ 
+
+
+#### cmdset_storage
+ 
+ > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### is_bot
+ 
+ > A wrapper for getting database field `db_is_bot`.
+
+#### is_connected
+ 
+ > A wrapper for getting database field `db_is_connected`.
+
+#### key
+ 
+
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### puppet
+ 
+ > This is a legacy convenience link for users of
+ > MULTISESSION_MODE 0 or 1. It will return
+ > only the first puppet. For mode 2, this returns
+ > a list of all characters.
+
+#### sessions
+ 
+ > Return all sessions connected to this player
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+#### uid
+ 
+ > Getter. Retrieves the user id
+
+
 ### DefaultPlayer.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -661,44 +807,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **character**: This is a legacy convenience link for users of
-MULTISESSION_MODE 0 or 1. It will return
-only the first puppet. For mode 2, this returns
-a list of all characters.
- - **characters**
- - **cmdset_storage**: Getter. Allows for value = self.name. Returns a list of cmdset_storage.
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **is_bot**: A wrapper for getting database field `db_is_bot`.
- - **is_connected**: A wrapper for getting database field `db_is_connected`.
- - **key**
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **puppet**: This is a legacy convenience link for users of
-MULTISESSION_MODE 0 or 1. It will return
-only the first puppet. For mode 2, this returns
-a list of all characters.
- - **sessions**: Return all sessions connected to this player
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
- - **uid**: Getter. Retrieves the user id
 
 
 #### Handler: `DefaultPlayer.cmdset`

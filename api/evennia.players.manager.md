@@ -65,9 +65,12 @@ The managers for the custom Player object and permissions.
  > #swap_character
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -170,9 +173,12 @@ player_search(self, *args, **kwargs)
 
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 

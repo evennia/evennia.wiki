@@ -41,6 +41,8 @@ access it through the property `scripts` on the game object.
 
  > Implements the handler.  This sits on each game object.
 
+
+
 ### ScriptHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
 
@@ -55,8 +57,6 @@ __init__(self, obj)
  > We retrieve all scripts attached to this object and check
  > if they are all persistent. If they are not, they are just
  > cruft left over from a server shutdown.
-
-
 
 
 

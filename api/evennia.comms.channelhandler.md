@@ -69,6 +69,8 @@ does this for you.
  > it by entering its name or alias, followed by the text you want to
  > send.
 
+
+
 ### ChannelCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -80,8 +82,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -124,6 +124,8 @@ parse(self)
  > done automatically if creating the channel with
  > evennia.create_channel())
 
+
+
 ### ChannelHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
 
@@ -133,8 +135,6 @@ __init__(self)
 
 
  > Initializes the channel handler's internal state.
-
-
 
 
 

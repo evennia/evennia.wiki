@@ -57,6 +57,114 @@ entities.
  > This implements an Object puppeted by a Session and what that
  > means.
 
+
+#### cmdset_storage
+ 
+ > getter
+
+#### contents
+ 
+ > Returns the contents of this object, i.e. all
+ > objects that has this object set as its location.
+ > This should be publically available.
+
+##### Args:
+ - **exclude** (Object):  Object to exclude from returned
+  contents list
+
+##### Returns:
+ - **contents** (list):  List of contents of this Object.
+
+##### Notes:
+Also available as the `contents` property.
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### destination
+ 
+ > A wrapper for getting database field `db_destination`.
+
+#### exits
+ 
+ > Returns all exits from this object, i.e. all objects at this
+ > location having the property destination != `None`.
+
+#### has_player
+ 
+ > Convenience property for checking if an active player is
+ > currently connected to this object.
+
+#### home
+ 
+ > A wrapper for getting database field `db_home`.
+
+#### is_superuser
+ 
+ > Check if user has a player, and if so, if it is a superuser.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### location
+ 
+ > Get location
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### sessions
+ 
+ > Retrieve sessions connected to this object.
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### DefaultCharacter.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -70,54 +178,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **cmdset_storage**: getter
- - **contents**: Returns the contents of this object, i.e. all
-objects that has this object set as its location.
-This should be publically available.
-
-Args:
-    exclude (Object): Object to exclude from returned
-        contents list
-
-Returns:
-    contents (list): List of contents of this Object.
-
-Notes:
-    Also available as the `contents` property.
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **destination**: A wrapper for getting database field `db_destination`.
- - **exits**: Returns all exits from this object, i.e. all objects at this
-location having the property destination != `None`.
- - **has_player**: Convenience property for checking if an active player is
-currently connected to this object.
- - **home**: A wrapper for getting database field `db_home`.
- - **is_superuser**: Check if user has a player, and if so, if it is a superuser.
- - **key**: A wrapper for getting database field `db_key`.
- - **location**: Get location
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **player**: A wrapper for getting database field `db_player`.
- - **sessions**: Retrieve sessions connected to this object.
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 #### Handler: `DefaultCharacter.cmdset`
@@ -946,6 +1006,114 @@ search_player(self, searchdata, quiet=False)
  > command (which has a high priority) will thus allow us to traverse
  > exits simply by giving the exit-object's name on its own.
 
+
+#### cmdset_storage
+ 
+ > getter
+
+#### contents
+ 
+ > Returns the contents of this object, i.e. all
+ > objects that has this object set as its location.
+ > This should be publically available.
+
+##### Args:
+ - **exclude** (Object):  Object to exclude from returned
+  contents list
+
+##### Returns:
+ - **contents** (list):  List of contents of this Object.
+
+##### Notes:
+Also available as the `contents` property.
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### destination
+ 
+ > A wrapper for getting database field `db_destination`.
+
+#### exits
+ 
+ > Returns all exits from this object, i.e. all objects at this
+ > location having the property destination != `None`.
+
+#### has_player
+ 
+ > Convenience property for checking if an active player is
+ > currently connected to this object.
+
+#### home
+ 
+ > A wrapper for getting database field `db_home`.
+
+#### is_superuser
+ 
+ > Check if user has a player, and if so, if it is a superuser.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### location
+ 
+ > Get location
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### sessions
+ 
+ > Retrieve sessions connected to this object.
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### DefaultExit.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -959,54 +1127,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **cmdset_storage**: getter
- - **contents**: Returns the contents of this object, i.e. all
-objects that has this object set as its location.
-This should be publically available.
-
-Args:
-    exclude (Object): Object to exclude from returned
-        contents list
-
-Returns:
-    contents (list): List of contents of this Object.
-
-Notes:
-    Also available as the `contents` property.
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **destination**: A wrapper for getting database field `db_destination`.
- - **exits**: Returns all exits from this object, i.e. all objects at this
-location having the property destination != `None`.
- - **has_player**: Convenience property for checking if an active player is
-currently connected to this object.
- - **home**: A wrapper for getting database field `db_home`.
- - **is_superuser**: Check if user has a player, and if so, if it is a superuser.
- - **key**: A wrapper for getting database field `db_key`.
- - **location**: Get location
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **player**: A wrapper for getting database field `db_player`.
- - **sessions**: Retrieve sessions connected to this object.
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 #### Handler: `DefaultExit.cmdset`
@@ -1850,6 +1970,114 @@ search_player(self, searchdata, quiet=False)
  > directly - this will both set things up and efficiently save the object
  > without obj.save() having to be called explicitly.
 
+
+#### cmdset_storage
+ 
+ > getter
+
+#### contents
+ 
+ > Returns the contents of this object, i.e. all
+ > objects that has this object set as its location.
+ > This should be publically available.
+
+##### Args:
+ - **exclude** (Object):  Object to exclude from returned
+  contents list
+
+##### Returns:
+ - **contents** (list):  List of contents of this Object.
+
+##### Notes:
+Also available as the `contents` property.
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### destination
+ 
+ > A wrapper for getting database field `db_destination`.
+
+#### exits
+ 
+ > Returns all exits from this object, i.e. all objects at this
+ > location having the property destination != `None`.
+
+#### has_player
+ 
+ > Convenience property for checking if an active player is
+ > currently connected to this object.
+
+#### home
+ 
+ > A wrapper for getting database field `db_home`.
+
+#### is_superuser
+ 
+ > Check if user has a player, and if so, if it is a superuser.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### location
+ 
+ > Get location
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### sessions
+ 
+ > Retrieve sessions connected to this object.
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### DefaultObject.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -1863,54 +2091,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **cmdset_storage**: getter
- - **contents**: Returns the contents of this object, i.e. all
-objects that has this object set as its location.
-This should be publically available.
-
-Args:
-    exclude (Object): Object to exclude from returned
-        contents list
-
-Returns:
-    contents (list): List of contents of this Object.
-
-Notes:
-    Also available as the `contents` property.
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **destination**: A wrapper for getting database field `db_destination`.
- - **exits**: Returns all exits from this object, i.e. all objects at this
-location having the property destination != `None`.
- - **has_player**: Convenience property for checking if an active player is
-currently connected to this object.
- - **home**: A wrapper for getting database field `db_home`.
- - **is_superuser**: Check if user has a player, and if so, if it is a superuser.
- - **key**: A wrapper for getting database field `db_key`.
- - **location**: Get location
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **player**: A wrapper for getting database field `db_player`.
- - **sessions**: Retrieve sessions connected to this object.
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 #### Handler: `DefaultObject.cmdset`
@@ -2737,6 +2917,114 @@ search_player(self, searchdata, quiet=False)
  > This is the base room object. It's just like any Object except its
  > location is always `None`.
 
+
+#### cmdset_storage
+ 
+ > getter
+
+#### contents
+ 
+ > Returns the contents of this object, i.e. all
+ > objects that has this object set as its location.
+ > This should be publically available.
+
+##### Args:
+ - **exclude** (Object):  Object to exclude from returned
+  contents list
+
+##### Returns:
+ - **contents** (list):  List of contents of this Object.
+
+##### Notes:
+Also available as the `contents` property.
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### destination
+ 
+ > A wrapper for getting database field `db_destination`.
+
+#### exits
+ 
+ > Returns all exits from this object, i.e. all objects at this
+ > location having the property destination != `None`.
+
+#### has_player
+ 
+ > Convenience property for checking if an active player is
+ > currently connected to this object.
+
+#### home
+ 
+ > A wrapper for getting database field `db_home`.
+
+#### is_superuser
+ 
+ > Check if user has a player, and if so, if it is a superuser.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### location
+ 
+ > Get location
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### sessions
+ 
+ > Retrieve sessions connected to this object.
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### DefaultRoom.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -2750,54 +3038,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **cmdset_storage**: getter
- - **contents**: Returns the contents of this object, i.e. all
-objects that has this object set as its location.
-This should be publically available.
-
-Args:
-    exclude (Object): Object to exclude from returned
-        contents list
-
-Returns:
-    contents (list): List of contents of this Object.
-
-Notes:
-    Also available as the `contents` property.
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **destination**: A wrapper for getting database field `db_destination`.
- - **exits**: Returns all exits from this object, i.e. all objects at this
-location having the property destination != `None`.
- - **has_player**: Convenience property for checking if an active player is
-currently connected to this object.
- - **home**: A wrapper for getting database field `db_home`.
- - **is_superuser**: Check if user has a player, and if so, if it is a superuser.
- - **key**: A wrapper for getting database field `db_key`.
- - **location**: Get location
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **player**: A wrapper for getting database field `db_player`.
- - **sessions**: Retrieve sessions connected to this object.
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 #### Handler: `DefaultRoom.cmdset`
@@ -3621,6 +3861,8 @@ search_player(self, searchdata, quiet=False)
  > Handles the get/setting of the sessid
  > comma-separated integer field
 
+
+
 ### SessidHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L40)]
 
@@ -3633,8 +3875,6 @@ __init__(self, obj)
 
 #### Args:
  - **obj** (Object):  The object on which the handler is defined.
-
-
 
 
 

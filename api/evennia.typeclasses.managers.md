@@ -65,9 +65,12 @@ returns_typeclass_list(method)
 
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -359,9 +362,12 @@ typeclass_search(self, *args, **kwargs)
  > Common ObjectManager for all dbobjects.
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 

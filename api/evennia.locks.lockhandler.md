@@ -157,6 +157,8 @@ to any other identifier you can use.
  > This handler should be attached to all objects implementing
  > permission checks, under the property 'lockhandler'.
 
+
+
 ### LockHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockhandler.py#L166)]
 
@@ -167,8 +169,6 @@ __init__(self, obj)
 
  > Loads and pre-caches all relevant locks and their
  > functions.
-
-
 
 
 

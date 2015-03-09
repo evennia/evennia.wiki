@@ -109,6 +109,198 @@ main()
 
 
 
+
+#### align
+ 
+
+
+#### attributes
+ 
+ > A dictionary of HTML attribute name/value pairs to be included in the <table> tag when printing HTML
+
+ > Arguments:
+
+ > attributes - dictionary of attributes
+
+#### border
+ 
+ > Controls printing of border around table
+
+ > Arguments:
+
+ > border - print a border around the table (True or False)
+
+#### end
+ 
+ > End index of the range of rows to print
+
+ > Arguments:
+
+ > end - index of last data row to include in output PLUS ONE (list slice style)
+
+#### field_names
+ 
+
+
+#### fields
+ 
+ > List or tuple of field names to include in displays
+
+ > Arguments:
+
+ > fields - list or tuple of field names to include in displays
+
+#### float_format
+ 
+ > Controls formatting of floating point data
+ > Arguments:
+
+ > float_format - floating point format string
+
+#### format
+ 
+ > Controls whether or not HTML tables are formatted to match styling options
+
+ > Arguments:
+
+ > format - True or False
+
+#### header
+ 
+ > Controls printing of table header with field names
+
+ > Arguments:
+
+ > header - print a header showing field names (True or False)
+
+#### header_style
+ 
+ > Controls stylisation applied to field names in header
+
+ > Arguments:
+
+ > header_style - stylisation to apply to field names in header ("cap", "title", "upper", "lower" or None)
+
+#### horizontal_char
+ 
+ > The charcter used when printing table borders to draw horizontal lines
+
+ > Arguments:
+
+ > horizontal_char - single character string used to draw horizontal lines
+
+#### hrules
+ 
+ > Controls printing of horizontal rules after rows
+
+ > Arguments:
+
+ > hrules - horizontal rules style.  Allowed values: FRAME, ALL, HEADER, NONE
+
+#### int_format
+ 
+ > Controls formatting of integer data
+ > Arguments:
+
+ > int_format - integer format string
+
+#### junction_char
+ 
+ > The charcter used when printing table borders to draw line junctions
+
+ > Arguments:
+
+ > junction_char - single character string used to draw line junctions
+
+#### left_padding_width
+ 
+ > The number of empty spaces between a column's left edge and its content
+
+ > Arguments:
+
+ > left_padding - number of spaces, must be a positive integer
+
+#### max_width
+ 
+
+
+#### padding_width
+ 
+ > The number of empty spaces between a column's edge and its content
+
+ > Arguments:
+
+ > padding_width - number of spaces, must be a positive integer
+
+#### print_empty
+ 
+ > Controls whether or not empty tables produce a header and frame or just an empty string
+
+ > Arguments:
+
+ > print_empty - True or False
+
+#### reversesort
+ 
+ > Controls direction of sorting (ascending vs descending)
+
+ > Arguments:
+
+ > reveresort - set to True to sort by descending order, or False to sort by ascending order
+
+#### right_padding_width
+ 
+ > The number of empty spaces between a column's right edge and its content
+
+ > Arguments:
+
+ > right_padding - number of spaces, must be a positive integer
+
+#### sort_key
+ 
+ > Sorting key function, applied to data points before sorting
+
+ > Arguments:
+
+ > sort_key - a function which takes one argument and returns something to be sorted
+
+#### sortby
+ 
+ > Name of field by which to sort rows
+
+ > Arguments:
+
+ > sortby - field name to sort by
+
+#### start
+ 
+ > Start index of the range of rows to print
+
+ > Arguments:
+
+ > start - index of first data row to include in output
+
+#### valign
+ 
+
+
+#### vertical_char
+ 
+ > The charcter used when printing table borders to draw vertical lines
+
+ > Arguments:
+
+ > vertical_char - single character string used to draw vertical lines
+
+#### vrules
+ 
+ > Controls printing of vertical rules between columns
+
+ > Arguments:
+
+ > vrules - vertical rules style.  Allowed values: FRAME, ALL, NONE
+
+
 ### PrettyTable.wrapper
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
 
@@ -120,120 +312,6 @@ wrapper(self, *args, **kwargs)
 
 
 
-
-
- - **align**
- - **attributes**: A dictionary of HTML attribute name/value pairs to be included in the <table> tag when printing HTML
-
-Arguments:
-
-attributes - dictionary of attributes
- - **border**: Controls printing of border around table
-
-Arguments:
-
-border - print a border around the table (True or False)
- - **end**: End index of the range of rows to print
-
-Arguments:
-
-end - index of last data row to include in output PLUS ONE (list slice style)
- - **field_names**
- - **fields**: List or tuple of field names to include in displays
-
-Arguments:
-
-fields - list or tuple of field names to include in displays
- - **float_format**: Controls formatting of floating point data
-Arguments:
-
-float_format - floating point format string
- - **format**: Controls whether or not HTML tables are formatted to match styling options
-
-Arguments:
-
-format - True or False
- - **header**: Controls printing of table header with field names
-
-Arguments:
-
-header - print a header showing field names (True or False)
- - **header_style**: Controls stylisation applied to field names in header
-
-Arguments:
-
-header_style - stylisation to apply to field names in header ("cap", "title", "upper", "lower" or None)
- - **horizontal_char**: The charcter used when printing table borders to draw horizontal lines
-
-Arguments:
-
-horizontal_char - single character string used to draw horizontal lines
- - **hrules**: Controls printing of horizontal rules after rows
-
-Arguments:
-
-hrules - horizontal rules style.  Allowed values: FRAME, ALL, HEADER, NONE
- - **int_format**: Controls formatting of integer data
-Arguments:
-
-int_format - integer format string
- - **junction_char**: The charcter used when printing table borders to draw line junctions
-
-Arguments:
-
-junction_char - single character string used to draw line junctions
- - **left_padding_width**: The number of empty spaces between a column's left edge and its content
-
-Arguments:
-
-left_padding - number of spaces, must be a positive integer
- - **max_width**
- - **padding_width**: The number of empty spaces between a column's edge and its content
-
-Arguments:
-
-padding_width - number of spaces, must be a positive integer
- - **print_empty**: Controls whether or not empty tables produce a header and frame or just an empty string
-
-Arguments:
-
-print_empty - True or False
- - **reversesort**: Controls direction of sorting (ascending vs descending)
-
-Arguments:
-
-reveresort - set to True to sort by descending order, or False to sort by ascending order
- - **right_padding_width**: The number of empty spaces between a column's right edge and its content
-
-Arguments:
-
-right_padding - number of spaces, must be a positive integer
- - **sort_key**: Sorting key function, applied to data points before sorting
-
-Arguments:
-
-sort_key - a function which takes one argument and returns something to be sorted
- - **sortby**: Name of field by which to sort rows
-
-Arguments:
-
-sortby - field name to sort by
- - **start**: Start index of the range of rows to print
-
-Arguments:
-
-start - index of first data row to include in output
- - **valign**
- - **vertical_char**: The charcter used when printing table borders to draw vertical lines
-
-Arguments:
-
-vertical_char - single character string used to draw vertical lines
- - **vrules**: Controls printing of vertical rules between columns
-
-Arguments:
-
-vrules - vertical rules style.  Allowed values: FRAME, ALL, NONE
 
 
 
@@ -382,14 +460,14 @@ set_style(self, style)
 
 
 
+
+
 ### TableHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
 
 ```python
 __init__(self, **kwargs)
 ```
-
-
 
 
 

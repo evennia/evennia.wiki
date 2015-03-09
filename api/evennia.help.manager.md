@@ -49,9 +49,12 @@ Custom manager for HelpEntry objects.
  > search_help (equivalent to evennia.search_helpentry)
 
 
+#### db
+ 
 
 
- - **db**
+
+
 
 
 

@@ -45,11 +45,20 @@
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 
@@ -74,10 +83,16 @@ subscriptions(self, obj)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 
@@ -92,10 +107,16 @@ subscriptions(self, obj)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 
@@ -110,11 +131,20 @@ subscriptions(self, obj)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 

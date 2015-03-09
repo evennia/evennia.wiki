@@ -49,11 +49,20 @@ manager's conf() method.
   value - value stored in key. This is a pickled storage.
 
 
+#### key
+ 
+ > Getter. Allows for value = self.key
+
+#### pk
+ 
 
 
- - **key**: Getter. Allows for value = self.key
- - **pk**
- - **value**: Getter. Allows for value = self.value
+#### value
+ 
+ > Getter. Allows for value = self.value
+
+
+
 
 
 

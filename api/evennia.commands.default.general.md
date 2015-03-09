@@ -53,6 +53,8 @@ General Character commands usually availabe to all characters
  > This command shows you the permission hierarchy and
  > which permission groups you are a member of.
 
+
+
 ### CmdAccess.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -64,8 +66,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -98,6 +98,8 @@ func(self)
  > will be visible to people when they
  > look at you.
 
+
+
 ### CmdDesc.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -109,8 +111,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -142,6 +142,8 @@ func(self)
  > Lets you drop an object from your inventory into the
  > location you are currently in.
 
+
+
 ### CmdDrop.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -153,8 +155,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -186,6 +186,8 @@ func(self)
  > Picks up an object from your location and puts it in
  > your inventory.
 
+
+
 ### CmdGet.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -197,8 +199,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -230,6 +230,8 @@ func(self)
  > Gives an items from your inventory to another character,
  > placing it in their inventory.
 
+
+
 ### CmdGive.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -241,8 +243,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -273,6 +273,8 @@ func(self)
 
  > Teleports you to your home location.
 
+
+
 ### CmdHome.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -284,8 +286,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -317,6 +317,8 @@ func(self)
 
  > Shows your inventory.
 
+
+
 ### CmdInventory.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -328,8 +330,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -362,6 +362,8 @@ func(self)
 
  > Observes your location or objects in your vicinity.
 
+
+
 ### CmdLook.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -373,8 +375,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -427,6 +427,8 @@ func(self)
  > permanently add keywords to an object for everyone to use, you
  > need build privileges and to use the @alias command.
 
+
+
 ### CmdNick.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -438,8 +440,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -477,6 +477,8 @@ func(self)
  > Describe an action being taken. The pose text will
  > automatically begin with your name.
 
+
+
 ### CmdPose.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -488,8 +490,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -534,6 +534,8 @@ parse(self)
 
  > Talk to those in your current location.
 
+
+
 ### CmdSay.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -545,8 +547,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

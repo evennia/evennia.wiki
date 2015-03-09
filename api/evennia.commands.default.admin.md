@@ -89,6 +89,8 @@ list_bans(banlist)
  > also block innocent users connecting from the same country and
  > region.
 
+
+
 ### CmdBan.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -100,8 +102,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -146,6 +146,8 @@ func(self)
  > Boot a player object from the server. If a reason is
  > supplied it will be echoed to the user unless /quiet is set.
 
+
+
 ### CmdBoot.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -157,8 +159,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -194,6 +194,8 @@ func(self)
  > Completely deletes a user from the server database,
  > making their nick and e-mail again available.
 
+
+
 ### CmdDelPlayer.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -205,8 +207,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -248,6 +248,8 @@ func(self)
  > limited forms of @emit, for sending to rooms and
  > to players respectively.
 
+
+
 ### CmdEmit.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -259,8 +261,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -291,6 +291,8 @@ func(self)
 
  > Set a player's password.
 
+
+
 ### CmdNewPassword.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -302,8 +304,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -340,6 +340,8 @@ func(self)
  > This command sets/clears individual permission strings on an object
  > or player. If no permission is given, list all permissions on <object>.
 
+
+
 ### CmdPerm.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -351,8 +353,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -386,6 +386,8 @@ func(self)
  > list of bans. Use the numbers in this list to select which one to
  > unban.
 
+
+
 ### CmdUnban.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -397,8 +399,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -429,6 +429,8 @@ func(self)
 
  > Announces a message to all connected players.
 
+
+
 ### CmdWall.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -440,8 +442,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

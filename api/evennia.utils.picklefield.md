@@ -84,14 +84,14 @@ wrap_conflictual_object(obj)
 
 
 
+
+
 ### PickledFormField.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L155)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-
 
 
 
@@ -150,6 +150,24 @@ clean(self, value)
  > can still do lookups using None). This way, it is still possible to
  > use the ``isnull`` lookup type correctly.
 
+
+#### choices
+ 
+
+
+#### description
+ 
+
+
+#### flatchoices
+ 
+ > Flattened version of choices tuple.
+
+#### unique
+ 
+
+
+
 ### PickledObjectField.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L182)]
 
@@ -161,12 +179,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-
- - **choices**
- - **description**
- - **flatchoices**: Flattened version of choices tuple.
- - **unique**
 
 
 
@@ -280,10 +292,16 @@ value_to_string(self, obj)
 
 
 
+#### is_hidden
+ 
 
 
- - **is_hidden**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 

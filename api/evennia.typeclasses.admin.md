@@ -46,11 +46,20 @@
  > Defines how to display the attributes
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 
@@ -75,10 +84,16 @@ get_readonly_fields(self, request, obj=None)
  > Inline creation of player attributes
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 
@@ -123,11 +138,20 @@ value(self, instance)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 
@@ -142,10 +166,16 @@ value(self, instance)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 

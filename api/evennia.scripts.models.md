@@ -84,6 +84,100 @@ Common examples of uses of Scripts:
   persistent - if script should survive a server reboot
   is_active - bool if script is currently running
 
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### desc
+ 
+ > A wrapper for getting database field `db_desc`.
+
+#### interval
+ 
+ > A wrapper for getting database field `db_interval`.
+
+#### is_active
+ 
+ > A wrapper for getting database field `db_is_active`.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### obj
+ 
+ > property wrapper that homogenizes access to either
+ > the db_player or db_obj field, using the same obj
+ > property name
+
+#### object
+ 
+ > property wrapper that homogenizes access to either
+ > the db_player or db_obj field, using the same obj
+ > property name
+
+#### persistent
+ 
+ > A wrapper for getting database field `db_persistent`.
+
+#### pk
+ 
+
+
+#### player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### repeats
+ 
+ > A wrapper for getting database field `db_repeats`.
+
+#### start_delay
+ 
+ > A wrapper for getting database field `db_start_delay`.
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### ScriptDB.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -97,43 +191,6 @@ __init__(self, *args, **kwargs)
  > db_typeclass_path rather than use the one in the model.
 
 
-
-
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **desc**: A wrapper for getting database field `db_desc`.
- - **interval**: A wrapper for getting database field `db_interval`.
- - **is_active**: A wrapper for getting database field `db_is_active`.
- - **key**: A wrapper for getting database field `db_key`.
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **obj**: property wrapper that homogenizes access to either
-the db_player or db_obj field, using the same obj
-property name
- - **object**: property wrapper that homogenizes access to either
-the db_player or db_obj field, using the same obj
-property name
- - **persistent**: A wrapper for getting database field `db_persistent`.
- - **pk**
- - **player**: A wrapper for getting database field `db_player`.
- - **repeats**: A wrapper for getting database field `db_repeats`.
- - **start_delay**: A wrapper for getting database field `db_start_delay`.
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 

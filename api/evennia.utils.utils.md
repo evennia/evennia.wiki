@@ -837,6 +837,8 @@ wrap(text, width=78, indent=0)
  > Once initialized, the AttributeHandler will be available
  > as a property "attributes" on the object.
 
+
+
 ### lazy_property.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1188)]
 
@@ -846,8 +848,6 @@ __init__(self, func, name=None, doc=None)
 
 
  > Store all properties for now
-
-
 
 
 

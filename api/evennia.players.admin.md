@@ -55,10 +55,16 @@
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 
@@ -73,11 +79,20 @@
  > This is the main creation screen for Users/players
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 
@@ -102,11 +117,20 @@ save_model(self, request, obj, form, change)
 
 
 
+#### changed_data
+ 
 
 
- - **changed_data**
- - **errors**: Returns an ErrorDict for the data provided for the form
- - **media**
+#### errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### media
+ 
+
+
+
+
 
 
 
@@ -131,11 +155,20 @@ clean_username(self)
 
 
 
+#### changed_data
+ 
 
 
- - **changed_data**
- - **errors**: Returns an ErrorDict for the data provided for the form
- - **media**
+#### errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### media
+ 
+
+
+
+
 
 
 
@@ -160,11 +193,20 @@ clean_username(self)
  > Defines how to display Players
 
 
+#### changed_data
+ 
 
 
- - **changed_data**
- - **errors**: Returns an ErrorDict for the data provided for the form
- - **media**
+#### errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### media
+ 
+
+
+
+
 
 
 
@@ -179,10 +221,16 @@ clean_username(self)
  > Inline creation of Player
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 
@@ -197,10 +245,16 @@ clean_username(self)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 

@@ -221,6 +221,8 @@ wrapping behaviour.
  > and height and contains one or more lines of data. It can shrink
  > and resize as needed.
 
+
+
 ### EvCell.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L313)]
 
@@ -285,8 +287,6 @@ pad_char (str)- pad character to use for padding. This is overruled
  - **Exception**:  for impossible cell size requirements where the
   border width or height cannot fit, or the content is too
   small.
-
-
 
 
 
@@ -405,6 +405,8 @@ The available keyword arguments are the same as for
  > Columns are not intended to be used stand-alone; they should be
  > incorporated into an EvTable (like EvCells)
 
+
+
 ### EvColumn.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L829)]
 
@@ -420,8 +422,6 @@ __init__(self, *args, **kwargs)
   All `EvCell.__init_` keywords are available, these
   settings will be persistently applied to every Cell in the
   column.
-
-
 
 
 
@@ -492,6 +492,8 @@ Keywords as per `EvCell.__init__`.
  > The table class holds a list of EvColumns, each consisting of EvCells so
  > that the result is a 2D matrix.
 
+
+
 ### EvTable.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L939)]
 
@@ -559,8 +561,6 @@ __init__(self, *args, **kwargs)
 #### Notes:
 Beyond those table-specific keywords, the non-overlapping keywords of `EcCell.__init__` are
 also available. These will be passed down to every cell in the table.
-
-
 
 
 

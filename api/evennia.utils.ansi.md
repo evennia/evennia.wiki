@@ -93,7 +93,7 @@ group(lst, n)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6516dac>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6468e6c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -117,7 +117,7 @@ raw(string)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb6516dac>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb6468e6c>)
 ```
 
 
@@ -134,14 +134,14 @@ strip_raw_ansi(string, \
  > Many functions on ANSIString are just light wrappers around the unicode
  > base class. We apply them here, as part of the classes construction.
 
+
+
 ### ANSIMeta.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L468)]
 
 ```python
 __init__(cls, *args, **kwargs)
 ```
-
-
 
 
 
@@ -251,6 +251,8 @@ sub_xterm256(self, rgbmatch)
  > Please refer to the Metaclass, ANSIMeta, which is used to apply wrappers
  > for several of the methods that need not be defined directly here.
 
+
+
 ### ANSIString.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L573)]
 
@@ -282,8 +284,6 @@ __init__(self, *_, **kwargs)
  > Finally, _code_indexes and _char_indexes are defined. These are lookup
  > tables for which characters in the raw string are related to ANSI
  > escapes, and which are for the readable text.
-
-
 
 
 

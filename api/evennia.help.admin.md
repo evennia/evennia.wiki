@@ -41,11 +41,20 @@ This defines how to edit help entries in Admin.
  > Sets up the admin manaager for help entries
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 
@@ -60,11 +69,20 @@ This defines how to edit help entries in Admin.
  > Defines how to display the help entry
 
 
+#### changed_data
+ 
 
 
- - **changed_data**
- - **errors**: Returns an ErrorDict for the data provided for the form
- - **media**
+#### errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### media
+ 
+
+
+
+
 
 
 

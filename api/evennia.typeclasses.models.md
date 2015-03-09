@@ -118,6 +118,60 @@ post_save(sender, instance, created, **kwargs)
   db - persistent attribute storage
   ndb - non-persistent attribute storage
 
+
+#### date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### name
+ 
+
+
+#### ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### pk
+ 
+
+
+#### typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
 ### TypedObject.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
 
@@ -133,30 +187,6 @@ __init__(self, *args, **kwargs)
 
 
 
- - **date_created**: A wrapper for getting database field `db_date_created`.
- - **db**: Attribute handler wrapper. Allows for the syntax
-   obj.db.attrname = value
-     and
-   value = obj.db.attrname
-     and
-   del obj.db.attrname
-     and
-   all_attr = obj.db.all() (unless there is an attribute
-              named 'all', in which case that will be returned instead).
- - **dbid**: Caches and returns the unique id of the object.
-Use this instead of self.id, which is not cached.
- - **dbref**: Returns the object's dbref on the form #NN.
- - **key**: A wrapper for getting database field `db_key`.
- - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
- - **name**
- - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
-to this is guaranteed to be cleared when a server is shutdown.
-Syntax is same as for the _get_db_holder() method and
-property, e.g. obj.ndb.attr = value etc.
- - **pk**
- - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
-
-
 #### Handler: `TypedObject.aliases`
 #### Handler: `TypedObject.attributes`
 #### Handler: `TypedObject.locks`
@@ -165,7 +195,7 @@ property, e.g. obj.ndb.attr = value etc.
 #### Handler: `TypedObject.tags`
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L398)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L399)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -180,7 +210,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   object-typeclass method access, which use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L409)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L410)]
 
 ```python
 check_permstring(self, permstring)
@@ -191,7 +221,7 @@ check_permstring(self, permstring)
  > involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L443)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L444)]
 
 ```python
 delete(self)
@@ -201,7 +231,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L463)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L464)]
 
 ```python
 flush_from_cache(self)
@@ -213,7 +243,7 @@ flush_from_cache(self)
 since it will be recreated as a new Typeclass instance.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L300)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L301)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -233,7 +263,7 @@ is_typeclass(self, typeclass, exact=True)
   parents.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L324)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L325)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \

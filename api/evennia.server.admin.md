@@ -39,11 +39,20 @@
  > Custom admin for server configs
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 

@@ -37,6 +37,8 @@ This module stores session-level commands.
 
  > Sets up the unlogged cmdset.
 
+
+
 ### SessionCmdSet.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
@@ -50,8 +52,6 @@ __init__(self, cmdsetobj=None, key=None)
  > cmdsetobj - this is the database object to which this particular
   instance of cmdset is related. It is often a character but
   may also be a regular object.
-
-
 
 
 

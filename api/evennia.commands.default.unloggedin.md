@@ -62,6 +62,8 @@ Commands that are available from the connect screen.
 
  > If you have spaces in your name, enclose it in quotes.
 
+
+
 ### CmdUnconnectedConnect.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -73,8 +75,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -112,6 +112,8 @@ func(self)
 
  > If you have spaces in your name, enclose it in quotes.
 
+
+
 ### CmdUnconnectedCreate.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -123,8 +125,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -168,6 +168,8 @@ func(self)
  > If you don't submit an encoding, the current encoding will be displayed
  > instead.
 
+
+
 ### CmdUnconnectedEncoding.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -179,8 +181,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -212,6 +212,8 @@ func(self)
  > This is an unconnected version of the help command,
  > for simplicity. It shows a pane of info.
 
+
+
 ### CmdUnconnectedHelp.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -223,8 +225,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -258,6 +258,8 @@ func(self)
  > This is called by the server and kicks everything in gear.
  > All it does is display the connect screen.
 
+
+
 ### CmdUnconnectedLook.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -269,8 +271,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -303,6 +303,8 @@ func(self)
  > here for unconnected players for the sake of simplicity. The logged in
  > version is a bit more complicated.
 
+
+
 ### CmdUnconnectedQuit.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -314,8 +316,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

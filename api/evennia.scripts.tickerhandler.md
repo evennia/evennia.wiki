@@ -98,6 +98,8 @@ call the handler's `save()` and `restore()` methods when the server reboots.
  > hooks repeatedly. Overload `_callback` to change the
  > way it operates.
 
+
+
 ### Ticker.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L108)]
 
@@ -107,8 +109,6 @@ __init__(self, interval)
 
 
  > Set up the ticker
-
-
 
 
 
@@ -169,6 +169,8 @@ validate(self, start_delay=None)
  > objects to various tick rates.  The pool maintains creation
  > instructions and and re-applies them at a server restart.
 
+
+
 ### TickerHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L210)]
 
@@ -178,8 +180,6 @@ __init__(self, save_name="ticker_storage")
 
 
  > Initialize handler
-
-
 
 
 
@@ -293,6 +293,8 @@ save(self)
  > This maintains a pool of Twisted LoopingCall tasks
  > for calling subscribed objects at given times.
 
+
+
 ### TickerPool.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L165)]
 
@@ -302,8 +304,6 @@ __init__(self)
 
 
  > Initialize the pool
-
-
 
 
 

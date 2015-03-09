@@ -77,6 +77,8 @@ All commands in Evennia inherit from the 'Command' class in this module.
  > system to create the help entry for the command, so it's a good idea to
  > format it similar to this one)
 
+
+
 ### Command.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
@@ -88,8 +90,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -208,14 +208,14 @@ parse(self)
 
  > The metaclass cleans up all properties on the class
 
+
+
 ### CommandMeta.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
 
 ```python
 __init__(mcs, *args, **kwargs)
 ```
-
-
 
 
 

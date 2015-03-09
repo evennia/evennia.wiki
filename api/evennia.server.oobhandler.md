@@ -79,6 +79,8 @@ an object's properties or start a repeating action.
  > save mechanism, which in turn will call the
  > user-customizable func()
 
+
+
 ### OOBFieldMonitor.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L61)]
 
@@ -91,8 +93,6 @@ __init__(self, obj)
 
 #### Args:
  - **obj** (Object):  object handler is defined on.
-
-
 
 
 
@@ -144,14 +144,14 @@ remove(self, sessid, oobfuncname=None)
 
  > The OOBHandler manages all server-side OOB functionality
 
+
+
 ### OOBHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L141)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
-
-
 
 
 

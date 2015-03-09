@@ -47,10 +47,16 @@
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 
@@ -65,11 +71,20 @@
  > This form details the look of the fields
 
 
+#### changed_data
+ 
 
 
- - **changed_data**
- - **errors**: Returns an ErrorDict for the data provided for the form
- - **media**
+#### errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### media
+ 
+
+
+
+
 
 
 
@@ -84,11 +99,20 @@
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### media
+ 
+
+
+#### urls
+ 
+
+
+
+
 
 
 
@@ -133,11 +157,20 @@ save_model(self, request, obj, form, change)
  > Form used for editing. Extends the create one with more fields
 
 
+#### changed_data
+ 
 
 
- - **changed_data**
- - **errors**: Returns an ErrorDict for the data provided for the form
- - **media**
+#### errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### media
+ 
+
+
+
+
 
 
 
@@ -152,10 +185,16 @@ save_model(self, request, obj, form, change)
 
 
 
+#### declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### media
+ 
+
+
+
+
 
 
 

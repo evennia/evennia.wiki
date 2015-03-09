@@ -66,20 +66,47 @@ which is a non-db version of Attributes.
   category - optional character string for grouping the Attribute
 
 
+#### attrtype
+ 
 
 
- - **attrtype**
- - **category**
- - **date_created**
- - **key**
- - **lock_storage**
- - **model**
- - **pk**
- - **strvalue**
- - **value**: Getter. Allows for value = self.value.
-We cannot cache here since it makes certain cases (such
-as storing a dbobj which is then deleted elsewhere) out-of-sync.
-The overhead of unpickling seems hard to avoid.
+#### category
+ 
+
+
+#### date_created
+ 
+
+
+#### key
+ 
+
+
+#### lock_storage
+ 
+
+
+#### model
+ 
+
+
+#### pk
+ 
+
+
+#### strvalue
+ 
+
+
+#### value
+ 
+ > Getter. Allows for value = self.value.
+ > We cannot cache here since it makes certain cases (such
+ > as storing a dbobj which is then deleted elsewhere) out-of-sync.
+ > The overhead of unpickling seems hard to avoid.
+
+
+
 
 
 #### Handler: `Attribute.locks`
@@ -108,6 +135,8 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
  > Handler for adding Attributes to the object.
 
+
+
 ### AttributeHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
 
@@ -117,8 +146,6 @@ __init__(self, obj)
 
 
  > Initialize handler
-
-
 
 
 
@@ -246,6 +273,8 @@ remove(self, key, raise_exception=False, category=None, \
  > by the .ndb handler in the same way as .db does
  > for the AttributeHandler.
 
+
+
 ### NAttributeHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L483)]
 
@@ -255,8 +284,6 @@ __init__(self, obj)
 
 
  > initialized on the object
-
-
 
 
 
@@ -336,6 +363,8 @@ remove(self, key)
  > Nicks are stored as Attributes
  > with categories nick_<nicktype>
 
+
+
 ### NickHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L190)]
 
@@ -345,8 +374,6 @@ __init__(self, obj)
 
 
  > Initialize handler
-
-
 
 
 

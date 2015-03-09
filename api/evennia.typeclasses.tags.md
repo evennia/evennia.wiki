@@ -46,6 +46,8 @@ contains the respective handlers.
 
 
 
+
+
 ### AliasHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
@@ -57,8 +59,6 @@ __init__(self, obj)
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
-
-
 
 
 
@@ -129,6 +129,8 @@ remove(self, key, category=None)
 
 
 
+
+
 ### PermissionHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
@@ -140,8 +142,6 @@ __init__(self, obj)
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
-
-
 
 
 
@@ -230,9 +230,12 @@ remove(self, key, category=None)
  > default search functions of Evennia to allow quick searches by alias.
 
 
+#### pk
+ 
 
 
- - **pk**
+
+
 
 
 
@@ -246,6 +249,8 @@ remove(self, key, category=None)
 
  > Generic tag-handler. Accessed via TypedObject.tags.
 
+
+
 ### TagHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
@@ -257,8 +262,6 @@ __init__(self, obj)
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
-
-
 
 
 
