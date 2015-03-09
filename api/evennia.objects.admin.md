@@ -47,11 +47,11 @@
 
 
 
-#### declared_fieldsets
+#### ObjectAttributeInline.declared_fieldsets
  
 
 
-#### media
+#### ObjectAttributeInline.media
  
 
 
@@ -71,15 +71,15 @@
  > This form details the look of the fields
 
 
-#### changed_data
+#### ObjectCreateForm.changed_data
  
 
 
-#### errors
+#### ObjectCreateForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### media
+#### ObjectCreateForm.media
  
 
 
@@ -99,15 +99,15 @@
 
 
 
-#### declared_fieldsets
+#### ObjectDBAdmin.declared_fieldsets
  
 
 
-#### media
+#### ObjectDBAdmin.media
  
 
 
-#### urls
+#### ObjectDBAdmin.urls
  
 
 
@@ -157,15 +157,15 @@ save_model(self, request, obj, form, change)
  > Form used for editing. Extends the create one with more fields
 
 
-#### changed_data
+#### ObjectEditForm.changed_data
  
 
 
-#### errors
+#### ObjectEditForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### media
+#### ObjectEditForm.media
  
 
 
@@ -185,11 +185,11 @@ save_model(self, request, obj, form, change)
 
 
 
-#### declared_fieldsets
+#### ObjectTagInline.declared_fieldsets
  
 
 
-#### media
+#### ObjectTagInline.media
  
 
 

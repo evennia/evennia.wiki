@@ -65,7 +65,7 @@ returns_typeclass_list(method)
 
 
 
-#### db
+#### TypeclassManager.db
  
 
 
@@ -362,7 +362,7 @@ typeclass_search(self, *args, **kwargs)
  > Common ObjectManager for all dbobjects.
 
 
-#### db
+#### TypedObjectManager.db
  
 
 

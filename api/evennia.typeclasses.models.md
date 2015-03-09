@@ -119,11 +119,11 @@ post_save(sender, instance, created, **kwargs)
   ndb - non-persistent attribute storage
 
 
-#### date_created
+#### TypedObject.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### TypedObject.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -135,39 +135,39 @@ post_save(sender, instance, created, **kwargs)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### TypedObject.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### TypedObject.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### key
+#### TypedObject.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### TypedObject.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### TypedObject.name
  
 
 
-#### ndb
+#### TypedObject.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### TypedObject.pk
  
 
 
-#### typeclass_path
+#### TypedObject.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 

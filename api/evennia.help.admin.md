@@ -41,15 +41,15 @@ This defines how to edit help entries in Admin.
  > Sets up the admin manaager for help entries
 
 
-#### declared_fieldsets
+#### HelpEntryAdmin.declared_fieldsets
  
 
 
-#### media
+#### HelpEntryAdmin.media
  
 
 
-#### urls
+#### HelpEntryAdmin.urls
  
 
 
@@ -69,15 +69,15 @@ This defines how to edit help entries in Admin.
  > Defines how to display the help entry
 
 
-#### changed_data
+#### HelpEntryForm.changed_data
  
 
 
-#### errors
+#### HelpEntryForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### media
+#### HelpEntryForm.media
  
 
 

@@ -83,19 +83,19 @@ account info and OOC account configuration variables etc.
   is_bot - bool if this player is a bot and not a real player
 
 
-#### characters
+#### PlayerDB.characters
  
 
 
-#### cmdset_storage
+#### PlayerDB.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### PlayerDB.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### PlayerDB.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -107,51 +107,51 @@ account info and OOC account configuration variables etc.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### PlayerDB.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### PlayerDB.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### PlayerDB.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### PlayerDB.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### PlayerDB.key
  
 
 
-#### lock_storage
+#### PlayerDB.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### PlayerDB.name
  
 
 
-#### ndb
+#### PlayerDB.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### PlayerDB.pk
  
 
 
-#### typeclass_path
+#### PlayerDB.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### PlayerDB.uid
  
  > Getter. Retrieves the user id
 

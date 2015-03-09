@@ -44,11 +44,11 @@
 
 
 
-#### declared_fieldsets
+#### ScriptAttributeInline.declared_fieldsets
  
 
 
-#### media
+#### ScriptAttributeInline.media
  
 
 
@@ -68,15 +68,15 @@
 
 
 
-#### declared_fieldsets
+#### ScriptDBAdmin.declared_fieldsets
  
 
 
-#### media
+#### ScriptDBAdmin.media
  
 
 
-#### urls
+#### ScriptDBAdmin.urls
  
 
 
@@ -96,11 +96,11 @@
 
 
 
-#### declared_fieldsets
+#### ScriptTagInline.declared_fieldsets
  
 
 
-#### media
+#### ScriptTagInline.media
  
 
 

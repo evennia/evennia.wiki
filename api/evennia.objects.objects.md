@@ -58,11 +58,11 @@ entities.
  > means.
 
 
-#### cmdset_storage
+#### DefaultCharacter.cmdset_storage
  
  > getter
 
-#### contents
+#### DefaultCharacter.contents
  
  > Returns the contents of this object, i.e. all
  > objects that has this object set as its location.
@@ -78,11 +78,11 @@ entities.
 ##### Notes:
 Also available as the `contents` property.
 
-#### date_created
+#### DefaultCharacter.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultCharacter.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -94,73 +94,73 @@ Also available as the `contents` property.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultCharacter.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultCharacter.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### destination
+#### DefaultCharacter.destination
  
  > A wrapper for getting database field `db_destination`.
 
-#### exits
+#### DefaultCharacter.exits
  
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### has_player
+#### DefaultCharacter.has_player
  
  > Convenience property for checking if an active player is
  > currently connected to this object.
 
-#### home
+#### DefaultCharacter.home
  
  > A wrapper for getting database field `db_home`.
 
-#### is_superuser
+#### DefaultCharacter.is_superuser
  
  > Check if user has a player, and if so, if it is a superuser.
 
-#### key
+#### DefaultCharacter.key
  
  > A wrapper for getting database field `db_key`.
 
-#### location
+#### DefaultCharacter.location
  
  > Get location
 
-#### lock_storage
+#### DefaultCharacter.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultCharacter.name
  
 
 
-#### ndb
+#### DefaultCharacter.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### DefaultCharacter.pk
  
 
 
-#### player
+#### DefaultCharacter.player
  
  > A wrapper for getting database field `db_player`.
 
-#### sessions
+#### DefaultCharacter.sessions
  
  > Retrieve sessions connected to this object.
 
-#### typeclass_path
+#### DefaultCharacter.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -1007,11 +1007,11 @@ search_player(self, searchdata, quiet=False)
  > exits simply by giving the exit-object's name on its own.
 
 
-#### cmdset_storage
+#### DefaultExit.cmdset_storage
  
  > getter
 
-#### contents
+#### DefaultExit.contents
  
  > Returns the contents of this object, i.e. all
  > objects that has this object set as its location.
@@ -1027,11 +1027,11 @@ search_player(self, searchdata, quiet=False)
 ##### Notes:
 Also available as the `contents` property.
 
-#### date_created
+#### DefaultExit.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultExit.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -1043,73 +1043,73 @@ Also available as the `contents` property.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultExit.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultExit.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### destination
+#### DefaultExit.destination
  
  > A wrapper for getting database field `db_destination`.
 
-#### exits
+#### DefaultExit.exits
  
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### has_player
+#### DefaultExit.has_player
  
  > Convenience property for checking if an active player is
  > currently connected to this object.
 
-#### home
+#### DefaultExit.home
  
  > A wrapper for getting database field `db_home`.
 
-#### is_superuser
+#### DefaultExit.is_superuser
  
  > Check if user has a player, and if so, if it is a superuser.
 
-#### key
+#### DefaultExit.key
  
  > A wrapper for getting database field `db_key`.
 
-#### location
+#### DefaultExit.location
  
  > Get location
 
-#### lock_storage
+#### DefaultExit.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultExit.name
  
 
 
-#### ndb
+#### DefaultExit.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### DefaultExit.pk
  
 
 
-#### player
+#### DefaultExit.player
  
  > A wrapper for getting database field `db_player`.
 
-#### sessions
+#### DefaultExit.sessions
  
  > Retrieve sessions connected to this object.
 
-#### typeclass_path
+#### DefaultExit.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -1971,11 +1971,11 @@ search_player(self, searchdata, quiet=False)
  > without obj.save() having to be called explicitly.
 
 
-#### cmdset_storage
+#### DefaultObject.cmdset_storage
  
  > getter
 
-#### contents
+#### DefaultObject.contents
  
  > Returns the contents of this object, i.e. all
  > objects that has this object set as its location.
@@ -1991,11 +1991,11 @@ search_player(self, searchdata, quiet=False)
 ##### Notes:
 Also available as the `contents` property.
 
-#### date_created
+#### DefaultObject.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultObject.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -2007,73 +2007,73 @@ Also available as the `contents` property.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultObject.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultObject.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### destination
+#### DefaultObject.destination
  
  > A wrapper for getting database field `db_destination`.
 
-#### exits
+#### DefaultObject.exits
  
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### has_player
+#### DefaultObject.has_player
  
  > Convenience property for checking if an active player is
  > currently connected to this object.
 
-#### home
+#### DefaultObject.home
  
  > A wrapper for getting database field `db_home`.
 
-#### is_superuser
+#### DefaultObject.is_superuser
  
  > Check if user has a player, and if so, if it is a superuser.
 
-#### key
+#### DefaultObject.key
  
  > A wrapper for getting database field `db_key`.
 
-#### location
+#### DefaultObject.location
  
  > Get location
 
-#### lock_storage
+#### DefaultObject.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultObject.name
  
 
 
-#### ndb
+#### DefaultObject.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### DefaultObject.pk
  
 
 
-#### player
+#### DefaultObject.player
  
  > A wrapper for getting database field `db_player`.
 
-#### sessions
+#### DefaultObject.sessions
  
  > Retrieve sessions connected to this object.
 
-#### typeclass_path
+#### DefaultObject.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -2918,11 +2918,11 @@ search_player(self, searchdata, quiet=False)
  > location is always `None`.
 
 
-#### cmdset_storage
+#### DefaultRoom.cmdset_storage
  
  > getter
 
-#### contents
+#### DefaultRoom.contents
  
  > Returns the contents of this object, i.e. all
  > objects that has this object set as its location.
@@ -2938,11 +2938,11 @@ search_player(self, searchdata, quiet=False)
 ##### Notes:
 Also available as the `contents` property.
 
-#### date_created
+#### DefaultRoom.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultRoom.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -2954,73 +2954,73 @@ Also available as the `contents` property.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultRoom.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultRoom.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### destination
+#### DefaultRoom.destination
  
  > A wrapper for getting database field `db_destination`.
 
-#### exits
+#### DefaultRoom.exits
  
  > Returns all exits from this object, i.e. all objects at this
  > location having the property destination != `None`.
 
-#### has_player
+#### DefaultRoom.has_player
  
  > Convenience property for checking if an active player is
  > currently connected to this object.
 
-#### home
+#### DefaultRoom.home
  
  > A wrapper for getting database field `db_home`.
 
-#### is_superuser
+#### DefaultRoom.is_superuser
  
  > Check if user has a player, and if so, if it is a superuser.
 
-#### key
+#### DefaultRoom.key
  
  > A wrapper for getting database field `db_key`.
 
-#### location
+#### DefaultRoom.location
  
  > Get location
 
-#### lock_storage
+#### DefaultRoom.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultRoom.name
  
 
 
-#### ndb
+#### DefaultRoom.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### DefaultRoom.pk
  
 
 
-#### player
+#### DefaultRoom.player
  
  > A wrapper for getting database field `db_player`.
 
-#### sessions
+#### DefaultRoom.sessions
  
  > Retrieve sessions connected to this object.
 
-#### typeclass_path
+#### DefaultRoom.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 

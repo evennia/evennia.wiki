@@ -230,7 +230,7 @@ remove(self, key, category=None)
  > default search functions of Evennia to allow quick searches by alias.
 
 
-#### pk
+#### Tag.pk
  
 
 

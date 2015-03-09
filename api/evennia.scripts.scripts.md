@@ -131,11 +131,11 @@ is_valid() - is called to check if the script is valid to be running
   at_server_shutdown() - called at a full server shutdown.
 
 
-#### date_created
+#### DefaultScript.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultScript.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -147,79 +147,79 @@ is_valid() - is called to check if the script is valid to be running
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultScript.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultScript.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### desc
+#### DefaultScript.desc
  
  > A wrapper for getting database field `db_desc`.
 
-#### interval
+#### DefaultScript.interval
  
  > A wrapper for getting database field `db_interval`.
 
-#### is_active
+#### DefaultScript.is_active
  
  > A wrapper for getting database field `db_is_active`.
 
-#### key
+#### DefaultScript.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### DefaultScript.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultScript.name
  
 
 
-#### ndb
+#### DefaultScript.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### obj
+#### DefaultScript.obj
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### object
+#### DefaultScript.object
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### persistent
+#### DefaultScript.persistent
  
  > A wrapper for getting database field `db_persistent`.
 
-#### pk
+#### DefaultScript.pk
  
 
 
-#### player
+#### DefaultScript.player
  
  > A wrapper for getting database field `db_player`.
 
-#### repeats
+#### DefaultScript.repeats
  
  > A wrapper for getting database field `db_repeats`.
 
-#### start_delay
+#### DefaultScript.start_delay
  
  > A wrapper for getting database field `db_start_delay`.
 
-#### typeclass_path
+#### DefaultScript.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -439,11 +439,11 @@ unpause(self)
  > An script that does nothing. Used as default fallback.
 
 
-#### date_created
+#### DoNothing.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DoNothing.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -455,79 +455,79 @@ unpause(self)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DoNothing.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DoNothing.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### desc
+#### DoNothing.desc
  
  > A wrapper for getting database field `db_desc`.
 
-#### interval
+#### DoNothing.interval
  
  > A wrapper for getting database field `db_interval`.
 
-#### is_active
+#### DoNothing.is_active
  
  > A wrapper for getting database field `db_is_active`.
 
-#### key
+#### DoNothing.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### DoNothing.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DoNothing.name
  
 
 
-#### ndb
+#### DoNothing.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### obj
+#### DoNothing.obj
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### object
+#### DoNothing.object
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### persistent
+#### DoNothing.persistent
  
  > A wrapper for getting database field `db_persistent`.
 
-#### pk
+#### DoNothing.pk
  
 
 
-#### player
+#### DoNothing.player
  
  > A wrapper for getting database field `db_player`.
 
-#### repeats
+#### DoNothing.repeats
  
  > A wrapper for getting database field `db_repeats`.
 
-#### start_delay
+#### DoNothing.start_delay
  
  > A wrapper for getting database field `db_start_delay`.
 
-#### typeclass_path
+#### DoNothing.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -809,11 +809,11 @@ start(self, interval, now=True, start_delay=None, count_start=0)
  > from the class `DefaultScript` below instead.
 
 
-#### date_created
+#### ScriptBase.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### ScriptBase.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -825,79 +825,79 @@ start(self, interval, now=True, start_delay=None, count_start=0)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### ScriptBase.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### ScriptBase.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### desc
+#### ScriptBase.desc
  
  > A wrapper for getting database field `db_desc`.
 
-#### interval
+#### ScriptBase.interval
  
  > A wrapper for getting database field `db_interval`.
 
-#### is_active
+#### ScriptBase.is_active
  
  > A wrapper for getting database field `db_is_active`.
 
-#### key
+#### ScriptBase.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### ScriptBase.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### ScriptBase.name
  
 
 
-#### ndb
+#### ScriptBase.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### obj
+#### ScriptBase.obj
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### object
+#### ScriptBase.object
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### persistent
+#### ScriptBase.persistent
  
  > A wrapper for getting database field `db_persistent`.
 
-#### pk
+#### ScriptBase.pk
  
 
 
-#### player
+#### ScriptBase.player
  
  > A wrapper for getting database field `db_player`.
 
-#### repeats
+#### ScriptBase.repeats
  
  > A wrapper for getting database field `db_repeats`.
 
-#### start_delay
+#### ScriptBase.start_delay
  
  > A wrapper for getting database field `db_start_delay`.
 
-#### typeclass_path
+#### ScriptBase.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -1076,11 +1076,11 @@ unpause(self)
  > Simple storage script
 
 
-#### date_created
+#### Store.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### Store.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -1092,79 +1092,79 @@ unpause(self)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### Store.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### Store.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### desc
+#### Store.desc
  
  > A wrapper for getting database field `db_desc`.
 
-#### interval
+#### Store.interval
  
  > A wrapper for getting database field `db_interval`.
 
-#### is_active
+#### Store.is_active
  
  > A wrapper for getting database field `db_is_active`.
 
-#### key
+#### Store.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### Store.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### Store.name
  
 
 
-#### ndb
+#### Store.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### obj
+#### Store.obj
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### object
+#### Store.object
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### persistent
+#### Store.persistent
  
  > A wrapper for getting database field `db_persistent`.
 
-#### pk
+#### Store.pk
  
 
 
-#### player
+#### Store.player
  
  > A wrapper for getting database field `db_player`.
 
-#### repeats
+#### Store.repeats
  
  > A wrapper for getting database field `db_repeats`.
 
-#### start_delay
+#### Store.start_delay
  
  > A wrapper for getting database field `db_start_delay`.
 
-#### typeclass_path
+#### Store.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 

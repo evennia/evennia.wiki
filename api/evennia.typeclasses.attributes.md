@@ -66,39 +66,39 @@ which is a non-db version of Attributes.
   category - optional character string for grouping the Attribute
 
 
-#### attrtype
+#### Attribute.attrtype
  
 
 
-#### category
+#### Attribute.category
  
 
 
-#### date_created
+#### Attribute.date_created
  
 
 
-#### key
+#### Attribute.key
  
 
 
-#### lock_storage
+#### Attribute.lock_storage
  
 
 
-#### model
+#### Attribute.model
  
 
 
-#### pk
+#### Attribute.pk
  
 
 
-#### strvalue
+#### Attribute.strvalue
  
 
 
-#### value
+#### Attribute.value
  
  > Getter. Allows for value = self.value.
  > We cannot cache here since it makes certain cases (such

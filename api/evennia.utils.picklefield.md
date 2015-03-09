@@ -151,19 +151,19 @@ clean(self, value)
  > use the ``isnull`` lookup type correctly.
 
 
-#### choices
+#### PickledObjectField.choices
  
 
 
-#### description
+#### PickledObjectField.description
  
 
 
-#### flatchoices
+#### PickledObjectField.flatchoices
  
  > Flattened version of choices tuple.
 
-#### unique
+#### PickledObjectField.unique
  
 
 
@@ -292,11 +292,11 @@ value_to_string(self, obj)
 
 
 
-#### is_hidden
+#### PickledWidget.is_hidden
  
 
 
-#### media
+#### PickledWidget.media
  
 
 

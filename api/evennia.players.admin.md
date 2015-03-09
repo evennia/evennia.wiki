@@ -55,11 +55,11 @@
 
 
 
-#### declared_fieldsets
+#### PlayerAttributeInline.declared_fieldsets
  
 
 
-#### media
+#### PlayerAttributeInline.media
  
 
 
@@ -79,15 +79,15 @@
  > This is the main creation screen for Users/players
 
 
-#### declared_fieldsets
+#### PlayerDBAdmin.declared_fieldsets
  
 
 
-#### media
+#### PlayerDBAdmin.media
  
 
 
-#### urls
+#### PlayerDBAdmin.urls
  
 
 
@@ -117,15 +117,15 @@ save_model(self, request, obj, form, change)
 
 
 
-#### changed_data
+#### PlayerDBChangeForm.changed_data
  
 
 
-#### errors
+#### PlayerDBChangeForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### media
+#### PlayerDBChangeForm.media
  
 
 
@@ -155,15 +155,15 @@ clean_username(self)
 
 
 
-#### changed_data
+#### PlayerDBCreationForm.changed_data
  
 
 
-#### errors
+#### PlayerDBCreationForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### media
+#### PlayerDBCreationForm.media
  
 
 
@@ -193,15 +193,15 @@ clean_username(self)
  > Defines how to display Players
 
 
-#### changed_data
+#### PlayerForm.changed_data
  
 
 
-#### errors
+#### PlayerForm.errors
  
  > Returns an ErrorDict for the data provided for the form
 
-#### media
+#### PlayerForm.media
  
 
 
@@ -221,11 +221,11 @@ clean_username(self)
  > Inline creation of Player
 
 
-#### declared_fieldsets
+#### PlayerInline.declared_fieldsets
  
 
 
-#### media
+#### PlayerInline.media
  
 
 
@@ -245,11 +245,11 @@ clean_username(self)
 
 
 
-#### declared_fieldsets
+#### PlayerTagInline.declared_fieldsets
  
 
 
-#### media
+#### PlayerTagInline.media
  
 
 

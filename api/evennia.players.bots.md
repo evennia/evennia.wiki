@@ -53,26 +53,26 @@ Player that are  controlled by the server.
  > normal Portal session resync)
 
 
-#### character
+#### Bot.character
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### characters
+#### Bot.characters
  
 
 
-#### cmdset_storage
+#### Bot.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### Bot.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### Bot.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -84,62 +84,62 @@ Player that are  controlled by the server.
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### Bot.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### Bot.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### Bot.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### Bot.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### Bot.key
  
 
 
-#### lock_storage
+#### Bot.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### Bot.name
  
 
 
-#### ndb
+#### Bot.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### Bot.pk
  
 
 
-#### puppet
+#### Bot.puppet
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### sessions
+#### Bot.sessions
  
  > Return all sessions connected to this player
 
-#### typeclass_path
+#### Bot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### Bot.uid
  
  > Getter. Retrieves the user id
 
@@ -263,11 +263,11 @@ at_cmdset_creation(self)
  > into gear when it is initialized.
 
 
-#### date_created
+#### BotStarter.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### BotStarter.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -279,79 +279,79 @@ at_cmdset_creation(self)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### BotStarter.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### BotStarter.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### desc
+#### BotStarter.desc
  
  > A wrapper for getting database field `db_desc`.
 
-#### interval
+#### BotStarter.interval
  
  > A wrapper for getting database field `db_interval`.
 
-#### is_active
+#### BotStarter.is_active
  
  > A wrapper for getting database field `db_is_active`.
 
-#### key
+#### BotStarter.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### BotStarter.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### BotStarter.name
  
 
 
-#### ndb
+#### BotStarter.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### obj
+#### BotStarter.obj
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### object
+#### BotStarter.object
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### persistent
+#### BotStarter.persistent
  
  > A wrapper for getting database field `db_persistent`.
 
-#### pk
+#### BotStarter.pk
  
 
 
-#### player
+#### BotStarter.player
  
  > A wrapper for getting database field `db_player`.
 
-#### repeats
+#### BotStarter.repeats
  
  > A wrapper for getting database field `db_repeats`.
 
-#### start_delay
+#### BotStarter.start_delay
  
  > A wrapper for getting database field `db_start_delay`.
 
-#### typeclass_path
+#### BotStarter.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
@@ -479,26 +479,26 @@ func(self)
  > IMC2 Bot
 
 
-#### character
+#### IMC2Bot.character
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### characters
+#### IMC2Bot.characters
  
 
 
-#### cmdset_storage
+#### IMC2Bot.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### IMC2Bot.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### IMC2Bot.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -510,62 +510,62 @@ func(self)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### IMC2Bot.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### IMC2Bot.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### IMC2Bot.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### IMC2Bot.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### IMC2Bot.key
  
 
 
-#### lock_storage
+#### IMC2Bot.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### IMC2Bot.name
  
 
 
-#### ndb
+#### IMC2Bot.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### IMC2Bot.pk
  
 
 
-#### puppet
+#### IMC2Bot.puppet
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### sessions
+#### IMC2Bot.sessions
  
  > Return all sessions connected to this player
 
-#### typeclass_path
+#### IMC2Bot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### IMC2Bot.uid
  
  > Getter. Retrieves the user id
 
@@ -654,26 +654,26 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
  > Bot for handling IRC connections.
 
 
-#### character
+#### IRCBot.character
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### characters
+#### IRCBot.characters
  
 
 
-#### cmdset_storage
+#### IRCBot.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### IRCBot.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### IRCBot.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -685,62 +685,62 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### IRCBot.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### IRCBot.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### IRCBot.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### IRCBot.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### IRCBot.key
  
 
 
-#### lock_storage
+#### IRCBot.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### IRCBot.name
  
 
 
-#### ndb
+#### IRCBot.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### IRCBot.pk
  
 
 
-#### puppet
+#### IRCBot.puppet
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### sessions
+#### IRCBot.sessions
  
  > Return all sessions connected to this player
 
-#### typeclass_path
+#### IRCBot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### IRCBot.uid
  
  > Getter. Retrieves the user id
 
@@ -831,26 +831,26 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
  > intervals.
 
 
-#### character
+#### RSSBot.character
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### characters
+#### RSSBot.characters
  
 
 
-#### cmdset_storage
+#### RSSBot.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### RSSBot.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### RSSBot.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -862,62 +862,62 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### RSSBot.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### RSSBot.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### RSSBot.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### RSSBot.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### RSSBot.key
  
 
 
-#### lock_storage
+#### RSSBot.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### RSSBot.name
  
 
 
-#### ndb
+#### RSSBot.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### RSSBot.pk
  
 
 
-#### puppet
+#### RSSBot.puppet
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### sessions
+#### RSSBot.sessions
  
  > Return all sessions connected to this player
 
-#### typeclass_path
+#### RSSBot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### RSSBot.uid
  
  > Getter. Retrieves the user id
 

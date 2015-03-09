@@ -39,15 +39,15 @@
  > Custom admin for server configs
 
 
-#### declared_fieldsets
+#### ServerConfigAdmin.declared_fieldsets
  
 
 
-#### media
+#### ServerConfigAdmin.media
  
 
 
-#### urls
+#### ServerConfigAdmin.urls
  
 
 

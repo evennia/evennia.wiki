@@ -444,7 +444,7 @@ def class2md(cls, depth=2):
         if not name.startswith("_") and type(obj) == property:
             comments = doc2md(obj, depth=depth+3) or inspect.getcomments(obj)
             comments = "\n %s" % comments if comments else ""
-            variables.append("\n" + "#" * (depth+2) + " %s%s\n" % (name, comments))
+            variables.append("\n%s %s.%s%s\n" % (subsection, clsname, name, comments))
     handlers = []
     for name, obj in getmembers(cls, inspect.ismethoddescriptor):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:

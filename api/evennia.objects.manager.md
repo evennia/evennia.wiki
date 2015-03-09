@@ -67,7 +67,7 @@ Custom manager for Objects.
  > copy_object
 
 
-#### db
+#### ObjectDBManager.db
  
 
 
@@ -258,7 +258,7 @@ object_search(self, *args, **kwargs)
 
 
 
-#### db
+#### ObjectManager.db
  
 
 

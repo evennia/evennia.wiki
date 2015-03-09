@@ -45,15 +45,15 @@
 
 
 
-#### declared_fieldsets
+#### ChannelAdmin.declared_fieldsets
  
 
 
-#### media
+#### ChannelAdmin.media
  
 
 
-#### urls
+#### ChannelAdmin.urls
  
 
 
@@ -83,11 +83,11 @@ subscriptions(self, obj)
 
 
 
-#### declared_fieldsets
+#### ChannelAttributeInline.declared_fieldsets
  
 
 
-#### media
+#### ChannelAttributeInline.media
  
 
 
@@ -107,11 +107,11 @@ subscriptions(self, obj)
 
 
 
-#### declared_fieldsets
+#### ChannelTagInline.declared_fieldsets
  
 
 
-#### media
+#### ChannelTagInline.media
  
 
 
@@ -131,15 +131,15 @@ subscriptions(self, obj)
 
 
 
-#### declared_fieldsets
+#### MsgAdmin.declared_fieldsets
  
 
 
-#### media
+#### MsgAdmin.media
  
 
 
-#### urls
+#### MsgAdmin.urls
  
 
 

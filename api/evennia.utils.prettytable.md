@@ -110,11 +110,11 @@ main()
 
 
 
-#### align
+#### PrettyTable.align
  
 
 
-#### attributes
+#### PrettyTable.attributes
  
  > A dictionary of HTML attribute name/value pairs to be included in the <table> tag when printing HTML
 
@@ -122,7 +122,7 @@ main()
 
  > attributes - dictionary of attributes
 
-#### border
+#### PrettyTable.border
  
  > Controls printing of border around table
 
@@ -130,7 +130,7 @@ main()
 
  > border - print a border around the table (True or False)
 
-#### end
+#### PrettyTable.end
  
  > End index of the range of rows to print
 
@@ -138,11 +138,11 @@ main()
 
  > end - index of last data row to include in output PLUS ONE (list slice style)
 
-#### field_names
+#### PrettyTable.field_names
  
 
 
-#### fields
+#### PrettyTable.fields
  
  > List or tuple of field names to include in displays
 
@@ -150,14 +150,14 @@ main()
 
  > fields - list or tuple of field names to include in displays
 
-#### float_format
+#### PrettyTable.float_format
  
  > Controls formatting of floating point data
  > Arguments:
 
  > float_format - floating point format string
 
-#### format
+#### PrettyTable.format
  
  > Controls whether or not HTML tables are formatted to match styling options
 
@@ -165,7 +165,7 @@ main()
 
  > format - True or False
 
-#### header
+#### PrettyTable.header
  
  > Controls printing of table header with field names
 
@@ -173,7 +173,7 @@ main()
 
  > header - print a header showing field names (True or False)
 
-#### header_style
+#### PrettyTable.header_style
  
  > Controls stylisation applied to field names in header
 
@@ -181,7 +181,7 @@ main()
 
  > header_style - stylisation to apply to field names in header ("cap", "title", "upper", "lower" or None)
 
-#### horizontal_char
+#### PrettyTable.horizontal_char
  
  > The charcter used when printing table borders to draw horizontal lines
 
@@ -189,7 +189,7 @@ main()
 
  > horizontal_char - single character string used to draw horizontal lines
 
-#### hrules
+#### PrettyTable.hrules
  
  > Controls printing of horizontal rules after rows
 
@@ -197,14 +197,14 @@ main()
 
  > hrules - horizontal rules style.  Allowed values: FRAME, ALL, HEADER, NONE
 
-#### int_format
+#### PrettyTable.int_format
  
  > Controls formatting of integer data
  > Arguments:
 
  > int_format - integer format string
 
-#### junction_char
+#### PrettyTable.junction_char
  
  > The charcter used when printing table borders to draw line junctions
 
@@ -212,7 +212,7 @@ main()
 
  > junction_char - single character string used to draw line junctions
 
-#### left_padding_width
+#### PrettyTable.left_padding_width
  
  > The number of empty spaces between a column's left edge and its content
 
@@ -220,11 +220,11 @@ main()
 
  > left_padding - number of spaces, must be a positive integer
 
-#### max_width
+#### PrettyTable.max_width
  
 
 
-#### padding_width
+#### PrettyTable.padding_width
  
  > The number of empty spaces between a column's edge and its content
 
@@ -232,7 +232,7 @@ main()
 
  > padding_width - number of spaces, must be a positive integer
 
-#### print_empty
+#### PrettyTable.print_empty
  
  > Controls whether or not empty tables produce a header and frame or just an empty string
 
@@ -240,7 +240,7 @@ main()
 
  > print_empty - True or False
 
-#### reversesort
+#### PrettyTable.reversesort
  
  > Controls direction of sorting (ascending vs descending)
 
@@ -248,7 +248,7 @@ main()
 
  > reveresort - set to True to sort by descending order, or False to sort by ascending order
 
-#### right_padding_width
+#### PrettyTable.right_padding_width
  
  > The number of empty spaces between a column's right edge and its content
 
@@ -256,7 +256,7 @@ main()
 
  > right_padding - number of spaces, must be a positive integer
 
-#### sort_key
+#### PrettyTable.sort_key
  
  > Sorting key function, applied to data points before sorting
 
@@ -264,7 +264,7 @@ main()
 
  > sort_key - a function which takes one argument and returns something to be sorted
 
-#### sortby
+#### PrettyTable.sortby
  
  > Name of field by which to sort rows
 
@@ -272,7 +272,7 @@ main()
 
  > sortby - field name to sort by
 
-#### start
+#### PrettyTable.start
  
  > Start index of the range of rows to print
 
@@ -280,11 +280,11 @@ main()
 
  > start - index of first data row to include in output
 
-#### valign
+#### PrettyTable.valign
  
 
 
-#### vertical_char
+#### PrettyTable.vertical_char
  
  > The charcter used when printing table borders to draw vertical lines
 
@@ -292,7 +292,7 @@ main()
 
  > vertical_char - single character string used to draw vertical lines
 
-#### vrules
+#### PrettyTable.vrules
  
  > Controls printing of vertical rules between columns
 

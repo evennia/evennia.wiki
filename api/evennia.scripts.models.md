@@ -85,11 +85,11 @@ Common examples of uses of Scripts:
   is_active - bool if script is currently running
 
 
-#### date_created
+#### ScriptDB.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### ScriptDB.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -101,79 +101,79 @@ Common examples of uses of Scripts:
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### ScriptDB.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### ScriptDB.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### desc
+#### ScriptDB.desc
  
  > A wrapper for getting database field `db_desc`.
 
-#### interval
+#### ScriptDB.interval
  
  > A wrapper for getting database field `db_interval`.
 
-#### is_active
+#### ScriptDB.is_active
  
  > A wrapper for getting database field `db_is_active`.
 
-#### key
+#### ScriptDB.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### ScriptDB.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### ScriptDB.name
  
 
 
-#### ndb
+#### ScriptDB.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### obj
+#### ScriptDB.obj
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### object
+#### ScriptDB.object
  
  > property wrapper that homogenizes access to either
  > the db_player or db_obj field, using the same obj
  > property name
 
-#### persistent
+#### ScriptDB.persistent
  
  > A wrapper for getting database field `db_persistent`.
 
-#### pk
+#### ScriptDB.pk
  
 
 
-#### player
+#### ScriptDB.player
  
  > A wrapper for getting database field `db_player`.
 
-#### repeats
+#### ScriptDB.repeats
  
  > A wrapper for getting database field `db_repeats`.
 
-#### start_delay
+#### ScriptDB.start_delay
  
  > A wrapper for getting database field `db_start_delay`.
 
-#### typeclass_path
+#### ScriptDB.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 

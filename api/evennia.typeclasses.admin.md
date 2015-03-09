@@ -46,15 +46,15 @@
  > Defines how to display the attributes
 
 
-#### declared_fieldsets
+#### AttributeAdmin.declared_fieldsets
  
 
 
-#### media
+#### AttributeAdmin.media
  
 
 
-#### urls
+#### AttributeAdmin.urls
  
 
 
@@ -84,11 +84,11 @@ get_readonly_fields(self, request, obj=None)
  > Inline creation of player attributes
 
 
-#### declared_fieldsets
+#### AttributeInline.declared_fieldsets
  
 
 
-#### media
+#### AttributeInline.media
  
 
 
@@ -138,15 +138,15 @@ value(self, instance)
 
 
 
-#### declared_fieldsets
+#### TagAdmin.declared_fieldsets
  
 
 
-#### media
+#### TagAdmin.media
  
 
 
-#### urls
+#### TagAdmin.urls
  
 
 
@@ -166,11 +166,11 @@ value(self, instance)
 
 
 
-#### declared_fieldsets
+#### TagInline.declared_fieldsets
  
 
 
-#### media
+#### TagInline.media
  
 
 

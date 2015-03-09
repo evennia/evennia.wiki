@@ -49,15 +49,15 @@ manager's conf() method.
   value - value stored in key. This is a pickled storage.
 
 
-#### key
+#### ServerConfig.key
  
  > Getter. Allows for value = self.key
 
-#### pk
+#### ServerConfig.pk
  
 
 
-#### value
+#### ServerConfig.value
  
  > Getter. Allows for value = self.value
 

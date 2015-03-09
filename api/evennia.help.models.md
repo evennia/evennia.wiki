@@ -61,27 +61,27 @@ game world, policy info, rules and similar.
   access
 
 
-#### entrytext
+#### HelpEntry.entrytext
  
  > A wrapper for getting database field `db_entrytext`.
 
-#### help_category
+#### HelpEntry.help_category
  
  > A wrapper for getting database field `db_help_category`.
 
-#### key
+#### HelpEntry.key
  
  > A wrapper for getting database field `db_key`.
 
-#### lock_storage
+#### HelpEntry.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### pk
+#### HelpEntry.pk
  
 
 
-#### staff_only
+#### HelpEntry.staff_only
  
  > A wrapper for getting database field `db_staff_only`.
 

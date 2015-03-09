@@ -186,15 +186,15 @@ remove(self, obj)
   exits - exits from this object
 
 
-#### cmdset_storage
+#### ObjectDB.cmdset_storage
  
  > getter
 
-#### date_created
+#### ObjectDB.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### ObjectDB.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -206,59 +206,59 @@ remove(self, obj)
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### ObjectDB.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### ObjectDB.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### destination
+#### ObjectDB.destination
  
  > A wrapper for getting database field `db_destination`.
 
-#### home
+#### ObjectDB.home
  
  > A wrapper for getting database field `db_home`.
 
-#### key
+#### ObjectDB.key
  
  > A wrapper for getting database field `db_key`.
 
-#### location
+#### ObjectDB.location
  
  > Get location
 
-#### lock_storage
+#### ObjectDB.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### ObjectDB.name
  
 
 
-#### ndb
+#### ObjectDB.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### ObjectDB.pk
  
 
 
-#### player
+#### ObjectDB.player
  
  > A wrapper for getting database field `db_player`.
 
-#### sessid
+#### ObjectDB.sessid
  
  > A wrapper for getting database field `db_sessid`.
 
-#### typeclass_path
+#### ObjectDB.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 

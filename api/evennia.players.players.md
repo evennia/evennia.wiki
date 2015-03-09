@@ -65,26 +65,26 @@ instead for most things).
  > characters are deleted after disconnection.
 
 
-#### character
+#### DefaultGuest.character
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### characters
+#### DefaultGuest.characters
  
 
 
-#### cmdset_storage
+#### DefaultGuest.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### DefaultGuest.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultGuest.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -96,62 +96,62 @@ instead for most things).
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultGuest.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultGuest.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### DefaultGuest.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### DefaultGuest.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### DefaultGuest.key
  
 
 
-#### lock_storage
+#### DefaultGuest.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultGuest.name
  
 
 
-#### ndb
+#### DefaultGuest.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### DefaultGuest.pk
  
 
 
-#### puppet
+#### DefaultGuest.puppet
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### sessions
+#### DefaultGuest.sessions
  
  > Return all sessions connected to this player
 
-#### typeclass_path
+#### DefaultGuest.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### DefaultGuest.uid
  
  > Getter. Retrieves the user id
 
@@ -703,26 +703,26 @@ at_server_shutdown()
 
 
 
-#### character
+#### DefaultPlayer.character
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### characters
+#### DefaultPlayer.characters
  
 
 
-#### cmdset_storage
+#### DefaultPlayer.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
-#### date_created
+#### DefaultPlayer.date_created
  
  > A wrapper for getting database field `db_date_created`.
 
-#### db
+#### DefaultPlayer.db
  
  > Attribute handler wrapper. Allows for the syntax
   obj.db.attrname = value
@@ -734,62 +734,62 @@ at_server_shutdown()
   all_attr = obj.db.all() (unless there is an attribute
   named 'all', in which case that will be returned instead).
 
-#### dbid
+#### DefaultPlayer.dbid
  
  > Caches and returns the unique id of the object.
  > Use this instead of self.id, which is not cached.
 
-#### dbref
+#### DefaultPlayer.dbref
  
  > Returns the object's dbref on the form #NN.
 
-#### is_bot
+#### DefaultPlayer.is_bot
  
  > A wrapper for getting database field `db_is_bot`.
 
-#### is_connected
+#### DefaultPlayer.is_connected
  
  > A wrapper for getting database field `db_is_connected`.
 
-#### key
+#### DefaultPlayer.key
  
 
 
-#### lock_storage
+#### DefaultPlayer.lock_storage
  
  > A wrapper for getting database field `db_lock_storage`.
 
-#### name
+#### DefaultPlayer.name
  
 
 
-#### ndb
+#### DefaultPlayer.ndb
  
  > A non-attr_obj store (ndb: NonDataBase). Everything stored
  > to this is guaranteed to be cleared when a server is shutdown.
  > Syntax is same as for the _get_db_holder() method and
  > property, e.g. obj.ndb.attr = value etc.
 
-#### pk
+#### DefaultPlayer.pk
  
 
 
-#### puppet
+#### DefaultPlayer.puppet
  
  > This is a legacy convenience link for users of
  > MULTISESSION_MODE 0 or 1. It will return
  > only the first puppet. For mode 2, this returns
  > a list of all characters.
 
-#### sessions
+#### DefaultPlayer.sessions
  
  > Return all sessions connected to this player
 
-#### typeclass_path
+#### DefaultPlayer.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
 
-#### uid
+#### DefaultPlayer.uid
  
  > Getter. Retrieves the user id
 
