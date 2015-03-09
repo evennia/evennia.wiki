@@ -232,12 +232,7 @@ remove(self, key, category=None)
 
 
 
- - **channeldb_set**
- - **helpentry_set**
- - **objectdb_set**
  - **pk**
- - **playerdb_set**
- - **scriptdb_set**
 
 
 

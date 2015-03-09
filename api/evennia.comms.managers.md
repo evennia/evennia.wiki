@@ -226,8 +226,6 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
- - **args**
- - **message**
 
 
 

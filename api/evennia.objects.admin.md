@@ -68,7 +68,7 @@
 
 
  - **changed_data**
- - **errors**
+ - **errors**: Returns an ErrorDict for the data provided for the form
  - **media**
 
 
@@ -136,7 +136,7 @@ save_model(self, request, obj, form, change)
 
 
  - **changed_data**
- - **errors**
+ - **errors**: Returns an ErrorDict for the data provided for the form
  - **media**
 
 

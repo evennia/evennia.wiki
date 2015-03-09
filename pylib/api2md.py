@@ -440,10 +440,10 @@ def class2md(cls, depth=2):
         # this happens if __init__ is outside the evennia repo
         init = ""
     variables = []
-    for name, obj in getmembers(cls, inspect.isdatadescriptor):
-        if not name.startswith("_"):
-            comments = inspect.getcomments(obj)
-            comments = ": %s" % comments if comments else ""
+    for name, obj in getmembers(cls, lambda a:not(inspect.isroutine(a) or inspect.ismethod(a))):
+        if not name.startswith("_") and type(obj) == property:
+            comments = getdoc(obj) or inspect.getcomments(obj)
+            comments = ": %s" % comments.strip() if comments else ""
             variables.append("\n - **%s**%s" % (name, comments))
     handlers = []
     for name, obj in getmembers(cls, inspect.ismethoddescriptor):

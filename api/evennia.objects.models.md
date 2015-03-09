@@ -200,35 +200,34 @@ __init__(self, *args, **kwargs)
 
 
 
- - **cmdset_storage**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_destination**
- - **db_home**
- - **db_location**
- - **db_player**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **destination**
- - **destinations_set**
- - **hide_from_objects_set**
- - **home**
- - **homes_set**
- - **key**
- - **location**
- - **locations_set**
- - **lock_storage**
+ - **cmdset_storage**: getter
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **destination**: A wrapper for getting database field `db_destination`.
+ - **home**: A wrapper for getting database field `db_home`.
+ - **key**: A wrapper for getting database field `db_key`.
+ - **location**: Get location
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **player**
- - **receiver_object_set**
- - **scriptdb_set**
- - **sender_object_set**
- - **sessid**
- - **typeclass_path**
+ - **player**: A wrapper for getting database field `db_player`.
+ - **sessid**: A wrapper for getting database field `db_sessid`.
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 #### Handler: `ObjectDB.contents_cache`

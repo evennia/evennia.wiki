@@ -63,7 +63,7 @@ This defines how to edit help entries in Admin.
 
 
  - **changed_data**
- - **errors**
+ - **errors**: Returns an ErrorDict for the data provided for the form
  - **media**
 
 

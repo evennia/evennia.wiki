@@ -165,7 +165,7 @@ __init__(self, *args, **kwargs)
 
  - **choices**
  - **description**
- - **flatchoices**
+ - **flatchoices**: Flattened version of choices tuple.
  - **unique**
 
 

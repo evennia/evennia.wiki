@@ -70,18 +70,16 @@ which is a non-db version of Attributes.
 
  - **attrtype**
  - **category**
- - **channeldb_set**
  - **date_created**
- - **db_value**
  - **key**
  - **lock_storage**
  - **model**
- - **objectdb_set**
  - **pk**
- - **playerdb_set**
- - **scriptdb_set**
  - **strvalue**
- - **value**
+ - **value**: Getter. Allows for value = self.value.
+We cannot cache here since it makes certain cases (such
+as storing a dbobj which is then deleted elsewhere) out-of-sync.
+The overhead of unpickling seems hard to avoid.
 
 
 #### Handler: `Attribute.locks`

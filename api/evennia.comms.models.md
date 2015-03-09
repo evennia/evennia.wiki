@@ -84,21 +84,28 @@ __init__(self, *args, **kwargs)
 
 
 
- - **channel_set**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_subscriptions**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **hide_from_channels_set**
- - **key**
- - **lock_storage**
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **key**: A wrapper for getting database field `db_key`.
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **typeclass_path**
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 
@@ -137,24 +144,18 @@ __init__(self, *args, **kwargs)
 
 
 
- - **channels**
- - **date_sent**
- - **db_hide_from_channels**
- - **db_hide_from_objects**
- - **db_hide_from_players**
- - **db_receivers_channels**
- - **db_receivers_objects**
- - **db_receivers_players**
- - **db_sender_objects**
- - **db_sender_players**
- - **header**
- - **hide_from**
- - **lock_storage**
- - **message**
+ - **channels**: Getter. Allows for value = self.channels. Returns a list of channels.
+ - **date_sent**: A wrapper for getting database field `db_date_sent`.
+ - **header**: A wrapper for getting database field `db_header`.
+ - **hide_from**: Getter. Allows for value = self.hide_from.
+Returns 3 lists of players, objects and channels
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
+ - **message**: A wrapper for getting database field `db_message`.
  - **pk**
- - **receivers**
- - **sender_external**
- - **senders**
+ - **receivers**: Getter. Allows for value = self.receivers.
+Returns three lists of receivers: players, objects and channels.
+ - **sender_external**: A wrapper for getting database field `db_sender_external`.
+ - **senders**: Getter. Allows for value = self.sender
 
 
 

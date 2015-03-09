@@ -133,18 +133,28 @@ __init__(self, *args, **kwargs)
 
 
 
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **key**
- - **lock_storage**
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **key**: A wrapper for getting database field `db_key`.
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **typeclass_path**
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 #### Handler: `TypedObject.aliases`

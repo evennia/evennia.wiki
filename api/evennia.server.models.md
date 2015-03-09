@@ -51,9 +51,9 @@ manager's conf() method.
 
 
 
- - **key**
+ - **key**: Getter. Allows for value = self.key
  - **pk**
- - **value**
+ - **value**: Getter. Allows for value = self.value
 
 
 

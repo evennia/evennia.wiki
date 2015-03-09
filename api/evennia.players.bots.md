@@ -67,35 +67,42 @@ __init__(self, *args, **kwargs)
 
 
 
- - **character**
+ - **character**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
  - **characters**
- - **cmdset_storage**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **groups**
- - **hide_from_players_set**
- - **is_bot**
- - **is_connected**
+ - **cmdset_storage**: Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **is_bot**: A wrapper for getting database field `db_is_bot`.
+ - **is_connected**: A wrapper for getting database field `db_is_connected`.
  - **key**
- - **lock_storage**
- - **logentry_set**
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
- - **objectdb_set**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **puppet**
- - **receiver_player_set**
- - **scriptdb_set**
- - **sender_player_set**
- - **sessions**
- - **subscription_set**
- - **typeclass_path**
- - **uid**
- - **user_permissions**
+ - **puppet**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
+ - **sessions**: Return all sessions connected to this player
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
+ - **uid**: Getter. Retrieves the user id
 
 
 
@@ -216,29 +223,41 @@ __init__(self, *args, **kwargs)
 
 
 
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_obj**
- - **db_player**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **desc**
- - **interval**
- - **is_active**
- - **key**
- - **lock_storage**
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **desc**: A wrapper for getting database field `db_desc`.
+ - **interval**: A wrapper for getting database field `db_interval`.
+ - **is_active**: A wrapper for getting database field `db_is_active`.
+ - **key**: A wrapper for getting database field `db_key`.
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
- - **obj**
- - **object**
- - **persistent**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
+ - **obj**: property wrapper that homogenizes access to either
+the db_player or db_obj field, using the same obj
+property name
+ - **object**: property wrapper that homogenizes access to either
+the db_player or db_obj field, using the same obj
+property name
+ - **persistent**: A wrapper for getting database field `db_persistent`.
  - **pk**
- - **player**
- - **repeats**
- - **start_delay**
- - **typeclass_path**
+ - **player**: A wrapper for getting database field `db_player`.
+ - **repeats**: A wrapper for getting database field `db_repeats`.
+ - **start_delay**: A wrapper for getting database field `db_start_delay`.
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
 
 
 
@@ -363,35 +382,42 @@ __init__(self, *args, **kwargs)
 
 
 
- - **character**
+ - **character**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
  - **characters**
- - **cmdset_storage**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **groups**
- - **hide_from_players_set**
- - **is_bot**
- - **is_connected**
+ - **cmdset_storage**: Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **is_bot**: A wrapper for getting database field `db_is_bot`.
+ - **is_connected**: A wrapper for getting database field `db_is_connected`.
  - **key**
- - **lock_storage**
- - **logentry_set**
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
- - **objectdb_set**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **puppet**
- - **receiver_player_set**
- - **scriptdb_set**
- - **sender_player_set**
- - **sessions**
- - **subscription_set**
- - **typeclass_path**
- - **uid**
- - **user_permissions**
+ - **puppet**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
+ - **sessions**: Return all sessions connected to this player
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
+ - **uid**: Getter. Retrieves the user id
 
 
 
@@ -477,35 +503,42 @@ __init__(self, *args, **kwargs)
 
 
 
- - **character**
+ - **character**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
  - **characters**
- - **cmdset_storage**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **groups**
- - **hide_from_players_set**
- - **is_bot**
- - **is_connected**
+ - **cmdset_storage**: Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **is_bot**: A wrapper for getting database field `db_is_bot`.
+ - **is_connected**: A wrapper for getting database field `db_is_connected`.
  - **key**
- - **lock_storage**
- - **logentry_set**
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
- - **objectdb_set**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **puppet**
- - **receiver_player_set**
- - **scriptdb_set**
- - **sender_player_set**
- - **sessions**
- - **subscription_set**
- - **typeclass_path**
- - **uid**
- - **user_permissions**
+ - **puppet**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
+ - **sessions**: Return all sessions connected to this player
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
+ - **uid**: Getter. Retrieves the user id
 
 
 
@@ -593,35 +626,42 @@ __init__(self, *args, **kwargs)
 
 
 
- - **character**
+ - **character**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
  - **characters**
- - **cmdset_storage**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **groups**
- - **hide_from_players_set**
- - **is_bot**
- - **is_connected**
+ - **cmdset_storage**: Getter. Allows for value = self.name. Returns a list of cmdset_storage.
+ - **date_created**: A wrapper for getting database field `db_date_created`.
+ - **db**: Attribute handler wrapper. Allows for the syntax
+   obj.db.attrname = value
+     and
+   value = obj.db.attrname
+     and
+   del obj.db.attrname
+     and
+   all_attr = obj.db.all() (unless there is an attribute
+              named 'all', in which case that will be returned instead).
+ - **dbid**: Caches and returns the unique id of the object.
+Use this instead of self.id, which is not cached.
+ - **dbref**: Returns the object's dbref on the form #NN.
+ - **is_bot**: A wrapper for getting database field `db_is_bot`.
+ - **is_connected**: A wrapper for getting database field `db_is_connected`.
  - **key**
- - **lock_storage**
- - **logentry_set**
+ - **lock_storage**: A wrapper for getting database field `db_lock_storage`.
  - **name**
- - **ndb**
- - **objectdb_set**
+ - **ndb**: A non-attr_obj store (ndb: NonDataBase). Everything stored
+to this is guaranteed to be cleared when a server is shutdown.
+Syntax is same as for the _get_db_holder() method and
+property, e.g. obj.ndb.attr = value etc.
  - **pk**
- - **puppet**
- - **receiver_player_set**
- - **scriptdb_set**
- - **sender_player_set**
- - **sessions**
- - **subscription_set**
- - **typeclass_path**
- - **uid**
- - **user_permissions**
+ - **puppet**: This is a legacy convenience link for users of
+MULTISESSION_MODE 0 or 1. It will return
+only the first puppet. For mode 2, this returns
+a list of all characters.
+ - **sessions**: Return all sessions connected to this player
+ - **typeclass_path**: A wrapper for getting database field `db_typeclass_path`.
+ - **uid**: Getter. Retrieves the user id
 
 
 
