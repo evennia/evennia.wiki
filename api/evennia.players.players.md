@@ -171,9 +171,12 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `DefaultGuest.cmdset`
-#### Handler: `DefaultGuest.nicks`
-#### Handler: `DefaultGuest.scripts`
+#### DefaultGuest.cmdset
+ *Handler*
+#### DefaultGuest.nicks
+ *Handler*
+#### DefaultGuest.scripts
+ *Handler*
 
 ### DefaultGuest.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L487)]
@@ -809,9 +812,12 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `DefaultPlayer.cmdset`
-#### Handler: `DefaultPlayer.nicks`
-#### Handler: `DefaultPlayer.scripts`
+#### DefaultPlayer.cmdset
+ *Handler*
+#### DefaultPlayer.nicks
+ *Handler*
+#### DefaultPlayer.scripts
+ *Handler*
 
 ### DefaultPlayer.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L487)]

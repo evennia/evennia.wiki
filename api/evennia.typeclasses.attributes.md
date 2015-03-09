@@ -109,7 +109,8 @@ which is a non-db version of Attributes.
 
 
 
-#### Handler: `Attribute.locks`
+#### Attribute.locks
+ *Handler*
 
 ### Attribute.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L163)]

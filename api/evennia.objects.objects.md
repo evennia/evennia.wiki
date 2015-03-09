@@ -180,10 +180,14 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `DefaultCharacter.cmdset`
-#### Handler: `DefaultCharacter.nicks`
-#### Handler: `DefaultCharacter.scripts`
-#### Handler: `DefaultCharacter.sessid`
+#### DefaultCharacter.cmdset
+ *Handler*
+#### DefaultCharacter.nicks
+ *Handler*
+#### DefaultCharacter.scripts
+ *Handler*
+#### DefaultCharacter.sessid
+ *Handler*
 
 ### DefaultCharacter.announce_move_from
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1036)]
@@ -1129,10 +1133,14 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `DefaultExit.cmdset`
-#### Handler: `DefaultExit.nicks`
-#### Handler: `DefaultExit.scripts`
-#### Handler: `DefaultExit.sessid`
+#### DefaultExit.cmdset
+ *Handler*
+#### DefaultExit.nicks
+ *Handler*
+#### DefaultExit.scripts
+ *Handler*
+#### DefaultExit.sessid
+ *Handler*
 
 ### DefaultExit.announce_move_from
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1036)]
@@ -2093,10 +2101,14 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `DefaultObject.cmdset`
-#### Handler: `DefaultObject.nicks`
-#### Handler: `DefaultObject.scripts`
-#### Handler: `DefaultObject.sessid`
+#### DefaultObject.cmdset
+ *Handler*
+#### DefaultObject.nicks
+ *Handler*
+#### DefaultObject.scripts
+ *Handler*
+#### DefaultObject.sessid
+ *Handler*
 
 ### DefaultObject.announce_move_from
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1036)]
@@ -3040,10 +3052,14 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `DefaultRoom.cmdset`
-#### Handler: `DefaultRoom.nicks`
-#### Handler: `DefaultRoom.scripts`
-#### Handler: `DefaultRoom.sessid`
+#### DefaultRoom.cmdset
+ *Handler*
+#### DefaultRoom.nicks
+ *Handler*
+#### DefaultRoom.scripts
+ *Handler*
+#### DefaultRoom.sessid
+ *Handler*
 
 ### DefaultRoom.announce_move_from
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1036)]

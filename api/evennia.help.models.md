@@ -89,8 +89,10 @@ game world, policy info, rules and similar.
 
 
 
-#### Handler: `HelpEntry.locks`
-#### Handler: `HelpEntry.tags`
+#### HelpEntry.locks
+ *Handler*
+#### HelpEntry.tags
+ *Handler*
 
 ### HelpEntry.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]

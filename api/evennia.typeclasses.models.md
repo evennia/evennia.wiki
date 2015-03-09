@@ -187,12 +187,18 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `TypedObject.aliases`
-#### Handler: `TypedObject.attributes`
-#### Handler: `TypedObject.locks`
-#### Handler: `TypedObject.nattributes`
-#### Handler: `TypedObject.permissions`
-#### Handler: `TypedObject.tags`
+#### TypedObject.aliases
+ *Handler*
+#### TypedObject.attributes
+ *Handler*
+#### TypedObject.locks
+ *Handler*
+#### TypedObject.nattributes
+ *Handler*
+#### TypedObject.permissions
+ *Handler*
+#### TypedObject.tags
+ *Handler*
 
 ### TypedObject.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L399)]

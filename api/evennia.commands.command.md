@@ -94,7 +94,8 @@ __init__(self, **kwargs)
 
 
 
-#### Handler: `Command.lockhandler`
+#### Command.lockhandler
+ *Handler*
 
 ### Command.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)]

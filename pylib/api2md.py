@@ -448,7 +448,7 @@ def class2md(cls, depth=2):
     handlers = []
     for name, obj in getmembers(cls, inspect.ismethoddescriptor):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
-            handlers.append("\n%s Handler: `%s.%s`" % (subsection, clsname, name))
+            handlers.append("\n%s %s.%s\n *Handler*" % (subsection, clsname, name))
     methods = []
     for name, obj in getmembers(cls, inspect.ismethod):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname and name not in handlers:

@@ -278,7 +278,8 @@ __init__(self, *args, **kwargs)
 
 
 
-#### Handler: `ObjectDB.contents_cache`
+#### ObjectDB.contents_cache
+ *Handler*
 
 ### ObjectDB.at_db_location_postsave
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)]

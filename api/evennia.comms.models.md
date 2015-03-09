@@ -268,7 +268,8 @@ __init__(self, senders=None, receivers=None, channels=None, message="", \
 
 
 
-#### Handler: `TempMsg.locks`
+#### TempMsg.locks
+ *Handler*
 
 ### TempMsg.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)]
