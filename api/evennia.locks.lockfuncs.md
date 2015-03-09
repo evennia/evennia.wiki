@@ -7,16 +7,16 @@ This module provides a set of permission lock functions for use
 with Evennia's permissions system.
 
 To call these locks, make sure this module is included in the
-settings tuple PERMISSION_FUNC_MODULES then define a lock on the form
+settings tuple `PERMISSION_FUNC_MODULES` then define a lock on the form
 '<access_type>:func(args)' and add it to the object's lockhandler.
-Run the access() method of the handler to execute the lock check.
+Run the `access()` method of the handler to execute the lock check.
 
-Note that accessing_obj and accessed_obj can be any object type
+Note that `accessing_obj` and `accessed_obj` can be any object type
 with a lock variable/field, so be careful to not expect
 a certain object type.
 
 
-Appendix: MUX locks
+**Appendix: MUX locks**
 
 Below is a list nicked from the MUX help file on the locks available
 in standard MUX. Most of these are not relevant to core Evennia since
@@ -26,30 +26,32 @@ available like the MUX ones. So many of these are not available in
 basic Evennia, but could all be implemented easily if needed for the
 individual game.
 
+```
 MUX Name:      Affects:        Effect:
--------------------------------------------------------------------------------
+----------------------------------------------------------------------
 DefaultLock:   Exits:          controls who may traverse the exit to
                                its destination.
                                  Evennia: "traverse:<lockfunc()>"
-               Rooms:          controls whether the player sees the SUCC
-                               or FAIL message for the room following the
-                               room description when looking at the room.
+               Rooms:          controls whether the player sees the
+                               SUCC or FAIL message for the room
+                               following the room description when
+                               looking at the room.
                                  Evennia: Custom typeclass
                Players/Things: controls who may GET the object.
                                  Evennia: "get:<lockfunc()"
  EnterLock:    Players/Things: controls who may ENTER the object
                                  Evennia:
- GetFromLock:  All but Exits:  controls who may gets things from a given
-                               location.
+ GetFromLock:  All but Exits:  controls who may gets things from a
+                               given location.
                                  Evennia:
  GiveLock:     Players/Things: controls who may give the object.
                                  Evennia:
  LeaveLock:    Players/Things: controls who may LEAVE the object.
                                  Evennia:
- LinkLock:     All but Exits:  controls who may link to the location if the
-                               location is LINK_OK (for linking exits or
-                               setting drop-tos) or ABODE (for setting
-                               homes)
+ LinkLock:     All but Exits:  controls who may link to the location
+                               if the location is LINK_OK (for linking
+                               exits or setting drop-tos) or ABODE (for
+                               setting homes)
                                  Evennia:
  MailLock:     Players:        controls who may @mail the player.
                                Evennia:
@@ -57,10 +59,12 @@ DefaultLock:   Exits:          controls who may traverse the exit to
                                  Evennia:
  PageLock:     Players:        controls who may page the player.
                                  Evennia: "send:<lockfunc()>"
- ParentLock:   All:            controls who may make @parent links to the
+ ParentLock:   All:            controls who may make @parent links to
+                               the object.
+                                 Evennia: Typeclasses and
+                               "puppet:<lockstring()>"
+ ReceiveLock:  Players/Things: controls who may give things to the
                                object.
-                                 Evennia: Typeclasses and "puppet:<lockstring()>"
- ReceiveLock:  Players/Things: controls who may give things to the object.
                                  Evennia:
  SpeechLock:   All but Exits:  controls who may speak in that location
                                  Evennia:
@@ -69,20 +73,23 @@ DefaultLock:   Exits:          controls who may traverse the exit to
                                  Evennia:
  TportLock:    Rooms/Things:   controls who may teleport there
                                  Evennia:
- UseLock:      All but Exits:  controls who may USE the object, GIVE the
-                               object money and have the PAY attributes
-                               run, have their messages heard and possibly
-                               acted on by LISTEN and AxHEAR, and invoke
-                               $-commands stored on the object.
+ UseLock:      All but Exits:  controls who may USE the object, GIVE
+                               the object money and have the PAY
+                               attributes run, have their messages
+                               heard and possibly acted on by LISTEN
+                               and AxHEAR, and invoke $-commands
+                               stored on the object.
                                  Evennia: Commands and Cmdsets.
  DropLock:     All but rooms:  controls who may drop that object.
                                  Evennia:
- VisibleLock:  All:            Controls object visibility when the object
-                               is not dark and the looker passes the lock.
-                               In DARK locations, the object must also be
-                               set LIGHT and the viewer must pass the
-                               VisibleLock.
-                                 Evennia: Room typeclass with Dark/light script
+ VisibleLock:  All:            Controls object visibility when the
+                               object is not dark and the looker
+                               passes the lock. In DARK locations, the
+                               object must also be set LIGHT and the
+                               viewer must pass the VisibleLock.
+                                 Evennia: Room typeclass with
+                                          Dark/light script
+```
 
 -------------------
 
@@ -135,7 +142,7 @@ DefaultLock:   Exits:          controls who may traverse the exit to
 -------------------
 
 ### all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L112)]
 
 ```python
 all(*args, **kwargs)
@@ -146,7 +153,7 @@ all(*args, **kwargs)
 
 
 ### attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L282)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L289)]
 
 ```python
 attr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -175,7 +182,7 @@ attr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_eq
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L406)]
 
 ```python
 attr_eq(accessing_obj, accessed_obj, *args, **kwargs)
@@ -187,7 +194,7 @@ attr_eq(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_ge
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L417)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L424)]
 
 ```python
 attr_ge(accessing_obj, accessed_obj, *args, **kwargs)
@@ -201,7 +208,7 @@ attr_ge(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_gt
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L407)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L414)]
 
 ```python
 attr_gt(accessing_obj, accessed_obj, *args, **kwargs)
@@ -215,7 +222,7 @@ attr_gt(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_le
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L437)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L444)]
 
 ```python
 attr_le(accessing_obj, accessed_obj, *args, **kwargs)
@@ -229,7 +236,7 @@ attr_le(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_lt
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L427)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L434)]
 
 ```python
 attr_lt(accessing_obj, accessed_obj, *args, **kwargs)
@@ -243,7 +250,7 @@ attr_lt(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_ne
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L447)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L454)]
 
 ```python
 attr_ne(accessing_obj, accessed_obj, *args, **kwargs)
@@ -257,7 +264,7 @@ attr_ne(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L234)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L241)]
 
 ```python
 dbref(accessing_obj, accessed_obj, *args, **kwargs)
@@ -274,7 +281,7 @@ dbref(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### false
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L116)]
 
 ```python
 false(*args, **kwargs)
@@ -285,7 +292,7 @@ false(*args, **kwargs)
 
 
 ### has_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L555)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L562)]
 
 ```python
 has_player(accessing_obj, accessed_obj, *args, **kwargs)
@@ -300,7 +307,7 @@ has_player(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### holds
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L493)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L500)]
 
 ```python
 holds(accessing_obj, accessed_obj, *args, **kwargs)
@@ -321,7 +328,7 @@ holds(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### id
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L269)]
 
 ```python
 id(accessing_obj, accessed_obj, *args, **kwargs)
@@ -332,7 +339,7 @@ id(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### inside
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L483)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L490)]
 
 ```python
 inside(accessing_obj, accessed_obj, *args, **kwargs)
@@ -346,7 +353,7 @@ inside(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### locattr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L360)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L367)]
 
 ```python
 locattr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -366,7 +373,7 @@ locattr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### none
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L121)]
 
 ```python
 none(*args, **kwargs)
@@ -377,7 +384,7 @@ none(*args, **kwargs)
 
 
 ### objattr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L347)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L354)]
 
 ```python
 objattr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -394,7 +401,7 @@ objattr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### objlocattr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L379)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L386)]
 
 ```python
 objlocattr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -414,7 +421,7 @@ objlocattr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### objtag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L472)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L479)]
 
 ```python
 objtag(accessing_obj, accessed_obj, *args, **kwargs)
@@ -430,7 +437,7 @@ objtag(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pdbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L255)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L262)]
 
 ```python
 pdbref(accessing_obj, accessed_obj, *args, **kwargs)
@@ -441,7 +448,7 @@ pdbref(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### perm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L138)]
 
 ```python
 perm(accessing_obj, accessed_obj, *args, **kwargs)
@@ -468,7 +475,7 @@ perm(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### perm_above
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L205)]
 
 ```python
 perm_above(accessing_obj, accessed_obj, *args, **kwargs)
@@ -482,7 +489,7 @@ perm_above(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L267)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L274)]
 
 ```python
 pid(accessing_obj, accessed_obj, *args, **kwargs)
@@ -493,7 +500,7 @@ pid(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pperm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L209)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L216)]
 
 ```python
 pperm(accessing_obj, accessed_obj, *args, **kwargs)
@@ -512,7 +519,7 @@ pperm(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pperm_above
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L231)]
 
 ```python
 pperm_above(accessing_obj, accessed_obj, *args, **kwargs)
@@ -526,7 +533,7 @@ pperm_above(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### self
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L125)]
 
 ```python
 self(accessing_obj, accessed_obj, *args, **kwargs)
@@ -543,7 +550,7 @@ self(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### serversetting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L572)]
 
 ```python
 serversetting(accessing_obj, accessed_obj, *args, **kwargs)
@@ -561,7 +568,7 @@ serversetting(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### superuser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L545)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L552)]
 
 ```python
 superuser(*args, **kwargs)
@@ -576,7 +583,7 @@ superuser(*args, **kwargs)
 
 
 ### tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L456)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L463)]
 
 ```python
 tag(accessing_obj, accessed_obj, *args, **kwargs)
@@ -594,7 +601,7 @@ tag(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### true
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L100)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L107)]
 
 ```python
 true(*args, **kwargs)
