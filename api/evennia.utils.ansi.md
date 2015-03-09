@@ -93,7 +93,7 @@ group(lst, n)
 
 ```python
 parse_ansi(string, strip_ansi=False, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb64b3f0c>, \
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb642e28c>, \
     xterm256=False, mxp=False)
 ```
 
@@ -117,7 +117,7 @@ raw(string)
 
 ```python
 strip_raw_ansi(string, \
-    parser=<evennia.utils.ansi.ANSIParser object at 0xb64b3f0c>)
+    parser=<evennia.utils.ansi.ANSIParser object at 0xb642e28c>)
 ```
 
 
@@ -158,11 +158,11 @@ __init__(cls, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L68)]
 
 
- > A class that parses ansi markup
+ > A class that parses ANSI markup
  > to ANSI command sequences
 
  > We also allow to escape colour codes
- > by prepending with a \ for mux-style and xterm256,
+ > by prepending with a \ for MUX-style and xterm256,
  > an extra { for Merc-style codes
 
 
@@ -182,7 +182,7 @@ parse_ansi(self, string, strip_ansi=False, xterm256=False, mxp=False)
  > Parses a string, subbing color codes according to
  > the stored mapping.
 
- > strip_ansi flag instead removes all ansi markup.
+ > strip_ansi flag instead removes all ANSI markup.
 
 ### ANSIParser.strip_mxp
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L175)]
@@ -212,8 +212,8 @@ sub_ansi(self, ansimatch)
 ```
 
 
- > Replacer used by re.sub to replace ansi
- > markers with correct ansi sequences
+ > Replacer used by `re.sub` to replace ANSI
+ > markers with correct ANSI sequences
 
 ### ANSIParser.sub_xterm256
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L85)]
@@ -223,11 +223,11 @@ sub_xterm256(self, rgbmatch)
 ```
 
 
- > This is a replacer method called by re.sub with the matched
+ > This is a replacer method called by `re.sub` with the matched
  > tag. It must return the correct ansi sequence.
 
- > It checks self.do_xterm256 to determine if conversion
- > to standard ansi should be done or not.
+ > It checks `self.do_xterm256` to determine if conversion
+ > to standard ANSI should be done or not.
 
 
 

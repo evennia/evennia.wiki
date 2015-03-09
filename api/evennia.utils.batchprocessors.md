@@ -3,7 +3,7 @@
 
 -------------------
 
-This file contains the core methods for the Batch-command- and
+This module contains the core methods for the Batch-command- and
 Batch-code-processors respectively. In short, these are two different
 ways to build a game world using a normal text-editor without having
 to do so 'on the fly' in-game. They also serve as an automatic backup
@@ -30,7 +30,7 @@ the batch-code processor. There is no in-game character that moves and
 that can be affected by what is being built - the database is
 populated on the fly. The drawback is safety and entry threshold - the
 code is executed as would any server code, without mud-specific
-permission checks and you have full access to modifying objects
+permission-checks, and you have full access to modifying objects
 etc. You also need to know Python and Evennia's API. Hence it's
 recommended that the batch-code processor is limited only to
 superusers or highly trusted staff.
@@ -41,11 +41,11 @@ superusers or highly trusted staff.
 Batch-command processor file syntax
 
 The batch-command processor accepts 'batchcommand files' e.g
-'batch.ev', containing a sequence of valid evennia commands in a
+`batch.ev`, containing a sequence of valid Evennia commands in a
 simple format. The engine runs each command in sequence, as if they
 had been run at the game prompt.
 
-Each evennia command must be delimited by a line comment to mark its
+Each Evennia command must be delimited by a line comment to mark its
 end.
 
 #INSERT path.batchcmdfile - this as the first entry on a line will
@@ -60,6 +60,7 @@ editor or prompt.
 Example of batch.ev file:
 ----------------------------
 
+```
 # batch file
 # all lines starting with # are comments; they also indicate
 # that a command definition is over.
@@ -93,9 +94,11 @@ It seems the bottom of the box is a bit loose.
 
 # Done, the box is in the warehouse! (this last comment is not necessary to
 # close the @drop command since it's the end of the file)
+```
+
 -------------------------
 
-An example batch file is contrib/examples/batch_example.ev.
+An example batch file is `contrib/examples/batch_example.ev`.
 
 
 ==========================================================================
@@ -103,13 +106,13 @@ An example batch file is contrib/examples/batch_example.ev.
 
 Batch-code processor file syntax
 
-The Batch-code processor accepts full python modules (e.g. "batch.py")
+The Batch-code processor accepts full python modules (e.g. `batch.py`)
 that looks identical to normal Python files with a few exceptions that
 allows them to the executed in blocks. This way of working assures a
 sequential execution of the file and allows for features like stepping
 from block to block (without executing those coming before), as well
 as automatic deletion of created objects etc. You can however also run
-a batch-code python file directly using Python (and can also be de).
+a batch-code Python file directly using Python.
 
 Code blocks are separated by python comments starting with special
 code words.
@@ -145,6 +148,7 @@ caller - the object executing the script
 Example batch.py file
 -----------------------------------
 
+```
 #HEADER
 
 import traceback
@@ -167,6 +171,7 @@ caller.msg("The object was created!")
 #CODE
 
 script = create.create_script()
+```
 
 -------------------
 
@@ -200,7 +205,7 @@ script = create.create_script()
 -------------------
 
 ### read_batchfile
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L190)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L194)]
 
 ```python
 read_batchfile(pythonpath, file_ending=".py")
@@ -209,7 +214,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
  > This reads the contents of a batch-file.
  > Filename is considered to be a python path to a batch file
- > relative the directory specified in settings.py.
+ > relative the directory specified in `settings.py`.
 
  > file_ending specify which batchfile ending should be
  > assumed (.ev or .py). The ending should not be included
@@ -217,7 +222,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
 
 ### tb_filename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L287)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L291)]
 
 ```python
 tb_filename(tb)
@@ -228,7 +233,7 @@ tb_filename(tb)
 
 
 ### tb_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L296)]
 
 ```python
 tb_iter(tb)
@@ -242,7 +247,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCodeProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L302)]
 
 
  > This implements a batch-code processor
@@ -254,7 +259,7 @@ tb_iter(tb)
 
 
 ### BatchCodeProcessor.code_exec
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L375)]
 
 ```python
 code_exec(self, code, extra_environ=None, debug=False)
@@ -266,7 +271,7 @@ code_exec(self, code, extra_environ=None, debug=False)
  > extra_environ - dict with environment variables
 
 ### BatchCodeProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L304)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L308)]
 
 ```python
 parse_file(self, pythonpath, debug=False)
@@ -281,15 +286,15 @@ parse_file(self, pythonpath, debug=False)
  > 3) #CODE headers may be of the following form:
   #CODE (info) objname, objname2, ...
  > 4) Lines starting with #INSERT are on form #INSERT filename.
- > 3) All lines outside blocks are stripped.
- > 4) All excess whitespace beginning/ending a block is stripped.
+ > 5) All lines outside blocks are stripped.
+ > 6) All excess whitespace beginning/ending a block is stripped.
 
 
 
 -------------------
 
 ## BatchCommandProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L241)]
 
 
  > This class implements a batch-command processor.
@@ -301,7 +306,7 @@ parse_file(self, pythonpath, debug=False)
 
 
 ### BatchCommandProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L242)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L246)]
 
 ```python
 parse_file(self, pythonpath)
