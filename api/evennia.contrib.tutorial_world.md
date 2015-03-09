@@ -3,11 +3,15 @@
 
 -------------------
 
-*No documentation found for this package.*
+This package holds the demo game of Evennia.
 
 -----------------
 
 **Modules**
 
 - [evennia.contrib.tutorial_world](evennia.contrib.tutorial_world)
+  - [evennia.contrib.tutorial_world.rooms](evennia.contrib.tutorial_world.rooms)
+  - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
+  - [evennia.contrib.tutorial_world.mob](evennia.contrib.tutorial_world.mob)
+    - [evennia.contrib.tutorial_world.objects](evennia.contrib.tutorial_world.objects)
 
