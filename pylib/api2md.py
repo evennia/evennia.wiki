@@ -525,11 +525,11 @@ def package2md(package, dirname, depth=1):
     pname = package.__name__
     path = getsourcepath(package)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = doc2md(package)
+    doc = getdoc(package)
     tree = modtree(package)
     string = _PACKAGE.format(path=path,
                              up=parentlink(pname),
-                             doc=doc,
+                             doc=doc if doc else "*No documentation found for this package.*",
                              tree=tree)
     # write package index page
     tomdfile(string, mdfilename(pname), dirname)

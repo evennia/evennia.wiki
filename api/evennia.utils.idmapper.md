@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > The idmapper holds the main database caching mechanism.
+The idmapper holds the main database caching mechanism.
 
 -----------------
 
