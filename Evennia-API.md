@@ -10,6 +10,10 @@ virtual environment you can install ipython simply by
 
     pip install ipython
 
+Windows users should also install pyreadline:
+
+    pip install pyreadline
+
 With ipython installed, go to your game directory and run
 
     evennia shell
