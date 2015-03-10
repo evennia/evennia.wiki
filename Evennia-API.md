@@ -10,7 +10,7 @@ virtual environment you can install ipython simply by
 
     pip install ipython
 
-Windows users should also install pyreadline:
+Windows users should also install [PyReadline](http://ipython.org/pyreadline.html):
 
     pip install pyreadline
 
