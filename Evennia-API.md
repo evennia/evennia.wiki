@@ -6,7 +6,7 @@ the Evennia "flat" API.
 
 A good way to explore the API is to use [IPython](http://ipython.org/), a
 more flexible version of the default Python shell. Inside your 
-virtual environment you can install ipython simply by
+virtual environment you can install IPython simply by
 
     pip install ipython
 
@@ -14,11 +14,11 @@ Windows users should also install [PyReadline](http://ipython.org/pyreadline.htm
 
     pip install pyreadline
 
-With ipython installed, go to your game directory and run
+With IPython installed, go to your game directory and run
 
     evennia shell
 
-This should give you the ipython shell automatically. Inside Ipython
+This should give you the IPython shell automatically. Inside IPython 
 you then do
 
     import evennia
