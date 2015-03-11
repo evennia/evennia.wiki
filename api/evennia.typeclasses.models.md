@@ -99,7 +99,7 @@ post_save(sender, instance, created, **kwargs)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L134)]
 
 
  > Abstract Django model.
@@ -173,16 +173,40 @@ post_save(sender, instance, created, **kwargs)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  1. Attempt to load typeclass stored in db_typeclass_path
+  1. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  1. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  1. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
 
 
 
@@ -201,7 +225,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L452)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -216,7 +240,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   object-typeclass method access, which use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L410)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L463)]
 
 ```python
 check_permstring(self, permstring)
@@ -227,7 +251,7 @@ check_permstring(self, permstring)
  > involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L444)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L497)]
 
 ```python
 delete(self)
@@ -237,7 +261,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L464)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L517)]
 
 ```python
 flush_from_cache(self)
@@ -249,7 +273,7 @@ flush_from_cache(self)
 since it will be recreated as a new Typeclass instance.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L301)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L354)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -269,7 +293,7 @@ is_typeclass(self, typeclass, exact=True)
   parents.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L325)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L378)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \

@@ -8,7 +8,7 @@ Email-based login system
 Evennia contrib - Griatch 2012
 
 
-This is a variant of the login system that requires a email-adress
+This is a variant of the login system that requires an email-address
 instead of a username to login.
 
 This used to be the default Evennia login before replacing it with a
@@ -18,16 +18,18 @@ on it. The email is not strictly needed internally, nor is any
 confirmation email sent out anyway).
 
 
-Install is simple:
+Installation is simple:
 
 To your settings file, add/edit the line:
 
+```python
 CMDSET_UNLOGGEDIN = "contrib.email-login.UnloggedinCmdSet"
+```
 
 That's it. Reload the server and try to log in to see it.
 
 The initial login "graphic" will still not mention email addresses
-after this change. The login splash screen is taken from strings in
+after this change. The login splashscreen is taken from strings in
 the module given by settings.CONNECTION_SCREEN_MODULE.
 
 -------------------
@@ -75,7 +77,7 @@ the module given by settings.CONNECTION_SCREEN_MODULE.
 -------------------
 
 ## CmdUnconnectedConnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L58)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L60)]
 
 
  > Connect to the game.
@@ -104,7 +106,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedConnect.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L71)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L73)]
 
 ```python
 func(self)
@@ -112,8 +114,8 @@ func(self)
 
 
  > Uses the Django admin api. Note that unlogged-in commands
- > have a unique position in that their func() receives
- > a session object instead of a source_object like all
+ > have a unique position in that their `func()` receives
+ > a session object instead of a `source_object` like all
  > other types of logged-in commands (this is because
  > there is no object yet before the player has logged in)
 
@@ -122,7 +124,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L118)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L120)]
 
 
  > Create a new account.
@@ -151,7 +153,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L158)]
 
 ```python
 func(self)
@@ -161,7 +163,7 @@ func(self)
  > Do checks and create account
 
 ### CmdUnconnectedCreate.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L134)]
 
 ```python
 parse(self)
@@ -170,14 +172,14 @@ parse(self)
 
  > The parser must handle the multiple-word player
  > name enclosed in quotes:
- > connect "Long name with many words" my@myserv.com mypassw
+  connect "Long name with many words" my@myserv.com mypassw
 
 
 
 -------------------
 
 ## CmdUnconnectedHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L295)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L297)]
 
 
  > This is an unconnected version of the help command,
@@ -202,7 +204,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L304)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L306)]
 
 ```python
 func(self)
@@ -216,10 +218,10 @@ func(self)
 -------------------
 
 ## CmdUnconnectedLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L281)]
 
 
- > This is an unconnected version of the look command for simplicity.
+ > This is an unconnected version of the `look` command for simplicity.
 
  > This is called by the server and kicks everything in gear.
  > All it does is display the connect screen.
@@ -243,7 +245,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L290)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L292)]
 
 ```python
 func(self)
@@ -257,10 +259,10 @@ func(self)
 -------------------
 
 ## CmdUnconnectedQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L264)]
 
 
- > We maintain a different version of the quit command
+ > We maintain a different version of the `quit` command
  > here for unconnected players for the sake of simplicity. The logged in
  > version is a bit more complicated.
 
@@ -283,7 +285,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L272)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L274)]
 
 ```python
 func(self)
@@ -297,7 +299,7 @@ func(self)
 -------------------
 
 ## UnloggedinCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L339)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L341)]
 
 
  > Sets up the unlogged cmdset.
@@ -323,7 +325,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### UnloggedinCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L346)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/email_login.py#L348)]
 
 ```python
 at_cmdset_creation(self)

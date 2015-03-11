@@ -58,7 +58,7 @@ instead for most things).
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L699)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L702)]
 
 
  > This class is used for guest logins. Unlike Players, Guests and their
@@ -157,16 +157,40 @@ instead for most things).
 
 
 ### DefaultGuest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  1. Attempt to load typeclass stored in db_typeclass_path
+  1. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  1. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  1. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
 
 
 
@@ -179,7 +203,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultGuest.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L487)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L490)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -195,7 +219,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   **kwargs - passed to the at_access hook along with the result.
 
 ### DefaultGuest.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L581)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L584)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -209,7 +233,7 @@ at_access(self, result, accessing_obj, access_type, **kwargs)
  > based on the access result.
 
 ### DefaultGuest.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L591)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L594)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -224,7 +248,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultGuest.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L712)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L715)]
 
 ```python
 at_disconnect(self)
@@ -235,7 +259,7 @@ at_disconnect(self)
  > Guest disconnects, we remove its character.
 
 ### DefaultGuest.at_first_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L602)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L605)]
 
 ```python
 at_first_login(self)
@@ -245,7 +269,7 @@ at_first_login(self)
  > Called the very first time this player logs into the game.
 
 ### DefaultGuest.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L559)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L562)]
 
 ```python
 at_first_save(self)
@@ -257,7 +281,7 @@ at_first_save(self)
  > don't override this method but the hooks called by it.
 
 ### DefaultGuest.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L540)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L543)]
 
 ```python
 at_init(self)
@@ -273,7 +297,7 @@ at_init(self)
  > reload.
 
 ### DefaultGuest.at_message_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L667)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L670)]
 
 ```python
 at_message_receive(self, message, from_obj=None)
@@ -285,7 +309,7 @@ at_message_receive(self, message, from_obj=None)
  > will be sent automatically.
 
 ### DefaultGuest.at_message_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L675)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L678)]
 
 ```python
 at_message_send(self, message, to_object)
@@ -297,7 +321,7 @@ at_message_send(self, message, to_object)
  > itself as a sender in the msg() call.
 
 ### DefaultGuest.at_player_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L528)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L531)]
 
 ```python
 at_player_creation(self)
@@ -311,7 +335,7 @@ at_player_creation(self)
  > like configuration values etc.
 
 ### DefaultGuest.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L731)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L734)]
 
 ```python
 at_post_disconnect(self)
@@ -322,7 +346,7 @@ at_post_disconnect(self)
  > until after the Guest disconnects to delete it, though.
 
 ### DefaultGuest.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L704)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L707)]
 
 ```python
 at_post_login(self, sessid=None)
@@ -333,7 +357,7 @@ at_post_login(self, sessid=None)
  > MULTISESSION_MODE we're in. They don't get a choice.
 
 ### DefaultGuest.at_pre_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L608)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L611)]
 
 ```python
 at_pre_login(self)
@@ -344,7 +368,7 @@ at_pre_login(self)
  > login-state is set.
 
 ### DefaultGuest.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L683)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L686)]
 
 ```python
 at_server_reload(self)
@@ -356,7 +380,7 @@ at_server_reload(self)
  > properties across a restart, this is the place to do it.
 
 ### DefaultGuest.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L722)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L725)]
 
 ```python
 at_server_shutdown(self)
@@ -366,7 +390,7 @@ at_server_shutdown(self)
  > We repeat at_disconnect() here just to be on the safe side.
 
 ### DefaultGuest.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L514)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L517)]
 
 ```python
 basetype_setup(self)
@@ -378,7 +402,7 @@ basetype_setup(self)
  > changing this method.
 
 ### DefaultGuest.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L501)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L504)]
 
 ```python
 check_permstring(self, permstring)
@@ -393,7 +417,7 @@ check_permstring(self, permstring)
  > Note that this method does -not- call the at_access hook.
 
 ### DefaultGuest.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L312)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L315)]
 
 ```python
 delete(self, *args, **kwargs)
@@ -403,7 +427,7 @@ delete(self, *args, **kwargs)
  > Deletes the player permanently.
 
 ### DefaultGuest.disconnect_session_from_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L151)]
 
 ```python
 disconnect_session_from_player(self, sessid)
@@ -414,7 +438,7 @@ disconnect_session_from_player(self, sessid)
  > (connection happens automatically in the sessionhandler)
 
 ### DefaultGuest.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L376)]
 
 ```python
 execute_cmd(self, raw_string, sessid=None, **kwargs)
@@ -434,7 +458,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
   change operating paramaters for commands at run-time.
 
 ### DefaultGuest.get_all_puppets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L286)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L289)]
 
 ```python
 get_all_puppets(self, return_dbobj=False)
@@ -444,7 +468,7 @@ get_all_puppets(self, return_dbobj=False)
  > Get all currently puppeted objects as a list
 
 ### DefaultGuest.get_all_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L143)]
 
 ```python
 get_all_sessions(self)
@@ -454,7 +478,7 @@ get_all_sessions(self)
  > Return all sessions connected to this player
 
 ### DefaultGuest.get_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L273)]
 
 ```python
 get_puppet(self, sessid, return_dbobj=False)
@@ -468,7 +492,7 @@ get_puppet(self, sessid, return_dbobj=False)
  > sessid - return character connected to this sessid,
 
 ### DefaultGuest.get_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L133)]
 
 ```python
 get_session(self, sessid)
@@ -479,7 +503,7 @@ get_session(self, sessid)
  > note that the sessionhandler also accepts sessid as an iterable.
 
 ### DefaultGuest.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L434)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L437)]
 
 ```python
 is_typeclass(self, typeclass, exact=False)
@@ -500,7 +524,7 @@ is_typeclass(self, typeclass, exact=False)
 #### Returns: Boolean
 
 ### DefaultGuest.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L336)]
 
 ```python
 msg(self, text=None, from_obj=None, sessid=None, **kwargs)
@@ -521,7 +545,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 All other keywords are passed on to the protocol.
 
 ### DefaultGuest.puppet_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L166)]
 
 ```python
 puppet_object(self, sessid, obj)
@@ -541,7 +565,7 @@ RuntimeError with message if puppeting is not possible
  > returns True if successful, False otherwise
 
 ### DefaultGuest.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L402)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L405)]
 
 ```python
 search(self, searchdata, return_puppet=False, nofound_string=None, \
@@ -563,7 +587,7 @@ search(self, searchdata, return_puppet=False, nofound_string=None, \
   API more consistent with objects.models.TypedObject.search.
 
 ### DefaultGuest.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L454)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
@@ -602,7 +626,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
   boolean True/False depending on if the swap worked or not.
 
 ### DefaultGuest.unpuppet_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L265)]
 
 ```python
 unpuppet_all(self)
@@ -613,7 +637,7 @@ unpuppet_all(self)
  > before a reset/shutdown.
 
 ### DefaultGuest.unpuppet_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L231)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L234)]
 
 ```python
 unpuppet_object(self, sessid)
@@ -798,16 +822,40 @@ at_server_shutdown()
 
 
 ### DefaultPlayer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  1. Attempt to load typeclass stored in db_typeclass_path
+  1. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  1. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  1. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
 
 
 
@@ -820,7 +868,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### DefaultPlayer.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L487)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L490)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -836,7 +884,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   **kwargs - passed to the at_access hook along with the result.
 
 ### DefaultPlayer.at_access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L581)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L584)]
 
 ```python
 at_access(self, result, accessing_obj, access_type, **kwargs)
@@ -850,7 +898,7 @@ at_access(self, result, accessing_obj, access_type, **kwargs)
  > based on the access result.
 
 ### DefaultPlayer.at_cmdset_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L591)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L594)]
 
 ```python
 at_cmdset_get(self, **kwargs)
@@ -865,7 +913,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultPlayer.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L650)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L653)]
 
 ```python
 at_disconnect(self, reason=None)
@@ -875,7 +923,7 @@ at_disconnect(self, reason=None)
  > Called just before user is disconnected.
 
 ### DefaultPlayer.at_first_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L602)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L605)]
 
 ```python
 at_first_login(self)
@@ -885,7 +933,7 @@ at_first_login(self)
  > Called the very first time this player logs into the game.
 
 ### DefaultPlayer.at_first_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L559)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L562)]
 
 ```python
 at_first_save(self)
@@ -897,7 +945,7 @@ at_first_save(self)
  > don't override this method but the hooks called by it.
 
 ### DefaultPlayer.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L540)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L543)]
 
 ```python
 at_init(self)
@@ -913,7 +961,7 @@ at_init(self)
  > reload.
 
 ### DefaultPlayer.at_message_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L667)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L670)]
 
 ```python
 at_message_receive(self, message, from_obj=None)
@@ -925,7 +973,7 @@ at_message_receive(self, message, from_obj=None)
  > will be sent automatically.
 
 ### DefaultPlayer.at_message_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L675)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L678)]
 
 ```python
 at_message_send(self, message, to_object)
@@ -937,7 +985,7 @@ at_message_send(self, message, to_object)
  > itself as a sender in the msg() call.
 
 ### DefaultPlayer.at_player_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L528)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L531)]
 
 ```python
 at_player_creation(self)
@@ -951,7 +999,7 @@ at_player_creation(self)
  > like configuration values etc.
 
 ### DefaultPlayer.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L657)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L660)]
 
 ```python
 at_post_disconnect(self)
@@ -965,7 +1013,7 @@ at_post_disconnect(self)
  > for example).
 
 ### DefaultPlayer.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L631)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L634)]
 
 ```python
 at_post_login(self, sessid=None)
@@ -977,7 +1025,7 @@ at_post_login(self, sessid=None)
  > at_post_login hook.
 
 ### DefaultPlayer.at_pre_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L608)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L611)]
 
 ```python
 at_pre_login(self)
@@ -988,7 +1036,7 @@ at_pre_login(self)
  > login-state is set.
 
 ### DefaultPlayer.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L683)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L686)]
 
 ```python
 at_server_reload(self)
@@ -1000,7 +1048,7 @@ at_server_reload(self)
  > properties across a restart, this is the place to do it.
 
 ### DefaultPlayer.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L691)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L694)]
 
 ```python
 at_server_shutdown(self)
@@ -1011,7 +1059,7 @@ at_server_shutdown(self)
  > (i.e. not for a restart).
 
 ### DefaultPlayer.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L514)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L517)]
 
 ```python
 basetype_setup(self)
@@ -1023,7 +1071,7 @@ basetype_setup(self)
  > changing this method.
 
 ### DefaultPlayer.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L501)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L504)]
 
 ```python
 check_permstring(self, permstring)
@@ -1038,7 +1086,7 @@ check_permstring(self, permstring)
  > Note that this method does -not- call the at_access hook.
 
 ### DefaultPlayer.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L312)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L315)]
 
 ```python
 delete(self, *args, **kwargs)
@@ -1048,7 +1096,7 @@ delete(self, *args, **kwargs)
  > Deletes the player permanently.
 
 ### DefaultPlayer.disconnect_session_from_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L151)]
 
 ```python
 disconnect_session_from_player(self, sessid)
@@ -1059,7 +1107,7 @@ disconnect_session_from_player(self, sessid)
  > (connection happens automatically in the sessionhandler)
 
 ### DefaultPlayer.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L373)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L376)]
 
 ```python
 execute_cmd(self, raw_string, sessid=None, **kwargs)
@@ -1079,7 +1127,7 @@ execute_cmd(self, raw_string, sessid=None, **kwargs)
   change operating paramaters for commands at run-time.
 
 ### DefaultPlayer.get_all_puppets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L286)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L289)]
 
 ```python
 get_all_puppets(self, return_dbobj=False)
@@ -1089,7 +1137,7 @@ get_all_puppets(self, return_dbobj=False)
  > Get all currently puppeted objects as a list
 
 ### DefaultPlayer.get_all_sessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L143)]
 
 ```python
 get_all_sessions(self)
@@ -1099,7 +1147,7 @@ get_all_sessions(self)
  > Return all sessions connected to this player
 
 ### DefaultPlayer.get_puppet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L273)]
 
 ```python
 get_puppet(self, sessid, return_dbobj=False)
@@ -1113,7 +1161,7 @@ get_puppet(self, sessid, return_dbobj=False)
  > sessid - return character connected to this sessid,
 
 ### DefaultPlayer.get_session
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L133)]
 
 ```python
 get_session(self, sessid)
@@ -1124,7 +1172,7 @@ get_session(self, sessid)
  > note that the sessionhandler also accepts sessid as an iterable.
 
 ### DefaultPlayer.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L434)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L437)]
 
 ```python
 is_typeclass(self, typeclass, exact=False)
@@ -1145,7 +1193,7 @@ is_typeclass(self, typeclass, exact=False)
 #### Returns: Boolean
 
 ### DefaultPlayer.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L333)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L336)]
 
 ```python
 msg(self, text=None, from_obj=None, sessid=None, **kwargs)
@@ -1166,7 +1214,7 @@ msg(self, text=None, from_obj=None, sessid=None, **kwargs)
 All other keywords are passed on to the protocol.
 
 ### DefaultPlayer.puppet_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L163)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L166)]
 
 ```python
 puppet_object(self, sessid, obj)
@@ -1186,7 +1234,7 @@ RuntimeError with message if puppeting is not possible
  > returns True if successful, False otherwise
 
 ### DefaultPlayer.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L402)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L405)]
 
 ```python
 search(self, searchdata, return_puppet=False, nofound_string=None, \
@@ -1208,7 +1256,7 @@ search(self, searchdata, return_puppet=False, nofound_string=None, \
   API more consistent with objects.models.TypedObject.search.
 
 ### DefaultPlayer.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L454)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
@@ -1247,7 +1295,7 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
   boolean True/False depending on if the swap worked or not.
 
 ### DefaultPlayer.unpuppet_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L265)]
 
 ```python
 unpuppet_all(self)
@@ -1258,7 +1306,7 @@ unpuppet_all(self)
  > before a reset/shutdown.
 
 ### DefaultPlayer.unpuppet_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L231)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L234)]
 
 ```python
 unpuppet_object(self, sessid)

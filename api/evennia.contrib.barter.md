@@ -903,16 +903,40 @@ unjoin(self, partB)
 
 
 ### TradeTimeout.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L173)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  1. Attempt to load typeclass stored in db_typeclass_path
+  1. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  1. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  1. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
 
 
 

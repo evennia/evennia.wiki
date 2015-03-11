@@ -12,17 +12,17 @@ in-game. The editor mimics the command mechanisms of the VI editor as
 far as possible.
 
 Features of the editor:
- undo/redo
- edit/replace on any line of the buffer
- search&replace text anywhere in buffer
- formatting of buffer, or selection, to certain width + indentations
- allow to echo the input or not depending on your client.
+    undo/redo.
+    edit/replace on any line of the buffer.
+    search&replace text anywhere in buffer.
+    formatting of buffer, or selection, to certain width + indentations.
+    allow to echo the input or not, depending on your client.
 
 
 Whereas the editor is intended to be called from other commands that
 requires more elaborate text editing of data, there is also a
 stand-alone editor command for editing Attributes at the end of this
-module. To use it just import and add it to your default cmdset.
+module. To use it just import and add it to your default `cmdset`.
 
 -------------------
 
@@ -59,10 +59,10 @@ module. To use it just import and add it to your default cmdset.
 -------------------
 
 ## CmdEditor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L627)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L631)]
 
 
- > start editor
+ > Start editor
 
  > Usage:
   @editor <obj>/<attr>
@@ -90,7 +90,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEditor.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L645)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L649)]
 
 ```python
 func(self)
@@ -151,17 +151,17 @@ parse(self)
  - ****: cmd [li] [w] [txt]
 
  > Where all arguments are optional.
-  li  - line number (int), starting from 1. This could also
-  be a range given as <l>:<l>
-  w   - word(s) (string), could be encased in quotes.
-  txt - extra text (string), could be encased in quotes
+li  - line number (int), starting from 1. This could also
+  be a range given as <l>:<l>.
+w   - word(s) (string), could be encased in quotes.
+txt - extra text (string), could be encased in quotes.
 
 
 
 -------------------
 
 ## CmdEditorGroup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L168)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L170)]
 
 
  > Commands for the editor
@@ -185,7 +185,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEditorGroup.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L178)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L180)]
 
 ```python
 func(self)
@@ -210,10 +210,10 @@ parse(self)
  - ****: cmd [li] [w] [txt]
 
  > Where all arguments are optional.
-  li  - line number (int), starting from 1. This could also
-  be a range given as <l>:<l>
-  w   - word(s) (string), could be encased in quotes.
-  txt - extra text (string), could be encased in quotes
+li  - line number (int), starting from 1. This could also
+  be a range given as <l>:<l>.
+w   - word(s) (string), could be encased in quotes.
+txt - extra text (string), could be encased in quotes.
 
 
 
@@ -267,17 +267,17 @@ parse(self)
  - ****: cmd [li] [w] [txt]
 
  > Where all arguments are optional.
-  li  - line number (int), starting from 1. This could also
-  be a range given as <l>:<l>
-  w   - word(s) (string), could be encased in quotes.
-  txt - extra text (string), could be encased in quotes
+li  - line number (int), starting from 1. This could also
+  be a range given as <l>:<l>.
+w   - word(s) (string), could be encased in quotes.
+txt - extra text (string), could be encased in quotes.
 
 
 
 -------------------
 
 ## EditorCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L390)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L392)]
 
 
  > CmdSet for the editor commands
@@ -307,7 +307,7 @@ __init__(self, cmdsetobj=None, key=None)
 -------------------
 
 ## LineEditor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L396)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L398)]
 
 
  > This defines a line editor object. It creates all relevant commands
@@ -317,7 +317,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### LineEditor.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L403)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L405)]
 
 ```python
 __init__(self, caller, loadfunc=None, loadfunc_args=None, savefunc=None, \
@@ -325,30 +325,30 @@ __init__(self, caller, loadfunc=None, loadfunc_args=None, savefunc=None, \
 ```
 
 
- > caller - who is using the editor
+ > caller - who is using the editor.
 
- > loadfunc - this will be called as func(*loadfunc_args) when the
+ > loadfunc - this will be called as `func(*loadfunc_args)` when the
   editor is first started, e.g. for pre-loading text into it.
- > loadfunc_args - optional tuple of arguments to supply to loadfunc.
- > savefunc - this will be called as func(*savefunc_args) when the
+ > loadfunc_args - optional tuple of arguments to supply to `loadfunc`.
+ > savefunc - this will be called as `func(*savefunc_args)` when the
   save-command is given and is used to actually determine
-  where/how result is saved. It should return True if save
+  where/how result is saved. It should return `True` if save
   was successful and also handle any feedback to the user.
- > savefunc_args - optional tuple of arguments to supply to savefunc.
- > quitfunc - this will optionally e called as func(*quitfunc_args) when
-  the editor is exited. If defined, it should handle all
-  wanted feedback to the user.
- > quitfunc_args - optional tuple of arguments to supply to quitfunc.
+ > savefunc_args - optional tuple of arguments to supply to `savefunc`.
+ > quitfunc - this will optionally be called as `func(*quitfunc_args)`
+  when the editor is exited. If defined, it should handle
+  all wanted feedback to the user.
+ > quitfunc_args - optional tuple of arguments to supply to `quitfunc`.
 
  > key = an optional key for naming this session (such as which attribute
-  is being edited)
+  is being edited).
 
 
 
 
 
 ### LineEditor.display_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L548)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L552)]
 
 ```python
 display_buffer(self, buf=None, offset=0, linenums=True)
@@ -357,11 +357,11 @@ display_buffer(self, buf=None, offset=0, linenums=True)
 
  > This displays the line editor buffer, or selected parts of it.
 
- > If buf is set and is not the full buffer, offset should define
+ > If `buf` is set and is not the full buffer, `offset` should define
  > the starting line number, to get the linenum display right.
 
 ### LineEditor.display_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L575)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L579)]
 
 ```python
 display_help(self)
@@ -371,7 +371,7 @@ display_help(self)
  > Shows the help entry for the editor.
 
 ### LineEditor.quit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L496)]
 
 ```python
 quit(self)
@@ -381,18 +381,18 @@ quit(self)
  > Cleanly exit the editor.
 
 ### LineEditor.save_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L509)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L513)]
 
 ```python
 save_buffer(self)
 ```
 
 
-  Saves the content of the buffer. The 'quitting' argument is a bool
+ > Saves the content of the buffer. The 'quitting' argument is a bool
  > indicating whether or not the editor intends to exit after saving.
 
 ### LineEditor.update_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L481)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L483)]
 
 ```python
 update_buffer(self, buf)
@@ -403,7 +403,7 @@ update_buffer(self, buf)
  > It will handle unsaved flag and undo updating.
 
 ### LineEditor.update_undo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L527)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/lineeditor.py#L531)]
 
 ```python
 update_undo(self, step=None)
