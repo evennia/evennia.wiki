@@ -12,7 +12,7 @@ page deals with commands for Linux operating systems, and the steps
 below may vary for other systems, however where possible links will be
 provided for alternative instructions.
 
-For more help on using Git, please refer to the [Official Github documentation](https://help.github.com/articles/set-up-git#platform-all).
+For more help on using Git, please refer to the [Official GitHub documentation](https://help.github.com/articles/set-up-git#platform-all).
 
 ## Setting up Git
 
@@ -186,7 +186,7 @@ commit fixes and help with upstream development.
 ### Step 1: Fork the evennia/master repository
 
 > Before proceeding with the following step, make sure you have
-registered and created an account on [Github.com](https://github.com/).  This is necessary in order to
+registered and created an account on [GitHub.com](https://github.com/).  This is necessary in order to
 create a fork of Evennia's master repository, and to push your commits
 to your fork either for yourself or for contributing to Evennia.
 
@@ -298,7 +298,7 @@ with merge collisions.
 
 Up to this point your `myfix` branches only exist on
 your local computer. No one else can see them. If you want a copy of
-those branches to also appear in your online fork on github, make sure
+those branches to also appear in your online fork on GitHub, make sure
 to have checked out your "mygame" branch and then run the following:
 
 ```
@@ -311,7 +311,7 @@ makes sure to set this to the default push location. Henceforth you
 can just use `git push` from your mygame branch to push your changes
 online. This is a great way to keep your source backed-up and
 accessible. Remember though that unless you have paid for a "private"
-repository at Github everyone will be able to browse and download your
+repository at GitHub everyone will be able to browse and download your
 code (same way as you can with Evennia itself). 
 
 *Note: If you hadn't setup a public key on GitHub or aren't asked for
@@ -367,11 +367,11 @@ git commit --all -m "Fixed strange bug in look command. Resolves #123."
 
 Make sure to always make clear and descriptive commit messages so it's
 easy to see what you intended. To refer to issue number 123, write
-`#123`, it will turn to a link on github. If you include the text
+`#123`, it will turn to a link on GitHub. If you include the text
 "Resolves #123", that issue will be auto-closed on GitHub if your
 commit gets merged into main Evennia. Also please put commands
 starting with `@` within backticks \`, for example \`@examine\`. The
-reason for this is because github uses `@username` to refer to github
+reason for this is because GitHub uses `@username` to refer to GitHub
 users, so if you forget the ticks, any user happening to be named
 `examine` will get a notification. 
 
@@ -386,7 +386,7 @@ git push -u origin fixing_strange_bug
 ```
 
 The `-u` flag is only needed the first time - this tells GIT to create
-a remove branch. If you already created the remote branch earlier,
+a remote branch. If you already created the remote branch earlier,
 just stand in your `fixing_strange_bug` branch and do `git push`.
 
 You next need to tell the Evennia developers that they should merge
