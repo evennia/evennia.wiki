@@ -147,9 +147,9 @@ webclient or an third-party telnet client with
 [MXP](http://www.zuggsoft.com/zmud/mxp.htm) support (*Note: Evennia
 only supports clickable links, no other MXP features*).
 
- - `{lc` to start the link, by defining the command to execute - `{lt`
-     to continue with the text to show to the user (the link text) -
-     `{le` to end the link text and the link definition
+ - `{lc` to start the link, by defining the command to execute.
+ - `{lt` to continue with the text to show to the user (the link text).
+ - `{le` to end the link text and the link definition.
 
 All elements must appear and in exactly this order to make a valid
 link. For example, 
