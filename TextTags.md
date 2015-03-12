@@ -72,11 +72,14 @@ There are a few additional ANSI codes supported:
 - `{/` This is a line break. You cannot put the normal Python `\n`
     line break in text entered inside the game (Evennia will filter
     this for security reasons). Use the `{/` marker to format text
-    from inside the game.  - `{-` This will translate into a `TAB`
-    character.  - `{_` This is a space. You can usually use the normal
+    from inside the game.
+- `{-` This will translate into a `TAB`
+    character.
+- `{_` This is a space. You can usually use the normal
     space for this, but if the space is at the end of the line,
     Evennia may crop it. This on the other hand §will always result in
-    a space.  - `{*` This will invert the current text/background
+    a space.
+- `{*` This will invert the current text/background
     colours. Can be useful to mark things.  
 
 Remember that whereas there is, for example, one special marker
