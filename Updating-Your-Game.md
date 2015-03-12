@@ -20,7 +20,7 @@ You can review the latest changes with
      git log
 
 or the equivalent in the graphical client. You can also see the latest
-changes online [here](http://code.google.com/p/evennia/source/list).
+changes online [here](https://github.com/evennia/evennia/blob/master/CHANGELOG.md).
 
 ## Migrating the Database Schema
 
