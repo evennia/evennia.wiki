@@ -106,8 +106,7 @@ In the same way as for ANSI, you use markers to colour your text.
     {555 This is pure white text.{n This is normal text.
     {230 This is olive green text.{n This is normal text.
     {[300 This text has a dark red background.{n This is normal text.
-    {005{[054 This is dark blue text on a bright cyan background.
-    {n This is normal text.
+    {005{[054 This is dark blue text on a bright cyan background.{n This is normal text.
 
 - `{###` - markup is used for Xterm256. Each digit is an integer from 0 to 5. The three digits describe the amount of **red**, **green** and **blue** (RGB) components used in the colour. So `{500` has maximum red and none of the other colours - the result is bright red. `{520` is red with a touch of green - the result is orange. And so on. 
 - `{[###` - this works the same way but produces a coloured background.
