@@ -119,6 +119,9 @@ to get a table of all the 256 colours and the codes that produce them. You can m
 
 ### Using `%c` colour notation 
 
+> WARNING: %c-type formatting syntax is getting deprecated.
+> It still works but may go away in the future.
+
 There is an alternative way to enter color codes, using `%c`. `%c#` -
 markup works like a switch that is on until you actively turn it off
 with `%cn`. Capital letters mean background colour, lower-case means
