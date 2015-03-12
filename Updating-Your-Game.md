@@ -63,7 +63,7 @@ it.
 Django also offers an easy way to start the database's own management
 should we want more direct control:
 
-     python evennia dbshell
+     evennia dbshell
 
 In e.g. MySQL you can then do something like this (assuming your MySQL database is named "Evennia":
 
