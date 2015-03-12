@@ -58,8 +58,8 @@ background) and upper-case for the darker (normal) color.
 - `{#`- markup works like a switch that is on until you actively turn
     it off with `{n` (this returns the text to your default
     formatting). The case defines if the text is bright or not. So
-    `{g` is a bright green and `{G` is a darker green.  - `{[#` is
-    used to add a background colour to the text. There are no dark
+    `{g` is a bright green and `{G` is a darker green.
+- `{[#` is used to add a background colour to the text. There are no dark
     versions of ANSI backgrounds, so only lower-case letters are used
     for them. So `{[b` means a blue color behind normal text. Please
     note that if you want to combine the background with a different
