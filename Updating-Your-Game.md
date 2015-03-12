@@ -63,7 +63,7 @@ it.
 Django also offers an easy way to start the database's own management
 should we want more direct control:
 
-     python manage.py dbshell
+     python evennia dbshell
 
 In e.g. MySQL you can then do something like this (assuming your MySQL database is named "Evennia":
 
@@ -95,4 +95,4 @@ schema changes we distribute small files called "migrations" with the
 source. Those tell the system exactly how to implement the change so
 you don't have to do so manually. When a migration has been added we
 will tell you so on Evennia's mailing lists and in commit messages -
-you then just run `manage.py migrate` to be up-to-date again. 
+you then just run `evennia migrate` to be up-to-date again. 
