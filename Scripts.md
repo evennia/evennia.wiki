@@ -125,9 +125,8 @@ function takes all the important script parameters (`interval`,
 newly instanced (and started) script object. If you set the keyword
 `persistent=True`, the returned Script will survive a server
 reset/reboot too. 
-1. Define a new Script [Typeclass](Typeclasses). This you do in a file
-in `game/gamesrc/scripts` (copy the script template from the
-`examples/` folder so you have something to start from). Below is an
+1. Define a new Script [Typeclass](Typeclasses). This you do for 
+example the module `evennia/typeclasses/scripts.py`. Below is an
 example Script Typeclass.
 
 ```python
@@ -163,7 +162,9 @@ To activate it, just add it to the script handler (`scripts`) on an
 [Room](Objects). That object becomes `self.obj` in the example above.
 Here we put it on a room called `myroom`:
 
+```
     myroom.scripts.add(weather.Weather)
+```
 
 Once you have the typeclass written you can feed your Typeclass to the
 `create_script` function directly: 
@@ -188,7 +189,9 @@ minute interval. It would also not survive a server reset/reboot.
 From in-game you can use the `@script` command as usual to get to your
 Typeclass:
 
+```
      @script here = weather.Weather 
+```
 
 You can conveniently view and kill running Scripts by using the
 `@scripts` command in-game.
