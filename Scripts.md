@@ -45,8 +45,7 @@ You can find this example in `evennia/contrib/tutorial_examples/bodyfunctions.py
     > @script/stop self = bodyfunctions.BodyFunctions 
 
 This will kill the script again. You can use the `@scripts` command to
-list all active scripts in the game. Evennia also creates a few
-default ones. 
+list all active scripts in the game, if any (there are none by default). 
 
 If you add scripts to [Objects](Objects) the script can then
 manipulate the object as desired. The script is added to the object's
