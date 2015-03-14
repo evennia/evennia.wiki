@@ -37,11 +37,11 @@ is more limited but is specialized on just this task.
 In-game you can try out scripts using the `@script` command. Try the
 following.
 
-    > @script self = examples.bodyfunctions.BodyFunctions
+    > @script self = bodyfunctions.BodyFunctions
 
 This should cause some random messages to appear at random intervals. 
 
-    > @script/stop self = examples.bodyfunctions.BodyFunctions 
+    > @script/stop self = bodyfunctions.BodyFunctions 
 
 This will kill the script again. You can use the `@scripts` command to
 list all active scripts in the game. Evennia also creates a few
