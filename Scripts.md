@@ -133,7 +133,7 @@ example Script Typeclass.
     import random
     from evennia import DefaultScript
 
-    class Weather(Script): 
+    class Weather(DefaultScript): 
         "Displays weather info. Meant to be attached to a room."
         def at_script_creation(self):
             "Called once, during initial creation"
