@@ -542,7 +542,7 @@ __init__(self, *args, **kwargs)
   that may occationally have issues with UTF-8 characters.
  - **header_line_char** (str, optional):  Character to use for underlining
   the header row (default is '~'). Requires `border` to not be `None`.
- - **width** (int, optional):  Dixed width of table. If not set,
+ - **width** (int, optional):  Fixed width of table. If not set,
   width is set by the total width of each column.  This will
   resize individual columns in the vertical direction to fit.
  - **height** (int, optional):  Fixed height of table. Defaults to being unset. Width is

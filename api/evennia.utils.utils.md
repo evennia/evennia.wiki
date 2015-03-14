@@ -42,6 +42,7 @@ be of use when designing your own game.
 - [init_new_player](evennia.utils.utils#init_new_player)
 - [is_iter](evennia.utils.utils#is_iter)
 - [list_to_string](evennia.utils.utils#list_to_string)
+- [m_len](evennia.utils.utils#m_len)
 - [make_iter](evennia.utils.utils#make_iter)
 - [mod_import](evennia.utils.utils#mod_import)
 - [object_from_module](evennia.utils.utils#object_from_module)
@@ -451,6 +452,18 @@ with endsep=='and':
 with addquote and endsep
   [1,2,3] -> '"1", "2" and "3"'
  > ```
+
+
+### m_len
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1248)]
+
+```python
+m_len(target)
+```
+
+
+ > Provides length checking for strings with MXP patterns, and falls
+ > back to normal len for other objects.
 
 
 ### make_iter

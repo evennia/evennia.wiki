@@ -160,7 +160,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L326)]
 
 
 

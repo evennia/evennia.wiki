@@ -145,7 +145,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DefaultChannel.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L101)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L135)]
 
 ```python
 access(self, accessing_obj, access_type="listen", default=False)
@@ -180,7 +180,7 @@ at_first_save(self)
  > the hooks called by this method.
 
 ### DefaultChannel.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L329)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L363)]
 
 ```python
 at_init(self)
@@ -194,7 +194,7 @@ at_init(self)
  > restart or reload.
 
 ### DefaultChannel.channel_prefix
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L215)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L249)]
 
 ```python
 channel_prefix(self, msg=None, emit=False)
@@ -204,17 +204,25 @@ channel_prefix(self, msg=None, emit=False)
  > How the channel should prefix itself for users. Return a string.
 
 ### DefaultChannel.connect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L70)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L86)]
 
 ```python
-connect(self, player)
+connect(self, subscriber)
 ```
 
 
  > Connect the user to this channel. This checks access.
 
+#### Args:
+ - **subscriber** (Player or Object):  the entity to subscribe
+  to this channel.
+
+#### Returns:
+ - **success** (bool):  Whether or not the addition was
+  successful.
+
 ### DefaultChannel.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L110)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L144)]
 
 ```python
 delete(self)
@@ -224,28 +232,36 @@ delete(self)
  > Deletes channel while also cleaning up channelhandler
 
 ### DefaultChannel.disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L87)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L112)]
 
 ```python
-disconnect(self, player)
+disconnect(self, subscriber)
 ```
 
 
- > Disconnect user from this channel.
+ > Disconnect entity from this channel.
+
+#### Args:
+ - **subscriber** (Player of Object):  the
+  entity to disconnect.
+
+#### Returns:
+ - **success** (bool):  Whether or not the removal was
+  successful.
 
 ### DefaultChannel.distribute_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L168)]
 
 ```python
 distribute_message(self, msg, online=False)
 ```
 
 
- > Method for grabbing all listeners that a message should be sent to on
- > this channel, and sending them a message.
+ > Method for grabbing all listeners that a message should be
+ > sent to on this channel, and sending them a message.
 
 ### DefaultChannel.format_external
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L252)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L286)]
 
 ```python
 format_external(self, msg, senders, emit=False)
@@ -261,7 +277,7 @@ format_external(self, msg, senders, emit=False)
  > msg should contain the body of the message to be sent.
 
 ### DefaultChannel.format_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L269)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L303)]
 
 ```python
 format_message(self, msg, emit=False)
@@ -274,7 +290,7 @@ format_message(self, msg, emit=False)
  > from an identity.
 
 ### DefaultChannel.format_senders
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L222)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L256)]
 
 ```python
 format_senders(self, senders=None)
@@ -291,15 +307,26 @@ format_senders(self, senders=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L61)]
 
 ```python
-has_connection(self, player)
+has_connection(self, subscriber)
 ```
 
 
  > Checks so this player is actually listening
  > to this channel.
 
+#### Args:
+ - **subscriber** (Player or Object):  Entity to check.
+
+#### Returns:
+ - **has_sub** (bool):  Whether the subscriber is subscribing to
+  this channel or not.
+
+#### Notes:
+This will first try Player subscribers and only try Object
+  if the Player fails.
+
 ### DefaultChannel.message_transform
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L154)]
 
 ```python
 message_transform(self, msg, emit=False, prefix=True, sender_strings=None, \
@@ -310,7 +337,7 @@ message_transform(self, msg, emit=False, prefix=True, sender_strings=None, \
  > Generates the formatted string sent to listeners on a channel.
 
 ### DefaultChannel.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L182)]
 
 ```python
 msg(self, msgobj, header=None, senders=None, sender_strings=None, \
@@ -345,7 +372,7 @@ msg(self, msgobj, header=None, senders=None, sender_strings=None, \
   not to be directly associated with a name.
 
 ### DefaultChannel.pose_transform
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L234)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L268)]
 
 ```python
 pose_transform(self, msg, sender_string)
@@ -355,7 +382,7 @@ pose_transform(self, msg, sender_string)
  > Detects if the sender is posing, and modifies the message accordingly.
 
 ### DefaultChannel.post_join_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L295)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L329)]
 
 ```python
 post_join_channel(self, joiner)
@@ -365,7 +392,7 @@ post_join_channel(self, joiner)
  > Run right after an object or player joins a channel.
 
 ### DefaultChannel.post_leave_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L308)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L342)]
 
 ```python
 post_leave_channel(self, leaver)
@@ -375,7 +402,7 @@ post_leave_channel(self, leaver)
  > Run right after an object or player leaves a channel.
 
 ### DefaultChannel.post_send_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L323)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L357)]
 
 ```python
 post_send_message(self, msg)
@@ -385,7 +412,7 @@ post_send_message(self, msg)
  > Run after a message is sent to the channel.
 
 ### DefaultChannel.pre_join_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L288)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L322)]
 
 ```python
 pre_join_channel(self, joiner)
@@ -396,7 +423,7 @@ pre_join_channel(self, joiner)
  > channel joining is aborted.
 
 ### DefaultChannel.pre_leave_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L301)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L335)]
 
 ```python
 pre_leave_channel(self, leaver)
@@ -407,7 +434,7 @@ pre_leave_channel(self, leaver)
  > value, leaving the channel will be aborted.
 
 ### DefaultChannel.pre_send_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L314)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L348)]
 
 ```python
 pre_send_message(self, msg)
@@ -420,7 +447,7 @@ pre_send_message(self, msg)
  > If the message is to be discarded, return a false value.
 
 ### DefaultChannel.tempmsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L206)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L240)]
 
 ```python
 tempmsg(self, message, header=None, senders=None)
