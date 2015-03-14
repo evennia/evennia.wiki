@@ -40,6 +40,7 @@ following.
     > @script self = bodyfunctions.BodyFunctions
 
 This should cause some random messages to appear at random intervals. 
+You can find this example in `evennia/contrib/tutorial_examples/bodyfunctions.py`.
 
     > @script/stop self = bodyfunctions.BodyFunctions 
 
@@ -54,10 +55,10 @@ all initialization and startup of the script for you.
 
 ```python
      # add script to myobj's scripthandler
-     myobj.scripts.add("typeclasses.myscripts.CoolScript")
+     myobj.scripts.add("myscripts.CoolScript")
      # alternative way
      from evennia import create_script
-     create_script("typeclasses.myscripts.CoolScript", obj=myobj)
+     create_script("myscripts.CoolScript", obj=myobj)
 ```
 
 A script does not have to be connected to an in-game object. If not it
