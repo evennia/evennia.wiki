@@ -56,12 +56,14 @@ attributes.
 
         def get_abilities(self):
             """
-            Simple access method to return ability scores as a tuple (str,agi,mag)
+            Simple access method to return ability 
+            scores as a tuple (str,agi,mag)
             """
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
+1. [Reload](Start Stop Reload) the server (noone will be 
+   disconnected by doing this).
 
 
 #### Updating yourself
@@ -196,7 +198,8 @@ that returns some random comment when you look at it.
             Called by the look command. We want to return
             a wisdom when we get looked at.
             """
-            # first get the base string from the parent's return_appearance.
+            # first get the base string from the 
+            # parent's return_appearance.
             string = super(WiseObject, self).return_appearance(looker)
             wisewords = "\n\n%s looks back at you and says: '%s'" 
             wisewords = wisewords % (self.key, choice(self.db.wise_texts))
