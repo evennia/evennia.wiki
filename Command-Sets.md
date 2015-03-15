@@ -116,7 +116,7 @@ A CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define
 one method, called `at_cmdset_creation()`. All other class parameters
 are optional, but are used for more advanced set manipulation and
-coding (see the [merge rules](Commands#Merge_rules) section). 
+coding (see the [merge rules](Command-Sets#Merge_rules) section). 
 
 ```python
     # file mygame/commands/mycmdset.py
