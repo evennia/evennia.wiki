@@ -76,26 +76,26 @@ another, you need to let your new set have a priority between the two.
 See further down for more explanations.
 
 - *DefaultSession*
-    (`src.commands.default.cmdset_session.SessionCmdSet` - this is
+    (`mygame.commands.default_cmdsets.SessionCmdSet` - this is
     stored on the [Sessions](Sessions) once authenticated. This
     command set holds no commands by default. It is meant to hold
     session-specific OOC things, such as character-creation systems.
     The default to use is set by `settings.CMDSET_SESSION`. This
     command set has a merge priority of `-20`. 
-- *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`)
+- *DefaultPlayer* (`mygame.commands.default_cmdsets.PlayerCmdSet`)
     this is stored on the [Player](Players) and contains
     account-centric OOC commands, such as the commands for sending
     text to channels or admin commands for staff. It is set by
     `settings.CMDSET_PLAYER`.  Its merge priority is `-10`. 
 - *DefaultCharacter*
-    (`src.commands.default.cmdset_character.CharacterCmdSet`) - this
+    (`mygame.commands.default_cmdsets.CharacterCmdSet`) - this
     is finally stored on Character objects and holds all IC commands
     available to that Character. This is the biggest cmdset. For it to
     be available to the player, the Character must be puppeted. The
     cmdset to use is set by `settings.CMDSET_CHARACTER`. Its merge
     priority is `0`.
 - *DefaultUnloggedin*
-    (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this
+    (`mygame.commands.default_cmdsets.UnloggedinCmdSet`) - this
     cmdset holds the commands used before you have authenticated to
     the server, such as the login screen, connect, create character
     and so on. You can change the path to this set in
@@ -113,15 +113,20 @@ See the next section for details about merge rules.
 ## Defining Command Sets
 
 A CmdSet is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent (`ev.CmdSet` or
-`src.commands.cmdset.CmdSet`). The CmdSet class only needs to define
+inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define
 one method, called `at_cmdset_creation()`. All other class parameters
 are optional, but are used for more advanced set manipulation and
 coding (see the [merge rules](Commands#Merge_rules) section). 
 
 ```python
-    from ev import CmdSet
-    from game.gamesrc.commands import mycommands
+    # file mygame/commands/mycmdset.py
+
+    from evennia import CmdSet
+
+    # this is a theoretical custom module with commands we 
+    # created previously: mygame/commands/mycommands.py
+    from commands import mycommands
+
     class MyCmdSet(CmdSet):    
         def at_cmdset_creation(self):
             """
@@ -160,14 +165,14 @@ temporarily test a cmdset on yourself is use the `@py` command to
 execute a python snippet:
 
 ```python
-    @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+    @py self.cmdset.add('commands.mycmdset.MyCmdSet')
 ```
 
 This will stay with you until you `@reset` or `@shutdown` the server,
 or you run
 
 ```python
-    @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
+    @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 ```
 
 For a quick tutorial on setting up things more permanently  read the
