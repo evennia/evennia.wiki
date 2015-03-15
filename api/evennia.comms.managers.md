@@ -135,7 +135,7 @@ get_all_channels(self, *args, **kwargs)
  > Returns all channels in game.
 
 ### ChannelDBManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_channel(self, *args, **kwargs)
@@ -199,7 +199,7 @@ get_all_channels(self, *args, **kwargs)
  > Returns all channels in game.
 
 ### ChannelManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_channel(self, *args, **kwargs)

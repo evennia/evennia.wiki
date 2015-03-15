@@ -145,7 +145,7 @@ Player that are  controlled by the server.
 
 
 ### Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -381,7 +381,7 @@ at_cmdset_creation(self)
 
 
 ### BotStarter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -619,7 +619,7 @@ func(self)
 
 
 ### IMC2Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -818,7 +818,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
 
 
 ### IRCBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1019,7 +1019,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 
 ### RSSBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)

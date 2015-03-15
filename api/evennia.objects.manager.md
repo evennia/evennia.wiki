@@ -121,7 +121,7 @@ get_contents(self, *args, **kwargs)
  > excludeobj - one or more object keys to exclude from the match
 
 ### ObjectDBManager.get_object_with_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_object_with_player(self, *args, **kwargs)
@@ -312,7 +312,7 @@ get_contents(self, *args, **kwargs)
  > excludeobj - one or more object keys to exclude from the match
 
 ### ObjectManager.get_object_with_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_object_with_player(self, *args, **kwargs)

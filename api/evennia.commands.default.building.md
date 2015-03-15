@@ -1268,7 +1268,7 @@ func(self)
 -------------------
 
 ## CmdSpawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2389)]
 
 
  > spawn objects from prototype
@@ -1323,7 +1323,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSpawn.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2426)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2430)]
 
 ```python
 func(self)
@@ -1337,7 +1337,7 @@ func(self)
 -------------------
 
 ## CmdTag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2275)]
 
 
  > handles the tags of an object
@@ -1378,7 +1378,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTag.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2301)]
 
 ```python
 func(self)

@@ -65,7 +65,6 @@ name.
 - **OOB_SENDABLE**
 - **CMD_MAP**
 - **OOB_REPORTABLE**
-- **OOB_HANDLER**
 
 -------------------
 

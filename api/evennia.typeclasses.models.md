@@ -49,6 +49,7 @@ these to create custom managers.
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
   - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
   - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
+  - _**[DbHolder](evennia.typeclasses.models#dbholder)**_
   - [TagHandler](evennia.typeclasses.tags#taghandler)
     - [AliasHandler](evennia.typeclasses.tags#aliashandler)
     - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
@@ -80,6 +81,46 @@ post_save(sender, instance, created, **kwargs)
 
 -------------------
 
+## DbHolder
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L129)]
+
+
+ > Holder for allowing property access of attributes
+
+
+#### DbHolder.all
+ 
+
+
+
+### DbHolder.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L131)]
+
+```python
+__init__(self, obj, name, manager_name="attributes")
+```
+
+
+
+
+
+
+
+
+### DbHolder.get_all
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L150)]
+
+```python
+get_all(self)
+```
+
+
+
+
+
+
+-------------------
+
 ## TypeclassBase
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L78)]
 
@@ -99,7 +140,7 @@ post_save(sender, instance, created, **kwargs)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L159)]
 
 
  > Abstract Django model.
@@ -173,7 +214,7 @@ post_save(sender, instance, created, **kwargs)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -225,7 +266,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L452)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L480)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -240,7 +281,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   object-typeclass method access, which use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L463)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L491)]
 
 ```python
 check_permstring(self, permstring)
@@ -251,7 +292,7 @@ check_permstring(self, permstring)
  > involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L497)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L525)]
 
 ```python
 delete(self)
@@ -261,7 +302,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L517)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L545)]
 
 ```python
 flush_from_cache(self)
@@ -273,7 +314,7 @@ flush_from_cache(self)
 since it will be recreated as a new Typeclass instance.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L379)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -293,7 +334,7 @@ is_typeclass(self, typeclass, exact=True)
   parents.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L378)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L406)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \

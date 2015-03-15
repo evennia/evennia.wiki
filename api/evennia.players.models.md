@@ -157,7 +157,7 @@ account info and OOC account configuration variables etc.
 
 
 ### PlayerDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -197,7 +197,7 @@ __init__(self, *args, **kwargs)
 
 
 ### PlayerDB.cmdset_storage_del
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L136)]
 
 ```python
 cmdset_storage_del(self)
@@ -207,7 +207,7 @@ cmdset_storage_del(self)
  > Deleter. Allows for del self.name
 
 ### PlayerDB.cmdset_storage_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L118)]
 
 ```python
 cmdset_storage_get(self)
@@ -217,7 +217,7 @@ cmdset_storage_get(self)
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
 ### PlayerDB.cmdset_storage_set
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L127)]
 
 ```python
 cmdset_storage_set(self, value)

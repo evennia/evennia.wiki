@@ -241,7 +241,7 @@ getenv()
 
 
 ### init_game_directory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L635)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L646)]
 
 ```python
 init_game_directory(path, check_db=True)
@@ -268,7 +268,7 @@ kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, \
 
 
 ### list_settings
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L748)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L759)]
 
 ```python
 list_settings(keys)
@@ -280,7 +280,7 @@ list_settings(keys)
 
 
 ### main
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L911)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L922)]
 
 ```python
 main()
@@ -291,7 +291,7 @@ main()
 
 
 ### run_dummyrunner
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L731)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L742)]
 
 ```python
 run_dummyrunner(number_of_dummies)
@@ -305,7 +305,7 @@ run_dummyrunner(number_of_dummies)
 
 
 ### run_menu
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L774)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L785)]
 
 ```python
 run_menu()
@@ -316,7 +316,7 @@ run_menu()
 
 
 ### server_operation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L837)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L848)]
 
 ```python
 server_operation(mode, service, interactive, profiler)
