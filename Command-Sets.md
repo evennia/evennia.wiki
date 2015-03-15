@@ -116,7 +116,7 @@ A CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define
 one method, called `at_cmdset_creation()`. All other class parameters
 are optional, but are used for more advanced set manipulation and
-coding (see the [merge rules](Command-Sets#Merge_rules) section). 
+coding (see the [merge rules](Command#Merge_rules) section). 
 
 ```python
     # file mygame/commands/mycmdset.py
@@ -186,7 +186,7 @@ added to your objects by using `self.cmdset.add()` or
 There are a few extra flags one can set on CmdSets in order to modify
 how they work. All are optional and will be set to defaults otherwise.
 Since many of these relate to *merging* cmdsets you might want to read
-up on [next section](Commands#Adding_and_merging_command_sets) for
+up on [next section](Command-Sets#Adding_and_merging_command_sets) for
 some of these to make sense.
 
 - `key` (string) - an identifier for the cmdset. This is optional but
