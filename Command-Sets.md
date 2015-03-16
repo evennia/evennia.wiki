@@ -116,7 +116,7 @@ A CmdSet is, as most things in Evennia, defined as a Python class
 inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define
 one method, called `at_cmdset_creation()`. All other class parameters
 are optional, but are used for more advanced set manipulation and
-coding (see the [merge rules](Command#Merge_rules) section). 
+coding (see the [merge rules](#merge-rules) section). 
 
 ```python
     # file mygame/commands/mycmdset.py
@@ -212,7 +212,7 @@ some of these to make sense.
     in `key_mergetype`, it will not be merged according to the setting
     in `mergetype` but according to the mode in this dict. Please note
     that this is more complex than it may seem due to the [merge
-    order](Commands#Adding_and_merging_command_sets) of command sets.
+    order](#adding-and-merging-command-sets) of command sets.
     Please review that section before using `key_mergetype`.
 - `duplicates` (bool, default False) - when merging same-priority
     cmdsets containing same-key commands, the cmdset being merged
