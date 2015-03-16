@@ -138,7 +138,7 @@ properties:
     example of the "check time" command defined on a "Clock" object.
 - `cmdset` - this is a reference to the merged CmdSet (see below) from
     which this command was matched. This variable is rarely used, it's
-    main use is for the [auto-help system](Help System) (*Advanced
+    main use is for the [auto-help system](Help-System#command-auto-help-system) (*Advanced
     note: the merged cmdset need NOT be the same as `BigGuy.cmdset`.
     The merged set can be a combination of the cmdsets from other
     objects in the room, for example*).
@@ -189,7 +189,7 @@ properties:
     whereas `"lookme"` will lead to a "command not found" error.
 - `auto_help` (optional boolean). Defaults to `True`. This allows for
     turning off the [auto-help
-    system](HelpSystem#Command_Auto-help_system) on a per-command
+    system](Help-System#command-auto-help-system) on a per-command
     basis. This could be useful if you either want to write your help
     entries manually or hide the existence of a command from `help`'s
     generated list.
