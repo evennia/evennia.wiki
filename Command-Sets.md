@@ -37,7 +37,7 @@ the explanations.
 ## Command Sets searched
 
 When a user issues a command, it is matched against the
-[merged](CmdSets#Adding_and_merging_command_sets) command sets
+[merged](#adding-and-merging-command-sets) command sets
 available to the player at the moment. Which those are may change at
 any time (such as when the player walks into the room with the
 `Window` object described earlier). 
