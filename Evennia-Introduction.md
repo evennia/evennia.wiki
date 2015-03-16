@@ -46,7 +46,7 @@ Here is a [screenshot](Screenshot) of Evennia.
 
 ### Standards/Protocols supported
 
-- Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/), MXP links)
+- Telnet with mud-specific extensions ([MCCP](http://tintin.sourceforge.net/mccp/), [MSSP](http://tintin.sourceforge.net/mssp/), [TTYPE](http://tintin.sourceforge.net/mtts/), [MSDP](http://tintin.sourceforge.net/msdp/), GMCP, MXP links)
 - ANSI, xterm256 colours
 - SSH
 - SSL
