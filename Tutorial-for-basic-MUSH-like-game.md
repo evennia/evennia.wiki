@@ -65,7 +65,7 @@ see your new Attributes (since the `at_object_creation` hook is called
 when the object is first created, existing Characters won't have it).
 To update yourself, run 
 
-     @typeclass/force/reset self=character.Character
+     @typeclass/force/reset self=characters.Character
 
 ## Character Generation
 
