@@ -11,7 +11,7 @@ to try to add a new command. This is the fastest way to do it.
 1. Create a new class in `command.py` that inherits from `default_cmds.MuxCommand`. Let's call it `CmdEcho` in this example.
 1. Set the class variable `key` to a good command name, like  `echo`.
 1. Set the `locks` property on the command to a suitable [lockstring](Locks#Defining_locks). If you are unsure, use `"cmd:all()"`.
-1. Give your class a useful __doc__ string, this acts as the help entry for the command.
+1. Give your class a useful __doc__ string, this acts as the help entry for the command (see [Command Auto-help](Help-System#command-auto-help-system)).
 1. Define a class method `func()` that does stuff. Below is an example how it all could look.
 ```python
         # file mygame/commands/command.py
