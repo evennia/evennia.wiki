@@ -72,7 +72,7 @@ category with a [lock definition](Locks):
 
     > @sethelp/add emote, Roleplaying, view:all() = Emoting is ... 
 
-## Command Auto-help system
+##<a name="Command-Auto-help-system"></a> Command Auto-help system
 
 Evennia's commands are auto-documenting through its *auto-help
 system*.  Only commands that you and your character can actually
