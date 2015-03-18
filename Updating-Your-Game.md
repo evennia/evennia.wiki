@@ -40,8 +40,8 @@ When the database schema changes, you just go to your game folder and run
 Should you ever want to start over completely from scratch, there is
 no need to re-download Evennia or anything like that. You just need to
 clear your database. Once you are done, you just rebuild it from
-scratch as described in step 2 of the [Getting Started guide](Getting
-Started).
+scratch as described in [step 2](Getting Started#step-2-setting-up-your-game)
+of the [Getting Started guide](Getting Started).
 
 First stop a running server with
 
