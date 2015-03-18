@@ -73,7 +73,7 @@ We assume in this example that Players first connect into a "character
 generation area". Evennia also supports full OOC menu-driven character
 generation, but for this example, a simple start room is enough. When
 in this room (or rooms) we allow character generation commands. In
-fact - character generation commands will *only* be available in such
+fact, character generation commands will *only* be available in such
 rooms. 
 
 Note that this again is made so as to be easy to expand to a
