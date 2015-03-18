@@ -26,7 +26,7 @@ inherits from `DefaultObject` and that you can inherit from.
             self.db.desc = "This is a pretty rose with thorns."     
 ```
    
-You could save this in the `mygame/typeclasses/objects.py` (then you'd not need to import `Object` or you can
+You could save this in the `mygame/typeclasses/objects.py` (then you'd not need to import `Object`) or you can
 put it in a new module. Let's say we do the latter, making a module `typeclasses/flowers.py`. 
 Now you just need to point to the class *Rose* with the `@create` command to make a new rose:
 
