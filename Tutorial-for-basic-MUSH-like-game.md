@@ -644,7 +644,7 @@ accompanied by many more to get a more elaborate character generation.
 The simple "Power" game mechanic should be easily expandable to
 something more full-fledged and useful, same is true for the combat
 score principle. The `+attack` could be made to target a specific
-player (or npc) and automatically compare the two's relevant
+player (or npc) and automatically compare their relevant
 attributes to determine a result.
 
 To continue from here, you can take a look at the [Tutorial World](Tutorial World Introduction). For more specific ideas, see the
