@@ -180,7 +180,7 @@ expand your character generation system as you desire. Now we need to
 actually put that cmdset on something so it's made available to users.
 We could put it directly on the Character, but that would make it
 available all the time. It's cleaner to put it on a room, so it's only
-available when players are in the room. 
+available when players are in that room. 
 
 ### Chargen areas
 
