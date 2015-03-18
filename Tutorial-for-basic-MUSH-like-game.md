@@ -101,8 +101,8 @@ For this tutorial character generation will only consist of one
      +setpower 4
 
 Open `command.py` file. It contains documented empty
-templates for the base command and the "MuxCommand" type used in
-default Evennia. For these simple MUSH-like commands we only need the
+templates for the base command and the "MuxCommand" type used by
+default in Evennia. For these simple MUSH-like commands we only need the
 basic type. 
 
 Add the following to the end of the `command.py` file: 
