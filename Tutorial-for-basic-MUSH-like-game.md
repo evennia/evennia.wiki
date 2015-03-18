@@ -163,7 +163,7 @@ Next scroll down and define a new command set at the end of this file,
 to hold only our chargen-specific command(s): 
 
 ```python
-    # end of cmdset.py
+    # end of default_cmdsets.py
     
     class ChargenCmdset(CmdSet):
         """
