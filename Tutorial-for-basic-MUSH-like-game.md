@@ -6,7 +6,7 @@ first game-type to try out since it's not so code heavy. The concepts
 are of course useful as a reference also to those wanting to make
 other types of games. 
 
-The tutorial will step-by-step go through how to practically build
+The step-by-step tutorial will go through how to practically build
 necessary game systems and you will end up with a small but
 functioning game. The tutorial starts from scratch. If you did the
 [First Steps Coding](First Steps Coding) tutorial already (this could
