@@ -61,7 +61,7 @@ Apart from the main `settings.py` file,
     are interpreted by Evennia as a greeting screen to show when a
     Player first connects. If more than one string variable is present
     in the module a random one will be picked.
-- `inlinfuncs.py` - this is where you can define custom [Inline functions](TextTags#inlinefuncs).
+- `inlinefuncs.py` - this is where you can define custom [Inline functions](TextTags#inlinefuncs).
 - `lockfuncs.py` - this is one of many possible modules to hold your
     own "safe" *lock functions* to make available to Evennia's
     [Locks](lock system).
