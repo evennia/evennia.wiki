@@ -633,8 +633,8 @@ normal Character as well.
 ## Concluding remarks
 
 This ends the tutorial. It looks like a lot of text but the amount of
-code you have to write is actually relatively minor. You should have a
-basic skeleton of a game at this point and a feel for what is involved
+code you have to write is actually relatively short. At this point you
+should have a basic skeleton of a game and a feel for what is involved
 in coding your game. 
 
 From here on you could build a few more ChargenRooms and link that to
