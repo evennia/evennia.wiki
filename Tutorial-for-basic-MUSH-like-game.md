@@ -190,7 +190,7 @@ our Chargen areas. Edit `mygame/typeclasses/rooms.py` next:
 ```python 
     # end of rooms.py
 
-    from commands.command import ChargenCmdset
+    from commands.default_cmdsets import ChargenCmdset
 
     class ChargenRoom(Room):
         """
@@ -223,10 +223,11 @@ okay.
 
      chargen
 
-Being in the chargen room you should now have the `+setpower` command
-available, so test it out. When you leave (via the `finish` exit), the
-command will go away. Use `ex me` (as a privileged user) to check so
-the `Power` [Attribute](Attributes) has been set correctly.
+This should bring you to the chargen room. Being in there you should now 
+have the `+setpower` command available, so test it out. When you leave 
+(via the `finish` exit), the command will go away. Use `ex me` (as a 
+privileged user) to check so the `Power` [Attribute](Attributes) has been 
+set correctly.
 
 If things are not working, make sure your typeclasses and commands are
 free of bugs and that you have entered the paths to the various
