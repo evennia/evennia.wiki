@@ -183,10 +183,11 @@ properties:
     name, also as the beginning of a longer word (as long as the
     longer word is not a command name in it self). So `"lookme"` will
     be parsed as the command `"look"` followed by the argument `"me"`.
-    By using `arg_regex` you could for example force the parser to
-    require a space to follow the command name (regex string for this
-    would be `r"\s.*?|$"`). In that case, only `"look me"` will work
-    whereas `"lookme"` will lead to a "command not found" error.
+    By using `arg_regex` you could for example force the parser to require
+    the command name to be followed by a space and then some other argument  
+    (regex `r"\s.+"`). Or you could allow both that and a stand-alone 
+    command (regex `r"\s.+|$"`). In this case, `look` and `"look me"` will 
+    work whereas `"lookme"` will lead to a "command not found" error.
 - `auto_help` (optional boolean). Defaults to `True`. This allows for
     turning off the [auto-help
     system](Help-System#command-auto-help-system) on a per-command
