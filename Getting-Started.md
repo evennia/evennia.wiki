@@ -156,20 +156,14 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-A new folder `evennia` appeared. In the future, just stand in this folder and do `git pull` to get the latest updates. Now we will use `pip` to install all of Evennia's dependencies. Windows users will need to install the `pypiwin32` package in addition to the other dependencies.
-
-```
-pip install pypiwin32
-```
-
-Next we install Evennia itself.
+A new folder `evennia` appeared. In the future, just stand in this folder and do `git pull` to get the latest updates. Now we will use `pip` to install all of Evennia's dependencies.
 
 ```
 cd evennia
 pip install -e .
 ```
 
-**Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
+**Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository.
 
 Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
 
