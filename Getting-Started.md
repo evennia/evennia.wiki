@@ -101,7 +101,7 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we install Evennia install
+Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we install Evennia itself:
 
 ```
 cd evennia 
