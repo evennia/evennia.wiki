@@ -34,7 +34,7 @@ Level 3 finally are the empty template classes created in your game
 directory which you are free to implement as you please, overloading
 the defaults as befits your game.
 
-All classes inheriting from n the table above share one important feature and two
+All classes inheriting from the table above share one important feature and two
 important limitations: 
 
  1. It can save itself to the database. This means that some properties
