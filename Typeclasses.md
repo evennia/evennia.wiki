@@ -27,7 +27,7 @@ This is how the inheritance looks for the typeclasses in Evennia:
 
 Level 1 above is the "database model" level. This describes
 the database tables and fields (this is technically a 
-[Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/). 
+[Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)). 
 At Level 2 are the default implementations on top of the database. This
 defines all the hook methods that Evennia calls in various situations.
 Level 3 finally are the empty template classes created in your game
