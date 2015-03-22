@@ -100,7 +100,7 @@ chair = create_object(key="Chair")
 The `create_object` (`create_player`, `create_script` etc) takes a lot
 of extra keywords allowing you to set things like Attributes and Tags
 all in one go. These keywords don't use the `db_*` prefix.  When
-calling these functions It also automatically saves the new instance
+calling these functions it also automatically saves the new instance
 to the database. 
 
 ### About typeclass properties
