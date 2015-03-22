@@ -141,7 +141,7 @@ But all also share the following fields (the wrapper name without
 `db_` is given): 
 
  - `key` (str): The main identifier for the entity, like "Rose", "myscript" or "Paul". `name` is an alias. 
- - `date_created` (datetime): Rime stamp when this object was created.
+ - `date_created` (datetime): Time stamp when this object was created.
  - `typeclass_path` (str): A python path pointing to the location of this (type)class
 
 The typeclassed entity has several common handlers: 
