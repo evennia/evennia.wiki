@@ -214,10 +214,19 @@ some of these to make sense.
     that this is more complex than it may seem due to the [merge
     order](#adding-and-merging-command-sets) of command sets.
     Please review that section before using `key_mergetype`.
-- `duplicates` (bool, default False) - when merging same-priority
-    cmdsets containing same-key commands, the cmdset being merged
-    "onto" the old one will take precedence. The result will be unique
-    commands. If this flag is set the merged set can have multiple
+- `duplicates` (bool/None default `None`) - this determines what happens
+    when merging same-priority cmdsets containing same-key commands together.
+    - `None` (default): No duplicates are allowed and the cmdset being merged 
+      "onto" the old one will take precedence. The result will be unique
+      commands. *However*, the system will assume this value to be `True`
+      for cmdsets on Objects, to avoid dangerous clashes. This is usually
+      the safe bet. 
+    - `False`: Like `None` except the system will not auto-assume any value
+       for cmdsets defined on Objects.
+    - `True`: Same-named, same-prio commands will merge into the same cmdset.
+      This will lead to a multimatch error (the user will get a list of possibilities
+      in order to specify which command they meant). 
+If this flag is set to `Tthe merged set can have multiple
     commands with the same key. This will usually lead to multi-match
     errors for the player. This is is useful e.g. for on-object
     cmdsets (example: There is a `red button` and a `green button` in
