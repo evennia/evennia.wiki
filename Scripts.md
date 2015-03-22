@@ -125,8 +125,8 @@ function takes all the important script parameters (`interval`,
 newly instanced (and started) script object. If you set the keyword
 `persistent=True`, the returned Script will survive a server
 reset/reboot too. 
-1. Define a new Script [Typeclass](Typeclasses). This you do for 
-example the module `evennia/typeclasses/scripts.py`. Below is an
+1. Define a new Script [Typeclass](Typeclasses). This you can do for 
+example in the module `evennia/typeclasses/scripts.py`. Below is an
 example Script Typeclass.
 
 ```python
