@@ -131,7 +131,7 @@ print chair.key
 ```
 
 The `key` wrapper is not only shorter to write, it will make sure to
-save the field for you, and do so more efficiently by levering sql
+save the field for you, and does so more efficiently by levering sql
 update mechanics under the hood. So whereas it is good to be aware
 that the field is named `db_key` you should use `key` as much as you
 can. 
