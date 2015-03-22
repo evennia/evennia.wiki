@@ -49,7 +49,7 @@ important limitations:
             pass
         ```
  1. Its `__init__` method should normally not be overloaded. This has mostly
-    to do with that the `__init__` method is not called in a predictable way.
+    to do with the fact that the `__init__` method is not called in a predictable way.
     One normally uses the `at_*_creation` hook for setting things the very first
     time the typeclass is saved to the database or the `at_init` hook which
     is called every time the object is cached to memory. 
