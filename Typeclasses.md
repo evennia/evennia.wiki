@@ -192,7 +192,7 @@ query methods available:
 
 ```python
 # search for all furnitures and subclasses of furnitures
-# shich names starts with "Chair"
+# whose names starts with "Chair"
 matches = Furniture.objects.filter_family(db_key__startswith="Chair")
 
 ```
