@@ -66,8 +66,8 @@ background) and upper-case for the darker (normal) color.
     foreground colour, make sure to put the background marker *after*
     the foreground one, like this: `{r{[b`. 
 
-NOTE: When changing foreground color to a normal color (upper-case letters)
-the background color is resetted; not so when setting a brigth foreground
+> NOTE: When changing foreground color to a normal color (upper-case letters)
+the background color is reset; not so when setting a brigth foreground
 color (lower-case letters). This is the reason why background color markers
 should follow foreground markers. Also, if you need to change the foreground
 color within a text with colored background, if the new foreground color
@@ -90,16 +90,14 @@ There are a few additional ANSI codes supported:
 - `{*` This will invert the current text/background
     colours. Can be useful to mark things.  
 
-NOTE: If you want to display an ANSI marker as output text (without having
-any effect), you need to escape it by preceding its `{` with another `{`. Eg:
+If you want to display an ANSI marker as output text (without having
+any effect), you need to escape it by preceding its `{` with another `{`:
 
 ```
 say The {{r ANSI marker changes text color to bright red.
 ```
-will output `{r` without implementing any color change:
-```
-You say, "The {r ANSI marker changes text color to bright red."
-```
+
+This will output the raw `{r` without any color change. 
 
 Remember that whereas there is, for example, one special marker
 meaning "yellow", exactly *which* hue of yellow is actually displayed
