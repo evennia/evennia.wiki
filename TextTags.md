@@ -52,7 +52,7 @@ terminal background) and upper-case for the foreground darker (normal)
 colors. For background colors there is only the lower-case notation,
 which produces the equivalent foreground normal colors — ie: normal
 colors are specified in uppercase for foreground, and in lower case
-for background. `{R{[r` will produce text with same dark-red color
+for background, therefore: `{R{[r` will produce text with same dark-red color
 for both foreground and background. Using upper case color letters 
 in background ANSI sequences (eg: `{[R`) produces no results, but 
 neither break-up current background color.
