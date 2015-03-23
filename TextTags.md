@@ -66,6 +66,14 @@ background) and upper-case for the darker (normal) color.
     foreground colour, make sure to put the background marker *after*
     the foreground one, like this: `{r{[b`. 
 
+NOTE: When changing foreground color to a normal color (upper-case letters)
+the background color is resetted; not so when setting a brigth foreground
+color (lower-case letters). This is the reason why background color markers
+should follow foreground markers. Also, if you need to change the foreground
+color within a text with colored background, if the new foreground color
+belongs to the normal range (upper-case) you'll need to reassign the
+background color after it.
+
 There are a few additional ANSI codes supported: 
 
 - `{n` Normal/reset. This returns coloured text to its default colour.
