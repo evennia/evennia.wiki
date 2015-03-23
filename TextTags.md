@@ -50,11 +50,11 @@ and when it ends. Evennia uses lower-case letters for foreground
 bright colors (which are the most readable ones on a traditional black
 terminal background) and upper-case for the foreground darker (normal)
 colors. For background colors there is only the lower-case notation,
-which produces the equivalent foreground normal colors (ie: normal
+which produces the equivalent foreground normal colors — ie: normal
 colors are specified in uppercase for foreground, and in lower case
 for background. `{R{[r` will produce text with same dark-red color
-for both foreground and background). Using upper case color letters 
-in background ANSI sequences (eg: `{[R`) produce no results, but 
+for both foreground and background. Using upper case color letters 
+in background ANSI sequences (eg: `{[R`) produces no results, but 
 neither break-up current background color.
 
      {rThis text is bright red.{n This is normal text.
