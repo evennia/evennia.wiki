@@ -82,6 +82,17 @@ There are a few additional ANSI codes supported:
 - `{*` This will invert the current text/background
     colours. Can be useful to mark things.  
 
+NOTE: If you want to display an ANSI marker as output text (without having
+any effect), you need to escape it by preceding its `{` with another `{`. Eg:
+
+```
+say The {{r ANSI marker changes text color to bright red.
+```
+will output `{r` without implementing any color change:
+```
+You say, "The {r ANSI marker changes text color to bright red."
+```
+
 Remember that whereas there is, for example, one special marker
 meaning "yellow", exactly *which* hue of yellow is actually displayed
 on the user's screen depends on the settings of their particular mud
