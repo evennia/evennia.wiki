@@ -54,8 +54,8 @@ which produces the equivalent foreground normal colors — ie: normal
 colors are specified in uppercase for foreground, and in lower case
 for background, therefore: `{R{[r` will produce text with same dark-red color
 for both foreground and background. Using upper case color letters 
-in background ANSI sequences (eg: `{[R`) produces no results, but 
-neither breaks-up current background color.
+in background ANSI sequences (eg: `{[R`) is not reckognized as a valid
+ANSI marker, and the `{[R` is displayed in output.
 
      {rThis text is bright red.{n This is normal text.
      {RThis is a dark red text.{n This is normal text.
