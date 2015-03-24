@@ -122,24 +122,31 @@ produce them.
 
 ### Xterm256 Colours
 
-Many modern MUD clients support the _Xterm256_ standard. This is a
-colour scheme that supports 256 colours for text and/or background. 
-
-In the same way as for ANSI, you use markers to colour your text. 
+The _Xterm256_ standard is a colour scheme that supports 256 colours 
+for text and/or background. While this offers many more possibilities 
+than traditional ANSI colours, be wary that too many text colors will be confusing
+to the eye. Also, not all clients support Xterm256 - these will instead
+see the closest equivalent ANSI color. You can mix Xterm256 tags with ANSI
+tags as you please. 
 
     {555 This is pure white text.{n This is normal text.
-    {230 This is olive green text.{n This is normal text.
-    {[300 This text has a dark red background.{n This is normal text.
-    {005{[054 This is dark blue text on a bright cyan background.{n This is normal text.
+    {230 This is olive green text.
+    {[300 This text has a dark red background.
+    {005{[054 Text is dark blue text on a bright cyan background.
 
-- `{###` - markup is used for Xterm256. Each digit is an integer from 0 to 5. The three digits describe the amount of **red**, **green** and **blue** (RGB) components used in the colour. So `{500` has maximum red and none of the other colours - the result is bright red. `{520` is red with a touch of green - the result is orange. And so on. 
+- `{###` - markup consists of three digits, each an integer from 0 to 5. The three digits 
+   describe the amount of **r**ed, **g**reen and **b**lue (RGB) components used in the 
+   colour. So `{500` means maximum red and none of the other colours - the result is 
+   bright red. `{520` is red with a touch of green - the result is orange. And so on. 
+   As opposed to ANSI colors, Xterm256 syntax does not worry about bright/normal intensity.
 - `{[###` - this works the same way but produces a coloured background.
 
 If you have a client that supports Xterm256, you can use
     
     @color xterm256
 
-to get a table of all the 256 colours and the codes that produce them. You can mix ANSI and Xterm256 notation as you please. 
+to get a table of all the 256 colours and the codes that produce them. You can mix 
+ANSI and Xterm256 notation as you please. 
 
 ### Using `%c` colour notation 
 
