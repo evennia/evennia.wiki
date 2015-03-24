@@ -9,25 +9,31 @@ namely *colours*, *command links* and *inline functions*.
 look on the screen.*
  
 Color can be a very useful tool for your game. It can be used to
-increase readability and make your game more appealing visually. But
-remember that MUDs are played by different people using a wide range
-of mud clients. Some don't even support color - text games are also
-played with special reading equipment by people who are blind or have
-otherwise diminished eyesight. 
+increase readability and make your game more appealing visually. 
+
+Remember however that, with the exception of the webclient, you 
+generally don't control the client used to connect to the game. 
+There is, for example, one special tag meaning "yellow". But exactly 
+*which* hue of yellow is actually displayed
+on the user's screen depends on the settings of their particular mud
+client. They could even swap the colours around or turn them 
+off altogether if so desired. Some clients don't even support color - text 
+games are also played with special reading equipment by people who are 
+blind or have otherwise diminished eyesight. 
 
 So a good rule of thumb is to use colour to enhance your game but
 don't *rely* on it to display critical information. If you are coding
 the game, you can add functionality to let users disable colours as
 they please, as described [here](Manually Configuring Colour). 
 
-To see what colours your client support, use the default `@color`
+To see which colours your client support, use the default `@color`
 command. This will list all available colours for ANSI and Xterm256
 along with the codes you use for them. You can find a list of all the
 parsed `ANSI`-colour codes in `evennia/utils/ansi.py`.
 
 ### ANSI colours
 
-Evennia supports the `ANSI` standard for displaying text. This is by
+Evennia supports the `ANSI` standard for text. This is by
 far the most supported standard, available in all but the most ancient
 mud clients. The ANSI colours are **r**ed, **g**reen,
 **y**ellow, **b**lue, **m**agenta, **c**yan, **w**hite
@@ -37,12 +43,13 @@ and "normal" (darker) versions of each color, adding up to a total of 16
 colours to use for foreground text. There are also 8 "background"
 colours. These have no bright alternative in ANSI (but Evennia uses 
 the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours)
-extension to offer them anyway). 
+extension behind the scenes to offer them anyway). 
 
-To colour your text you put special markers in it. Evennia will parse
-these are converted to the correct markup for the client used. If the user's 
-client/console/display supports those markers,
-they will see the text in the specified colour. This works also for
+To colour your text you put special tags in it. Evennia will parse
+these and convert them to the correct markup for the client used. If the 
+user's client/console/display supports ANSI colour,
+they will see the text in the specified colour, otherwise the tags will
+be stripped (uncolored text). This works also for
 non-terminal clients, such as the webclient. For the webclient,
 Evennia will translate the codes to HTML colors.
 
@@ -53,9 +60,10 @@ Here is an example of the tags in action:
      {[rThis text has red background.{n This is normal text.
      {b{[yThis is bright blue text on yellow background.{n This is normal text.
 
-- `{n` - this switch will turn off all color formatting, including background colors.
+- `{n` - this tag will turn off all color formatting, including background colors.
 - `{#`- markup marks the start of foreground color. The case defines if the text 
-    is "bright" or "normal". So `{g` is a bright green and `{G` is a darker green.
+    is "bright" or "normal". So `{g` is a bright green and `{G` is "normal" (darker) 
+    green.
 - `{[#` is used to add a background colour to the text. The case again specifies if
     it is "bright" or "normal", so `{[c` starts a bright cyan background and `{[C` 
     a darker cyan background.
@@ -64,15 +72,15 @@ Here is an example of the tags in action:
     `{!R` for red. The difference between e.g. `{!R` and `{R` is that 
     `{!R` will "inherit" the brightness setting from previously set color tags, whereas 
     `{R` will always reset to the normal-intensity red. So `{btest {!Rtest2` will result
-    in a bright red `test2` since the brightness setting from `{b` is inherited. You can
-    use this to dynamically set a multitude of colors to bright in one go, for example. 
+    in a bright red `test2` since the brightness setting from `{b` "bleeds over". You could
+    use this to for example quickly switch the intensity of a multitude of color tags.  
     There is  no background-color equivalent to `{!` style tags.
 - `{h` is used to make any following foreground colors bright. This is only relevant
    to use with `{!` type tags and will be valid until the next `{n`, `{H` or normal 
    (upper-case) `{#` tag. This tag will never affect background colors, those have to 
-   be set bright/normal explicitly. 
-- `{H` is the opposite of `{h` and sets the following colors to 'normal' intensity. It
-   has no effect on background colors.
+   be set bright/normal explicitly. Technically, `{h{!G` is identical to `{g`. 
+- `{H` negates the effects `{h` and returns `{!`- type colors to 'normal' intensity. 
+   It has no effect on background colors. 
   
 > Note: The ANSI standard does not actually support bright backgrounds like those 
   achievable by `{[r` - the standard only supports "normal" intensity backgrounds. 
@@ -106,12 +114,6 @@ say The {{r ANSI marker changes text color to bright red.
 
 This will output the raw `{r` without any color change. 
 
-Remember that whereas there is, for example, one special marker
-meaning "yellow", exactly *which* hue of yellow is actually displayed
-on the user's screen depends on the settings of their particular mud
-client/viewer. They could even swap around the colours displayed if
-they wanted to, or turn them off altogether. So don't rely on a
-specific hue to relay critical information. 
 
 Use the command
 
