@@ -1,17 +1,17 @@
 [](Describes the markup for adding colours and other tags to text.)
 
 This documentation details the various text tags supported by Evennia,
-namely *colors*, *command links* and *inline functions*. 
+namely *colours*, *command links* and *inline functions*. 
 
-## Colored text
+## Coloured text
 
 *Note that the Documentation does not display colour the way it would
 look on the screen.*
  
-Colour can be a very useful tool for your game. It can be used to
+Color can be a very useful tool for your game. It can be used to
 increase readability and make your game more appealing visually. But
 remember that MUDs are played by different people using a wide range
-of mud clients. Some don't even support colour - text games are also
+of mud clients. Some don't even support color - text games are also
 played with special reading equipment by people who are blind or have
 otherwise diminished eyesight. 
 
@@ -29,65 +29,58 @@ parsed `ANSI`-colour codes in `evennia/utils/ansi.py`.
 
 Evennia supports the `ANSI` standard for displaying text. This is by
 far the most supported standard, available in all but the most ancient
-mud clients. The ANSI colours are <b>r</b>ed, <b>g</b>reen,
-<b>y</b>ellow, <b>b</b>lue, <b>m</b>agenta, <b>c</b>yan, <b>w</b>hite
+mud clients. The ANSI colours are **r**ed, **g**reen,
+**y**ellow, **b**lue, **m**agenta, **c**yan, **w**hite
 and black. They are abbreviated by their first letter except for black
 which is abbreviated with the letter **x**. In ANSI there are "bright"
-and "normal" versions of each color, adding up to a total of 16
+and "normal" (darker) versions of each color, adding up to a total of 16
 colours to use for foreground text. There are also 8 "background"
 colours. These have no bright alternative in ANSI (but Evennia uses 
-the Xterm256 extension to offer them anyway). 
+the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#Xterm256-Colours) 
+extension to offer them anyway). 
 
-To colour your text you put special markers in it. Evennia will
-translate this to the correct ANSI sequences behind the scenes and
-send it. If the user's client/console/display supports those markers,
+To colour your text you put special markers in it. Evennia will parse
+these are converted to the correct markup for the client used. If the user's 
+client/console/display supports those markers,
 they will see the text in the specified colour. This works also for
 non-terminal clients, such as the webclient. For the webclient,
 Evennia will translate the codes to HTML colors.
 
-Adding ANSI colour to in-game text is easy. You just put special
-markers in your text that tell Evennia when a certain colour begins
-and when it ends. Evennia uses lower-case letters for foreground
-bright colors (which are the most readable ones on a traditional black
-terminal background) and upper-case for the foreground darker (normal)
-colors. For background colors there is only the lower-case notation,
-which produces the equivalent foreground normal colors — ie: normal
-colors are specified in uppercase for foreground, and in lower case
-for background, therefore: `{R{[r` will produce text with same dark-red color
-for both foreground and background. Using upper case color letters 
-in background ANSI sequences (eg: `{[R`) is not reckognized as a valid
-ANSI marker, and the `{[R` is displayed in output.
+Here is an example of the tags in action: 
 
      {rThis text is bright red.{n This is normal text.
      {RThis is a dark red text.{n This is normal text.
      {[rThis text has red background.{n This is normal text.
      {b{[yThis is bright blue text on yellow background.{n This is normal text.
 
-- `{n` - this switch will turn off all color formatting.
+- `{n` - this switch will turn off all color formatting, including background colors.
 - `{#`- markup marks the start of foreground color. The case defines if the text 
     is "bright" or "normal". So `{g` is a bright green and `{G` is a darker green.
 - `{[#` is used to add a background colour to the text. The case again specifies if
     it is "bright" or "normal", so `{[c` starts a bright cyan background and `{[C` 
-    a darker cyan hue.
-- `{!#` is used to add foreground color without any pre-set brightness/normal information. These
-    are always given as uppercase, such as `{!R` for red. The difference between
-    these tags and e.g. `{R` is that `{!R` will "inherit" the brightness setting
-    from previously set color tags, whereas `{R` will always 
-    reset to the normal-color red. There is no background-color equivalents to `{!` style tags.
+    a darker cyan background.
+- `{!#` is used to add foreground color without any enforced brightness/normal information. 
+    These are normal-intensity and are thus always given as uppercase, such as 
+    `{!R` for red. The difference between e.g. `{!R` and `{R` is that 
+    `{!R` will "inherit" the brightness setting from previously set color tags, whereas 
+    `{R` will always reset to the normal-intensity red. So `{btest {!Rtest2` will result
+    in a bright red `test2` since the brightness setting from `{b` is inherited. You can
+    use this to dynamically set a multitude of colors to bright in one go, for example. 
+    There is  no background-color equivalent to `{!` style tags.
 - `{h` is used to make any following foreground colors bright. This is only relevant
    to use with `{!` type tags and will be valid until the next `{n`, `{H` or normal 
    (upper-case) `{#` tag. This tag will never affect background colors, those have to 
    be set bright/normal explicitly. 
-- `{H` is the opposite of `{h` and sets the following colors to 'normal' intensity.
-   As opposed to the `{n` tag, this tag does not affect backgrounds.
-
-> Note: The ANSI standard does not actually support bright backgrounds - only "normal"
-  intensity ones. Evennia instead implements these as 
-  [Xterm256](https://github.com/evennia/evennia/wiki/TextTagscolors#Xterm256_Colours) 
-  colors behind the scenes. If the client does not support Xterm256 the ANSI colors will
+- `{H` is the opposite of `{h` and sets the following colors to 'normal' intensity. It
+   has no effect on background colors.
+  
+> Note: The ANSI standard does not actually support bright backgrounds like those 
+  achievable by `{[r` - the standard only supports "normal" intensity backgrounds. 
+  To get around this Evennia instead implements these as 
+  [Xterm256 colours](https://github.com/evennia/evennia/wiki/TextTagscolors#Xterm256-Colours) 
+  behind the scenes. If the client does not support Xterm256 the ANSI colors will
   be used instead and there will be no visible difference between using upper- and 
   lower-case background tags.
-
 
 There are a few additional ANSI codes supported: 
 
