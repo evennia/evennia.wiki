@@ -36,7 +36,7 @@ which is abbreviated with the letter **x**. In ANSI there are "bright"
 and "normal" (darker) versions of each color, adding up to a total of 16
 colours to use for foreground text. There are also 8 "background"
 colours. These have no bright alternative in ANSI (but Evennia uses 
-the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours) 
+the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours)
 extension to offer them anyway). 
 
 To colour your text you put special markers in it. Evennia will parse
@@ -77,7 +77,7 @@ Here is an example of the tags in action:
 > Note: The ANSI standard does not actually support bright backgrounds like those 
   achievable by `{[r` - the standard only supports "normal" intensity backgrounds. 
   To get around this Evennia instead implements these as 
-  [Xterm256 colours](https://github.com/evennia/evennia/wiki/TextTagscolors#xterm256-colours) 
+  [Xterm256 colours](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours) 
   behind the scenes. If the client does not support Xterm256 the ANSI colors will
   be used instead and there will be no visible difference between using upper- and 
   lower-case background tags.
