@@ -13,7 +13,7 @@ We do offer a default however. The default Evennia setup tends to
 similarity is partly historical, these codebases offer very mature
 feature sets for administration and building.
 
-Evennia is *not* a MUX system though and works very differently 
+Evennia is *not* a MUX system though. It works very differently 
 in many ways. For example, Evennia deliberately lacks an 
 online softcode language (a policy explained on our 
 [softcode policy page](Soft Code)). Evennia also does not shy from 
