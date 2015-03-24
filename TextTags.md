@@ -35,7 +35,8 @@ and black. They are abbreviated by their first letter except for black
 which is abbreviated with the letter **x**. In ANSI there are "bright"
 and "normal" versions of each color, adding up to a total of 16
 colours to use for foreground text. There are also 8 "background"
-colours. These have no bright alternative. 
+colours. These have no bright alternative in ANSI (but Evennia uses 
+the Xterm256 extension to offer them anyway). 
 
 To colour your text you put special markers in it. Evennia will
 translate this to the correct ANSI sequences behind the scenes and
