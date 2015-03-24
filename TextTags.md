@@ -72,6 +72,15 @@ ANSI marker, and the `{[R` is displayed in output.
     note that if you want to combine the background with a different
     foreground colour, make sure to put the background marker *after*
     the foreground one, like this: `{r{[b`. 
+- `{n` Normal/reset. This returns coloured text to its default colour. Background
+    colors are removed. 
+- `{!#` is used to add color without any brightness/normal information. These
+    are always given as uppercase, such as `{!R` for red. The difference between
+    these tags and e.g. `{R` is that `{!R` will "inherit" the brightness setting
+    and background colors from previously set color tags, whereas `{R` will always 
+    reset to the normal-color red without a background.
+- `{h` is used to make any following foreground colors bright. This is only relevant
+   to use with `{!` type tags and will be valid until the next `{n`.
 
 > NOTE: When changing foreground color to a normal color (upper-case letters)
 the background color is reset; not so when setting a brigth foreground
@@ -83,7 +92,7 @@ background color after it.
 
 There are a few additional ANSI codes supported: 
 
-- `{n` Normal/reset. This returns coloured text to its default colour.
+
 - `{/` This is a line break. You cannot put the normal Python `\n`
     line break in text entered inside the game (Evennia will filter
     this for security reasons). Use the `{/` marker to format text
