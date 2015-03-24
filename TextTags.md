@@ -62,36 +62,33 @@ ANSI marker, and the `{[R` is displayed in output.
      {[rThis text has red background.{n This is normal text.
      {b{[yThis is bright blue text on yellow background.{n This is normal text.
 
-- `{#`- markup works like a switch that is on until you actively turn
-    it off with `{n` (this returns the text to your default
-    formatting). The case defines if the text is bright or not. So
-    `{g` is a bright green and `{G` is a darker green.
-- `{[#` is used to add a background colour to the text. There are no dark
-    versions of ANSI backgrounds, so only lower-case letters are used
-    for them. So `{[b` means a blue color behind normal text. Please
-    note that if you want to combine the background with a different
-    foreground colour, make sure to put the background marker *after*
-    the foreground one, like this: `{r{[b`. 
-- `{n` Normal/reset. This returns coloured text to its default colour. Background
-    colors are removed. 
-- `{!#` is used to add color without any brightness/normal information. These
+- `{n` - this switch will turn off all color formatting.
+- `{#`- markup marks the start of foreground color. The case defines if the text 
+    is "bright" or "normal". So `{g` is a bright green and `{G` is a darker green.
+- `{[#` is used to add a background colour to the text. The case again specifies if
+    it is "bright" or "normal", so `{[c` starts a bright cyan background and `{[C` 
+    a darker cyan hue.
+- `{!#` is used to add color without any pre-set brightness/normal information. These
     are always given as uppercase, such as `{!R` for red. The difference between
     these tags and e.g. `{R` is that `{!R` will "inherit" the brightness setting
-    and background colors from previously set color tags, whereas `{R` will always 
-    reset to the normal-color red without a background.
+    from previously set color tags, whereas `{R` will always 
+    reset to the normal-color red. 
 - `{h` is used to make any following foreground colors bright. This is only relevant
-   to use with `{!` type tags and will be valid until the next `{n`.
+   to use with `{!` type tags and will be valid until the next `{n`, `{H` or normal 
+   (upper-case) `{#` tag. This tag will never affect background colors, those have to 
+   be set bright/normal explicitly. 
+- `{H` is the opposite of `{h` and sets the following colors to 'normal' intensity.
+   As opposed to the `{n` tag, this tag does not affect backgrounds.
 
-> NOTE: When changing foreground color to a normal color (upper-case letters)
-the background color is reset; not so when setting a brigth foreground
-color (lower-case letters). This is the reason why background color markers
-should follow foreground markers. Also, if you need to change the foreground
-color within a text with colored background, if the new foreground color
-belongs to the normal range (upper-case) you'll need to reassign the
-background color after it.
+> Note: The ANSI standard does not actually support bright backgrounds - only "normal"
+  intensity ones. Evennia instead implements these as 
+  [Xterm256](https://github.com/evennia/evennia/wiki/TextTagscolors#Xterm256_Colours) 
+  colors behind the scenes. If the client does not support Xterm256 the ANSI colors will
+  be used instead and there will be no visible difference between using upper- and 
+  lower-case background tags.
+
 
 There are a few additional ANSI codes supported: 
-
 
 - `{/` This is a line break. You cannot put the normal Python `\n`
     line break in text entered inside the game (Evennia will filter
