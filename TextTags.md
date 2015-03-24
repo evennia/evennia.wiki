@@ -68,11 +68,11 @@ ANSI marker, and the `{[R` is displayed in output.
 - `{[#` is used to add a background colour to the text. The case again specifies if
     it is "bright" or "normal", so `{[c` starts a bright cyan background and `{[C` 
     a darker cyan hue.
-- `{!#` is used to add color without any pre-set brightness/normal information. These
+- `{!#` is used to add foreground color without any pre-set brightness/normal information. These
     are always given as uppercase, such as `{!R` for red. The difference between
     these tags and e.g. `{R` is that `{!R` will "inherit" the brightness setting
     from previously set color tags, whereas `{R` will always 
-    reset to the normal-color red. 
+    reset to the normal-color red. There is no background-color equivalents to `{!` style tags.
 - `{h` is used to make any following foreground colors bright. This is only relevant
    to use with `{!` type tags and will be valid until the next `{n`, `{H` or normal 
    (upper-case) `{#` tag. This tag will never affect background colors, those have to 
