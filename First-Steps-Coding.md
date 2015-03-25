@@ -172,8 +172,9 @@ object that returns some random comment when you look at it, like this:
     > look stone
     
     A very wise stone
-
-    stone looks back at you and says: 'The world is like a rock of chocolate.'
+    
+    This is a very wise old stone. 
+    It grumbles and says: 'The world is like a rock of chocolate.'
 
 1. Create a new module in `mygame/typeclasses/`. Name it
    `wiseobject.py` for this example.
@@ -207,8 +208,8 @@ object that returns some random comment when you look at it, like this:
             # first get the base string from the 
             # parent's return_appearance.
             string = super(WiseObject, self).return_appearance(looker)
-            wisewords = "\n\n%s looks back at you and says: '%s'" 
-            wisewords = wisewords % (self.key, choice(self.db.wise_texts))
+            wisewords = "\n\nIt grumbles and says: '%s'" 
+            wisewords = wisewords % choice(self.db.wise_texts)
             return string + wisewords
     ```
  
