@@ -34,10 +34,10 @@ We will add some simple rpg attributes to our default Character. In
 the next section we will follow up with a new command to view those
 attributes.
 
-1. Edit `mygame/typeclasses/characters.py` and add a few new methods to
-   it. The `at_object_creation` method also exists on the `DefaultCharacter` parent
+1. Edit `mygame/typeclasses/characters.py` and modify the `Character` class. 
+   The `at_object_creation` method also exists on the `DefaultCharacter` parent
    and will overload it. The `get_abilities` method is unique to our version of 
-   the Character. Modify the hitherto empty `Character` class as follows:
+   `Character`.
  
     ```python
     class Character(DefaultCharacter)
@@ -62,36 +62,36 @@ attributes.
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [Reload](Start Stop Reload) the server (noone will be 
-   disconnected by doing this).
-
+1. [Reload](Start Stop Reload) the server (you will still be connected
+   to the game after doing this).
 
 #### Updating yourself
 
 Note that the new [Attributes](Attributes) will only be stored on
 *newly* created characters (`at_object_creation` is only called when
 the object is first created). So if you call the `get_abilities` hook
-on yourself at this point (you have to be `superuser` to use the 
-`@py` command in-game):
+on yourself at this point you will see the Attribute have not been set:
 
 ```
+# (you have to be superuser to use @py)
 @py self.get_abilities()
 <<< (None, None, None) 
 ```
 
-You notice that the Attributes have not been set. This is because your
-Character were already created and thus the `at_object_creation()`
+This is because your Character was already created before you made your
+changes to the `Character` class and thus the `at_object_creation()`
 hook will not be called again. 
 
-You you can force re-run the startup hooks on yourself with the
-`@typeclass` command:
+This is easily remedied though - you can force re-run the startup 
+hooks on yourself with the `@typeclass` command:
 
 ```
 @typeclass/force self
 ```
 
-This will re-run `at_object_creation` on yourself. You should
-henceforth be able to get the abilities successfully: 
+This will re-run `at_object_creation` on yourself (in code you can use 
+the `Character.swap_typeclass` method with the same typeclass set). You 
+should henceforth be able to get the abilities successfully: 
 
 ```
 @py self.get_abilities()
