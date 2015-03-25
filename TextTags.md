@@ -129,7 +129,6 @@ There are a few additional ANSI codes supported:
   any highlighting. Think of `{h` as a tagged attribute (like \<strong> in HTML):
   it modifies the _appearance_ of a normal foreground color to match its bright counterpart,
   without changing its true nature (base color).
-
   **NOTE3**: After a `{*` colors switch, `{!#` will actually change the background color
   instead of the foreground:
   ```
