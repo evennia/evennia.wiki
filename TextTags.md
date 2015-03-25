@@ -110,17 +110,16 @@ Use the command
 to get a list of all supported ANSI colours and the tags used to
 produce them.
 
-There are also a few additional ANSI codes supported: 
+A few additional ANSI codes are supported: 
 
-- `{/` This is a line break. You cannot put the normal Python `\n`
-    line break in text entered inside the game (Evennia will filter
-    this for security reasons). Use the `{/` marker to format text
-    from inside the game.
-- `{-` This will translate into a `TAB` character. It has no real use
-    for html displays. 
+- `{/` A line break. You cannot put the normal Python `\n`
+    line breaks in text entered inside the game (Evennia will filter
+    this for security reasons). This is what you use instead. Use the `{/` 
+    marker to format text with line breaks from the game command line.
+- `{-` This will translate into a `TAB` character.
 - `{_` This is a space. You can usually use the normal
-    space for this, but if the space is at the end of the line,
-    Evennia may crop it. This on the other hand will always result in
+    space character, but if the space is at the end of the line,
+    Evennia may crop it. This tag will not be cropped but always result in
     a space.
 - `{*` This will invert the current text/background colours. Can be useful 
     to mark things (but see below). 
@@ -128,18 +127,19 @@ There are also a few additional ANSI codes supported:
 ##### Caveats of `{*`
 
 The `{*` tag (inverse video) is an old ANSI standard and should usually not be used
-for more than to mark short snippets of text. It comes with a series
-of potentially confusing behaviors: 
+for more than to mark short snippets of text. If combined with other
+tags it comes with a series of potentially confusing behaviors: 
 
-* The `{*` tag will only work once in a row, ie: after using it once
-  you won't be able to use it again until you declare another color
-  (background or foreground). Therefore:
+* The `{*` tag will only work once in a row:, ie: after using it once
+  it won't have an effect again until you declare another tag. This
+  is an example: 
 
     ```
-    Normal text, {*reversed text{*, no change.
+    Normal text, {*reversed text{*, still reversed text.
     ```
 
-  will not reverse to normal at the second `{*`. This works better:
+  that is, it will not reverse to normal at the second `{*`. You need to 
+  reset it manually: 
 
     ```
     Normal text, {*reversed text{n, normal again.
