@@ -122,7 +122,7 @@ There are a few additional ANSI codes supported:
   {RNormal red, {hnow brightened. {*BG is normal red.
   ```
   when `{*` comes into action it takes in account the 'true' foreground color, ignoring
-  any highlighting. Think of `{h` as a tagged attribute (like <strong> in HTML):
+  any highlighting. Think of `{h` as a tagged attribute (like \<strong> in HTML):
   it modifies the _appearance_ of a normal foreground color to match its bright counterpart,
   without changing its true nature (base color).
 
