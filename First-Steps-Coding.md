@@ -170,10 +170,12 @@ Let's test to make a new type of object. This example is an "wise stone"
 object that returns some random comment when you look at it. We should
 be able to create and use it like this in-game
 
-    @create/drop @create/drop stone:wiseobject.WiseObject
-    @desc stone = A very wise stone
-    look stone
+    > @create/drop @create/drop stone:wiseobject.WiseObject
+    > @desc stone = A very wise stone
+    > look stone
     
+And we will see
+
     A very wise stone
 
     stone looks back at you and says: 'The world is like a rock of chocolate.'
