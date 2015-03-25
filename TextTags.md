@@ -71,14 +71,17 @@ Here is an example of the tags in action:
     These are normal-intensity and are thus always given as uppercase, such as 
     `{!R` for red. The difference between e.g. `{!R` and `{R` is that 
     `{!R` will "inherit" the brightness setting from previously set color tags, whereas 
-    `{R` will always reset to the normal-intensity red. So `{btest {!Rtest2` will result
+    `{R` will always reset to the normal-intensity red. The `{#` format contains 
+    an implicit `{h`/`{H` tag in it: disabling highlighting when switching to a normal
+    color, and enabling it for bright ones. So `{btest {!Rtest2` will result
     in a bright red `test2` since the brightness setting from `{b` "bleeds over". You could
     use this to for example quickly switch the intensity of a multitude of color tags.  
     There is  no background-color equivalent to `{!` style tags.
-- `{h` is used to make any following foreground colors bright. This is only relevant
-   to use with `{!` type tags and will be valid until the next `{n`, `{H` or normal 
-   (upper-case) `{#` tag. This tag will never affect background colors, those have to 
-   be set bright/normal explicitly. Technically, `{h{!G` is identical to `{g`. 
+- `{h` is used to make any following foreground ANSI colors bright (it has no effect
+   on Xterm colors). This is only relevant  to use with `{!` type tags and will be 
+   valid until the next `{n`, `{H` or normal (upper-case) `{#` tag. This tag will 
+   never affect background colors, those have to be set bright/normal explicitly. 
+   Technically, `{h{!G` is identical to `{g`. 
 - `{H` negates the effects `{h` and returns `{!`- type colors to 'normal' intensity. 
    It has no effect on background colors. 
   
