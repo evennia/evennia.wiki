@@ -105,7 +105,7 @@ There are a few additional ANSI codes supported:
 - `{*` This will invert the current text/background colours. Can be useful 
     to mark things.
 
-> Note1: `{*` will only work once in a row, ie: after using it once
+> **NOTE1**: `{*` will only work once in a row, ie: after using it once
   you wan't be able to use it again until you first declare again a color
   (background or foreground). Therefore:
   ````
@@ -115,7 +115,7 @@ There are a few additional ANSI codes supported:
   ```
   Normal text, {*reversed text{n, normal again.
   ```
-  Note2: When `{*` switches background and foreground colors, it will not
+  **NOTE2**: When `{*` switches background and foreground colors, it will not
   consider as bright color any (foreground) color brightended by `{h`.
   Therefore in this example:
   ````
