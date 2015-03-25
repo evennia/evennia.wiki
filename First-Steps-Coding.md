@@ -229,42 +229,16 @@ re-check your code for bugs and that you gave the correct path. The
 wisdom. Use `@desc stone = This is a wise old stone.` to make it look
 nicer. See the [Builder Docs](Builder Docs) for more information.
 
-## Caveat on changing already created objects
+Note that `at_object_creation` is only called once, when the stone is 
+first created. If you make changes to this method later, already existing
+stones will not see those changes. As with the `Character` example above
+you can use `@typeclass/force` to tell the stone to re-run its 
+initialization. 
 
-As mentioned with the Character example, if you do the above changes
--after- you have added data to your database, you may not see the
-effects on already created objects. This is due to the object storing
-the path it needs at creation and not knowing it has been updated. 
-
-Evennia actually tries to convert existing objects once the default
-changes, but in some situations it may not know what to do and will
-fail on the side of safety. If you do find this to be an issue (and
-don't yet have anything valuable in your database), the fastest fix is
-to simply [reset your database](Updating Your Game) and restart. All new
-objects created in the new database will use your new settings. 
-
-If you don't want to reset the database, you need to manually loop
-over your objects (for example using the `@py` command) and update
-things. It is not difficult (and only needs to be done once) but it
-requires some Django knowledge. Let's say you want to set a new
-Attribute `is_outside` on all existing Rooms: 
-
-```
-from typeclasses.rooms import Room
-
-for room in Room.objects.all():
-    room.db.is_outside = True
-
-```
-
-Most likely, not all of your rooms should have their `is_outside` flag set to
-True. For setting those you will need to find an individual way 
-to find which rooms should be used and filter for those. How easy
-or hard this is depends on your game and design. There is a reason
-we suggest you do this stuff *before* starting to build. 
-
-Ask on the mailing list or on IRC if you have trouble. 
-
+The `at_object_creation` is a special case though. Changing most other 
+aspects of the typeclass does *not* require manual updating like this - 
+you just need to `@reload` to have all changes applied automatically 
+to all existing objects.
 
 ## Where to go from here?
 
