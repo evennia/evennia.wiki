@@ -590,13 +590,12 @@ The NPC, since it inherited our Character typeclass has access to most
 commands a player does. What it doesn't have access to are Session and
 Player-based cmdsets (which means, among other things that they cannot
 chat on channels, but they could do that if you just added those
-commands). 
+commands). This makes the `+npc` command simple:
 
     +npc Anna = say Hello!
     Anna says, 'Hello!'
 
-This makes the `+npc` command simple. Again, add to the end of your
-`commands.py` module:  
+Again, add to the end of your `commands.py` module:  
 
 ```python
 class CmdNPC(Command):
