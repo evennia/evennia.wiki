@@ -82,8 +82,9 @@ Here is an example of the tags in action:
    valid until the next `{n`, `{H` or normal (upper-case) `{#` tag. This tag will 
    never affect background colors, those have to be set bright/normal explicitly. 
    Technically, `{h{!G` is identical to `{g`. 
-- `{H` negates the effects `{h` and returns `{!`- type colors to 'normal' intensity. 
-   It has no effect on background colors. 
+- `{H` negates the effects `{h` and returns all ANSI foreground colors 
+   (`{!` and `{` types) to 'normal' intensity. It has no effect on background and
+   Xterm colors. 
   
 > Note: The ANSI standard does not actually support bright backgrounds like those 
   achievable by `{[r` - the standard only supports "normal" intensity backgrounds. 
