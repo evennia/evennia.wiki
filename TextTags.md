@@ -102,9 +102,18 @@ There are a few additional ANSI codes supported:
     space for this, but if the space is at the end of the line,
     Evennia may crop it. This on the other hand §will always result in
     a space.
-- `{*` This will invert the current text/background
-    colours. Can be useful to mark things.  
-
+- `{*` This will invert the current text/background colours. Can be useful 
+    to mark things.
+> Note: `{*` will only work once in a row, ie: after using it once
+    you wan't be able to use it again until you first declare again a color
+    (background or foreground). Therefore:
+   ````
+   Normal text, {*reversed text{*, normal again.
+  ```
+   will not reverse to normal at the second `{*`. Use instead:
+   ```
+   Normal text, {*reversed text{n, normal again.
+   ```
 If you want to display an ANSI marker as output text (without having
 any effect), you need to escape it by preceding its `{` with another `{`:
 
