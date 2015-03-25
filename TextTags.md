@@ -105,16 +105,27 @@ There are a few additional ANSI codes supported:
 - `{*` This will invert the current text/background colours. Can be useful 
     to mark things.
 
-> Note: `{*` will only work once in a row, ie: after using it once
+> Note1: `{*` will only work once in a row, ie: after using it once
   you wan't be able to use it again until you first declare again a color
   (background or foreground). Therefore:
   ````
-  Normal text, {*reversed text{*, normal again.
+  Normal text, {*reversed text{*, no change.
   ```
   will not reverse to normal at the second `{*`. Use instead:
   ```
   Normal text, {*reversed text{n, normal again.
   ```
+  Note2: When `{*` switches background and foreground colors, it will not
+  consider as bright color any (foreground) color brightended by `{h`.
+  Therefore in this example:
+  ````
+  {RNormal red, {hnow brightened. {*BG is normal red.
+  ```
+  when `{*` comes into action it takes in account the 'true' foreground color, ignoring
+  any highlighting. Think of `{h` as a tagged attribute (like <strong> in HTML):
+  it modifies the _appearance_ of a normal foreground color to match its bright counterpart,
+  without changing its true nature (base color).
+
 
 If you want to display an ANSI marker as output text (without having
 any effect), you need to escape it by preceding its `{` with another `{`:
