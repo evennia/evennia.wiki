@@ -240,14 +240,14 @@ Evennia actually tries to convert existing objects once the default
 changes, but in some situations it may not know what to do and will
 fail on the side of safety. If you do find this to be an issue (and
 don't yet have anything valuable in your database), the fastest fix is
-to simply [reset your database](Updating Your Game) and restart. The
-new database will start with your new settings. 
+to simply [reset your database](Updating Your Game) and restart. All new
+objects created in the new database will use your new settings. 
 
 If you don't want to reset the database, you need to manually loop
 over your objects (for example using the `@py` command) and update
 things. It is not difficult (and only needs to be done once) but it
 requires some Django knowledge. Let's say you want to set a new
-Attribute `is_outside` on all alrady created Rooms: 
+Attribute `is_outside` on all existing Rooms: 
 
 ```
 from typeclasses.rooms import Room
@@ -257,7 +257,7 @@ for room in Room.objects.all():
 
 ```
 
-Obviously, not all rooms should have their `is_outside` flag set to
+Most likely, not all of your rooms should have their `is_outside` flag set to
 True. For setting those you will need to find an individual way 
 to find which rooms should be used and filter for those. How easy
 or hard this is depends on your game and design. There is a reason
