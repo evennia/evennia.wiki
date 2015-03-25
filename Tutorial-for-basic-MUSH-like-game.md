@@ -501,7 +501,7 @@ class CmdEditNPC(Command):
         args = self.args
         propname, propval = None, None
         if "=" in args: 
-            args, propval = [part.strip() for part in args.rsplit("=", 1)]     
+            args, propval = [part.strip() for part in args.rsplit("=", 1)] 
         if "/" in args:
             args, propname = [part.strip() for part in args.rsplit("/", 1)]
         # store, so we can access it below in func()
@@ -517,14 +517,14 @@ class CmdEditNPC(Command):
  
         caller = self.caller
         if not self.args or not self.name:
-            caller.msg("Usage: +editnpc name[/propname][=propval]")            
+            caller.msg("Usage: +editnpc name[/propname][=propval]") 
             return
         npc = caller.search(self.name)
         if not npc:
-            return 
+            return
         if not npc.access(caller, "edit"):
             caller.msg("You cannot change this NPC.")
-            return         
+            return 
         if not self.propname:
             # this means we just list the values
             output = "Properties of %s:" % npc.key
@@ -545,8 +545,8 @@ class CmdEditNPC(Command):
         else:
             # propname set, but not propval - show current value
             caller.msg("%s has property %s = %s" % 
-                             (npc.key, self.propname, 
-                              npc.attributes.get(propname, default="N/A")))
+                         (npc.key, self.propname, 
+                          npc.attributes.get(propname, default="N/A")))
 ```
 This command example shows off the use of more advanced parsing but
 otherwise it's mostly error checking. It searches for the given npc in
@@ -588,8 +588,8 @@ class CmdNPC(Command):
     Usage: 
         +npc <name> = <command>
 
-    This causes the npc to perform a command as itself. It will do so with its
-    own permissions and accesses. 
+    This causes the npc to perform a command as itself. It will do so
+    with its own permissions and accesses. 
     """
     key = "+npc"
     locks = "call:not perm(nonpcs)"
@@ -599,7 +599,8 @@ class CmdNPC(Command):
         "Simple split of the = sign"
         name, cmdname = None, None
         if "=" in self.args:
-            name, cmdname = [part.strip() for part in self.args.rsplit("=", 1)]
+            name, cmdname = [part.strip() 
+                             for part in self.args.rsplit("=", 1)]
         self.name, self.cmdname = name, cmdname
 
     def func(self):
@@ -652,5 +653,7 @@ score principle. The `+attack` could be made to target a specific
 player (or npc) and automatically compare their relevant
 attributes to determine a result.
 
-To continue from here, you can take a look at the [Tutorial World](Tutorial World Introduction). For more specific ideas, see the
-[other tutorials and hints](Tutorials) as well as the [Developer Central](Developer Central).
+To continue from here, you can take a look at the 
+[Tutorial World](Tutorial World Introduction). For more specific 
+ideas, see the [other tutorials and hints](Tutorials) as well 
+as the [Developer Central](Developer Central).
