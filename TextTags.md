@@ -94,48 +94,6 @@ Here is an example of the tags in action:
   be used instead and there will be no visible difference between using upper- and 
   lower-case background tags.
 
-There are a few additional ANSI codes supported: 
-
-- `{/` This is a line break. You cannot put the normal Python `\n`
-    line break in text entered inside the game (Evennia will filter
-    this for security reasons). Use the `{/` marker to format text
-    from inside the game.
-- `{-` This will translate into a `TAB`
-    character.
-- `{_` This is a space. You can usually use the normal
-    space for this, but if the space is at the end of the line,
-    Evennia may crop it. This on the other hand §will always result in
-    a space.
-- `{*` This will invert the current text/background colours. Can be useful 
-    to mark things.
-
-> **NOTE1**: `{*` will only work once in a row, ie: after using it once
-  you wan't be able to use it again until you first declare again a color
-  (background or foreground). Therefore:
-  ````
-  Normal text, {*reversed text{*, no change.
-  ```
-  will not reverse to normal at the second `{*`. Use instead:
-  ```
-  Normal text, {*reversed text{n, normal again.
-  ```
-  **NOTE2**: When `{*` switches background and foreground colors, it will not
-  consider as bright color any (foreground) color brightended by `{h`.
-  Therefore in this example:
-  ````
-  {RNormal red, {hnow brightened. {*BG is normal red.
-  ```
-  when `{*` comes into action it takes in account the 'true' foreground color, ignoring
-  any highlighting. Think of `{h` as a tagged attribute (like \<strong> in HTML):
-  it modifies the _appearance_ of a normal foreground color to match its bright counterpart,
-  without changing its true nature (base color).
->  
->  **NOTE3**: After a `{*` colors switch, `{!#` will actually change the background color
-  instead of the foreground:
-  ```
-  {*reversed text {!R now BG is red.
-  ```
-
 If you want to display an ANSI marker as output text (without having
 any effect), you need to escape it by preceding its `{` with another `{`:
 
@@ -145,13 +103,67 @@ say The {{r ANSI marker changes text color to bright red.
 
 This will output the raw `{r` without any color change. 
 
-
 Use the command
 
     @color ansi 
 
 to get a list of all supported ANSI colours and the tags used to
 produce them.
+
+There are also a few additional ANSI codes supported: 
+
+- `{/` This is a line break. You cannot put the normal Python `\n`
+    line break in text entered inside the game (Evennia will filter
+    this for security reasons). Use the `{/` marker to format text
+    from inside the game.
+- `{-` This will translate into a `TAB` character. It has no real use
+    for html displays. 
+- `{_` This is a space. You can usually use the normal
+    space for this, but if the space is at the end of the line,
+    Evennia may crop it. This on the other hand will always result in
+    a space.
+- `{*` This will invert the current text/background colours. Can be useful 
+    to mark things (but see below). 
+
+##### Caveats of `{*`
+
+The `{*` tag (inverse video) is an old ANSI standard and should usually not be used
+for more than to mark short snippets of text. It comes with a series
+of potentially confusing behaviors: 
+
+* The `{*` tag will only work once in a row, ie: after using it once
+  you won't be able to use it again until you declare another color
+  (background or foreground). Therefore:
+
+    ```
+    Normal text, {*reversed text{*, no change.
+    ```
+
+  will not reverse to normal at the second `{*`. This works better:
+
+    ```
+    Normal text, {*reversed text{n, normal again.
+    ```  
+
+*  The `{*` tag does not take "bright" colors into account:
+
+    ```
+    {RNormal red, {hnow brightened. {*BG is normal red.
+    ```
+
+  So when `{*` comes into action it takes in account the 'true' 
+  foreground color, ignoring any highlighting. Think of the bright 
+  state (`{h`) as something like like \<strong> in HTML:
+  it modifies the _appearance_ of a normal foreground color to 
+  match its bright counterpart, without changing its normal color.  
+* Finally, after a `{*` colors switch, `{!#` will actually change the background color
+  instead of the foreground:
+
+    ```
+    {*reversed text {!R now BG is red.
+    ```
+
+
 
 ### Xterm256 Colours
 
