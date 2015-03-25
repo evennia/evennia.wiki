@@ -99,7 +99,8 @@ For this tutorial we will add all our new commands to
 split your commands into multiple module if you prefered.
 
 For this tutorial character generation will only consist of one
-[Command](Commands) on the following MUSH-like form: 
+[Command](Commands) to set the Character
+s "power" stat. It will be called on the following MUSH-like form: 
 
      +setpower 4
 
@@ -228,7 +229,8 @@ okay.
 
 This should bring you to the chargen room. Being in there you should now 
 have the `+setpower` command available, so test it out. When you leave 
-(via the `finish` exit), the command will go away. Use `ex me` (as a 
+(via the `finish` exit), the command will go away and trying `+setpower` 
+should now give you a command-not-found error. Use `ex me` (as a 
 privileged user) to check so the `Power` [Attribute](Attributes) has been 
 set correctly.
 
@@ -239,18 +241,19 @@ for tracebacks and errors.
 
 ## Combat System
 
-We will add our combat command  to the default command set, meaning it
-will be available to everyone at all times. 
+We will add our combat command to the default command set, meaning it
+will be available to everyone at all times. The combat system consists
+of a `+attack` command to get how successful our attack is. We also 
+change the default `look` command to display the current combat score.
 
-The combat system consists of a way to roll a random result
-(`+attack`). This should store the generated value to produce a
-"combat score". Others should then be able to list all current combat
-scores in the room. We could do this by simply adding a second command
-named something like `+combatscores`, but we will instead let the
-default `look` command do the heavy lifting for us and display our
-scores as part of its normal output. 
 
 ### Attacking with the +attack command
+
+Attacking in this simple system means rolling a random "combat score"
+influenced by the `power` stat set during Character generation:
+
+    > +attack
+    You +attack with a combat score of 12!
 
 Go back to `mygame/commands/commands.py` and add the command to the
 end like this: 
@@ -307,10 +310,13 @@ attribute is saved correctly.
 
 ### Have "look" show combat scores
 
-Next we want to be able to display the combat score of a given
-Character just by looking at them. 
+Players should be able to view all current combat scores in the room. 
+We could do this by simply adding a second command
+named something like `+combatscores`, but we will instead let the
+default `look` command do the heavy lifting for us and display our
+scores as part of its normal output, like this: 
 
-     >  look Tom
+    >  look Tom
     Tom (combat score: 3)
     This is a a great warrior.
 
@@ -391,6 +397,12 @@ Locks](Locks#Permissions).
 
 ### Creating an NPC with +createNPC
 
+We need a command for creating the NPC, this is a very 
+straightforward command: 
+
+    > +createnpc Anna
+    You created the NPC 'Anna'.  
+
 At the end of `commands.py`, create our new command:
 
 ```python
@@ -470,6 +482,9 @@ available to staff. We will add a custom command that only changes the
 things we want players to be allowed to change. We could in principle
 re-work our old `+setpower` command, but let's try something more
 useful. Let's make a `+editNPC` command. 
+
+    > +editNPC Anna/power = 10
+    Set Anna's property 'power' to 10. 
 
 This is a slightly more complex command. It goes at the end of your
 `commands.py` file as before. 
@@ -576,6 +591,9 @@ commands a player does. What it doesn't have access to are Session and
 Player-based cmdsets (which means, among other things that they cannot
 chat on channels, but they could do that if you just added those
 commands). 
+
+    +npc Anna = say Hello!
+    Anna says, 'Hello!'
 
 This makes the `+npc` command simple. Again, add to the end of your
 `commands.py` module:  
