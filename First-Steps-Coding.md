@@ -164,10 +164,19 @@ See the [Adding a Command tutorial](Adding Command Tutorial) for more
 examples and the [Commands](Commands) section for detailed
 documentation about the Command system.
 
-### Make an object of a new Typeclass
+### Make a new type of object
 
-Let's test to make a new type of object. This example is an object
-that returns some random comment when you look at it. 
+Let's test to make a new type of object. This example is an "wise stone" 
+object that returns some random comment when you look at it. We should
+be able to create and use it like this in-game
+
+    @create/drop @create/drop stone:wiseobject.WiseObject
+    @desc stone = A very wise stone
+    look stone
+    
+    A very wise stone
+
+    stone looks back at you and says: 'The world is like a rock of chocolate.'
 
 1. Create a new module in `mygame/typeclasses/`. Name it
    `wiseobject.py` for this example.
