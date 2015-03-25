@@ -421,13 +421,14 @@ class CmdCreateNPC(Command):
         name = self.args.capitalize()
         # create npc in caller's location
         npc = create_object("characters.Character", 
-                               key=name, 
-                               location=caller.location,
-                               locks="edit:id(%i) and perm(Builders)" % caller.id)
+                      key=name, 
+                      location=caller.location,
+                      locks="edit:id(%i) and perm(Builders)" % caller.id)
         # announce 
         message = "%s created the NPC '%s'."
         caller.msg(message % ("You", name)) 
-        caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
+        caller.location.msg_contents(message % (caller.key, name), 
+                                                exclude=caller)        
 ```
 Here we define a `+createnpc` (`+createNPC` works too) that is
 callable by everyone *not* having the `nonpcs`
