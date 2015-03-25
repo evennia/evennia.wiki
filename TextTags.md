@@ -130,6 +130,11 @@ There are a few additional ANSI codes supported:
   it modifies the _appearance_ of a normal foreground color to match its bright counterpart,
   without changing its true nature (base color).
 
+  **NOTE3**: After a `{*` colors switch, `{!#` will actually change the background color
+  instead of the foreground:
+  ```
+  {*reversed text {!R now BG is red.
+  ```
 
 If you want to display an ANSI marker as output text (without having
 any effect), you need to escape it by preceding its `{` with another `{`:
