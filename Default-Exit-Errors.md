@@ -105,4 +105,4 @@ be identical. It is thus overloaded by the Exit command (which also
 correctly defaults to a higher priority). The result is that you can
 go through the exit normally but none of the error messages for the 
 other directions are available since the single error command was 
-completely overloaded by the single matching "north` command. 
+completely overloaded by the single matching "north" command. 
