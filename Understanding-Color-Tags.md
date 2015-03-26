@@ -152,7 +152,7 @@ To demonstrate this, type:
 
 `say {[b Dark White on Bright Blue {* Negative {H un-bright`
 
-The {H Highlight-Off tag should have turned *dark blue* the last word; but it
+The `{H` Highlight-Off tag should have turned *dark blue* the last word; but it
 didn't because it couldn't: in order to enforce the non-ANSI bright BG Evennia
 turned to Xterm, and Xterm entities are not affected by ANSI tags!
 
