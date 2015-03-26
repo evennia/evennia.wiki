@@ -201,7 +201,7 @@ Try this:
 
 `say Normal {* Negative {!R Red BG`
 
-This is the normal behavior, and as you can see it allows {! to change BG color
+This is the normal behavior, and as you can see it allows `{!` to change BG color
 after the inversion of FG and BG.
 
 As long as you have an understanding of how ANSI works, it should be easy to
