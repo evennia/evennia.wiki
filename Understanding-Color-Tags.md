@@ -138,7 +138,7 @@ kindly allows us to do it, even if it's not within ANSI expectations.
 say {[b Dark White on Bright Blue {* Negative
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Before inverting the BG does show in bright blue, and after inversion (as
+Before color inversion, the BG does show in bright blue, and after inversion (as
 expected) it's *dark white* (gray). The bright blue of the BG survived the
 inversion and gave us a bright blue FG. This behavior is tricky though, and not
 as simple as it might look.
