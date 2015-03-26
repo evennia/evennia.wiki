@@ -30,7 +30,7 @@ colors to help pages, descriptions, automatically generated text, etc.
 
 You are free to mix together ANSI and Xterm256 color tags, but you should be
 aware of a few pitfalls. ANSI and Xterm256 coexist without conflicts in Evennia,
-but in many way they don't «see» each other: ANSI-specific color tags will have
+but in many ways they don't «see» each other: ANSI-specific color tags will have
 no effect on Xterm-defined colors, as we shall see here.
 
 ANSI
