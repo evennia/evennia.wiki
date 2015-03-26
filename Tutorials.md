@@ -12,6 +12,7 @@ familiar with.
 ### Building
 
 - [Tutorial: Building Quick-start](Building Quickstart)
+- [Tutorial: Understanding Color Tags](Understanding Color Tags)
 - More building details are found in the [Builder Docs](Builder Docs).
 
 ### Coding basics
