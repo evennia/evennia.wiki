@@ -190,7 +190,7 @@ And then:
 
 `say {[B Dark Blue BG {* Negative {!R Red BG??`
 
-In this second example the {! change the BG color instead of the FG! In fact,
+In this second example the `{!` changes the BG color instead of the FG! In fact,
 the odd behavior is the one from the former example, non the latter. When you
 invert FG and BG with `{*` you actually inverting their references. This is why
 the last example (which has a normal/dark BG!) allows `{!` to change the BG
