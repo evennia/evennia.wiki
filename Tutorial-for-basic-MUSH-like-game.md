@@ -9,10 +9,8 @@ other types of games.
 The step-by-step tutorial will go through how to practically build
 necessary game systems and you will end up with a small but
 functioning game. The tutorial starts from scratch. If you did the
-[First Steps Coding](First Steps Coding) tutorial already (this could
-be a good idea but is not necessary) some of the configuration is
-already done. If so, just skip those steps (reviewing that you
-understand what they do).
+[First Steps Coding](First Steps Coding) tutorial already you should have
+some ideas about how to do some of the steps already. 
 
 The following are the (very simplistic and cut-down) features we will
 implement (this was taken from a feature request from a MUSH user new
