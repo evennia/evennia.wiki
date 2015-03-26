@@ -74,7 +74,7 @@ ANSI Color Tags in Evennia
 >   to see the tags separated from their context; it wouldn't be good practice
 >   in real-life coding.
 
-Let's proceede by examples. In your MUD client type:
+Let's proceed by examples. In your MUD client type:
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 say Normal {* Negative
