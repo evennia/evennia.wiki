@@ -156,8 +156,9 @@ tags it comes with a series of potentially confusing behaviors:
   state (`{h`) as something like like \<strong> in HTML:
   it modifies the _appearance_ of a normal foreground color to 
   match its bright counterpart, without changing its normal color.  
-* Finally, after a `{*` colors switch, `{!#` will actually change the background color
-  instead of the foreground:
+* Finally, after a `{*` colors switch when the previous background
+  was set to a dark color (via `{[`), `{!#` will actually change the
+  background color instead of the foreground:
 
     ```
     {*reversed text {!R now BG is red.
