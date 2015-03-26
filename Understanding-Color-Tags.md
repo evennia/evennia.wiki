@@ -161,7 +161,7 @@ pertaining color tags in Evennia: apart from Evennia's translations from- and
 to- ANSI/Xterm, the two systems are independent and transparent to each other.
 
 The bright blue of the previous example was just an Xterm representation of the
-ANSI standard blue. try to change the default settings of your client, so that
+ANSI standard blue. Try to change the default settings of your client, so that
 blue shows as some other color, you'll then realize the difference when Evennia
 is sending a true ANSI color (which will show up according to your settings) and
 when instead it's sending an Xterm representation of that color (which will show
