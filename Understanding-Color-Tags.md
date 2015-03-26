@@ -4,7 +4,7 @@ within Evennia.
 Correct understanding of this topic requires having read the [TextTags][1] page
 and learned Evennia's color tags. Here we'll explain by examples the reasons
 behind the unexpected (or apparently incoherent) behaviors of some color tags,
-as mentioned *en passant *in the [TextTags][2] page.
+as mentioned _en passant_ in the [TextTags][2] page.
 
 [1]: <TextTags>
 
@@ -40,7 +40,7 @@ ANSI
 ====
 
 ANSI has a set of 16 colors, to be more precise: ANSI has 8 basic colors which
-come in *dark *and *bright *flavours—with *dark *being *normal*. The colors are:
+come in _dark_ and _bright_ flavours—with _dark_ being _normal_. The colors are:
 red, green, yellow, blue, magenta, cyan, white and black. White in its dark
 version is usually referred to as gray, and black in its bright version as
 darkgray. Here, for sake of simplicity they'll be referred to as dark and
