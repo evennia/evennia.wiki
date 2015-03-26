@@ -318,7 +318,7 @@ scores as part of its normal output, like this:
 
     >  look Tom
     Tom (combat score: 3)
-    This is a a great warrior.
+    This is a great warrior.
 
 We don't actually have to modify the `look` command itself however. To
 understand why, take a look at how the default `look` is actually
