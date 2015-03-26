@@ -3,6 +3,10 @@
 This documentation details the various text tags supported by Evennia,
 namely *colours*, *command links* and *inline functions*. 
 
+There is also an [Understanding Color Tags](Understanding Color Tags) tutorial
+which expands on the use of ANSI color tags and the pitfalls of mixing
+ANSI and Xterms256 color tags in the same context.
+
 ## Coloured text
 
 *Note that the Documentation does not display colour the way it would
