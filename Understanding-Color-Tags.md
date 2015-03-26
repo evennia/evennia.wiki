@@ -100,7 +100,7 @@ gray. Why is this? Shouldn't it be black text on a white BG? Two things are
 happening here.
 
 As mentioned, ANSI has 8 base colors, the dark ones. The bright ones are
-achieved by means of *highlighting *the base/dark/normal colors, and they only
+achieved by means of *highlighting* the base/dark/normal colors, and they only
 apply to FG.
 
 What happened here is that when we set the bright white FG with `{w`, Evennia
@@ -113,7 +113,7 @@ say {h{!W Bright white FG {* Negative
 
 Furthermore, the Highlight-On property (which only works for BG!) is preserved
 after the FG/BG switch, this being the reason why we see black as darkgray:
-highlighting makes it *bright black *(ie: darkgray).
+highlighting makes it *bright black* (ie: darkgray).
 
 As for the BG being also grey, that is normal—ie: you are seeing *normal white*
 (ie: dark white = gray). Remember that since there are no bright BG colors, the
