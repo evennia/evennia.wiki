@@ -63,8 +63,8 @@ text. But when an author wants to be sure that a given color will show as he
 intended it, she might choose to rely on Xterm256 colors.
 
 Xterm256 doesn't rely on a palette of named colors, it instead represent colors
-by their values. So, a red color could be {[500 (very bright and pure red), or
-{[300 (darker red), and so on.
+by their values. So, a red color could be `{[500` (bright and pure red), or
+`{[300` (darker red), and so on.
 
 ANSI Color Tags in Evennia
 ==========================
