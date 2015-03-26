@@ -172,7 +172,7 @@ affect the way your tags work on the text. For example:
 
 `say {[b Bright Blue BG {* Negative {!Y Dark Yellow {h not bright`
 
-Here the `{h` tag no longer effect the FG color. Even though it was changed via
+Here the `{h` tag no longer affects the FG color. Even though it was changed via
 the `{!` tag, the ANSI system is out-of-tune because of the intrusion of an
 Xterm color (bright blue BG, then moved to FG with `{*`).
 
