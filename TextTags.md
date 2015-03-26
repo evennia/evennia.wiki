@@ -167,6 +167,8 @@ tags it comes with a series of potentially confusing behaviors:
     ```
     {*reversed text {!R now BG is red.
     ```
+For a detailed explanation of these caveats, see [Understanding Color Tags]
+(Understanding Color Tags) tutorial.
 
 
 
