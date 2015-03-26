@@ -83,11 +83,11 @@ say Normal {* Negative
 Evennia should output the word "Normal" normally (ie: gray on black) and
 "Negative" in reversed colors (ie: black on gray).
 
-This is pretty straight forward, the `{*` ANSI *invert *tag switches between
-foreground and background—from now on, **FG **and **BG **shorthands will be used
+This is pretty straight forward, the `{*` ANSI *invert* tag switches between
+foreground and background—from now on, **FG** and **BG** shorthands will be used
 to refer to foreground and background.
 
-But take mental note of this: `{*` has switched *dark white *and *dark black.*
+But take mental note of this: `{*` has switched *dark white* and *dark black*.
 
 Now try this:
 
