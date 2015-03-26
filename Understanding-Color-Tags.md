@@ -19,7 +19,7 @@ clients abide dates back to old day of terminals, and when it comes to colors we
 are dealing with ANSI and Xterm256 standards.
 
 Evennia handles transparently, behind the scenes, all the code required to
-enforce these standards—so, if a user connect with a client which doesn't
+enforce these standards—so, if a user connects with a client which doesn't
 support colors, or supports only ANSI (16 colors), Evennia will take all due
 steps to ensure that the output will be adjusted to look right at the client
 side.
