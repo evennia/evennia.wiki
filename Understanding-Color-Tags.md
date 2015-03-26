@@ -15,7 +15,7 @@ Evennia, ANSI and Xterm256
 ==========================
 
 All modern MUD clients support colors; nevertheless, the standards to which all
-clients abide go back to old day of terminals, and when it comes to colors we
+clients abide dates back to old day of terminals, and when it comes to colors we
 are dealing with ANSI and Xterm256 standards.
 
 Evennia handles transparently, behind the scenes, all the code required to
