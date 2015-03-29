@@ -72,11 +72,7 @@ Contact us if you want to be added to this list!
 - [GIT](http://git-scm.com/)
  - [Documentation](http://git-scm.com/documentation)
  - [Learn GIT in 15 minutes](http://try.github.io/levels/1/challenges/1) (interactive tutorial)
-- [Django South](http://south.aeracode.org/) (database migrations)
- - [Documentation](http://south.readthedocs.org/en/latest/)
-- [Sphinx manual](http://sphinx.pocoo.org/contents.html) (compile documentation)
-- [Doxygen](http://www.stack.nl/~dimitri/doxygen/) (build auto-docs)
-
+ 
 ### Python Info
 
 - [Python Website](http://www.python.org/)
