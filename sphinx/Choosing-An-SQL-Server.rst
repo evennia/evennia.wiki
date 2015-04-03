@@ -21,7 +21,7 @@ in-memory
 | process without any socket overhead, it might well be faster than
 | Postgres/MySQL unless your database is huge.
 
-| The drawback with SQLite3 is that it does not work very well will
+| The drawback with SQLite3 is that it does not work very well with
 | multiple concurrent threads or processes. This has to do with
 | file-locking clashes of the database file. So for a production server
 | making heavy use of process- or threadpools (or when using a

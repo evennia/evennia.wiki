@@ -13,11 +13,17 @@ How to create your own object types
 | ``evennia.DefaultObject`` among its parents. In
 | ``mygame/typeclasses/objects.py`` there is already a class ``Object``
 that
-| inherits from ``DefaultObject`` and that you can inherit from.
+| inherits from ``DefaultObject`` and that you can inherit from. You can
+put
+| your new typeclass directly in that module or you could organize your
+| code in some other way. Here we assume we make a new module
+| ``mygame/typeclasses/flowers.py``:
 
 .. code:: python
 
-        from objects import Object
+        # mygame/typeclasses/flowers.py
+
+        from typeclasses.objects import Object
 
         class Rose(Object):
             """
@@ -30,7 +36,7 @@ that
                 self.db.desc = "This is a pretty rose with thorns."     
 
 | You could save this in the ``mygame/typeclasses/objects.py`` (then
-you’d not need to import ``Object`` or you can
+you’d not need to import ``Object``) or you can
 | put it in a new module. Let’s say we do the latter, making a module
 ``typeclasses/flowers.py``.
 | Now you just need to point to the class *Rose* with the ``@create``
@@ -46,7 +52,7 @@ command to make a new rose:
 .. code:: python
 
         from evennia import create_object
-        new_rose = create_object("game.gamesrc.objects.flowers.Rose", key="MyRose")
+        new_rose = create_object("typeclasses.flowers.Rose", key="MyRose")
 
 | (The ``@create`` command will auto-append the most likely path to your
 | typeclass, if you enter the call manually you have to give the full

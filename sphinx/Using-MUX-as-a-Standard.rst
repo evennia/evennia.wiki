@@ -14,13 +14,14 @@ Using MUX as a Standard
 | similarity is partly historical, these codebases offer very mature
 | feature sets for administration and building.
 
-| We do *not* aim to deliver a fully compatible MUX syntax however.
-| Evennia works very differently from a MUX, notably in the lack of an
-| online softcode language (a policy explained `here`_). The
-| MUX syntax has also grown organically over a very long time and is,
-| frankly, rather arcane in places. So Evennia does not shy from
-| changing the syntax when necessary. The default command syntax should
-| at most be referred to as “MUX-like”.
+| Evennia is *not* a MUX system though. It works very differently
+| in many ways. For example, Evennia deliberately lacks an
+| online softcode language (a policy explained on our
+| `softcode policy page`_). Evennia also does not shy from
+| using its own syntax when deemed appropriate: the MUX syntax has grown
+| organically over a long time and is, frankly, rather arcane in places.
+| All in all the default command syntax should at most be referred
+| to as “MUX-like” or “MUX-inspired”.
 
 Documentation policy
 --------------------
@@ -91,4 +92,4 @@ So
 .. _PennMUSH: http://www.pennmush.org
 .. _TinyMUSH: http://tinymush.sourceforge.net/
 .. _RhostMUSH: http://www.rhostmush.org/
-.. _here: Soft-Code.html
+.. _softcode policy page: Soft-Code.html

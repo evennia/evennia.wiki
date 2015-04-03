@@ -121,7 +121,7 @@ Custom colour config command
 | For completeness, let’s add a custom command so users can turn off
 | their colour display themselves if they want.
 
-| In ``mygame/commands``, reate a new file, call it for example
+| In ``mygame/commands``, create a new file, call it for example
 | ``configcmds.py`` (it’s likely that you’ll want to add other commands
 | for configuration down the line). You can also copy/rename the command
 | template

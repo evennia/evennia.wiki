@@ -21,7 +21,7 @@ Step 1: Creating a custom command
 #. Set the ``locks`` property on the command to a suitable
    `lockstring`_. If you are unsure, use ``"cmd:all()"``.
 #. Give your class a useful **doc** string, this acts as the help entry
-   for the command.
+   for the command (see `Command Auto-help`_).
 #. Define a class method ``func()`` that does stuff. Below is an example
    how it all could look.
 
@@ -189,5 +189,6 @@ See ``evennia/settings_default`` for the other settings.
 
 .. _Commands: Commands.html
 .. _lockstring: Locks#Defining_locks
+.. _Command Auto-help: Help-System#command-auto-help-system
 .. _Command Set documentation: Commands#Command_Sets
 .. _Typeclasses: Typeclasses.html

@@ -147,7 +147,7 @@ instead:
     git clone git@github.com:evennia/evennia.git
 
 Henceforth you just stand in the ``evennia`` directory and use
-``git pull`` to get the latest updates. Next we install Evennia install
+``git pull`` to get the latest updates. Next we install Evennia itself:
 
 ::
 
@@ -241,15 +241,7 @@ instead:
 
 A new folder ``evennia`` appeared. In the future, just stand in this
 folder and do ``git pull`` to get the latest updates. Now we will use
-``pip`` to install all of Evennia’s dependencies. Windows users will
-need to install the ``pypiwin32`` package in addition to the other
-dependencies.
-
-::
-
-    pip install pypiwin32
-
-Next we install Evennia itself.
+``pip`` to install all of Evennia’s dependencies.
 
 ::
 

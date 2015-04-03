@@ -10,7 +10,7 @@ Settings file
 
 | The “Settings” file referenced throughout the documentation is the
 | file ``mygame/server/conf/settings.py``. This is automatically created
-| on the first run of ``manage.py syncdb`` (see the GettingStarted
+| on the first run of ``manage.py syncdb`` (see the `Getting Started`_
 page).
 
 | Since ``mygame/server/conf/settings.py`` is a normal Python module, it
@@ -72,7 +72,7 @@ Apart from the main ``settings.py`` file,
     are interpreted by Evennia as a greeting screen to show when a
     Player first connects. If more than one string variable is present
     in the module a random one will be picked.
--  ``inlinfuncs.py`` - this is where you can define custom `Inline
+-  ``inlinefuncs.py`` - this is where you can define custom `Inline
    functions`_.
 -  ``lockfuncs.py`` - this is one of many possible modules to hold your
     own “safe” *lock functions* to make available to Evennia’s
@@ -124,6 +124,7 @@ ServerConf
 | It’s rarely of use outside the server core itself but may be good to
 | know about if you are an Evennia developer.
 
+.. _Getting Started: Getting-Started.html
 .. _Inline functions: TextTags#inlinefuncs
 .. _Locks: lock%20system
 .. _OOB functions: OOB.html

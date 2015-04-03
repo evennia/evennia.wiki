@@ -144,6 +144,6 @@ can;
 property
 | to ``False`` in your command definition.
 
-.. _Command Auto-help system: Help-System#Command-Auto-help-system
+.. _Command Auto-help system: #command-auto-help-system
 .. _lock definition: Locks.html
 .. _cmdset: Command-Sets.html

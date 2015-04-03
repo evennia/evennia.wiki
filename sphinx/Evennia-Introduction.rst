@@ -118,7 +118,7 @@ Standards/Protocols supported
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Telnet with mud-specific extensions (`MCCP`_, `MSSP`_, `TTYPE`_,
-   `MSDP`_, MXP links)
+   `MSDP`_, GMCP, MXP links)
 -  ANSI, xterm256 colours
 -  SSH
 -  SSL

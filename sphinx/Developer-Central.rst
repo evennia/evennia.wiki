@@ -99,10 +99,10 @@ Group: https://groups.google.com/forum/#!forum/evennia
 .. _Configuration and module plugins: Server-Conf.html
 .. _Expanding Evennia with new database models: New-Models.html
 .. _Running and writing unit tests for Evennia: Unit-Testing.html
-.. _Command System: Command%20System
+.. _Command System: Command-System.html
 .. _Commands: Commands.html
 .. _Command Sets: Command-Sets.html
-.. _Command Auto-help: Help-System#Command-Auto-help-system
+.. _Command Auto-help: Help-System#command-auto-help-system
 .. _Typeclasses: Typeclasses.html
 .. _Attributes: Attributes.html
 .. _Nicks: Nicks.html

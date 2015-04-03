@@ -40,18 +40,20 @@ How to create and test your own Script types
 
 ::
 
-    > @script self = examples.bodyfunctions.BodyFunctions
+    > @script self = bodyfunctions.BodyFunctions
 
-This should cause some random messages to appear at random intervals.
+| This should cause some random messages to appear at random intervals.
+| You can find this example in
+``evennia/contrib/tutorial_examples/bodyfunctions.py``.
 
 ::
 
-    > @script/stop self = examples.bodyfunctions.BodyFunctions 
+    > @script/stop self = bodyfunctions.BodyFunctions 
 
 | This will kill the script again. You can use the ``@scripts`` command
 to
-| list all active scripts in the game. Evennia also creates a few
-| default ones.
+| list all active scripts in the game, if any (there are none by
+default).
 
 | If you add scripts to `Objects`_ the script can then
 | manipulate the object as desired. The script is added to the object’s
@@ -61,10 +63,10 @@ to
 .. code:: python
 
          # add script to myobj's scripthandler
-         myobj.scripts.add("typeclasses.myscripts.CoolScript")
+         myobj.scripts.add("myscripts.CoolScript")
          # alternative way
          from evennia import create_script
-         create_script("typeclasses.myscripts.CoolScript", obj=myobj)
+         create_script("myscripts.CoolScript", obj=myobj)
 
 | A script does not have to be connected to an in-game object. If not it
 | is called a *Global script*. You can create global scripts by simply
@@ -121,10 +123,10 @@ There is one special property:
    first created.
 -  ``is_valid()`` - determines if the script should still be running or
    not. This is called when running ``obj.scripts.validate()``, which
-   you can run manually, but which also Evennia calls during certain
-   situations such as reloads. This is also useful for using scripts as
-   state managers. If the method returns ``False``, the script is
-   stopped and cleanly removed.
+   you can run manually, but which is also called by Evennia during
+   certain situations such as reloads. This is also useful for using
+   scripts as state managers. If the method returns ``False``, the
+   script is stopped and cleanly removed.
 -  ``at_start()`` - this is called when the script starts or is
    unpaused. For persistent scripts this is at least once ever server
    startup. Note that this will *always* be called right away, also if
@@ -182,10 +184,8 @@ There are two ways to create a new Script type:
    newly instanced (and started) script object. If you set the keyword
    ``persistent=True``, the returned Script will survive a server
    reset/reboot too.
-#. Define a new Script `Typeclass`_. This you do in a file
-   in ``game/gamesrc/scripts`` (copy the script template from the
-   ``examples/`` folder so you have something to start from). Below is
-   an
+#. Define a new Script `Typeclass`_. This you can do for
+   example in the module ``evennia/typeclasses/scripts.py``. Below is an
    example Script Typeclass.
 
 .. code:: python
@@ -193,7 +193,7 @@ There are two ways to create a new Script type:
         import random
         from evennia import DefaultScript
 
-        class Weather(Script): 
+        class Weather(DefaultScript): 
             "Displays weather info. Meant to be attached to a room."
             def at_script_creation(self):
                 "Called once, during initial creation"
@@ -223,7 +223,7 @@ There are two ways to create a new Script type:
 
 ::
 
-    myroom.scripts.add(weather.Weather)
+        myroom.scripts.add(weather.Weather)
 
 | Once you have the typeclass written you can feed your Typeclass to the
 | ``create_script`` function directly:
@@ -251,7 +251,7 @@ your
 
 ::
 
-     @script here = weather.Weather 
+         @script here = weather.Weather 
 
 | You can conveniently view and kill running Scripts by using the
 | ``@scripts`` command in-game.

@@ -7,12 +7,7 @@ will be lost.*
 A-Z
 ---
 
-| <<<<<<< HEAD
-| There are 95 entries in the wiki.
-| =======
-| There are 90 entries in the wiki.
-
-                            master
+There are 91 entries in the wiki.
 
 -  `Adding command tutorial`_ - First steps for changing commands.
 -  `Adding object typeclass tutorial`_ - Describes adding a simple
@@ -43,12 +38,6 @@ A-Z
    starting to use the system.
 -  `Coding utils`_ - A non-complete list of some of the useful code
    utilities in src/utils.
-   <<<<<<< HEAD
--  `Colours`_ - Describes the markup for adding colours and other tags to text.
-   ============================================================================
-
-                               master
-
 -  `Command cooldown`_ - A tutorial for making commands that cannot be
    repeated until after a cooldown time has passed.
 -  `Command duration`_ - A tutorial for creating commands that take time
@@ -57,6 +46,7 @@ A-Z
    players to see.
 -  `Command sets`_ - Containers for commands, merges to describe which
    commands are avaiable at any moment.
+-  `Command system`_ - A page about Command system.
 -  `Commands`_ - Main technical description of commands and how they
    work.
 -  `Communications`_ - How to code with Channels, Messages and other
@@ -139,8 +129,6 @@ A-Z
    using different character sets.
 -  `Texttags`_ - Describes the markup for adding colours and other tags
    to text.
--  `Ticker scripts`_ - How to set up tickers that trigger objects at
-   regular intervals.
 -  `Tickerhandler`_ - Used to repeatedly ‘tick’ a method on an Object.
 -  `Turn based combat system`_ - Describes how to build a combat system
    from scratch
@@ -156,6 +144,7 @@ A-Z
 -  `Tutorials`_ - Overview of all tutorial-type documentation.
 -  `Typeclasses`_ - The main technical description of a core concept -
    how Typeclasses are used and work.
+-  `Understanding color tags`_ - A page about Understanding color tags.
 -  `Unit testing`_ - Describes how to expand the code with automatic
    testing suites.
 -  `Updating your game`_ - Describes how to update the source from the
@@ -190,11 +179,11 @@ A-Z
 .. _Choosing an sql server: Choosing-An-SQL-Server.html
 .. _Coding introduction: Coding-Introduction.html
 .. _Coding utils: Coding-Utils.html
-.. _Colours: Colours
 .. _Command cooldown: Command-Cooldown.html
 .. _Command duration: Command-Duration.html
 .. _Command prompt: Command-Prompt.html
 .. _Command sets: Command-Sets.html
+.. _Command system: Command-System.html
 .. _Commands: Commands.html
 .. _Communications: Communications.html
 .. _Connection screen: Connection-Screen.html
@@ -245,7 +234,6 @@ A-Z
 .. _Tags: Tags.html
 .. _Text encodings: Text-Encodings.html
 .. _Texttags: TextTags.html
-.. _Ticker scripts: Ticker-Scripts.html
 .. _Tickerhandler: TickerHandler.html
 .. _Turn based combat system: Turn%20based%20Combat%20System.html
 .. _Tutorial for basic mush like game: Tutorial-for-basic-MUSH-like-game.html
@@ -255,6 +243,7 @@ A-Z
 .. _`Tutorial: tweeting game stats`: Tutorial:%20Tweeting%20Game%20Stats.html
 .. _Tutorials: Tutorials.html
 .. _Typeclasses: Typeclasses.html
+.. _Understanding color tags: Understanding-Color-Tags.html
 .. _Unit testing: Unit-Testing.html
 .. _Updating your game: Updating-Your-Game.html
 .. _Using mux as a standard: Using-MUX-as-a-Standard.html

@@ -379,7 +379,7 @@ GitHub offers private repositories `at a cost`_. Alternatively you could host yo
 | below may vary for other systems, however where possible links will be
 | provided for alternative instructions.
 
-For more help on using Git, please refer to the `Official Github
+For more help on using Git, please refer to the `Official GitHub
 documentation`_.
 
 Setting up Git
@@ -584,7 +584,7 @@ Step 1: Fork the evennia/master repository
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     | Before proceeding with the following step, make sure you have
-    | registered and created an account on `Github.com`_. This is
+    | registered and created an account on `GitHub.com`_. This is
     necessary in order to
     | create a fork of Evennia’s master repository, and to push your
     commits
@@ -712,7 +712,7 @@ Sharing your Code Publicly
 
 | Up to this point your ``myfix`` branches only exist on
 | your local computer. No one else can see them. If you want a copy of
-| those branches to also appear in your online fork on github, make sure
+| those branches to also appear in your online fork on GitHub, make sure
 | to have checked out your “mygame” branch and then run the following:
 
 ::
@@ -726,7 +726,7 @@ flag
 | can just use ``git push`` from your mygame branch to push your changes
 | online. This is a great way to keep your source backed-up and
 | accessible. Remember though that unless you have paid for a “private”
-| repository at Github everyone will be able to browse and download your
+| repository at GitHub everyone will be able to browse and download your
 | code (same way as you can with Evennia itself).
 
 *Note: If you hadn’t setup a public key on GitHub or aren’t asked for
@@ -783,12 +783,12 @@ Committing fixes to Evennia
 
 | Make sure to always make clear and descriptive commit messages so it’s
 | easy to see what you intended. To refer to issue number 123, write
-| ``#123``, it will turn to a link on github. If you include the text
+| ``#123``, it will turn to a link on GitHub. If you include the text
 | “Resolves #123”, that issue will be auto-closed on GitHub if your
 | commit gets merged into main Evennia. Also please put commands
 | starting with ``@`` within backticks \`, for example \`@examine\`. The
-| reason for this is because github uses ``@username`` to refer to
-github
+| reason for this is because GitHub uses ``@username`` to refer to
+GitHub
 | users, so if you forget the ticks, any user happening to be named
 | ``examine`` will get a notification.
 
@@ -804,7 +804,7 @@ github
 
 | The ``-u`` flag is only needed the first time - this tells GIT to
 create
-| a remove branch. If you already created the remote branch earlier,
+| a remote branch. If you already created the remote branch earlier,
 | just stand in your ``fixing_strange_bug`` branch and do ``git push``.
 
 | You next need to tell the Evennia developers that they should merge
@@ -891,17 +891,10 @@ GIT tips and tricks
     # - search (grep) codebase for a search criterion
     git config --global alias.grep 'grep -Ii'
 
-| <<<<<<< HEAD
-| To get a further feel for GIT there is also `a good youtube talk about
-it`_ - it’s a bit long but it will help you understand the underlying
-ideas behind GIT (which in turn makes it a lot more intuitive to use).
-| =======
 | To get a further feel for GIT there is also `a good youtube talk about
 it`_ - it’s a bit
 | long but it will help you understand the underlying ideas behind GIT
 | (which in turn makes it a lot more intuitive to use).
-
-                            master
 
 .. _here: http://en.wikipedia.org/wiki/Version_control
 .. _Official Github documentation: https://help.github.com/articles/set-up-git#platform-all
@@ -915,6 +908,8 @@ it`_ - it’s a bit
 .. _BitBucket: https://bitbucket.org/
 .. _not too big: https://bitbucket.org/plans
 .. _: A%20tutorial%20on%20using%20version%20control%20for%20your%20own%20sanity%20and%20safety.
+.. _Official GitHub documentation: https://help.github.com/articles/set-up-git#platform-all
+.. _GitHub.com: https://github.com/
 .. _this
 page: https://github.com/evennia/evennia
 .. _Issue Tracker: https://github.com/evennia/evennia/issues

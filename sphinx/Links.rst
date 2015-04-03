@@ -111,10 +111,6 @@ Tools
 -  `GIT`_
 -  `Documentation <http://git-scm.com/documentation>`__
 -  `Learn GIT in 15 minutes`_ (interactive tutorial)
--  `Django South`_ (database migrations)
--  `Documentation <http://south.readthedocs.org/en/latest/>`__
--  `Sphinx manual`_ (compile documentation)
--  `Doxygen`_ (build auto-docs)
 
 Python Info
 ~~~~~~~~~~~
@@ -178,9 +174,6 @@ Credits
 .. _Twisted homepage: http://twistedmatrix.com/
 .. _GIT: http://git-scm.com/
 .. _Learn GIT in 15 minutes: http://try.github.io/levels/1/challenges/1
-.. _Django South: http://south.aeracode.org/
-.. _Sphinx manual: http://sphinx.pocoo.org/contents.html
-.. _Doxygen: http://www.stack.nl/~dimitri/doxygen/
 .. _Python Website: http://www.python.org/
 .. _Tutorial: http://docs.python.org/tut/tut.html
 .. _Library Reference: http://docs.python.org/lib/lib.html

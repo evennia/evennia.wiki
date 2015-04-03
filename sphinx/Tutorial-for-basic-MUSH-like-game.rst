@@ -7,13 +7,11 @@ Tutorial for basic MUSH like game
 | are of course useful as a reference also to those wanting to make
 | other types of games.
 
-| The tutorial will step-by-step go through how to practically build
+| The step-by-step tutorial will go through how to practically build
 | necessary game systems and you will end up with a small but
 | functioning game. The tutorial starts from scratch. If you did the
-| `First Steps Coding`_ tutorial already (this could
-| be a good idea but is not necessary) some of the configuration is
-| already done. If so, just skip those steps (reviewing that you
-| understand what they do).
+| `First Steps Coding`_ tutorial already you should have
+| some ideas about how to do some of the steps already.
 
 | The following are the (very simplistic and cut-down) features we will
 | implement (this was taken from a feature request from a MUSH user new
@@ -24,11 +22,13 @@ Tutorial for basic MUSH like game
 -  Have a command (e.g. +setpower 4) that sets their power. (stand-in
    for character generation code)
 -  Have a command (e.g. +attack) that lets them roll their power and
-   produce a Combat Score between 1 and 10\*Power, displaying the result
-   and editing their object to record this number. (stand-in for
-   +actions in the command code)
+   produce a Combat Score
+    between 1 and 10\*Power, displaying the result and editing their
+   object to record this number.
+    (stand-in for +actions in the command code)
 -  Have a command that displays everyone in the room and what their most
-   recent Combat Score roll was. (stand-in for the combat code)
+   recent Combat Score roll
+    was. (stand-in for the combat code)
 -  Have a command (e.g. +createNPC Jenkins) that creates an NPC with
    full abilities
 -  Have a command to control NPCs, such as +npc/cmd (name)=(command)
@@ -60,16 +60,16 @@ Make your changes in the ``mygame/typeclasses/characters.py`` file:
 
 .. code:: python
 
-        from evennia import DefaultCharacter
-        
-        class Character(DefaultCharacter):
-            """
-             [...]
-            """
-            def at_object_creation(self):
-                "This is called when object is first created, only."   
-                self.db.power = 1         
-                self.db.combat_score = 1
+    from evennia import DefaultCharacter
+
+    class Character(DefaultCharacter):
+        """
+         [...]
+        """
+        def at_object_creation(self):
+            "This is called when object is first created, only."   
+            self.db.power = 1         
+            self.db.combat_score = 1
 
 | We defined two new `Attributes`_ ``power`` and ``combat_score``
 | and set them to default values. Note that only *new* characters will
@@ -80,7 +80,7 @@ called
 
 ::
 
-     @typeclass/force/reset self=character.Character
+     @typeclass/force/reset self=characters.Character
 
 Character Generation
 --------------------
@@ -89,7 +89,7 @@ Character Generation
 generation area”. Evennia also supports full OOC menu-driven character
 | generation, but for this example, a simple start room is enough. When
 | in this room (or rooms) we allow character generation commands. In
-| fact - character generation commands will *only* be available in such
+| fact, character generation commands will *only* be available in such
 | rooms.
 
 | Note that this again is made so as to be easy to expand to a
@@ -102,7 +102,7 @@ command
 What we need are the following:
 
 -  One character generation `Command`_ to set the “Power” on the
-   Character
+   Character.
 -  A chargen `CmdSet`_ to hold this command. Lets call it ChargenCmdset.
 -  A custom ChargenRoom type that makes this set of commands available
    to players in such rooms.
@@ -116,55 +116,57 @@ The +setpower command
 | split your commands into multiple module if you prefered.
 
 | For this tutorial character generation will only consist of one
-| `Command`_ on the following MUSH-like form:
+| `Command`_ to set the Character
+| s “power” stat. It will be called on the following MUSH-like form:
 
 ::
 
      +setpower 4
 
 | Open ``command.py`` file. It contains documented empty
-| templates for the base command and the “MuxCommand” type used in
-| default Evennia. For these simple MUSH-like commands we only need the
+| templates for the base command and the “MuxCommand” type used by
+| default in Evennia. For these simple MUSH-like commands we only need
+the
 | basic type.
 
 Add the following to the end of the ``command.py`` file:
 
 .. code:: python
 
-        # end of commands.py
-        from evennia import Command # just for clarity; already imported above
+    # end of commands.py
+    from evennia import Command # just for clarity; already imported above
 
-        class CmdSetPower(Command):
-            """
-            set the power of a character
+    class CmdSetPower(Command):
+        """
+        set the power of a character
+
+        Usage: 
+          +setpower <1-10>
+
+        This sets the power of the current character. This can only be 
+        used during character generation.    
+        """
         
-            Usage: 
-              +setpower <1-10>
-        
-            This sets the power of the current character. This can only be 
-            used during character generation.    
-            """
-            
-            key = "+setpower"
-            help_category = "mush"
-        
-            def func(self):
-                "This performs the actual command"
-                errmsg = "You must supply a number between 1 and 10."
-                if not self.args:
-                    self.caller.msg(errmsg)      
-                    return
-                try:
-                    power = int(self.args)  
-                except ValueError:
-                    self.caller.msg(errmsg)
-                    return
-                if not (1 <= power <= 10):
-                    self.caller.msg(errmsg)
-                    return
-                # at this point the argument is tested as valid. Let's set it.
-                self.caller.db.power = power
-                self.caller.msg("Your Power was set to %i." % power)
+        key = "+setpower"
+        help_category = "mush"
+
+        def func(self):
+            "This performs the actual command"
+            errmsg = "You must supply a number between 1 and 10."
+            if not self.args:
+                self.caller.msg(errmsg)      
+                return
+            try:
+                power = int(self.args)  
+            except ValueError:
+                self.caller.msg(errmsg)
+                return
+            if not (1 <= power <= 10):
+                self.caller.msg(errmsg)
+                return
+            # at this point the argument is tested as valid. Let's set it.
+            self.caller.db.power = power
+            self.caller.msg("Your Power was set to %i." % power)
 
 | This is a pretty straightforward command. We do some error checking,
 | then set the power on ourself. We use a ``help_category`` of “mush”
@@ -182,30 +184,30 @@ for
 
 .. code:: python
 
-         from commands import command
+    from commands import command
 
 | Next scroll down and define a new command set at the end of this file,
 | to hold only our chargen-specific command(s):
 
 .. code:: python
 
-        # end of cmdset.py
-        
-        class ChargenCmdset(CmdSet):
-            """
-            This cmdset it used in character generation areas.
-            """
-            key = "Chargen"
-            def at_cmdset_creation(self):
-                "This is called at initialization"
-                self.add(commands.CmdSetPower()) 
+    # end of default_cmdsets.py
+
+    class ChargenCmdset(CmdSet):
+        """
+        This cmdset it used in character generation areas.
+        """
+        key = "Chargen"
+        def at_cmdset_creation(self):
+            "This is called at initialization"
+            self.add(commands.CmdSetPower()) 
 
 | In the future you can add any number of commands to this cmdset, to
 | expand your character generation system as you desire. Now we need to
 | actually put that cmdset on something so it’s made available to users.
 | We could put it directly on the Character, but that would make it
 | available all the time. It’s cleaner to put it on a room, so it’s only
-| available when players are in the room.
+| available when players are in that room.
 
 Chargen areas
 ~~~~~~~~~~~~~
@@ -215,18 +217,18 @@ Chargen areas
 
 .. code:: python
 
-        # end of rooms.py
+    # end of rooms.py
 
-        from commands.command import ChargenCmdset
+    from commands.default_cmdsets import ChargenCmdset
 
-        class ChargenRoom(Room):
-            """
-            This room class is used by character-generation rooms. It makes
-            the ChargenCmdset available.
-            """
-            def at_object_creation(self):
-                "this is called only at first creation"
-                self.cmdset.add(ChargenCmdset, permanent=True)
+    class ChargenRoom(Room):
+        """
+        This room class is used by character-generation rooms. It makes
+        the ChargenCmdset available.
+        """
+        def at_object_creation(self):
+            "this is called only at first creation"
+            self.cmdset.add(ChargenCmdset, permanent=True)
 
 | Note how new rooms created with this typeclass will always start with
 | ``ChargenCmdset`` on themselves. Don’t forget the ``permanent=True``
@@ -255,12 +257,15 @@ Testing chargen
 
      chargen
 
-| Being in the chargen room you should now have the ``+setpower``
-command
-| available, so test it out. When you leave (via the ``finish`` exit),
-the
-| command will go away. Use ``ex me`` (as a privileged user) to check so
-| the ``Power`` `Attribute`_ has been set correctly.
+| This should bring you to the chargen room. Being in there you should
+now
+| have the ``+setpower`` command available, so test it out. When you
+leave
+| (via the ``finish`` exit), the command will go away and trying
+``+setpower``
+| should now give you a command-not-found error. Use ``ex me`` (as a
+| privileged user) to check so the ``Power`` `Attribute`_ has been
+| set correctly.
 
 | If things are not working, make sure your typeclasses and commands are
 | free of bugs and that you have entered the paths to the various
@@ -271,56 +276,59 @@ Combat System
 -------------
 
 | We will add our combat command to the default command set, meaning it
-| will be available to everyone at all times.
-
-| The combat system consists of a way to roll a random result
-| (``+attack``). This should store the generated value to produce a
-| “combat score”. Others should then be able to list all current combat
-| scores in the room. We could do this by simply adding a second command
-| named something like ``+combatscores``, but we will instead let the
-| default ``look`` command do the heavy lifting for us and display our
-| scores as part of its normal output.
+| will be available to everyone at all times. The combat system consists
+| of a ``+attack`` command to get how successful our attack is. We also
+| change the default ``look`` command to display the current combat
+score.
 
 Attacking with the +attack command
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| Attacking in this simple system means rolling a random “combat score”
+| influenced by the ``power`` stat set during Character generation:
+
+::
+
+    > +attack
+    You +attack with a combat score of 12!
 
 | Go back to ``mygame/commands/commands.py`` and add the command to the
 | end like this:
 
 .. code:: python
 
-        import random
-        
-        class CmdAttack(Command):
-            """
-            issues an attack 
-        
-            Usage: 
-                +attack 
-        
-            This will calculate a new combat score based on your Power.
-            Your combat score is visible to everyone in the same location.
-            """
-            key = "+attack"
-            help_category = "mush"
-        
-            def func(self):
-                "Calculate the random score between 1-10*Power"
-                caller = self.caller
-                power = caller.db.power
-                if not power:
-                    # this can happen if caller is not of 
-                    # our custom Character typeclass 
-                    power = 1
-                combat_score = random.randint(1, 10 * power)
-                caller.db.combat_score = combat_score
-        
-                # announce
-                message = "%s +attack%s with a combat score of %s!"
-                caller.msg(message % ("You", "", combat_score))
-                caller.location.msg_contents(message % 
-                                             (caller.key, "s", combat_score),
-                                             exclude=caller)
+    import random
+
+    class CmdAttack(Command):
+        """
+        issues an attack 
+
+        Usage: 
+            +attack 
+
+        This will calculate a new combat score based on your Power.
+        Your combat score is visible to everyone in the same location.
+        """
+        key = "+attack"
+        help_category = "mush"
+
+        def func(self):
+            "Calculate the random score between 1-10*Power"
+            caller = self.caller
+            power = caller.db.power
+            if not power:
+                # this can happen if caller is not of 
+                # our custom Character typeclass 
+                power = 1
+            combat_score = random.randint(1, 10 * power)
+            caller.db.combat_score = combat_score
+
+            # announce
+            message = "%s +attack%s with a combat score of %s!"
+            caller.msg(message % ("You", "", combat_score))
+            caller.location.msg_contents(message % 
+                                         (caller.key, "s", combat_score),
+                                         exclude=caller)
 
 | What we do here is simply to generate a “combat score” using Python’s
 | inbuilt ``random.randint()`` function. We then store that and echo the
@@ -333,7 +341,7 @@ Attacking with the +attack command
 
 .. code:: python
 
-         self.add(mushcommands.CmdAttack)
+    self.add(mushcommands.CmdAttack)
 
 | ``@reload`` Evennia and the ``+attack`` command should be available to
 | you. Run it and use e.g. ``@ex`` to make sure the ``combat_score``
@@ -342,14 +350,17 @@ Attacking with the +attack command
 Have “look” show combat scores
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| Next we want to be able to display the combat score of a given
-| Character just by looking at them.
+| Players should be able to view all current combat scores in the room.
+| We could do this by simply adding a second command
+| named something like ``+combatscores``, but we will instead let the
+| default ``look`` command do the heavy lifting for us and display our
+| scores as part of its normal output, like this:
 
 ::
 
-     >  look Tom
+    >  look Tom
     Tom (combat score: 3)
-    This is a a great warrior.
+    This is a great warrior.
 
 | We don’t actually have to modify the ``look`` command itself however.
 To
@@ -378,30 +389,30 @@ online
 
 .. code:: python
 
-        class Character(DefaultCharacter):
+    class Character(DefaultCharacter):
+        """
+         [...]
+        """
+        def at_object_creation(self):
+            "This is called when object is first created, only."   
+            self.db.power = 1         
+            self.db.combat_score = 1
+
+        def return_appearance(self, looker):
             """
-             [...]
+            The return from this method is what
+            looker sees when looking at this object.
             """
-            def at_object_creation(self):
-                "This is called when object is first created, only."   
-                self.db.power = 1         
-                self.db.combat_score = 1
-        
-            def return_appearance(self, looker):
-                """
-                The return from this method is what
-                looker sees when looking at this object.
-                """
-                text = super(Character, self).return_appearance(looker)
-                cscore = " (combat score: %s)" % self.db.combat_score
-                if "\n" in text:
-                    # text is multi-line, add score after first line
-                    first_line, rest = text.split("\n", 1)
-                    text = first_line + cscore + "\n" + rest
-                else:
-                    # text is only one line; add score to end
-                    text += cscore
-                return text
+            text = super(Character, self).return_appearance(looker)
+            cscore = " (combat score: %s)" % self.db.combat_score
+            if "\n" in text:
+                # text is multi-line, add score after first line
+                first_line, rest = text.split("\n", 1)
+                text = first_line + cscore + "\n" + rest
+            else:
+                # text is only one line; add score to end
+                text += cscore
+            return text
 
 | What we do is to simply let the default ``return_appearance`` do its
 | thing (``super`` will call the parent’s version of the same method).
@@ -438,6 +449,14 @@ Locks`_.
 Creating an NPC with +createNPC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+| We need a command for creating the NPC, this is a very
+| straightforward command:
+
+::
+
+    > +createnpc Anna
+    You created the NPC 'Anna'.  
+
 At the end of ``commands.py``, create our new command:
 
 .. code:: python
@@ -472,13 +491,14 @@ At the end of ``commands.py``, create our new command:
             name = self.args.capitalize()
             # create npc in caller's location
             npc = create_object("characters.Character", 
-                                   key=name, 
-                                   location=caller.location,
-                                   locks="edit:id(%i) and perm(Builders)" % caller.id)
+                          key=name, 
+                          location=caller.location,
+                          locks="edit:id(%i) and perm(Builders)" % caller.id)
             # announce 
             message = "%s created the NPC '%s'."
             caller.msg(message % ("You", name)) 
-            caller.location.msg_contents(message % (caller.key, name), exclude=caller)        
+            caller.location.msg_contents(message % (caller.key, name), 
+                                                    exclude=caller)        
 
 | Here we define a ``+createnpc`` (``+createNPC`` works too) that is
 | callable by everyone *not* having the ``nonpcs``
@@ -523,83 +543,88 @@ Editing the NPC with +editNPC
 | re-work our old ``+setpower`` command, but let’s try something more
 | useful. Let’s make a ``+editNPC`` command.
 
+::
+
+    > +editNPC Anna/power = 10
+    Set Anna's property 'power' to 10. 
+
 | This is a slightly more complex command. It goes at the end of your
 | ``commands.py`` file as before.
 
 .. code:: python
 
-        class CmdEditNPC(Command):
-            """
-            edit an existing NPC
-        
-            Usage: 
-              +editnpc <name>[/<attribute> [= value]]
-             
-            Examples:
-              +editnpc mynpc/power = 5
-              +editnpc mynpc/power    - displays power value
-              +editnpc mynpc          - shows all editable 
-                                        attributes and values
-        
-            This command edits an existing NPC. You must have 
-            permission to edit the NPC to use this.
-            """
-            key = "+editnpc"
-            aliases = ["+editNPC"]
-            locks = "cmd:not perm(nonpcs)"
-            help_category = "mush" 
-        
-            def parse(self):
-                "We need to do some parsing here"
-                args = self.args
-                propname, propval = None, None
-                if "=" in args: 
-                    args, propval = [part.strip() for part in args.rsplit("=", 1)]     
-                if "/" in args:
-                    args, propname = [part.strip() for part in args.rsplit("/", 1)]
-                # store, so we can access it below in func()
-                self.name = args
-                self.propname = propname
-                # a propval without a propname is meaningless
-                self.propval = propval if propname else None
-        
-            def func(self):
-                "do the editing"
-        
-                allowed_propnames = ("power", "attribute1", "attribute2")
+    class CmdEditNPC(Command):
+        """
+        edit an existing NPC
+
+        Usage: 
+          +editnpc <name>[/<attribute> [= value]]
          
-                caller = self.caller
-                if not self.args or not self.name:
-                    caller.msg("Usage: +editnpc name[/propname][=propval]")            
-                    return
-                npc = caller.search(self.name)
-                if not npc:
-                    return 
-                if not npc.access(caller, "edit"):
-                    caller.msg("You cannot change this NPC.")
-                    return         
-                if not self.propname:
-                    # this means we just list the values
-                    output = "Properties of %s:" % npc.key
-                    for propname in allowed_propnames: 
-                        propvalue = npc.attributes.get(propname, default="N/A")
-                        output += "\n %s = %s" % (propname, propvalue)
-                    caller.msg(output)
-                elif self.propname not in allowed_propnames: 
-                    caller.msg("You may only change %s." % 
-                                      ", ".join(allowed_propnames))
-                elif self.propval:
-                    # assigning a new propvalue
-                    # in this example, the properties are all integers...
-                    intpropval = int(self.propval)  
-                    npc.attributes.add(self.propname, intpropval) 
-                    caller.msg("Set %s's property '%s' to %s" %
-                                 (npc.key, self.propname, self.propval))
-                else:
-                    # propname set, but not propval - show current value
-                    caller.msg("%s has property %s = %s" % 
-                                     (npc.key, self.propname, 
-                                      npc.attributes.get(propname, default="N/A")))
+        Examples:
+          +editnpc mynpc/power = 5
+          +editnpc mynpc/power    - displays power value
+          +editnpc mynpc          - shows all editable 
+                                    attributes and values
+
+        This command edits an existing NPC. You must have 
+        permission to edit the NPC to use this.
+        """
+        key = "+editnpc"
+        aliases = ["+editNPC"]
+        locks = "cmd:not perm(nonpcs)"
+        help_category = "mush" 
+
+        def parse(self):
+            "We need to do some parsing here"
+            args = self.args
+            propname, propval = None, None
+            if "=" in args: 
+                args, propval = [part.strip() for part in args.rsplit("=", 1)] 
+            if "/" in args:
+                args, propname = [part.strip() for part in args.rsplit("/", 1)]
+            # store, so we can access it below in func()
+            self.name = args
+            self.propname = propname
+            # a propval without a propname is meaningless
+            self.propval = propval if propname else None
+
+        def func(self):
+            "do the editing"
+
+            allowed_propnames = ("power", "attribute1", "attribute2")
+     
+            caller = self.caller
+            if not self.args or not self.name:
+                caller.msg("Usage: +editnpc name[/propname][=propval]") 
+                return
+            npc = caller.search(self.name)
+            if not npc:
+                return
+            if not npc.access(caller, "edit"):
+                caller.msg("You cannot change this NPC.")
+                return 
+            if not self.propname:
+                # this means we just list the values
+                output = "Properties of %s:" % npc.key
+                for propname in allowed_propnames: 
+                    propvalue = npc.attributes.get(propname, default="N/A")
+                    output += "\n %s = %s" % (propname, propvalue)
+                caller.msg(output)
+            elif self.propname not in allowed_propnames: 
+                caller.msg("You may only change %s." % 
+                                  ", ".join(allowed_propnames))
+            elif self.propval:
+                # assigning a new propvalue
+                # in this example, the properties are all integers...
+                intpropval = int(self.propval)  
+                npc.attributes.add(self.propname, intpropval) 
+                caller.msg("Set %s's property '%s' to %s" %
+                             (npc.key, self.propname, self.propval))
+            else:
+                # propname set, but not propval - show current value
+                caller.msg("%s has property %s = %s" % 
+                             (npc.key, self.propname, 
+                              npc.attributes.get(propname, default="N/A")))
 
 | This command example shows off the use of more advanced parsing but
 | otherwise it’s mostly error checking. It searches for the given npc in
@@ -629,49 +654,54 @@ Making the NPC do stuff - the +npc command
 | commands a player does. What it doesn’t have access to are Session and
 | Player-based cmdsets (which means, among other things that they cannot
 | chat on channels, but they could do that if you just added those
-| commands).
+| commands). This makes the ``+npc`` command simple:
 
-| This makes the ``+npc`` command simple. Again, add to the end of your
-| ``commands.py`` module:
+::
+
+    +npc Anna = say Hello!
+    Anna says, 'Hello!'
+
+Again, add to the end of your ``commands.py`` module:
 
 .. code:: python
 
-        class CmdNPC(Command):
-            """
-            controls an NPC
-        
-            Usage: 
-                +npc <name> = <command>
-        
-            This causes the npc to perform a command as itself. It will do so with its
-            own permissions and accesses. 
-            """
-            key = "+npc"
-            locks = "call:not perm(nonpcs)"
-            help_category = "mush"
-        
-            def parse(self):
-                "Simple split of the = sign"
-                name, cmdname = None, None
-                if "=" in self.args:
-                    name, cmdname = [part.strip() for part in self.args.rsplit("=", 1)]
-                self.name, self.cmdname = name, cmdname
-        
-            def func(self):
-                "Run the command"
-                caller = self.caller
-                if not self.cmdname:
-                    caller.msg("Usage: +npc <name> = <command>")
-                    return
-                npc = caller.search(self.name)   
-                if not npc:
-                    return
-                if not npc.access(caller, "edit"):
-                    caller.msg("You may not order this NPC to do anything.")
-                    return
-                # send the command order
-                npc.execute_cmd(self.cmdname)
-                caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname))
+    class CmdNPC(Command):
+        """
+        controls an NPC
+
+        Usage: 
+            +npc <name> = <command>
+
+        This causes the npc to perform a command as itself. It will do so
+        with its own permissions and accesses. 
+        """
+        key = "+npc"
+        locks = "call:not perm(nonpcs)"
+        help_category = "mush"
+
+        def parse(self):
+            "Simple split of the = sign"
+            name, cmdname = None, None
+            if "=" in self.args:
+                name, cmdname = [part.strip() 
+                                 for part in self.args.rsplit("=", 1)]
+            self.name, self.cmdname = name, cmdname
+
+        def func(self):
+            "Run the command"
+            caller = self.caller
+            if not self.cmdname:
+                caller.msg("Usage: +npc <name> = <command>")
+                return
+            npc = caller.search(self.name)   
+            if not npc:
+                return
+            if not npc.access(caller, "edit"):
+                caller.msg("You may not order this NPC to do anything.")
+                return
+            # send the command order
+            npc.execute_cmd(self.cmdname)
+            caller.msg("You told %s to do '%s'." % (npc.key, self.cmdname))
 
 | Note that if you give an erroneous command, you will not see any error
 | message, since that error will be returned to the npc object, not to
@@ -680,7 +710,7 @@ Making the NPC do stuff - the +npc command
 
 .. code:: python
 
-         npc.execute_cmd(self.cmdname, sessid=self.caller.sessid)
+    npc.execute_cmd(self.cmdname, sessid=self.caller.sessid)
 
 | Another thing to remember is however that this is a very simplistic
 | way to control NPCs. Evennia supports full puppeting very easily. A
@@ -694,8 +724,8 @@ Concluding remarks
 ------------------
 
 | This ends the tutorial. It looks like a lot of text but the amount of
-| code you have to write is actually relatively minor. You should have a
-| basic skeleton of a game at this point and a feel for what is involved
+| code you have to write is actually relatively short. At this point you
+| should have a basic skeleton of a game and a feel for what is involved
 | in coding your game.
 
 | From here on you could build a few more ChargenRooms and link that to
@@ -705,12 +735,13 @@ Concluding remarks
 | The simple “Power” game mechanic should be easily expandable to
 | something more full-fledged and useful, same is true for the combat
 | score principle. The ``+attack`` could be made to target a specific
-| player (or npc) and automatically compare the two’s relevant
+| player (or npc) and automatically compare their relevant
 | attributes to determine a result.
 
-| To continue from here, you can take a look at the `Tutorial World`_.
-For more specific ideas, see the
-| `other tutorials and hints`_ as well as the `Developer Central`_.
+| To continue from here, you can take a look at the
+| `Tutorial World`_. For more specific
+| ideas, see the `other tutorials and hints`_ as well
+| as the `Developer Central`_.
 
 .. _First Steps Coding: First-Steps-Coding.html
 .. _Attributes: Attributes.html

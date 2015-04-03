@@ -53,8 +53,8 @@ Resetting your database
 | Should you ever want to start over completely from scratch, there is
 | no need to re-download Evennia or anything like that. You just need to
 | clear your database. Once you are done, you just rebuild it from
-| scratch as described in step 2 of the `Getting Started
-guide <Getting%20Started>`__.
+| scratch as described in `step 2`_
+| of the `Getting Started guide`_.
 
 First stop a running server with
 
@@ -86,7 +86,7 @@ that’s
 
 ::
 
-     python manage.py dbshell
+     evennia dbshell
 
 In e.g. MySQL you can then do something like this (assuming your MySQL
 database is named “Evennia”:
@@ -122,8 +122,9 @@ More about schema migrations
 | source. Those tell the system exactly how to implement the change so
 | you don’t have to do so manually. When a migration has been added we
 | will tell you so on Evennia’s mailing lists and in commit messages -
-| you then just run ``manage.py migrate`` to be up-to-date again.
+| you then just run ``evennia migrate`` to be up-to-date again.
 
 .. _Getting Started guide: Getting-Started.html
-.. _here: http://code.google.com/p/evennia/source/list
+.. _here: https://github.com/evennia/evennia/blob/master/CHANGELOG.md
 .. _mailing list: https://groups.google.com/forum/#!forum/evennia
+.. _step 2: Getting%20Started#step-2-setting-up-your-game

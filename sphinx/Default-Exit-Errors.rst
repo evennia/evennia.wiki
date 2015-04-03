@@ -69,9 +69,13 @@ commands`_. What you need to do is to create
             key = "west"
             aliases = ["w"]
 
-| What happens henceforth is that if you are in a room with an Exit
-| object (let’s say it’s “north”), that command will overload your
-| default error command also named “north”. But if you enter an
+| Make sure to add these to the ``CharacterCmdSet`` class in
+| ``mygame/commands/default_cmdsets.py``. What happens henceforth is
+that if you
+| are in a room with an Exitobject (let’s say it’s “north”), the proper
+Exit-command
+| will overload your default error command also named “north”. But if
+you enter an
 | direction without having a matching exit for it, you will fallback to
 | your default error commands:
 
@@ -115,8 +119,9 @@ this:
 | there is an alias match, the system determines our ``CmdExitError`` to
 | be identical. It is thus overloaded by the Exit command (which also
 | correctly defaults to a higher priority). The result is that you can
-| go through the exit normally but none of the custom error messages are
-| available.
+| go through the exit normally but none of the error messages for the
+| other directions are available since the single error command was
+| completely overloaded by the single matching “north” command.
 
 .. _Exit Object: Objects.html
 .. _Exit

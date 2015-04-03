@@ -84,26 +84,26 @@ Default command sets
 | See further down for more explanations.
 
 -  *DefaultSession*
-    (``src.commands.default.cmdset_session.SessionCmdSet`` - this is
+    (``mygame.commands.default_cmdsets.SessionCmdSet`` - this is
     stored on the `Sessions`_ once authenticated. This
     command set holds no commands by default. It is meant to hold
     session-specific OOC things, such as character-creation systems.
     The default to use is set by ``settings.CMDSET_SESSION``. This
     command set has a merge priority of ``-20``.
--  *DefaultPlayer* (``src.commands.default.cmdset_player.PlayerCmdSet``)
+-  *DefaultPlayer* (``mygame.commands.default_cmdsets.PlayerCmdSet``)
     this is stored on the `Player`_ and contains
     account-centric OOC commands, such as the commands for sending
     text to channels or admin commands for staff. It is set by
     ``settings.CMDSET_PLAYER``. Its merge priority is ``-10``.
 -  *DefaultCharacter*
-    (``src.commands.default.cmdset_character.CharacterCmdSet``) - this
+    (``mygame.commands.default_cmdsets.CharacterCmdSet``) - this
     is finally stored on Character objects and holds all IC commands
     available to that Character. This is the biggest cmdset. For it to
     be available to the player, the Character must be puppeted. The
     cmdset to use is set by ``settings.CMDSET_CHARACTER``. Its merge
     priority is ``0``.
 -  *DefaultUnloggedin*
-    (``src.commands.default.cmdset_unloggedin.UnloggedinCmdSet``) - this
+    (``mygame.commands.default_cmdsets.UnloggedinCmdSet``) - this
     cmdset holds the commands used before you have authenticated to
     the server, such as the login screen, connect, create character
     and so on. You can change the path to this set in
@@ -122,8 +122,9 @@ Defining Command Sets
 ---------------------
 
 | A CmdSet is, as most things in Evennia, defined as a Python class
-| inheriting from the correct parent (``ev.CmdSet`` or
-| ``src.commands.cmdset.CmdSet``). The CmdSet class only needs to define
+| inheriting from the correct parent (``evennia.CmdSet``, which is a
+shortcut to ``evennia.commands.cmdset.CmdSet``). The CmdSet class only
+needs to define
 | one method, called ``at_cmdset_creation()``. All other class
 parameters
 | are optional, but are used for more advanced set manipulation and
@@ -131,8 +132,14 @@ parameters
 
 .. code:: python
 
-        from ev import CmdSet
-        from game.gamesrc.commands import mycommands
+        # file mygame/commands/mycmdset.py
+
+        from evennia import CmdSet
+
+        # this is a theoretical custom module with commands we 
+        # created previously: mygame/commands/mycommands.py
+        from commands import mycommands
+
         class MyCmdSet(CmdSet):    
             def at_cmdset_creation(self):
                 """
@@ -172,7 +179,7 @@ You should now be able to use the command.
 
 .. code:: python
 
-        @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+        @py self.cmdset.add('commands.mycmdset.MyCmdSet')
 
 | This will stay with you until you ``@reset`` or ``@shutdown`` the
 server,
@@ -180,7 +187,7 @@ server,
 
 .. code:: python
 
-        @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
+        @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 
 | For a quick tutorial on setting up things more permanently read the
 | `Step by step tutorial`_ for a different way
@@ -226,19 +233,36 @@ Properties on command sets
     that this is more complex than it may seem due to the `merge
     order`_ of command sets.
     Please review that section before using ``key_mergetype``.
--  ``duplicates`` (bool, default False) - when merging same-priority
-    cmdsets containing same-key commands, the cmdset being merged
-    “onto” the old one will take precedence. The result will be unique
-    commands. If this flag is set the merged set can have multiple
-    commands with the same key. This will usually lead to multi-match
-    errors for the player. This is is useful e.g. for on-object
-    cmdsets (example: There is a ``red button`` and a ``green button``
-   in
-    the room. Both have a ``press button`` command, in cmdsets with the
-    same priority. This flag makes sure that just writing
-   ``press     button`` will force the Player to define just which
-   object’s
-    command was intended).
+-  | ``duplicates`` (bool/None default ``None``) - this determines what
+   happens
+   |  when merging same-priority cmdsets containing same-key commands
+   together.
+
+   -  ``None`` (default): No duplicates are allowed and the cmdset being
+      merged
+       “onto” the old one will take precedence. The result will be
+      unique
+       commands. *However*, the system will assume this value to be
+      ``True``
+       for cmdsets on Objects, to avoid dangerous clashes. This is
+      usually
+       the safe bet.
+   -  ``False``: Like ``None`` except the system will not auto-assume
+      any value
+       for cmdsets defined on Objects.
+   -  ``True``: Same-named, same-prio commands will merge into the same
+      cmdset.
+       This will lead to a multimatch error (the user will get a list of
+      possibilities
+       in order to specify which command they meant).
+      If this flag is set to
+      ``Tthe merged set can have multiple commands with the same key. This will usually lead to multi-match errors for the player. This is is useful e.g. for on-object cmdsets (example: There is a``\ red
+      button\ ``and a``\ green
+      button\ ``in the room. Both have a``\ press
+      button\ ``command, in cmdsets with the same priority. This flag makes sure that just writing``\ press
+      button\` will force the Player to define just which object’s
+      command was intended).
+
 -  ``no_objs`` this is a flag for the cmdhandler that builds the set of
     commands available at every moment. It tells the handler not to
     include cmdsets from objects around the player (nor from rooms)
@@ -458,15 +482,15 @@ Assorted notes
 .. _Objects: Objects.html
 .. _Players: Players.html
 .. _Adding Command Tutorial: Adding-Command-Tutorial.html
-.. _merged: CmdSets#Adding_and_merging_command_sets
+.. _merged: #adding-and-merging-command-sets
 .. _lock: Locks.html
 .. _Character objects: Objects.html
 .. _Player: Players.html
 .. _channel: Communications.html
-.. _merge rules: Commands#Merge_rules
+.. _merge rules: #merge-rules
 .. _Step by step tutorial: Adding-Command-Tutorial.html
-.. _next section: Commands#Adding_and_merging_command_sets
+.. _next section: Command-Sets#Adding_and_merging_command_sets
 .. _merge
- order: Commands#Adding_and_merging_command_sets
+ order: #adding-and-merging-command-sets
 .. _Set
 theory: http://en.wikipedia.org/wiki/Set_theory

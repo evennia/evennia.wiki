@@ -50,11 +50,10 @@ PyPi package milestone
    that MXP could in principle support this as well but it would need to
    be examined just how “modern” MXP actually is for a Python
    implementation not limited to telnet.
-#. `#649`_ **Convert docstrings to Sphinx-apidoc** - this means
-   converting docs to use Google-style formatting, which is both
-   readable in-source as well as parseable into pretty output but
-   Sphinx. This also involves making a subrepository for the
-   documentation in order to build proper autodocs.
+#. `#709`_ **Convert docstrings for api2md** - this means converting
+   docs to use “Google-style” formatting, which is both readable
+   in-source as well as parseable into pretty output by our own api2md
+   converter.
 #. `#120`_ **Add more unittests** - this involves unittests for the main
    sub-packages in ``evennia/``
 #. [STRIKEOUT:`#604`_ **Game initializer script**] - this will probably
@@ -77,6 +76,6 @@ Tracker: https://github.com/evennia/evennia/issues?q=is%3Aopen
 .. _#208: https://github.com/evennia/evennia/issues/208
 .. _#207: https://github.com/evennia/evennia/issues/207
 .. _#502: https://github.com/evennia/evennia/issues/502
-.. _#649: https://github.com/evennia/evennia/issues/649
+.. _#709: https://github.com/evennia/evennia/issues/649
 .. _#120: https://github.com/evennia/evennia/issues/120
 .. _#604: https://github.com/evennia/evennia/issues/604

@@ -15,6 +15,7 @@ Building
 ~~~~~~~~
 
 -  `Tutorial: Building Quick-start`_
+-  `Tutorial: Understanding Color Tags`_
 -  More building details are found in the `Builder Docs`_.
 
 Coding basics
@@ -73,6 +74,7 @@ lookup
 .. _Planning your own game: Game-Planning.html
 .. _Developer Central: Developer%20Central
 .. _`Tutorial: Building Quick-start`: Building-Quickstart.html
+.. _`Tutorial: Understanding Color Tags`: Understanding-Color-Tags.html
 .. _Builder Docs: Builder-Docs.html
 .. _`Tutorial: First Steps Coding`: First-Steps-Coding.html
 .. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
