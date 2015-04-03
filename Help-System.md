@@ -24,7 +24,7 @@ be shown the topics in that category.
 ## Database help entries
 
 These are all help entries not involving commands (this is handled
-automatically by the [Command Auto-help system](Help-System#Command-Auto-help-system)).  Non-automatic help
+automatically by the [Command Auto-help system](#command-auto-help-system)).  Non-automatic help
 entries describe how your particular game is played - its rules, world
 descriptions and so on.
 
@@ -128,4 +128,3 @@ at all (like if you want to write its docs manually using the info in
 the next section or you use a [cmdset](Command Sets) that has its own
 help functionality) you can explicitly set `auto_help` class property
 to `False` in your command definition.
-

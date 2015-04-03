@@ -4,11 +4,7 @@
 
 ## A-Z
 
-<<<<<<< HEAD
-There are 95 entries in the wiki.
-=======
-There are 90 entries in the wiki.
->>>>>>> master
+There are 91 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
@@ -26,14 +22,11 @@ There are 90 entries in the wiki.
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information about the various database systems which are supported.
 - [Coding introduction](Coding-Introduction) - Some brief points to think about when starting to use the system.
 - [Coding utils](Coding-Utils) - A non-complete list of some of the useful code utilities in src/utils.
-<<<<<<< HEAD
-- [Colours](Colours) - Describes the markup for adding colours and other tags to text.
-=======
->>>>>>> master
 - [Command cooldown](Command-Cooldown) - A tutorial for making commands that cannot be repeated until after a cooldown time has passed.
 - [Command duration](Command-Duration) - A tutorial for creating commands that take time to complete (advanced). 
 - [Command prompt](Command-Prompt) - A little hint for how to add a command prompt for players to see.
 - [Command sets](Command-Sets) - Containers for commands, merges to describe which commands are avaiable at any moment.
+- [Command system](Command-System) - A page about Command system.
 - [Commands](Commands) - Main technical description of commands and how they work.
 - [Communications](Communications) - How to code with Channels, Messages and other systems for sending info to others.
 - [Connection screen](Connection-Screen) - Describes how to change the connection screen you see when first logging on.
@@ -84,7 +77,6 @@ There are 90 entries in the wiki.
 - [Tags](Tags) - These are used to quickly group and later retrieve game entities.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
 - [Texttags](TextTags) - Describes the markup for adding colours and other tags to text.
-- [Ticker scripts](Ticker-Scripts) - How to set up tickers that trigger objects at regular intervals.
 - [Tickerhandler](TickerHandler) - Used to repeatedly 'tick' a method on an Object.
 - [Turn based combat system](Turn based Combat System) - Describes how to build a combat system from scratch
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
@@ -94,6 +86,7 @@ There are 90 entries in the wiki.
 - [Tutorial: tweeting game stats](Tutorial: Tweeting Game Stats) - A tutorial on tweeting game stats automatically.
 - [Tutorials](Tutorials) - Overview of all tutorial-type documentation.
 - [Typeclasses](Typeclasses) - The main technical description of a core concept - how Typeclasses are used and work.
+- [Understanding color tags](Understanding-Color-Tags) - A page about Understanding color tags.
 - [Unit testing](Unit-Testing) - Describes how to expand the code with automatic testing suites.
 - [Updating your game](Updating-Your-Game) - Describes how to update the source from the repo and how to reset the database.
 - [Using mux as a standard](Using-MUX-as-a-Standard) - A policy discussion about how why the default commands look the way they do.

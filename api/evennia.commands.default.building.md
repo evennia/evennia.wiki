@@ -3,10 +3,9 @@
 
 -------------------
 
+import sys
 
- > import sys
-
- > Building and world design commands
+Building and world design commands
 
 -------------------
 
@@ -20,11 +19,11 @@
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Node
   - Q
@@ -61,11 +60,9 @@
 - Exception
   - [LockException](evennia.locks.lockhandler#lockexception)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -86,7 +83,9 @@ _(classes found in this module are **bold**)_
  > Create one or more copies of an object. If you don't supply any targets,
  > one exact copy of the original object will be created with the name *_copy.
 
-### `__init__`
+
+
+### CmdCopy.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -97,8 +96,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -144,7 +141,7 @@ parse(self)
  > Switches:
   move - delete the attribute from the source object after copying.
 
- > Example:
+#### Example:
   @cpattr coolness = Anna/chillout, Anna/nicety, Tom/nicety
   ->
   copies the coolness attribute (defined on yourself), to attributes
@@ -153,7 +150,9 @@ parse(self)
  > Copy the attribute one object to one or more attributes on another object.
  > If you don't supply a source object, yourself is used.
 
-### `__init__`
+
+
+### CmdCpAttr.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -164,8 +163,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -190,7 +187,7 @@ check_from_attr(self, obj, attr, clear=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L299)]
 
 ```python
-check_has_attr(self, obj, attr=None)
+check_has_attr(self, obj, attr)
 ```
 
 
@@ -201,7 +198,7 @@ check_has_attr(self, obj, attr=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L290)]
 
 ```python
-check_to_attr(self, obj, attr=None)
+check_to_attr(self, obj, attr)
 ```
 
 
@@ -224,7 +221,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L311)]
 
 ```python
-get_attr(self, obj, attr=None)
+get_attr(self, obj, attr)
 ```
 
 
@@ -270,7 +267,9 @@ parse(self)
 
   @create/drop button;red : examples.red_button.RedButton
 
-### `__init__`
+
+
+### CmdCreate.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -281,8 +280,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -326,7 +323,9 @@ parse(self)
  > object. If an object is not given,
  > describe the current room.
 
-### `__init__`
+
+
+### CmdDesc.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -337,8 +336,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -377,7 +374,9 @@ func(self)
  > Destroys one or many objects. If dbrefs are used, a range to delete can be
  > given, e.g. 4-10. Also the end points will be deleted.
 
-### `__init__`
+
+
+### CmdDestroy.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -388,8 +387,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -434,7 +431,9 @@ func(self)
  > like to the name of the room and the exits in question; an example
  > would be 'north;no;n'.
 
-### `__init__`
+
+
+### CmdDig.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -445,8 +444,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -496,7 +493,9 @@ parse(self)
 
  > Append a * before the search string to examine a player.
 
-### `__init__`
+
+
+### CmdExamine.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -507,8 +506,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -529,7 +526,7 @@ format_attributes(self, obj, attrname=None, crop=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1756)]
 
 ```python
-format_output(self, obj, avail_cmdset=None)
+format_output(self, obj, avail_cmdset)
 ```
 
 
@@ -551,7 +548,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1713)]
 
 ```python
-list_attribute(self, crop, attr, value=None)
+list_attribute(self, crop, attr, value)
 ```
 
 
@@ -593,7 +590,9 @@ parse(self)
  > limits matches to within the given dbrefs range, or above/below if only
  > one is given.
 
-### `__init__`
+
+
+### CmdFind.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -604,8 +603,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -647,7 +644,9 @@ func(self)
  > the @unlink command) and the third form (without =) just shows the
  > currently set destination.
 
-### `__init__`
+
+
+### CmdLink.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -658,8 +657,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -691,7 +688,9 @@ func(self)
  > This displays all cmdsets assigned
  > to a user. Defaults to yourself.
 
-### `__init__`
+
+
+### CmdListCmdSets.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -702,8 +701,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -756,7 +753,9 @@ func(self)
  > them by ';', i.e:
   'get:id(25);delete:perm(Builders)'
 
-### `__init__`
+
+
+### CmdLock.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -767,8 +766,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -817,7 +814,9 @@ parse(self)
  > Move an attribute from one object to one or more attributes on another
  > object. If you don't supply a source object, yourself is used.
 
-### `__init__`
+
+
+### CmdMvAttr.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -828,8 +827,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -871,7 +868,9 @@ parse(self)
 
  > Rename an object to something new.
 
-### `__init__`
+
+
+### CmdName.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -882,8 +881,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -929,7 +926,9 @@ parse(self)
  > can be given both as a #dbref and a name, if that name is globally
  > unique.
 
-### `__init__`
+
+
+### CmdOpen.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -940,8 +939,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1007,7 +1004,9 @@ parse(self)
  > object without specifying a script key/path will start/stop ALL scripts on
  > the object.
 
-### `__init__`
+
+
+### CmdScript.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1018,8 +1017,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1068,7 +1065,9 @@ func(self)
  > write proper Python syntax too - notably you must include quotes
  > around your strings or you will get an error.
 
-### `__init__`
+
+
+### CmdSetAttribute.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1084,13 +1083,11 @@ __init__(self, **kwargs)
 
 
 
-
-
 ### CmdSetAttribute.check_attr
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1346)]
 
 ```python
-check_attr(self, obj, attr_name=None)
+check_attr(self, obj, attr_name)
 ```
 
 
@@ -1105,7 +1102,7 @@ check_attr(self, obj, attr_name=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1334)]
 
 ```python
-check_obj(self, obj=None)
+check_obj(self, obj)
 ```
 
 
@@ -1142,7 +1139,7 @@ parse(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1367)]
 
 ```python
-rm_attr(self, obj, attr=None)
+rm_attr(self, obj, attr)
 ```
 
 
@@ -1152,7 +1149,7 @@ rm_attr(self, obj, attr=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1378)]
 
 ```python
-set_attr(self, obj, attr, value=None)
+set_attr(self, obj, attr, value)
 ```
 
 
@@ -1162,7 +1159,7 @@ set_attr(self, obj, attr, value=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L1357)]
 
 ```python
-view_attr(self, obj, attr=None)
+view_attr(self, obj, attr)
 ```
 
 
@@ -1188,7 +1185,9 @@ view_attr(self, obj, attr=None)
 
  > If no location is given, just view the object's home location.
 
-### `__init__`
+
+
+### CmdSetHome.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1199,8 +1198,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1238,7 +1235,9 @@ func(self)
  > changing the object in question, making those aliases usable
  > by everyone.
 
-### `__init__`
+
+
+### CmdSetObjAlias.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1249,8 +1248,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1271,7 +1268,7 @@ func(self)
 -------------------
 
 ## CmdSpawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2389)]
 
 
  > spawn objects from prototype
@@ -1285,7 +1282,7 @@ func(self)
   noloc - allow location to be None if not specified explicitly. Otherwise,
   location will default to caller's current location.
 
- > Example:
+#### Example:
   @spawn GOBLIN
   @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
 
@@ -1307,7 +1304,9 @@ func(self)
  > settings.PROTOTYPE_MODULES. If @spawn is used without arguments it
  > displays a list of available prototypes.
 
-### `__init__`
+
+
+### CmdSpawn.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1323,10 +1322,8 @@ __init__(self, **kwargs)
 
 
 
-
-
 ### CmdSpawn.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2426)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2430)]
 
 ```python
 func(self)
@@ -1340,7 +1337,7 @@ func(self)
 -------------------
 
 ## CmdTag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2271)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2275)]
 
 
  > handles the tags of an object
@@ -1362,7 +1359,9 @@ func(self)
  > should be used with restrain - tags on their own are usually
  > enough to for most grouping schemes.
 
-### `__init__`
+
+
+### CmdTag.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1378,10 +1377,8 @@ __init__(self, **kwargs)
 
 
 
-
-
 ### CmdTag.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2297)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/building.py#L2301)]
 
 ```python
 func(self)
@@ -1422,7 +1419,9 @@ func(self)
  > Teleports an object somewhere. If no object is given, you yourself
  > is teleported to the target location.     
 
-### `__init__`
+
+
+### CmdTeleport.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1433,8 +1432,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1467,7 +1464,7 @@ func(self)
   oneway - do not create an exit back to the current location
   tel - teleport to the newly created room
 
- > Example:
+#### Example:
   @tunnel n
   @tunnel n = house;mike's place;green building
 
@@ -1482,7 +1479,9 @@ func(self)
  > created back from the new room unless the /oneway switch is given.
  > For more flexibility and power in creating rooms, use @dig.
 
-### `__init__`
+
+
+### CmdTunnel.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1493,8 +1492,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1531,7 +1528,7 @@ func(self)
   basically making this a new clean object.
   force - change to the typeclass also if the object
   already has a typeclass of the same name.
- > Example:
+#### Example:
   @type button = examples.red_button.RedButton
 
  > View or set an object's typeclass. If setting, the creation hooks
@@ -1547,7 +1544,9 @@ func(self)
  > kept. The location of the typeclass module is searched from the
  > default typeclass directory, as defined in the server settings.
 
-### `__init__`
+
+
+### CmdTypeclass.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1558,8 +1557,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1591,7 +1588,9 @@ func(self)
  > Unlinks an object, for example an exit, disconnecting
  > it from whatever it was connected to.
 
-### `__init__`
+
+
+### CmdUnLink.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1602,8 +1601,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1633,14 +1630,16 @@ func(self)
  > Usage:
   @wipe <object>[/attribute[/attribute...]]
 
- > Example:
+#### Example:
   @wipe box
   @wipe box/colour
 
  > Wipes all of an object's attributes, or optionally only those
  > matching the given attribute-wildcard search string.
 
-### `__init__`
+
+
+### CmdWipe.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1651,8 +1650,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -1704,7 +1701,9 @@ parse(self)
 
   objname/attr/attr/attr, objname/attr, ...
 
-### `__init__`
+
+
+### ObjManipCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -1715,8 +1714,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

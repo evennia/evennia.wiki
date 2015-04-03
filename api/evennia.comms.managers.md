@@ -3,14 +3,13 @@
 
 -------------------
 
-
- > These managers handles the
+These managers handles the
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -22,7 +21,7 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Manager
   - _**[MsgManager](evennia.comms.managers#msgmanager)**_
@@ -36,8 +35,6 @@
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
 - Exception
   - _**[CommError](evennia.comms.managers#commerror)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -58,7 +55,7 @@ dbref(dbref, reqhash=True)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L46)]
 
 ```python
-identify_object(inp=None)
+identify_object(inp)
 ```
 
 
@@ -105,9 +102,12 @@ to_object(inp, objtype="player")
  > channel_search (equivalent to evennia.search_channel)
 
 
+#### ChannelDBManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -135,7 +135,7 @@ get_all_channels(self, *args, **kwargs)
  > Returns all channels in game.
 
 ### ChannelDBManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_channel(self, *args, **kwargs)
@@ -160,15 +160,18 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L321)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L326)]
 
 
 
 
 
+#### ChannelManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -196,7 +199,7 @@ get_all_channels(self, *args, **kwargs)
  > Returns all channels in game.
 
 ### ChannelManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_channel(self, *args, **kwargs)
@@ -229,8 +232,6 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
- - **args**
- - **message**
 
 
 
@@ -262,9 +263,12 @@ text_search
 message_search (equivalent to evennia.search_messages)
 
 
+#### MsgManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -272,7 +276,7 @@ message_search (equivalent to evennia.search_messages)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L131)]
 
 ```python
-get_message_by_id(self, idnum=None)
+get_message_by_id(self, idnum)
 ```
 
 
@@ -282,7 +286,7 @@ get_message_by_id(self, idnum=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180)]
 
 ```python
-get_messages_by_channel(self, channel=None)
+get_messages_by_channel(self, channel)
 ```
 
 
@@ -292,7 +296,7 @@ get_messages_by_channel(self, channel=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166)]
 
 ```python
-get_messages_by_receiver(self, obj=None)
+get_messages_by_receiver(self, obj)
 ```
 
 
@@ -316,7 +320,7 @@ get_messages_by_sender(self, obj, exclude_channel_messages=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L127)]
 
 ```python
-identify_object(self, obj=None)
+identify_object(self, obj)
 ```
 
 
@@ -337,11 +341,11 @@ message_search(self, sender=None, receiver=None, freetext=None, \
  > sender - get messages sent by a particular player or object
  > receiver - get messages received by a certain player,object or channel
  > freetext - Search for a text string in a message.
-  NOTE: This can potentially be slow, so make sure to supply
-  one of the other arguments to limit the search.
+#### NOTE: This can potentially be slow, so make sure to supply
+ > one of the other arguments to limit the search.
  > dbref - (int) the exact database id of the message. This will override
-  all other search criteria since it's unique and
-  always gives a list with only one match.
+ > all other search criteria since it's unique and
+ > always gives a list with only one match.
 
 
 

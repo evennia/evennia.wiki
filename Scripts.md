@@ -37,15 +37,15 @@ is more limited but is specialized on just this task.
 In-game you can try out scripts using the `@script` command. Try the
 following.
 
-    > @script self = examples.bodyfunctions.BodyFunctions
+    > @script self = bodyfunctions.BodyFunctions
 
 This should cause some random messages to appear at random intervals. 
+You can find this example in `evennia/contrib/tutorial_examples/bodyfunctions.py`.
 
-    > @script/stop self = examples.bodyfunctions.BodyFunctions 
+    > @script/stop self = bodyfunctions.BodyFunctions 
 
 This will kill the script again. You can use the `@scripts` command to
-list all active scripts in the game. Evennia also creates a few
-default ones. 
+list all active scripts in the game, if any (there are none by default). 
 
 If you add scripts to [Objects](Objects) the script can then
 manipulate the object as desired. The script is added to the object's
@@ -54,10 +54,10 @@ all initialization and startup of the script for you.
 
 ```python
      # add script to myobj's scripthandler
-     myobj.scripts.add("typeclasses.myscripts.CoolScript")
+     myobj.scripts.add("myscripts.CoolScript")
      # alternative way
      from evennia import create_script
-     create_script("typeclasses.myscripts.CoolScript", obj=myobj)
+     create_script("myscripts.CoolScript", obj=myobj)
 ```
 
 A script does not have to be connected to an in-game object. If not it
@@ -98,7 +98,7 @@ these are all the customization you'll need to do in Scripts. You can
 find longer descriptions of these in `src/scripts/scripts.py`.
 
 - `at_script_creation()` - this is usually where the script class sets things like `interval` and `repeats`; things that control how the script runs. It is only called once - when the script is first created.
-- `is_valid()` - determines if the script should still be running or not. This is called when running `obj.scripts.validate()`, which you can run manually, but which also Evennia calls during certain situations such as reloads. This is also useful for using scripts as state managers. If the method returns `False`, the script is stopped and cleanly removed.
+- `is_valid()` - determines if the script should still be running or not. This is called when running `obj.scripts.validate()`, which you can run manually, but which is also called by Evennia during certain situations such as reloads. This is also useful for using scripts as state managers. If the method returns `False`, the script is stopped and cleanly removed.
 - `at_start()` - this is called when the script starts or is unpaused. For persistent scripts this is at least once ever server startup. Note that this will *always* be called right away, also if `start_delay` is `True`.
 - `at_repeat()` - this is called every `interval` seconds, or not at all. It is called right away at startup, unless `start_delay` is `True`, in which case the system will wait `interval` seconds before calling.
 - `at_stop()` - this is called when the script stops for whatever reason. It's a good place to do custom cleanup.
@@ -125,16 +125,15 @@ function takes all the important script parameters (`interval`,
 newly instanced (and started) script object. If you set the keyword
 `persistent=True`, the returned Script will survive a server
 reset/reboot too. 
-1. Define a new Script [Typeclass](Typeclasses). This you do in a file
-in `game/gamesrc/scripts` (copy the script template from the
-`examples/` folder so you have something to start from). Below is an
+1. Define a new Script [Typeclass](Typeclasses). This you can do for 
+example in the module `evennia/typeclasses/scripts.py`. Below is an
 example Script Typeclass.
 
 ```python
     import random
     from evennia import DefaultScript
 
-    class Weather(Script): 
+    class Weather(DefaultScript): 
         "Displays weather info. Meant to be attached to a room."
         def at_script_creation(self):
             "Called once, during initial creation"
@@ -163,7 +162,9 @@ To activate it, just add it to the script handler (`scripts`) on an
 [Room](Objects). That object becomes `self.obj` in the example above.
 Here we put it on a room called `myroom`:
 
+```
     myroom.scripts.add(weather.Weather)
+```
 
 Once you have the typeclass written you can feed your Typeclass to the
 `create_script` function directly: 
@@ -188,7 +189,9 @@ minute interval. It would also not survive a server reset/reboot.
 From in-game you can use the `@script` command as usual to get to your
 Typeclass:
 
+```
      @script here = weather.Weather 
+```
 
 You can conveniently view and kill running Scripts by using the
 `@scripts` command in-game.

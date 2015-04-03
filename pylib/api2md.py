@@ -1,8 +1,16 @@
 """
 Parse a module and output correct Markdown autodocs for github wiki
 
-To use, import this module from an evennia-aware shell and
-run the api2md() function.
+To use, import this module from an evennia-aware shell.
+With ipython:
+
+cd <initialized game folder>
+evennia shell
+cd <evennia.wiki>/pylib
+import api2md
+api2md.api2md()
+
+The updated *.md files will appear in <evennia.wiki>/api/.
 
 """
 
@@ -14,8 +22,9 @@ from inspect import (getdoc, getargspec, getsourcefile,
                      getsourcelines, getmembers, getclasstree)
 
 
-_RE_BLOCKSTART = re.compile(r"(Args:|Returns:|Notes:|Examples:)", re.IGNORECASE)
+_RE_BLOCKSTART = re.compile(r"(Args:|Arg:|Kwargs:|Returns:|Yields:|Kwargs:|Raises:|Notes:|Note:|Examples:|Example:)", re.IGNORECASE)
 _RE_ARGSTART = re.compile(r"(\w*?)\s*?\((.*?)\):(.*)", re.IGNORECASE)
+_RE_EXCSTART = re.compile(r"(\w*?):(.*)", re.IGNORECASE)
 
 #
 # String templates
@@ -41,9 +50,9 @@ _CLASS = \
 
 {doc}
 
-{init}
-
 {variables}
+
+{init}
 
 {handlers}
 
@@ -73,11 +82,9 @@ _MODULE = \
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 {clstree}
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -269,12 +276,17 @@ def doc2md(func, depth=4):
     formatting and convert to markdown. We support the following
     Google style syntax:
 
-    Args/Arguments
-    Kwargs/Keyword arguments
-    Returns
-    Raises
-    Notes
-    Examples
+    Args, Kwargs:
+        argname (type): text
+        freeform text
+    Returns, Yields:
+        retname (type): text
+        freeform text
+    Raises:
+        exceptiontype: text
+        freeform text
+    Notes, Examples:
+        freeform text
 
     """
     section = "#" * depth
@@ -294,6 +306,10 @@ def doc2md(func, depth=4):
             if _RE_ARGSTART.match(line):
                 # start of new argument
                 out.append("\n" + " "*blockindent + " - " + _RE_ARGSTART.sub(r"**\1** (\2): \3", line))
+                argindent = indent
+            elif _RE_EXCSTART.match(line):
+                # start of an exception-type block
+                out.append("\n" + " "*blockindent + " - " + _RE_EXCSTART.sub(r"**\1**: \2", line))
                 argindent = indent
             elif indent > argindent:
                 out.append("\n" + " "*(blockindent + 2) + line)
@@ -328,7 +344,8 @@ def func2md(func, clsname="", depth=3):
     args, kwargs = [], []
     spec = getargspec(func)
     vargsname, kwargsname = spec.varargs, spec.keywords
-    vargs, defaults = list(makeiter(spec.args)), list(makeiter(spec.defaults))
+    vargs = list(makeiter(spec.args)) if spec.args else []
+    defaults = list(makeiter(spec.defaults)) if spec.defaults else []
 
     while vargs:
         if vargs and vargs[0] == "self":
@@ -397,7 +414,7 @@ def func2md(func, clsname="", depth=3):
                           header=header,
                           funcdef=funcdef,
                           path=path,
-                          doc=doc)
+                          doc=doc if doc else "*No documentation found.*")
 
     return string
 
@@ -418,20 +435,20 @@ def class2md(cls, depth=2):
     path = "[src](https://github.com/evennia/evennia/blob/master/%s)" % (path,)
     doc = doc2md(cls)
     try:
-        init = func2md(cls.__init__)
+        init = func2md(cls.__init__, clsname=clsname)
     except (ValueError, TypeError):
         # this happens if __init__ is outside the evennia repo
         init = ""
     variables = []
-    for name, obj in getmembers(cls, inspect.isdatadescriptor):
-        if not name.startswith("_"):
-            comments = inspect.getcomments(obj)
-            comments = ": %s" % comments if comments else ""
-            variables.append("\n - **%s**%s" % (name, comments))
+    for name, obj in getmembers(cls, lambda a:not(inspect.isroutine(a) or inspect.ismethod(a))):
+        if not name.startswith("_") and type(obj) == property:
+            comments = doc2md(obj, depth=depth+3) or inspect.getcomments(obj)
+            comments = "\n %s" % comments if comments else ""
+            variables.append("\n%s %s.%s%s\n" % (subsection, clsname, name, comments))
     handlers = []
     for name, obj in getmembers(cls, inspect.ismethoddescriptor):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname:
-            handlers.append("\n%s Handler: `%s.%s`" % (subsection, clsname, name))
+            handlers.append("\n%s %s.%s\n *Handler*" % (subsection, clsname, name))
     methods = []
     for name, obj in getmembers(cls, inspect.ismethod):
         if not name.startswith("_") and hasattr(obj, "__module__") and obj.__module__ == modname and name not in handlers:
@@ -440,7 +457,7 @@ def class2md(cls, depth=2):
     string = _CLASS.format(section=section,
                           header=header,
                           path=path,
-                          doc=doc,
+                          doc=doc if doc else "*No documentation found for this class.*",
                           init=init,
                           variables="".join(variables),
                           handlers="".join(handlers),
@@ -457,7 +474,7 @@ def module2md(module, depth=1):
     modname = module.__name__
     path = getsourcepath(module)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = doc2md(module)
+    doc = getdoc(module)
     ctree = clstree(module)
     ftree = []
     found = []
@@ -489,12 +506,12 @@ def module2md(module, depth=1):
 
     string = _MODULE.format(path=path,
                             up=parentlink(modname),
-                            doc=doc,
-                            clstree="".join(ctree),
-                            functree="\n".join(ftree),
-                            variables="\n".join(variables),
-                            functions="\n".join(functions),
-                            classes="".join(classes))
+                            doc=doc if doc else "*No documentation found for this module.*",
+                            clstree="".join(ctree) if ctree else "*No classes in this module.*",
+                            functree="\n".join(ftree) if ftree else "*No functions in this module.*",
+                            variables="\n".join(variables) if variables else "*No variables found.*",
+                            functions="\n".join(functions) if functions else "*No functions found.*",
+                            classes="".join(classes) if classes else "*No classes found*")
     return string
 
 def package2md(package, dirname, depth=1):
@@ -508,11 +525,11 @@ def package2md(package, dirname, depth=1):
     pname = package.__name__
     path = getsourcepath(package)
     path = "[%s](https://github.com/evennia/evennia/blob/master/%s)" % (path, path)
-    doc = doc2md(package)
+    doc = getdoc(package)
     tree = modtree(package)
     string = _PACKAGE.format(path=path,
                              up=parentlink(pname),
-                             doc=doc,
+                             doc=doc if doc else "*No documentation found for this package.*",
                              tree=tree)
     # write package index page
     tomdfile(string, mdfilename(pname), dirname)

@@ -3,33 +3,30 @@
 
 -------------------
 
-
- > Custom manager for HelpEntry objects.
+Custom manager for HelpEntry objects.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Manager
   - _**[HelpEntryManager](evennia.help.manager#helpentrymanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -52,9 +49,12 @@ _(classes found in this module are **bold**)_
  > search_help (equivalent to evennia.search_helpentry)
 
 
+#### HelpEntryManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -62,7 +62,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L73)]
 
 ```python
-all_to_category(self, default_category=None)
+all_to_category(self, default_category)
 ```
 
 
@@ -75,7 +75,7 @@ all_to_category(self, default_category=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L40)]
 
 ```python
-find_apropos(self, topicstr=None)
+find_apropos(self, topicstr)
 ```
 
 
@@ -96,7 +96,7 @@ find_topicmatch(self, topicstr, exact=False)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L54)]
 
 ```python
-find_topics_with_category(self, help_category=None)
+find_topics_with_category(self, help_category)
 ```
 
 
@@ -106,7 +106,7 @@ find_topics_with_category(self, help_category=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L47)]
 
 ```python
-find_topicsuggestions(self, topicstr=None)
+find_topicsuggestions(self, topicstr)
 ```
 
 
@@ -117,7 +117,7 @@ find_topicsuggestions(self, topicstr=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/manager.py#L66)]
 
 ```python
-get_all_categories(self, pobject=None)
+get_all_categories(self, pobject)
 ```
 
 

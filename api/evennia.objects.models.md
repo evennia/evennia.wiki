@@ -3,36 +3,35 @@
 
 -------------------
 
+This module defines the database models for all in-game objects, that
+is, all objects that has an actual existence in-game.
 
- > This module defines the database models for all in-game objects, that
- > is, all objects that has an actual existence in-game.
+Each database object is 'decorated' with a 'typeclass', a normal
+python class that implements all the various logics needed by the game
+in question. Objects created of this class transparently communicate
+with its related database object for storing all attributes. The
+admin should usually not have to deal directly with this database
+object layer.
 
- > Each database object is 'decorated' with a 'typeclass', a normal
- > python class that implements all the various logics needed by the game
- > in question. Objects created of this class transparently communicate
- > with its related database object for storing all attributes. The
- > admin should usually not have to deal directly with this database
- > object layer.
-
- > Attributes are separate objects that store values persistently onto
- > the database object. Like everything else, they can be accessed
- > transparently through the decorating TypeClass.
+Attributes are separate objects that store values persistently onto
+the database object. Like everything else, they can be accessed
+transparently through the decorating TypeClass.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
@@ -45,16 +44,14 @@
 - Exception
   - ObjectDoesNotExist
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
 ## ContentsHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L26)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L27)]
 
 
  > Handles and caches the contents of an object
@@ -63,11 +60,13 @@ _(classes found in this module are **bold**)_
  > object-cmdsets). It is stored on the 'contents_cache'
  > property of the ObjectDB.
 
-### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
+
+
+### ContentsHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L35)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -81,13 +80,11 @@ __init__(self, obj=None)
 
 
 
-
-
 ### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L71)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L72)]
 
 ```python
-add(self, obj=None)
+add(self, obj)
 ```
 
 
@@ -97,7 +94,7 @@ add(self, obj=None)
  - **obj** (Object):  object to add
 
 ### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L91)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L92)]
 
 ```python
 clear(self)
@@ -107,7 +104,7 @@ clear(self)
  > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L55)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L56)]
 
 ```python
 get(self, exclude=None)
@@ -123,7 +120,7 @@ get(self, exclude=None)
  - **objects** (list):  the Objects inside this location
 
 ### ContentsHandler.init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L47)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L48)]
 
 ```python
 init(self)
@@ -133,10 +130,10 @@ init(self)
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L81)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L82)]
 
 ```python
-remove(self, obj=None)
+remove(self, obj)
 ```
 
 
@@ -150,7 +147,7 @@ remove(self, obj=None)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L106)]
 
 
  > All objects in the game use the ObjectDB model to store
@@ -188,59 +185,131 @@ remove(self, obj=None)
   contents - other objects having this object as location
   exits - exits from this object
 
-### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+
+#### ObjectDB.cmdset_storage
+ 
+ > getter
+
+#### ObjectDB.date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### ObjectDB.db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### ObjectDB.dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### ObjectDB.dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### ObjectDB.destination
+ 
+ > A wrapper for getting database field `db_destination`.
+
+#### ObjectDB.home
+ 
+ > A wrapper for getting database field `db_home`.
+
+#### ObjectDB.key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### ObjectDB.location
+ 
+ > Get location
+
+#### ObjectDB.lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### ObjectDB.name
+ 
+
+
+#### ObjectDB.ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### ObjectDB.pk
+ 
+
+
+#### ObjectDB.player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### ObjectDB.sessid
+ 
+ > A wrapper for getting database field `db_sessid`.
+
+#### ObjectDB.typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
+### ObjectDB.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  1. Attempt to load typeclass stored in db_typeclass_path
+  1. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  1. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  1. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
 
 
 
 
- - **cmdset_storage**
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_destination**
- - **db_home**
- - **db_location**
- - **db_player**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **destination**
- - **destinations_set**
- - **hide_from_objects_set**
- - **home**
- - **homes_set**
- - **key**
- - **location**
- - **locations_set**
- - **lock_storage**
- - **name**
- - **ndb**
- - **pk**
- - **player**
- - **receiver_object_set**
- - **scriptdb_set**
- - **sender_object_set**
- - **sessid**
- - **typeclass_path**
-
-
-#### Handler: `ObjectDB.contents_cache`
+#### ObjectDB.contents_cache
+ *Handler*
 
 ### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L273)]
 
 ```python
-at_db_location_postsave(self, new=None)
+at_db_location_postsave(self, new)
 ```
 
 

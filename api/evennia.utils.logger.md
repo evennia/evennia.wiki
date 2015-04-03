@@ -3,18 +3,17 @@
 
 -------------------
 
+Logging facilities
 
- > Logging facilities
+These are thin wrappers on top of Twisted's logging facilities; logs
+are all directed either to stdout (if Evennia is running in
+interactive mode) or to game/logs.
 
- > These are thin wrappers on top of Twisted's logging facilities; logs
- > are all directed either to stdout (if Evennia is running in
- > interactive mode) or to game/logs.
+The log_file() function uses its own threading system to log to
+arbitrary files in game/logs.
 
- > The log_file() function uses its own threading system to log to
- > arbitrary files in game/logs.
-
- > Note: All logging functions have two aliases, log_type() and
- > log_typemsg(). This is for historical, back-compatible reasons.
+Note: All logging functions have two aliases, log_type() and
+log_typemsg(). This is for historical, back-compatible reasons.
 
 -------------------
 
@@ -40,12 +39,10 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - date
   - datetime
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -53,7 +50,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 
 ```python
-log_dep(depmsg=None)
+log_dep(depmsg)
 ```
 
 
@@ -64,7 +61,7 @@ log_dep(depmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L94)]
 
 ```python
-log_dep(depmsg=None)
+log_dep(depmsg)
 ```
 
 
@@ -75,7 +72,7 @@ log_dep(depmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 
 ```python
-log_err(errmsg=None)
+log_err(errmsg)
 ```
 
 
@@ -88,7 +85,7 @@ log_err(errmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L47)]
 
 ```python
-log_err(errmsg=None)
+log_err(errmsg)
 ```
 
 
@@ -114,7 +111,7 @@ log_file(msg, filename="game.log")
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 
 ```python
-log_info(infomsg=None)
+log_info(infomsg)
 ```
 
 
@@ -127,7 +124,7 @@ log_info(infomsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L79)]
 
 ```python
-log_info(infomsg=None)
+log_info(infomsg)
 ```
 
 
@@ -166,7 +163,7 @@ log_trace(errmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 
 ```python
-log_warn(warnmsg=None)
+log_warn(warnmsg)
 ```
 
 
@@ -179,7 +176,7 @@ log_warn(warnmsg=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L63)]
 
 ```python
-log_warn(warnmsg=None)
+log_warn(warnmsg)
 ```
 
 
@@ -189,5 +186,5 @@ log_warn(warnmsg=None)
 
 
 
-
+*No classes found*
 

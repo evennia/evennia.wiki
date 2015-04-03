@@ -3,8 +3,7 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
@@ -32,7 +31,7 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[PrettyTable](evennia.utils.prettytable#prettytable)**_
@@ -41,8 +40,6 @@
 - ParserBase
   - HTMLParser
     - _**[TableHandler](evennia.utils.prettytable#tablehandler)**_
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -61,7 +58,7 @@ from_csv(fp, field_names=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1385)]
 
 ```python
-from_db_cursor(cursor=None, **kwargs)
+from_db_cursor(cursor, **kwargs)
 ```
 
 
@@ -72,7 +69,7 @@ from_db_cursor(cursor=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1460)]
 
 ```python
-from_html(html_code=None, **kwargs)
+from_html(html_code, **kwargs)
 ```
 
 
@@ -84,7 +81,7 @@ from_html(html_code=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1470)]
 
 ```python
-from_html_one(html_code=None, **kwargs)
+from_html_one(html_code, **kwargs)
 ```
 
 
@@ -112,7 +109,199 @@ main()
 
 
 
-### wrapper
+
+#### PrettyTable.align
+ 
+
+
+#### PrettyTable.attributes
+ 
+ > A dictionary of HTML attribute name/value pairs to be included in the <table> tag when printing HTML
+
+ > Arguments:
+
+ > attributes - dictionary of attributes
+
+#### PrettyTable.border
+ 
+ > Controls printing of border around table
+
+ > Arguments:
+
+ > border - print a border around the table (True or False)
+
+#### PrettyTable.end
+ 
+ > End index of the range of rows to print
+
+ > Arguments:
+
+ > end - index of last data row to include in output PLUS ONE (list slice style)
+
+#### PrettyTable.field_names
+ 
+
+
+#### PrettyTable.fields
+ 
+ > List or tuple of field names to include in displays
+
+ > Arguments:
+
+ > fields - list or tuple of field names to include in displays
+
+#### PrettyTable.float_format
+ 
+ > Controls formatting of floating point data
+ > Arguments:
+
+ > float_format - floating point format string
+
+#### PrettyTable.format
+ 
+ > Controls whether or not HTML tables are formatted to match styling options
+
+ > Arguments:
+
+ > format - True or False
+
+#### PrettyTable.header
+ 
+ > Controls printing of table header with field names
+
+ > Arguments:
+
+ > header - print a header showing field names (True or False)
+
+#### PrettyTable.header_style
+ 
+ > Controls stylisation applied to field names in header
+
+ > Arguments:
+
+ > header_style - stylisation to apply to field names in header ("cap", "title", "upper", "lower" or None)
+
+#### PrettyTable.horizontal_char
+ 
+ > The charcter used when printing table borders to draw horizontal lines
+
+ > Arguments:
+
+ > horizontal_char - single character string used to draw horizontal lines
+
+#### PrettyTable.hrules
+ 
+ > Controls printing of horizontal rules after rows
+
+ > Arguments:
+
+ > hrules - horizontal rules style.  Allowed values: FRAME, ALL, HEADER, NONE
+
+#### PrettyTable.int_format
+ 
+ > Controls formatting of integer data
+ > Arguments:
+
+ > int_format - integer format string
+
+#### PrettyTable.junction_char
+ 
+ > The charcter used when printing table borders to draw line junctions
+
+ > Arguments:
+
+ > junction_char - single character string used to draw line junctions
+
+#### PrettyTable.left_padding_width
+ 
+ > The number of empty spaces between a column's left edge and its content
+
+ > Arguments:
+
+ > left_padding - number of spaces, must be a positive integer
+
+#### PrettyTable.max_width
+ 
+
+
+#### PrettyTable.padding_width
+ 
+ > The number of empty spaces between a column's edge and its content
+
+ > Arguments:
+
+ > padding_width - number of spaces, must be a positive integer
+
+#### PrettyTable.print_empty
+ 
+ > Controls whether or not empty tables produce a header and frame or just an empty string
+
+ > Arguments:
+
+ > print_empty - True or False
+
+#### PrettyTable.reversesort
+ 
+ > Controls direction of sorting (ascending vs descending)
+
+ > Arguments:
+
+ > reveresort - set to True to sort by descending order, or False to sort by ascending order
+
+#### PrettyTable.right_padding_width
+ 
+ > The number of empty spaces between a column's right edge and its content
+
+ > Arguments:
+
+ > right_padding - number of spaces, must be a positive integer
+
+#### PrettyTable.sort_key
+ 
+ > Sorting key function, applied to data points before sorting
+
+ > Arguments:
+
+ > sort_key - a function which takes one argument and returns something to be sorted
+
+#### PrettyTable.sortby
+ 
+ > Name of field by which to sort rows
+
+ > Arguments:
+
+ > sortby - field name to sort by
+
+#### PrettyTable.start
+ 
+ > Start index of the range of rows to print
+
+ > Arguments:
+
+ > start - index of first data row to include in output
+
+#### PrettyTable.valign
+ 
+
+
+#### PrettyTable.vertical_char
+ 
+ > The charcter used when printing table borders to draw vertical lines
+
+ > Arguments:
+
+ > vertical_char - single character string used to draw vertical lines
+
+#### PrettyTable.vrules
+ 
+ > Controls printing of vertical rules between columns
+
+ > Arguments:
+
+ > vrules - vertical rules style.  Allowed values: FRAME, ALL, NONE
+
+
+### PrettyTable.wrapper
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L80)]
 
 ```python
@@ -123,34 +312,6 @@ wrapper(self, *args, **kwargs)
 
 
 
-
-
- - **align**
- - **attributes**
- - **border**
- - **end**
- - **field_names**
- - **fields**
- - **float_format**
- - **format**
- - **header**
- - **header_style**
- - **horizontal_char**
- - **hrules**
- - **int_format**
- - **junction_char**
- - **left_padding_width**
- - **max_width**
- - **padding_width**
- - **print_empty**
- - **reversesort**
- - **right_padding_width**
- - **sort_key**
- - **sortby**
- - **start**
- - **valign**
- - **vertical_char**
- - **vrules**
 
 
 
@@ -208,13 +369,13 @@ copy(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L850)]
 
 ```python
-del_row(self, row_index=None)
+del_row(self, row_index)
 ```
 
 
  > Delete a row to the table
 
-#### Arguments:
+ > Arguments:
 
  > row_index - The index of the row you want to delete.  Indexing starts at 0.
 
@@ -228,7 +389,7 @@ get_html_string(self, **kwargs)
 
  > Return string representation of HTML formatted version of table in current state.
 
-#### Arguments:
+ > Arguments:
 
  > start - index of first data row to include in output
  > end - index of last data row to include in output PLUS ONE (list slice style)
@@ -257,7 +418,7 @@ get_string(self, **kwargs)
 
  > Return string representation of table in current state.
 
-#### Arguments:
+ > Arguments:
 
  > start - index of first data row to include in output
  > end - index of last data row to include in output PLUS ONE (list slice style)
@@ -283,7 +444,7 @@ get_string(self, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L773)]
 
 ```python
-set_style(self, style=None)
+set_style(self, style)
 ```
 
 
@@ -299,7 +460,9 @@ set_style(self, style=None)
 
 
 
-### `__init__`
+
+
+### TableHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1396)]
 
 ```python
@@ -313,13 +476,11 @@ __init__(self, **kwargs)
 
 
 
-
-
 ### TableHandler.generate_table
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1433)]
 
 ```python
-generate_table(self, rows=None)
+generate_table(self, rows)
 ```
 
 
@@ -329,7 +490,7 @@ generate_table(self, rows=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1430)]
 
 ```python
-handle_data(self, data=None)
+handle_data(self, data)
 ```
 
 
@@ -339,7 +500,7 @@ handle_data(self, data=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1412)]
 
 ```python
-handle_endtag(self, tag=None)
+handle_endtag(self, tag)
 ```
 
 
@@ -349,7 +510,7 @@ handle_endtag(self, tag=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1407)]
 
 ```python
-handle_starttag(self, tag, attrs=None)
+handle_starttag(self, tag, attrs)
 ```
 
 
@@ -359,7 +520,7 @@ handle_starttag(self, tag, attrs=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/prettytable.py#L1451)]
 
 ```python
-make_fields_unique(self, fields=None)
+make_fields_unique(self, fields)
 ```
 
 

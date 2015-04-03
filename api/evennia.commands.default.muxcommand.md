@@ -3,36 +3,33 @@
 
 -------------------
 
-
- > The command template for the default MUX-style command set. There
- > is also an Player/OOC version that makes sure caller is a Player object.
+The command template for the default MUX-style command set. There
+is also an Player/OOC version that makes sure caller is a Player object.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [Command](evennia.commands.command#command)
     - _**[MuxCommand](evennia.commands.default.muxcommand#muxcommand)**_
       - _**[MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -50,7 +47,9 @@ _(classes found in this module are **bold**)_
  > used by Evennia to create the automatic help entry for
  > the command, so make sure to document consistently here.
 
-### `__init__`
+
+
+### MuxCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -61,8 +60,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -105,7 +102,7 @@ to all the variables defined therein.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
 
 ```python
-has_perm(self, srcobj=None)
+has_perm(self, srcobj)
 ```
 
 
@@ -190,7 +187,9 @@ parse(self)
  > creating a new property "character" that is set only if a
  > character is actually attached to this Player and Session.
 
-### `__init__`
+
+
+### MuxPlayerCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -201,8 +200,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -245,7 +242,7 @@ to all the variables defined therein.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
 
 ```python
-has_perm(self, srcobj=None)
+has_perm(self, srcobj)
 ```
 
 

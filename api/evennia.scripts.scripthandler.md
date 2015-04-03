@@ -3,38 +3,35 @@
 
 -------------------
 
-
- > The script handler makes sure to check through all stored scripts
- > to make sure they are still relevant.
- > An scripthandler is automatically added to all game objects. You
- > access it through the property 'scripts' on the game object.
+The script handler makes sure to check through all stored scripts
+to make sure they are still relevant.
+A scripthandler is automatically added to all game objects. You
+access it through the property `scripts` on the game object.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[ScriptHandler](evennia.scripts.scripthandler#scripthandler)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ScriptDB](evennia.scripts.models#scriptdb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -44,11 +41,13 @@ _(classes found in this module are **bold**)_
 
  > Implements the handler.  This sits on each game object.
 
-### `__init__`
+
+
+### ScriptHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
@@ -56,10 +55,8 @@ __init__(self, obj=None)
  > obj - a reference to the object this handler is attached to.
 
  > We retrieve all scripts attached to this object and check
- > if they are all peristent. If they are not, they are just
+ > if they are all persistent. If they are not, they are just
  > cruft left over from a server shutdown.
-
-
 
 
 
@@ -73,7 +70,7 @@ add(self, scriptclass, key=None, autostart=True)
 ```
 
 
- > Add an script to this object.
+ > Add a script to this object.
 
  > scriptclass - either a class object
   inheriting from Script, an instantiated script object
@@ -110,18 +107,18 @@ delete(self, scriptid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L84)]
 
 ```python
-get(self, scriptid=None)
+get(self, scriptid)
 ```
 
 
- > Return one or all scripts on this object matching scriptid. Will return
+ > Return one or all scripts on this object matching `scriptid`. Will return
  > a list.
 
 ### ScriptHandler.start
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L74)]
 
 ```python
-start(self, scriptid=None)
+start(self, scriptid)
 ```
 
 

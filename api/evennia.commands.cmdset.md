@@ -3,36 +3,35 @@
 
 -------------------
 
+A cmdset holds a set of commands available to the object or to other
+objects near it. All the commands a player can give (look, @create etc)
+are stored as the default cmdset on the player object and managed using the
+CmdHandler object (see cmdhandler.py).
 
- > A cmdset holds a set of commands available to the object or to other
- > objects near it. All the commands a player can give (look, @create etc)
- > are stored as the default cmdset on the player object and managed using the
- > CmdHandler object (see cmdhandler.py).
+The power of having command sets in CmdSets like this is that CmdSets
+can be merged together according to individual rules to create a new
+on-the-fly CmdSet that is some combination of the
+previous ones. Their function are borrowed to a large parts from mathematical
+Set theory, it should not be much of a problem to understand.
 
- > The power of having command sets in CmdSets like this is that CmdSets
- > can be merged together according to individual rules to create a new
- > on-the-fly CmdSet that is some combination of the
- > previous ones. Their function are borrowed to a large parts from mathematical
- > Set theory, it should not be much of a problem to understand.
-
- > See CmdHandler for practical examples on how to apply cmdsets
- > together to create interesting in-game effects.
+See CmdHandler for practical examples on how to apply cmdsets
+together to create interesting in-game effects.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - UserDict
   - WeakKeyDictionary
@@ -41,11 +40,9 @@
 - type (_builtin_)
   - _**[_CmdSetMeta](evennia.commands.cmdset#_cmdsetmeta)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -69,69 +66,71 @@ _(classes found in this module are **bold**)_
   commands as possible of each cmdset ends up in the
   merged cmdset. Same-name commands are merged by
   priority.  This is the most common default.
-  Ex: A1,A3 + B1,B2,B4,B5 = A1,B2,A3,B4,B5
-  Intersect - Only commands found in *both* cmdsets
-  (i.e. which have same names) end up in the merged
-  cmdset, with the higher-priority cmdset replacing the
-  lower one.  Ex: A1,A3 + B1,B2,B4,B5 = A1
-  Replace -   The commands of this cmdset completely replaces
-  the lower-priority cmdset's commands, regardless
-  of if same-name commands exist.
-  Ex: A1,A3 + B1,B2,B4,B5 = A1,A3
-  Remove -    This removes the relevant commands from the
-  lower-priority cmdset completely.  They are not
-  replaced with anything, so this in effects uses the
-  high-priority cmdset as a filter to affect the
-  low-priority cmdset.
-  Ex: A1,A3 + B1,B2,B4,B5 = B2,B4,B5
+ - **Ex**:  A1,A3 + B1,B2,B4,B5 = A1,B2,A3,B4,B5
+Intersect - Only commands found in *both* cmdsets
+(i.e. which have same names) end up in the merged
+cmdset, with the higher-priority cmdset replacing the
+lower one.  Ex: A1,A3 + B1,B2,B4,B5 = A1
+Replace -   The commands of this cmdset completely replaces
+the lower-priority cmdset's commands, regardless
+of if same-name commands exist.
+ - **Ex**:  A1,A3 + B1,B2,B4,B5 = A1,A3
+Remove -    This removes the relevant commands from the
+lower-priority cmdset completely.  They are not
+replaced with anything, so this in effects uses the
+high-priority cmdset as a filter to affect the
+low-priority cmdset.
+ - **Ex**:  A1,A3 + B1,B2,B4,B5 = B2,B4,B5
 
-  Note: Commands longer than 2 characters and starting
-  with double underscrores, like '__noinput_command'
-  are considered 'system commands' and are
-  excempt from all merge operations - they are
-  ALWAYS included across mergers and only affected
-  if same-named system commands replace them.
+#### Note: Commands longer than 2 characters and starting
+                   with double underscrores, like '__noinput_command'
+                   are considered 'system commands' and are
+                   excempt from all merge operations - they are
+                   ALWAYS included across mergers and only affected
+                   if same-named system commands replace them.
 
-priority- All cmdsets are always merged in pairs of two so that
-  the higher set's mergetype is applied to the
-  lower-priority cmdset. Default commands have priority 0,
-  high-priority ones like Exits and Channels have 10 and 9.
-  Priorities can be negative as well to give default
-  commands preference.
+ > priority- All cmdsets are always merged in pairs of two so that
+ > the higher set's mergetype is applied to the
+ > lower-priority cmdset. Default commands have priority 0,
+ > high-priority ones like Exits and Channels have 10 and 9.
+ > Priorities can be negative as well to give default
+ > commands preference.
 
-duplicates - determines what happens when two sets of equal
-  priority merge. Default has the first of them in the
-  merger (i.e. A above) automatically taking
-  precedence. But if allow_duplicates is true, the
-  result will be a merger with more than one of each
-  name match.  This will usually lead to the player
-  receiving a multiple-match error higher up the road,
-  but can be good for things like cmdsets on non-player
-  objects in a room, to allow the system to warn that
-  more than one 'ball' in the room has the same 'kick'
-  command defined on it, so it may offer a chance to
-  select which ball to kick ...  Allowing duplicates
-  only makes sense for Union and Intersect, the setting
-  is ignored for the other mergetypes.
+ > duplicates - determines what happens when two sets of equal
+ > priority merge. Default has the first of them in the
+ > merger (i.e. A above) automatically taking
+ > precedence. But if allow_duplicates is true, the
+ > result will be a merger with more than one of each
+ > name match.  This will usually lead to the player
+ > receiving a multiple-match error higher up the road,
+ > but can be good for things like cmdsets on non-player
+ > objects in a room, to allow the system to warn that
+ > more than one 'ball' in the room has the same 'kick'
+ > command defined on it, so it may offer a chance to
+ > select which ball to kick ...  Allowing duplicates
+ > only makes sense for Union and Intersect, the setting
+ > is ignored for the other mergetypes.
 
-key_mergetype (dict) - allows the cmdset to define a unique
-  mergetype for particular cmdsets.  Format is
-  {CmdSetkeystring:mergetype}. Priorities still apply.
-  Example: {'Myevilcmdset','Replace'} which would make
-  sure for this set to always use 'Replace' on
-  Myevilcmdset no matter what overall mergetype this set
-  has.
+ > key_mergetype (dict) - allows the cmdset to define a unique
+ > mergetype for particular cmdsets.  Format is
+ > {CmdSetkeystring:mergetype}. Priorities still apply.
+#### Example: {'Myevilcmdset','Replace'} which would make
+ > sure for this set to always use 'Replace' on
+ > Myevilcmdset no matter what overall mergetype this set
+ > has.
 
-no_objs  - don't include any commands from nearby objects
-  when searching for suitable commands
-no_exits  - ignore the names of exits when matching against
-  commands
-no_channels   - ignore the name of channels when matching against
-  commands (WARNING- this is dangerous since the
-  player can then not even ask staff for help if
-  something goes wrong)
+ > no_objs  - don't include any commands from nearby objects
+when searching for suitable commands
+ > no_exits  - ignore the names of exits when matching against
+               commands
+ > no_channels   - ignore the name of channels when matching against
+               commands (WARNING- this is dangerous since the
+               player can then not even ask staff for help if
+               something goes wrong)
 
-### `__init__`
+
+
+### CmdSet.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
 
 ```python
@@ -149,13 +148,11 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 
-
-
 ### CmdSet.add
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)]
 
 ```python
-add(self, cmd=None)
+add(self, cmd)
 ```
 
 
@@ -198,7 +195,7 @@ count(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)]
 
 ```python
-get(self, cmd=None)
+get(self, cmd)
 ```
 
 
@@ -235,7 +232,7 @@ get_system_cmds(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)]
 
 ```python
-make_unique(self, caller=None)
+make_unique(self, caller)
 ```
 
 
@@ -250,7 +247,7 @@ make_unique(self, caller=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)]
 
 ```python
-remove(self, cmd=None)
+remove(self, cmd)
 ```
 
 

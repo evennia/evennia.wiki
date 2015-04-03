@@ -138,7 +138,7 @@ properties:
     example of the "check time" command defined on a "Clock" object.
 - `cmdset` - this is a reference to the merged CmdSet (see below) from
     which this command was matched. This variable is rarely used, it's
-    main use is for the [auto-help system](Help System) (*Advanced
+    main use is for the [auto-help system](Help-System#command-auto-help-system) (*Advanced
     note: the merged cmdset need NOT be the same as `BigGuy.cmdset`.
     The merged set can be a combination of the cmdsets from other
     objects in the room, for example*).
@@ -183,13 +183,14 @@ properties:
     name, also as the beginning of a longer word (as long as the
     longer word is not a command name in it self). So `"lookme"` will
     be parsed as the command `"look"` followed by the argument `"me"`.
-    By using `arg_regex` you could for example force the parser to
-    require a space to follow the command name (regex string for this
-    would be `r"\s.*?|$"`). In that case, only `"look me"` will work
-    whereas `"lookme"` will lead to a "command not found" error.
+    By using `arg_regex` you could for example force the parser to require
+    the command name to be followed by a space and then some other argument  
+    (regex `r"\s.+"`). Or you could allow both that and a stand-alone 
+    command (regex `r"\s.+|$"`). In this case, `look` and `"look me"` will 
+    work whereas `"lookme"` will lead to a "command not found" error.
 - `auto_help` (optional boolean). Defaults to `True`. This allows for
     turning off the [auto-help
-    system](HelpSystem#Command_Auto-help_system) on a per-command
+    system](Help-System#command-auto-help-system) on a per-command
     basis. This could be useful if you either want to write your help
     entries manually or hide the existence of a command from `help`'s
     generated list.

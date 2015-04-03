@@ -3,24 +3,23 @@
 
 -------------------
 
-
- > Custom manager for Objects.
+Custom manager for Objects.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - chain
@@ -33,11 +32,9 @@
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ObjectManager](evennia.objects.manager#objectmanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -45,7 +42,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L25)]
 
 
- > This ObjectManager implementes methods for searching
+ > This ObjectManager implements methods for searching
  > and manipulating Objects directly from the database.
 
  > Evennia-specific search methods (will return Typeclasses or
@@ -70,14 +67,17 @@ _(classes found in this module are **bold**)_
  > copy_object
 
 
+#### ObjectDBManager.db
+ 
 
 
- - **db**
+
+
 
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L405)]
 
 ```python
 clear_all_sessids(self)
@@ -88,7 +88,7 @@ clear_all_sessids(self)
  > set.
 
 ### ObjectDBManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L340)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -101,12 +101,12 @@ copy_object(self, original_object, new_key=None, new_location=None, \
  > will be identical to the original except for the arguments given
  > specifically to this method.
 
- > original_object (obj) - the object to make a copy from
+ > original_object (obj) - the object to make a copy from.
  > new_key (str) - name the copy differently from the original.
- > new_location (obj) - if not None, change the location
- > new_home (obj) - if not None, change the Home
- > new_aliases (list of strings) - if not None, change object aliases.
- > new_destination (obj) - if not None, change destination
+ > new_location (obj) - if not `None`, change the location.
+ > new_home (obj) - if not `None`, change the Home.
+ > new_aliases (list of strings) - if not `None`, change object aliases.
+ > new_destination (obj) - if not `None`, change destination.
 
 ### ObjectDBManager.get_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -121,7 +121,7 @@ get_contents(self, *args, **kwargs)
  > excludeobj - one or more object keys to exclude from the match
 
 ### ObjectDBManager.get_object_with_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_object_with_player(self, *args, **kwargs)
@@ -129,9 +129,8 @@ get_object_with_player(self, *args, **kwargs)
 
 
  > Search for an object based on its player's name or dbref.
- > This search
- > is sometimes initiated by appending a * to the beginning of
- > the search criterion (e.g. in local_and_global_search).
+ > This search is sometimes initiated by appending an `*` to the
+ > beginning of the search criterion (e.g. in local_and_global_search).
  > search_string:  (string) The name or dbref to search for.
 
 ### ObjectDBManager.get_objs_with_attr
@@ -205,7 +204,7 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 
 
  > Returns objects based on key or alias match. Will also do fuzzy
- > matching based on the utils.string_partial_matching function.
+ > matching based on the `utils.string_partial_matching` function.
  > candidates - list of candidate objects to restrict on
  > typeclasses - list of typeclass path strings to restrict on
 
@@ -220,15 +219,15 @@ object_search(self, *args, **kwargs)
  > Search as an object globally or in a list of candidates and return
  > results. The result is always an Object. Always returns a list.
 
-#### Arguments:
+ > Arguments:
  > searchdata: (str or obj) The entity to match for. This is usually a
   key string but may also be an object itself. By default (if
-  not attribute_name is set), this will search object.key and
-  object.aliases in order. Can also be on the form #dbref,
-  which will, if exact=True be matched against primary key.
+  no `attribute_name` is set), this will search `object.key` and
+  `object.aliases` in order. Can also be on the form #dbref,
+  which will (if `exact=True`) be matched against primary key.
  > attribute_name: (str): Use this named ObjectAttribute to match
   searchdata against, instead of the defaults. If this is
-  the name of a database field (with or without the db_ prefix),
+  the name of a database field (with or without the `db_` prefix),
   that will be matched too.
  > typeclass (str or TypeClass): restrict matches to objects having this
   typeclass. This will help speed up global searches.
@@ -242,7 +241,7 @@ object_search(self, *args, **kwargs)
   names with multiple components (so "bi sw" will match
   "Big sword"). Since this is more expensive than exact
   matching, it is recommended to be used together with the
-  objlist keyword to limit the number of possibilities. This
+  `objlist` keyword to limit the number of possibilities. This
   value has no meaning if searching for attributes/properties.
 
 #### Returns:
@@ -253,20 +252,23 @@ object_search(self, *args, **kwargs)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L414)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L413)]
 
 
 
 
 
+#### ObjectManager.db
+ 
 
 
- - **db**
+
+
 
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L405)]
 
 ```python
 clear_all_sessids(self)
@@ -277,7 +279,7 @@ clear_all_sessids(self)
  > set.
 
 ### ObjectManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L340)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -290,12 +292,12 @@ copy_object(self, original_object, new_key=None, new_location=None, \
  > will be identical to the original except for the arguments given
  > specifically to this method.
 
- > original_object (obj) - the object to make a copy from
+ > original_object (obj) - the object to make a copy from.
  > new_key (str) - name the copy differently from the original.
- > new_location (obj) - if not None, change the location
- > new_home (obj) - if not None, change the Home
- > new_aliases (list of strings) - if not None, change object aliases.
- > new_destination (obj) - if not None, change destination
+ > new_location (obj) - if not `None`, change the location.
+ > new_home (obj) - if not `None`, change the Home.
+ > new_aliases (list of strings) - if not `None`, change object aliases.
+ > new_destination (obj) - if not `None`, change destination.
 
 ### ObjectManager.get_contents
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -310,7 +312,7 @@ get_contents(self, *args, **kwargs)
  > excludeobj - one or more object keys to exclude from the match
 
 ### ObjectManager.get_object_with_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_object_with_player(self, *args, **kwargs)
@@ -318,9 +320,8 @@ get_object_with_player(self, *args, **kwargs)
 
 
  > Search for an object based on its player's name or dbref.
- > This search
- > is sometimes initiated by appending a * to the beginning of
- > the search criterion (e.g. in local_and_global_search).
+ > This search is sometimes initiated by appending an `*` to the
+ > beginning of the search criterion (e.g. in local_and_global_search).
  > search_string:  (string) The name or dbref to search for.
 
 ### ObjectManager.get_objs_with_attr
@@ -394,7 +395,7 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 
 
  > Returns objects based on key or alias match. Will also do fuzzy
- > matching based on the utils.string_partial_matching function.
+ > matching based on the `utils.string_partial_matching` function.
  > candidates - list of candidate objects to restrict on
  > typeclasses - list of typeclass path strings to restrict on
 
@@ -409,15 +410,15 @@ object_search(self, *args, **kwargs)
  > Search as an object globally or in a list of candidates and return
  > results. The result is always an Object. Always returns a list.
 
-#### Arguments:
+ > Arguments:
  > searchdata: (str or obj) The entity to match for. This is usually a
   key string but may also be an object itself. By default (if
-  not attribute_name is set), this will search object.key and
-  object.aliases in order. Can also be on the form #dbref,
-  which will, if exact=True be matched against primary key.
+  no `attribute_name` is set), this will search `object.key` and
+  `object.aliases` in order. Can also be on the form #dbref,
+  which will (if `exact=True`) be matched against primary key.
  > attribute_name: (str): Use this named ObjectAttribute to match
   searchdata against, instead of the defaults. If this is
-  the name of a database field (with or without the db_ prefix),
+  the name of a database field (with or without the `db_` prefix),
   that will be matched too.
  > typeclass (str or TypeClass): restrict matches to objects having this
   typeclass. This will help speed up global searches.
@@ -431,7 +432,7 @@ object_search(self, *args, **kwargs)
   names with multiple components (so "bi sw" will match
   "Big sword"). Since this is more expensive than exact
   matching, it is recommended to be used together with the
-  objlist keyword to limit the number of possibilities. This
+  `objlist` keyword to limit the number of possibilities. This
   value has no meaning if searching for attributes/properties.
 
 #### Returns:

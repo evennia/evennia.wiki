@@ -3,24 +3,23 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - BaseModelAdmin
   - ModelAdmin
@@ -34,11 +33,9 @@
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [Attribute](evennia.typeclasses.attributes#attribute)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -49,11 +46,20 @@ _(classes found in this module are **bold**)_
  > Defines how to display the attributes
 
 
+#### AttributeAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### AttributeAdmin.media
+ 
+
+
+#### AttributeAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -78,10 +84,16 @@ get_readonly_fields(self, request, obj=None)
  > Inline creation of player attributes
 
 
+#### AttributeInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### AttributeInline.media
+ 
+
+
+
+
 
 
 
@@ -89,7 +101,7 @@ get_readonly_fields(self, request, obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)]
 
 ```python
-key(self, instance=None)
+key(self, instance)
 ```
 
 
@@ -99,7 +111,7 @@ key(self, instance=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)]
 
 ```python
-strvalue(self, instance=None)
+strvalue(self, instance)
 ```
 
 
@@ -109,7 +121,7 @@ strvalue(self, instance=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)]
 
 ```python
-value(self, instance=None)
+value(self, instance)
 ```
 
 
@@ -126,11 +138,20 @@ value(self, instance=None)
 
 
 
+#### TagAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### TagAdmin.media
+ 
+
+
+#### TagAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -145,10 +166,16 @@ value(self, instance=None)
 
 
 
+#### TagInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### TagInline.media
+ 
+
+
+
+
 
 
 

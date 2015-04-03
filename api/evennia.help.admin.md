@@ -3,24 +3,23 @@
 
 -------------------
 
-
- > This defines how to edit help entries in Admin.
+This defines how to edit help entries in Admin.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
@@ -29,11 +28,9 @@
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -44,11 +41,20 @@ _(classes found in this module are **bold**)_
  > Sets up the admin manaager for help entries
 
 
+#### HelpEntryAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### HelpEntryAdmin.media
+ 
+
+
+#### HelpEntryAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -63,11 +69,20 @@ _(classes found in this module are **bold**)_
  > Defines how to display the help entry
 
 
+#### HelpEntryForm.changed_data
+ 
 
 
- - **changed_data**
- - **errors**
- - **media**
+#### HelpEntryForm.errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### HelpEntryForm.media
+ 
+
+
+
+
 
 
 

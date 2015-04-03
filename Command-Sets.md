@@ -37,7 +37,7 @@ the explanations.
 ## Command Sets searched
 
 When a user issues a command, it is matched against the
-[merged](CmdSets#Adding_and_merging_command_sets) command sets
+[merged](#adding-and-merging-command-sets) command sets
 available to the player at the moment. Which those are may change at
 any time (such as when the player walks into the room with the
 `Window` object described earlier). 
@@ -76,26 +76,26 @@ another, you need to let your new set have a priority between the two.
 See further down for more explanations.
 
 - *DefaultSession*
-    (`src.commands.default.cmdset_session.SessionCmdSet` - this is
+    (`mygame.commands.default_cmdsets.SessionCmdSet` - this is
     stored on the [Sessions](Sessions) once authenticated. This
     command set holds no commands by default. It is meant to hold
     session-specific OOC things, such as character-creation systems.
     The default to use is set by `settings.CMDSET_SESSION`. This
     command set has a merge priority of `-20`. 
-- *DefaultPlayer* (`src.commands.default.cmdset_player.PlayerCmdSet`)
+- *DefaultPlayer* (`mygame.commands.default_cmdsets.PlayerCmdSet`)
     this is stored on the [Player](Players) and contains
     account-centric OOC commands, such as the commands for sending
     text to channels or admin commands for staff. It is set by
     `settings.CMDSET_PLAYER`.  Its merge priority is `-10`. 
 - *DefaultCharacter*
-    (`src.commands.default.cmdset_character.CharacterCmdSet`) - this
+    (`mygame.commands.default_cmdsets.CharacterCmdSet`) - this
     is finally stored on Character objects and holds all IC commands
     available to that Character. This is the biggest cmdset. For it to
     be available to the player, the Character must be puppeted. The
     cmdset to use is set by `settings.CMDSET_CHARACTER`. Its merge
     priority is `0`.
 - *DefaultUnloggedin*
-    (`src.commands.default.cmdset_unloggedin.UnloggedinCmdSet`) - this
+    (`mygame.commands.default_cmdsets.UnloggedinCmdSet`) - this
     cmdset holds the commands used before you have authenticated to
     the server, such as the login screen, connect, create character
     and so on. You can change the path to this set in
@@ -113,15 +113,20 @@ See the next section for details about merge rules.
 ## Defining Command Sets
 
 A CmdSet is, as most things in Evennia, defined as a Python class
-inheriting from the correct parent (`ev.CmdSet` or
-`src.commands.cmdset.CmdSet`). The CmdSet class only needs to define
+inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define
 one method, called `at_cmdset_creation()`. All other class parameters
 are optional, but are used for more advanced set manipulation and
-coding (see the [merge rules](Commands#Merge_rules) section). 
+coding (see the [merge rules](#merge-rules) section). 
 
 ```python
-    from ev import CmdSet
-    from game.gamesrc.commands import mycommands
+    # file mygame/commands/mycmdset.py
+
+    from evennia import CmdSet
+
+    # this is a theoretical custom module with commands we 
+    # created previously: mygame/commands/mycommands.py
+    from commands import mycommands
+
     class MyCmdSet(CmdSet):    
         def at_cmdset_creation(self):
             """
@@ -160,14 +165,14 @@ temporarily test a cmdset on yourself is use the `@py` command to
 execute a python snippet:
 
 ```python
-    @py self.cmdset.add('game.gamesrc.commands.mycmdset.MyCmdSet')
+    @py self.cmdset.add('commands.mycmdset.MyCmdSet')
 ```
 
 This will stay with you until you `@reset` or `@shutdown` the server,
 or you run
 
 ```python
-    @py self.cmdset.delete('game.gamesrc.commands.mycmdset.MyCmdSet')
+    @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 ```
 
 For a quick tutorial on setting up things more permanently  read the
@@ -181,7 +186,7 @@ added to your objects by using `self.cmdset.add()` or
 There are a few extra flags one can set on CmdSets in order to modify
 how they work. All are optional and will be set to defaults otherwise.
 Since many of these relate to *merging* cmdsets you might want to read
-up on [next section](Commands#Adding_and_merging_command_sets) for
+up on [next section](Command-Sets#Adding_and_merging_command_sets) for
 some of these to make sense.
 
 - `key` (string) - an identifier for the cmdset. This is optional but
@@ -207,12 +212,21 @@ some of these to make sense.
     in `key_mergetype`, it will not be merged according to the setting
     in `mergetype` but according to the mode in this dict. Please note
     that this is more complex than it may seem due to the [merge
-    order](Commands#Adding_and_merging_command_sets) of command sets.
+    order](#adding-and-merging-command-sets) of command sets.
     Please review that section before using `key_mergetype`.
-- `duplicates` (bool, default False) - when merging same-priority
-    cmdsets containing same-key commands, the cmdset being merged
-    "onto" the old one will take precedence. The result will be unique
-    commands. If this flag is set the merged set can have multiple
+- `duplicates` (bool/None default `None`) - this determines what happens
+    when merging same-priority cmdsets containing same-key commands together.
+    - `None` (default): No duplicates are allowed and the cmdset being merged 
+      "onto" the old one will take precedence. The result will be unique
+      commands. *However*, the system will assume this value to be `True`
+      for cmdsets on Objects, to avoid dangerous clashes. This is usually
+      the safe bet. 
+    - `False`: Like `None` except the system will not auto-assume any value
+       for cmdsets defined on Objects.
+    - `True`: Same-named, same-prio commands will merge into the same cmdset.
+      This will lead to a multimatch error (the user will get a list of possibilities
+      in order to specify which command they meant). 
+If this flag is set to `Tthe merged set can have multiple
     commands with the same key. This will usually lead to multi-match
     errors for the player. This is is useful e.g. for on-object
     cmdsets (example: There is a `red button` and a `green button` in

@@ -38,7 +38,7 @@ Evennia resources from the [Links](Links) page.
 - [Command System](Command System)
   - [Commands](Commands) 
   - [Command Sets](Command Sets)
-  - [Command Auto-help](Help-System#Command-Auto-help-system)
+  - [Command Auto-help](Help-System#command-auto-help-system)
 - [Typeclasses](Typeclasses)
   - [Attributes](Attributes)
   - [Nicks](Nicks)

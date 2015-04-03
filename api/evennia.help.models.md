@@ -3,31 +3,30 @@
 
 -------------------
 
+Models for the help system.
 
- > Models for the help system.
-
- > The database-tied help system is only half of Evennia's help
- > functionality, the other one being the auto-generated command help
- > that is created on the fly from each command's __doc__ string. The
- > persistent database system defined here is intended for all other
- > forms of help that do not concern commands, like information about the
- > game world, policy info, rules and similar.
+The database-tied help system is only half of Evennia's help
+functionality, the other one being the auto-generated command help
+that is created on the fly from each command's `__doc__` string. The
+persistent database system defined here is intended for all other
+forms of help that do not concern commands, like information about the
+game world, policy info, rules and similar.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - [LockHandler](evennia.locks.lockhandler#lockhandler)
@@ -40,11 +39,9 @@
 - Manager
   - [HelpEntryManager](evennia.help.manager#helpentrymanager)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -64,19 +61,38 @@ _(classes found in this module are **bold**)_
   access
 
 
+#### HelpEntry.entrytext
+ 
+ > A wrapper for getting database field `db_entrytext`.
+
+#### HelpEntry.help_category
+ 
+ > A wrapper for getting database field `db_help_category`.
+
+#### HelpEntry.key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### HelpEntry.lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### HelpEntry.pk
+ 
 
 
- - **db_tags**
- - **entrytext**
- - **help_category**
- - **key**
- - **lock_storage**
- - **pk**
- - **staff_only**
+#### HelpEntry.staff_only
+ 
+ > A wrapper for getting database field `db_staff_only`.
 
 
-#### Handler: `HelpEntry.locks`
-#### Handler: `HelpEntry.tags`
+
+
+
+#### HelpEntry.locks
+ *Handler*
+#### HelpEntry.tags
+ *Handler*
 
 ### HelpEntry.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]

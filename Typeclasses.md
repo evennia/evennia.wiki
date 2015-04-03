@@ -27,14 +27,14 @@ This is how the inheritance looks for the typeclasses in Evennia:
 
 Level 1 above is the "database model" level. This describes
 the database tables and fields (this is technically a 
-[Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/). 
+[Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)). 
 At Level 2 are the default implementations on top of the database. This
 defines all the hook methods that Evennia calls in various situations.
 Level 3 finally are the empty template classes created in your game
 directory which you are free to implement as you please, overloading
 the defaults as befits your game.
 
-All classes inheriting from n the table above share one important feature and two
+All classes inheriting from the table above share one important feature and two
 important limitations: 
 
  1. It can save itself to the database. This means that some properties
@@ -49,7 +49,7 @@ important limitations:
             pass
         ```
  1. Its `__init__` method should normally not be overloaded. This has mostly
-    to do with that the `__init__` method is not called in a predictable way.
+    to do with the fact that the `__init__` method is not called in a predictable way.
     One normally uses the `at_*_creation` hook for setting things the very first
     time the typeclass is saved to the database or the `at_init` hook which
     is called every time the object is cached to memory. 
@@ -104,7 +104,7 @@ chair = create_object(key="Chair")
 The `create_object` (`create_player`, `create_script` etc) takes a lot
 of extra keywords allowing you to set things like Attributes and Tags
 all in one go. These keywords don't use the `db_*` prefix.  When
-calling these functions It also automatically saves the new instance
+calling these functions it also automatically saves the new instance
 to the database. 
 
 ### About typeclass properties
@@ -135,17 +135,17 @@ print chair.key
 ```
 
 The `key` wrapper is not only shorter to write, it will make sure to
-save the field for you, and do so more efficiently by levering sql
+save the field for you, and does so more efficiently by levering sql
 update mechanics under the hood. So whereas it is good to be aware
 that the field is named `db_key` you should use `key` as much as you
 can. 
 
-Each typeclass entities have some unique fields relevant to that type.
+Each typeclass entities has some unique fields relevant to that type.
 But all also share the following fields (the wrapper name without
 `db_` is given): 
 
  - `key` (str): The main identifier for the entity, like "Rose", "myscript" or "Paul". `name` is an alias. 
- - `date_created` (datetime): Rime stamp when this object was created.
+ - `date_created` (datetime): Time stamp when this object was created.
  - `typeclass_path` (str): A python path pointing to the location of this (type)class
 
 The typeclassed entity has several common handlers: 
@@ -196,7 +196,7 @@ query methods available:
 
 ```python
 # search for all furnitures and subclasses of furnitures
-# shich names starts with "Chair"
+# whose names starts with "Chair"
 matches = Furniture.objects.filter_family(db_key__startswith="Chair")
 
 ```

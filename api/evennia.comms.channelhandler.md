@@ -3,29 +3,28 @@
 
 -------------------
 
+The channel handler handles the stored set of channels
+and how they are represented against the cmdhandler.
 
- > The channel handler handles the stored set of channels
- > and how they are represented against the cmdhandler.
+If there is a channel named 'newbie', we want to be able
+to just write
 
- > If there is a channel named 'newbie', we want to be able
- > to just write
+> newbie Hello!
 
- > > newbie Hello!
+For this to work, 'newbie', the name of the channel, must
+be identified by the cmdhandler as a command name. The
+channelhandler stores all channels as custom 'commands'
+that the cmdhandler can import and look through.
 
- > For this to work, 'newbie', the name of the channel, must
- > be identified by the cmdhandler as a command name. The
- > channelhandler stores all channels as custom 'commands'
- > that the cmdhandler can import and look through.
+Warning - channel names take precedence over command names,
+so make sure to not pick clashing channel names.
 
- > Warning - channel names take precedence over command names,
- > so make sure to not pick clashing channel names.
+Unless deleting a channel you normally don't need to bother about
+the channelhandler at all - the create_channel method handles the update.
 
- > Unless deleting a channel you normally don't need to bother about
- > the channelhandler at all - the create_channel method handles the update.
-
- > To delete a channel cleanly, delete the channel object, then call
- > update() on the channelhandler. Or use Channel.objects.delete() which
- > does this for you.
+To delete a channel cleanly, delete the channel object, then call
+update() on the channelhandler. Or use Channel.objects.delete() which
+does this for you.
 
 -------------------
 
@@ -38,11 +37,11 @@
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
@@ -51,11 +50,9 @@
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ChannelDB](evennia.comms.models#channeldb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -72,7 +69,9 @@ _(classes found in this module are **bold**)_
  > it by entering its name or alias, followed by the text you want to
  > send.
 
-### `__init__`
+
+
+### ChannelCommand.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -83,8 +82,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -127,7 +124,9 @@ parse(self)
  > done automatically if creating the channel with
  > evennia.create_channel())
 
-### `__init__`
+
+
+### ChannelHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L94)]
 
 ```python
@@ -141,13 +140,11 @@ __init__(self)
 
 
 
-
-
 ### ChannelHandler.add_channel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L129)]
 
 ```python
-add_channel(self, channel=None)
+add_channel(self, channel)
 ```
 
 
@@ -170,7 +167,7 @@ clear(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L156)]
 
 ```python
-get_cmdset(self, source_object=None)
+get_cmdset(self, source_object)
 ```
 
 

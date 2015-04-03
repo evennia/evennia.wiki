@@ -3,61 +3,60 @@
 
 -------------------
 
+Out-of-band default plugin commands available for OOB handler.
 
- > Out-of-band default plugin commands available for OOB handler.
+This module implements commands as defined by the MSDP standard
+(http://tintin.sourceforge.net/msdp/), but is independent of the
+actual transfer protocol (webclient, MSDP, GMCP etc). It also
+implements several OOB commands unique to Evennia (both some
+external and some for testing)
 
- > This module implements commands as defined by the MSDP standard
- > (http://tintin.sourceforge.net/msdp/), but is independent of the
- > actual transfer protocol (webclient, MSDP, GMCP etc). It also
- > implements several OOB commands unique to Evennia (both some
- > external and some for testing)
+The available OOB commands can be extended by changing
 
- > The available OOB commands can be extended by changing
+    `settings.OOB_PLUGIN_MODULES`
 
-  `settings.OOB_PLUGIN_MODULES`
+This module must contain a global dictionary CMD_MAP. This is a
+dictionary that maps the call available in the OOB call to a function
+in this module (this allows you to map multiple oob cmdnames to a
+single actual Python function, for example).
 
- > This module must contain a global dictionary CMD_MAP. This is a
- > dictionary that maps the call available in the OOB call to a function
- > in this module (this allows you to map multiple oob cmdnames to a
- > single actual Python function, for example).
+For example, if the OOB strings received looks like this:
 
- > For example, if the OOB strings received looks like this:
+    MDSP.LISTEN [desc, key]         # GMCP (wrapping to MSDP)
+    LISTEN ARRAY VAL desc VAL key   # MSDP
 
-  MDSP.LISTEN [desc, key]         # GMCP (wrapping to MSDP)
-  LISTEN ARRAY VAL desc VAL key   # MSDP
+and CMD_MAP = {"LISTEN", listen} then this would result in a call to a
+function "listen" in this module, with the arguments *("desc", "key").
 
- > and CMD_MAP = {"LISTEN", listen} then this would result in a call to a
- > function "listen" in this module, with the arguments *("desc", "key").
+oob functions have the following call signature:
 
- > oob functions have the following call signature:
+    function(session, *args, **kwargs)
 
-  function(session, *args, **kwargs)
+where session is the active session and *args, **kwargs are extra
+arguments sent with the oob command.
 
- > where session is the active session and *args, **kwargs are extra
- > arguments sent with the oob command.
+A function mapped to the key "oob_error" will retrieve error strings
+if it is defined. It will get the error message as its 1st argument.
 
- > A function mapped to the key "oob_error" will retrieve error strings
- > if it is defined. It will get the error message as its 1st argument.
+    oob_error(session, error, *args, **kwargs)
 
-  oob_error(session, error, *args, **kwargs)
+This allows for customizing error handling.
 
- > This allows for customizing error handling.
+Data is usually returned to the user via a return OOB call:
 
- > Data is usually returned to the user via a return OOB call:
+   session.msg(oob=(oobcmdname, (args,), {kwargs}))
 
-  session.msg(oob=(oobcmdname, (args,), {kwargs}))
+Oobcmdnames (like "MSDP.LISTEN" / "LISTEN" above) are case-sensitive.
+Note that args, kwargs must be iterable. Non-iterables will be
+interpreted as a new command name (you can send multiple oob commands
+with one msg() call)
 
- > Oobcmdnames (like "MSDP.LISTEN" / "LISTEN" above) are case-sensitive.
- > Note that args, kwargs must be iterable. Non-iterables will be
- > interpreted as a new command name (you can send multiple oob commands
- > with one msg() call))
-
- > Evennia introduces two internal extensions to MSDP, and that is the
- > MSDP_ARRAY and MSDP_TABLE commands. These are never sent across the
- > wire to the client (so this is fully compliant with the MSDP
- > protocol), but tells the Evennia OOB Protocol that you want to send a
- > "bare" array or table to the client, without prepending any command
- > name.
+Evennia introduces two internal extensions to MSDP, and that is the
+MSDP_ARRAY and MSDP_TABLE commands. These are never sent across the
+wire to the client (so this is fully compliant with the MSDP
+protocol), but tells the Evennia OOB Protocol that you want to send a
+"bare" array or table to the client, without prepending any command
+name.
 
 -------------------
 
@@ -66,7 +65,6 @@
 - **OOB_SENDABLE**
 - **CMD_MAP**
 - **OOB_REPORTABLE**
-- **OOB_HANDLER**
 
 -------------------
 
@@ -85,11 +83,9 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
-
-
-_(classes found in this module are **bold**)_
+*No classes in this module.*
 
 -------------------
 
@@ -97,7 +93,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L94)]
 
 ```python
-oob_echo(session=None, *args, **kwargs)
+oob_echo(session, *args, **kwargs)
 ```
 
 
@@ -113,7 +109,7 @@ oob_echo(session=None, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L77)]
 
 ```python
-oob_error(session, errmsg=None, *args, **kwargs)
+oob_error(session, errmsg, *args, **kwargs)
 ```
 
 
@@ -134,7 +130,7 @@ oob_error(session, errmsg=None, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L311)]
 
 ```python
-oob_list(session, mode=None, *args, **kwargs)
+oob_list(session, mode, *args, **kwargs)
 ```
 
 
@@ -164,7 +160,7 @@ oob out: (COMMANDS, (SEND, REPORT, LIST, ...)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L107)]
 
 ```python
-oob_repeat(session, oobfuncname, interval=None, *args, **kwargs)
+oob_repeat(session, oobfuncname, interval, *args, **kwargs)
 ```
 
 
@@ -184,13 +180,13 @@ The command checks so that it cannot repeat itself.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L220)]
 
 ```python
-oob_report(session=None, *args, **kwargs)
+oob_report(session, *args, **kwargs)
 ```
 
 
  > Called with the `REPORT PROPNAME` MSDP command.
  > Monitors the changes of given property name. Assumes reporting
- > happens on an objcet controlled by the session.
+ > happens on an object controlled by the session.
 
 #### Args:
  - **session** (Session):  The Session doing the monitoring. The
@@ -215,8 +211,7 @@ to the session of the form `(SEND, fieldname, new_value)`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L276)]
 
 ```python
-oob_return_attribute_report(session, fieldname, obj=None, *args, \
-    **kwargs)
+oob_return_attribute_report(session, fieldname, obj, *args, **kwargs)
 ```
 
 
@@ -234,7 +229,7 @@ oob_return_attribute_report(session, fieldname, obj=None, *args, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L265)]
 
 ```python
-oob_return_field_report(session, fieldname, obj=None, *args, **kwargs)
+oob_return_field_report(session, fieldname, obj, *args, **kwargs)
 ```
 
 
@@ -248,7 +243,7 @@ oob_return_field_report(session, fieldname, obj=None, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L178)]
 
 ```python
-oob_send(session=None, *args, **kwargs)
+oob_send(session, *args, **kwargs)
 ```
 
 
@@ -271,7 +266,7 @@ oob output: ("MSDP_TABLE", "CHARACTER_NAME", "Amanda",
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L132)]
 
 ```python
-oob_unrepeat(session, oobfuncname, interval=None)
+oob_unrepeat(session, oobfuncname, interval)
 ```
 
 
@@ -291,7 +286,7 @@ The command checks so that it cannot repeat itself.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L292)]
 
 ```python
-oob_unreport(session=None, *args, **kwargs)
+oob_unreport(session, *args, **kwargs)
 ```
 
 
@@ -299,5 +294,5 @@ oob_unreport(session=None, *args, **kwargs)
 
 
 
-
+*No classes found*
 

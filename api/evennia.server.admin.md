@@ -3,35 +3,32 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[ServerConfigAdmin](evennia.server.admin#serverconfigadmin)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -42,11 +39,20 @@ _(classes found in this module are **bold**)_
  > Custom admin for server configs
 
 
+#### ServerConfigAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### ServerConfigAdmin.media
+ 
+
+
+#### ServerConfigAdmin.urls
+ 
+
+
+
+
 
 
 

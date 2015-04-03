@@ -3,24 +3,23 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[ScriptDBAdmin](evennia.scripts.admin#scriptdbadmin)**_
@@ -32,11 +31,9 @@
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ScriptDB](evennia.scripts.models#scriptdb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -47,10 +44,16 @@ _(classes found in this module are **bold**)_
 
 
 
+#### ScriptAttributeInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### ScriptAttributeInline.media
+ 
+
+
+
+
 
 
 
@@ -65,11 +68,20 @@ _(classes found in this module are **bold**)_
 
 
 
+#### ScriptDBAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### ScriptDBAdmin.media
+ 
+
+
+#### ScriptDBAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -84,10 +96,16 @@ _(classes found in this module are **bold**)_
 
 
 
+#### ScriptTagInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### ScriptTagInline.media
+ 
+
+
+
+
 
 
 

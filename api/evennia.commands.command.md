@@ -3,26 +3,25 @@
 
 -------------------
 
+The base Command class.
 
- > The base Command class.
-
- > All commands in Evennia inherit from the 'Command' class in this module.
+All commands in Evennia inherit from the 'Command' class in this module.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[Command](evennia.commands.command#command)**_
@@ -31,11 +30,9 @@
 - type (_builtin_)
   - _**[CommandMeta](evennia.commands.command#commandmeta)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -80,7 +77,9 @@ _(classes found in this module are **bold**)_
  > system to create the help entry for the command, so it's a good idea to
  > format it similar to this one)
 
-### `__init__`
+
+
+### Command.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -95,9 +94,8 @@ __init__(self, **kwargs)
 
 
 
-
-
-#### Handler: `Command.lockhandler`
+#### Command.lockhandler
+ *Handler*
 
 ### Command.access
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)]
@@ -152,7 +150,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)]
 
 ```python
-match(self, cmdname=None)
+match(self, cmdname)
 ```
 
 
@@ -211,14 +209,14 @@ parse(self)
 
  > The metaclass cleans up all properties on the class
 
-### `__init__`
+
+
+### CommandMeta.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
 
 ```python
-__init__(mcs=None, *args, **kwargs)
+__init__(mcs, *args, **kwargs)
 ```
-
-
 
 
 

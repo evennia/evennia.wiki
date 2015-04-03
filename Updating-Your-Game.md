@@ -20,7 +20,7 @@ You can review the latest changes with
      git log
 
 or the equivalent in the graphical client. You can also see the latest
-changes online [here](http://code.google.com/p/evennia/source/list).
+changes online [here](https://github.com/evennia/evennia/blob/master/CHANGELOG.md).
 
 ## Migrating the Database Schema
 
@@ -40,8 +40,8 @@ When the database schema changes, you just go to your game folder and run
 Should you ever want to start over completely from scratch, there is
 no need to re-download Evennia or anything like that. You just need to
 clear your database. Once you are done, you just rebuild it from
-scratch as described in step 2 of the [Getting Started guide](Getting
-Started).
+scratch as described in [step 2](Getting Started#step-2-setting-up-your-game)
+of the [Getting Started guide](Getting Started).
 
 First stop a running server with
 
@@ -63,7 +63,7 @@ it.
 Django also offers an easy way to start the database's own management
 should we want more direct control:
 
-     python manage.py dbshell
+     evennia dbshell
 
 In e.g. MySQL you can then do something like this (assuming your MySQL database is named "Evennia":
 
@@ -95,4 +95,4 @@ schema changes we distribute small files called "migrations" with the
 source. Those tell the system exactly how to implement the change so
 you don't have to do so manually. When a migration has been added we
 will tell you so on Evennia's mailing lists and in commit messages -
-you then just run `manage.py migrate` to be up-to-date again. 
+you then just run `evennia migrate` to be up-to-date again. 

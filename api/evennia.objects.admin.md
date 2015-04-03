@@ -3,24 +3,23 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
@@ -35,11 +34,9 @@
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ObjectDB](evennia.objects.models#objectdb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -50,10 +47,16 @@ _(classes found in this module are **bold**)_
 
 
 
+#### ObjectAttributeInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### ObjectAttributeInline.media
+ 
+
+
+
+
 
 
 
@@ -68,11 +71,20 @@ _(classes found in this module are **bold**)_
  > This form details the look of the fields
 
 
+#### ObjectCreateForm.changed_data
+ 
 
 
- - **changed_data**
- - **errors**
- - **media**
+#### ObjectCreateForm.errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### ObjectCreateForm.media
+ 
+
+
+
+
 
 
 
@@ -87,11 +99,20 @@ _(classes found in this module are **bold**)_
 
 
 
+#### ObjectDBAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### ObjectDBAdmin.media
+ 
+
+
+#### ObjectDBAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -119,7 +140,7 @@ get_form(self, request, obj=None, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
 
 ```python
-save_model(self, request, obj, form, change=None)
+save_model(self, request, obj, form, change)
 ```
 
 
@@ -136,11 +157,20 @@ save_model(self, request, obj, form, change=None)
  > Form used for editing. Extends the create one with more fields
 
 
+#### ObjectEditForm.changed_data
+ 
 
 
- - **changed_data**
- - **errors**
- - **media**
+#### ObjectEditForm.errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### ObjectEditForm.media
+ 
+
+
+
+
 
 
 
@@ -155,10 +185,16 @@ save_model(self, request, obj, form, change=None)
 
 
 
+#### ObjectTagInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### ObjectTagInline.media
+ 
+
+
+
+
 
 
 

@@ -3,25 +3,24 @@
 
 -------------------
 
+Player (OOC) commands. These are stored on the Player object
+and self.caller is thus always a Player, not an Object/Character.
 
- > Player (OOC) commands. These are stored on the Player object
- > and self.caller is thus always a Player, not an Object/Character.
+These commands go in the PlayerCmdset and are accessible also
+when puppeting a Character (although with lower priority)
 
- > These commands go in the PlayerCmdset and are accessible also
- > when puppeting a Character (although with lower priority)
+These commands use the MuxCommandOOC parent that makes sure
+to setup caller correctly. They use self.player to make sure
+to always use the player object rather than self.caller (which
+change depending on the level you are calling from)
+The property self.character can be used to
+access the character when these commands are triggered with
+a connected character (such as the case of the @ooc command), it
+is None if we are OOC.
 
- > These commands use the MuxCommandOOC parent that makes sure
- > to setup caller correctly. They use self.player to make sure
- > to always use the player object rather than self.caller (which
- > change depending on the level you are calling from)
- > The property self.character can be used to
- > access the character when these commands are triggered with
- > a connected character (such as the case of the @ooc command), it
- > is None if we are OOC.
-
- > Note that under MULTISESSION_MODE > 2, Player- commands should use
- > self.msg() and similar methods to reroute returns to the correct
- > method. Otherwise all text will be returned to all connected sessions.
+Note that under MULTISESSION_MODE > 2, Player- commands should use
+self.msg() and similar methods to reroute returns to the correct
+method. Otherwise all text will be returned to all connected sessions.
 
 -------------------
 
@@ -38,11 +37,11 @@
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
   - [MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)
@@ -58,11 +57,9 @@
     - _**[CmdSessions](evennia.commands.default.player#cmdsessions)**_
     - _**[CmdWho](evennia.commands.default.player#cmdwho)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -80,7 +77,9 @@ _(classes found in this module are **bold**)_
  > always be able to access your character using lower-case letters
  > if you want.
 
-### `__init__`
+
+
+### CmdCharCreate.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -91,8 +90,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -127,7 +124,9 @@ func(self)
  > standard. No checking is done to determine your client supports
  > color - if not you will see rubbish appear.
 
-### `__init__`
+
+
+### CmdColorTest.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -138,8 +137,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -159,7 +156,7 @@ func(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L558)]
 
 ```python
-table_format(self, table=None)
+table_format(self, table)
 ```
 
 
@@ -194,7 +191,9 @@ table_format(self, table=None)
  > If you don't submit an encoding, the current encoding will be displayed
  > instead.
 
-### `__init__`
+
+
+### CmdEncoding.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -205,8 +204,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -245,7 +242,9 @@ func(self)
  > player. In principle <character> can be any in-game object as long
  > as you the player have access right to puppet it.
 
-### `__init__`
+
+
+### CmdIC.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -256,8 +255,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -290,7 +287,9 @@ func(self)
 
  > This will leave your current character and put you in a incorporeal OOC state.
 
-### `__init__`
+
+
+### CmdOOC.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -301,8 +300,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -333,7 +330,9 @@ func(self)
 
  > Look in the ooc state.
 
-### `__init__`
+
+
+### CmdOOCLook.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -344,8 +343,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -396,7 +393,9 @@ no_look_target(self)
 
  > Changes your password. Make sure to pick a safe one.
 
-### `__init__`
+
+
+### CmdPassword.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -407,8 +406,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -446,7 +443,9 @@ func(self)
  > use a higher-permission Character to escalate their permission level.
  > Use the unquell command to revert back to normal operation.
 
-### `__init__`
+
+
+### CmdQuell.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -457,8 +456,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -493,7 +490,9 @@ func(self)
  > Gracefully disconnect your current session from the
  > game. Use the /all switch to disconnect from all sessions.
 
-### `__init__`
+
+
+### CmdQuit.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -504,8 +503,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -536,7 +533,9 @@ func(self)
 
  > Lists the sessions currently connected to your account.
 
-### `__init__`
+
+
+### CmdSessions.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -547,8 +546,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -581,7 +578,9 @@ func(self)
  > Shows who is currently online. Doing is an alias that limits info
  > also for those with all permissions.
 
-### `__init__`
+
+
+### CmdWho.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -592,8 +591,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

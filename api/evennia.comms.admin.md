@@ -3,24 +3,23 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - _**[ChannelAdmin](evennia.comms.admin#channeladmin)**_
@@ -33,11 +32,9 @@
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ChannelDB](evennia.comms.models#channeldb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -48,11 +45,20 @@ _(classes found in this module are **bold**)_
 
 
 
+#### ChannelAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### ChannelAdmin.media
+ 
+
+
+#### ChannelAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -60,7 +66,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
 
 ```python
-subscriptions(self, obj=None)
+subscriptions(self, obj)
 ```
 
 
@@ -77,10 +83,16 @@ subscriptions(self, obj=None)
 
 
 
+#### ChannelAttributeInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### ChannelAttributeInline.media
+ 
+
+
+
+
 
 
 
@@ -95,10 +107,16 @@ subscriptions(self, obj=None)
 
 
 
+#### ChannelTagInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### ChannelTagInline.media
+ 
+
+
+
+
 
 
 
@@ -113,11 +131,20 @@ subscriptions(self, obj=None)
 
 
 
+#### MsgAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### MsgAdmin.media
+ 
+
+
+#### MsgAdmin.urls
+ 
+
+
+
+
 
 
 

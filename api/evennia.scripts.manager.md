@@ -3,8 +3,7 @@
 
 -------------------
 
-
- > The custom manager for Scripts.
+The custom manager for Scripts.
 
 -------------------
 
@@ -16,11 +15,11 @@
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Node
   - Q
@@ -31,11 +30,9 @@
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ScriptManager](evennia.scripts.manager#scriptmanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -64,9 +61,12 @@ _(classes found in this module are **bold**)_
  > copy_script
 
 
+#### ScriptDBManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -85,7 +85,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)]
 
 ```python
-delete_script(self, dbref=None)
+delete_script(self, dbref)
 ```
 
 
@@ -189,9 +189,12 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
 
 
 
+#### ScriptManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -210,7 +213,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L80)]
 
 ```python
-delete_script(self, dbref=None)
+delete_script(self, dbref)
 ```
 
 

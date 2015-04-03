@@ -3,17 +3,16 @@
 
 -------------------
 
-
- > The default command parser. Use your own by assigning
- > settings.COMMAND_PARSER to a Python path to a module containing the
- > replacing cmdparser function. The replacement parser must matches
- > on the sme form as the default cmdparser.
+The default command parser. Use your own by assigning
+settings.COMMAND_PARSER to a Python path to a module containing the
+replacing cmdparser function. The replacement parser must matches
+on the sme form as the default cmdparser.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
@@ -26,11 +25,9 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
-
-
-_(classes found in this module are **bold**)_
+*No classes in this module.*
 
 -------------------
 
@@ -38,7 +35,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L250)]
 
 ```python
-at_multimatch_cmd(caller, matches=None)
+at_multimatch_cmd(caller, matches)
 ```
 
 
@@ -49,7 +46,7 @@ at_multimatch_cmd(caller, matches=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L196)]
 
 ```python
-at_multimatch_input(ostring=None)
+at_multimatch_input(ostring)
 ```
 
 
@@ -154,5 +151,5 @@ cmdparser(raw_string, cmdset, caller, match_index=None)
 
 
 
-
+*No classes found*
 

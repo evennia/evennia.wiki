@@ -3,24 +3,23 @@
 
 -------------------
 
-
- > The managers for the custom Player object and permissions.
+The managers for the custom Player object and permissions.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - BaseUserManager
   - UserManager
@@ -33,11 +32,9 @@
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[PlayerManager](evennia.players.manager#playermanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -68,9 +65,12 @@ _(classes found in this module are **bold**)_
  > #swap_character
 
 
+#### PlayerDBManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -85,7 +85,7 @@ get_connected_players(self, *args, **kwargs)
  > Returns a list of player objects with currently connected users/players.
 
 ### PlayerDBManager.get_player_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_player_from_email(self, *args, **kwargs)
@@ -95,7 +95,7 @@ get_player_from_email(self, *args, **kwargs)
  > Returns a player object when given an email address.
 
 ### PlayerDBManager.get_player_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_player_from_name(self, *args, **kwargs)
@@ -105,7 +105,7 @@ get_player_from_name(self, *args, **kwargs)
  > Get player object based on name
 
 ### PlayerDBManager.get_player_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_player_from_uid(self, *args, **kwargs)
@@ -173,9 +173,12 @@ player_search(self, *args, **kwargs)
 
 
 
+#### PlayerManager.db
+ 
 
 
- - **db**
+
+
 
 
 
@@ -190,7 +193,7 @@ get_connected_players(self, *args, **kwargs)
  > Returns a list of player objects with currently connected users/players.
 
 ### PlayerManager.get_player_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_player_from_email(self, *args, **kwargs)
@@ -200,7 +203,7 @@ get_player_from_email(self, *args, **kwargs)
  > Returns a player object when given an email address.
 
 ### PlayerManager.get_player_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_player_from_name(self, *args, **kwargs)
@@ -210,7 +213,7 @@ get_player_from_name(self, *args, **kwargs)
  > Get player object based on name
 
 ### PlayerManager.get_player_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
 
 ```python
 get_player_from_uid(self, *args, **kwargs)

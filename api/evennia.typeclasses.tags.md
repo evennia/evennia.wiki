@@ -3,30 +3,29 @@
 
 -------------------
 
+Tags are entities that are attached to objects like Attributes but
+which are unique to an individual object - any number of objects
+can have the same Tag attached to them.
 
- > Tags are entities that are attached to objects like Attributes but
- > which are unique to an individual object - any number of objects
- > can have the same Tag attached to them.
-
- > Tags are used for tagging, obviously, but the data structure
- > is also used for storing Aliases and Permissions. This module
- > contains the respective handlers.
+Tags are used for tagging, obviously, but the data structure
+is also used for storing Aliases and Permissions. This module
+contains the respective handlers.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
@@ -35,11 +34,9 @@
 - Model
   - _**[Tag](evennia.typeclasses.tags#tag)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -49,19 +46,19 @@ _(classes found in this module are **bold**)_
 
 
 
-### `__init__`
+
+
+### AliasHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
-
-
 
 
 
@@ -132,19 +129,19 @@ remove(self, key, category=None)
 
 
 
-### `__init__`
+
+
+### PermissionHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
-
-
 
 
 
@@ -233,14 +230,12 @@ remove(self, key, category=None)
  > default search functions of Evennia to allow quick searches by alias.
 
 
+#### Tag.pk
+ 
 
 
- - **channeldb_set**
- - **helpentry_set**
- - **objectdb_set**
- - **pk**
- - **playerdb_set**
- - **scriptdb_set**
+
+
 
 
 
@@ -254,19 +249,19 @@ remove(self, key, category=None)
 
  > Generic tag-handler. Accessed via TypedObject.tags.
 
-### `__init__`
+
+
+### TagHandler.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L81)]
 
 ```python
-__init__(self, obj=None)
+__init__(self, obj)
 ```
 
 
  > Tags are stored internally in the TypedObject.db_tags m2m field
  > with an tag.db_model based on the obj the taghandler is stored on
  > and with a tagtype given by self.handlertype
-
-
 
 
 

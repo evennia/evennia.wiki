@@ -3,12 +3,11 @@
 
 -------------------
 
-
- > The help command. The basic idea is that help texts for commands
- > are best written by those that write the commands - the admins. So
- > command-help is all auto-loaded and searched from the current command
- > set. The normal, database-tied help system is used for collaborative
- > creation of other help topics such as RP help or game-world aides.
+The help command. The basic idea is that help texts for commands
+are best written by those that write the commands - the admins. So
+command-help is all auto-loaded and searched from the current command
+set. The normal, database-tied help system is used for collaborative
+creation of other help topics such as RP help or game-world aides.
 
 -------------------
 
@@ -25,7 +24,7 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - dict (_builtin_)
   - defaultdict
@@ -36,8 +35,6 @@
       - _**[CmdSetHelp](evennia.commands.default.help#cmdsethelp)**_
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
   - [HelpEntry](evennia.help.models#helpentry)
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -56,7 +53,7 @@ format_help_entry(title, help_text, aliases=None, suggested=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L43)]
 
 ```python
-format_help_list(hdict_cmds, hdict_db=None)
+format_help_list(hdict_cmds, hdict_db)
 ```
 
 
@@ -82,7 +79,9 @@ format_help_list(hdict_cmds, hdict_db=None)
  > This will search for help on commands and other
  > topics related to the game.
 
-### `__init__`
+
+
+### CmdHelp.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -93,8 +92,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 
@@ -152,7 +149,9 @@ parse(self)
  > "General" category will be used. If no lockstring is specified, default
  > is to let everyone read the help file.
 
-### `__init__`
+
+
+### CmdSetHelp.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
 
 ```python
@@ -163,8 +162,6 @@ __init__(self, **kwargs)
  > the lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
-
-
 
 
 

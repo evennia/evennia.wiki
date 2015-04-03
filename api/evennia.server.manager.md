@@ -3,33 +3,30 @@
 
 -------------------
 
-
- > Custom manager for ServerConfig objects.
+Custom manager for ServerConfig objects.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Manager
   - _**[ServerConfigManager](evennia.server.manager#serverconfigmanager)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -50,9 +47,12 @@ _(classes found in this module are **bold**)_
  > conf
 
 
+#### ServerConfigManager.db
+ 
 
 
- - **db**
+
+
 
 
 

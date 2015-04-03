@@ -3,24 +3,23 @@
 
 -------------------
 
+This module handles serialization of arbitrary python structural data,
+intended primarily to be stored in the database. It also supports
+storing Django model instances (which plain pickle cannot do).
 
- > This module handles serialization of arbitrary python structural data,
- > intended primarily to be stored in the database. It also supports
- > storing Django model instances (which plain pickle cannot do).
+This serialization is used internally by the server, notably for
+storing data in Attributes and for piping data to process pools.
 
- > This serialization is used internally by the server, notably for
- > storing data in Attributes and for piping data to process pools.
+The purpose of dbserialize is to handle all forms of data. For
+well-structured non-arbitrary exchange, such as communicating with a
+rich web client, a simpler JSON serialization makes more sense.
 
- > The purpose of dbserialize is to handle all forms of data. For
- > well-structured non-arbitrary exchange, such as communicating with a
- > rich web client, a simpler JSON serialization makes more sense.
-
- > This module also implements the SaverList, SaverDict and SaverSet
- > classes. These are iterables that track their position in a nested
- > structure and makes sure to send updates up to their root. This is
- > used by Attributes - without it, one would not be able to update mutables
- > in-situ, e.g obj.db.mynestedlist[3][5] = 3 would never be saved and
- > be out of sync with the database.
+This module also implements the `SaverList`, `SaverDict` and `SaverSet`
+classes. These are iterables that track their position in a nested
+structure and makes sure to send updates up to their root. This is
+used by Attributes - without it, one would not be able to update mutables
+in-situ, e.g `obj.db.mynestedlist[3][5] = 3` would never be saved and
+be out of sync with the database.
 
 -------------------
 
@@ -43,7 +42,7 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - dict (_builtin_)
   - defaultdict
@@ -68,15 +67,13 @@
 - Exception
   - ObjectDoesNotExist
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
 ### dbserialize
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)]
 
 ```python
-dbserialize(data=None)
+dbserialize(data)
 ```
 
 
@@ -98,7 +95,7 @@ dbunserialize(data, db_obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)]
 
 ```python
-do_pickle(data=None)
+do_pickle(data)
 ```
 
 
@@ -109,7 +106,7 @@ do_pickle(data=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L375)]
 
 ```python
-do_unpickle(data=None)
+do_unpickle(data)
 ```
 
 
@@ -142,7 +139,7 @@ from_pickle(data, db_obj=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L209)]
 
 ```python
-pack_dbobj(item=None)
+pack_dbobj(item)
 ```
 
 
@@ -155,7 +152,7 @@ pack_dbobj(item=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L245)]
 
 ```python
-to_pickle(data=None)
+to_pickle(data)
 ```
 
 
@@ -170,7 +167,7 @@ to_pickle(data=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L225)]
 
 ```python
-unpack_dbobj(item=None)
+unpack_dbobj(item)
 ```
 
 
@@ -181,5 +178,5 @@ unpack_dbobj(item=None)
 
 
 
-
+*No classes found*
 

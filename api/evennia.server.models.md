@@ -3,29 +3,28 @@
 
 -------------------
 
+Server Configuration flags
 
- > Server Configuration flags
+This holds persistent server configuration flags.
 
- > This holds persistent server configuration flags.
-
- > Config values should usually be set through the
- > manager's conf() method.
+Config values should usually be set through the
+manager's conf() method.
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - Manager
   - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
@@ -33,11 +32,9 @@
   - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
     - _**[ServerConfig](evennia.server.models#serverconfig)**_
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -52,11 +49,20 @@ _(classes found in this module are **bold**)_
   value - value stored in key. This is a pickled storage.
 
 
+#### ServerConfig.key
+ 
+ > Getter. Allows for value = self.key
+
+#### ServerConfig.pk
+ 
 
 
- - **key**
- - **pk**
- - **value**
+#### ServerConfig.value
+ 
+ > Getter. Allows for value = self.value
+
+
+
 
 
 
@@ -64,7 +70,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
 
 ```python
-store(self, key, value=None)
+store(self, key, value)
 ```
 
 

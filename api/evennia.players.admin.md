@@ -3,24 +3,23 @@
 
 -------------------
 
-
-
+*No documentation found for this module.*
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - ModelAdmin
   - UserAdmin
@@ -43,11 +42,9 @@
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [PlayerDB](evennia.players.models#playerdb)
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -58,10 +55,16 @@ _(classes found in this module are **bold**)_
 
 
 
+#### PlayerAttributeInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### PlayerAttributeInline.media
+ 
+
+
+
+
 
 
 
@@ -76,11 +79,20 @@ _(classes found in this module are **bold**)_
  > This is the main creation screen for Users/players
 
 
+#### PlayerDBAdmin.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
- - **urls**
+#### PlayerDBAdmin.media
+ 
+
+
+#### PlayerDBAdmin.urls
+ 
+
+
+
+
 
 
 
@@ -88,7 +100,7 @@ _(classes found in this module are **bold**)_
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L203)]
 
 ```python
-save_model(self, request, obj, form, change=None)
+save_model(self, request, obj, form, change)
 ```
 
 
@@ -105,11 +117,20 @@ save_model(self, request, obj, form, change=None)
 
 
 
+#### PlayerDBChangeForm.changed_data
+ 
 
 
- - **changed_data**
- - **errors**
- - **media**
+#### PlayerDBChangeForm.errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### PlayerDBChangeForm.media
+ 
+
+
+
+
 
 
 
@@ -134,11 +155,20 @@ clean_username(self)
 
 
 
+#### PlayerDBCreationForm.changed_data
+ 
 
 
- - **changed_data**
- - **errors**
- - **media**
+#### PlayerDBCreationForm.errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### PlayerDBCreationForm.media
+ 
+
+
+
+
 
 
 
@@ -163,11 +193,20 @@ clean_username(self)
  > Defines how to display Players
 
 
+#### PlayerForm.changed_data
+ 
 
 
- - **changed_data**
- - **errors**
- - **media**
+#### PlayerForm.errors
+ 
+ > Returns an ErrorDict for the data provided for the form
+
+#### PlayerForm.media
+ 
+
+
+
+
 
 
 
@@ -182,10 +221,16 @@ clean_username(self)
  > Inline creation of Player
 
 
+#### PlayerInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### PlayerInline.media
+ 
+
+
+
+
 
 
 
@@ -200,10 +245,16 @@ clean_username(self)
 
 
 
+#### PlayerTagInline.declared_fieldsets
+ 
 
 
- - **declared_fieldsets**
- - **media**
+#### PlayerTagInline.media
+ 
+
+
+
+
 
 
 

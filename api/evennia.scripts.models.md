@@ -3,46 +3,45 @@
 
 -------------------
 
+Scripts are entities that perform some sort of action, either only
+once or repeatedly. They can be directly linked to a particular
+Evennia Object or be stand-alonw (in the latter case it is considered
+a 'global' script). Scripts can indicate both actions related to the
+game world as well as pure behind-the-scenes events and
+effects. Everything that has a time component in the game (i.e. is not
+hard-coded at startup or directly created/controlled by players) is
+handled by Scripts.
 
- > Scripts are entities that perform some sort of action, either only
- > once or repeatedly. They can be directly linked to a particular
- > Evennia Object or be stand-alonw (in the latter case it is considered
- > a 'global' script). Scripts can indicate both actions related to the
- > game world as well as pure behind-the-scenes events and
- > effects. Everything that has a time component in the game (i.e. is not
- > hard-coded at startup or directly created/controlled by players) is
- > handled by Scripts.
+Scripts have to check for themselves that they should be applied at a
+particular moment of time; this is handled by the is_valid() hook.
+Scripts can also implement at_start and at_end hooks for preparing and
+cleaning whatever effect they have had on the game object.
 
- > Scripts have to check for themselves that they should be applied at a
- > particular moment of time; this is handled by the is_valid() hook.
- > Scripts can also implement at_start and at_end hooks for preparing and
- > cleaning whatever effect they have had on the game object.
-
- > Common examples of uses of Scripts:
- > - load the default cmdset to the player object's cmdhandler
+Common examples of uses of Scripts:
+- load the default cmdset to the player object's cmdhandler
   when logging in.
- > - switch to a different state, such as entering a text editor,
+- switch to a different state, such as entering a text editor,
   start combat or enter a dark room.
- > - Weather patterns in-game
- > - merge a new cmdset with the default one for changing which
+- Weather patterns in-game
+- merge a new cmdset with the default one for changing which
   commands are available at a particular time
- > - give the player/object a time-limited bonus/effect
+- give the player/object a time-limited bonus/effect
 
 -------------------
 
 **Module global variables**
 
-
+*No variables found.*
 
 -------------------
 
 **Module functions**
 
-
+*No functions in this module.*
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
@@ -52,11 +51,9 @@
 - Exception
   - ObjectDoesNotExist
 
-_(classes found in this module are **bold**)_
-
 -------------------
 
-
+*No functions found.*
 
 -------------------
 
@@ -87,44 +84,137 @@ _(classes found in this module are **bold**)_
   persistent - if script should survive a server reboot
   is_active - bool if script is currently running
 
-### `__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L174)]
+
+#### ScriptDB.date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### ScriptDB.db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### ScriptDB.dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### ScriptDB.dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### ScriptDB.desc
+ 
+ > A wrapper for getting database field `db_desc`.
+
+#### ScriptDB.interval
+ 
+ > A wrapper for getting database field `db_interval`.
+
+#### ScriptDB.is_active
+ 
+ > A wrapper for getting database field `db_is_active`.
+
+#### ScriptDB.key
+ 
+ > A wrapper for getting database field `db_key`.
+
+#### ScriptDB.lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### ScriptDB.name
+ 
+
+
+#### ScriptDB.ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### ScriptDB.obj
+ 
+ > property wrapper that homogenizes access to either
+ > the db_player or db_obj field, using the same obj
+ > property name
+
+#### ScriptDB.object
+ 
+ > property wrapper that homogenizes access to either
+ > the db_player or db_obj field, using the same obj
+ > property name
+
+#### ScriptDB.persistent
+ 
+ > A wrapper for getting database field `db_persistent`.
+
+#### ScriptDB.pk
+ 
+
+
+#### ScriptDB.player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### ScriptDB.repeats
+ 
+ > A wrapper for getting database field `db_repeats`.
+
+#### ScriptDB.start_delay
+ 
+ > A wrapper for getting database field `db_start_delay`.
+
+#### ScriptDB.typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
+### ScriptDB.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
 
 ```python
 __init__(self, *args, **kwargs)
 ```
 
 
- > This is the main function of the typeclass system -
- > to dynamically re-apply a class based on the
- > db_typeclass_path rather than use the one in the model.
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  1. Attempt to load typeclass stored in db_typeclass_path
+  1. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  1. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  1. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
 
 
-
-
- - **date_created**
- - **db**
- - **db_attributes**
- - **db_obj**
- - **db_player**
- - **db_tags**
- - **dbid**
- - **dbref**
- - **desc**
- - **interval**
- - **is_active**
- - **key**
- - **lock_storage**
- - **name**
- - **ndb**
- - **obj**
- - **object**
- - **persistent**
- - **pk**
- - **player**
- - **repeats**
- - **start_delay**
- - **typeclass_path**
 
 
 

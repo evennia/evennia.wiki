@@ -3,10 +3,9 @@
 
 -------------------
 
+Pickle field implementation for Django.
 
- > Pickle field implementation for Django.
-
- > Modified for Evennia by Griatch.
+Modified for Evennia by Griatch.
 
 -------------------
 
@@ -24,7 +23,7 @@
 
 -------------------
 
- **Module classes**
+ **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
   - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
@@ -40,8 +39,6 @@
     - _**[PickledWidget](evennia.utils.picklefield#pickledwidget)**_
 - Exception
   - ValidationError
-
-_(classes found in this module are **bold**)_
 
 -------------------
 
@@ -71,7 +68,7 @@ dbsafe_encode(value, compress_object=False, pickle_protocol=2)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L90)]
 
 ```python
-wrap_conflictual_object(obj=None)
+wrap_conflictual_object(obj)
 ```
 
 
@@ -87,7 +84,9 @@ wrap_conflictual_object(obj=None)
 
 
 
-### `__init__`
+
+
+### PickledFormField.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L155)]
 
 ```python
@@ -101,13 +100,11 @@ __init__(self, *args, **kwargs)
 
 
 
-
-
 ### PickledFormField.clean
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L160)]
 
 ```python
-clean(self, value=None)
+clean(self, value)
 ```
 
 
@@ -153,7 +150,25 @@ clean(self, value=None)
  > can still do lookups using None). This way, it is still possible to
  > use the ``isnull`` lookup type correctly.
 
-### `__init__`
+
+#### PickledObjectField.choices
+ 
+
+
+#### PickledObjectField.description
+ 
+
+
+#### PickledObjectField.flatchoices
+ 
+ > Flattened version of choices tuple.
+
+#### PickledObjectField.unique
+ 
+
+
+
+### PickledObjectField.`__init__`
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L182)]
 
 ```python
@@ -164,12 +179,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-
- - **choices**
- - **description**
- - **flatchoices**
- - **unique**
 
 
 
@@ -241,7 +250,7 @@ get_internal_type(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L232)]
 
 ```python
-pre_save(self, model_instance, add=None)
+pre_save(self, model_instance, add)
 ```
 
 
@@ -251,7 +260,7 @@ pre_save(self, model_instance, add=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L206)]
 
 ```python
-to_python(self, value=None)
+to_python(self, value)
 ```
 
 
@@ -266,7 +275,7 @@ to_python(self, value=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L257)]
 
 ```python
-value_to_string(self, obj=None)
+value_to_string(self, obj)
 ```
 
 
@@ -283,10 +292,16 @@ value_to_string(self, obj=None)
 
 
 
+#### PickledWidget.is_hidden
+ 
 
 
- - **is_hidden**
- - **media**
+#### PickledWidget.media
+ 
+
+
+
+
 
 
 
