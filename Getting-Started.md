@@ -185,8 +185,6 @@ evennia migrate
 ```
 
 You will see the game database being created. If you are converting from an existing Evennia database you might get questions about removing certain models - answer "yes" to those questions.
-Next, enter the following command in a terminal or shell to create the database file (in the case of SQLite3) 
-
 
 ### Step 3: Starting and Stopping the Server
 
