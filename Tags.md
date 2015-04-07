@@ -8,7 +8,10 @@ dungeon", but not those "outside". Another would be to quickly find
 everyone joined with a particular guild or everyone currently dead. 
 
 *Tags* are database entities intended just for the task of marking
-("tagging") objects in order to organize them. 
+("tagging") objects in order to organize them. All objects in Evennia 
+can hold any number of Tags. Tags are short labels that you attach to 
+objects. They make it very easy to retrieve groups of objects. 
+An object can have any number of different tags.
 
 In Evennia, Tags are also used to implement `Aliases` (alternative names
 for objects) and `Permissions` (simple strings for [Locks](Locks) to 
