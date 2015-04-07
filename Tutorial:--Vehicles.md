@@ -172,7 +172,7 @@ in this particular case. Create a new file in
 
 def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
     """
-    Usage: cmdside() 
+    Usage: cmdinside() 
     Used to lock commands and only allows access if the command
     is defined on an object which accessing_obj is inside of.     
     """
