@@ -215,8 +215,8 @@ Notice how we use the `not` here so that we can use the same
 create two separate lock functions. After a `@reload` our commands
 should be locked down. 
 
-Note: If you're logged in as super user (the first user), then they
-won't work: the super user ignores lock functions. To still try it you
+NOTE: If you're logged in as super user (the first user), then they
+won't work: the super user ignores lock functions. In order to try it you
 need to `@quell` first.
 
 ## Making our train move
