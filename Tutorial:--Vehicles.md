@@ -181,9 +181,9 @@ def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
 ```
 
 Our new lock function, `cmdinside`, can be used inside of functions.
-`accessed_obj` is the Command object (in our case this will be
-`CmdEnterTrain` and `CmdLeaveTrain`. Every command has an `obj`
-property: this is the owner of the command. Since we added those
+`accessed_obj` is the Command object (in our case this will be the
+object of `CmdEnterTrain` and `CmdLeaveTrain`) — Every command has an 
+`obj` property: this is the owner of the command. Since we added those
 commands to our train object, the owner will be that train object.
 `accessing_obj` is the object that called the command: the Character
 entering/leaving in our case.
