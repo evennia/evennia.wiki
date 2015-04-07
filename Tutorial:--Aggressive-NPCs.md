@@ -96,8 +96,10 @@ the 'look' command. So we deactivate the look in our default
 
     # inside the character class
     def at_after_move(self, source_location):
-        "Default is to look around after a move 
-        NOTE:  This has been moved to room.at_object_receive"
+        """
+        Default is to look around after a move 
+        Note:  This has been moved to room.at_object_receive
+        """
         #self.execute_cmd('look')
         pass
 ```
