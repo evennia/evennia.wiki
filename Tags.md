@@ -38,9 +38,9 @@ There are also two special properties. These should usually not need to be chang
 
 ## Using Tags
 
-You can tag [Objects](Objects), [Players](Players), [Scripts](Scripts)
-and [Channels](Comms). General tags are added by the *Taghandler*.
-This is simply a property `tags` on the relevant entity: 
+You can tag any *typeclassed* object, namely [Objects](Objects), [Players](Players), 
+[Scripts](Scripts) and [Channels](Comms). General tags are added by the *Taghandler*.
+The tag handler is accessed as a property `tags` on the relevant entity: 
 
 ```python
      mychair.tags.add("furniture")
@@ -71,14 +71,14 @@ or
 
      @tag/search furniture
 
-This searches for [Objects](Objects). There are also search methods
+This searches for [Objects](Objects), the most common case. There are also search methods
 for searching for the other entities, like `search_tag_channel` or
 `search_tag_player`. 
 
 ## Using Aliases and Permissions
 
-Aliases are implemented using Tag handlers that simply save Tags with a 
-different `tagtype`. These, handlers are named logically `aliases`
+Aliases and Permissions are implemented using normal TagHandlers that simply save Tags with a 
+different `tagtype`. These handlers are named `aliases`
 and `permissions` on all Objects. They are used in the same way as Tags above:
 
 ```python
@@ -98,9 +98,11 @@ themselves from each other and from the base Tags.
 Generally, tags are enough on their own for grouping objects. Having
 no tag category is perfectly fine and the normal operation. Simply
 adding a new Tag for grouping objects is often better than making a
-new category. So think hard on if you really need to categorize your
+new category. So think hard before deciding you really need to categorize your
 Tags. 
 
 That said, tag categories can be useful if you build some game system
-that uses tags and you want to make sure to *only* find those tags
-when searching. An example of this is found in the [Zones tutorial](Zones). 
+that uses tags. You can then use tag categories to make sure to separate tags created
+with this system from any other tags created elsewhere. You can then supply custom
+search methods that *only* find objects tagged with tags of that category. An example of this 
+is found in the [Zones tutorial](Zones). 
