@@ -39,7 +39,7 @@ important limitations:
 
  1. It can save itself to the database. This means that some properties
     (actually not that many) on the class actually represents database 
-    fields and can only hold very specific data types. This is detailed below. 
+    fields and can only hold very specific data types. This is detailed [below](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
  1. Its class name must be *unique* across the entire server. There must
     never be two same-named classes defined anywhere. So this would give
     an error (since `DefaultObject` is now globally found both in this module
@@ -63,20 +63,23 @@ can treat it as such.
 
 ## Creating a new typeclass
 
-It's easy to work with Typeclasses - just create a new class
-inheriting from one of the base typeclassed entities. Here is
-an example of creating an Object:
+It's easy to work with Typeclasses. Either you use an existing typeclass 
+or you  create a new Python class inheriting from an existing typeclass. Here is
+an example of creating a new type of Object:
 
 ```python
     from evennia import DefaultObject
     
     class Furniture(DefaultObject):
-        # this defines what 'furniture' is
+        # this defines what 'furniture' is, like 
+        # storing who sits on it or something.
         pass
 
 ```
 
 You can now create a new `Furniture` object in two ways.
+First (and usually not the most convenient) way is to create an instance
+of the class and then save it manually to the database: 
 
 ```python
 chair = Furniture(db_key="Chair")
@@ -84,10 +87,10 @@ chair.save()
 
 ```
 
-This creates a new `chair` object. To use this you must give the 
-database field names as keywords to the call. Which are available
-depends on the entity you are creating, but all start with `db_*` in
-Evennia. 
+To use this you must give the database field names as keywords to the 
+call. Which are available depends on the entity you are creating, but 
+all start with `db_*` in Evennia. This is a method you may be familiar 
+with if you know Django from before. 
 
 It is recommended that you instead use the `create_*` functions to
 create typeclassed entities: 
@@ -96,15 +99,19 @@ create typeclassed entities:
 ```python
 from evennia import create_object
 
-chair = create_object(key="Chair")
-
+chair = create_object(Furniture, key="Chair")
+# or (if your typeclass is in a module furniture.py)
+chair = create_object("furniture.Furniture", key="Chair")
 ```
 
-The `create_object` (`create_player`, `create_script` etc) takes a lot
-of extra keywords allowing you to set things like Attributes and Tags
-all in one go. These keywords don't use the `db_*` prefix.  When
-calling these functions it also automatically saves the new instance
-to the database. 
+The `create_object` (`create_player`, `create_script` etc) takes the typeclass
+as its first argument; this can both be the actual class or the python path to the 
+typeclass as found in your game directory (if you put it in e.g. `mygame/typeclasses/` you
+don't need to give the full path). The create-functions take a lot
+of extra keywords allowing you to set things like [Attributes](Attributes) and 
+[Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also
+automatically save the new instance to the database, so you don't need to 
+call `save()` explicitly.  
 
 ### About typeclass properties
 
