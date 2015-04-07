@@ -30,7 +30,7 @@ from characters import Character
 
 class Npc(Character):
     """
-    A NPC typeclass which extends the player class.
+    A NPC typeclass which extends the character class.
     """
     def at_char_entered(self, character):
         """
