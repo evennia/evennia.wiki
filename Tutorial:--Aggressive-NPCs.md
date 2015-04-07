@@ -62,7 +62,7 @@ from npc import Npc
 
     # ... inside your Room typeclass ...
     def at_object_receive(self, obj, source_location):
-        if utils.inherits_from(obj, Npc): #an NPC has entered
+        if utils.inherits_from(obj, Npc): # An NPC has entered
             pass
         else:
             if utils.inherits_from(obj, Character): 
@@ -78,6 +78,10 @@ from npc import Npc
 Take particular note of the inherits at the top of this section,
 you'll need to ensure that they correctly point to your default
 `Character` class as well as the newly created `Npc` class.
+
+NOTE: `at_object_receive` is a default hook of the `DefaultObject`
+typeclass (and its children). Here we are overriding this hook in
+our customized room typeclass to suit our needs. [More info](https://github.com/evennia/evennia/wiki/evennia.objects.objects#defaultroomat_object_receive)
 
 This room checks the typeclass of objects entering it (using
 `utils.inherits_from` and responds to `Characters`, ignoring other
