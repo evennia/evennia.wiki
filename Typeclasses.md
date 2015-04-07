@@ -136,7 +136,7 @@ update mechanics under the hood. So whereas it is good to be aware
 that the field is named `db_key` you should use `key` as much as you
 can. 
 
-Each typeclass entities has some unique fields relevant to that type.
+Each typeclass entity has some unique fields relevant to that type.
 But all also share the following fields (the wrapper name without
 `db_` is given): 
 
