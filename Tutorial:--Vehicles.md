@@ -158,11 +158,11 @@ that they can only be called if the player is at the correct location.
 Right now commands defaults to the lock `cmd:all()`. The `cmd` lock
 type in combination with the `all()` lock function means that everyone
 can run those commands as long as they are in the same room as the
-train or inside the train. We're going to change this to check the
-location of the player and act accordingly.
+train *or* inside the train. We're going to change this to check the
+location of the player and *only* allow access if they are inside the train.
 
 First of all we need to create a new lock function. Evennia comes with
-many builtin already, but none that we can use for locking a command
+many lock functions built-in already, but none that we can use for locking a command
 in this particular case. Create a new file in
 `mygame/server/conf/lockfuncs.py`:
 
@@ -180,16 +180,17 @@ def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
 
 ```
 
-Our new lock function, `cmdinside`, can be used inside of functions.
-`accessed_obj` is the Command object (in our case this will be the
-object of `CmdEnterTrain` and `CmdLeaveTrain`) — Every command has an 
-`obj` property: this is the owner of the command. Since we added those
-commands to our train object, the owner will be that train object.
-`accessing_obj` is the object that called the command: the Character
-entering/leaving in our case.
+Our new lock function, `cmdinside`, is to be used by functions.
+The `accessed_obj` is the Command object (in our case this will be 
+`CmdEnterTrain` and `CmdLeaveTrain`) — Every command has an 
+`obj` property: this is the the object on which the command "sits".
+Since we added those commands to our train object, the `.obj` property
+will be set to the train object. Conversely, `accessing_obj` is the object 
+that called the command: in our case it's the Character trying to 
+enter or leave the train.
 
 What this function does is to check that the player's location is the
-same as the train object. If it is it means the player is inside the
+same as the train object. If it is, it means the player is inside the
 train. Otherwise it means the player is somewhere else and the check
 will fail.
 
@@ -213,7 +214,8 @@ class CmdLeaveTrain(Command):
 Notice how we use the `not` here so that we can use the same
 `cmdinside` to check if we are inside and outside, without having to
 create two separate lock functions. After a `@reload` our commands
-should be locked down. 
+should be locked down appropriately and you should only be able to use them
+at the right places. 
 
 > Note: If you're logged in as the super user (user `#1`) then this lock
 will not work: the super user ignores lock functions. In order to use this functionality you
@@ -221,15 +223,15 @@ need to `@quell` first.
 
 ## Making our train move
 
-Now that we can enter and leave the train, it's time to make it move.
+Now that we can enter and leave the train correctly, it's time to make it move.
 There are different things we need to consider for this:
 
 * Who can control your vehicle? The first player to enter it, only players that have a certain "drive" skill, automatically?
 * Where should it go? Can the player steer the vehicle to go somewhere else or will it always follow the same route?
 
 For our example train we're going to go with automatic movement
-through a predefined route. The train will stop for a bit at the start
-and the end of the route to allow players to enter and leave it.
+through a predefined route (its track). The train will stop for a bit at the start
+and end of the route to allow players to enter and leave it.
 
 Go ahead and create some rooms for our train. Make a list of the room
 ids along the route (using the `@ex` command).
@@ -244,7 +246,7 @@ ids along the route (using the `@ex` command).
 @tunnel/tel n = North Station
 ```
 
-We get the train onto the tracks.
+Put the train onto the tracks:
 
 ```
 @tel south station
@@ -344,7 +346,7 @@ class TrainStoppedScript(DefaultScript):
         self.start_delay = True
 
     def at_repeat(self):
-        self.obj.start_driving()
+        self.obj.start_driving()        
 
     def at_stop(self):
         self.obj.scripts.add(TrainDrivingScript)
@@ -361,7 +363,10 @@ class TrainDrivingScript(Script):
         return self.obj.db.driving
 
     def at_repeat(self):
-        self.obj.goto_next_room()
+        if not self.obj.db.driving:
+            self.stop()
+        else:
+            self.obj.goto_next_room()
 
     def at_stop(self):
         self.obj.scripts.add(TrainStoppedScript)
