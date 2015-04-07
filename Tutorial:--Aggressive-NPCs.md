@@ -71,7 +71,7 @@ from npc import Npc
                 obj.execute_cmd('look')
                 for item in self.contents:
                     if utils.inherits_from(item, Npc): 
-                        #An NPC is in the room
+                        # An NPC is in the room
                         item.at_char_entered(obj)
 ```
 
