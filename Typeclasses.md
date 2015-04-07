@@ -13,7 +13,7 @@ or even "being a typeclass".
 
 This is how the inheritance looks for the typeclasses in Evennia:
 
-```python
+```
                   TypedObject
       _________________|_____________________________
      |                 |             |               |
@@ -25,29 +25,32 @@ This is how the inheritance looks for the typeclasses in Evennia:
 
 ```
 
-Level 1 above is the "database model" level. This describes
+**Level 1** above is the "database model" level. This describes
 the database tables and fields (this is technically a 
 [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)). 
-At Level 2 are the default implementations on top of the database. This
-defines all the hook methods that Evennia calls in various situations.
-Level 3 finally are the empty template classes created in your game
-directory which you are free to implement as you please, overloading
-the defaults as befits your game.
+At **Level 2** we find Evennia's default implementations of the various game
+entities, on top of the database. This defines all the hook methods that 
+Evennia calls in various situations. **Level 3**, finally, holds empty template 
+classes created in your game directory. This is the level you are meant to modify
+and tweak as you please, overloading the defaults as befits your game.
 
 All classes inheriting from the table above share one important feature and two
 important limitations: 
 
  1. It can save itself to the database. This means that some properties
-    on the class actually represents database fields and can only hold 
-    very specific data types.
+    (actually not that many) on the class actually represents database 
+    fields and can only hold very specific data types. This is detailed below. 
  1. Its class name must be *unique* across the entire server. There must
     never be two same-named classes defined anywhere. So this would give
-    an error:
-        ```python
-        from evennia import DefaultObject as BaseObject
-        class DefaultObject(BaseObject):
-            pass
-        ```
+    an error (since `DefaultObject` is now globally found both in this module
+    and in the default library): 
+
+    ```python
+    from evennia import DefaultObject as BaseObject
+    class DefaultObject(BaseObject):
+         pass
+    ```
+
  1. Its `__init__` method should normally not be overloaded. This has mostly
     to do with the fact that the `__init__` method is not called in a predictable way.
     One normally uses the `at_*_creation` hook for setting things the very first
