@@ -66,8 +66,8 @@ from npc import Npc
             pass
         else:
             if utils.inherits_from(obj, Character): 
-                #A PC has entered, NPC is caught above
-                # cause the character to look around
+                # A PC has entered, NPC is caught above.
+                # Cause the character to look around
                 obj.execute_cmd('look')
                 for item in self.contents:
                     if utils.inherits_from(item, Npc): 
