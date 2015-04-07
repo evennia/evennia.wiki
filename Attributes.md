@@ -278,7 +278,7 @@ is important to keep in mind so you are not confused by the results.
      mylist = obj.db.mylist
      mylist[3] = 5 # this will also update database
      print mylist # this is now [1,2,3,5]
-     print mylist.db.mylist # this is also [1,2,3,5]
+     print obj.db.mylist # this is also [1,2,3,5]
 ```
 
 To "disconnect" your extracted mutable variable from the database you
