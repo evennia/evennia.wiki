@@ -94,30 +94,10 @@ question mark in front of them.
 
 ### Controlling tracking
 
-In order to not track system settings so that you and/or your team can
-pull without worries of directory structure it is recommended to
-append your `.gitignore` file located in the root directory `evennia`.
-
-Be sure that you are NOT in the branch `master` when appending this
-file or updates will not download due to the folder `src` being
-ignored. Open `.gitignore`, which is a hidden file (note the period at
-the beginning of the file name). At the end of the file add the
-following:
-
-```
-# Custom
-settings.py
-*.log
-*.log.old
-src
-```
-
-Now you can pull and install without having to edit the files for
-system-specific data. If `settings.py` does need to be modified,
-simply share with your team what needs to be edited. The reason for
-ignoring it is because different servers may need different settings,
-especially if you are working in a team and have a remote server to
-worry about.
+You will notice that some files are not covered by your git version control, notably
+your settings file (`mygame/server/conf/settings.py`) and your sqlite3 database
+file `mygame/server/evennia.db3`. This is controlled by the hidden file `mygame/.gitignore`.
+Evennia creates this file as part of the creation of your game directory. Everything matched in this file will be ignored by GIT. If you want to, for example, include your settings file for collaborators to access, remove that entry in `.gitignore`. 
 
 ### Committing your Code
 
