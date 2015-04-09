@@ -235,8 +235,10 @@ This command will checkout and automatically create the new branch
 `git branch` and change between different branches with `git checkout <branchname>`.
 
 Branches are fast and cheap to create and manage. It is common
-practice to create a new branch for a new bug or feature you want to
-create.
+practice to create a new branch for every bug you want to work on or feature you want to
+create, then create a *pull request* for that branch to be merged upstream (see below). Not
+only will this organize your work, it will also make sure that *your* master branch version of Evennia
+is always exactly in sync with the upstream version's master branch. 
 
 ### Updating with upstream changes
 
