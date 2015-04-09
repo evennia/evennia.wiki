@@ -73,7 +73,6 @@ content and make a first commit:
     git add *
     git commit -m "Initial commit"
 
-From now on you can 
 Read on for help on what these commands do. 
 
 
