@@ -59,4 +59,4 @@ There are also a host of easier graphical interfaces for the various
 databases. For SQLite3 we recommend [SQLite manager](https://addons.mozilla.org/En-us/firefox/addon/sqlite-manager/).
 This is a plugin for the [Firefox](http://www.mozilla.org/en-US/firefox/new/) web browser
 making it usable across all operating systems. Just use it to open the
-game/evennia.db3 file. 
+`mygame/server/evennia.db3` file. 
