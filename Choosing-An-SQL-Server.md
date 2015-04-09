@@ -52,9 +52,8 @@ database like this:
 
      evennia dbshell
 
-This will drop you into the command line interface for your respective
-database. For some of these interfaces you may need to install the database client
-separately (if so you will get an error about the proper client not being installed).
+This will drop you into the command line client for your respective
+database. If you don't have it you may need to install it separately; see the [django dbshell documentation](https://docs.djangoproject.com/en/1.8/ref/django-admin/#dbshell) for more information.
 
 There are also a host of easier graphical interfaces for the various
 databases. For SQLite3 we recommend [SQLite manager](https://addons.mozilla.org/En-us/firefox/addon/sqlite-manager/).
