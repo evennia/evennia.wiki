@@ -50,10 +50,11 @@ SQL](http://code.google.com/p/django-mssql/) and possibly a few others
 If you know SQL you can easily get command line access to your
 database like this:
 
-     python game/gamesrc.py dbshell
+     evennia dbshell
 
 This will drop you into the command line interface for your respective
-database.
+database. For some of these interfaces you may need to install the database client
+separately (if so you will get an error about the proper client not being installed).
 
 There are also a host of easier graphical interfaces for the various
 databases. For SQLite3 we recommend [SQLite manager](https://addons.mozilla.org/En-us/firefox/addon/sqlite-manager/).
