@@ -55,6 +55,8 @@ database like this:
 This will drop you into the command line client for your respective
 database. If you don't have it you may need to install it separately; see the [django dbshell documentation](https://docs.djangoproject.com/en/1.8/ref/django-admin/#dbshell) for more information.
 
+> NOTE: Under Windows OS, in order to access SQLite dbshell you need to [download the SQLite command-line shell program](https://www.sqlite.org/download.html). It's a single executable file (sqlite3.exe) that you should place in the root of either your MUD folder or Evennia's (it's the same, in both cases Django will find it).
+
 There are also a host of easier graphical interfaces for the various
 databases. For SQLite3 we recommend [SQLite manager](https://addons.mozilla.org/En-us/firefox/addon/sqlite-manager/).
 This is a plugin for the [Firefox](http://www.mozilla.org/en-US/firefox/new/) web browser
