@@ -21,7 +21,7 @@ SQL-type databases (which is what Evennia supports) are basically
 highly optimized systems for retrieving text stored in tables. A table
 may look like this
 
-```python
+```
      id | db_key    | db_typeclass_path          | db_permissions  ...
     ------------------------------------------------------------------
      1  |  Griatch  | evennia.DefaultCharacter   | Immortals       ...
