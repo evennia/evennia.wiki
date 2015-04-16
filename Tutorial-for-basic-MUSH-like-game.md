@@ -113,7 +113,7 @@ Add the following to the end of the `command.py` file:
 # end of commands.py
 from evennia import Command # just for clarity; already imported above
 
-class CmdSetPower(Command):
+class CmdSetPower(MuxCommand):
     """
     set the power of a character
 
@@ -406,7 +406,7 @@ At the end of `commands.py`, create our new command:
 ```python
 from evennia import create_object
     
-class CmdCreateNPC(Command):
+class CmdCreateNPC(MuxCommand):
     """
     create a new npc
 
