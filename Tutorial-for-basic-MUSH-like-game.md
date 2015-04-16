@@ -104,14 +104,15 @@ s "power" stat. It will be called on the following MUSH-like form:
 
 Open `command.py` file. It contains documented empty
 templates for the base command and the "MuxCommand" type used by
-default in Evennia. For these simple MUSH-like commands we only need the
-basic type. 
+default in Evennia. Whereas the plain Command could in principle be used here too,
+the MuxCommand adds some extra features like stripping of whitespace
+so we use that here. 
 
 Add the following to the end of the `command.py` file: 
 
 ```python
 # end of commands.py
-from evennia import Command # just for clarity; already imported above
+from evennia import MuxCommand # just for clarity; already imported above
 
 class CmdSetPower(MuxCommand):
     """
@@ -259,7 +260,7 @@ end like this:
 ```python    
 import random
 
-class CmdAttack(Command):
+class CmdAttack(MushCommand):
     """
     issues an attack 
 
