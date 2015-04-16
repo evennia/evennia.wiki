@@ -104,17 +104,17 @@ s "power" stat. It will be called on the following MUSH-like form:
 
 Open `command.py` file. It contains documented empty
 templates for the base command and the "MuxCommand" type used by
-default in Evennia. Whereas the plain Command could in principle be used here too,
-the MuxCommand adds some extra features like stripping of whitespace
-so we use that here. 
+default in Evennia. We will use the plain `Command` type here, the
+`MuxCommand` class offers some extra features like stripping whitespace
+that may be useful - if so, just import from that instead. 
 
 Add the following to the end of the `command.py` file: 
 
 ```python
 # end of commands.py
-from evennia import MuxCommand # just for clarity; already imported above
+from evennia import Command # just for clarity; already imported above
 
-class CmdSetPower(MuxCommand):
+class CmdSetPower(Command):
     """
     set the power of a character
 
@@ -260,7 +260,7 @@ end like this:
 ```python    
 import random
 
-class CmdAttack(MushCommand):
+class CmdAttack(Command):
     """
     issues an attack 
 
@@ -407,7 +407,7 @@ At the end of `commands.py`, create our new command:
 ```python
 from evennia import create_object
     
-class CmdCreateNPC(MuxCommand):
+class CmdCreateNPC(Command):
     """
     create a new npc
 
