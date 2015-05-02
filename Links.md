@@ -28,7 +28,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror. Announcement [here]
 (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
 - [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only).
-- [Imaginary Realities](http://journal.imaginary-realities.com/) - An e-magazine on game and MUD design that has several articles about Evennia. An archive of older issues (1998-2001 but still relevant!) can be found [here](http://disinterest.org/resource/imaginary-realities/). 
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
 - [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
@@ -38,11 +37,12 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 ### General mud/game development ideas and discussions
 
+- [Imaginary Realities](http://journal.imaginary-realities.com/) - An e-magazine on game and MUD design that has several articles about Evennia. An archive of older issues (1998-2001 but still relevant!) can be found [here](http://disinterest.org/resource/imaginary-realities/). 
+- [Optional Realities](http://optionalrealities.com/) - Mud development discussion forums
 - [MudLab](http://mudlab.org/) - Mud design discussion forum
 - [MudConnector](http://www.mudconnect.com/) - Mud listing and forums
 - [MudBytes](http://www.mudbytes.net/) - Mud listing and forums
 - [Top Mud Sites](http://www.topmudsites.com/) - Mud listing and forums
-- [Optional Realities](http://optionalrealities.com/) - Mud development discussion forums
 - [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) - An attempt at gathering protocol standards for MUD servers (no longer active).
 - [Planet Mud-Dev](http://planet-muddev.disinterest.org/) - A blog aggregator following blogs of current MUD development (including Evennia) around the 'net. Worth to put among your RSS subscriptions. 
 - Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
