@@ -10,9 +10,11 @@ Given are the default settings and what to change.
 ### Telnet
 
 ```python
-# Optional. Change to whichever Telnet port(s) you are allowed to use
+# Optional. Change to whichever Telnet port(s) 
+# you are allowed to use
 TELNET_PORTS = [4000]
-# Required. This needs to be set to your outward-facing IP address(es). 
+# Required. This needs to be set to your 
+# outward-facing IP address(es). 
 TELNET_INTERFACES = ['127.168.0.1']
 ```
 The `TELNET_*` settings are the most important ones for getting a traditional base game going. Which IP addresses you have available depends on your server hosting solution (see the next sections). Some hosts will restrict which ports you are allowed you use so make sure to check. 
@@ -26,11 +28,13 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 # as the only web server on your machine (and the port
 # is available). 
 WEBSERVER_PORTS = [(8888, 5001)]
-# Required for security. Change this to the IP your server can be reached at.
-# (normally the same as TELNET_INTERFACES)
+# Required for security. Change this to the IP your 
+# server can be reached at (normally the same 
+# as TELNET_INTERFACES)
 WEBSERVER_INTERFACES = [`0.0.0.0`]
-# Required for security, protecting against man-in-the-middle attacks. 
-# Change  it to your server's IP address as above when you run a production server. 
+# Required for security, protecting against 
+# man-in-the-middle attacks. Change  it to your server's 
+# IP address as above when you run a production server. 
 ALLOWED_HOSTS = ['*']
 ```
 
@@ -46,8 +50,8 @@ WEBSOCKET_CLIENT_INTERFACE = '0.0.0.0'
 # your server. The ws:// part is required. 
 WEBSOCKET_CLIENT_URL = "ws://localhost"
 # Required. Change to a free port for the websocket client to reach
-# the server on. This will be automatically appended to WEBSOCKET_CLIENT_URL
-# by the web client.  
+# the server on. This will be automatically appended 
+# to WEBSOCKET_CLIENT_URL by the web client.  
 WEBSOCKET_CLIENT_PORT = 8001
 ```
 
