@@ -39,11 +39,11 @@ such a checker can be a good start to weed out the simple problems.
 
 Evennia makes much of its programming tools available already
 from the top-level evennia library. This is referred to as 
-the [Evennia "flat" API](evennia-API). It's recommded you explore
+the [Evennia "flat" API](evennia-API). It's recommended you explore
 this as described at that page.
 
 You can complement your exploration by peeking at the sections of the
-much more detailed  [Developer Central](Developer Central). The
+much more detailed [Developer Central](Developer Central). The
 [Tutorials](Tutorials) section also contains a growing collection of
 system- or implementation-specific help. 
 
