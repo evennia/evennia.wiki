@@ -70,7 +70,7 @@ calculation, die modifiers or what have you all over your game.
     is, you want something similar to this: 
         
     ```python
-        from game.gamesrc.world import rules
+        from world import rules
         result = rules.roll_skill(character, "hunting")
         result = rules.roll_challenge(character1, character2, "swords")
     ```
