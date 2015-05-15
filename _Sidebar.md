@@ -22,4 +22,4 @@
 - [Code](https://github.com/evennia/evennia)
 - [Discussions](https://groups.google.com/forum/#!forum/evennia)
 - [Chat](http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb)
-- [[Other Evennia Resources|Links]]
+- [[Links and Resources|Links]]

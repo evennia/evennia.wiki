@@ -1,4 +1,5 @@
 [](Goes through the options for getting your game visible online and how to do it.)
+
 Evennia development can be made also without any internet connection (except to download updates). At some point however, you are likely to want to make your game visible online, either as part of making it public or to allow other developers or beta testers access to it. 
 
 ## Settings for allowing external connections
@@ -17,6 +18,7 @@ TELNET_PORTS = [4000]
 # outward-facing IP address(es). 
 TELNET_INTERFACES = ['127.168.0.1']
 ```
+
 The `TELNET_*` settings are the most important ones for getting a traditional base game going. Which IP addresses you have available depends on your server hosting solution (see the next sections). Some hosts will restrict which ports you are allowed you use so make sure to check. 
 
 ### Web server 
