@@ -1,7 +1,90 @@
 [](Goes through the options for getting your game visible online and how to do it.)
 Evennia development can be made also without any internet connection (except to download updates). At some point however, you are likely to want to make your game visible online, either as part of making it public or to allow other developers or beta testers access to it. 
 
-<wiki:toc max_depth="3" />
+## Settings for allowing external connections
+
+By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file)
+
+Given are the default settings and what to change.
+
+### Telnet
+
+```python
+# Optional. Change to whichever Telnet port(s) 
+# you are allowed to use
+TELNET_PORTS = [4000]
+# Required. This needs to be set to your 
+# outward-facing IP address(es). 
+TELNET_INTERFACES = ['127.168.0.1']
+```
+The `TELNET_*` settings are the most important ones for getting a traditional base game going. Which IP addresses you have available depends on your server hosting solution (see the next sections). Some hosts will restrict which ports you are allowed you use so make sure to check. 
+
+### Web server 
+
+```python
+# Required. This is a list of tuples 
+# (outgoing_port, server_to_portal_internal_port).
+# set outgoing port to 80 if you want to run Evennia
+# as the only web server on your machine (and the port
+# is available). 
+WEBSERVER_PORTS = [(8888, 5001)]
+# Required for security. Change this to the IP your 
+# server can be reached at (normally the same 
+# as TELNET_INTERFACES)
+WEBSERVER_INTERFACES = [`0.0.0.0`]
+# Required for security, protecting against 
+# man-in-the-middle attacks. Change  it to your server's 
+# IP address as above when you run a production server. 
+ALLOWED_HOSTS = ['*']
+```
+
+The web server is always configured with two ports at a time. The outgoing port (`8888` by default) is the port external connections can use. If you don't want users to have to specify the port when they connect, you should set this to `80` - this however only works if you are not running any other web server on the machine. 
+The internal port (`5001` by default) is used internally by Evennia to communicate between the Server and the Portal. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
+
+### Web client
+
+```python
+# Required. Change this to the main IP address of your server.
+WEBSOCKET_CLIENT_INTERFACE = '0.0.0.0'
+# Required. Change to the IP or address where the client can reach 
+# your server. The ws:// part is required. 
+WEBSOCKET_CLIENT_URL = "ws://localhost"
+# Required. Change to a free port for the websocket client to reach
+# the server on. This will be automatically appended 
+# to WEBSOCKET_CLIENT_URL by the web client.  
+WEBSOCKET_CLIENT_PORT = 8001
+```
+
+The websocket-based web client needs to be able to call back to the server, and these settings must be changed for it to find where to look. If it cannot find the server you will get an warning and the client will revert to the AJAX-based (much simpler) version of the client instead. 
+
+With these changes in place, the server should be ready to accept external connections. 
+
+### Other ports
+
+```python
+# Required. But you should only change this if there is a clash.
+AMP_PORT = 5000
+# Optional, only if you allow SSH connections (off by default).
+SSH_PORTS = [8022]
+SSH_INTERFACES = ['0.0.0.0'] 
+# Optional, only allow SSL connections (off by default).
+SSL_PORTS = [4001]
+SSL_INTERFACES = ['0.0.0.0']
+```
+
+The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal and Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not commonly used. 
+
+### Offline mode
+
+After having made these changes and later want to temporarily take your game offline (for example for maintenance) you can do the following: 
+
+```python
+TELNET_INTERFACES = '127.0.0.1'
+WEBCLIENT_ENABLED = False
+WEBSERVER_ENABLED = False
+```
+
+The server (including its website) is now closed from outside traffic and you can only access it via local telnet. 
 
 ## Using your own computer as a server
 

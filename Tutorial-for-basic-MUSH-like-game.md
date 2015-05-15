@@ -104,8 +104,9 @@ s "power" stat. It will be called on the following MUSH-like form:
 
 Open `command.py` file. It contains documented empty
 templates for the base command and the "MuxCommand" type used by
-default in Evennia. For these simple MUSH-like commands we only need the
-basic type. 
+default in Evennia. We will use the plain `Command` type here, the
+`MuxCommand` class offers some extra features like stripping whitespace
+that may be useful - if so, just import from that instead. 
 
 Add the following to the end of the `command.py` file: 
 
@@ -215,13 +216,12 @@ We can't test things unless we have some chargen areas to test. Log
 into the game (you should at this point be using the new, custom
 Character class). Let's dig a chargen area to test. 
 
-     @dig chargen:room.ChargenRoom = chargen,finish
+     @dig chargen:rooms.ChargenRoom = chargen,finish
 
-This will create a new room of type ChargenRoom and open an exit
-`chargen` to it and an exit back here named `finish`. If you see
-errors at this stage, you must fix them in your code. `@reload`
-between fixes. Don't continue until the creation seems to have worked
-okay. 
+If you read the help for `@dig` you will find that this will create a new room named `chargen`. The part after the `:` is the python-path to the Typeclass you want to use. Since Evennia will automatically try the `typeclasses` folder of our game directory, we just specify `rooms.ChargenRoom`, meaning it will look inside the module `rooms.py` for a class named `ChargenRoom` (which is what we created above). The names given after `=` are the names of exits to and from the room from your current location. You could also append aliases to each one name, such as `chargen;character generation`. 
+
+So in summary, this will create a new room of type ChargenRoom and open an exit `chargen` to it and an exit back here named `finish`. If you see errors at this stage, you must fix them in your code. `@reload`
+between fixes. Don't continue until the creation seems to have worked okay. 
 
      chargen
 

@@ -75,10 +75,9 @@ contributions should always happen via a Forked repository as
 described above.
 
 * If you are unsure about if your idea/code is suitable as a contrib,
-    ask the devs before putting any work into it. This can also be a
+    *ask the devs before putting any work into it*. This can also be a
     good idea in order to not duplicate efforts and discuss
-    implementation details. Also be ready for eventual feedback and to
-    make corrections before it can be accepted into Evennia proper. 
+    implementation details. 
 * If your code is intended *primarily* as an example or shows a
     concept/principle rather than a working system, it is probably not
     something for contrib. Instead we would be happy if you present
@@ -98,6 +97,12 @@ described above.
     are released with the same license as Evennia (BSD). If this is
     not possible for some reason, talk to us and we'll handle it on a
     case-by-case basis.
+* Be ready for getting feedback and to be asked to make corrections before your code can 
+    potentially be accepted into Evennia proper. We don't guarantee
+    that all contribs will be merged though - merging means that we accept 
+    the responsibility of maintaining it and this may sometimes be beyond our manpower. 
+    If not accepted for merger we will of course link to your repository externally so 
+    people can find and use it. 
 
 [ohloh]: http://www.ohloh.net/p/evennia
 [patron]: https://www.patreon.com/griatch

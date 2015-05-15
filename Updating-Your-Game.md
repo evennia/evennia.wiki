@@ -70,6 +70,8 @@ In e.g. MySQL you can then do something like this (assuming your MySQL database 
     mysql> DROP DATABASE Evennia;
     mysql> exit
 
+> NOTE: Under Windows OS, in order to access SQLite dbshell you need to [download the SQLite command-line shell program](https://www.sqlite.org/download.html). It's a single executable file (sqlite3.exe) that you should place in the root of either your MUD folder or Evennia's (it's the same, in both cases Django will find it).
+
 ## More about schema migrations
 
 If and when an Evennia update modifies the database *schema* (that is,
