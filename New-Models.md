@@ -37,7 +37,9 @@ Evennia uses [Django](https://docs.djangoproject.com), which abstracts away the 
 
 Here is how you add a new database table: 
 
-1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have a working Evennia running before you do this, so make sure you have run the steps in [Getting Started](Getting Started) first): cd mygame/world evennia startapp myapp
+1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have a working Evennia running before you do this, so make sure you have run the steps in [Getting Started](Getting Started) first): 
+
+        cd mygame/world evennia startapp myapp
 
 1. A new folder `myapp` is created. 
 1. The `myapp` folder contains a few empty default files. What we are
@@ -50,8 +52,8 @@ interested in for now is `models.py`. In `models.py` you define your model(s). E
 
 1. From `mygame/`, run
   
-    evennia makemigrations
-    evennia migrate
+        evennia makemigrations
+        evennia migrate
  
 This will add your new database table to the database. If you have put your game under version control (and [you should](Version-Control)), don't forget to `git add myapp/*` to add all items to version control.
 
