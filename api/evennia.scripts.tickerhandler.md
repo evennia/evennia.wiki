@@ -101,7 +101,7 @@ call the handler's `save()` and `restore()` methods when the server reboots.
 
 
 ### Ticker.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L111)]
 
 ```python
 __init__(self, interval)
@@ -115,7 +115,7 @@ __init__(self, interval)
 
 
 ### Ticker.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L133)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L136)]
 
 ```python
 add(self, store_key, obj, *args, **kwargs)
@@ -127,7 +127,7 @@ add(self, store_key, obj, *args, **kwargs)
  > of the trigger instead of interval.
 
 ### Ticker.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L146)]
 
 ```python
 remove(self, store_key)
@@ -137,7 +137,7 @@ remove(self, store_key)
  > Unsubscribe object from this ticker
 
 ### Ticker.stop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L150)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L153)]
 
 ```python
 stop(self)
@@ -147,7 +147,7 @@ stop(self)
  > Kill the Task, regardless of subscriptions
 
 ### Ticker.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L117)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L120)]
 
 ```python
 validate(self, start_delay=None)
@@ -162,7 +162,7 @@ validate(self, start_delay=None)
 -------------------
 
 ## TickerHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L202)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L205)]
 
 
  > The Tickerhandler maintains a pool of tasks for subscribing
@@ -172,7 +172,7 @@ validate(self, start_delay=None)
 
 
 ### TickerHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L210)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L213)]
 
 ```python
 __init__(self, save_name="ticker_storage")
@@ -186,7 +186,7 @@ __init__(self, save_name="ticker_storage")
 
 
 ### TickerHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L277)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L280)]
 
 ```python
 add(self, obj, interval, idstring="", hook_key="at_tick", *args, **kwargs)
@@ -217,7 +217,7 @@ must all be supplied in order to unsubscribe from it
 later.
 
 ### TickerHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L358)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L361)]
 
 ```python
 all(self, interval=None)
@@ -229,7 +229,7 @@ all(self, interval=None)
  > interval in the tickerhandler.
 
 ### TickerHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L344)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L347)]
 
 ```python
 clear(self, interval=None)
@@ -242,7 +242,7 @@ clear(self, interval=None)
  > is given, only stop tickers with this interval.
 
 ### TickerHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L310)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L313)]
 
 ```python
 remove(self, obj, interval=None, idstring="")
@@ -260,7 +260,7 @@ remove(self, obj, interval=None, idstring="")
  - **idstring** (str, optional):  Identifier id of ticker to remove.
 
 ### TickerHandler.restore
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L265)]
 
 ```python
 restore(self)
@@ -270,7 +270,7 @@ restore(self)
  > Restore ticker_storage from database and re-initialize the handler from storage. This is triggered by the server at restart.
 
 ### TickerHandler.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L240)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L243)]
 
 ```python
 save(self)
@@ -287,7 +287,7 @@ save(self)
 -------------------
 
 ## TickerPool
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L158)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L161)]
 
 
  > This maintains a pool of Twisted LoopingCall tasks
@@ -296,7 +296,7 @@ save(self)
 
 
 ### TickerPool.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L168)]
 
 ```python
 __init__(self)
@@ -310,7 +310,7 @@ __init__(self)
 
 
 ### TickerPool.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L169)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L172)]
 
 ```python
 add(self, store_key, obj, interval, *args, **kwargs)
@@ -320,7 +320,7 @@ add(self, store_key, obj, interval, *args, **kwargs)
  > Add new ticker subscriber
 
 ### TickerPool.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L182)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L185)]
 
 ```python
 remove(self, store_key, interval)
@@ -330,7 +330,7 @@ remove(self, store_key, interval)
  > Remove subscription from pool
 
 ### TickerPool.stop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L189)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L192)]
 
 ```python
 stop(self, interval=None)

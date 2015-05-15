@@ -33,12 +33,12 @@ possibe to remove as it gets adde to django's main branch.
   - ModelBase
 - ForeignKey
   - OneToOneField
+- DeprecationWarning
+  - RemovedInDjango19Warning
 - Exception
   - FieldError
   - MultipleObjectsReturned
   - ObjectDoesNotExist
-- PendingDeprecationWarning
-  - RemovedInDjango19Warning
 
 -------------------
 

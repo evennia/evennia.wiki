@@ -188,7 +188,7 @@ Also available as the `contents` property.
 
 
 ### Climbable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -210,13 +210,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -252,7 +252,7 @@ reset(self)
 -------------------
 
 ## CmdAttack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L739)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L741)]
 
 
  > Attack the enemy. Commands:
@@ -285,7 +285,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAttack.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L763)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L765)]
 
 ```python
 func(self)
@@ -342,7 +342,7 @@ func(self)
 -------------------
 
 ## CmdGetWeapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L987)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L989)]
 
 
  > Usage:
@@ -369,7 +369,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGetWeapon.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L999)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1001)]
 
 ```python
 func(self)
@@ -384,7 +384,7 @@ func(self)
 -------------------
 
 ## CmdLight
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L266)]
 
 
  > Creates light where there was none. Something to burn.
@@ -408,7 +408,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLight.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L274)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L276)]
 
 ```python
 func(self)
@@ -423,7 +423,7 @@ func(self)
 -------------------
 
 ## CmdPressButton
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L530)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L532)]
 
 
  > Presses a button.
@@ -447,7 +447,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPressButton.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L543)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L545)]
 
 ```python
 func(self)
@@ -511,7 +511,7 @@ func(self)
 
 
 ### CmdSetClimbable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -543,7 +543,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetCrumblingWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L563)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L565)]
 
 
  > Group the commands for crumblingWall
@@ -551,7 +551,7 @@ at_cmdset_creation(self)
 
 
 ### CmdSetCrumblingWall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -569,7 +569,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetCrumblingWall.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L568)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L570)]
 
 ```python
 at_cmdset_creation(self)
@@ -583,7 +583,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetLight
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L287)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L289)]
 
 
  > CmdSet for the lightsource commands
@@ -591,7 +591,7 @@ at_cmdset_creation(self)
 
 
 ### CmdSetLight.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -609,7 +609,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetLight.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L293)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L295)]
 
 ```python
 at_cmdset_creation(self)
@@ -631,7 +631,7 @@ at_cmdset_creation(self)
 
 
 ### CmdSetReadable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -663,7 +663,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetWeapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L837)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L839)]
 
 
  > Holds the attack command.
@@ -671,7 +671,7 @@ at_cmdset_creation(self)
 
 
 ### CmdSetWeapon.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -689,7 +689,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetWeapon.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L839)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L841)]
 
 ```python
 at_cmdset_creation(self)
@@ -703,7 +703,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetWeaponRack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1006)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1008)]
 
 
  > The cmdset for the rack.
@@ -711,7 +711,7 @@ at_cmdset_creation(self)
 
 
 ### CmdSetWeaponRack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -729,7 +729,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetWeaponRack.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1012)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1014)]
 
 ```python
 at_cmdset_creation(self)
@@ -743,7 +743,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdShiftRoot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L400)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L402)]
 
 
  > Shifts roots around.
@@ -773,7 +773,7 @@ __init__(self, **kwargs)
 
 
 ### CmdShiftRoot.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L425)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L427)]
 
 ```python
 func(self)
@@ -785,7 +785,7 @@ func(self)
   yellow/green - horizontal roots
 
 ### CmdShiftRoot.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L419)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L421)]
 
 ```python
 parse(self)
@@ -799,7 +799,7 @@ parse(self)
 -------------------
 
 ## CrumblingWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L574)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L576)]
 
 
  > This is a custom Exit.
@@ -923,7 +923,7 @@ Also available as the `contents` property.
 
 
 ### CrumblingWall.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -945,13 +945,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -963,7 +963,7 @@ __init__(self, *args, **kwargs)
 
 
 ### CrumblingWall.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L689)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L691)]
 
 ```python
 at_after_traverse(self, traverser, source_location)
@@ -974,7 +974,7 @@ at_after_traverse(self, traverser, source_location)
  > the puzzle.
 
 ### CrumblingWall.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L698)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L700)]
 
 ```python
 at_failed_traverse(self, traverser)
@@ -984,7 +984,7 @@ at_failed_traverse(self, traverser)
  > This is called if the player fails to pass the Exit.
 
 ### CrumblingWall.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L588)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L590)]
 
 ```python
 at_init(self)
@@ -994,7 +994,7 @@ at_init(self)
  > Called when object is recalled from cache.
 
 ### CrumblingWall.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L594)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L596)]
 
 ```python
 at_object_creation(self)
@@ -1004,7 +1004,7 @@ at_object_creation(self)
  > called when the object is first created.
 
 ### CrumblingWall.open_wall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L624)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L626)]
 
 ```python
 open_wall(self)
@@ -1016,7 +1016,7 @@ open_wall(self)
  > itself.
 
 ### CrumblingWall.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L702)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L704)]
 
 ```python
 reset(self)
@@ -1027,7 +1027,7 @@ reset(self)
  > traversed the Exit.
 
 ### CrumblingWall.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L659)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L661)]
 
 ```python
 return_appearance(self, caller)
@@ -1042,7 +1042,7 @@ return_appearance(self, caller)
 -------------------
 
 ## LightSource
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L300)]
 
 
  > This implements a light source object.
@@ -1158,7 +1158,7 @@ Also available as the `contents` property.
 
 
 ### LightSource.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1180,13 +1180,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -1198,7 +1198,7 @@ __init__(self, *args, **kwargs)
 
 
 ### LightSource.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L304)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L306)]
 
 ```python
 at_init(self)
@@ -1212,7 +1212,7 @@ at_init(self)
  > non-persistent delay() method.
 
 ### LightSource.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L317)]
 
 ```python
 at_object_creation(self)
@@ -1222,7 +1222,7 @@ at_object_creation(self)
  > Called when object is first created.
 
 ### LightSource.light
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L348)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L350)]
 
 ```python
 light(self)
@@ -1255,6 +1255,8 @@ reset(self)
 
  > Important Attribute:
  - **puzzle_descs** (list):  list of descriptions. One of these is
+  picked randomly when this object is looked at and its index
+  in the list is used as a key for to solve the puzzle.
 
 
 #### Obelisk.cmdset_storage
@@ -1365,7 +1367,7 @@ Also available as the `contents` property.
 
 
 ### Obelisk.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1387,13 +1389,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -1405,7 +1407,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Obelisk.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L220)]
 
 ```python
 at_object_creation(self)
@@ -1425,7 +1427,7 @@ reset(self)
  > Resets the object, whatever that may mean.
 
 ### Obelisk.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L226)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L228)]
 
 ```python
 return_appearance(self, caller)
@@ -1554,7 +1556,7 @@ Also available as the `contents` property.
 
 
 ### Readable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1576,13 +1578,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -1733,7 +1735,7 @@ Also available as the `contents` property.
 
 
 ### TutorialObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1755,13 +1757,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -1797,7 +1799,7 @@ reset(self)
 -------------------
 
 ## Weapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L844)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L846)]
 
 
  > This defines a bladed weapon.
@@ -1917,7 +1919,7 @@ Also available as the `contents` property.
 
 
 ### Weapon.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1939,13 +1941,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -1957,7 +1959,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Weapon.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L855)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L857)]
 
 ```python
 at_object_creation(self)
@@ -1967,7 +1969,7 @@ at_object_creation(self)
  > Called at first creation of the object
 
 ### Weapon.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L864)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L866)]
 
 ```python
 reset(self)
@@ -1982,7 +1984,7 @@ reset(self)
 -------------------
 
 ## WeaponRack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1017)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1019)]
 
 
  > This object represents a weapon store. When people use the
@@ -2107,7 +2109,7 @@ Also available as the `contents` property.
 
 
 ### WeaponRack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -2129,13 +2131,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -2147,7 +2149,7 @@ __init__(self, *args, **kwargs)
 
 
 ### WeaponRack.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1033)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1035)]
 
 ```python
 at_object_creation(self)
@@ -2157,7 +2159,7 @@ at_object_creation(self)
  > called at creation
 
 ### WeaponRack.produce_weapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1046)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1048)]
 
 ```python
 produce_weapon(self, caller)

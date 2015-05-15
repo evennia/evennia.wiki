@@ -39,7 +39,7 @@ The managers for the custom Player object and permissions.
 -------------------
 
 ## PlayerDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L18)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L19)]
 
 
  > This PlayerManager implements methods for searching
@@ -139,7 +139,7 @@ get_recently_created_players(self, *args, **kwargs)
  > connected within the last <days> days.
 
 ### PlayerDBManager.num_total_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L43)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L44)]
 
 ```python
 num_total_players(self)
@@ -167,7 +167,7 @@ player_search(self, *args, **kwargs)
 -------------------
 
 ## PlayerManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L155)]
 
 
 
@@ -247,7 +247,7 @@ get_recently_created_players(self, *args, **kwargs)
  > connected within the last <days> days.
 
 ### PlayerManager.num_total_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L43)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L44)]
 
 ```python
 num_total_players(self)

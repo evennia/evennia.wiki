@@ -131,7 +131,7 @@ when searching for suitable commands
 
 
 ### CmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -149,7 +149,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSet.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L332)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L334)]
 
 ```python
 add(self, cmd)
@@ -170,7 +170,7 @@ add(self, cmd)
  > existing ones to make a unique set.
 
 ### CmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L456)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L458)]
 
 ```python
 at_cmdset_creation(self)
@@ -182,7 +182,7 @@ at_cmdset_creation(self)
  > by use of self.add().
 
 ### CmdSet.count
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L408)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L410)]
 
 ```python
 count(self)
@@ -192,7 +192,7 @@ count(self)
  > Return number of commands in set
 
 ### CmdSet.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L397)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L399)]
 
 ```python
 get(self, cmd)
@@ -204,7 +204,7 @@ get(self, cmd)
  > a key string.
 
 ### CmdSet.get_all_cmd_keys_and_aliases
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L441)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L443)]
 
 ```python
 get_all_cmd_keys_and_aliases(self, caller=None)
@@ -217,7 +217,7 @@ get_all_cmd_keys_and_aliases(self, caller=None)
  > before being returned.
 
 ### CmdSet.get_system_cmds
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L414)]
 
 ```python
 get_system_cmds(self)
@@ -229,7 +229,7 @@ get_system_cmds(self)
  > These are excempt from merge operations.
 
 ### CmdSet.make_unique
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L423)]
 
 ```python
 make_unique(self, caller)
@@ -244,7 +244,7 @@ make_unique(self, caller)
  > otherwise just by first-come-first-served.
 
 ### CmdSet.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L389)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L391)]
 
 ```python
 remove(self, cmd)

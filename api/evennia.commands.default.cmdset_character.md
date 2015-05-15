@@ -43,7 +43,7 @@ Player cmdset. Player commands remain available also to Characters.
 
 
 ### CharacterCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

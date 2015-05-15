@@ -47,10 +47,10 @@ method. Otherwise all text will be returned to all connected sessions.
   - [MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)
     - _**[CmdCharCreate](evennia.commands.default.player#cmdcharcreate)**_
     - _**[CmdColorTest](evennia.commands.default.player#cmdcolortest)**_
-    - _**[CmdEncoding](evennia.commands.default.player#cmdencoding)**_
     - _**[CmdIC](evennia.commands.default.player#cmdic)**_
     - _**[CmdOOC](evennia.commands.default.player#cmdooc)**_
     - _**[CmdOOCLook](evennia.commands.default.player#cmdooclook)**_
+    - _**[CmdOption](evennia.commands.default.player#cmdoption)**_
     - _**[CmdPassword](evennia.commands.default.player#cmdpassword)**_
     - _**[CmdQuell](evennia.commands.default.player#cmdquell)**_
     - _**[CmdQuit](evennia.commands.default.player#cmdquit)**_
@@ -110,7 +110,7 @@ func(self)
 -------------------
 
 ## CmdColorTest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L540)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L535)]
 
 
  > testing which colors your client support
@@ -143,7 +143,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L574)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L569)]
 
 ```python
 func(self)
@@ -153,7 +153,7 @@ func(self)
  > Show color tables
 
 ### CmdColorTest.table_format
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L558)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L553)]
 
 ```python
 table_format(self, table)
@@ -162,62 +162,6 @@ table_format(self, table)
 
  > Helper method to format the ansi/xterm256 tables.
  > Takes a table of columns [[val,val,...],[val,val,...],...]
-
-
-
--------------------
-
-## CmdEncoding
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L408)]
-
-
- > set which text encoding to use
-
- > Usage:
-  @encoding/switches [<encoding>]
-
- > Switches:
-  clear - clear your custom encoding
-
-
- > This sets the text encoding for communicating with Evennia. This is mostly
- > an issue only if you want to use non-ASCII characters (i.e. letters/symbols
- > not found in English). If you see that your characters look strange (or you
- > get encoding errors), you should use this command to set the server
- > encoding to be the same used in your client program.
-
- > Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
-
- > If you don't submit an encoding, the current encoding will be displayed
- > instead.
-
-
-
-### CmdEncoding.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > the lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
-
-
-
-### CmdEncoding.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L435)]
-
-```python
-func(self)
-```
-
-
- > Sets the encoding.
 
 
 
@@ -382,8 +326,61 @@ no_look_target(self)
 
 -------------------
 
+## CmdOption
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L408)]
+
+
+ > Set an account option
+
+ > @option
+ > @option encoding = [encoding]
+ > @option screenreader = on|off
+
+ > The text encoding is mostly an issue only if you want to use
+ > non-ASCII characters (i.e. letters/symbols not found in English).
+ > If you see that your characters look strange (or you get encoding
+ > errors), you should use this command to set the server encoding to
+ > be the same used in your client program. If given the empty string
+ > (default), the custom encoding will be removed and only Evennia's
+ > defaults will be used.
+
+ > The screenreader setting strips the text output for users using
+ > screen readers. It strips based on settings.SCREENREADER_REGEX_STRIP.
+
+
+
+### CmdOption.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdOption.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L432)]
+
+```python
+func(self)
+```
+
+
+ > Implements the command
+
+
+
+-------------------
+
 ## CmdPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L471)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L466)]
 
 
  > change your password
@@ -412,7 +409,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPassword.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L483)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L478)]
 
 ```python
 func(self)
@@ -426,7 +423,7 @@ func(self)
 -------------------
 
 ## CmdQuell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L622)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L617)]
 
 
  > use character's permissions instead of player's
@@ -462,7 +459,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L655)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L650)]
 
 ```python
 func(self)
@@ -476,7 +473,7 @@ func(self)
 -------------------
 
 ## CmdQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L502)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L497)]
 
 
  > quit the game
@@ -509,7 +506,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L519)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L514)]
 
 ```python
 func(self)

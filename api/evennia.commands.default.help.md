@@ -13,7 +13,7 @@ creation of other help topics such as RP help or game-world aides.
 
 **Module global variables**
 
-- **SEP**
+*No variables found.*
 
 -------------------
 

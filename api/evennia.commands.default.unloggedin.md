@@ -35,6 +35,7 @@ Commands that are available from the connect screen.
     - _**[CmdUnconnectedHelp](evennia.commands.default.unloggedin#cmdunconnectedhelp)**_
     - _**[CmdUnconnectedLook](evennia.commands.default.unloggedin#cmdunconnectedlook)**_
     - _**[CmdUnconnectedQuit](evennia.commands.default.unloggedin#cmdunconnectedquit)**_
+    - _**[CmdUnconnectedScreenreader](evennia.commands.default.unloggedin#cmdunconnectedscreenreader)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
   - [ChannelDB](evennia.comms.models#channeldb)
   - [ObjectDB](evennia.objects.models#objectdb)
@@ -145,7 +146,7 @@ func(self)
 -------------------
 
 ## CmdUnconnectedEncoding
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L376)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L377)]
 
 
  > set which text encoding to use in unconnected-in state
@@ -187,7 +188,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnconnectedEncoding.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L403)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L404)]
 
 ```python
 func(self)
@@ -330,6 +331,50 @@ func(self)
 
 
  > Simply close the connection.
+
+
+
+-------------------
+
+## CmdUnconnectedScreenreader
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L439)]
+
+
+ > Activate screenreader mode.
+
+ > Usage:
+  screenreader
+
+ > Used to flip screenreader mode on and off before logging in (when
+ > logged in, use @option screenreader on).
+
+
+
+### CmdUnconnectedScreenreader.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > the lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdUnconnectedScreenreader.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L452)]
+
+```python
+func(self)
+```
+
+
+ > Flips screenreader setting.
 
 
 
