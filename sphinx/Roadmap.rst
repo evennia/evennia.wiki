@@ -1,14 +1,12 @@
 Roadmap
 =======
 
-*Please note that this road map is tentative and may be prone to
-change. See the `Issue
-Tracker`_ for
-the current issues.*
+*Please note that this road map is tentative and may be prone to change.
+See the `Issue Tracker`_ for the current issues.*
 
-| Listed here are large features planned to supplement Evennia’s core
-| functionality. Bugs and minor refactoring as well as contribs in the
-| works by various developers are generally not covered here.
+Listed here are large features planned to supplement Evennia’s core
+functionality. Bugs and minor refactoring as well as contribs in the
+works by various developers are generally not covered here.
 
 Web expansion milestone
 -----------------------
@@ -24,21 +22,20 @@ This concerns development of the Evennia web presence.
 ``contrib/`` cleanup milestone
 ------------------------------
 
--  **Add unittests to all contribs** - this is maybe even more
-    important than doing it for core, since contribs are not used
-    regularly and may thus drift out of sync with core development.
--  [STRIKEOUT:`#588`_ **Rework the
-    Tutorial world**] into using the latest Evennia features. While a
-    contrib, the TutorialWorld is recommended from the default Limbo
-    desc and is something new users will commonly try out first.
-    Keeping it in good working condition and in sync with modern
-    Evennia is important.
+-  **Add unittests to all contribs** - this is maybe even more important
+   than doing it for core, since contribs are not used regularly and may
+   thus drift out of sync with core development.
+-  [STRIKEOUT:`#588`_ **Rework the Tutorial world**] into using the
+   latest Evennia features. While a contrib, the TutorialWorld is
+   recommended from the default Limbo desc and is something new users
+   will commonly try out first. Keeping it in good working condition and
+   in sync with modern Evennia is important.
 
 PyPi package milestone
 ----------------------
 
-| This concerns development towards an Evennia Pypi package, to allow
-| for (eventually) ``pip install evennia``.
+This concerns development towards an Evennia Pypi package, to allow for
+(eventually) ``pip install evennia``.
 
 #. [STRIKEOUT:`#529`_ **Refactor Attribute/Tag handlers**] - this is an
    internal structure change that leads to more logical code.
@@ -66,8 +63,7 @@ PyPi package milestone
 
 *To be continued …*
 
-.. _Issue
-Tracker: https://github.com/evennia/evennia/issues?q=is%3Aopen
+.. _Issue Tracker: https://github.com/evennia/evennia/issues?q=is%3Aopen
 .. _#553: https://github.com/evennia/evennia/issues/553
 .. _#533: https://github.com/evennia/evennia/issues/533
 .. _#613: https://github.com/evennia/evennia/issues/613

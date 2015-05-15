@@ -1,20 +1,20 @@
 Portal And Server
 =================
 
-| Evennia consists of two processes, known as *Portal* and *Server*.
-| They can be controlled from inside the game or from the command line
-| as described `here`_.
+Evennia consists of two processes, known as *Portal* and *Server*. They
+can be controlled from inside the game or from the command line as
+described `here`_.
 
-| If you are new to the concept, the main purpose of separating the two
-| is to have players connect to the Portal but keep the MUD running on
-| the Server. This way one can restart/reload the game (the Server part)
-| without Players getting disconnected.
+If you are new to the concept, the main purpose of separating the two is
+to have players connect to the Portal but keep the MUD running on the
+Server. This way one can restart/reload the game (the Server part)
+without Players getting disconnected.
 
 |portal and server layout|
 
-| The Server and Portal are glued together via an AMP (Asynchronous
-| Messaging Protocol) connection. This allows the two programs to
-| communicate seamlessly.
+The Server and Portal are glued together via an AMP (Asynchronous
+Messaging Protocol) connection. This allows the two programs to
+communicate seamlessly.
 
 .. _here: Start-Stop-Reload.html
 

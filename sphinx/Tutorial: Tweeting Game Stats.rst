@@ -1,14 +1,13 @@
 Tutorial: Tweeting Game Stats
 =============================
 
-| This tutorial will create a simple script that will send a tweet to
-| your already configured twitter account. Please see: `How to connect
-Evennia to Twitter`_
-| if you haven’t already done so.
+This tutorial will create a simple script that will send a tweet to your
+already configured twitter account. Please see: `How to connect Evennia
+to Twitter`_ if you haven’t already done so.
 
-| The script could be expanded to cover a variety of statistics you
-| might wish to tweet about regularly, from player deaths to how much
-| currency is in the economy etc.
+The script could be expanded to cover a variety of statistics you might
+wish to tweet about regularly, from player deaths to how much currency
+is in the economy etc.
 
 .. code:: python
 
@@ -77,25 +76,25 @@ Evennia to Twitter`_
             except:
                 logger.log_trace("Tweet Error: When attempting to tweet %s" % tweet)
 
-| In the ``at_script_creation`` method, we configure the script to fire
-| immediately (useful for testing) and setup the delay (1 day) as well
-| as script information seen when you use ``@scripts``
+In the ``at_script_creation`` method, we configure the script to fire
+immediately (useful for testing) and setup the delay (1 day) as well as
+script information seen when you use ``@scripts``
 
-| In the ``at_repeat`` method (which is called immediately and then at
-| interval seconds later) we setup the Twitter API (just like in the
-| initial configuration of twitter). numberTweetOutputs is used to show
-| how many different types of outputs we have (in this case 2). We then
-| build the tweet based on randomly choosing between these outputs.
+In the ``at_repeat`` method (which is called immediately and then at
+interval seconds later) we setup the Twitter API (just like in the
+initial configuration of twitter). numberTweetOutputs is used to show
+how many different types of outputs we have (in this case 2). We then
+build the tweet based on randomly choosing between these outputs.
 
 #. Shows the number of Player Characters, Rooms and Other/Objects
 #. Shows the number of prototypes currently in the game and then selects
    3 random keys to show
 
-| `Scripts Information`_ will show you how to add it as a Global
-| script, however, for testing it may be useful to start/stop it quickly
-| from within the game. Assuming that you create the file as
-| ``mygame/typeclasses/tweet_stats.py`` it can be started by using the
-| following command
+`Scripts Information`_ will show you how to add it as a Global script,
+however, for testing it may be useful to start/stop it quickly from
+within the game. Assuming that you create the file as
+``mygame/typeclasses/tweet_stats.py`` it can be started by using the
+following command
 
 ::
 

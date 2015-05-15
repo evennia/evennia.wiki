@@ -4,36 +4,34 @@ Custom Protocols
 *Note: This is considered an advanced topic and is mostly of interest to
 users planning to implement their own custom client protocol.*
 
-| A `PortalSession`_ is the basic data object
-| representing an external connection to the Evennia `Portal`_ – usually
-a human player running a mud client of some kind.
-| The way they connect (the language the player’s client and Evennia use
-| to talk to each other) is called the connection *Protocol*. The most
-| common such protocol for MUD:s is the *Telnet* protocol. All Portal
-| Sessions are stored and managed by the Portal’s *sessionhandler*.
+A `PortalSession`_ is the basic data object representing an external
+connection to the Evennia `Portal`_ – usually a human player running a
+mud client of some kind. The way they connect (the language the player’s
+client and Evennia use to talk to each other) is called the connection
+*Protocol*. The most common such protocol for MUD:s is the *Telnet*
+protocol. All Portal Sessions are stored and managed by the Portal’s
+*sessionhandler*.
 
-| It’s technically sometimes hard to separate the concept of
-*PortalSession*
-| from the concept of *Protocol* since both depend heavily on the other.
+It’s technically sometimes hard to separate the concept of
+*PortalSession* from the concept of *Protocol* since both depend heavily
+on the other.
 
 Adding custom Protocols
 -----------------------
 
-| Evennia has a plugin-system that add the protocol as a new “service”
-| to the application.
+Evennia has a plugin-system that add the protocol as a new “service” to
+the application.
 
-| Take a look at ``evennia/server/portal/portal.py``, notably the
-| sections towards the end of that file. These are where the various
-| in-built services like telnet, ssh, webclient etc are added to the
-| Portal (there is an equivalent but shorter list in
-| ``evennia/server/server.py``).
+Take a look at ``evennia/server/portal/portal.py``, notably the sections
+towards the end of that file. These are where the various in-built
+services like telnet, ssh, webclient etc are added to the Portal (there
+is an equivalent but shorter list in ``evennia/server/server.py``).
 
-| To add a new service of your own (for example your own custom client
-| protocol) to the Portal or Server, create a new module in
-| ``mygame/server/conf/``. Let’s call it ``myproc_plugin.py``. We need
-to
-| tell the Server or Portal that they need to import this module. In
-| ``mygame/server/conf/settings.py``, add one of the following:
+To add a new service of your own (for example your own custom client
+protocol) to the Portal or Server, create a new module in
+``mygame/server/conf/``. Let’s call it ``myproc_plugin.py``. We need to
+tell the Server or Portal that they need to import this module. In
+``mygame/server/conf/settings.py``, add one of the following:
 
 .. code:: python
 
@@ -42,15 +40,13 @@ to
         # or, if you want to add to the Portal
         PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.myproc_plugin') 
 
-| This module can contain whatever you need to define your protocol, but
-| it *must* contain a function ``start_plugin_services(app)``. This is
-| called by the Portal as part of its upstart. The function
-| ``start_plugin_services`` must contain all startup code the server
-need.
-| The ``app`` argument is a reference to the Portal/Server application
-itself so
-| the custom service can be added to it. The function should not return
-| anything.
+This module can contain whatever you need to define your protocol, but
+it *must* contain a function ``start_plugin_services(app)``. This is
+called by the Portal as part of its upstart. The function
+``start_plugin_services`` must contain all startup code the server need.
+The ``app`` argument is a reference to the Portal/Server application
+itself so the custom service can be added to it. The function should not
+return anything.
 
 This is how it can look:
 
@@ -81,104 +77,98 @@ This is how it can look:
              # add to the main portal application
              portal.services.addService(my_service)
 
-| Once the module is defined and targeted in settings, just reload the
-| server and your new protocol/services should start with the others.
+Once the module is defined and targeted in settings, just reload the
+server and your new protocol/services should start with the others.
 
 Writing your own Protocol
 -------------------------
 
-| Writing a stable communication protocol from scratch is not something
-| we’ll cover here, it’s no trivial task. The good news is that Twisted
-| offers implementations of many common protocols, ready for adapting.
+Writing a stable communication protocol from scratch is not something
+we’ll cover here, it’s no trivial task. The good news is that Twisted
+offers implementations of many common protocols, ready for adapting.
 
-| Writing a protocol implementation in Twisted usually involves creating
-| a class inheriting from a suitable Twisted parent, then overloading
-| the methods that particular protocol requires so that it talks to
-| Evennia. Whenever a new connection is made via this protocol, an
-| instance of this class will be called. As various states change,
-| specific-named methods on the class will be called (what they are
-| named depends on the Twisted implementation).
+Writing a protocol implementation in Twisted usually involves creating a
+class inheriting from a suitable Twisted parent, then overloading the
+methods that particular protocol requires so that it talks to Evennia.
+Whenever a new connection is made via this protocol, an instance of this
+class will be called. As various states change, specific-named methods
+on the class will be called (what they are named depends on the Twisted
+implementation).
 
-| A straight-forward protocol (like Telnet) is assumed to at least have
-| the following components (although the actual method names might
-| vary):
+A straight-forward protocol (like Telnet) is assumed to at least have
+the following components (although the actual method names might vary):
 
 -  ``connectionMade`` - called when a new connection is made. This must
-    call ``self.init_session()`` with three arguments: an *identifier*
-    for the protocol type (e.g. the string ‘telnet’ or ‘ssh’), the *IP
-    address* of the client connecting, and a reference to the
-    *sessionhandler*. The sessionhandler is by convention made
-    available by storing it on the protocol’s *Factory* in
-    ``evennia/server/portal/portal.py``, see that file for examples.
-   Doing it this
-    way avoids many possible recursive import issues.
+   call ``self.init_session()`` with three arguments: an *identifier*
+   for the protocol type (e.g. the string ‘telnet’ or ‘ssh’), the *IP
+   address* of the client connecting, and a reference to the
+   *sessionhandler*. The sessionhandler is by convention made available
+   by storing it on the protocol’s *Factory* in
+   ``evennia/server/portal/portal.py``, see that file for examples.
+   Doing it this way avoids many possible recursive import issues.
 -  ``connectionLost`` - called when connection is dropped for whatever
-    reason. This must call ``self.sessionhandler.disconnect(self)`` so
-    the handler can make sure the disconnect is reported to the rest
-    of the system.
+   reason. This must call ``self.sessionhandler.disconnect(self)`` so
+   the handler can make sure the disconnect is reported to the rest of
+   the system.
 -  ``getData`` - data arriving from the player to Evennia. This should
-    apply whatever custom formatting this protocol needs, then relay
-    the data to ``self.sessionhandler.data_in(self, msg, data)``.
+   apply whatever custom formatting this protocol needs, then relay the
+   data to ``self.sessionhandler.data_in(self, msg, data)``.
 -  ``sendLine`` - data from Server to Player. This is called by hook
-    ``data_out()`` below.
+   ``data_out()`` below.
 
 See an example of this in `server/telnet.py`_.
 
-| These might not be as clear-cut in all protocols, but the principle is
-| there. These four basic components - however they are accessed - links
-| to the *Portal Session*, which is the actual common interface between
-| the different low-level protocols and Evennia.
+These might not be as clear-cut in all protocols, but the principle is
+there. These four basic components - however they are accessed - links
+to the *Portal Session*, which is the actual common interface between
+the different low-level protocols and Evennia.
 
 Writing your own PortalSessions
 -------------------------------
 
-| A *PortalSession* is an Evennia-specific thing. It must be a class
-| inheriting from ``evennia.server.session.Session``. If you read the
-Telnet
-| example above, the Protocol and Session are infact sometimes
-| conveniently implemented in the same class through multiple
-| inheritance. At startup the Portal creates and adds the Portal Session
-| to its *sessionhandler*. While doing so, the session also gets
-| assigned a property ``sessionhandler`` that refers to that very
-handler.
-| This is important since the handler holds all methods relevant for
-| sending and receiving data to and from the Server.
+A *PortalSession* is an Evennia-specific thing. It must be a class
+inheriting from ``evennia.server.session.Session``. If you read the
+Telnet example above, the Protocol and Session are infact sometimes
+conveniently implemented in the same class through multiple inheritance.
+At startup the Portal creates and adds the Portal Session to its
+*sessionhandler*. While doing so, the session also gets assigned a
+property ``sessionhandler`` that refers to that very handler. This is
+important since the handler holds all methods relevant for sending and
+receiving data to and from the Server.
 
-| Whereas we don’t know the method names of a Twisted Protocol (this can
-| vary from protocol to protocol), the Session has a strict naming
-| scheme that may not change; it is the glue that connects the Protocol
-| to Evennia (along with some other convenient features).
+Whereas we don’t know the method names of a Twisted Protocol (this can
+vary from protocol to protocol), the Session has a strict naming scheme
+that may not change; it is the glue that connects the Protocol to
+Evennia (along with some other convenient features).
 
-| The Session class must implement the following method hooks (which
-| must be named exactly like this):
+The Session class must implement the following method hooks (which must
+be named exactly like this):
 
 -  ``disconnect()`` - called when manually disconnecting. Must call the
-    protocol-specific disconnect method (e.g. ``connectionLost`` above)
+   protocol-specific disconnect method (e.g. ``connectionLost`` above)
 -  ``data_in(text=None **kwargs)`` - data from player to Evennia. This
-   is
-    usually just a wrapper for whatever input method the protocol
-    actually uses but keeps the protocol consistent. It usually sends
-    its data on to ``self.sessionhandler.data_in``.
+   is usually just a wrapper for whatever input method the protocol
+   actually uses but keeps the protocol consistent. It usually sends its
+   data on to ``self.sessionhandler.data_in``.
 -  ``data_out(text=None, **kwargs)`` - data from Evennia to player. This
-    method should handle any protocol-specific processing before
-    relaying data on to a send-method like ``self.sendLine()`` mentioned
-    above. The optional keyword arguments can be used to relay options
-    etc to the protocol. In the example of telnet the keywords are
-    flags for how the text should be parsed for ANSI sequences. From
-    inside Evennia, ``data_out`` is often called with the alias ``msg``
-    instead.
+   method should handle any protocol-specific processing before relaying
+   data on to a send-method like ``self.sendLine()`` mentioned above.
+   The optional keyword arguments can be used to relay options etc to
+   the protocol. In the example of telnet the keywords are flags for how
+   the text should be parsed for ANSI sequences. From inside Evennia,
+   ``data_out`` is often called with the alias ``msg`` instead.
 
 Assorted notes
 --------------
 
-| To take two examples, Evennia supports the *telnet* protocol as well
-| as *webclient*, via ajax or websockets. You’ll find that whereas
-| telnet is a textbook example of a Twisted protocol as seen above, the
-| ajax protocol looks quite different due to how it interacts with the
-| webserver through long-polling (comet) style requests. All the
-| necessary parts mentioned above are still there, but implemented in
-| very different ways.
+To take two examples, Evennia supports the *telnet* protocol as well as
+*webclient*, via ajax or websockets. You’ll find that whereas telnet is
+a textbook example of a Twisted protocol as seen above, the ajax
+protocol looks quite different due to how it interacts with the
+webserver through long-polling (comet) style requests. All the necessary
+parts mentioned above are still there, but implemented in very different
+ways.
 
 .. _PortalSession: Portal-and-Server-Sessions
-.. _Portal: Portal%20And%20Server
+.. _Portal: Portal-And-Server.html
 .. _server/telnet.py: https://github.com/evennia/evennia/blob/master/evennia/server/portal/telnet.py

@@ -25,41 +25,34 @@ Evennia library layout:
 -  `scripts/`_ - Out-of-game entities equivalence to Objects, also with
    timer support.
 -  `server/`_ - The core server code, holds all networking code and
-   Session handling.
-    Also defines the Portal and all connection protocols.
+   Session handling. Also defines the Portal and all connection
+   protocols.
 -  `settings\_default.py`_ - This is the root settings of Evennia. Copy
-   settings from here
-    to change the configuration of the server.
+   settings from here to change the configuration of the server.
 -  `typeclasses/`_ - This holds abstract classes defining the typeclass
    storage and database system.
 -  utils/ - Various miscellaneous resources
--  | `web/`_ - Web integration files as well as templates that are
-   automatically copied into game folder when
-   |  doing ``evennia --init``.
+-  `web/`_ - Web integration files as well as templates that are
+   automatically copied into game folder when doing ``evennia --init``.
 
-| Evennia’s main repository (the folder you get when pulling from GIT)
-| has two main directories, ``bin/`` and ``evennia/``. The ``bin/``
-directory
-| holds install-specific things are are not relevant once you have
-| installed Evennia. The interesting stuff is in ``evennia``.
+Evennia’s main repository (the folder you get when pulling from GIT) has
+two main directories, ``bin/`` and ``evennia/``. The ``bin/`` directory
+holds install-specific things are are not relevant once you have
+installed Evennia. The interesting stuff is in ``evennia``.
 
-| All directories contain files ending in ``.py``. These are Python
-| *modules* and are the basic units of Python code. The roots of
-| directories also have empty files named ``__init__.py``. These are
-| required by Python so as to be able to find and import modules in
-| other directories. When you have run Evennia at least once you will
-| find that there will also be ``.pyc`` files appearing, these are
-| pre-compiled binary versions of the ``.py`` files to speed up
-execution.
+All directories contain files ending in ``.py``. These are Python
+*modules* and are the basic units of Python code. The roots of
+directories also have empty files named ``__init__.py``. These are
+required by Python so as to be able to find and import modules in other
+directories. When you have run Evennia at least once you will find that
+there will also be ``.pyc`` files appearing, these are pre-compiled
+binary versions of the ``.py`` files to speed up execution.
 
-| The root of the ``evennia`` folder holds the “`flat API`_” in the
-| ``__init__.py`` file. This holds shortcuts to various subfolders in
-the
-| evennia library and you can access these from just importing the
-``evennia``
-| library package rather than importing from their actual locations
-inside
-| the folder tree.
+The root of the ``evennia`` folder holds the “`flat API`_” in the
+``__init__.py`` file. This holds shortcuts to various subfolders in the
+evennia library and you can access these from just importing the
+``evennia`` library package rather than importing from their actual
+locations inside the folder tree.
 
 .. _**init**.py: Evennia-API.html
 .. _commands/: Commands.html

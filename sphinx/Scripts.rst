@@ -1,64 +1,61 @@
 Scripts
 =======
 
-| *Scripts* are the out-of-character siblings to the in-character
-| `Objects`_. The name “Script” might suggest that they can only
-| be used to script the game but this is only part of their usefulness
-| (in the end we had to pick a single name for them). Scripts are
-persistent
-| in the database just like Objects and you can attach Attributes to it.
+*Scripts* are the out-of-character siblings to the in-character
+`Objects`_. The name “Script” might suggest that they can only be used
+to script the game but this is only part of their usefulness (in the end
+we had to pick a single name for them). Scripts are persistent in the
+database just like Objects and you can attach Attributes to it.
 
 Scripts can be used for many different things in Evennia:
 
 -  They can attach to Objects to influence them in various ways - or
-    exist independently of any one in-game entity.
+   exist independently of any one in-game entity.
 -  They can work as timers and tickers - anything that may change with
-    Time. But they can also have no time dependence at all.
+   Time. But they can also have no time dependence at all.
 -  They can describe State changes.
--  They can act as data stores for storing game data persistently in
-    the database.
+-  They can act as data stores for storing game data persistently in the
+   database.
 -  They can be used as OOC stores for sharing data between groups of
-    objects.
+   objects.
 
-| A Script is an excellent platform for hosting a persistent, but unique
-| system handler. For example, a Script could be used as the base to
-| track the state of a turn-based combat system. Since Scripts can
-| also operate on a timer they can also update themselves regularly to
-| perform various actions.
+A Script is an excellent platform for hosting a persistent, but unique
+system handler. For example, a Script could be used as the base to track
+the state of a turn-based combat system. Since Scripts can also operate
+on a timer they can also update themselves regularly to perform various
+actions.
 
-| A Script is very powerful and together with its ability to hold
-| Attributes you can use it for data storage in various ways. However,
-| if all you want is just to have an object method called repeatedly,
-| you should consider using the `TickerHandler`_ which
-| is more limited but is specialized on just this task.
+A Script is very powerful and together with its ability to hold
+Attributes you can use it for data storage in various ways. However, if
+all you want is just to have an object method called repeatedly, you
+should consider using the `TickerHandler`_ which is more limited but is
+specialized on just this task.
 
 How to create and test your own Script types
 --------------------------------------------
 
-| In-game you can try out scripts using the ``@script`` command. Try the
-| following.
+In-game you can try out scripts using the ``@script`` command. Try the
+following.
 
 ::
 
     > @script self = bodyfunctions.BodyFunctions
 
-| This should cause some random messages to appear at random intervals.
-| You can find this example in
+This should cause some random messages to appear at random intervals.
+You can find this example in
 ``evennia/contrib/tutorial_examples/bodyfunctions.py``.
 
 ::
 
     > @script/stop self = bodyfunctions.BodyFunctions 
 
-| This will kill the script again. You can use the ``@scripts`` command
-to
-| list all active scripts in the game, if any (there are none by
-default).
+This will kill the script again. You can use the ``@scripts`` command to
+list all active scripts in the game, if any (there are none by default).
 
-| If you add scripts to `Objects`_ the script can then
-| manipulate the object as desired. The script is added to the object’s
-| *script handler*, called simply ``scripts``. The handler takes care of
-| all initialization and startup of the script for you.
+If you add scripts to `Objects`_ the script can then manipulate the
+object as desired. The script is added to the object’s *script handler*,
+called simply ``scripts``. The handler takes care of all initialization
+and startup of the script for you.
 
 .. code:: python
 
@@ -68,9 +65,9 @@ default).
          from evennia import create_script
          create_script("myscripts.CoolScript", obj=myobj)
 
-| A script does not have to be connected to an in-game object. If not it
-| is called a *Global script*. You can create global scripts by simply
-| not supplying an object to store it on:
+A script does not have to be connected to an in-game object. If not it
+is called a *Global script*. You can create global scripts by simply not
+supplying an object to store it on:
 
 .. code:: python
 
@@ -82,12 +79,11 @@ default).
 Properties and functions defined on Scripts
 -------------------------------------------
 
-| A Script has all the properties of a typeclassed object, such as
-``db``
-| and ``ndb``\ (see `Typeclasses`_). Setting ``key`` is useful in
-| order to manage scripts (delete them by name etc). These are usually
-| set up in the Script’s typeclass, but can also be assigned on the fly
-| as keyword arguments to ``evennia.create_script``.
+A Script has all the properties of a typeclassed object, such as ``db``
+and ``ndb``\ (see `Typeclasses`_). Setting ``key`` is useful in order to
+manage scripts (delete them by name etc). These are usually set up in
+the Script’s typeclass, but can also be assigned on the fly as keyword
+arguments to ``evennia.create_script``.
 
 -  ``desc`` - an optional description of the script’s function. Seen in
    script listings.
@@ -106,12 +102,11 @@ Properties and functions defined on Scripts
 
 There is one special property:
 
--  ``obj`` - the `Object`_ this script is attached to (if any).
-    You should not need to set this manually. If you add the script to
-    the Object with ``myobj.scripts.add(myscriptpath)`` or give
-   ``myobj``
-    as an argument to the ``utils.create.create_script`` function, the
-    ``obj`` property will be set to ``myobj`` for you.
+-  ``obj`` - the `Object`_ this script is attached to (if any). You
+   should not need to set this manually. If you add the script to the
+   Object with ``myobj.scripts.add(myscriptpath)`` or give ``myobj`` as
+   an argument to the ``utils.create.create_script`` function, the
+   ``obj`` property will be set to ``myobj`` for you.
 
 | It’s also imperative to know the hook functions. Normally, overriding
 | these are all the customization you’ll need to do in Scripts. You can
@@ -180,13 +175,12 @@ There are two ways to create a new Script type:
 #. Creating a Script instance using ``evennia.create_script()``. This
    function takes all the important script parameters (``interval``,
    ``locks``, ``start_delay`` etc) as keyword arguments. It will return
-   a
-   newly instanced (and started) script object. If you set the keyword
+   a newly instanced (and started) script object. If you set the keyword
    ``persistent=True``, the returned Script will survive a server
    reset/reboot too.
-#. Define a new Script `Typeclass`_. This you can do for
-   example in the module ``evennia/typeclasses/scripts.py``. Below is an
-   example Script Typeclass.
+#. Define a new Script `Typeclass`_. This you can do for example in the
+   module ``evennia/typeclasses/scripts.py``. Below is an example Script
+   Typeclass.
 
 .. code:: python
 
@@ -214,47 +208,45 @@ There are two ways to create a new Script type:
                 # script is attached to (likely a room)
                 self.obj.msg_contents(weather)
 
-| This is a simple weather script that we can put on an object. Every 5
-| minutes it will tell everyone inside that object how the weather is.
+This is a simple weather script that we can put on an object. Every 5
+minutes it will tell everyone inside that object how the weather is.
 
-| To activate it, just add it to the script handler (``scripts``) on an
-| `Room`_. That object becomes ``self.obj`` in the example above.
-| Here we put it on a room called ``myroom``:
+To activate it, just add it to the script handler (``scripts``) on an
+`Room`_. That object becomes ``self.obj`` in the example above. Here we
+put it on a room called ``myroom``:
 
 ::
 
         myroom.scripts.add(weather.Weather)
 
-| Once you have the typeclass written you can feed your Typeclass to the
-| ``create_script`` function directly:
+Once you have the typeclass written you can feed your Typeclass to the
+``create_script`` function directly:
 
 .. code:: python
 
         from evennia import create_script
         create_script('typeclasses.weather.Weather', obj=myroom)
 
-| Note that if you were to give a keyword argument to ``create_script``,
-| that would override the default value in your Typeclass. So for
-| example:
+Note that if you were to give a keyword argument to ``create_script``,
+that would override the default value in your Typeclass. So for example:
 
 .. code:: python
 
         create_script('typeclasses.weather.Weather', obj=myroom, 
                        persistent=False, interval=10*60)
 
-| This particular instance of the Weather Script would run with a 10
-| minute interval. It would also not survive a server reset/reboot.
+This particular instance of the Weather Script would run with a 10
+minute interval. It would also not survive a server reset/reboot.
 
-| From in-game you can use the ``@script`` command as usual to get to
-your
-| Typeclass:
+From in-game you can use the ``@script`` command as usual to get to your
+Typeclass:
 
 ::
 
          @script here = weather.Weather 
 
-| You can conveniently view and kill running Scripts by using the
-| ``@scripts`` command in-game.
+You can conveniently view and kill running Scripts by using the
+``@scripts`` command in-game.
 
 .. _Objects: Objects.html
 .. _TickerHandler: TickerHandler.html

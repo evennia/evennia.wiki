@@ -1,32 +1,31 @@
 How to connect Evennia to Twitter
 =================================
 
-| `Twitter`_ is an online social
-| networking service that enables users to send and read short
-| 140-character messages called “tweets”. Following is a short tutorial
-| explaining how to enable users to send tweets from inside Evennia.
+`Twitter`_ is an online social networking service that enables users to
+send and read short 140-character messages called “tweets”. Following is
+a short tutorial explaining how to enable users to send tweets from
+inside Evennia.
 
 Configuring Twitter
 -------------------
 
-| You must first have a Twitter account. Log in and register an App at
-| the `Twitter Dev Site`_. Make sure you
-| enable access to “write” tweets!
+You must first have a Twitter account. Log in and register an App at the
+`Twitter Dev Site`_. Make sure you enable access to “write” tweets!
 
-| To tweet from Evennia you will need both the “API Token” and the “API
+To tweet from Evennia you will need both the “API Token” and the “API
 secret” strings as well as the “Access Token” and “Access Secret”
-| strings.
+strings.
 
-| Twitter changed their requirements to require a Mobile number on the
-| Twitter account to register new apps with write access. If you’re
-| unable to do this, please see `this Dev post`_
-| which describes how to get around it.
+Twitter changed their requirements to require a Mobile number on the
+Twitter account to register new apps with write access. If you’re unable
+to do this, please see `this Dev post`_ which describes how to get
+around it.
 
 Install the twitter python module
 ---------------------------------
 
-| To use Twitter you must install the
-| `Twitter <https://pypi.python.org/pypi/twitter>`__ Python module:
+To use Twitter you must install the
+`Twitter <https://pypi.python.org/pypi/twitter>`__ Python module:
 
 ::
 
@@ -35,15 +34,14 @@ Install the twitter python module
 A basic tweet command
 ---------------------
 
-| Evennia doesn’t have a ``tweet`` command out of the box so you need to
-| write your own little `Command`_ in order to tweet. If you
-| are unsure about how commands work and how to add them, it can be an
-| idea to go through the `Adding a Command Tutorial`_
-| before continuing.
+Evennia doesn’t have a ``tweet`` command out of the box so you need to
+write your own little `Command`_ in order to tweet. If you are unsure
+about how commands work and how to add them, it can be an idea to go
+through the `Adding a Command Tutorial`_ before continuing.
 
-| You can create the command in a separate command module (something
-| like ``game/gamesrc/commands/tweet.py``) or together with your other
-| custom commands, as you prefer.
+You can create the command in a separate command module (something like
+``game/gamesrc/commands/tweet.py``) or together with your other custom
+commands, as you prefer.
 
 This is how it can look:
 
@@ -94,19 +92,16 @@ This is how it can look:
 
             caller.msg("You tweeted:\n%s" % tweet)
 
-| Be sure to substitute your own actual API/Access keys and secrets in
-| the appropriate places. We default to limiting tweet access to players
-| with ``Immortals``-level access , you may change the `lock`_ as
-| you feel is appropriate (changing it to ``Players`` if you want
-everyone
-| to be able to tweet, for example).
+Be sure to substitute your own actual API/Access keys and secrets in the
+appropriate places. We default to limiting tweet access to players with
+``Immortals``-level access , you may change the `lock`_ as you feel is
+appropriate (changing it to ``Players`` if you want everyone to be able
+to tweet, for example).
 
-| Now add this command to your default command set (e.g in
-| ``mygame/commands/defalt_cmdsets.py``\ “) and reload the server. From
-now
-| on those with access can simply use ``tweet <message>`` to see the
-tweet
-| posted using the preset Twitter account.
+Now add this command to your default command set (e.g in
+``mygame/commands/defalt_cmdsets.py``\ “) and reload the server. From
+now on those with access can simply use ``tweet <message>`` to see the
+tweet posted using the preset Twitter account.
 
 Next Steps
 ----------
@@ -118,10 +113,9 @@ This shows only a basic tweet setup, other things to do could be:
 -  Changing locks to make tweeting open to more people
 -  Echo your tweets to an in-game channel
 
-| Rather than using an explicit command you can set up a Script to send
-| automatic tweets, for example to post updated game stats. See the
-| `Tweeting Game Stats tutorial`_
-| for help.
+Rather than using an explicit command you can set up a Script to send
+automatic tweets, for example to post updated game stats. See the
+`Tweeting Game Stats tutorial`_ for help.
 
 .. _Twitter: http://en.wikipedia.org/wiki/twitter
 .. _Twitter Dev Site: https://apps.twitter.com/

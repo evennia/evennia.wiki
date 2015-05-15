@@ -1,14 +1,13 @@
 Developer Central
 =================
 
-| This page serves as a central nexus for useful information regarding
-| coding using the Evennia codebase or developing the codebase itself.
-| Everyone is welcome to `help out`_! If you have any
-| questions, please feel free to ask them in the `Forum/Discussion
-Group`_. If you want more docs on a particular issue, consider
-| filling out our `online form`_ and tell us! Bugs should be
-| reported to the `Issue tracker`_. You can find more links to
-| Evennia resources from the `Links`_ page.
+This page serves as a central nexus for useful information regarding
+coding using the Evennia codebase or developing the codebase itself.
+Everyone is welcome to `help out`_! If you have any questions, please
+feel free to ask them in the `Forum/Discussion Group`_. If you want more
+docs on a particular issue, consider filling out our `online form`_ and
+tell us! Bugs should be reported to the `Issue tracker`_. You can find
+more links to Evennia resources from the `Links`_ page.
 
 General Evennia development information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -73,8 +72,7 @@ Developer brainstorms and whitepages
 -  `Change log`_ of big Evennia updates over time
 
 .. _help out: Contributing.html
-.. _Forum/Discussion
-Group: https://groups.google.com/forum/#!forum/evennia
+.. _Forum/Discussion Group: https://groups.google.com/forum/#!forum/evennia
 .. _online form: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
 .. _Issue tracker: https://github.com/evennia/evennia/issues
 .. _Links: Links.html

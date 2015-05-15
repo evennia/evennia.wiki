@@ -1,13 +1,12 @@
 Execute Python Code
 ===================
 
-| The ``@py`` command supplied with the default command set of Evennia
-| allows you to execute Python commands directly from inside the game.
-| An alias to ``@py`` is simply “``!``”. *Access to the ``@py`` command
-should
-be severely restricted*. This is no joke - being able to execute
-| arbitrary Python code on the server is not something you should
-| entrust to just anybody.
+The ``@py`` command supplied with the default command set of Evennia
+allows you to execute Python commands directly from inside the game. An
+alias to ``@py`` is simply “``!``”. *Access to the ``@py`` command
+should be severely restricted*. This is no joke - being able to execute
+arbitrary Python code on the server is not something you should entrust
+to just anybody.
 
 ::
 
@@ -17,8 +16,8 @@ be severely restricted*. This is no joke - being able to execute
 Available variables
 -------------------
 
-| A few local variables are made available when running ``@py``. These
-| offer entry into the running system.
+A few local variables are made available when running ``@py``. These
+offer entry into the running system.
 
 -  **self** / **me** - the calling object (i.e. you)
 -  **here** - the current caller’s location
@@ -26,15 +25,15 @@ Available variables
 -  **evennia** - Evennia’s `flat API`_ - through this you can access all
    of Evennia.
 
-| For accessing other objects in the same room you need to use
-| ``self.search(name)``. For objects in other locations, use one of the
-| ``evennia.search_*`` methods. See `below`_.
+For accessing other objects in the same room you need to use
+``self.search(name)``. For objects in other locations, use one of the
+``evennia.search_*`` methods. See `below`_.
 
 Returning output
 ----------------
 
-| This is an example where we import and test one of Evennia’s utilities
-| found in ``src/utils/utils.py``, but also accessible through
+This is an example where we import and test one of Evennia’s utilities
+found in ``src/utils/utils.py``, but also accessible through
 ``ev.utils``:
 
 ::
@@ -42,11 +41,11 @@ Returning output
     @py from ev import utils; utils.time_format(33333)
     <<< Done.
 
-| Note that we didn’t get any return value, all we where told is that
-| the code finished executing without error. This is often the case in
-| more complex pieces of code which has no single obvious return value.
-| To see the output from the ``time_format()`` function we need to tell
-| the system to echo it to us explicitly with ``self.msg()``.
+Note that we didn’t get any return value, all we where told is that the
+code finished executing without error. This is often the case in more
+complex pieces of code which has no single obvious return value. To see
+the output from the ``time_format()`` function we need to tell the
+system to echo it to us explicitly with ``self.msg()``.
 
 ::
 
@@ -54,17 +53,16 @@ Returning output
     09:15
     <<< Done.
 
-| If you were to use Python’s standard ``print``, you will see the
-result
-| in your current ``stdout`` (your terminal by default), *if* you are
-| running Evennia in *interactive mode* (with the ``-i`` flag).
+If you were to use Python’s standard ``print``, you will see the result
+in your current ``stdout`` (your terminal by default), *if* you are
+running Evennia in *interactive mode* (with the ``-i`` flag).
 
 Finding objects
 ---------------
 
-| A common use for ``@py`` is to explore objects in the database, for
-| debugging and performing specific operations that are not covered by a
-| particular command.
+A common use for ``@py`` is to explore objects in the database, for
+debugging and performing specific operations that are not covered by a
+particular command.
 
 Locating an object is best done using ``self.search()``:
 
@@ -79,24 +77,22 @@ Locating an object is best done using ``self.search()``:
     @py self.search("red_ball").db.color
     <<< red
 
-| ``self.search()`` is by far the most used case, but you can also
-search
-| other database tables for other Evennia entities like scripts or
-| configuration entities. To do this you can use the generic search
-| entries found in ``ev.search_*``.
+``self.search()`` is by far the most used case, but you can also search
+other database tables for other Evennia entities like scripts or
+configuration entities. To do this you can use the generic search
+entries found in ``ev.search_*``.
 
 ::
 
     @py evennnia.search_script("sys_game_time")
     <<< [<src.utils.gametime.GameTime object at 0x852be2c>]
 
-| (Note that since this becomes a simple statement, we don’t have to
-| wrap it in ``self.msg()`` to get the output). You can also use the
-| database model managers directly (accessible through the ``objects``
-| properties of database models or as ``evennia.managers.*``). This is a
-bit
-| more flexible since it gives you access to the full range of database
-| search methods defined in each manager.
+(Note that since this becomes a simple statement, we don’t have to wrap
+it in ``self.msg()`` to get the output). You can also use the database
+model managers directly (accessible through the ``objects`` properties
+of database models or as ``evennia.managers.*``). This is a bit more
+flexible since it gives you access to the full range of database search
+methods defined in each manager.
 
 ::
 
@@ -113,10 +109,9 @@ The managers are useful for all sorts of database studies.
 Testing code outside the game
 -----------------------------
 
-| ``@py`` has the advantage of operating inside a running server
-(sharing
-| the same process), where you can test things in real time. Much of
-| this *can* be done from the outside too though.
+``@py`` has the advantage of operating inside a running server (sharing
+the same process), where you can test things in real time. Much of this
+*can* be done from the outside too though.
 
 Go to the ``game`` directory and get into a new terminal.
 
@@ -124,18 +119,16 @@ Go to the ``game`` directory and get into a new terminal.
 
     python manage.py shell
 
-| Your default Python interpreter will start up, configured to be able
-| to work with and import all modules of your Evennia installation. From
-| here you can explore the database and test-run individual modules as
-| desired. Most of the time you can get by with just the `ev module`_
-though.
+Your default Python interpreter will start up, configured to be able to
+work with and import all modules of your Evennia installation. From here
+you can explore the database and test-run individual modules as desired.
+Most of the time you can get by with just the `ev module`_ though.
 
-| It’s recommended that you get a more fully featured Python interpreter
-| like `iPython`_. If you use a virtual
-| environment, you can just get it with ``pip install ipython``. IPython
-| allows you to better work over several lines, and also has a lot of
-| other editing features, such as tab-completion and ``__doc__``-string
-| reading.
+It’s recommended that you get a more fully featured Python interpreter
+like `iPython`_. If you use a virtual environment, you can just get it
+with ``pip install ipython``. IPython allows you to better work over
+several lines, and also has a lot of other editing features, such as
+tab-completion and ``__doc__``-string reading.
 
 ::
 

@@ -1,15 +1,14 @@
 Tutorials
 =========
 
-| This is a summary of Evennia documentation available on a step-by-step
-| or tutorial-like format. Before continuing (and especially before you
-| start to code or build) it’s strongly recommended that you read the
-| `Evennia coding introduction`_ as well as the
-| `Planning your own game`_ pages.
+This is a summary of Evennia documentation available on a step-by-step
+or tutorial-like format. Before continuing (and especially before you
+start to code or build) it’s strongly recommended that you read the
+`Evennia coding introduction`_ as well as the `Planning your own game`_
+pages.
 
-| The main resource for coders is the `Developer Central`_ - refer to
-that if a tutorial mentions a feature you are not
-| familiar with.
+The main resource for coders is the `Developer Central`_ - refer to that
+if a tutorial mentions a feature you are not familiar with.
 
 Building
 ~~~~~~~~
@@ -21,10 +20,10 @@ Building
 Coding basics
 ~~~~~~~~~~~~~
 
-| These instructions go into specific details about how to set things
-| up, code and use some basic features. Both of the following tutorials
-| work as a first dive into Evennia, which you start with depends on the
-| learning style you prefer.
+These instructions go into specific details about how to set things up,
+code and use some basic features. Both of the following tutorials work
+as a first dive into Evennia, which you start with depends on the
+learning style you prefer.
 
 -  `Tutorial: First Steps Coding`_ - learn each basic feature on their
    own through step-by-step instruction.
@@ -50,11 +49,9 @@ Other basic tutorials:
 Specific Implementation ideas
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| These tutorials answers some often asked how-to questions and known
-| stumbling blocks. Some of these are for more advanced users who know
-| to refer to the `Developer Central <Developer-Central.html>`__ to
-lookup
-| unfamiliar concepts.
+These tutorials answers some often asked how-to questions and known
+stumbling blocks. Some of these are for more advanced users who know to
+refer to the `Developer Central`_ to lookup unfamiliar concepts.
 
 -  `Tutorial: Rooms with Weather`_
 -  `Tutorial: Letting players manually configure colour settings`_
@@ -72,7 +69,7 @@ lookup
 
 .. _Evennia coding introduction: Coding-Introduction.html
 .. _Planning your own game: Game-Planning.html
-.. _Developer Central: Developer%20Central
+.. _Developer Central: Developer-Central.html
 .. _`Tutorial: Building Quick-start`: Building-Quickstart.html
 .. _`Tutorial: Understanding Color Tags`: Understanding-Color-Tags.html
 .. _Builder Docs: Builder-Docs.html

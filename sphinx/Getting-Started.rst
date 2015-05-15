@@ -6,10 +6,10 @@ time.
 
 *Note: You don’t need to make anything visible to the ’net in order to
 run and test out Evennia. Apart from installing and updating you don’t
-even need to have an internet connection. Of course you’ll probably
-want to put your game online once it matures enough, but until then it
-works fine to develop and play around completely in the sanctity and
-isolation of your local machine.*
+even need to have an internet connection. Of course you’ll probably want
+to put your game online once it matures enough, but until then it works
+fine to develop and play around completely in the sanctity and isolation
+of your local machine.*
 
 Quick start
 ~~~~~~~~~~~
