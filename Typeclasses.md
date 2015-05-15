@@ -1,15 +1,8 @@
 [](The main technical description of a core concept - how Typeclasses are used and work.)
 
-*Typeclasses* form the core of Evennia data storage. It allows Evennia
-to represent any number of different game entities as Python classes,
-without having to modify the database schema for every new type. 
+*Typeclasses* form the core of Evennia data storage. It allows Evennia to represent any number of different game entities as Python classes, without having to modify the database schema for every new type. 
 
-In Evennia the most important game entities, [Players](Players),
-[Objects](Objects), [Scripts](Scripts) and
-[Channels](Communications#Channels) are all Python classes inheriting,
-at varying distance, from `evennia.typeclasses.models.TypedObject`.
-In the documentation we refer to these objects as being "typeclassed"
-or even "being a typeclass". 
+In Evennia the most important game entities, [Players](Players), [Objects](Objects), [Scripts](Scripts) and [Channels](Communications#Channels) are all Python classes inheriting, at varying distance, from `evennia.typeclasses.models.TypedObject`.  In the documentation we refer to these objects as being "typeclassed" or even "being a typeclass". 
 
 This is how the inheritance looks for the typeclasses in Evennia:
 
@@ -25,25 +18,12 @@ This is how the inheritance looks for the typeclasses in Evennia:
 
 ```
 
-**Level 1** above is the "database model" level. This describes
-the database tables and fields (this is technically a 
-[Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)). 
-At **Level 2** we find Evennia's default implementations of the various game
-entities, on top of the database. This defines all the hook methods that 
-Evennia calls in various situations. **Level 3**, finally, holds empty template 
-classes created in your game directory. This is the level you are meant to modify
-and tweak as you please, overloading the defaults as befits your game.
+**Level 1** above is the "database model" level. This describes the database tables and fields (this is technically a [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)).  At **Level 2** we find Evennia's default implementations of the various game entities, on top of the database. This defines all the hook methods that Evennia calls in various situations. **Level 3**, finally, holds empty template classes created in your game directory. This is the level you are meant to modify and tweak as you please, overloading the defaults as befits your game.
 
-All classes inheriting from the table above share one important feature and two
-important limitations: 
+All classes inheriting from the table above share one important feature and two important limitations: 
 
- 1. It can save itself to the database. This means that some properties
-    (actually not that many) on the class actually represents database 
-    fields and can only hold very specific data types. This is detailed [below](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
- 1. Its class name must be *unique* across the entire server. There must
-    never be two same-named classes defined anywhere. So this would give
-    an error (since `DefaultObject` is now globally found both in this module
-    and in the default library): 
+ 1. It can save itself to the database. This means that some properties (actually not that many) on the class actually represents database fields and can only hold very specific data types. This is detailed [below](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
+ 1. Its class name must be *unique* across the entire server. There must never be two same-named classes defined anywhere. So this would give an error (since `DefaultObject` is now globally found both in this module and in the default library): 
 
     ```python
     from evennia import DefaultObject as BaseObject
@@ -51,21 +31,14 @@ important limitations:
          pass
     ```
 
- 1. Its `__init__` method should normally not be overloaded. This has mostly
-    to do with the fact that the `__init__` method is not called in a predictable way.
-    One normally uses the `at_*_creation` hook for setting things the very first
-    time the typeclass is saved to the database or the `at_init` hook which
-    is called every time the object is cached to memory. 
+ 1. Its `__init__` method should normally not be overloaded. This has mostly to do with the fact that the `__init__` method is not called in a predictable way.  One normally uses the `at_*_creation` hook for setting things the very first time the typeclass is saved to the database or the `at_init` hook which is called every time the object is cached to memory. 
 
-Apart from this, a typeclass works like a normal Python class and you
-can treat it as such. 
+Apart from this, a typeclass works like a normal Python class and you can treat it as such. 
 
 
 ## Creating a new typeclass
 
-It's easy to work with Typeclasses. Either you use an existing typeclass 
-or you  create a new Python class inheriting from an existing typeclass. Here is
-an example of creating a new type of Object:
+It's easy to work with Typeclasses. Either you use an existing typeclass or you  create a new Python class inheriting from an existing typeclass. Here is an example of creating a new type of Object:
 
 ```python
     from evennia import DefaultObject
@@ -75,15 +48,7 @@ an example of creating a new type of Object:
         # storing who sits on it or something.
         pass
 
-<<<<<<< HEAD
-### Properties available to all typeclassed entities (Players, Objects, Scripts, Channels)
-=======
-```
-
-You can now create a new `Furniture` object in two ways.
-
-First (and usually not the most convenient) way is to create an instance
-of the class and then save it manually to the database: 
+You can now create a new `Furniture` object in two ways.  First (and usually not the most convenient) way is to create an instance of the class and then save it manually to the database: 
 
 ```python
 chair = Furniture(db_key="Chair")
@@ -91,13 +56,9 @@ chair.save()
 
 ```
 
-To use this you must give the database field names as keywords to the 
-call. Which are available depends on the entity you are creating, but 
-all start with `db_*` in Evennia. This is a method you may be familiar 
-with if you know Django from before. 
+To use this you must give the database field names as keywords to the call. Which are available depends on the entity you are creating, but all start with `db_*` in Evennia. This is a method you may be familiar with if you know Django from before. 
 
-It is recommended that you instead use the `create_*` functions to
-create typeclassed entities: 
+It is recommended that you instead use the `create_*` functions to create typeclassed entities: 
 
 
 ```python
@@ -108,20 +69,11 @@ chair = create_object(Furniture, key="Chair")
 chair = create_object("furniture.Furniture", key="Chair")
 ```
 
-The `create_object` (`create_player`, `create_script` etc) takes the typeclass
-as its first argument; this can both be the actual class or the python path to the 
-typeclass as found in your game directory (if you put it in e.g. `mygame/typeclasses/` you
-don't need to give the full path). The create-functions take a lot
-of extra keywords allowing you to set things like [Attributes](Attributes) and 
-[Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also
-automatically save the new instance to the database, so you don't need to 
-call `save()` explicitly.  
+The `create_object` (`create_player`, `create_script` etc) takes the typeclass as its first argument; this can both be the actual class or the python path to the typeclass as found in your game directory (if you put it in e.g. `mygame/typeclasses/` you don't need to give the full path). The create-functions take a lot of extra keywords allowing you to set things like [Attributes](Attributes) and [Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also automatically save the new instance to the database, so you don't need to call `save()` explicitly.  
 
 ### About typeclass properties
 
-An example of a database field is called `db_key`, this stores the
-"name" of the entity you are modifying and can thus only hold a
-string. This is one way of making sure to update the `db_key`:
+An example of a database field is `db_key`. This stores the "name" of the entity you are modifying and can thus only hold a string. This is one way of making sure to update the `db_key`:
 
 ```python
 chair.db_key = "Table"
@@ -131,10 +83,7 @@ print chair.db_key
 <<< Table
 ```
 
-That is, we change the chair object to have the `db_key` "Table", then
-save this to the database. However, you almost never do things this way;
-Evennia defines property wrappers for all the database fields. These are named
-the same as the field, but without the `db_` part: 
+That is, we change the chair object to have the `db_key` "Table", then save this to the database. However, you almost never do things this way; Evennia defines property wrappers for all the database fields. These are named the same as the field, but without the `db_` part: 
 
 ```python
 chair.key = "Table"
@@ -144,15 +93,9 @@ print chair.key
 
 ```
 
-The `key` wrapper is not only shorter to write, it will make sure to
-save the field for you, and does so more efficiently by levering sql
-update mechanics under the hood. So whereas it is good to be aware
-that the field is named `db_key` you should use `key` as much as you
-can. 
+The `key` wrapper is not only shorter to write, it will make sure to save the field for you, and does so more efficiently by levering sql update mechanics under the hood. So whereas it is good to be aware that the field is named `db_key` you should use `key` as much as you can. 
 
-Each typeclass entity has some unique fields relevant to that type.
-But all also share the following fields (the wrapper name without
-`db_` is given): 
+Each typeclass entity has some unique fields relevant to that type.  But all also share the following fields (the wrapper name without `db_` is given): 
 
  - `key` (str): The main identifier for the entity, like "Rose", "myscript" or "Paul". `name` is an alias. 
  - `date_created` (datetime): Time stamp when this object was created.
@@ -168,41 +111,24 @@ The typeclassed entity has several common handlers:
  - `ndb` (NotDataBase) - a shortcut property to the Non-peristent AttributeHandler. Allows `obj.ndb.attrname = value`
  - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
 
-Each of the typeclassed entities then extend this list with their own
-properties. Go to the respective pages for [Objects](Objects),
-[Scripts](Scripts), [Players](Players) and [Channels](Comms) for more
-info.  
+Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Players](Players) and [Channels](Comms) for more info.  
 
 ### Overloading hooks
 
-The way to customize typeclasses is usually to overload *hook methods*
-on them. Hooks are methods that Evennia call in various situations. An
-example is the `at_object_creation` hook on `Objects`, which is only
-called once, the very first time this object is saved to the database.
-Other examples are the `at_login` hook of Players and the `at_repeat` hook 
-of Scripts. 
+The way to customize typeclasses is usually to overload *hook methods* on them. Hooks are methods that Evennia call in various situations. An example is the `at_object_creation` hook on `Objects`, which is only called once, the very first time this object is saved to the database.  Other examples are the `at_login` hook of Players and the `at_repeat` hook of Scripts. 
 
 ### Querying for typeclasses
 
-Most of the time you search for objects in the database by using convenience
-methods like the `caller.search()` of [Commands](Commands) or the search
-functions like `evennia.search_objects`. 
+Most of the time you search for objects in the database by using convenience methods like the `caller.search()` of [Commands](Commands) or the search functions like `evennia.search_objects`. 
 
-You can however also query for them directly using 
-[Django's query language](https://docs.djangoproject.com/en/1.7/topics/db/queries/). When
-using Django queries, you need to use the full field names (like `db_key`) to 
-search: 
+You can however also query for them directly using [Django's query language](https://docs.djangoproject.com/en/1.7/topics/db/queries/). When using Django queries, you need to use the full field names (like `db_key`) to search: 
 
 ```python
 matches = Furniture.objects.get(db_key="Chair")
 
 ```
 
-It is important that this will *only* find objects inheriting directly from `Furniture`
-in your database. If there was a subclass of `Furniture` named `Sitables` you would not 
-find any chairs derived from them this way. This is not a Django feature but special
-to Evennia. To find objects from subclasses Evennia makes the `get_family` and `filter_family`
-query methods available: 
+It is important that this will *only* find objects inheriting directly from `Furniture` in your database. If there was a subclass of `Furniture` named `Sitables` you would not find any chairs derived from them this way. This is not a Django feature but special to Evennia. To find objects from subclasses Evennia makes the `get_family` and `filter_family` query methods available: 
 
 ```python
 # search for all furnitures and subclasses of furnitures
@@ -211,32 +137,21 @@ matches = Furniture.objects.filter_family(db_key__startswith="Chair")
 
 ```
 
-To make sure to search, say, all `Scripts`, you need to query from the database model
-itself (for Objects, this would be `ObjectDB` in the diagram above):
+To make sure to search, say, all `Scripts` regardless of typeclass, you need to query from the database model itself (for Objects, this would be `ObjectDB` in the diagram above):
 
 ```
-from evennia import ObjectDB
-matches = ObjectDB.objects.filter(db_key__contains("Chair")
+from evennia import ScriptDB
+matches = ScriptDB.objects.filter(db_key__contains("Combat")
 ```
 
-When querying from the database model parent you don't need to use `filter_family` or
-`get_family` - you will always query all children on the database model.
+When querying from the database model parent you don't need to use `filter_family` or `get_family` - you will always query all children on the database model.
 
 
 ## How typeclasses actually work
 
 *This is considered an advanced section.*
 
-Technically, typeclasses are [Django proxy models](https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models).
-The only database models that are "real" in the typeclass system are
-`PlayerDB`, `ObjectDB`, `ScriptDB` and `ChannelDB`, the subclasses of
-them are "proxies" for them, extending them with Python code without
-actually modifying the database layout.
+Technically, typeclasses are [Django proxy models](https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models).  The only database models that are "real" in the typeclass system are `PlayerDB`, `ObjectDB`, `ScriptDB` and `ChannelDB`, the subclasses of them are "proxies" for them, extending them with Python code without actually modifying the database layout.
 
-Evennia modifies Django's proxy model in various ways to allow them to
-work without any boiler plate (for example you don't need to set the
-Django "proxy" property in the model `Meta` subclass, Evennia handles
-this for you using metaclasses). Evennia also makes sure you can 
-query subclasses as well as patches django to allow multiple inheritance
-from the same base class. 
+Evennia modifies Django's proxy model in various ways to allow them to work without any boiler plate (for example you don't need to set the Django "proxy" property in the model `Meta` subclass, Evennia handles this for you using metaclasses). Evennia also makes sure you can query subclasses as well as patches django to allow multiple inheritance from the same base class. 
 

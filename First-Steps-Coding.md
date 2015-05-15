@@ -1,43 +1,23 @@
 [](Tutorial describing the very first steps for setting everything up before you can start to code.)
-This section gives a brief step-by-step introduction on how to set up
-Evennia for the first time so you can modify and overload the defaults
-easily. You should only need to do these steps once. It also walks
-through you making your first few tweaks.
 
-Before continuing, make sure you have Evennia installed and running by
-following the [Getting Started](Getting Started) instructions. You should 
-have initialized a new game folder with the `evennia --init foldername` command.
-We will in the following assume this folder is called "mygame". 
+This section gives a brief step-by-step introduction on how to set up Evennia for the first time so you can modify and overload the defaults easily. You should only need to do these steps once. It also walks through you making your first few tweaks.
 
-It might be a good idea to eye through the brief 
-[Coding Introduction](Coding Introduction) too (especially the recommendations
-in the section about the evennia "flat" API will help you here and in the
-future). 
+Before continuing, make sure you have Evennia installed and running by following the [Getting Started](Getting Started) instructions. You should have initialized a new game folder with the `evennia --init foldername` command.  We will in the following assume this folder is called "mygame". 
 
-To follow this tutorial you also need to know the basics of operating your
-computer's terminal/command line. You also need to have a text editor
-to edit and create source text files. There are plenty of online
-tutorials on how to use the terminal and plenty of good free text
-editors. We will assume these things are already familiar to you
-henceforth. 
+It might be a good idea to eye through the brief [Coding Introduction](Coding Introduction) too (especially the recommendations in the section about the evennia "flat" API will help you here and in the future). 
+
+To follow this tutorial you also need to know the basics of operating your computer's terminal/command line. You also need to have a text editor to edit and create source text files. There are plenty of online tutorials on how to use the terminal and plenty of good free text editors. We will assume these things are already familiar to you henceforth. 
 
 
 ## Your first changes
 
-Below are some first things to try with your new custom modules. You
-can test these to get a feel for the system. See also
-[Tutorials](Tutorials) for more step-by-step help and special cases. 
+Below are some first things to try with your new custom modules. You can test these to get a feel for the system. See also [Tutorials](Tutorials) for more step-by-step help and special cases. 
 
 ### Tweak default Character
 
-We will add some simple rpg attributes to our default Character. In
-the next section we will follow up with a new command to view those
-attributes.
+We will add some simple rpg attributes to our default Character. In the next section we will follow up with a new command to view those attributes.
 
-1. Edit `mygame/typeclasses/characters.py` and modify the `Character` class. 
-   The `at_object_creation` method also exists on the `DefaultCharacter` parent
-   and will overload it. The `get_abilities` method is unique to our version of 
-   `Character`.
+1. Edit `mygame/typeclasses/characters.py` and modify the `Character` class.  The `at_object_creation` method also exists on the `DefaultCharacter` parent and will overload it. The `get_abilities` method is unique to our version of `Character`.
  
     ```python
     class Character(DefaultCharacter)
@@ -62,15 +42,11 @@ attributes.
             return self.db.strength, self.db.agility, self.db.magic
     ```
 
-1. [Reload](Start Stop Reload) the server (you will still be connected
-   to the game after doing this).
+1. [Reload](Start Stop Reload) the server (you will still be connected to the game after doing this).
 
 #### Updating yourself
 
-Note that the new [Attributes](Attributes) will only be stored on
-*newly* created characters (`at_object_creation` is only called when
-the object is first created). So if you call the `get_abilities` hook
-on yourself at this point you will see the Attribute have not been set:
+Note that the new [Attributes](Attributes) will only be stored on *newly* created characters (`at_object_creation` is only called when the object is first created). So if you call the `get_abilities` hook on yourself at this point you will see the Attribute have not been set:
 
 ```
 # (you have to be superuser to use @py)
@@ -78,41 +54,28 @@ on yourself at this point you will see the Attribute have not been set:
 <<< (None, None, None) 
 ```
 
-This is because your Character was already created before you made your
-changes to the `Character` class and thus the `at_object_creation()`
-hook will not be called again. 
+This is because your Character was already created before you made your changes to the `Character` class and thus the `at_object_creation()` hook will not be called again. 
 
-This is easily remedied though - you can force re-run the startup 
-hooks on yourself with the `@typeclass` command:
+This is easily remedied though - you can force re-run the startup hooks on yourself with the `@typeclass` command:
 
 ```
 @typeclass/force self
 ```
 
-This will re-run `at_object_creation` on yourself (in code you can use 
-the `Character.swap_typeclass` method with the same typeclass set). You 
-should henceforth be able to get the abilities successfully: 
+This will re-run `at_object_creation` on yourself (in code you can use the `Character.swap_typeclass` method with the same typeclass set). You should henceforth be able to get the abilities successfully: 
 
 ```
 @py self.get_abilities()
 <<< (5, 4, 2)
 ```
 
-See the [Object Typeclass tutorial](Adding Object Typeclass tutorial)
-for more help and the [Typeclasses](Typeclasses) and
-[Attributes](Attributes) page for detailed documentation about
-Typeclasses and Attributes. 
+See the [Object Typeclass tutorial](Adding Object Typeclass tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
 
 ### Add a new default command
 
-The `@py` command used above is only available to privileged users. We
-want any player to be able to see their stats.  Let's add a new
-[command](Commands) to list the abilities we added in the previous
-section. 
+The `@py` command used above is only available to privileged users. We want any player to be able to see their stats.  Let's add a new [command](Commands) to list the abilities we added in the previous section. 
 
-1. Open `mygame/commands/command.py`. You could in principle put your
-    command anywhere but this module has all the imports already set up along
-    with some useful documentation. Make a new class at the bottom of this file:
+1. Open `mygame/commands/command.py`. You could in principle put your command anywhere but this module has all the imports already set up along with some useful documentation. Make a new class at the bottom of this file:
 
     ```python
         class CmdAbilities(Command):
@@ -137,8 +100,7 @@ section.
                  self.caller.msg(string)
     ```
  
-1. Next you edit `mygame/commands/default_cmdsets.py` and add a new 
-   import to it near the top: 
+1. Next you edit `mygame/commands/default_cmdsets.py` and add a new import to it near the top: 
 
     ```python  
         from commands.command import CmdAbilities
@@ -152,22 +114,18 @@ section.
 
 1. [Reload](Start Stop Reload) the server (noone will be disconnected by doing this).
 
-You (and anyone else) should now be able to use `abilities` (or its
-alias `abi`) as part of your normal commands in-game:
+You (and anyone else) should now be able to use `abilities` (or its alias `abi`) as part of your normal commands in-game:
 
 ```
 abilities
 STR: 5, AGI: 4, MAG: 2
 ```
 
-See the [Adding a Command tutorial](Adding Command Tutorial) for more
-examples and the [Commands](Commands) section for detailed
-documentation about the Command system.
+See the [Adding a Command tutorial](Adding Command Tutorial) for more examples and the [Commands](Commands) section for detailed documentation about the Command system.
 
 ### Make a new type of object
 
-Let's test to make a new type of object. This example is an "wise stone" 
-object that returns some random comment when you look at it, like this:
+Let's test to make a new type of object. This example is an "wise stone" object that returns some random comment when you look at it, like this:
 
     > look stone
     
@@ -176,13 +134,9 @@ object that returns some random comment when you look at it, like this:
     This is a very wise old stone. 
     It grumbles and says: 'The world is like a rock of chocolate.'
 
-1. Create a new module in `mygame/typeclasses/`. Name it
-   `wiseobject.py` for this example.
-1. In the module import the base `Object` (`typeclasses.objects.Object`). This is empty 
-   by default, meaning it is just a proxy for the default `evennia.DefaultObject`. 
-1. Make a new class in your module inheriting from `Object`. Overload
-   hooks on it to add new functionality. Here is an example of how the
-   file could look:
+1. Create a new module in `mygame/typeclasses/`. Name it `wiseobject.py` for this example.
+1. In the module import the base `Object` (`typeclasses.objects.Object`). This is empty by default, meaning it is just a proxy for the default `evennia.DefaultObject`. 
+1. Make a new class in your module inheriting from `Object`. Overload hooks on it to add new functionality. Here is an example of how the file could look:
  
     ```python
     from random import choice
@@ -213,38 +167,14 @@ object that returns some random comment when you look at it, like this:
             return string + wisewords
     ```
  
-1. Check your code for bugs. Tracebacks will appear on your command
-line or log. If you have a grave Syntax Error in your code, the source
-file itself will fail to load which can cause issues with the entire
-cmdset. If so, fix your bug and [reload the server from the command
-line](Start Stop Reload) (noone will be disconnected by doing this).
-1. Use `@create/drop stone:wiseobject.WiseObject` to create a
-talkative stone. If the `@create` command spits out a warning or cannot
-find the typeclass (it will tell you which paths it searched),
-re-check your code for bugs and that you gave the correct path. The
-`@create` command starts looking for Typeclasses in
-`mygame/typeclasses/`.
-1. Use `look stone` to test. You will see the default description
-("You see nothing special") followed by a random message of stony
-wisdom. Use `@desc stone = This is a wise old stone.` to make it look
-nicer. See the [Builder Docs](Builder Docs) for more information.
+1. Check your code for bugs. Tracebacks will appear on your command line or log. If you have a grave Syntax Error in your code, the source file itself will fail to load which can cause issues with the entire cmdset. If so, fix your bug and [reload the server from the command line](Start Stop Reload) (noone will be disconnected by doing this).
+1. Use `@create/drop stone:wiseobject.WiseObject` to create a talkative stone. If the `@create` command spits out a warning or cannot find the typeclass (it will tell you which paths it searched), re-check your code for bugs and that you gave the correct path. The `@create` command starts looking for Typeclasses in `mygame/typeclasses/`.
+1. Use `look stone` to test. You will see the default description ("You see nothing special") followed by a random message of stony wisdom. Use `@desc stone = This is a wise old stone.` to make it look nicer. See the [Builder Docs](Builder Docs) for more information.
 
-Note that `at_object_creation` is only called once, when the stone is 
-first created. If you make changes to this method later, already existing
-stones will not see those changes. As with the `Character` example above
-you can use `@typeclass/force` to tell the stone to re-run its 
-initialization. 
+Note that `at_object_creation` is only called once, when the stone is first created. If you make changes to this method later, already existing stones will not see those changes. As with the `Character` example above you can use `@typeclass/force` to tell the stone to re-run its initialization. 
 
-The `at_object_creation` is a special case though. Changing most other 
-aspects of the typeclass does *not* require manual updating like this - 
-you just need to `@reload` to have all changes applied automatically 
-to all existing objects.
+The `at_object_creation` is a special case though. Changing most other aspects of the typeclass does *not* require manual updating like this - you just need to `@reload` to have all changes applied automatically to all existing objects.
 
 ## Where to go from here?
 
-There are more [Tutorials](Tutorials), including one for building a
-[whole little MUSH-like game](Tutorial for basic MUSH like game) -
-that is instructive also if you have no interest in MUSHes per se. A
-good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) 
-and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch
-with the community and other developers. 
+There are more [Tutorials](Tutorials), including one for building a [whole little MUSH-like game](Tutorial for basic MUSH like game) - that is instructive also if you have no interest in MUSHes per se. A good idea is to also get onto the [IRC chat](http://webchat.freenode.net/?channels=evennia) and the [mailing list](https://groups.google.com/forum/#!forum/evennia) to get in touch with the community and other developers. 

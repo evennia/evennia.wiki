@@ -1,12 +1,8 @@
 [](Explains how to download, install and start Evennia for the first time.)
+
 This will help you download, install and start Evennia for the first time.
 
-*Note: You don't need to make anything visible to the 'net in order to
-run and test out Evennia. Apart from installing and updating you don't
-even need to have an internet connection. Of course you'll probably
-want to put your game online once it matures enough, but until then it
-works fine to develop and play around completely in the sanctity and
-isolation of your local machine.* 
+*Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from installing and updating you don't even need to have an internet connection. Of course you'll probably want to put your game online once it matures enough, but until then it works fine to develop and play around completely in the sanctity and isolation of your local machine.* 
 
 <wiki:toc max_depth="2" />
 
@@ -202,7 +198,7 @@ The `-i` flag means that the server starts in *interactive mode*, as a foregroun
 
 You should be asked to create a superuser, make sure to do so. The superuser you register becomes your superuser (owner) account in the game. You will be asked for email address and password. The email address does not have to exist (evennia does not check it by default).
 
-After entering the superuser information, the server and portal will start for the first time. Evennia will quickly run some first-time configurations (notably pre-create an in-game Character with the same name as your superuser), restart once and then be running.   
+After entering the superuser information, the server and portal will start for the first time. Evennia will quickly run some first-time configurations (notably pre-create an in-game Character with the same name as your superuser), restart once and then be running.
 
 To stop Evennia later, do:
 
@@ -225,7 +221,7 @@ Welcome to Evennia! Why not try [building something](Building Quickstart) next?
 
 Evennia can also be run under [PyPy](http://pypy.org), a fast alternative implementation of standard Python. Evennia under PyPy generally takes longer to start but may run faster once its up (just how much is currently untested so feel free to report your findings). 
 
-You first need to download and install PyPy. See the [PyPy](http://pypy.org) homepage for instructions. This may be the most tricky step depending on your operating system. Read the instructions on the PyPy homepage carefully.  
+You first need to download and install PyPy. See the [PyPy](http://pypy.org) homepage for instructions. This may be the most tricky step depending on your operating system. Read the instructions on the PyPy homepage carefully.
 
 Next you should create a new, separate virtual environment for your pypy-powered server:
 
@@ -243,4 +239,4 @@ Inside the game you can do the following (as superuser) to test that PyPy is wor
 
      @py import __pypy__
 
-If this works Evennia is running under pypy. If you get an ImportError there was some problem and normal cPython is still being used.  
+If this works Evennia is running under pypy. If you get an ImportError there was some problem and normal cPython is still being used.

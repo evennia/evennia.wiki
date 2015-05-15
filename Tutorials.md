@@ -1,13 +1,8 @@
 [](Overview of all tutorial-type documentation.)
-This is a summary of Evennia documentation available on a step-by-step
-or tutorial-like format. Before continuing (and especially before you
-start to code or build) it's strongly recommended that you read the
-[Evennia coding introduction](Coding Introduction) as well as the
-[Planning your own game](Game Planning) pages. 
 
-The main resource for coders is the [Developer Central](Developer
-Central) - refer to that if a tutorial mentions a feature you are not
-familiar with.
+This is a summary of Evennia documentation available on a step-by-step or tutorial-like format. Before continuing (and especially before you start to code or build) it's strongly recommended that you read the [Evennia coding introduction](Coding Introduction) as well as the [Planning your own game](Game Planning) pages. 
+
+The main resource for coders is the [Developer Central](Developer Central) - refer to that if a tutorial mentions a feature you are not familiar with.
 
 ### Building
 
@@ -17,10 +12,7 @@ familiar with.
 
 ### Coding basics
 
-These instructions go into specific details about how to set things
-up, code and use some basic features. Both of the following tutorials
-work as a first dive into Evennia, which you start with depends on the
-learning style you prefer. 
+These instructions go into specific details about how to set things up, code and use some basic features. Both of the following tutorials work as a first dive into Evennia, which you start with depends on the learning style you prefer. 
 
 - [Tutorial: First Steps Coding](First Steps Coding) - learn each basic feature on their own through step-by-step instruction. 
 - [Tutorial: A small first game](Tutorial for basic MUSH like game) - learn basic features step-by-step while building a small game from scratch.
@@ -37,10 +29,7 @@ Other basic tutorials:
 
 ### Specific Implementation ideas
 
-These tutorials answers some often asked how-to questions and known
-stumbling blocks. Some of these are for more advanced users who know
-to refer to the [Developer Central](Developer Central) to lookup
-unfamiliar concepts. 
+These tutorials answers some often asked how-to questions and known stumbling blocks. Some of these are for more advanced users who know to refer to the [Developer Central](Developer Central) to lookup unfamiliar concepts. 
 
 - [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)

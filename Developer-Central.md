@@ -1,13 +1,6 @@
 [](Main hub for all technical developer and coding information.)
 
-This page serves as a central nexus for useful information regarding
-coding using the Evennia codebase or developing the codebase itself.
-Everyone is welcome to [help out](Contributing)! If you have any
-questions, please feel free to ask them in the [Forum/Discussion
-Group][group]. If you want more docs on a particular issue, consider
-filling out our [online form][online-form] and tell us! Bugs should be
-reported to the [Issue tracker][issues]. You can find more links to
-Evennia resources from the [Links](Links) page.
+This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself.  Everyone is welcome to [help out](Contributing)! If you have any questions, please feel free to ask them in the [Forum/Discussion Group][group]. If you want more docs on a particular issue, consider filling out our [online form][online-form] and tell us! Bugs should be reported to the [Issue tracker][issues]. You can find more links to Evennia resources from the [Links](Links) page.
 
 ### General Evennia development information
 
