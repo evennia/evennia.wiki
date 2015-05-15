@@ -81,7 +81,7 @@ __init__(self, obj)
 
 
 ### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L72)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L79)]
 
 ```python
 add(self, obj)
@@ -94,7 +94,7 @@ add(self, obj)
  - **obj** (Object):  object to add
 
 ### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L92)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L99)]
 
 ```python
 clear(self)
@@ -104,7 +104,7 @@ clear(self)
  > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L57)]
 
 ```python
 get(self, exclude=None)
@@ -120,7 +120,7 @@ get(self, exclude=None)
  - **objects** (list):  the Objects inside this location
 
 ### ContentsHandler.init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L49)]
 
 ```python
 init(self)
@@ -130,7 +130,7 @@ init(self)
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L82)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L89)]
 
 ```python
 remove(self, obj)
@@ -147,7 +147,7 @@ remove(self, obj)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L106)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L113)]
 
 
  > All objects in the game use the ObjectDB model to store
@@ -264,7 +264,7 @@ remove(self, obj)
 
 
 ### ObjectDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -286,13 +286,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -306,7 +306,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L281)]
 
 ```python
 at_db_location_postsave(self, new)

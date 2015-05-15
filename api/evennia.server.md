@@ -15,7 +15,6 @@ to connect to the game.
 - [evennia.server](evennia.server)
   - [evennia.server.sessionhandler](evennia.server.sessionhandler)
   - [evennia.server.profiling](evennia.server.profiling)
-    - [evennia.server.profiling.settings_mixin](evennia.server.profiling.settings_mixin)
   - [evennia.server.portal](evennia.server.portal)
   - [evennia.server.oobhandler](evennia.server.oobhandler)
   - [evennia.server.oob_cmds](evennia.server.oob_cmds)

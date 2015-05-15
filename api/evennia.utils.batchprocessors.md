@@ -35,9 +35,6 @@ etc. You also need to know Python and Evennia's API. Hence it's
 recommended that the batch-code processor is limited only to
 superusers or highly trusted staff.
 
-
-=======================================================================
-
 Batch-command processor file syntax
 
 The batch-command processor accepts 'batchcommand files' e.g
@@ -48,9 +45,11 @@ had been run at the game prompt.
 Each Evennia command must be delimited by a line comment to mark its
 end.
 
+```
 #INSERT path.batchcmdfile - this as the first entry on a line will
       import and run a batch.ev file in this position, as if it was
       written in this file.
+```
 
 This way entire game worlds can be created and planned offline; it is
 especially useful in order to create long room descriptions where a
@@ -115,16 +114,16 @@ as automatic deletion of created objects etc. You can however also run
 a batch-code Python file directly using Python.
 
 Code blocks are separated by python comments starting with special
-code words.
+code words:
 
-#HEADER - this denotes commands global to the entire file, such as
+HEADER - this denotes commands global to the entire file, such as
           import statements and global variables. They will
           automatically be pasted at the top of all code
           blocks. Observe that changes to these variables made in one
           block is not preserved between blocks!
-#CODE
-#CODE (info)
-#CODE (info) objname1, objname1, ... -
+CODE
+CODE (info)
+CODE (info) objname1, objname1, ... -
            This designates a code block that will be executed like a
            stand-alone piece of code together with any #HEADER
            defined. (info) text is used by the interactive mode to
@@ -135,7 +134,7 @@ code words.
            command myobj = create.create_object(...), you could put
            'myobj' in the #CODE header regardless of what the created
            object is actually called in-game.
-#INSERT path.filename - This imports another batch_code.py file and
+INSERT path.filename - This imports another batch_code.py file and
           runs it in the given position.  paths are given as python
           path. The inserted file will retain its own HEADERs which
           will not be mixed with the HEADERs of the file importing
@@ -205,7 +204,7 @@ script = create.create_script()
 -------------------
 
 ### read_batchfile
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L194)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L193)]
 
 ```python
 read_batchfile(pythonpath, file_ending=".py")
@@ -222,7 +221,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
 
 ### tb_filename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L291)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L290)]
 
 ```python
 tb_filename(tb)
@@ -233,7 +232,7 @@ tb_filename(tb)
 
 
 ### tb_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L296)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L295)]
 
 ```python
 tb_iter(tb)
@@ -247,7 +246,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCodeProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L302)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L301)]
 
 
  > This implements a batch-code processor
@@ -259,7 +258,7 @@ tb_iter(tb)
 
 
 ### BatchCodeProcessor.code_exec
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L375)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L374)]
 
 ```python
 code_exec(self, code, extra_environ=None, debug=False)
@@ -271,7 +270,7 @@ code_exec(self, code, extra_environ=None, debug=False)
  > extra_environ - dict with environment variables
 
 ### BatchCodeProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L308)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L307)]
 
 ```python
 parse_file(self, pythonpath, debug=False)
@@ -294,7 +293,7 @@ parse_file(self, pythonpath, debug=False)
 -------------------
 
 ## BatchCommandProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L240)]
 
 
  > This class implements a batch-command processor.
@@ -306,7 +305,7 @@ parse_file(self, pythonpath, debug=False)
 
 
 ### BatchCommandProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L245)]
 
 ```python
 parse_file(self, pythonpath)

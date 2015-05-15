@@ -144,7 +144,7 @@ Installation/testing:
  > Text marked this way will only display when the server is truly at the given
  > timeslot. The available times are night, morning, afternoon and evening.
 
- > Note that `@detail`, seasons and time-of-day slots only works on rooms in this
+ > Note that `@detail`, seasons and time-of-day slots only work on rooms in this
  > version of the `@desc` command.
 
 
@@ -395,7 +395,7 @@ Also available as the `contents` property.
 
 
 ### ExtendedRoom.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -417,13 +417,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks

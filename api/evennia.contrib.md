@@ -23,7 +23,6 @@ See README.md for more info.
   - [evennia.contrib.slow_exit](evennia.contrib.slow_exit)
   - [evennia.contrib.menusystem](evennia.contrib.menusystem)
   - [evennia.contrib.menu_login](evennia.contrib.menu_login)
-  - [evennia.contrib.lineeditor](evennia.contrib.lineeditor)
   - [evennia.contrib.gendersub](evennia.contrib.gendersub)
   - [evennia.contrib.extended_room](evennia.contrib.extended_room)
   - [evennia.contrib.email_login](evennia.contrib.email_login)

@@ -82,7 +82,7 @@ post_save(sender, instance, created, **kwargs)
 -------------------
 
 ## DbHolder
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L129)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L115)]
 
 
  > Holder for allowing property access of attributes
@@ -94,7 +94,7 @@ post_save(sender, instance, created, **kwargs)
 
 
 ### DbHolder.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L117)]
 
 ```python
 __init__(self, obj, name, manager_name="attributes")
@@ -108,7 +108,7 @@ __init__(self, obj, name, manager_name="attributes")
 
 
 ### DbHolder.get_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L150)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L136)]
 
 ```python
 get_all(self)
@@ -140,7 +140,7 @@ get_all(self)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L159)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L145)]
 
 
  > Abstract Django model.
@@ -214,7 +214,7 @@ get_all(self)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -236,13 +236,13 @@ __init__(self, *args, **kwargs)
   The loading mechanism will attempt the following steps:
 
   1. Attempt to load typeclass given on command line
-  1. Attempt to load typeclass stored in db_typeclass_path
-  1. Attempt to load `__settingsclasspath__`, which is by the
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
   default classes defined to be the respective user-set
   base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  1. Attempt to load `__defaultclasspath__`, which is the
+  4. Attempt to load `__defaultclasspath__`, which is the
   base classes in the library, like DefaultObject etc.
-  1. If everything else fails, use the database model.
+  5. If everything else fails, use the database model.
 
   Normal operation is to load successfully at either step 1
   or 2 depending on how the class was called. Tracebacks
@@ -266,7 +266,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L480)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L466)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -281,7 +281,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
   object-typeclass method access, which use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L491)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L477)]
 
 ```python
 check_permstring(self, permstring)
@@ -292,7 +292,7 @@ check_permstring(self, permstring)
  > involving any locks. It does -not- trigger the at_access hook.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L525)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L511)]
 
 ```python
 delete(self)
@@ -301,20 +301,8 @@ delete(self)
 
  > Cleaning up handlers on the typeclass level
 
-### TypedObject.flush_from_cache
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L545)]
-
-```python
-flush_from_cache(self)
-```
-
-
- > Flush this object instance from cache, forcing an object reload.
- > Note that this will kill all temporary attributes on this object
-since it will be recreated as a new Typeclass instance.
-
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L379)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L365)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -334,7 +322,7 @@ is_typeclass(self, typeclass, exact=True)
   parents.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
