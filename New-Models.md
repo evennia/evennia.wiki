@@ -52,8 +52,8 @@ interested in for now is `models.py`. In `models.py` you define your model(s). E
 
 1. From `mygame/`, run
   
-    evennia makemigrations
-    evennia migrate
+        evennia makemigrations
+        evennia migrate
  
 This will add your new database table to the database. If you have put your game under version control (and [you should](Version-Control)), don't forget to `git add myapp/*` to add all items to version control.
 
