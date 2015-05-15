@@ -43,7 +43,7 @@ There are 91 entries in the wiki.
 - [First steps coding](First-Steps-Coding) - Tutorial describing the very first steps for setting everything up before you can start to code.
 - [Game planning](Game-Planning) - A list of things to think about before jumping into making your first game.
 - [Getting started](Getting-Started) - Explains how to download, install and start Evennia for the first time.
-- [Guest logins](Guest-Logins) - A page about Guest logins.
+- [Guest logins](Guest-Logins) - Setting up guest accounts
 - [Help system](Help-System) - How to use and add help files to the game.
 - [Home](Home) - Wiki front page.
 - [How to connect evennia to twitter](How-to-connect-Evennia-to-Twitter) - Connecting your game to a twitter account.
@@ -82,7 +82,7 @@ There are 91 entries in the wiki.
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
 - [Tutorial:  aggressive npcs](Tutorial:--Aggressive-NPCs) - A tutorial on making NPC's do things (like attack) when a character enters.
-- [Tutorial:  vehicles](Tutorial:--Vehicles) - A page about Tutorial:  vehicles.
+- [Tutorial:  vehicles](Tutorial:--Vehicles) - Creating vehicles
 - [Tutorial: tweeting game stats](Tutorial: Tweeting Game Stats) - A tutorial on tweeting game stats automatically.
 - [Tutorials](Tutorials) - Overview of all tutorial-type documentation.
 - [Typeclasses](Typeclasses) - The main technical description of a core concept - how Typeclasses are used and work.
