@@ -74,7 +74,7 @@ There are 91 entries in the wiki.
    into making your first game.
 -  `Getting started`_ - Explains how to download, install and start
    Evennia for the first time.
--  `Guest logins`_ - A page about Guest logins.
+-  `Guest logins`_ - Setting up guest accounts
 -  `Help system`_ - How to use and add help files to the game.
 -  `Home`_ - Wiki front page.
 -  `How to connect evennia to twitter`_ - Connecting your game to a
@@ -138,7 +138,7 @@ There are 91 entries in the wiki.
    with code you can learn from.
 -  `Tutorial: aggressive npcs`_ - A tutorial on making NPC’s do things
    (like attack) when a character enters.
--  `Tutorial: vehicles`_ - A page about Tutorial: vehicles.
+-  `Tutorial: vehicles`_ - Creating vehicles
 -  `Tutorial: tweeting game stats`_ - A tutorial on tweeting game stats
    automatically.
 -  `Tutorials`_ - Overview of all tutorial-type documentation.
