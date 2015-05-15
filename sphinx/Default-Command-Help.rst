@@ -4,8 +4,8 @@ Default Command Help
 *This wiki page is auto-generated. Do not modify, your changes will be
 lost.*
 
-| The full set of default Evennia commands currently contains 88
-commands in 9 source files.
+| The full set of default Evennia commands currently contains 89
+commands in 10 source files.
 | Our policy for adding default commands is outlined `here`_. More
 information about how
 | commands work can be found in the documentation for `Commands`_.
@@ -37,8 +37,8 @@ A-Z
 -  `@desc`_ - describe an object
 -  `@destroy`_ - permanently delete objects
 -  `@dig`_ - build new rooms and connect them to the current location
+-  `@editor`_ - Start editor
 -  `@emit`_ - admin command for emitting message to multiple objects
--  `@encoding`_ - set which text encoding to use
 -  `@examine`_ - get detailed information about an object
 -  `@find`_ - search the database for objects
 -  `@help`_ - edit the help database
@@ -52,6 +52,7 @@ A-Z
 -  `@objects`_ - statistics on objects in the database
 -  `@ooc`_ - stop puppeting and go ooc
 -  `@open`_ - open a new exit from the current room
+-  `@option`_ - Set an account option
 -  `@password`_ - change your password
 -  `@perm`_ - set the permissions of a player/object
 -  `@py`_ - execute a snippet of python code
@@ -95,9 +96,9 @@ A-Z
    - view help or a list of topics
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look at location or object
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
-   - look while out-of-character
+-  `look`_ - look while out-of-character
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
+   - look at location or object
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -584,10 +585,12 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         describe an object
 
         Usage:
-          @desc [<obj> =] >description>
+          @desc [<obj> =] <description>
 
-        Setts the "desc" attribute on an
-        object. If an object is not given,
+        Switches:
+          edit - Open up a line editor for more advanced editing.
+
+        Sets the "desc" attribute on an object. If an object is not given,
         describe the current room.
 
 `open source (building.py)`_
@@ -1139,7 +1142,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@typeclass`_"
--  aliases = ['@type', '@parent']
+-  aliases = ['@swap', '@type', '@parent']
 -  `locks`_ = “cmd:perm(typeclass) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -1155,12 +1158,16 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @swap - this is a shorthand for using /force/reset flags.
 
         Switch:
+          show - display the current typeclass of object
           reset - clean out *all* the attributes on the object -
                   basically making this a new clean object.
           force - change to the typeclass also if the object
                   already has a typeclass of the same name.
         Example:
           @type button = examples.red_button.RedButton
+
+        If the typeclass.path is not given, the current object's
+        typeclass is assumed.
 
         View or set an object's typeclass. If setting, the creation hooks
         of the new typeclass will be run on the object. If you have
@@ -1969,6 +1976,36 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 `open source (help.py)`_
 
+``lineeditor.py``
+~~~~~~~~~~~~~~~~~
+
+`View
+Source <https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py>`__
+
+@editor (CmdEditor)
+^^^^^^^^^^^^^^^^^^^
+
+Belongs to the `cmdset`_ (``_).
+
+-  key = `"@editor`_"
+-  aliases = ['@edit'\ ]
+-  `locks`_ = “cmd:perm(editor) or perm(Builders)”
+-  `help\_category`_ = “Building”
+-  ``__doc__`` string (`auto-help`_):
+
+::
+
+        Start editor
+
+        Usage:
+            @editor <obj>/<attr>
+
+        This will start Evennia's powerful line editor to edit an
+        Attribute. The editor has a host of commands on its own. Use :h
+        for a list of commands.
+
+`open source (lineeditor.py)`_
+
 ``player.py``
 ~~~~~~~~~~~~~
 
@@ -2026,41 +2063,6 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 `open source (player.py)`_
 
-@encoding (CmdEncoding)
-^^^^^^^^^^^^^^^^^^^^^^^
-
-Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
-
--  key = `"@encoding`_"
--  aliases = ['@encode'\ ]
--  `locks`_ = “cmd:all()”
--  `help\_category`_ = “General”
--  ``__doc__`` string (`auto-help`_):
-
-::
-
-        set which text encoding to use
-
-        Usage:
-          @encoding/switches [<encoding>]
-
-        Switches:
-          clear - clear your custom encoding
-
-
-        This sets the text encoding for communicating with Evennia. This is mostly
-        an issue only if you want to use non-ASCII characters (i.e. letters/symbols
-        not found in English). If you see that your characters look strange (or you
-        get encoding errors), you should use this command to set the server
-        encoding to be the same used in your client program.
-
-        Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
-
-        If you don't submit an encoding, the current encoding will be displayed
-        instead.
-
-`open source (player.py)`_
-
 @ic (CmdIC)
 ^^^^^^^^^^^
 
@@ -2112,6 +2114,38 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
         Go out-of-character (OOC).
 
         This will leave your current character and put you in a incorporeal OOC state.
+
+`open source (player.py)`_
+
+@option (CmdOption)
+^^^^^^^^^^^^^^^^^^^
+
+Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
+
+-  key = `"@option`_"
+-  aliases = ['@options'\ ]
+-  `locks`_ = “cmd:all()”
+-  `help\_category`_ = “General”
+-  ``__doc__`` string (`auto-help`_):
+
+::
+
+        Set an account option
+
+        @option
+        @option encoding = [encoding]
+        @option screenreader = on|off
+
+        The text encoding is mostly an issue only if you want to use
+        non-ASCII characters (i.e. letters/symbols not found in English).
+        If you see that your characters look strange (or you get encoding
+        errors), you should use this command to set the server encoding to
+        be the same used in your client program. If given the empty string
+        (default), the custom encoding will be removed and only Evennia's
+        defaults will be used.
+
+        The screenreader setting strips the text output for users using
+        screen readers. It strips based on settings.SCREENREADER_REGEX_STRIP.
 
 `open source (player.py)`_
 
@@ -2393,10 +2427,17 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
         Usage:
           @reset
 
-        A cold reboot. This works like a mixture of @reload and @shutdown,
-        - all shutdown hooks will be called and non-persistent scripts will
-        be purged. But the Portal will not be affected and the server will
-        automatically restart again.
+        Notes:
+          For normal updating you are recommended to use @reload rather
+          than this command. Use @shutdown for a complete stop of
+          everything.
+
+        This emulates a cold reboot of the Server component of Evennia.
+        The difference to @shutdown is that the Server will auto-reboot
+        and that it does not affect the Portal, so no users will be
+        disconnected. Contrary to @reload however, all shutdown hooks will
+        be called and any non-database saved scripts, ndb-attributes,
+        cmdsets etc will be wiped.
 
 `open source (system.py)`_
 
@@ -2717,8 +2758,8 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@desc: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc
 .. _@destroy: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy
 .. _@dig: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig
+.. _@editor: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-editor-cmdeditor
 .. _@emit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit
-.. _@encoding: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-encoding-cmdencoding
 .. _@examine: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine
 .. _@find: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind
 .. _@help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp
@@ -2732,6 +2773,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@objects: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-objects-cmdobjects
 .. _@ooc: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ooc-cmdooc
 .. _@open: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-open-cmdopen
+.. _@option: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-option-cmdoption
 .. _@password: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-password-cmdpassword
 .. _@perm: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-perm-cmdperm
 .. _@py: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-py-cmdpy
@@ -2772,7 +2814,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose
@@ -2839,12 +2881,14 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _open source (general.py): https://github.com/evennia/evennia/tree/master/src/commands/default/general.py
 .. _"@help: mailto:"@help
 .. _open source (help.py): https://github.com/evennia/evennia/tree/master/src/commands/default/help.py
+.. _"@editor: mailto:"@editor
+.. _open source (lineeditor.py): https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py
 .. _"@charcreate: mailto:"@charcreate
 .. _open source (player.py): https://github.com/evennia/evennia/tree/master/src/commands/default/player.py
 .. _"@color: mailto:"@color
-.. _"@encoding: mailto:"@encoding
 .. _"@ic: mailto:"@ic
 .. _"@ooc: mailto:"@ooc
+.. _"@option: mailto:"@option
 .. _"@password: mailto:"@password
 .. _"@quell: mailto:"@quell
 .. _"@quit: mailto:"@quit

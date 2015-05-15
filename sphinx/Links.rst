@@ -7,72 +7,82 @@ developers.
 Evennia links
 ~~~~~~~~~~~~~
 
--  `Evennia’s main portal page`_ (RSS feeds to updates)
--  `Evennia github page`_ (download code and read documentation)
--  `Evennia forums/mailing list`_ (web interface)
--  `Evennia development blog`_ (musings from the lead developer)
+-  `Evennia’s main portal page`_ - Main page that also groups RSS feeds
+   to all updates.
+-  `Evennia github page`_ - Download code and read documentation.
+-  `Evennia forums/mailing list`_ - Web interface to our google group.
+-  `Evennia development blog`_ - Musings from the lead developer.
+-  `Evennia’s manual on ReadTheDocs`_ - Read and download offline in
+   html, PDF or epub formats.
 
-Third-party Evennia links
-~~~~~~~~~~~~~~~~~~~~~~~~~
+Evennia projects
+~~~~~~~~~~~~~~~~
 
--  `Evennia’s manual on ReadTheDocs`_ (also convert to PDF)
--  `Evennia’s docs in Chinese`_ (work in progress. Announcement [here]
-   (https://groups.google.com/forum/\ #!topic/evennia/3AXS8ZTzJaA))
--  `EvenniaWinPE`_ (independent ‘portable’ version of Evennia, with all
-   dependencies pre-installed in a zip file (Windows only))
--  `Hosting Evennia on Webfaction`_
+*Let us know if you don’t find your project here!*
+
+-  `Muddery`_ - A mud framework under development, based on Evennia. It
+   has some specific design goals for building and extending the game
+   based on input files.
+   ``_
+   ` <-%20[Latitude](https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
+-  `ZetaCron Omega`_ - MUD under development, using Evennia.
+-  `The Last Republic`_ - RPMud under development, using Evennia.
+-  `Arise and Wreak`_ - MUD under development, using Evennia.
+-  `Ellorias`_ - MUD under development, using Evennia.
+-  `Deep Shadows`_ - Shadowrun MUSH under development, using Evennia.
+-  `Evennia-related repos on github`_
+
+Third-party Evennia utilities and resources
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  `Evennia’s docs in Chinese`_ - A translated mirror. Announcement
+   [here]
+   (https://groups.google.com/forum/\ #!topic/evennia/3AXS8ZTzJaA).
+-  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
+   Evennia. It is created semi-regularly from the latest sources and
+   ships with all dependencies pre-installed in a zip file (Windows
+   only).
 -  `Evennia on Ohloh`_
 -  `Evennia on OpenHatch`_
 -  `Evennia on PyPi`_
 -  `notimetoplay post`_ about Evennia
--  `Evennia subredit`_ (not much there yet though)
-
-Some Evennia-powered projects
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Contact us if you want to be added to this list!
-
-| ``_
-| ` <-%20[Latitude](https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
-
--  `ZetaCron Omega`_ (MUD under development, using Evennia)
--  `The Last Republic`_ (RPMud under development, using Evennia)
--  `Arise and Wreak`_ (MUD under development, using Evennia)
--  `Ellorias`_ (MUD under development, using Evennia)
--  `Deep Shadows`_ (Shadowrun MUSH under development, using Evennia)
+-  `Evennia subreddit`_ (not much there yet though)
+-  `Hosting Evennia on Webfaction`_ - Outdated instructions for setting
+   up an older version of Evennia on Webfaction.
 
 General mud/game development ideas and discussions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  `MudLab`_ mud design discussion forum
--  `MudConnector`_ mud listing and forums
--  `MudBytes`_ mud listing and forums
--  `Top Mud Sites`_ mud listing and forums
--  `MudStandards wiki`_ is an attempt at gathering protocol standards
-   for MUD servers. (no longer active!)
--  `Planet Mud-Dev`_ is a blog aggregator following blogs of current MUD
-   development (including Evennia) around the ’net.
+-  `Imaginary Realities`_ - An e-magazine on game and MUD design that
+   has several articles about Evennia. An archive of older issues
+   (1998-2001 but still relevant!) can be found `here`_.
+-  `Optional Realities`_ - Mud development discussion forums
+-  `MudLab`_ - Mud design discussion forum
+-  `MudConnector`_ - Mud listing and forums
+-  `MudBytes`_ - Mud listing and forums
+-  `Top Mud Sites`_ - Mud listing and forums
+-  `MudStandards wiki`_ - An attempt at gathering protocol standards for
+   MUD servers (no longer active).
+-  `Planet Mud-Dev`_ - A blog aggregator following blogs of current MUD
+   development (including Evennia) around the ’net. Worth to put among
+   your RSS subscriptions.
 -  Mud Dev mailing list archive (`mirror1`_),(\ `mirror2`_) -
    Influential mailing list active 1996-2004. Advanced game design
    discussions.
--  `Imaginary Realities`_ is a recently restarted e-magazine on game and
-   MUD design. It was very influential back during its first run
-   1998-2001 (an archive of older issues (still relevant!) can be found
-   `here`_).
--  `Mud-dev wiki`_ is a slowly growing resource on MUD creation
--  `Mud Client/Server Interaction`_ is a page on classic MUD telnet
+-  `Mud-dev wiki`_ - A (very) slowly growing resource on MUD creation.
+-  `Mud Client/Server Interaction`_ - A page on classic MUD telnet
    protocols.
--  `Mud Tech’s fun/cool but …`_ Greg Taylor gives good advice on mud
+-  `Mud Tech’s fun/cool but …`_ - Greg Taylor gives good advice on mud
    design.
--  `Lost Library of MOO`_ - archive of scientific articles on mudding
+-  `Lost Library of MOO`_ - Archive of scientific articles on mudding
    (in particular moo).
--  `Nick Gammon’s hints thread`_ holds a very useful list of things to
-   think about when starting your new MUD.
--  `Lost Garden`_ is a game development blog with long and interesting
+-  `Nick Gammon’s hints thread`_ - Contains a very useful list of things
+   to think about when starting your new MUD.
+-  `Lost Garden`_ - A game development blog with long and interesting
    articles (not MUD-specific)
--  `What Games Are`_ is a blog about general game design (not
+-  `What Games Are`_ - A blog about general game design (not
    MUD-specific)
--  `The Alexandrian`_ is a blog about tabletop roleplaying and board
+-  `The Alexandrian`_ - A blog about tabletop roleplaying and board
    games, but with lots of general discussion about rule systems and
    game balance that could be applicable also for MUDs.
 
@@ -134,20 +144,25 @@ Credits
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
-.. _Evennia’s docs in Chinese: http://www.evenniacn.com/
-.. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
-.. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
-.. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
-.. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
-.. _Evennia on PyPi: http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha
-.. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
-.. _Evennia subredit: http://www.reddit.com/r/Evennia/
-.. _: -%20[Avaloria](http://code.google.com/p/avaloria/)%20(MUD%20under%20development,%20using%20Evennia)
+.. _Muddery: https://github.com/muddery/muddery
+.. _: -%20[Avaloria](http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
 .. _ZetaCron Omega: http://zetacron-omega.webs.com/
 .. _The Last Republic: http://lastrepublicmud.blogspot.se/
 .. _Arise and Wreak: https://anwmud.wordpress.com/
 .. _Ellorias: https://sites.google.com/site/elloriasgame/
 .. _Deep Shadows: https://www.deepshadowsmush.com/
+.. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
+.. _Evennia’s docs in Chinese: http://www.evenniacn.com/
+.. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
+.. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
+.. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
+.. _Evennia on PyPi: http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha
+.. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
+.. _Evennia subreddit: http://www.reddit.com/r/Evennia/
+.. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
+.. _Imaginary Realities: http://journal.imaginary-realities.com/
+.. _here: http://disinterest.org/resource/imaginary-realities/
+.. _Optional Realities: http://optionalrealities.com/
 .. _MudLab: http://mudlab.org/
 .. _MudConnector: http://www.mudconnect.com/
 .. _MudBytes: http://www.mudbytes.net/
@@ -156,8 +171,6 @@ Credits
 .. _Planet Mud-Dev: http://planet-muddev.disinterest.org/
 .. _mirror1: http://nilgiri.net/MUD-Dev-archive/
 .. _mirror2: http://www.disinterest.org/resource/MUD-Dev/
-.. _Imaginary Realities: http://journal.imaginary-realities.com/
-.. _here: http://disinterest.org/resource/imaginary-realities/
 .. _Mud-dev wiki: http://mud-dev.wikidot.com/
 .. _Mud Client/Server Interaction: http://cryosphere.net/mud-protocol.html
 .. _Mud Tech’s fun/cool but …: http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/

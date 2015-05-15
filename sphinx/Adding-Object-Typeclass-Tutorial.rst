@@ -11,43 +11,40 @@ Evennia comes with a few very basic classes of in-game entities:
        Room
        Exit
 
-| The more specific object-types are just children of the basic
-| ``DefaultObject`` class (technically these are all
-| `Typeclassed`_ entities, ignore that for now).
+The more specific object-types are just children of the basic
+``DefaultObject`` class (technically these are all `Typeclassed`_
+entities, ignore that for now).
 
-| For your own game you will most likely want to expand on these very
-| simple beginnings. It’s normal to want your Characters to have various
-| attributes. Maybe Rooms should hold extra information or even *all*
-| Objects in your game should have properties not included in basic
-| Evennia.
+For your own game you will most likely want to expand on these very
+simple beginnings. It’s normal to want your Characters to have various
+attributes. Maybe Rooms should hold extra information or even *all*
+Objects in your game should have properties not included in basic
+Evennia.
 
-| The default classes are defined under ``evennia/objects/objects.py``
-but
-| you can also get to them directly as ``evennia.DefaultObject``,
-| ``evennia.DefaultRoom`` etc.
+The default classes are defined under ``evennia/objects/objects.py`` but
+you can also get to them directly as ``evennia.DefaultObject``,
+``evennia.DefaultRoom`` etc.
 
-| You will create your own object classes in your own game directory
-| ``mygame/typeclasses/``. This folder contains modules with templates.
-You can
-| expand on the ``Object``, ``Room``.
+You will create your own object classes in your own game directory
+``mygame/typeclasses/``. This folder contains modules with templates.
+You can expand on the ``Object``, ``Room``.
 
 Change Default Rooms, Exits, Character Typeclass
 ------------------------------------------------
 
 This is the simplest case.
 
-| Evennia uses the ``Room``, ``Exit`` and ``Character`` classes found in
-the
-| same-named modules under ``mygame/typeclasses/``. By default these are
-| empty and just implements the default parents from the Evennia
-| library. Just add the changes you want to these classes and run
-| ``@reload`` to add your new functionality.
+Evennia uses the ``Room``, ``Exit`` and ``Character`` classes found in
+the same-named modules under ``mygame/typeclasses/``. By default these
+are empty and just implements the default parents from the Evennia
+library. Just add the changes you want to these classes and run
+``@reload`` to add your new functionality.
 
 Create a new Typeclass
 ----------------------
 
-| Say you want to create a new “Heavy” object-type that characters
-| should not have the ability to pick up.
+Say you want to create a new “Heavy” object-type that characters should
+not have the ability to pick up.
 
 #. Edit ``mygame/typeclasses/objects.py`` (you could also create a new
    module there, named something like ``heavy.py`` if you preferred).
@@ -71,16 +68,14 @@ Create a new Typeclass
               # find out).
               self.db.get_err_msg = "This is too heavy to pick up."
 
-#. | Once you are done, log into the game with a build-capable account
-   |  and do ``@create/drop rock:objects.Heavy`` to drop a new heavy
-   “rock”
-   |  object in your location. Next try to pick it up (``@quell``
-   yourself
-   |  first if you are a superuser).
+#. Once you are done, log into the game with a build-capable account and
+   do ``@create/drop rock:objects.Heavy`` to drop a new heavy “rock”
+   object in your location. Next try to pick it up (``@quell`` yourself
+   first if you are a superuser).
 
-| Note that the `Locks`_ and `Attribute`_ which are set
-| in the typeclass could just as well have been set using commands
-| in-game, so this is a *very* simple example.
+Note that the `Locks`_ and `Attribute`_ which are set in the typeclass
+could just as well have been set using commands in-game, so this is a
+*very* simple example.
 
 .. _Typeclassed: Typeclasses.html
 .. _Locks: locks

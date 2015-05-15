@@ -8,11 +8,17 @@ Tags
 dungeon”, but not those “outside”. Another would be to quickly find
 | everyone joined with a particular guild or everyone currently dead.
 
-| *Tags* are database entities intended just for the task of marking
-| (“tagging”) objects in order to organize them.
+| *Tags* are database entities intended solely for the task of marking
+| (“tagging”) objects in order to organize them. Tags are short labels
+that you attach to
+| objects so as to easily be able to retrieve and group them later. An
+Evennia entity
+| can be tagged with any number of Tags. Tags are shared between
+objects, making
+| them very efficient.
 
-| In Evennia, Tags are also used to implement ``Aliases`` (alternative
-names
+| In Evennia, Tags are technically also used to implement ``Aliases``
+(alternative names
 | for objects) and ``Permissions`` (simple strings for `Locks`_ to
 | check for.
 
@@ -21,17 +27,19 @@ Properties of Tags (and Aliases and Permissions)
 
 | Tags are *unique*. This means that there is only ever one Tag object
 | with a given key and category. When Tags are assigned to game
-| entities, these entities are actually sharing the same Tag. You are
-| generally not supposed to use Tags for storing information about a
-| single object. If you find yourself using a different Tag for every
-| object then you should consider using an `Attribute`_
-| instead. Tags a a lot more limited than Attributes but this also makes
-| them very quick to lookup in the database - this is the whole point.
+| entities, these entities are actually sharing the same Tag. This means
+that
+| Tags are not suitable for storing information about a single object -
+use an
+|  `Attribute`_ for this instead. Tags are a lot more limited than
+Attributes but
+| this also makes them very quick to lookup in the database - this is
+the whole point.
 
 Tags have the following properties, stored in the database:
 
 -  **key** - the name of the Tag. This is the main property to search
-   when looking up a Tag.
+   for when looking up a Tag.
 -  **category** - this category allows for retrieving only specific
    subsets of tags used for different purposes. An example is how
    Evennia handles object aliases - these are simply Tags, with the
@@ -40,7 +48,8 @@ Tags have the following properties, stored in the database:
    tag. Remember that Tags are shared between entities, so this field
    cannot hold any object-specific information. Usually it would be used
    to hold info about the group of entities the Tag is tagging -
-   possibly used for contextual help. It is not used by default.
+   possibly used for contextual help like a tool tip. It is not used by
+   default.
 
 There are also two special properties. These should usually not need to
 be changed or set, it is used internally by Evennia to implement various
@@ -49,8 +58,8 @@ other uses it makes of the ``Tag`` object:
 -  **model** - this holds a *natural-key* description of the model
    object that this tag deals with, on the form
    *application.modelclass*, for example ``objects.objectdb``. It used
-   by the TagHandler of each entity type for organizing the data behind
-   the scenes.
+   by the TagHandler of each entity type for correctly storing the data
+   behind the scenes.
 -  **tagtype** - this is a “top-level category” of sorts for the inbuilt
    children of Tags, namely *Aliases* and *Permissions*. The Taghandlers
    using this special field are especially intended to free up the
@@ -59,9 +68,11 @@ other uses it makes of the ``Tag`` object:
 Using Tags
 ----------
 
-| You can tag `Objects`_, `Players`_, `Scripts`_
-| and `Channels`_. General tags are added by the *Taghandler*.
-| This is simply a property ``tags`` on the relevant entity:
+| You can tag any *typeclassed* object, namely `Objects`_, `Players`_,
+| `Scripts`_ and `Channels`_. General tags are added by the
+*Taghandler*.
+| The tag handler is accessed as a property ``tags`` on the relevant
+entity:
 
 .. code:: python
 
@@ -96,16 +107,17 @@ or
 
      @tag/search furniture
 
-| This searches for `Objects`_. There are also search methods
+| This searches for `Objects`_, the most common case. There are also
+search methods
 | for searching for the other entities, like ``search_tag_channel`` or
 | ``search_tag_player``.
 
 Using Aliases and Permissions
 -----------------------------
 
-| Aliases are implemented using Tag handlers that simply save Tags with
-a
-| different ``tagtype``. These, handlers are named logically ``aliases``
+| Aliases and Permissions are implemented using normal TagHandlers that
+simply save Tags with a
+| different ``tagtype``. These handlers are named ``aliases``
 | and ``permissions`` on all Objects. They are used in the same way as
 Tags above:
 
@@ -128,12 +140,18 @@ Using Tag categories
 | Generally, tags are enough on their own for grouping objects. Having
 | no tag category is perfectly fine and the normal operation. Simply
 | adding a new Tag for grouping objects is often better than making a
-| new category. So think hard on if you really need to categorize your
+| new category. So think hard before deciding you really need to
+categorize your
 | Tags.
 
 | That said, tag categories can be useful if you build some game system
-| that uses tags and you want to make sure to *only* find those tags
-| when searching. An example of this is found in the `Zones tutorial`_.
+| that uses tags. You can then use tag categories to make sure to
+separate tags created
+| with this system from any other tags created elsewhere. You can then
+supply custom
+| search methods that *only* find objects tagged with tags of that
+category. An example of this
+| is found in the `Zones tutorial`_.
 
 .. _Locks: Locks.html
 .. _Attribute: Attributes.html

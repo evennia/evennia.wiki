@@ -4,15 +4,15 @@ Command Duration
 *Note: This is an advanced tutorial, don’t try it until you well
 understand how `Commands`_ work.*
 
-| In some types of games a command should not start and finish
-| immediately. Loading a crossbow might take a bit of time to do - time
-| you don’t have when the enemy comes rushing at you. Crafting that
-| armour will not be immediate either. For some types of games the very
-| act of moving or changing pose all comes with a certain time
-| associated with it.
+In some types of games a command should not start and finish
+immediately. Loading a crossbow might take a bit of time to do - time
+you don’t have when the enemy comes rushing at you. Crafting that armour
+will not be immediate either. For some types of games the very act of
+moving or changing pose all comes with a certain time associated with
+it.
 
-| Below is a simple command example for adding a duration for a command
-| to finish.
+Below is a simple command example for adding a duration for a command to
+finish.
 
 .. code:: python
 
@@ -47,47 +47,38 @@ understand how `Commands`_ work.*
                 string = string % (shout.upper(), shout.capitalize(), shout.lower())
                 self.caller.msg(string)
 
-| Import this new echo command into the default command set and reload
-| the server. You will find that it will take 10 seconds before you see
-| your shout coming back. You will also find that this is a
-| *non-blocking* effect; you can issue other commands in the interim and
-| the game will go on as usual. The echo will come back to you in its
-| own time.
+Import this new echo command into the default command set and reload the
+server. You will find that it will take 10 seconds before you see your
+shout coming back. You will also find that this is a *non-blocking*
+effect; you can issue other commands in the interim and the game will go
+on as usual. The echo will come back to you in its own time.
 
 About utils.delay()
 -------------------
 
-| ``utils.delay(delay, callback=None, retval=None)`` is a useful
-function.
-| It will wait ``delay`` seconds, then call a function you give it,
-| ``callback()`` or ``callback(retval)``
+``utils.delay(delay, callback=None, retval=None)`` is a useful function.
+It will wait ``delay`` seconds, then call a function you give it,
+``callback()`` or ``callback(retval)``
 
 *(setting ``retval`` and not ``callback`` is only of limited use; you
-need
-then to put the delay inside a Twisted
-`inlineCallbacks`_
-``yield`` call. See Twisted manuals if you want to go down that rabbit
-hole).*
+need then to put the delay inside a Twisted `inlineCallbacks`_ ``yield``
+call. See Twisted manuals if you want to go down that rabbit hole).*
 
-| Looking at it you might think that ``utils.delay(10)`` in the code
-above
-| is just an alternative to some more familiar thing like
-| ``time.sleep(10)``. This is *not* the case. If you do
-``time.sleep(10)``
-| you will in fact freeze the *entire server* for ten seconds! The
-| ``utils.delay()``\ is a thin wrapper around a Twisted
-| `Deferred`_
-| that will delay execution until 10 seconds have passed, but will do so
-| asynchronously, without bothering anyone else (not even you - you can
-| continue to do stuff normally while it waits to continue).
+Looking at it you might think that ``utils.delay(10)`` in the code above
+is just an alternative to some more familiar thing like
+``time.sleep(10)``. This is *not* the case. If you do ``time.sleep(10)``
+you will in fact freeze the *entire server* for ten seconds! The
+``utils.delay()``\ is a thin wrapper around a Twisted `Deferred`_ that
+will delay execution until 10 seconds have passed, but will do so
+asynchronously, without bothering anyone else (not even you - you can
+continue to do stuff normally while it waits to continue).
 
-| The point to remember here is that the ``delay()`` call will not
-“pause”
-| at that point when it is called. The lines after the ``delay()`` call
-| will actually execute right away. What you must do is to tell it which
-| function to call after the time has passed (its “callback”). This may
-| sound strange at first, but it is normal practice in asynchronous
-| systems. You can also link such calls together as seen below:
+The point to remember here is that the ``delay()`` call will not “pause”
+at that point when it is called. The lines after the ``delay()`` call
+will actually execute right away. What you must do is to tell it which
+function to call after the time has passed (its “callback”). This may
+sound strange at first, but it is normal practice in asynchronous
+systems. You can also link such calls together as seen below:
 
 .. code:: python
 
@@ -141,19 +132,18 @@ separated by a few seconds delay.
 Blocking commands
 -----------------
 
-| A great thing about the delay introduced by ``utils.delay()`` is that
-it
-| does not block. It just goes on in the background and you are free to
-| play normally in the interim. In some cases this is not what you want
-| however. Some commands should simply “block” other commands while they
-| are running - if you are in the process of crafting a helmet you
-| shouldn’t be able to also start crafting a shield at the same time, or
-| if you just completed a wide swing with your weapon you should not be
-| able to do it again immediately.
+A great thing about the delay introduced by ``utils.delay()`` is that it
+does not block. It just goes on in the background and you are free to
+play normally in the interim. In some cases this is not what you want
+however. Some commands should simply “block” other commands while they
+are running - if you are in the process of crafting a helmet you
+shouldn’t be able to also start crafting a shield at the same time, or
+if you just completed a wide swing with your weapon you should not be
+able to do it again immediately.
 
-| The simplest way of implementing blocking is to use a technique
-| similar to that covered on the `Command Cooldown`_
-| page, most of those techniques work here too.
+The simplest way of implementing blocking is to use a technique similar
+to that covered on the `Command Cooldown`_ page, most of those
+techniques work here too.
 
 Here is an example using an attribute on the calling character:
 
@@ -196,23 +186,23 @@ Here is an example using an attribute on the calling character:
                 del self.caller.ndb.off_balance
                 self.caller.msg("You regain your balance.")
 
-| If you want a given command to block all other commands you need to
-| tweak your command classes to look for flags set by such a command.
-| Easiest is to just make your own commmand class, add the checks in the
-| right hooks and just have all your other commands inherit from this in
-| the future.
+If you want a given command to block all other commands you need to
+tweak your command classes to look for flags set by such a command.
+Easiest is to just make your own commmand class, add the checks in the
+right hooks and just have all your other commands inherit from this in
+the future.
 
 Abortable commands
 ------------------
 
-| One can imagine that you will want to abort a long-running command
-| before it has a time to finish. If you are in the middle of crafting
-| your armour you will probably want to stop doing that when a monster
-| enters your smithy.
+One can imagine that you will want to abort a long-running command
+before it has a time to finish. If you are in the middle of crafting
+your armour you will probably want to stop doing that when a monster
+enters your smithy.
 
-| You can implement this in the same way as you do the “blocking”
-| command above, just in reverse. Below is an example of a crafting
-| command that can be aborted by starting a fight:
+You can implement this in the same way as you do the “blocking” command
+above, just in reverse. Below is an example of a crafting command that
+can be aborted by starting a fight:
 
 .. code:: python
 
@@ -302,29 +292,25 @@ Abortable commands
         
                 # [...]
 
-| The above code creates a delayed crafting command that will gradually
-| create the armour. If the ``attack`` command is issued, a flag will be
-| set on the caller and whenever it’s time for the crafting command to
-| update next it will instead quietly abort.
+The above code creates a delayed crafting command that will gradually
+create the armour. If the ``attack`` command is issued, a flag will be
+set on the caller and whenever it’s time for the crafting command to
+update next it will instead quietly abort.
 
 Assorted Notes
 --------------
 
-| <<<<<<< HEAD
-| In these examples we only used ``utils.delay()``, which is a very
-simple wrapper around Twisted’s ``reactor.callLater()``. If you know
-your Twisted one might imagine using more advanced features such as
+In these examples we only used ``utils.delay()``, which is a very simple
+wrapper around Twisted’s ``reactor.callLater()``. If you know your
+Twisted one might imagine using more advanced features such as
 callback/errback chains to more efficiently handle various command
 states and conditions.
-| =======
-| In these examples we only used ``utils.delay()``, which is a very
-simple
-| wrapper around Twisted’s ``reactor.callLater()``. If you know your
-| Twisted one might imagine using more advanced features such as
-| callback/errback chains to more efficiently handle various command
-| states and conditions.
 
-                            master
+In these examples we only used ``utils.delay()``, which is a very simple
+wrapper around Twisted’s ``reactor.callLater()``. If you know your
+Twisted one might imagine using more advanced features such as
+callback/errback chains to more efficiently handle various command
+states and conditions.
 
 .. _Commands: Commands.html
 .. _inlineCallbacks: http://twistedmatrix.com/documents/13.2.0/api/twisted.internet.defer.html#inlineCallbacks

@@ -273,11 +273,16 @@ whatever you want, for now we will call it “mygame”.
 
     evennnia --init mygame
 
-| A new folder ``mygame`` will appear and you will get a informative
-text echoed to you. The ``mygame`` folder (or whatever you chose ot name
-it) is where you will create everything unique to your game.
-| The server settings file is created for you as
-``mygame/server/conf/settings.py``.If you want to customize Evennia’s
+A new folder ``mygame`` will appear and you will get a informative text
+echoed to you. The ``mygame`` folder (or whatever you chose to name it)
+is where you will create everything unique to your game.
+
+    Note that ``mygame`` is not under any form of `version control`_ at
+    this point. If you want this (highly recommended once you start
+    development in earnest), you can check out `our guide`_.
+
+The server settings file is created for you as
+``mygame/server/conf/settings.py``. If you want to customize Evennia’s
 database settings you can do this now. If you are not sure you don’t
 need to change anything, Evennia will start with sane defaults.
 
@@ -286,11 +291,9 @@ need to change anything, Evennia will start with sane defaults.
     cd mygame
     evennia migrate
 
-| You will see the game database being created. If you are converting
-from an existing Evennia database you might get questions about removing
+You will see the game database being created. If you are converting from
+an existing Evennia database you might get questions about removing
 certain models - answer “yes” to those questions.
-| Next, enter the following command in a terminal or shell to create the
-database file (in the case of SQLite3)
 
 Step 3: Starting and Stopping the Server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -405,5 +408,7 @@ there was some problem and normal cPython is still being used.
 .. _PyPy: http://pypy.org
 .. _this: http://docs.python-guide.org/en/latest/starting/install/osx/
 .. _virtual environment: https://virtualenv.pypa.io/en/latest/
+.. _version control: http://en.wikipedia.org/wiki/Revision_control
+.. _our guide: https://github.com/evennia/evennia/wiki/Version%20Control#putting-your-game-folder-under-version-control
 .. _Running Evennia: Start-Stop-Reload.html
 .. _building something: Building-Quickstart.html

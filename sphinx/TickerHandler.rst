@@ -54,7 +54,14 @@ seconds.
 | pool of tickers and a given object can subscribe to be ticked at any
 | number of different intervals.
 
-You can also direct the TickerHandler to call another hook:
+The full definition of the ``tickerhandler.add`` method is
+
+.. code:: python
+
+        TICKER_HANDLER.add(obj, interval, idstring="", hook_key="at_tick", *args, **kwargs)
+
+| You can customize your tickers further, for example to call an object
+| method with another name:
 
 .. code:: python
 
@@ -68,9 +75,6 @@ You can also direct the TickerHandler to call another hook:
         tickerhandler.add(obj, 10, idstring="ticker1")
         tickerhandler.add(obj, 10, idstring="ticker2")
 
-| To remove these you must make sure to supply the correct combination
-| of ``interval`` and ``idstring``.
-
 | Tickers are identified and stored as a combination of the ``obj``,
 their
 | interval and their ``idstring`` (the latter being an empty string
@@ -80,14 +84,32 @@ this
 | want them to call different hooks, you must use ``idstring`` to
 | separate them, otherwise the second ticker you add will overwrite the
 first one.
+| So to delete remove an object from a specific ticker later you must
+specify it completely:
+
+.. code:: python
+
+        tickerhandler.remove(obj, 10, idstring="ticker1")
+        tickerhandler.remove(obj, 10, idstring="ticker2")
 
 | The hook method, which you have to manually pre-define on your
-| `Typeclass`_, has the form ``hook_key(*args, **kwargs)``
-| where arguments and keywords are passed through from the
-| ``tickerhhandler.add()`` call. Note that these arguments are stored in
-| text form in order for the system to survive a reboot, so you may
-| *not* use database objects as arguments or keywords; this will lead to
-| unexpected results.
+| `Typeclass`_, is by default expected to have the name ``at_tick`` and
+| the form
+
+.. code:: python
+
+        at_tick(*args, **kwargs)`
+
+where arguments are optional and can be skipped. The arguments and
+keywords are any extra arguments or keywards given to the
+``tickerhandler.add()`` call.
+
+    | Note that these arguments are stored in
+    | *text* form in order for the system to survive a reboot, so you
+    may
+    | *not* use database objects as arguments or keywords; this will
+    lead to
+    | unexpected results!
 
 | When testing, you can stop all tickers in the entire game with
 | ``tickerhandler.clear()``. You can also view the currently subscribed

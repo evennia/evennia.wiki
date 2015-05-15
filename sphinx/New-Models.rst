@@ -22,7 +22,7 @@ Adding a new database model
 | highly optimized systems for retrieving text stored in tables. A table
 | may look like this
 
-.. code:: python
+::
 
          id | db_key    | db_typeclass_path          | db_permissions  ...
         ------------------------------------------------------------------

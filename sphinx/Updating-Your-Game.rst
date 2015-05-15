@@ -96,6 +96,12 @@ database is named “Evennia”:
     mysql> DROP DATABASE Evennia;
     mysql> exit
 
+    NOTE: Under Windows OS, in order to access SQLite dbshell you need
+    to `download the SQLite command-line shell program`_. It’s a single
+    executable file (sqlite3.exe) that you should place in the root of
+    either your MUD folder or Evennia’s (it’s the same, in both cases
+    Django will find it).
+
 More about schema migrations
 ----------------------------
 
@@ -128,3 +134,4 @@ More about schema migrations
 .. _here: https://github.com/evennia/evennia/blob/master/CHANGELOG.md
 .. _mailing list: https://groups.google.com/forum/#!forum/evennia
 .. _step 2: Getting%20Started#step-2-setting-up-your-game
+.. _download the SQLite command-line shell program: https://www.sqlite.org/download.html

@@ -4,10 +4,9 @@ Adding Command Tutorial
 This is a quick first-time tutorial expanding on the `Commands`_
 documentation.
 
-| Let’s assume you have just downloaded Evennia, installed it and
-| created your game folder (let’s call it just ``mygame`` here). Now you
-want
-| to try to add a new command. This is the fastest way to do it.
+Let’s assume you have just downloaded Evennia, installed it and created
+your game folder (let’s call it just ``mygame`` here). Now you want to
+try to add a new command. This is the fastest way to do it.
 
 Step 1: Creating a custom command
 ---------------------------------
@@ -83,18 +82,17 @@ Character command set we already prepared.
                    # overwrite the default commands.       
                    self.add(CmdEcho())
 
-#. | Run the ``@reload`` command. You should now be able to use your new
-   |  ``echo`` command from inside the game. Use ``help echo`` to see
-   the
-   |  documentation for the command.
+#. Run the ``@reload`` command. You should now be able to use your new
+   ``echo`` command from inside the game. Use ``help echo`` to see the
+   documentation for the command.
 
 If you have trouble, make sure to check the log for error messages
 (probably due to syntax errors in your command definition).
 
-| If you want to overload existing default commands (such as ``look`` or
-| ``get``), just add your new command with the same key as the old one -
-| it will overload the default one. Just remember that you must use
-| ``@reload`` to see any changes.
+If you want to overload existing default commands (such as ``look`` or
+``get``), just add your new command with the same key as the old one -
+it will overload the default one. Just remember that you must use
+``@reload`` to see any changes.
 
 See `Commands`_ for many more details and possibilities when defining
 Commands and using Cmdsets in various ways.
@@ -102,11 +100,11 @@ Commands and using Cmdsets in various ways.
 Adding the command to specific object types
 -------------------------------------------
 
-| You do not *have* to expand the ``CharacterCmdSet``, it’s just the
-| easiest example. The cmdset system is very generic. You can create
-| your own cmdsets (let’s say in a module ``mycmdsets.py``) and add them
-| to objects as you please (how to control how they merge is described
-| in detail in the `Command Set documentation`_).
+You do not *have* to expand the ``CharacterCmdSet``, it’s just the
+easiest example. The cmdset system is very generic. You can create your
+own cmdsets (let’s say in a module ``mycmdsets.py``) and add them to
+objects as you please (how to control how they merge is described in
+detail in the `Command Set documentation`_).
 
 .. code:: python
 
@@ -152,34 +150,30 @@ To make sure all new created objects get your new merged set, put the
 
 All new objects of this typeclass will now start with this cmdset.
 
-| *Note:* An important caveat with this is that ``at_object_creation``
-is
-| only called *once*, when the object is first created. This means that
-| if you already have existing objects in your databases using that
-| typeclass, they will not have been initiated the same way. There are
-| many ways to update them; since it’s a one-time update you can usually
-| just simply loop through them. As superuser, try the following:
+*Note:* An important caveat with this is that ``at_object_creation`` is
+only called *once*, when the object is first created. This means that if
+you already have existing objects in your databases using that
+typeclass, they will not have been initiated the same way. There are
+many ways to update them; since it’s a one-time update you can usually
+just simply loop through them. As superuser, try the following:
 
 ::
 
      @py from typeclasses.objects import MyObject; [o.cmdset.add("cmdset.MyCmdSet") for o in MyObject.objects.all()]
 
-| This goes through all objects in your database having the right
-| typeclass, adding the new cmdset to each. The good news is that you
-| only have to do this if you want to post-add *cmdsets*. If you just
-want
-| to add a new *command*, you can simply add that command to the
-cmdset’s
-| ``at_cmdset_creation`` and ``@reload``.
+This goes through all objects in your database having the right
+typeclass, adding the new cmdset to each. The good news is that you only
+have to do this if you want to post-add *cmdsets*. If you just want to
+add a new *command*, you can simply add that command to the cmdset’s
+``at_cmdset_creation`` and ``@reload``.
 
 Change where Evennia looks for command sets
 -------------------------------------------
 
-| Evennia uses settings variables to know where to look for its default
-| command sets. These are normally not changed unless you want to
-re-organize your game folder
-| in some way. For example, the default character cmdset defaults to
-being defined as
+Evennia uses settings variables to know where to look for its default
+command sets. These are normally not changed unless you want to
+re-organize your game folder in some way. For example, the default
+character cmdset defaults to being defined as
 
 ::
 

@@ -1,8 +1,8 @@
 Administrative Docs
 ===================
 
-| The following pages are aimed at game administrators – the higher-ups
-| that possess shell access and are responsible for managing the game.
+The following pages are aimed at game administrators – the higher-ups
+that possess shell access and are responsible for managing the game.
 
 Installation and Early Life
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -17,6 +17,9 @@ Customizing the server
 ~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Changing the Settings`_
+
+   -  `Available Master Settings`_
+
 -  `Change Evennia’s language`_ (internationalization)
 -  `Apache webserver configuration`_ (optional)
 -  `Changing text encodings used by the server`_
@@ -45,6 +48,7 @@ Working with Evennia
 .. _Keeping your game up to date: Updating-Your-Game.html
 .. _Making your game available online: Online-Setup.html
 .. _Changing the Settings: Server-Conf#Settings-file
+.. _Available Master Settings: https://github.com/evennia/evennia/blob/master/evennia/settings_default.py
 .. _Change Evennia’s language: Internationalization.html
 .. _Apache webserver configuration: Apache-Config.html
 .. _Changing text encodings used by the server: Text-Encodings.html

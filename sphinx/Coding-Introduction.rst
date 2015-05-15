@@ -1,74 +1,68 @@
 Coding Introduction
 ===================
 
-| Evennia allows for a lot of freedom when designing your game - but to
-| code efficiently you still need to adopt some best practices as well
-| as find a good place to start to learn.
+Evennia allows for a lot of freedom when designing your game - but to
+code efficiently you still need to adopt some best practices as well as
+find a good place to start to learn.
 
 Here are some pointers to get you going.
 
 Code in your game folder, not in the evennia/ repository
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| As part of the Evennia setup you will create a game folder to host
-| your game code. This is your home. You should *never* need to modify
-| anything in the ``evennia`` library (anything you download from us,
-| really). You import useful functionality from here and if you see code
-| you like, copy&paste it out into your game folder and edit it there.
+As part of the Evennia setup you will create a game folder to host your
+game code. This is your home. You should *never* need to modify anything
+in the ``evennia`` library (anything you download from us, really). You
+import useful functionality from here and if you see code you like,
+copy&paste it out into your game folder and edit it there.
 
-| If you find that Evennia doesn’t support some functionality you need,
-| make a `Feature Request`_ about it. Same goes for
-| `bugs`_. If you add features or fix bugs yourself, please consider
-| `Contributing`_ your changes upstream!
+If you find that Evennia doesn’t support some functionality you need,
+make a `Feature Request`_ about it. Same goes for `bugs`_. If you add
+features or fix bugs yourself, please consider `Contributing`_ your
+changes upstream!
 
 Use a python syntax checker
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| Evennia works by importing your own modules and running them as part
-| of the server. Whereas Evennia should just gracefully tell you what
-| errors it finds, it can nevertheless be a good idea for you to check
-| your code for simple syntax errors *before* you load it into the
-| running server. There are many python syntax checkers out there. A
-| fast and easy one is
-| `pyflakes`_, a more verbose one
-| is `pylint`_. You can also check so that your
-| code looks up to snuff using
-| `pep8`_. Even with a syntax checker
-| you will not be able to catch every possible problem - some bugs or
-| problems will only appear when you actually run the code. But using
-| such a checker can be a good start to weed out the simple problems.
+Evennia works by importing your own modules and running them as part of
+the server. Whereas Evennia should just gracefully tell you what errors
+it finds, it can nevertheless be a good idea for you to check your code
+for simple syntax errors *before* you load it into the running server.
+There are many python syntax checkers out there. A fast and easy one is
+`pyflakes`_, a more verbose one is `pylint`_. You can also check so that
+your code looks up to snuff using `pep8`_. Even with a syntax checker
+you will not be able to catch every possible problem - some bugs or
+problems will only appear when you actually run the code. But using such
+a checker can be a good start to weed out the simple problems.
 
 Explore the ``evennia`` root package with ipython
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| Evennia makes much of its programming tools available already
-| from the top-level evennia library. This is referred to as
-| the `Evennia “flat” API`_. It’s recommded you explore
-| this as described at that page.
+Evennia makes much of its programming tools available already from the
+top-level evennia library. This is referred to as the `Evennia “flat”
+API`_. It’s recommended you explore this as described at that page.
 
-| You can complement your exploration by peeking at the sections of the
-| much more detailed `Developer Central`_. The
-| `Tutorials`_ section also contains a growing collection of
-| system- or implementation-specific help.
+You can complement your exploration by peeking at the sections of the
+much more detailed `Developer Central`_. The `Tutorials`_ section also
+contains a growing collection of system- or implementation-specific
+help.
 
 Plan before you code
 ~~~~~~~~~~~~~~~~~~~~
 
-| Before you start coding away at your dream game, take a look at our
-| `Game Planning`_ page. It might hopefully help you avoid
-| some common pitfalls and time sinks.
+Before you start coding away at your dream game, take a look at our
+`Game Planning`_ page. It might hopefully help you avoid some common
+pitfalls and time sinks.
 
 Docs are here to help you
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| Some people find reading documentation extremely dull and shun it out
-| of principle. That’s your call, but reading docs really *does* help
-| you, promise! Evennia’s documentation is pretty thorough and knowing
-| what is possible can often give you a lot of new cool game ideas. That
-| said, if you can’t find the answer in the docs, don’t be shy to ask
-| questions! The `discussion group`_ and
-| the `irc chat`_ are also
-| there for you.
+Some people find reading documentation extremely dull and shun it out of
+principle. That’s your call, but reading docs really *does* help you,
+promise! Evennia’s documentation is pretty thorough and knowing what is
+possible can often give you a lot of new cool game ideas. That said, if
+you can’t find the answer in the docs, don’t be shy to ask questions!
+The `discussion group`_ and the `irc chat`_ are also there for you.
 
 The most important point
 ~~~~~~~~~~~~~~~~~~~~~~~~

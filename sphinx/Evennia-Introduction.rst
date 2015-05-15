@@ -199,11 +199,31 @@ If you *also* happen to know some web programming (HTML, CSS,
 Javascript) there is also a web presence (a website and an mud web
 client) to play around with …
 
+Where to from here?
+~~~~~~~~~~~~~~~~~~~
+
 From here you can continue browsing the `online documentation`_ to find
 more info about Evennia. Or you can jump into the `Tutorials`_ and get
 your hands dirty with code right away. If you want more reading there is
 also a longer article about Evennia in Volume 5, Issue 1 of the
 `Imaginary Realities`_ e-magazine.
+
+Some more hints:
+
+#. Get engaged in the community. Make an introductory post to our
+   `mailing list/forum`_ and get to know people. It’s also highly
+   recommended you hop onto our `Developer chat`_ on IRC. This allows
+   you to chat directly with other developers new and old as well as
+   with the devs of Evennia itself. This chat is logged (you can find
+   links on http://www.evennia.com) and can also be searched from the
+   same place for discussion topics you are interested in.
+#. Read the `Game Planning`_ wiki page. It gives some ideas for your
+   work flow and the state of mind you should aim for - including
+   cutting down the scope of your game for its first release.
+#. Do the `Tutorial for basic MUSH-like game`_ carefully from beginning
+   to end and try to understand what does what. Even if you are not
+   interested in a MUSH for your own game, you will end up with a small
+   (very small) game that you can build or learn from.
 
 .. _Wikipedia: http://en.wikipedia.org/wiki/MUD
 .. _MUD/MUX/MUSH: http://tinyurl.com/c5sc4bm
@@ -236,3 +256,7 @@ also a longer article about Evennia in Volume 5, Issue 1 of the
 .. _online documentation: Home.html
 .. _Tutorials: Tutorials.html
 .. _Imaginary Realities: http://journal.imaginary-realities.com/volume-05/issue-01
+.. _mailing list/forum: https://groups.google.com/forum/#!forum/evennia
+.. _Developer chat: http://webchat.freenode.net/?channels=evennia&uio=MT1mYWxzZSY5PXRydWUmMTE9MTk1JjEyPXRydWUbb
+.. _Game Planning: https://github.com/evennia/evennia/wiki/Game%20Planning
+.. _Tutorial for basic MUSH-like game: https://github.com/evennia/evennia/wiki/Tutorial%20for%20basic%20MUSH%20like%20game

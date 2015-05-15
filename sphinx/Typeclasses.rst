@@ -14,7 +14,7 @@ Typeclasses
 
 This is how the inheritance looks for the typeclasses in Evennia:
 
-.. code:: python
+::
 
                       TypedObject
           _________________|_____________________________
@@ -25,37 +25,50 @@ This is how the inheritance looks for the typeclasses in Evennia:
          |                 |             |               |
     3: Player          Object           Script           Channel
 
-| Level 1 above is the “database model” level. This describes
+| **Level 1** above is the “database model” level. This describes
 | the database tables and fields (this is technically a
 | `Django model`_).
-| At Level 2 are the default implementations on top of the database.
-This
-| defines all the hook methods that Evennia calls in various situations.
-| Level 3 finally are the empty template classes created in your game
-| directory which you are free to implement as you please, overloading
-| the defaults as befits your game.
+| At **Level 2** we find Evennia’s default implementations of the
+various game
+| entities, on top of the database. This defines all the hook methods
+that
+| Evennia calls in various situations. **Level 3**, finally, holds empty
+template
+| classes created in your game directory. This is the level you are
+meant to modify
+| and tweak as you please, overloading the defaults as befits your game.
 
 | All classes inheriting from the table above share one important
 feature and two
 | important limitations:
 
 #. It can save itself to the database. This means that some properties
-    on the class actually represents database fields and can only hold
-    very specific data types.
-#. Its class name must be *unique* across the entire server. There must
-    never be two same-named classes defined anywhere. So this would give
-    an error:
+    (actually not that many) on the class actually represents database
+    fields and can only hold very specific data types. This is detailed
+   `below`_.
+#. | Its class name must be *unique* across the entire server. There
+   must
+   |  never be two same-named classes defined anywhere. So this would
+   give
+   |  an error (since ``DefaultObject`` is now globally found both in
+   this module
+   |  and in the default library):
 
-   ``python         from evennia import DefaultObject as BaseObject         class DefaultObject(BaseObject):             pass``
-#. Its ``__init__`` method should normally not be overloaded. This has
+   .. code:: python
+
+       from evennia import DefaultObject as BaseObject
+       class DefaultObject(BaseObject):
+            pass
+
+#. | Its ``__init__`` method should normally not be overloaded. This has
    mostly
-    to do with the fact that the ``__init__`` method is not called in a
-   predictable way.
-    One normally uses the ``at_*_creation`` hook for setting things the
-   very first
-    time the typeclass is saved to the database or the ``at_init`` hook
-   which
-    is called every time the object is cached to memory.
+   |  to do with the fact that the ``__init__`` method is not called in
+   a predictable way.
+   |  One normally uses the ``at_*_creation`` hook for setting things
+   the very first
+   |  time the typeclass is saved to the database or the ``at_init``
+   hook which
+   |  is called every time the object is cached to memory.
 
 | Apart from this, a typeclass works like a normal Python class and you
 | can treat it as such.
@@ -63,16 +76,19 @@ feature and two
 Creating a new typeclass
 ------------------------
 
-| It’s easy to work with Typeclasses - just create a new class
-| inheriting from one of the base typeclassed entities. Here is
-| an example of creating an Object:
+| It’s easy to work with Typeclasses. Either you use an existing
+typeclass
+| or you create a new Python class inheriting from an existing
+typeclass. Here is
+| an example of creating a new type of Object:
 
 .. code:: python
 
         from evennia import DefaultObject
         
         class Furniture(DefaultObject):
-            # this defines what 'furniture' is
+            # this defines what 'furniture' is, like 
+            # storing who sits on it or something.
             pass
 
     <<<<<<< HEAD
@@ -81,17 +97,20 @@ Creating a new typeclass
 
 You can now create a new ``Furniture`` object in two ways.
 
-                            master
+| First (and usually not the most convenient) way is to create an
+instance
+| of the class and then save it manually to the database:
 
 .. code:: python
 
     chair = Furniture(db_key="Chair")
     chair.save()
 
-| This creates a new ``chair`` object. To use this you must give the
-| database field names as keywords to the call. Which are available
-| depends on the entity you are creating, but all start with ``db_*`` in
-| Evennia.
+| To use this you must give the database field names as keywords to the
+| call. Which are available depends on the entity you are creating, but
+| all start with ``db_*`` in Evennia. This is a method you may be
+familiar
+| with if you know Django from before.
 
 | It is recommended that you instead use the ``create_*`` functions to
 | create typeclassed entities:
@@ -100,14 +119,23 @@ You can now create a new ``Furniture`` object in two ways.
 
     from evennia import create_object
 
-    chair = create_object(key="Chair")
+    chair = create_object(Furniture, key="Chair")
+    # or (if your typeclass is in a module furniture.py)
+    chair = create_object("furniture.Furniture", key="Chair")
 
 | The ``create_object`` (``create_player``, ``create_script`` etc) takes
-a lot
-| of extra keywords allowing you to set things like Attributes and Tags
-| all in one go. These keywords don’t use the ``db_*`` prefix. When
-| calling these functions it also automatically saves the new instance
-| to the database.
+the typeclass
+| as its first argument; this can both be the actual class or the python
+path to the
+| typeclass as found in your game directory (if you put it in e.g.
+``mygame/typeclasses/`` you
+| don’t need to give the full path). The create-functions take a lot
+| of extra keywords allowing you to set things like `Attributes`_ and
+| `Tags`_ all in one go. These keywords don’t use the ``db_*`` prefix.
+This will also
+| automatically save the new instance to the database, so you don’t need
+to
+| call ``save()`` explicitly.
 
 About typeclass properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -146,7 +174,7 @@ are named
 you
 | can.
 
-| Each typeclass entities has some unique fields relevant to that type.
+| Each typeclass entity has some unique fields relevant to that type.
 | But all also share the following fields (the wrapper name without
 | ``db_`` is given):
 
@@ -264,6 +292,9 @@ inheritance
 .. _Scripts: Scripts.html
 .. _Channels: Communications#Channels
 .. _Django model: https://docs.djangoproject.com/en/1.7/topics/db/models/
+.. _below: https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties
+.. _Attributes: Attributes.html
+.. _Tags: Tags.html
 .. _TagHandler: Tags.html
 .. _LockHandler: Locks.html
 .. _AttributeHandler: Attributes.html

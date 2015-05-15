@@ -1,104 +1,91 @@
 Communications
 ==============
 
-| Apart from moving around in the game world and talking, players migh
-| need other forms of communication. This is offered by Evennia’s
-``Comm``
-| system. Stock evennia implements a ‘MUX-like’ system of channels, but
-| there is nothing stopping you from changing things to better suit your
-| taste.
+Apart from moving around in the game world and talking, players migh
+need other forms of communication. This is offered by Evennia’s ``Comm``
+system. Stock evennia implements a ‘MUX-like’ system of channels, but
+there is nothing stopping you from changing things to better suit your
+taste.
 
-| Comms rely on two main database objects - ``Msg`` and ``Channel``.
-There
-| is also the ``TempMsg`` which mimics the API of a ``Msg`` but has no
-| connection to the database.
+Comms rely on two main database objects - ``Msg`` and ``Channel``. There
+is also the ``TempMsg`` which mimics the API of a ``Msg`` but has no
+connection to the database.
 
 Msg
 ---
 
-| The ``Msg`` object is the basic unit of communication in Evennia. A
-| message works a little like an e-mail; it always has a sender (a
-| `Player`_) and one or more recipients. The recipients may be
-| either other Players, or a *Channel* (see below). You can mix
-| recipients to send the message to both Channels and Players if you
-| like.
+The ``Msg`` object is the basic unit of communication in Evennia. A
+message works a little like an e-mail; it always has a sender (a
+`Player`_) and one or more recipients. The recipients may be either
+other Players, or a *Channel* (see below). You can mix recipients to
+send the message to both Channels and Players if you like.
 
-| Once created, a ``Msg`` is normally not changed. It is peristently
-saved
-| in the database. This allows for comprehensive logging of
-| communications, both in channels, but also for allowing
-| senders/receivers to have ‘mailboxes’ with the messages they want to
-| keep.
+Once created, a ``Msg`` is normally not changed. It is peristently saved
+in the database. This allows for comprehensive logging of
+communications, both in channels, but also for allowing
+senders/receivers to have ‘mailboxes’ with the messages they want to
+keep.
 
 Properties defined on ``Msg``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  ``senders`` - this is a reference to one or many `Player`_ or
-    `Objects`_ (normally *Characters*) sending the message.
-    This could also be an *External Connection* such as a message
-    coming in over IRC/IMC2 (see below). There is usually only one
-    sender, but the types can also be mixed in any combination.
--  ``receivers`` - a list of target `Players`_,
-    `Objects`_ (usually *Characters*) or *Channels* to send
-    the message to. The types of receivers can be mixed in any
-    combination.
+   `Objects`_ (normally *Characters*) sending the message. This could
+   also be an *External Connection* such as a message coming in over
+   IRC/IMC2 (see below). There is usually only one sender, but the types
+   can also be mixed in any combination.
+-  ``receivers`` - a list of target `Players`_, `Objects`_ (usually
+   *Characters*) or *Channels* to send the message to. The types of
+   receivers can be mixed in any combination.
 -  ``header`` - this has a max-length of 128 characters. This could be
-    used to store mime-type information for this type of message (such
-    as if it’s a mail or a page), but depending on your game it could
-    also instead be used for the subject line or other types of header
-    info you want to track. Being an indexed field it can be used for
-    quick look-ups in the database.
+   used to store mime-type information for this type of message (such as
+   if it’s a mail or a page), but depending on your game it could also
+   instead be used for the subject line or other types of header info
+   you want to track. Being an indexed field it can be used for quick
+   look-ups in the database.
 -  ``message`` - the actual text being sent.
 -  ``date_sent`` - when message was sent (auto-created).
 -  ``locks`` - a `lock definition`_.
 -  ``hide_from`` - this can optionally hold a list of objects, players
-   or
-    channels to hide this ``Msg`` from. This relationship is stored in
-    the database primarily for optimization reasons, allowing for
-    quickly post-filter out messages not intended for a given target.
-    There is no in-game methods for setting this, it’s intended to be
-    done in code.
+   or channels to hide this ``Msg`` from. This relationship is stored in
+   the database primarily for optimization reasons, allowing for quickly
+   post-filter out messages not intended for a given target. There is no
+   in-game methods for setting this, it’s intended to be done in code.
 
-| You create new messages in code using ``evennia.create_message`` (or
-| ``evennia.utils.create.create_message.``)
+You create new messages in code using ``evennia.create_message`` (or
+``evennia.utils.create.create_message.``)
 
 TempMsg
 -------
 
-| ``evennia.comms.models`` contains a class called ``TempMsg`` which
-mimics the
-| API of ``Msg`` but is not connected to the database. TempMsgs are used
-| by Evennia for channel messages by default. They can be used for
-| any system expecting a ``Msg``.
+``evennia.comms.models`` contains a class called ``TempMsg`` which
+mimics the API of ``Msg`` but is not connected to the database. TempMsgs
+are used by Evennia for channel messages by default. They can be used
+for any system expecting a ``Msg``.
 
 Channels
 --------
 
-| Channels are `Typeclassed`_ entities, which mean they can
-| be easily extended and their functionality modified. To change which
-| channel typeclass Evennia uses, change
-| settings.BASE\_CHANNEL\_TYPECLASS.
+Channels are `Typeclassed`_ entities, which mean they can be easily
+extended and their functionality modified. To change which channel
+typeclass Evennia uses, change settings.BASE\_CHANNEL\_TYPECLASS.
 
-| Channels act as generic distributors of messages. Think of them as
-| “switch boards” redistributing ``Msg`` objects. Internally they hold a
-| list of “listening” objects and any ``Msg`` (or ``TempMsg``) sent to
-the
-| channel will be distributed out to all channel listeners. Channels
-| have `Locks`_ to limit who may listen and/or send messages
-| through them.
+Channels act as generic distributors of messages. Think of them as
+“switch boards” redistributing ``Msg`` objects. Internally they hold a
+list of “listening” objects and any ``Msg`` (or ``TempMsg``) sent to the
+channel will be distributed out to all channel listeners. Channels have
+`Locks`_ to limit who may listen and/or send messages through them.
 
-| There are two default channels created in stock Evennia - ``MudInfo``
-| and ``Public``. ``MudInfo`` receives server-related
-| messages meant for Admins whereas ``Public`` is open to everyone to
-chat on
-| (all new players are automatically joined to it when logging in,
-| it is useful for asking questions). The default channels are defined
-by
-| the ``DEFAULT_CHANNELS`` list (see ``evennia/settings_default.py`` for
-more details).
+There are two default channels created in stock Evennia - ``MudInfo``
+and ``Public``. ``MudInfo`` receives server-related messages meant for
+Admins whereas ``Public`` is open to everyone to chat on (all new
+players are automatically joined to it when logging in, it is useful for
+asking questions). The default channels are defined by the
+``DEFAULT_CHANNELS`` list (see ``evennia/settings_default.py`` for more
+details).
 
-| You create new channels with ``evennia.create_channel`` (or
-| ``evennia.utils.create.create_channel``).
+You create new channels with ``evennia.create_channel`` (or
+``evennia.utils.create.create_channel``).
 
 In code, messages are sent to a channel using the ``msg`` or ``tempmsg``
 methods of channels:
@@ -107,17 +94,13 @@ methods of channels:
 
      channel.msg(msgobj, header=None, senders=None, persistent=True)
 
-| The argument ``msgobj`` can be either a string, a previously
-constructed
-| ``Msg`` or a ``TempMsg`` - in the latter cases all the following
-keywords
-| are ignored since the message objects already contains all this
-| information. If ``msgobj`` is a string, the other keywords are used
-for
-| creating a new ``Msg`` or ``TempMsg`` on the fly, depending on if
-| ``persistent`` is set or not. Default is to use ``TempMsg`` for
-channel
-| communication (i.e. not save everything to the database).
+The argument ``msgobj`` can be either a string, a previously constructed
+``Msg`` or a ``TempMsg`` - in the latter cases all the following
+keywords are ignored since the message objects already contains all this
+information. If ``msgobj`` is a string, the other keywords are used for
+creating a new ``Msg`` or ``TempMsg`` on the fly, depending on if
+``persistent`` is set or not. Default is to use ``TempMsg`` for channel
+communication (i.e. not save everything to the database).
 
 .. code:: python
 
@@ -140,12 +123,10 @@ channel
 Channel calls are Commands
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-| When a player enters something like ``public Hello!`` the ``public``
-text
-| is treated as a `System Command`_ by Evennia. You may
-| completely customize how channels are called works by defining a
-system command with
-| your own code. See `Commands`_ for more details.
+When a player enters something like ``public Hello!`` the ``public``
+text is treated as a `System Command`_ by Evennia. You may completely
+customize how channels are called works by defining a system command
+with your own code. See `Commands`_ for more details.
 
 Properties defined on ``Channel``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

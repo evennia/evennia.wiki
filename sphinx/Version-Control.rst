@@ -457,8 +457,7 @@ This folder is *not* under version control at this point.
     git add *
     git commit -m "Initial commit"
 
-| From now on you can
-| Read on for help on what these commands do.
+Read on for help on what these commands do.
 
 Tracking files
 ~~~~~~~~~~~~~~
@@ -481,32 +480,16 @@ Tracking files
 Controlling tracking
 ~~~~~~~~~~~~~~~~~~~~
 
-| In order to not track system settings so that you and/or your team can
-| pull without worries of directory structure it is recommended to
-| append your ``.gitignore`` file located in the root directory
-``evennia``.
-
-| Be sure that you are NOT in the branch ``master`` when appending this
-| file or updates will not download due to the folder ``src`` being
-| ignored. Open ``.gitignore``, which is a hidden file (note the period
-at
-| the beginning of the file name). At the end of the file add the
-| following:
-
-::
-
-    # Custom
-    settings.py
-    *.log
-    *.log.old
-    src
-
-| Now you can pull and install without having to edit the files for
-| system-specific data. If ``settings.py`` does need to be modified,
-| simply share with your team what needs to be edited. The reason for
-| ignoring it is because different servers may need different settings,
-| especially if you are working in a team and have a remote server to
-| worry about.
+| You will notice that some files are not covered by your git version
+control, notably
+| your settings file (``mygame/server/conf/settings.py``) and your
+sqlite3 database
+| file ``mygame/server/evennia.db3``. This is controlled by the hidden
+file ``mygame/.gitignore``.
+| Evennia creates this file as part of the creation of your game
+directory. Everything matched in this file will be ignored by GIT. If
+you want to, for example, include your settings file for collaborators
+to access, remove that entry in ``.gitignore``.
 
 Committing your Code
 ~~~~~~~~~~~~~~~~~~~~
@@ -666,8 +649,13 @@ Making a work branch
 ``git checkout <branchname>``.
 
 | Branches are fast and cheap to create and manage. It is common
-| practice to create a new branch for a new bug or feature you want to
-| create.
+| practice to create a new branch for every bug you want to work on or
+feature you want to
+| create, then create a *pull request* for that branch to be merged
+upstream (see below). Not
+| only will this organize your work, it will also make sure that *your*
+master branch version of Evennia
+| is always exactly in sync with the upstream version’s master branch.
 
 Updating with upstream changes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
