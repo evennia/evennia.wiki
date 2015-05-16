@@ -3,19 +3,30 @@
 
 -------------------
 
-A cmdset holds a set of commands available to the object or to other
-objects near it. All the commands a player can give (look, @create etc)
-are stored as the default cmdset on the player object and managed using the
-CmdHandler object (see cmdhandler.py).
+A Command Set (CmdSet) holds a set of commands. The Cmdsets can be
+merged and combined to create new sets of commands in a
+non-destructive way. This makes them very powerful for implementing
+custom game states where different commands (or different variations
+of commands) are available to the players depending on circumstance.
 
-The power of having command sets in CmdSets like this is that CmdSets
-can be merged together according to individual rules to create a new
-on-the-fly CmdSet that is some combination of the
-previous ones. Their function are borrowed to a large parts from mathematical
-Set theory, it should not be much of a problem to understand.
+The available merge operations are partly borrowed from mathematical
+Set theory.
 
-See CmdHandler for practical examples on how to apply cmdsets
-together to create interesting in-game effects.
+
+* Union The two command sets are merged so that as many commands as
+    possible of each cmdset ends up in the merged cmdset. Same-name
+    commands are merged by priority.  This is the most common default.
+    Ex: A1,A3 + B1,B2,B4,B5 = A1,B2,A3,B4,B5
+* Intersect - Only commands found in *both* cmdsets (i.e. which have
+    same names) end up in the merged cmdset, with the higher-priority
+    cmdset replacing the lower one. Ex: A1,A3 + B1,B2,B4,B5 = A1
+* Replace -   The commands of this cmdset completely replaces the
+    lower-priority cmdset's commands, regardless of if same-name commands
+    exist. Ex: A1,A3 + B1,B2,B4,B5 = A1,A3
+* Remove -    This removes the relevant commands from the
+    lower-priority cmdset completely.  They are not replaced with
+    anything, so this in effects uses the high-priority cmdset as a filter
+    to affect the low-priority cmdset.  Ex: A1,A3 + B1,B2,B4,B5 = B2,B4,B5
 
 -------------------
 
@@ -47,20 +58,20 @@ together to create interesting in-game effects.
 -------------------
 
 ## CmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L44)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L59)]
 
 
- > This class describes a unique cmdset that understands priorities. CmdSets
- > can be merged and made to perform various set operations on each other.
- > CmdSets have priorities that affect which of their ingoing commands
- > gets used.
+ > This class describes a unique cmdset that understands priorities.
+ > CmdSets can be merged and made to perform various set operations
+ > on each other.  CmdSets have priorities that affect which of their
+ > ingoing commands gets used.
 
-  In the examples, cmdset A always have higher priority than cmdset B.
+ > In the examples, cmdset A always have higher priority than cmdset B.
 
-  key - the name of the cmdset. This can be used on its own for game
-  operations
+ > key - the name of the cmdset. This can be used on its own for game
+ > operations
 
- - **mergetype** (partly from Set theory): 
+ > mergetype (partly from Set theory):
 
   Union -    The two command sets are merged so that as many
   commands as possible of each cmdset ends up in the
@@ -83,11 +94,11 @@ low-priority cmdset.
  - **Ex**:  A1,A3 + B1,B2,B4,B5 = B2,B4,B5
 
 #### Note: Commands longer than 2 characters and starting
-                   with double underscrores, like '__noinput_command'
-                   are considered 'system commands' and are
-                   excempt from all merge operations - they are
-                   ALWAYS included across mergers and only affected
-                   if same-named system commands replace them.
+               with double underscrores, like '__noinput_command'
+               are considered 'system commands' and are
+               excempt from all merge operations - they are
+               ALWAYS included across mergers and only affected
+               if same-named system commands replace them.
 
  > priority- All cmdsets are always merged in pairs of two so that
  > the higher set's mergetype is applied to the
@@ -122,16 +133,16 @@ low-priority cmdset.
  > no_objs  - don't include any commands from nearby objects
 when searching for suitable commands
  > no_exits  - ignore the names of exits when matching against
-               commands
+           commands
  > no_channels   - ignore the name of channels when matching against
-               commands (WARNING- this is dangerous since the
-               player can then not even ask staff for help if
-               something goes wrong)
+           commands (WARNING- this is dangerous since the
+           player can then not even ask staff for help if
+           something goes wrong)
 
 
 
 ### CmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -140,37 +151,48 @@ __init__(self, cmdsetobj=None, key=None)
 
  > Creates a new CmdSet instance.
 
- > cmdsetobj - this is the database object to which this particular
-  instance of cmdset is related. It is often a character but
-  may also be a regular object.
+#### Args:
+ - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+  to which this particular instance of cmdset is related. It
+  is often a character but may also be a regular object, Player
+  or Session.
+ - **key** (str, optional):  The idenfier for this cmdset. This
+  helps if wanting to selectively remov cmdsets.
 
 
 
 
 
 ### CmdSet.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L334)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L430)]
 
 ```python
 add(self, cmd)
 ```
 
 
- > Add a command, a list of commands or a cmdset to this cmdset.
+ > Add a new command or commands to this CmdSetcommand, a list of
+ > commands or a cmdset to this cmdset. Note that this is *not*
+ > a merge operation (that is handled by the + operator).
 
- > Note that if cmd already exists in set,
- > it will replace the old one (no priority checking etc
- > at this point; this is often used to overload
- > default commands).
+#### Args:
+ - **cmd** (Command, list, Cmdset):  This allows for adding one or
+  more commands to this Cmdset in one go. If another Cmdset
+  is given, all its commands will be added.
 
- > If cmd is another cmdset class or -instance, the commands
- > of that command set is added to this one, as if they were part
- > of the original cmdset definition. No merging or priority checks
- > are made, rather later added commands will simply replace
- > existing ones to make a unique set.
+#### Notes:
+If cmd already exists in set, it will replace the old one
+(no priority checking etc happens here). This is very useful
+when overloading default commands).
+
+If cmd is another cmdset class or -instance, the commands of
+that command set is added to this one, as if they were part of
+the original cmdset definition. No merging or priority checks
+are made, rather later added commands will simply replace
+existing ones to make a unique set.
 
 ### CmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L458)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L599)]
 
 ```python
 at_cmdset_creation(self)
@@ -178,73 +200,100 @@ at_cmdset_creation(self)
 
 
  > Hook method - this should be overloaded in the inheriting
- > class, and should take care of populating the cmdset
- > by use of self.add().
+ > class, and should take care of populating the cmdset by use of
+ > self.add().
 
 ### CmdSet.count
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L410)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L524)]
 
 ```python
 count(self)
 ```
 
 
- > Return number of commands in set
+ > Number of commands in set.
+
+#### Returns:
+ - **N** (int):  Number of commands in this Cmdset.
 
 ### CmdSet.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L507)]
 
 ```python
 get(self, cmd)
 ```
 
 
- > Return the command in this cmdset that matches the
- > given command. cmd may be either a command instance or
- > a key string.
+ > Get a command from the cmdset. This is mostly useful to
+ > check if the command is part of this cmdset or not.
+
+#### Args:
+ - **cmd** (Command or str):  Either the Command object or its key.
+
+#### Returns:
+ - **cmd** (Command):  The first matching Command in the set.
 
 ### CmdSet.get_all_cmd_keys_and_aliases
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L443)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L577)]
 
 ```python
 get_all_cmd_keys_and_aliases(self, caller=None)
 ```
 
 
- > Returns a list of all command keys and aliases
- > available in this cmdset. If caller is given, the
- > commands is checked for access on the "call" type
- > before being returned.
+ > Collects keys/aliases from commands
+
+#### Args:
+ - **caller** (Object, optional):  If set, this is used to check access permissions
+  on each command. Only commands that pass are returned.
+
+#### Returns:
+ - **names** (list):  A list of all command keys and aliases in this cmdset. If `caller`
+  was given, this list will only contain commands to which `caller` passed
+  the `call` locktype check.
 
 ### CmdSet.get_system_cmds
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L414)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L534)]
 
 ```python
 get_system_cmds(self)
 ```
 
 
- > Return system commands in the cmdset, defined as
- > commands starting with double underscore __.
- > These are excempt from merge operations.
+ > Get system commands in cmdset
+
+#### Returns:
+ - **sys_cmds** (list):  The system commands in the set.
+
+#### Notes:
+As far as the Cmdset is concerned, system commands are any
+commands with a key starting with double underscore __.
+These are excempt from merge operations.
 
 ### CmdSet.make_unique
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L423)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L549)]
 
 ```python
 make_unique(self, caller)
 ```
 
 
- > This is an unsafe command meant to clean out a cmdset of
- > doublet commands after it has been created. It is useful
- > for commands inheriting cmdsets from the cmdhandler where
- > obj-based cmdsets always are added double. Doublets will
- > be weeded out with preference to commands defined on caller,
- > otherwise just by first-come-first-served.
+ > Remove duplicate command-keys (unsafe)
+
+#### Args:
+ - **caller** (object):  Commands on this object will
+  get preference in the duplicate removal.
+
+#### Notes:
+This is an unsafe command meant to clean out a cmdset of
+doublet commands after it has been created. It is useful
+for commands inheriting cmdsets from the cmdhandler where
+obj-based cmdsets always are added double. Doublets will
+be weeded out with preference to commands defined on
+caller, otherwise just by first-come-first-served.
 
 ### CmdSet.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L391)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L495)]
 
 ```python
 remove(self, cmd)
@@ -252,7 +301,10 @@ remove(self, cmd)
 
 
  > Remove a command instance from the cmdset.
- > cmd can be either a cmd instance or a key string.
+
+#### Args:
+ - **cmd** (Command or str):  Either the Command object to remove
+  or the key of such a command.
 
 
 

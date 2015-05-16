@@ -161,7 +161,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -218,7 +218,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -273,7 +273,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -328,7 +328,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -383,7 +383,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -442,7 +442,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -503,7 +503,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -542,7 +542,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -586,7 +586,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -629,7 +629,7 @@ parse(self)
 
 
 ### CmdsetTrade.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -638,9 +638,13 @@ __init__(self, cmdsetobj=None, key=None)
 
  > Creates a new CmdSet instance.
 
- > cmdsetobj - this is the database object to which this particular
-  instance of cmdset is related. It is often a character but
-  may also be a regular object.
+#### Args:
+ - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+  to which this particular instance of cmdset is related. It
+  is often a character but may also be a regular object, Player
+  or Session.
+ - **key** (str, optional):  The idenfier for this cmdset. This
+  helps if wanting to selectively remov cmdsets.
 
 
 

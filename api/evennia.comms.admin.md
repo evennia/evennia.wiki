@@ -3,7 +3,7 @@
 
 -------------------
 
-*No documentation found for this module.*
+This defines how Comm models are displayed in the web admin interface.
 
 -------------------
 
@@ -39,10 +39,10 @@
 -------------------
 
 ## ChannelAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L32)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L44)]
 
 
-
+ > Defines display for Channel objects
 
 
 #### ChannelAdmin.declared_fieldsets
@@ -63,14 +63,17 @@
 
 
 ### ChannelAdmin.subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L61)]
 
 ```python
 subscriptions(self, obj)
 ```
 
 
- > Helper method to get subs from a channel
+ > Helper method to get subs from a channel.
+
+#### Args:
+ - **obj** (Channel):  The channel to get subs from.
 
 
 
@@ -80,7 +83,7 @@ subscriptions(self, obj)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)]
 
 
-
+ > Inline display of Channel Attribute - experimental
 
 
 #### ChannelAttributeInline.declared_fieldsets
@@ -101,10 +104,10 @@ subscriptions(self, obj)
 -------------------
 
 ## ChannelTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L15)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
 
 
-
+ > Inline display of Channel Tags - experimental
 
 
 #### ChannelTagInline.declared_fieldsets
@@ -125,10 +128,10 @@ subscriptions(self, obj)
 -------------------
 
 ## MsgAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L27)]
 
 
-
+ > Defines display for Msg objects
 
 
 #### MsgAdmin.declared_fieldsets

@@ -3,24 +3,23 @@
 
 -------------------
 
-Models for the comsystem. The Commsystem is intended to be
-used by Players (thematic IC communication is probably
-best handled by custom commands instead).
+Models for the in-game communication system.
 
-The comm system could take the form of channels, but can also
-be adopted for storing tells or in-game mail.
+The comm system could take the form of channels, but can also be
+adopted for storing tells or in-game mail.
 
-The comsystem's main component is the Message (Msg), which
-carries the actual information between two parties.
-Msgs are stored in the database and usually not
-deleted.
-A Msg always have one sender (a user), but can have
-any number targets, both users and channels.
+The comsystem's main component is the Message (Msg), which carries the
+actual information between two parties.  Msgs are stored in the
+database and usually not deleted.  A Msg always have one sender (a
+user), but can have any number targets, both users and channels.
 
-Channels are central objects that act as targets for
-Msgs. Players can connect to channels by use of a
-ChannelConnect object (this object is necessary to easily
-be able to delete connections on the fly).
+For non-persistent (and slightly faster) use one can also use the
+TempMsg, which mimics the Msg API but without actually saving to the
+database.
+
+Channels are central objects that act as targets for Msgs. Players can
+connect to channels by use of a ChannelConnect object (this object is
+necessary to easily be able to delete connections on the fly).
 
 -------------------
 
@@ -56,17 +55,18 @@ be able to delete connections on the fly).
 -------------------
 
 ## ChannelDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L451)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L507)]
 
 
  > This is the basis of a comm channel, only implementing
  > the very basics of distributing messages.
 
- > The Channel class defines the following properties:
-  key - main name for channel
-  desc - optional description of channel
-  aliases - alternative names for the channel
-  permissions - perm strings
+ > The Channel class defines the following database fields
+ > beyond the ones inherited from TypedObject:
+
+  - db_subscriptions: The Player subscriptions (this is the most
+  usual case, named this way for legacy.
+  - db_object_subscriptions: The Object subscriptions.
 
 
 #### ChannelDB.date_created
@@ -169,22 +169,28 @@ __init__(self, *args, **kwargs)
 -------------------
 
 ## Msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L44)]
 
 
  > A single message. This model describes all ooc messages
  > sent in-game, both to channels and between players.
 
- > The Msg class defines the following properties:
-  sender - sender of message
-  receivers - list of target objects for message
-  channels - list of channels message was sent to
-  message - the text being sent
-  date_sent - time message was sent
-  hide_from_sender - bool if message should be hidden from sender
-  hide_from_receivers - list of receiver objects to hide message from
-  hide_from_channels - list of channels objects to hide message from
-  permissions - perm strings
+ > The Msg class defines the following database fields (all
+ > accessed via specific handler methods):
+
+ > - db_sender_players: Player senders
+ > - db_sender_objects: Object senders
+ > - db_sender_external: External senders (defined as string names)
+ > - db_receivers_players: Receiving players
+ > - db_receivers_objects: Receiving objects
+ > - db_receivers_channels: Receiving channels
+ > - db_header: Header text
+ > - db_message: The actual message text
+ > - db_date_sent: time message was sent
+ > - db_hide_from_sender: bool if message should be hidden from sender
+ > - db_hide_from_receivers: list of receiver objects to hide message from
+ > - db_hide_from_channels: list of channels objects to hide message from
+ > - db_lock_storage: Internal storage of lock strings.
 
 
 #### Msg.channels
@@ -231,7 +237,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Msg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L114)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -245,31 +251,37 @@ __init__(self, *args, **kwargs)
 
 
 ### Msg.remove_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L212)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L223)]
 
 ```python
 remove_receiver(self, receivers)
 ```
 
 
- > Remove a single receiver or a list of receivers
+ > Remove a single receiver or a list of receivers.
+
+#### Args:
+ - **receivers** (Player, Object, Channel or list):  Receiver to remove.
 
 ### Msg.remove_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L162)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L167)]
 
 ```python
 remove_sender(self, senders)
 ```
 
 
- > Remove a single sender or a list of senders
+ > Remove a single sender or a list of senders.
+
+#### Args:
+ - **senders** (Player, Object, str or list):  Senders to remove.
 
 
 
 -------------------
 
 ## SubscriptionHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L408)]
 
 
  > This handler manages subscriptions to the
@@ -279,7 +291,7 @@ remove_sender(self, senders)
 
 
 ### SubscriptionHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L358)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L414)]
 
 ```python
 __init__(self, obj)
@@ -296,7 +308,7 @@ __init__(self, obj)
 
 
 ### SubscriptionHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L389)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L445)]
 
 ```python
 add(self, entity)
@@ -315,7 +327,7 @@ No access-checking is done here, this must have
   no hooks will be called.
 
 ### SubscriptionHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L430)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L486)]
 
 ```python
 all(self)
@@ -329,7 +341,7 @@ all(self)
   may be a mix of Players and Objects!
 
 ### SubscriptionHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L498)]
 
 ```python
 clear(self)
@@ -339,7 +351,7 @@ clear(self)
  > Remove all subscribers from channel.
 
 ### SubscriptionHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L368)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L424)]
 
 ```python
 has(self, entity)
@@ -358,7 +370,7 @@ has(self, entity)
   subscriber.
 
 ### SubscriptionHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L468)]
 
 ```python
 remove(self, entity)
@@ -376,18 +388,17 @@ remove(self, entity)
 -------------------
 
 ## TempMsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L296)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L313)]
 
 
- > This is a non-persistent object for sending
- > temporary messages that will not be stored.
- > It mimics the "real" Msg object, but don't require
- > sender to be given.
+ > This is a non-persistent object for sending temporary messages
+ > that will not be stored.  It mimics the "real" Msg object, but
+ > doesn't require sender to be given.
 
 
 
 ### TempMsg.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L303)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L320)]
 
 ```python
 __init__(self, senders=None, receivers=None, channels=None, message="", \
@@ -395,7 +406,17 @@ __init__(self, senders=None, receivers=None, channels=None, message="", \
 ```
 
 
+ > Creates the temp message.
 
+#### Args:
+ - **senders** (any or list, optional):  Senders of the message.
+ - **receivers** (Player, Object, Channel or list, optional):  Receivers of this message.
+ - **channels** (Channel or list, optional):  Channels to send to.
+ - **message** (str, optional):  Message to send.
+ - **header** (str, optional):  Header of message.
+ - **type** (str, optional):  Message class, if any.
+ - **lockstring** (str, optional):  Lock for the message.
+ - **hide_from** (Player, Object, Channel or list, optional):  Entities to hide this message from.
 
 
 
@@ -404,34 +425,48 @@ __init__(self, senders=None, receivers=None, channels=None, message="", \
  *Handler*
 
 ### TempMsg.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L340)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L385)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False)
 ```
 
 
- > checks lock access
+ > Checks lock access.
+
+#### Args:
+ - **accessing_obj** (Object or Player):  The object trying to gain access.
+ - **access_type** (str, optional):  The type of lock access to check.
+ - **default** (bool):  Fallback to use if `access_type` lock is not defined.
+
+#### Returns:
+ - **result** (bool):  If access was granted or not.
 
 ### TempMsg.remove_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L332)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L371)]
 
 ```python
-remove_receiver(self, obj)
+remove_receiver(self, receiver)
 ```
 
 
- > Remove a sender or a list of senders
+ > Remove a receiver or a list of receivers
+
+#### Args:
+ - **receiver** (Object, Player, Channel, str or list):  Receivers to remove.
 
 ### TempMsg.remove_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L324)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/models.py#L357)]
 
 ```python
-remove_sender(self, obj)
+remove_sender(self, sender)
 ```
 
 
- > Remove a sender or a list of senders
+ > Remove a sender or a list of senders.
+
+#### Args:
+ - **sender** (Object, Player, str or list):  Senders to remove.
 
 
 

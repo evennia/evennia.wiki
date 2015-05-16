@@ -92,7 +92,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -135,7 +135,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 

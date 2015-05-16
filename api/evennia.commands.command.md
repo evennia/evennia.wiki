@@ -87,7 +87,7 @@ __init__(self, **kwargs)
 ```
 
 
- > the lockhandler works the same as for objects.
+ > The lockhandler works the same as for objects.
  > optional kwargs will be set as properties on the Command at runtime,
  > overloading evential same-named class properties.
 
@@ -98,7 +98,7 @@ __init__(self, **kwargs)
  *Handler*
 
 ### Command.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L234)]
 
 ```python
 access(self, srcobj, access_type="cmd", default=False)
@@ -110,8 +110,14 @@ access(self, srcobj, access_type="cmd", default=False)
  > value and is not normally something that need to be changed since
  > it's using the Evennia permission system directly.
 
+#### Args:
+ - **srcobj** (Object):  Object trying to gain permission
+ - **access_type** (str, optional):  The lock type to check.
+ - **default** (bool, optional):  The fallbacl result if no lock
+  of matching `access_type` is found on this Command.
+
 ### Command.at_post_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L272)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L307)]
 
 ```python
 at_post_cmd(self)
@@ -122,32 +128,32 @@ at_post_cmd(self)
  > (after self.func()).
 
 ### Command.at_pre_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L298)]
 
 ```python
 at_pre_cmd(self)
 ```
 
 
- > This hook is called before self.parse() on all commands.
- > If this hook returns anything but False/None, the command
+ > This hook is called before self.parse() on all commands.  If
+ > this hook returns anything but False/None, the command
  > sequence is aborted.
 
 ### Command.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L291)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L328)]
 
 ```python
 func(self)
 ```
 
 
- > This is the actual executing part of the command.
- > It is called directly after self.parse(). See the docstring
- > of this module for which object properties are available
- > (beyond those set in self.parse())
+ > This is the actual executing part of the command.  It is
+ > called directly after self.parse(). See the docstring of this
+ > module for which object properties are available (beyond those
+ > set in self.parse())
 
 ### Command.match
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L202)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L219)]
 
 ```python
 match(self, cmdname)
@@ -158,10 +164,14 @@ match(self, cmdname)
  > in order to determine if this is the one we wanted. cmdname was
  > previously extracted from the raw string by the system.
 
- > cmdname (str) is always lowercase when reaching this point.
+#### Args:
+ - **cmdname** (str):  Always lowercase when reaching this point.
+
+#### Returns:
+ - **result** (bool):  Match result.
 
 ### Command.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L222)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L250)]
 
 ```python
 msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
@@ -169,22 +179,27 @@ msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
 ```
 
 
- > This is a shortcut instad of calling msg() directly on an object - it
- > will detect if caller is an Object or a Player and also appends
- > self.sessid automatically.
+ > This is a shortcut instad of calling msg() directly on an
+ > object - it will detect if caller is an Object or a Player and
+ > also appends self.sessid automatically.
 
- > msg - text string of message to send
- > to_obj - target object of message. Defaults to self.caller
- > from_obj - source of message. Defaults to to_obj
- > data - optional dictionary of data
- > sessid - supply data only to a unique sessid (normally not used -
-  this is only potentially useful if to_obj is a Player object
-  different from self.caller or self.caller.player)
- > all_sessions (bool) - default is to send only to the session
+#### Args:
+ - **msg** (str, optional):  Text string of message to send.
+ - **to_obj** (Object, optional):  Target object of message. Defaults to self.caller.
+ - **from_obj** (Object, optional):  Source of message. Defaults to to_obj.
+ - **sessid** (int, optional):  Supply data only to a unique
+  session id (normally not used - this is only potentially
+  useful if to_obj is a Player object different from
+  self.caller or self.caller.player).
+ - **all_sessions** (bool):  Default is to send only to the session
   connected to the target object
 
+#### Kwargs:
+ - **kwargs** (any):  These are all passed on to the message mechanism. Common
+  keywords are `oob` and `raw`.
+
 ### Command.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L279)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L315)]
 
 ```python
 parse(self)
@@ -192,12 +207,12 @@ parse(self)
 
 
  > Once the cmdhandler has identified this as the command we
- > want, this function is run. If many of your commands have
- > a similar syntax (for example 'cmd arg1 = arg2') you should simply
- > define this once and just let other commands of the same form
- > inherit from this. See the docstring of this module for
- > which object properties are available to use
- > (notably self.args).
+ > want, this function is run. If many of your commands have a
+ > similar syntax (for example 'cmd arg1 = arg2') you should
+ > simply define this once and just let other commands of the
+ > same form inherit from this. See the docstring of this module
+ > for which object properties are available to use (notably
+ > self.args).
 
 
 
