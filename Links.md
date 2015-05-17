@@ -28,6 +28,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror. Announcement [here]
 (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
 - [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only).
+- [vim-evennia](https://github.com/amfl/vim-evennia) - A mode for editing batch-build files (`.ev`) files in the [vim](http://www.vim.org/) text editor (Emacs users can use [evennia-mode.el](https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el)). 
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
 - [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
