@@ -1,17 +1,17 @@
 [](A long tutorial for building a simple MUSH in Evennia, from scratch.)
 
-This is a not-so short tutorial on building a simple MUSH-like game in Evennia. Even if you are not interested in MUSH:es, this is a good first game-type to try out since it's not so code heavy. The concepts are of course useful as a reference also to those wanting to make other types of games. 
+This tutorials lets you code a small but complete and functioning MUSH-like game in Evennia. A [MUSH](http://en.wikipedia.org/wiki/MUSH) is, for our purposes, a class of roleplay-centric games focused on free form storytelling. Even if you are not interested in MUSH:es, this is still a good first game-type to try since it's not so code heavy. You will be able to use the same principles for building other types of games.  
 
-The step-by-step tutorial will go through how to practically build necessary game systems and you will end up with a small but functioning game. The tutorial starts from scratch. If you did the [First Steps Coding](First Steps Coding) tutorial already you should have some ideas about how to do some of the steps already. 
+The tutorial starts from scratch. If you did the [First Steps Coding](First Steps Coding) tutorial already you should have some ideas about how to do some of the steps already. 
 
 The following are the (very simplistic and cut-down) features we will implement (this was taken from a feature request from a MUSH user new to Evennia). A Character in this system should: 
 
-- Have a “Power” score from 1 to 10 that measures how strong they are. (stand-in for the stat system)
-- Have a command (e.g. +setpower 4) that sets their power. (stand-in for character generation code)
-- Have a command (e.g. +attack) that lets them roll their power and produce a Combat Score between 1 and 10*Power, displaying the result and editing their object to record this number.  (stand-in for +actions in the command code)
-- Have a command that displays everyone in the room and what their most recent Combat Score roll was. (stand-in for the combat code)
-- Have a command (e.g. +createNPC Jenkins) that creates an NPC with full abilities
-- Have a command to control NPCs, such as +npc/cmd (name)=(command) (stand-in for the NPC code)
+- Have a “Power” score from 1 to 10 that measures how strong they are (stand-in for the stat system).
+- Have a command (e.g. `+setpower 4`) that sets their power (stand-in for character generation code).
+- Have a command (e.g. `+attack`) that lets them roll their power and produce a "Combat Score" between `1` and `10*Power`, displaying the result and editing their object to record this number  (stand-in for `+actions` in the command code).
+- Have a command that displays everyone in the room and what their most recent "Combat Score" roll was (stand-in for the combat code).
+- Have a command (e.g. `+createNPC Jenkins`) that creates an NPC with full abilities.
+- Have a command to control NPCs, such as `+npc/cmd (name)=(command)` (stand-in for the NPC controlling code).
 
 In this tutorial we will assume you are starting from an empty database without any previous modifications. 
 
