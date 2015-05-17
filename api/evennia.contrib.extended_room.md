@@ -110,7 +110,7 @@ Installation/testing:
 -------------------
 
 ## CmdExtendedDesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L327)]
 
 
  > `@desc` - describe an object or room.
@@ -166,7 +166,7 @@ __init__(self, **kwargs)
 
 
 ### CmdExtendedDesc.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L343)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L371)]
 
 ```python
 func(self)
@@ -176,7 +176,7 @@ func(self)
  > Define extended command
 
 ### CmdExtendedDesc.reset_times
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L366)]
 
 ```python
 reset_times(self, obj)
@@ -190,7 +190,7 @@ reset_times(self, obj)
 -------------------
 
 ## CmdExtendedLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L242)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L270)]
 
 
  > look
@@ -222,7 +222,7 @@ __init__(self, **kwargs)
 
 
 ### CmdExtendedLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L254)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L282)]
 
 ```python
 func(self)
@@ -236,7 +236,7 @@ func(self)
 -------------------
 
 ## CmdGameTime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L435)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L463)]
 
 
  > Check the game time
@@ -265,7 +265,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGameTime.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L448)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L476)]
 
 ```python
 func(self)
@@ -462,35 +462,59 @@ replace_timeslots(self, raw_desc, curr_time)
 ```
 
 
- > Filter so that only time markers `<timeslot>...</timeslot>` of the
- > correct timeslot remains in the description.
+ > Filter so that only time markers `<timeslot>...</timeslot>` of
+ > the correct timeslot remains in the description.
+
+#### Args:
+ - **raw_desc** (str):  The unmodified description.
+ - **curr_time** (str):  A timeslot identifier.
+
+#### Returns:
+ - **description** (str):  A possibly moified description.
 
 ### ExtendedRoom.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L194)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L212)]
 
 ```python
 return_appearance(self, looker)
 ```
 
 
- > This is called when e.g. the look command wants to retrieve the description of this object.
+ > This is called when e.g. the look command wants to retrieve
+ > the description of this object.
+
+#### Args:
+ - **looker** (Object):  The object looking at us.
+
+#### Returns:
+ - **description** (str):  Our description.
 
 ### ExtendedRoom.return_detail
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L172)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/extended_room.py#L180)]
 
 ```python
 return_detail(self, key)
 ```
 
 
- > This will attempt to match a "detail" to look for in the room. A detail
- > is a way to offer more things to look at in a room without having to
- > add new objects. For this to work, we require a custom `look` command that
- > allows for `look <detail>` - the look command should defer to this
- > method on the current location (if it exists) before giving up on
- > finding the target.
+ > This will attempt to match a "detail" to look for in the room.
 
- > Details are not season-sensitive, but are parsed for timeslot markers.
+#### Args:
+ - **key** (str):  A detail identifier.
+
+#### Returns:
+ - **detail** (str or None):  A detail mathing the given key.
+
+#### Notes:
+A detail is a way to offer more things to look at in a room
+without having to add new objects. For this to work, we
+require a custom `look` command that allows for `look
+<detail>` - the look command should defer to this method on
+the current location (if it exists) before giving up on
+finding the target.
+
+Details are not season-sensitive, but are parsed for timeslot
+markers.
 
 
 

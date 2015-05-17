@@ -7,22 +7,19 @@ Evennia Talkative NPC
 
 Contribution - Griatch 2011
 
-This is a simple NPC object capable of holding a
-simple menu-driven conversation. Create it by
-creating an object of typeclass contrib.talking_npc.TalkingNPC,
-For example using @create:
+This is a simple NPC object capable of holding a simple menu-driven
+conversation. Create it by creating an object of typeclass
+contrib.talking_npc.TalkingNPC, For example using @create:
 
  @create John : contrib.talking_npc.TalkingNPC
 
-Walk up to it and give the talk command
-to strike up a conversation. If there are many
-talkative npcs in the same room you will get to
-choose which one's talk command to call (Evennia
-handles this automatically).
+Walk up to it and give the talk command to strike up a conversation.
+If there are many talkative npcs in the same room you will get to
+choose which one's talk command to call (Evennia handles this
+automatically).
 
-Note that this is only a prototype class, showcasing
-the uses of the menusystem module. It is NOT a full
-mob implementation.
+Note that this is only a prototype class, showcasing the uses of the
+menusystem module. It is NOT a full mob implementation.
 
 -------------------
 
@@ -56,7 +53,7 @@ mob implementation.
 -------------------
 
 ## CmdTalk
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L31)]
 
 
  > talks to an npc
@@ -87,7 +84,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTalk.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L49)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L46)]
 
 ```python
 func(self)
@@ -101,7 +98,7 @@ func(self)
 -------------------
 
 ## TalkingCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L72)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L69)]
 
 
  > Stores the talk command.
@@ -131,7 +128,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### TalkingCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L76)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L73)]
 
 ```python
 at_cmdset_creation(self)
@@ -145,7 +142,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## TalkingNPC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L110)]
 
 
  > This implements a simple Object using the talk command and using the
@@ -300,7 +297,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TalkingNPC.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/talking_npc.py#L116)]
 
 ```python
 at_object_creation(self)

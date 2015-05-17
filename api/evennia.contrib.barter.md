@@ -137,7 +137,7 @@ in-game.
 -------------------
 
 ## CmdAccept
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L430)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L508)]
 
 
  > accept the standing offer
@@ -170,7 +170,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAccept.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L448)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L526)]
 
 ```python
 func(self)
@@ -180,7 +180,7 @@ func(self)
  > accept the offer
 
 ### CmdAccept.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -195,7 +195,7 @@ parse(self)
 -------------------
 
 ## CmdDecline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L466)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L544)]
 
 
  > decline the standing offer
@@ -227,7 +227,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDecline.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L482)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L560)]
 
 ```python
 func(self)
@@ -237,7 +237,7 @@ func(self)
  > decline the offer
 
 ### CmdDecline.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -252,7 +252,7 @@ parse(self)
 -------------------
 
 ## CmdEvaluate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L509)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L587)]
 
 
  > evaluate objects on offer
@@ -282,7 +282,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEvaluate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L524)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L602)]
 
 ```python
 func(self)
@@ -292,7 +292,7 @@ func(self)
  > evaluate an object
 
 ### CmdEvaluate.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -307,7 +307,7 @@ parse(self)
 -------------------
 
 ## CmdFinish
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L598)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L676)]
 
 
  > end the trade prematurely
@@ -337,7 +337,7 @@ __init__(self, **kwargs)
 
 
 ### CmdFinish.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L614)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L692)]
 
 ```python
 func(self)
@@ -347,7 +347,7 @@ func(self)
  > end trade
 
 ### CmdFinish.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -362,7 +362,7 @@ parse(self)
 -------------------
 
 ## CmdOffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L383)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L461)]
 
 
  > offer one or more items in trade.
@@ -392,7 +392,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOffer.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L397)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L475)]
 
 ```python
 func(self)
@@ -402,7 +402,7 @@ func(self)
  > implement the offer
 
 ### CmdOffer.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -417,7 +417,7 @@ parse(self)
 -------------------
 
 ## CmdStatus
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L547)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L625)]
 
 
  > show a list of the current deal
@@ -451,7 +451,7 @@ __init__(self, **kwargs)
 
 
 ### CmdStatus.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L566)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L644)]
 
 ```python
 func(self)
@@ -461,7 +461,7 @@ func(self)
  > Show the current deal
 
 ### CmdStatus.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -476,7 +476,7 @@ parse(self)
 -------------------
 
 ## CmdTrade
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L645)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L723)]
 
 
  > Initiate trade with another party
@@ -512,7 +512,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTrade.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L666)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L744)]
 
 ```python
 func(self)
@@ -526,11 +526,11 @@ func(self)
 -------------------
 
 ## CmdTradeBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L304)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L382)]
 
 
- > Base command for Trade commands to inherit from. Implements
- > the custom parsing.
+ > Base command for Trade commands to inherit from. Implements the
+ > custom parsing.
 
 
 
@@ -551,7 +551,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTradeBase.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -566,7 +566,7 @@ parse(self)
 -------------------
 
 ## CmdTradeHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L337)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L415)]
 
 
  > help command for the trade system.
@@ -595,7 +595,7 @@ __init__(self, **kwargs)
 
 
 ### CmdTradeHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L351)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L429)]
 
 ```python
 func(self)
@@ -605,7 +605,7 @@ func(self)
  > Show the help
 
 ### CmdTradeHelp.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L387)]
 
 ```python
 parse(self)
@@ -620,7 +620,7 @@ parse(self)
 -------------------
 
 ## CmdsetTrade
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L624)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L702)]
 
 
  > This cmdset is added when trade is initated. It is handled by the
@@ -651,7 +651,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdsetTrade.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L631)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L709)]
 
 ```python
 at_cmdset_creation(self)
@@ -665,7 +665,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## TradeHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L126)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L132)]
 
 
  > Objects of this class handles the ongoing trade, notably storing the current
@@ -674,26 +674,32 @@ at_cmdset_creation(self)
 
 
 ### TradeHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L137)]
 
 ```python
 __init__(self, partA, partB)
 ```
 
 
- > Initializes the trade. This is called when part A tries to initiate
- > a trade with part B. The trade will not start until part B repeats
- > this command (B will then call the self.join() command)
+ > Initializes the trade. This is called when part A tries to
+ > initiate a trade with part B. The trade will not start until
+ > part B repeats this command (B will then call the self.join()
+ > command)
 
- > We also store the back-reference from the respective party to
- > this object.
+#### Args:
+ - **partA** (object):  The party trying to start barter.
+ - **partB** (object):  The party asked to barter.
+
+#### Notes:
+We also store the back-reference from the respective party
+to this object.
 
 
 
 
 
 ### TradeHandler.accept
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L291)]
 
 ```python
 accept(self, party)
@@ -702,22 +708,42 @@ accept(self, party)
 
  > Accept the current offer.
 
- > Returns True if this closes the deal, False otherwise
+#### Args:
+ - **party** (object):  The party accepting the deal.
+
+#### Returns:
+ - **result** (object):  `True` if this closes the deal, `False`
+  otherwise
+
+#### Notes:
+This will only close the deal if both parties have
+accepted independently. This is done by calling the
+`finish()` method.
 
 ### TradeHandler.decline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L256)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L317)]
 
 ```python
 decline(self, party)
 ```
 
 
- > Remove an previously accepted status (changing ones mind)
+ > Decline the offer (or change one's mind).
 
- > returns True if there was really a status to change, False otherwise.
+#### Args:
+ - **party** (object):  Party declining the deal.
+
+#### Returns:
+ - **did_decline** (bool):  `True` if there was really an
+  `accepted` status to change, `False` otherwise.
+
+#### Notes:
+If previously having used the `accept` command, this
+function will only work as long as the other party has not
+yet accepted.
 
 ### TradeHandler.finish
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L348)]
 
 ```python
 finish(self, force=False)
@@ -726,8 +752,13 @@ finish(self, force=False)
 
  > Conclude trade - move all offers and clean up
 
+#### Args:
+ - **force** (bool, optional):  Force cleanup regardless of if the
+  trade was accepted or not (if not, no goods will change
+  hands but trading will stop anyway)
+
 ### TradeHandler.get_other
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L167)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L185)]
 
 ```python
 get_other(self, party)
@@ -736,8 +767,14 @@ get_other(self, party)
 
  > Returns the other party of the trade
 
+#### Args:
+ - **partyX** (object):  One of the parties of the negotiation
+
+#### Returns:
+ - **partyY** (object):  The other party, not partyX.
+
 ### TradeHandler.join
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L175)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L202)]
 
 ```python
 join(self, partB)
@@ -746,30 +783,41 @@ join(self, partB)
 
  > This is used once B decides to join the trade
 
+#### Args:
+ - **partB** (object):  The party accepting the barter.
+
 ### TradeHandler.list
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L253)]
 
 ```python
 list(self)
 ```
 
 
- > Returns two lists of objects on offer, separated by partA/B.
+ > List current offers.
+
+#### Returns:
+ - **offers** (tuple):  A tuple with two lists, (A_offers, B_offers).
 
 ### TradeHandler.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L166)]
 
 ```python
 msg(self, party, string)
 ```
 
 
- > Relay a message to the other party. This allows
- > the calling command to not have to worry about
- > which party they are in the handler.
+ > Relay a message to the other party. This allows the calling
+ > command to not have to worry about which party they are in the
+ > handler.
+
+#### Args:
+ - **party** (object):  One of partA or B. The method will figure
+  out which is which.
+ - **string** (str):  Text to send.
 
 ### TradeHandler.offer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L196)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L231)]
 
 ```python
 offer(self, party, *args)
@@ -780,27 +828,39 @@ offer(self, party, *args)
  > command to do the actual checks that the offer consists
  > of real, valid, objects.
 
+#### Args:
+ - **party** (object):  Who is making the offer
+ - **args** (objects or str):  Offerings.
+
 ### TradeHandler.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L219)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L263)]
 
 ```python
 search(self, offername)
 ```
 
 
- > Returns an object on offer, based on a search criterion.
- > If the search criterion is an integer, treat it as an
- > index to return in the list of offered items
+ > Search current offers.
+
+#### Args:
+ - **offername** (str or int):  Object to search for, or its index in
+  the list of offered items.
+
+#### Returns:
+ - **offer** (object):  An object on offer, based on the search criterion.
 
 ### TradeHandler.unjoin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L187)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L218)]
 
 ```python
 unjoin(self, partB)
 ```
 
 
- > This is used if B decides not to join the trade
+ > This is used if B decides not to join the trade.
+
+#### Args:
+ - **partB** (object):  The party leaving the barter.
 
 
 
@@ -947,7 +1007,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TradeTimeout.at_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L117)]
 
 ```python
 at_repeat(self)
@@ -964,10 +1024,10 @@ at_script_creation(self)
 ```
 
 
- > called when script is first created
+ > Called when script is first created
 
 ### TradeTimeout.is_valid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L121)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/barter.py#L125)]
 
 ```python
 is_valid(self)
