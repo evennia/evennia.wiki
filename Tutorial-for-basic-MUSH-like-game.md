@@ -42,7 +42,13 @@ class Character(DefaultCharacter):
 
 We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it).  To update yourself, run 
 
-     @typeclass/force/reset self=characters.Character
+     @typeclass/force self
+
+This resets your own typeclass (the /force` switch is a safety measure to not do this accidentally), this means that `at_object_creation` is re-run. 
+
+     examine self
+
+Under the "Persistent attributes" heading you should now find the new Attributes set on yourself by `at_object_creation`. 
 
 ## Character Generation
 
