@@ -13,6 +13,8 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 *Let us know if you don't find your project here!*
 
+- [Project Redshift](http://optionalrealities.com/forums/index.php?board=1.0) - Sci-fi RPI-mud under development, using Evennia.
+- [Eidy](http://www.eidy.org/) - Educational game project aiming to use Evennia in combination with a minecraft-like client. 
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
 [](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
 [](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
