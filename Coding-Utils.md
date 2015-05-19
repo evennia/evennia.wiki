@@ -43,7 +43,7 @@ Each of these create-functions have a host of arguments to further customize the
 Normally you can use Python `print` statements to see output to the terminal (if you started Evennia in *interactive mode* with the `-i` switch). This should only be used for debugging though, for real output, use the logger - it will log to the terminal in interactive mode, to the log file otherwise. 
 
 ```python
-     from ev import logger
+     from evennia import logger
      #
      logger.log_err("This is an Error!")
      logger.log_warn("This is a Warning!")
