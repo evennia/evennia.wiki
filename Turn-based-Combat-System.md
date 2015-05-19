@@ -319,7 +319,7 @@ def resolve_combat(combat_handler, actiondict):
                  elif taction == "defend" and random < 0.5:
                      msg = "%s defends against the attack by %s."
                      messages.append(msg % (tchar, char))
-                 elif tacton == "flee":
+                 elif taction == "flee":
                      msg = "%s stops %s from disengaging, with a hit!"
                      flee[tchar] = -2
                      messages.append(msg % (char, tchar))
