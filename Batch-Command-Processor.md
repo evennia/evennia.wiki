@@ -27,8 +27,9 @@ Here are the rules of syntax of an `*.ev` file. You'll find it's really, really 
 - The very last command in the file is not required to end with a comment.
 - You *cannot* nest another `@batchcommand` statement into your batch file. If you want to link many batch-files together, use the `#INSERT` batch instruction instead. You also cannot launch the `@batchcode` command from your batch file, the two batch processors are not compatible.
 
-Below is a version of the example file found in `game/gamesrc/commands/examples/batch_cmds.ev`. 
+Below is a version of the example file found in `evennia/contrib/tutorial_examples/batch_cmds.ev`. 
 
+```bash
     #
     # This is an example batch build file for Evennia. 
     #
@@ -69,8 +70,13 @@ Below is a version of the example file found in `game/gamesrc/commands/examples/
     # Now we drop it so others can see it. 
     # The very last command in the file needs not be ended with #.
     drop button
+```
 
-To test this, run `@batchcommand` on the file. A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. *Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works.*
+To test this, run `@batchcommand` on the file: 
+
+    > @batchcommand contrib.tutorial_examples.batch_cmds
+
+A button will be created, described and dropped in Limbo. All commands will be executed by the user calling the command. *Note that if you interact with the button, you might find that its description changes, loosing your custom-set description above. This is just the way this particular object works.*
 
 ## Interactive mode
 
