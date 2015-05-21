@@ -119,6 +119,10 @@ from commands import command
 Next scroll down and define a new command set at the end of this file, to hold only our chargen-specific command(s): 
 
 ```python
+# up by the other imports of default_cmdsets.py
+
+from evennia import CmdSet
+
 # end of default_cmdsets.py
 
 class ChargenCmdset(CmdSet):
