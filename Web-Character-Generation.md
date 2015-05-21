@@ -1,5 +1,3 @@
-# Setting Up Web Chargen
-
 ## Introduction
 This tutorial assumes you have familiarity with how Django sets up its Model Template View framework, and understand what is happening in the Web Character View tutorial (https://github.com/evennia/evennia/wiki/Web-Character-View-Tutorial). If you don’t understand the listed tutorial or have a grasp of Django basics, please look at the Django tutorial (https://docs.djangoproject.com/en/1.8/intro/) to get a taste of what Django does, before throwing Evennia into the mix.
 
