@@ -44,3 +44,4 @@ These tutorials answers some often asked how-to questions and known stumbling bl
 - [Tutorial: Automatic Tweets of Game Statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
+- [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/)
