@@ -110,19 +110,16 @@ This is a pretty straightforward command. We do some error checking, then set th
 
 Save the file. We will now add it to a new [CmdSet](Command Sets) so it can be accessed (in a full chargen system you would of course have more than one command here).
 
-Open `mygame/commands/default_cmdsets.py` and import your `command.py` module at the top: 
+Open `mygame/commands/default_cmdsets.py` and import your `command.py` module at the top. We also import the default `CmdSet` class for the next step: 
 
 ```python
+from evennia import CmdSet
 from commands import command
 ```
 
-Next scroll down and define a new command set at the end of this file, to hold only our chargen-specific command(s): 
+Next scroll down and define a new command set (based on the base `CmdSet` class we just imported at the end of this file, to hold only our chargen-specific command(s): 
 
 ```python
-# up by the other imports of default_cmdsets.py
-
-from evennia import CmdSet
-
 # end of default_cmdsets.py
 
 class ChargenCmdset(CmdSet):
