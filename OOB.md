@@ -52,9 +52,9 @@ In the simplest case, you can send a raw OOB call directly from Evennia to the c
     obj.msg(oob=((oobcmd1, (arg1, arg2), oobcmd2, (arg1, arg2)))
 ```
 
-Here the `oobcmd` is an OOB command with arguments. This will immediately be sent out to all sessions connected to the object (or none, if it is an un-puppeted object). Which `cmdnames` and arguments are supported depends on which oob functions have been defined.
+Here the `oobcmd` is an OOB command with arguments. This will immediately be sent out to all sessions connected to the object (or none, if it is an un-puppeted object). Which `cmdnames` and arguments are supported depends on which functions the client supports (see your client's respective documentation). 
 
-If want to send to a specific Session you need to supply its session id:
+If you want to send to a specific Session you need to supply its session id:
 
 ```python
    obj.msg(oob=oobcmd, sessid=sessid)
@@ -62,18 +62,20 @@ If want to send to a specific Session you need to supply its session id:
 
 ## Definition of an OOBcommand
 
-When Evennia starts the server will look through all modules listed in the list `settings.OOB_PLUGIN_MODULES`. These are read in order, with the latter in list overloading the ones coming earlier (such as the defaults).
+When Evennia starts, the server will look through all modules listed in the list `settings.OOB_PLUGIN_MODULES`. These are read in order, with the latter entries overloading the ones coming earlier. This makes it easy to overload the defaults.
 
-An OOB command definition module is a Python module with a dictionary `CMD_MAP` that converts functions of the form `funcname(session, *args, **kwargs)` to oob-command names:
+An "OOB command-definition module" is a Python module with a dictionary `CMD_MAP`. This dictionary converts functions of the form `funcname(session, *args, **kwargs)` to oob-command names:
 
 ```python
 
 def funcname(session, *args, **kwargs):
     # oob functionality here
 
-CMD_MAP = {"oobname": funcname}
+CMD_MAP = {"oobcmdname": funcname}
 
 ```
+
+When Evennia receives an OOB command from the Client, it will simply check the `CMD_MAP` to figure out which function to call. 
 
 ## OOBHandler
 
