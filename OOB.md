@@ -91,7 +91,7 @@ OOB_HANDLER.execute_cmd(sessid, "ECHO", "Test")
 
 ### Methods of OOBHandler
 
-`OOBHandler` has several useful methods. They are usually imported from the oob function.
+`OOBHandler` has several useful methods. Many are most often triggered from within the oob function.
 
  - `execute_cmd` is used to execute OOB commands manually.
  - `add/remove_field_monitor` allows you to specify an object and database field to monitor. You also specify which oob function to call when that field changes. Evennia will trigger this update when the field is saved/updated in the database.
