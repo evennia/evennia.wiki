@@ -8,7 +8,9 @@ Evennia allows you to completely customize what kind of controls your game will 
 
 Evennia's OOB communication is based around the [Session](Sessions).  Each Session can set up and manage its own OOB communication. This means that in a game using a higher `MULTISESSION_MODE`, a player can have each character and even each *connection to a character* maintain its own OOB configuration. More persistent OOB commands (such as monitoring changes in a property) does survive a Server reload but *not* a server shutdown or reboot - whenever the Client reconnects it is required to re-negotiate the OOB communication.
 
-Evennia's OOB management has many parts. First let's consider sending OOB data from the client into the server.
+Evennia's OOB management has many parts. 
+
+### Path of OOB data from Client to Evennia
 
 1. *Client->Portal communication*. This is the binary form of the data being sent across the wire from the client. Evenna supports three such communication protocols:
    - [MSDP](http://tintin.sourceforge.net/msdp/), *Mud Server Data Protocol* is a Telnet Protocol that has the advantage of being well documented and described.
@@ -18,12 +20,16 @@ Evennia's OOB management has many parts. First let's consider sending OOB data f
 1. *Sending from Portal to Server* - this is more important to consider on the way back (see below).  All processing of OOB commands happen on the Server side.
 1. *OOBHandler* is the central OOB processor of Evennia, available as `evennia.OOB_HANDLER`. It maintains a list of OOB commands that your game understands. These are functions in a module that you can expand on yourself. If the incoming `OOBcommandname` matches an available command, this will be executed with the accompanying arguments and keyword arguments, otherwise an error message will be returned.
 
+### Path of OOB data from Evennia to the Client
+
 Some OOB command instructions may trigger a return message immediately, but other will not. The instruction may for example tell Evennia to "monitor" a given property (like your current location or health stat) and only send a returns when it changes. Once a return message is to be sent, this is the process:
 
-1. Sending OOB messages from the server is normally done using `msg(oob=("oobcmdname", (args), {kwargs}))`. Using the `oob` keyword will relay the command and its arguments as given. Note that if you use this call, the `oobcmdname` is only used as a label for the remote client to deal with best it can. It will *not* go via `OOBHandler` and `oobcmdname(*args, **kwargs)` will not be executed on the Server side. This is the most common case when returning results from previous (maybe long-running) OOB calls. If you want to force the execution of an OOB command from the Server side, use `OOBhandler.execute_cmd`.
+1. *Creating OOB messages* is normally done using `msg(oob=("oobcmdname", (args), {kwargs}))`. Using the `oob` keyword will relay the command and its arguments as given. Note that if you use this call, the `oobcmdname` is only used as a label for the remote client to deal with best it can. It will *not* go via `OOBHandler` and `oobcmdname(*args, **kwargs)` will not be executed on the Server side. This is the most common case when returning results from previous (maybe long-running) OOB calls. If you want to force the execution of an OOB command from the Server side, use `OOBhandler.execute_cmd`.
 1. *Normalizing* - The `msg(oob=...)` call is parsed and put on the general form `(commandname, (args), {kwargs})`. This may be a list of multiple commands after one another.
 1. *Sending from Server to Portal* - this is an important step to be aware of since you can *not* send raw database objects across the wire. Not only that, neither the Portal nor the remote Client your data is destined for knows anything about database objects at all. So if your data contains any Typeclass instances you must first convert them into their string or number representations; for example you can use `str(obj)` or `obj.key` instead of the naked `obj`.
-1. Based on which protocols the Client has reported to support, the Portal chooses a Protocol for converting the OOB command into a client-sendable form. Note that if the client has reported that it wants both MSDP and GMCP (for example), Evennia will return the message using both protocols, and it is up to the client to handle it. You can change `settings.OOB_PROTOCOLS` to change this behavior.
+1. *Portal->Client communication*. Again, Evennia supports MSDP, GMCP and/or JSON for this step. Based on which protocol(s) the Client has reported to support (this is negotiated automatically when the Client first connects), the Portal converts the normalized OOB command tuple into the appropriate wire protocol format. 
+
+> Note that if the client has reported that it wants both MSDP and GMCP (for example), Evennia will return the message using both protocols, and it is up to the client to handle it. You can change `settings.OOB_PROTOCOLS` to change this behavior.
 
 
 ## Sending using Direct OOB call
