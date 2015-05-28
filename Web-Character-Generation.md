@@ -12,17 +12,29 @@ You should have some familiarity with how Django sets up its Model Template View
 
 Here are some screenshots of the simple app we will be making. 
 
+Index page, with no character application yet done:
+
+***
 ![Index page, with no character application yet done.](https://lh3.googleusercontent.com/-57KuSWHXQ_M/VWcULN152tI/AAAAAAAAEZg/kINTmVlHf6M/w425-h189-no/webchargen_index2.gif)
-*Index page, with no character application yet done.*
+***
 
+Having clicked the "create" link you get to create your character (here we will only have name and background, you can add whatever is needed to fit your game):
+
+***
 ![Character creation.](https://lh3.googleusercontent.com/-ORiOEM2R_yQ/VWcUKgy84rI/AAAAAAAAEZY/B3CBh3FHii4/w607-h60-no/webchargen_creation.gif)
-*Having chosen to click the "create" link you get to create your character (here we will only have name and background, you can add whatever is needed to fit your game).*
+***
 
+Back to the index page. Having entered our character application (we called our character "TestApp") you see it listed:
+
+***
 ![Having entered an application.]( https://lh6.googleusercontent.com/-HlxvkvAimj4/VWcUKjFxEiI/AAAAAAAAEZo/gLppebr05JI/w321-h194-no/webchargen_index1.gif)
-Back to the index page. Having entered our character application (we called our character "TestApp") you see it listed.
+***
 
+We can also view an already written character application by clicking on it - this brings us to the *detail* page:
+
+***
 ![Detail view of character application.](https://lh6.googleusercontent.com/-2m1UhSE7s_k/VWcUKfLRfII/AAAAAAAAEZc/UFmBOqVya4k/w267-h175-no/webchargen_detail.gif)
-We can also view an already written character application by clicking on it - this brings us to the *detail* page. 
+***
 
 ## Installing an App
 
