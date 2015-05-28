@@ -73,7 +73,7 @@ You should consider how you are going to link your application to your player. F
 * The detail display sheet (manages `detail.html`). A page that passively displays the stats of a given Character.
 * Character creation sheet (manages `create.html`). This is the main form with fields to fill in. 
 
-### Index
+### *Index* view
 
 Let’s get started with the index first.
 
@@ -94,7 +94,7 @@ We’ll want characters to be able to see their created characters so let’s
         return render(request, 'chargen/index.html', context)
 ```
 
-### Detail
+### *Detail* view
 
 Our detail page will have pertinent character application information our users can see. Since this is a basic demonstration, our detail page will only show two fields:
 
@@ -117,7 +117,7 @@ We will use the player ID again just to double-check that whoever tries to check
         return render(request, 'chargen/detail.html', context)`
 ```
 
-## Creating
+## *Creating* view
 
 Predictably, our *create* function will be the most complicated of the views, as it needs to accept information from the user, validate the information, and send the information to the server. Once the form content is validated will actually create a playable Character.
 
@@ -286,7 +286,7 @@ URL patterns helps redirect requests from the web browser to the right views. Th
 
 You could change the format as you desire. To make it more secure, you could remove app_id from the "detail" url, and instead just fetch the player’s applications using a unifying field like player_id to find all the character application objects to display.
 
-We must also update the main `mygame/web/urls.py` file (that is, one level up from our chargen app), so the main website knows where our app's views are located. Find the patterns line, and change it to include:
+We must also update the main `mygame/web/urls.py` file (that is, one level up from our chargen app), so the main website knows where our app's views are located. Find the `patterns` variable, and change it to include:
 
 ```python
     # in file mygame/web/urls.py
@@ -316,7 +316,7 @@ This HTML template should hold a list of all the applications the player current
 Please refer back to `views.py` to see where we define the variables these templates make use of.
 
 ```html
-    <!-- file mygame/web/chargen/index.html-->
+    <!-- file mygame/web/chargen/templates/chargen/index.html-->
  
     {% extends "base.html" %}
     {% block content %}
@@ -342,7 +342,7 @@ Please refer back to `views.py` to see where we define the variables these templ
 This page should show a detailed character sheet of their application. This will only show their name and character background. You will likely want to extend this to show many more fields for your game. In a full-fledged character generation, you may want to extend the boolean attribute of submitted to allow players to save character applications and submit them later.
 
 ```html
-    <!-- file mygame/web/chargen/detail.html-->
+    <!-- file mygame/web/chargen/templates/chargen/detail.html-->
 
     {% extends "base.html" %}
     {% block content %}
@@ -367,7 +367,7 @@ This page should show a detailed character sheet of their application. This will
 Our create HTML template will use the Django form we defined back in views.py/forms.py to drive the majority of the application process. There will be a form input for every field we defined in forms.py, which is handy. We have used POST as our method because we are sending information to the server that will update the database. As an alternative, GET would be much less secure. You can read up on documentation elsewhere on the web for GET vs. POST.
 
 ```html
-    <!-- file mygame/web/chargen/create.html-->
+    <!-- file mygame/web/chargen/templates/chargen/create.html-->
 
     {% extends "base.html" %}
     {% block content %}
@@ -386,12 +386,13 @@ Our create HTML template will use the Django form we defined back in views.py/fo
 
 ### Checkpoint: 
 
-* Create a `index.html`, `detail.html` and `create.html` template in your /web/chargen/templates/chargen directory
+* Create a `index.html`, `detail.html` and `create.html` template in your `mygame/web/chargen/templates/chargen` directory
 
-## Wrapping it All Together
+## Activating your new character generation
 
-To sum up, you should have edited or created the following files:
+After finishing this tutorial you should have edited or created the following files:
 
+```bash
 mygame/web/urls.py
 mygame/web/chargen/models.py
 mygame/web/chargen/views.py
@@ -399,10 +400,17 @@ mygame/web/chargen/urls.py
 mygame/web/chargen/templates/chargen/index.html
 mygame/web/chargen/templates/chargen/create.html
 mygame/web/chargen/templates/chargen/detail.html
+```
 
-Once you have all these files in your mygame folder, go ahead and run:
+Once you have all these files stand in your `mygame/`folder and run:
 
+```bash
 evennia makemigrations
 evennia migrate
+```
 
-In your mygame directory in order to create and update the models. Navigate to yourwebsite.com/chargen once you’ve logged in. This should hopefully give you a good starting point in figuring out how you’d like to approach your own web generation. The main difficulties are in setting the appropriate settings on your newly created character object. Thankfully, the Evennia API makes this easy.
+This will create and update the models. If you see any errors at this stage, read the traceback carefully, it should be relatively easy to figure out where the error is. 
+
+Login to the website (you need to have previously registered a Player account with the game to do this). Next you navigate to `http://yourwebsite.com/chargen` (if you are running locally this will be something like `http://localhost:8000/chargen` and you will see your new app in action. 
+
+This should hopefully give you a good starting point in figuring out how you’d like to approach your own web generation. The main difficulties are in setting the appropriate settings on your newly created character object. Thankfully, the Evennia API makes this easy.
