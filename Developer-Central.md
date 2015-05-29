@@ -41,7 +41,7 @@ This page serves as a central nexus for useful information regarding coding usin
 
 #### Typeclasses and related concepts
 
-- [Typeclasses](Typeclasses)
+- [General about Typeclasses](Typeclasses)
   - [Attributes](Attributes)
   - [Nicks](Nicks)
   - [Tags](Tags)
