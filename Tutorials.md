@@ -30,7 +30,7 @@ _Starting tutorials for you who are new to developing with Evennia._
 
 ### Custom objects and typeclasses
 
-_Examples of creating special things existing in your game world_
+_Examples of designing new objects for your game world_
 
 - [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
