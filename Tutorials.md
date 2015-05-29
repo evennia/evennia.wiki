@@ -6,9 +6,9 @@ The main resource for builders are the [Builder Docs](Builder Docs). Coders shou
 
 ### Building
 
-_The act of populating your game world._
+_Help with populating your game world._
 
-- [Tutorial: Building Quick-start](Building Quickstart) - helps you build your first objects using the default Evennia install. 
+- [Tutorial: Building Quick-start](Building Quickstart) - helps you build your first rocks and crates using Evennia's defaults.
 - [Tutorial: Understanding Color Tags](Understanding Color Tags)- explains how you color your game's text.
 - [Introduction: The Tutorial World](Tutorial World Introduction) - this introduces the full (if small) solo-adventure game that comes with the Evennia distribution. It is useful both as an example of building and of coding. 
 
