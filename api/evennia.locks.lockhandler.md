@@ -3,9 +3,7 @@
 
 -------------------
 
-A *lock* defines access to a particular subsystem or property of
-Evennia. For example, the "owner" property can be impmemented as a
-lock. Or the disability to lift an object or to ban users.
+A *lock* defines and usually restricts access to a particular subsystem or property of Evennia. For example, the act of "owning" something may be implemented as a lock. You could also use locks to implement the disability to lift an object or use it to lock users out of certain areas. Locks are also used to restrict access to staff commands and much more.
 
 
 A lock consists of three parts:
