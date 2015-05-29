@@ -20,33 +20,46 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Directory Overview](Directory Overview)
 - [evennia - the flat API](Evennia-API)
   - [Running and Testing Python code](Execute Python Code)
+
+#### Core components
+
 - [Server and Portal](Portal and Server)
   - [Adding new Portal/Server protocols](Custom-Protocols)
   - [Sessions](Sessions)
-  - [Out-of-band communication](OOB)
-  - [Profiler](Profiling) 
   - [Configuration and module plugins](Server Conf)
-  - [Expanding Evennia with new database models](New Models)
-  - [Running and writing unit tests for Evennia](Unit Testing)
+ - [Out-of-band communication](OOB)
+ - [Adding new database models](New Models)
+ - [Running and writing unit tests](Unit Testing)
+ - [Profiler](Profiling) 
+
+#### Commands
+
 - [Command System](Command System)
   - [Commands](Commands) 
   - [Command Sets](Command Sets)
   - [Command Auto-help](Help-System#command-auto-help-system)
+
+#### Typeclasses and related concepts
+
 - [Typeclasses](Typeclasses)
   - [Attributes](Attributes)
   - [Nicks](Nicks)
   - [Tags](Tags)
-    - [Aliases and Permissions](Tags#using-aliases-and-permissions)
+    - [Tags for Aliases and Permissions](Tags#using-aliases-and-permissions)
 - [Objects](Objects)
   - [Characters](Objects#Characters)
   - [Rooms](Objects#Rooms)
   - [Exits](Objects#Exits)
-- [Scripts](Scripts)
-  - [TickerHandler](TickerHandler)
 - [Players](Players)
 - [Communications](Communications)
   - [Channels](https://github.com/evennia/evennia/wiki/Communications#channels)
-- [Locks and Permissions](Locks)
+- [Scripts](Scripts)
+  - [TickerHandler](TickerHandler)
+
+#### Other systems
+
+- [Locks](Locks)
+   - [Permissions](Locks#Permissions)
 - [Help System](Help System)
 - [Web](Web features)
 - [Utils](Coding Utils)
