@@ -289,12 +289,14 @@ Try to `get` the object and you should get the message that we are not strong en
 If you wanted to set this up in python code, it would look something like this:
 
 ```python
-    from ev import create_object
+   
+ from evennia import create_object
     
+    # create, then set the lock
     box = create_object(None, key="box")
     box.locks.add("get:attr_gt(strength, 50)")
     
-    # or we can assign locks right away
+    # or we can assign locks in one goright away
     box = create_object(None, key="box", locks="get:attr_gt(strength, 50)")
     
     # set the attributes
