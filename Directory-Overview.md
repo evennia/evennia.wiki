@@ -6,20 +6,20 @@
    - [`__init__.py`](Evennia-API) - The "flat API" of Evennia resides here. 
    - [`commands/`](Commands) - The command parser and handler.
      - commands/default/ - Holds the default commands. 
-   - [comms/](Communications) - Systems for communicating in-game. 
-   - contrib/ - Optional plugin systems that are too game-specific to include in the core Evennia.
-   - [game_template/] - This folder is copied and becomes the new "game directory" when using `evennia --init`. 
-   - [help/](Help-System) - Handles the storage and  creation of help entries.
-   - locale/ - Contains files needed for different languages ([i18n](Internationalization)).
-   - [locks/](Locks) - The lock system used for restricting access to various objects and functions.
-   - [objects/](Objects) - In-game entities (all types of items and Characters).
-   - [players/](Players) - Out-of-game entities controlled by Sessions (game accounts and chat bots etc)
-   - [scripts/](Scripts) - Out-of-game entities equivalence to Objects, also with timer support. 
-   - [server/](Portal-and-Server) - The core server code, holds all networking code and Session handling.  Also defines the Portal and all connection protocols.
-   - [settings_default.py](Server-Conf#Settings-file) - This is the root settings of Evennia. Copy settings from here to change the configuration of the server. 
-   - [typeclasses/](Typeclasses) - This holds abstract classes defining the typeclass storage and database system.
-   - utils/ - Various miscellaneous resources
-   - [web/](Web-Features) - Web integration files as well as templates that are automatically copied into game folder when doing `evennia --init`.
+   - [`comms/`](Communications) - Systems for communicating in-game. 
+   - `contrib/` - Optional plugin systems that are too game-specific to include in the core Evennia.
+   - [`game_template/`] - This folder is copied and becomes the new "game directory" when using `evennia --init`. 
+   - [`help/`](Help-System) - Handles the storage and  creation of help entries.
+   - `locale/` - Contains files needed for different languages ([i18n](Internationalization)).
+   - [`locks/`](Locks) - The lock system used for restricting access to various objects and functions.
+   - [`objects/`](Objects) - In-game entities (all types of items and Characters).
+   - [`players/`](Players) - Out-of-game entities controlled by Sessions (game accounts and chat bots etc)
+   - [`scripts/`](Scripts) - Out-of-game entities equivalence to Objects, also with timer support. 
+   - [`server/`](Portal-and-Server) - The core server code, holds all networking code and Session handling.  Also defines the Portal and all connection protocols.
+   - [`settings_default.py`](Server-Conf#Settings-file) - This is the root settings of Evennia. Copy settings from here to change the configuration of the server. 
+   - [`typeclasses/`](Typeclasses) - This holds abstract classes defining the typeclass storage and database system.
+   - [`utils/`](Coding Utils) - Various miscellaneous resources
+   - [`web/`](Web-Features) - Web integration files as well as templates that are automatically copied into game folder when doing `evennia --init`.
 
 
 Evennia's main repository (the folder you get when pulling from GIT) has two main directories, `bin/` and `evennia/`. The `bin/` directory holds install-specific things are are not relevant once you have installed Evennia. The interesting stuff is in `evennia`. 
