@@ -2,6 +2,23 @@
 
 Evennia comes with many utilities to help with common coding tasks.  Some of these are part of the command interface but most can be found in the `evennia/utils/` folder. The `evennia/utils/utils.py` module holds a treasure-trove of useful functions. When importing you can get to this module directly as `evennia.utils`. 
 
+## Game time
+
+Evennia tracks the current server time. You can access this time via the `evennia.gametime` shortcut:
+
+```python
+from evennia import gametime
+
+# total running time of the server
+runtime = gametime.runtime()
+# time since latest hard reboot (not including reloads)
+uptime = gametime.uptime()
+# in-game time
+gametime = gametime.gametime()
+```
+
+These times are all given in seconds by default. Giving `format=True` will return a tuple with these seconds converted into years, months, days and so on. You can change how game time relates to the real-world time in your settings (see the default settings file for the variable names).
+
 ## Searching
 
 A common thing to do is to search for objects. The most common time one needs to do this is inside a command body. There it's easiest to use the `search` method defined on all objects. This will search for objects in the same location and inside the caller: 
