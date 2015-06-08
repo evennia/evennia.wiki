@@ -3,8 +3,8 @@
 ## Evennia library layout:
  
  - evennia
-   - [__init__.py](Evennia-API) - The "flat API" of Evennia resides here. 
-   - [commands/](Commands) - The command parser and handler.
+   - [`__init__.py`](Evennia-API) - The "flat API" of Evennia resides here. 
+   - [`commands/`](Commands) - The command parser and handler.
      - commands/default/ - Holds the default commands. 
    - [comms/](Communications) - Systems for communicating in-game. 
    - contrib/ - Optional plugin systems that are too game-specific to include in the core Evennia.
