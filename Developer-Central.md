@@ -63,6 +63,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Help System](Help System)
 - [Web](Web features)
 - [Utils](Coding Utils)
+  - [Getting game time](Coding-Utils#game-time)
   - [Inlinefuncs](TextTags#inline-functions)
   - [Asynchronous execution](Async Process)
   - [Spawner](Spawner)
