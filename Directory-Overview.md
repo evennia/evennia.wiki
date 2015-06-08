@@ -1,5 +1,7 @@
 [](Shows where everything is in the codebase.)
 
+This is an overview of the top-level packages making up the Evennia library. If you cloned the GIT repo, you will find it as the `evennia/` folder. 
+
 ## Evennia library layout:
  
  - evennia
