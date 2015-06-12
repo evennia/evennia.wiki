@@ -148,6 +148,20 @@ matches = ScriptDB.objects.filter(db_key__contains("Combat")
 
 When querying from the database model parent you don't need to use `filter_family` or `get_family` - you will always query all children on the database model.
 
+## Updating existing typeclass instances
+
+If you already have created instances of Typeclasses, you can modify the *Python code* at any time - due to how Python inheritance works your changes will automatically be applied to all children once you have reloaded the server.
+
+However, database-saved data, like `db_*` fields, [Attributes](Attributes), [Tags](Tags) etc, are not themselves embedded into the class and will *not* be updated automatically. This you need to manage yourself, by searching for all relevant objects and updating or adding the data:
+
+```python
+# add a worth Attribute to all existing Furniture
+for obj in Furniture.objects.all():
+    # this will loop over all Furniture instances
+    obj.db.worth = 100
+```
+
+It is recommended that you plan your game properly before starting to build, to avoid having to retroactively update objects more than necessary. 
 
 ## How typeclasses actually work
 
