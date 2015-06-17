@@ -71,7 +71,7 @@ Open `command.py` file. It contains documented empty templates for the base comm
 Add the following to the end of the `command.py` file: 
 
 ```python
-# end of commands.py
+# end of command.py
 from evennia import Command # just for clarity; already imported above
 
 class CmdSetPower(Command):
@@ -183,7 +183,7 @@ Attacking in this simple system means rolling a random "combat score" influenced
     > +attack
     You +attack with a combat score of 12!
 
-Go back to `mygame/commands/commands.py` and add the command to the end like this: 
+Go back to `mygame/commands/command.py` and add the command to the end like this: 
 
 ```python    
 import random
@@ -225,7 +225,7 @@ What we do here is simply to generate a "combat score" using Python's inbuilt `r
 To make the `+attack` command available to you in game, go back to `mygame/commands/command.py` and scroll down to the `CharacterCmdSet` class. At the correct place add this line: 
 
 ```python
-self.add(mushcommands.CmdAttack)
+self.add(command.CmdAttack())
 ```
 
 `@reload` Evennia and the `+attack` command should be available to you. Run it and use e.g. `@ex` to make sure the `combat_score` attribute is saved correctly. 
@@ -288,7 +288,7 @@ We need a command for creating the NPC, this is a very straightforward command:
     > +createnpc Anna
     You created the NPC 'Anna'.  
 
-At the end of `commands.py`, create our new command:
+At the end of `command.py`, create our new command:
 
 ```python
 from evennia import create_object
@@ -351,7 +351,7 @@ The `@set` command is too generally powerful though, and thus only available to 
     > +editNPC Anna/power = 10
     Set Anna's property 'power' to 10. 
 
-This is a slightly more complex command. It goes at the end of your `commands.py` file as before. 
+This is a slightly more complex command. It goes at the end of your `command.py` file as before. 
 
 ```python
 class CmdEditNPC(Command):
@@ -443,7 +443,7 @@ The NPC, since it inherited our Character typeclass has access to most commands 
     +npc Anna = say Hello!
     Anna says, 'Hello!'
 
-Again, add to the end of your `commands.py` module:
+Again, add to the end of your `command.py` module:
 
 ```python
 class CmdNPC(Command):
