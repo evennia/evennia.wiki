@@ -29,7 +29,9 @@ All the commands in the default command sets should have their doc-strings forma
       """
 ```
 
-Two spaces are used for indentation in all default commands. The `Switches` and `Examples` headers are optional. Here is the `nick` command as an example: 
+Two spaces are used for indentation in all default commands. As per standard computer convention, square brackets `[ ]` surround *optional arguments* whereas angled brackets `< >` surround a _description_ of what to write rather than the exact syntax. The `Switches` and `Examples` blocks are added as required by the Command.  
+
+Here is the `nick` command as an example: 
 
 ```python
       """
