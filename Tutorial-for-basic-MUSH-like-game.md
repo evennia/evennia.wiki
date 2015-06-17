@@ -222,7 +222,7 @@ class CmdAttack(Command):
 
 What we do here is simply to generate a "combat score" using Python's inbuilt `random.randint()` function. We then store that and echo the result to everyone involved. 
 
-To make the `+attack` command available to you in game, go back to `mygame/commands/command.py` and scroll down to the `CharacterCmdSet` class. At the correct place add this line: 
+To make the `+attack` command available to you in game, go back to `mygame/commands/default_cmdsets.py` and scroll down to the `CharacterCmdSet` class. At the correct place add this line: 
 
 ```python
 self.add(command.CmdAttack())
