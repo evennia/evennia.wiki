@@ -35,7 +35,7 @@ All classes inheriting from the table above share one important feature and two 
  
     ```python
     def __init__(self, **kwargs):
-        # content
+        # my content
         super(MyTypeclass, self).__init__(**kwargs)
         # my content
     ```
