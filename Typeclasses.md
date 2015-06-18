@@ -31,7 +31,14 @@ All classes inheriting from the table above share one important feature and two 
          pass
     ```
 
- 1. Its `__init__` method should normally not be overloaded. This has mostly to do with the fact that the `__init__` method is not called in a predictable way.  One normally uses the `at_*_creation` hook for setting things the very first time the typeclass is saved to the database or the `at_init` hook which is called every time the object is cached to memory. 
+ 1. Its `__init__` method should normally not be overloaded. This has mostly to do with the fact that the `__init__` method is not called in a predictable way.  One normally uses the `at_*_creation` hook for setting things the very first time the typeclass is saved to the database or the `at_init` hook which is called every time the object is cached to memory. If `__init__` *is* called for some reason, it must accept arbitrary keyword arguments. It *must* also use `super` to call its parent. So something like this: 
+ 
+    ```python
+    def __init__(self, **kwargs):
+        # content
+        super(MyTypeclass, self).__init__(**kwargs)
+        # my content
+    ```
 
 Apart from this, a typeclass works like a normal Python class and you can treat it as such. 
 
