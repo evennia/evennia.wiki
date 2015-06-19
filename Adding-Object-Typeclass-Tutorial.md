@@ -46,3 +46,13 @@ Say you want to create a new "Heavy" object-type that characters should not have
 1. Once you are done, log into the game with a build-capable account and do `@create/drop rock:objects.Heavy` to drop a new heavy "rock" object in your location. Next try to pick it up (`@quell` yourself first if you are a superuser).
 
 Note that the [Locks](locks) and [Attribute](Attribute) which are set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example.
+
+## Updating existing objects
+
+If you already have some `Heavy` objects created and you add a new `Attribute` in `at_object_creation`, you will find that those existing objects will not have this Attribute. This is not so strange, since `at_object_creation` is only called once, it will not be called again just because you update it. You need to update existing objects manually. 
+
+If the number of objects is limited, you can use `@typeclass/force objectname` to force a re-initialization of the object. If there are multiple objects you can use `@py` to loop over the objects you need: 
+
+```
+@py from typeclasses.objects import Heavy; [obj.at_object_creation() for obj in Heavy.objects.all()]
+``` 
