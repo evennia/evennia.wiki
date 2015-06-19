@@ -22,7 +22,8 @@ The prototype dictionary allows the following (optional) keys and corresponding 
  - `destination` - a valid `#dbref`. Only used by exits.
  - `permissions` - string or list of permission strings, like `["Players", "may_use_red_door"]`
  - `locks` - a [lock-string](Locks).
- - `aliases` - string or list of strings for use as aliases,
+ - `aliases` - string or list of strings for use as aliases
+ - `tags` - string or list of strings for use as [Tags](Tags). These will have no set tag category.
  - `prototype` - points to the name of a parent prototype dictionary.  The parent slots are used if not overloaded in this prototype.  Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
  - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name).
  - any other keywords are interpreted as [Attributes](Attributes) and their values.
@@ -82,7 +83,7 @@ With the above prototypes loaded you could then use `@spawn` to easily add troll
 
 You could also customize the prototype directly on the command line: 
 
-    @spawn {"prototype":"TROLL_SHAMAN", key:"Gorat the wise"}
+    @spawn {"prototype":"TROLL_SHAMAN", key:"Gorat the wise", tags=["evil", "quest-giver"]}
 
 This would spawn a new troll in the same location. It would get the custom key but otherwise be initialized with all the properties associated with a `TROLL_SHAMAN` (and, by inheritance, that of a `TROLL` as well). 
 
