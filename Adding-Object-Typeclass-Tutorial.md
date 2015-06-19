@@ -47,6 +47,23 @@ Say you want to create a new "Heavy" object-type that characters should not have
 
 Note that the [Locks](locks) and [Attribute](Attribute) which are set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example.
 
+## Storing data on initialization
+
+The `at_object_creation` is only called once, when the object is first created. This makes it ideal for database-bound things like Attributes. But sometimes you want to create temporary properties (things that are not to be stored in the database but still always exist every time the object is created). Such properties can be initialized in the `at_init` method on the object. `at_init` is called every time the object is loaded into memory. 
+
+> Note: It's usually pointless and wasteful to assign database data in `at_init`, since this will hit the database with the same value over and over. Put those in `at_object_creation` instead. 
+
+You are wise to use `ndb` (non-database Attributes) to store these properties, since ndb-properties are protected against being cached out in various ways and also allows you to list them using various in-game tools:
+
+```python
+def at_init(self):
+    self.ndb.counter = 0
+    self.ndb.mylist = []
+```
+
+> Note: As mentioned in the [Typeclasses](Typeclasses) documentation, `at_init` replaces the use of the standard `__init__` method of typeclasses due to how the latter may be called in situations other than you'd expect. So use `at_init` where you would normally use `__init__`. 
+
+
 ## Updating existing objects
 
 If you already have some `Heavy` objects created and you add a new `Attribute` in `at_object_creation`, you will find that those existing objects will not have this Attribute. This is not so strange, since `at_object_creation` is only called once, it will not be called again just because you update it. You need to update existing objects manually. 
