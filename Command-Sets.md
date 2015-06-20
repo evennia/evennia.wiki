@@ -112,9 +112,15 @@ There are a few extra flags one can set on CmdSets in order to modify how they w
     - `None` (default): No duplicates are allowed and the cmdset being merged "onto" the old one will take precedence. The result will be unique commands. *However*, the system will assume this value to be `True` for cmdsets on Objects, to avoid dangerous clashes. This is usually the safe bet. 
     - `False`: Like `None` except the system will not auto-assume any value for cmdsets defined on Objects.
     - `True`: Same-named, same-prio commands will merge into the same cmdset.  This will lead to a multimatch error (the user will get a list of possibilities in order to specify which command they meant).  If this flag is set to `True`, the merged set can have multiple commands with the same key. This will usually lead to multi-match errors for the player. This is is useful e.g. for on-object cmdsets (example: There is a `red button` and a `green button` in the room. Both have a `press button` command, in cmdsets with the same priority. This flag makes sure that just writing `press button` will force the Player to define just which object's command was intended).
-- `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the player (nor from rooms) when building the merged set. Exit commands will still be included.
-- `no_exits` - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from exits.
-- `no_channels` (bool) - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from available in-game channels.
+- `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the player (nor from rooms) when building the merged set. Exit commands will still be included. This flag can have three values:
+    - `None` (default): Use the explicit `True/False` setting of some other cmdset (also lower-prio ones) merged with this one. If not set explicitly anywhere, this is the same as `False`.
+    - `True`/`False`: Explicitly turn on/off. If Multiple explicit settings are merged together, these take precendence in priority order. 
+- `no_exits` - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from exits. This flag can have three values:
+    - `None` (default): Use the explicit `True/False` setting of some other cmdset (also lower-prio ones) merged with this one. If not set explicitly anywhere, this is the same as `False`.
+    - `True`/`False`: Explicitly turn on/off. If Multiple explicit settings are merged together, these take precendence in priority order. 
+- `no_channels` (bool) - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from available in-game channels. This flag can have three values:
+    - `None` (default): Use the explicit `True/False` setting of some other cmdset (also lower-prio ones) merged with this one. If not set explicitly anywhere, this is the same as `False`.
+    - `True`/`False`: Explicitly turn on/off. If Multiple explicit settings are merged together, these take precendence in priority order. 
 
 ## Adding and merging command sets
 
