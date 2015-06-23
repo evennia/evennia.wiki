@@ -197,6 +197,18 @@ Beyond the properties Evennia always assigns to the command at run-time
    could be useful if you either want to write your help entries
    manually or hide the existence of a command from ``help``\ ’s
    generated list.
+-  ``is_exit`` (bool) - this marks the command as being used for an
+   in-game exit. This is, by default, set by all Exit objects and you
+   should not need to set it manually unless you make your own Exit
+   system. It is used for optimization and allows the cmdhandler to
+   easily disregard this command when the cmdset has its ``no_exits``
+   flag set.
+-  ``is_channel`` (bool)- this marks the command as being used for an
+   in-game channel. This is, by default, set by all Channel objects and
+   you should not need to set it manually unless you make your own
+   Channel system. is used for optimization and allows the cmdhandler to
+   easily disregard this command when its cmdset has its ``no_channels``
+   flag set.
 
 You should also implement at least two methods, ``parse()`` and
 ``func()`` (You could also implement ``perm()``, but that’s not needed

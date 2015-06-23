@@ -41,7 +41,9 @@ corresponding values:
 -  ``permissions`` - string or list of permission strings, like
    ``["Players", "may_use_red_door"]``
 -  ``locks`` - a `lock-string`_.
--  ``aliases`` - string or list of strings for use as aliases,
+-  ``aliases`` - string or list of strings for use as aliases
+-  ``tags`` - string or list of strings for use as `Tags`_. These will
+   have no set tag category.
 -  ``prototype`` - points to the name of a parent prototype dictionary.
    The parent slots are used if not overloaded in this prototype.
    Inheritance will recursively follow the tree until it comes to a
@@ -134,7 +136,7 @@ You could also customize the prototype directly on the command line:
 
 ::
 
-    @spawn {"prototype":"TROLL_SHAMAN", key:"Gorat the wise"}
+    @spawn {"prototype":"TROLL_SHAMAN", key:"Gorat the wise", tags=["evil", "quest-giver"]}
 
 This would spawn a new troll in the same location. It would get the
 custom key but otherwise be initialized with all the properties
@@ -197,5 +199,6 @@ selection of flowers, cutlery or armor pieces instead.
 
 .. _Objects: Objects.html
 .. _lock-string: Locks.html
+.. _Tags: Tags.html
 .. _Attributes: Attributes.html
 .. _Typeclass: Typeclasses.html

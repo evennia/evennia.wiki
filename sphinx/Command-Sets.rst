@@ -245,22 +245,38 @@ up on `next section`_ for some of these to make sense.
 -  ``no_objs`` this is a flag for the cmdhandler that builds the set of
    commands available at every moment. It tells the handler not to
    include cmdsets from objects around the player (nor from rooms) when
-   building the merged set. Exit commands will still be included.
+   building the merged set. Exit commands will still be included. This
+   flag can have three values:
+
+   -  ``None`` (default): Use the explicit ``True/False`` setting of
+      some other cmdset (also lower-prio ones) merged with this one. If
+      not set explicitly anywhere, this is the same as ``False``.
+   -  ``True``/``False``: Explicitly turn on/off. If Multiple explicit
+      settings are merged together, these take precendence in priority
+      order.
+
 -  ``no_exits`` - this is a flag for the cmdhandler that builds the set
    of commands available at every moment. It tells the handler not to
-   include cmdsets from exits.
--  ``is_exit`` (bool) - this marks the cmdset as being used for an
-   in-game exit. This allows the cmdhandler to easily disregard this
-   cmdset when other cmdsets have their ``no_exits`` flag set. It is set
-   directly by the Exit object as part of initializing its cmdset.
+   include cmdsets from exits. This flag can have three values:
+
+   -  ``None`` (default): Use the explicit ``True/False`` setting of
+      some other cmdset (also lower-prio ones) merged with this one. If
+      not set explicitly anywhere, this is the same as ``False``.
+   -  ``True``/``False``: Explicitly turn on/off. If Multiple explicit
+      settings are merged together, these take precendence in priority
+      order.
+
 -  ``no_channels`` (bool) - this is a flag for the cmdhandler that
    builds the set of commands available at every moment. It tells the
-   handler not to include cmdsets from available in-game channels.
--  ``is_channel`` (bool)- this marks the cmdset as being used for an
-   in-game channel. It allows the cmdhandler to easily disregard this
-   cmdset when other cmdsets have their ``no_channels`` flag set. It is
-   set directly by the Channel object as part of initializing its
-   cmdset.
+   handler not to include cmdsets from available in-game channels. This
+   flag can have three values:
+
+   -  ``None`` (default): Use the explicit ``True/False`` setting of
+      some other cmdset (also lower-prio ones) merged with this one. If
+      not set explicitly anywhere, this is the same as ``False``.
+   -  ``True``/``False``: Explicitly turn on/off. If Multiple explicit
+      settings are merged together, these take precendence in priority
+      order.
 
 Adding and merging command sets
 -------------------------------

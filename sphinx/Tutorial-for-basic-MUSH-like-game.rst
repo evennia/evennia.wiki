@@ -1,36 +1,35 @@
 Tutorial for basic MUSH like game
 =================================
 
-This is a not-so short tutorial on building a simple MUSH-like game in
-Evennia. Even if you are not interested in MUSH:es, this is a good first
-game-type to try out since it’s not so code heavy. The concepts are of
-course useful as a reference also to those wanting to make other types
-of games.
+This tutorial lets you code a small but complete and functioning
+MUSH-like game in Evennia. A `MUSH`_ is, for our purposes, a class of
+roleplay-centric games focused on free form storytelling. Even if you
+are not interested in MUSH:es, this is still a good first game-type to
+try since it’s not so code heavy. You will be able to use the same
+principles for building other types of games.
 
-The step-by-step tutorial will go through how to practically build
-necessary game systems and you will end up with a small but functioning
-game. The tutorial starts from scratch. If you did the `First Steps
-Coding`_ tutorial already you should have some ideas about how to do
-some of the steps already.
+The tutorial starts from scratch. If you did the `First Steps Coding`_
+tutorial already you should have some ideas about how to do some of the
+steps already.
 
 The following are the (very simplistic and cut-down) features we will
 implement (this was taken from a feature request from a MUSH user new to
 Evennia). A Character in this system should:
 
--  Have a “Power” score from 1 to 10 that measures how strong they are.
-   (stand-in for the stat system)
--  Have a command (e.g. +setpower 4) that sets their power. (stand-in
-   for character generation code)
--  Have a command (e.g. +attack) that lets them roll their power and
-   produce a Combat Score between 1 and 10\*Power, displaying the result
-   and editing their object to record this number. (stand-in for
-   +actions in the command code)
+-  Have a “Power” score from 1 to 10 that measures how strong they are
+   (stand-in for the stat system).
+-  Have a command (e.g. ``+setpower 4``) that sets their power (stand-in
+   for character generation code).
+-  Have a command (e.g. ``+attack``) that lets them roll their power and
+   produce a “Combat Score” between ``1`` and ``10*Power``, displaying
+   the result and editing their object to record this number (stand-in
+   for ``+actions`` in the command code).
 -  Have a command that displays everyone in the room and what their most
-   recent Combat Score roll was. (stand-in for the combat code)
--  Have a command (e.g. +createNPC Jenkins) that creates an NPC with
-   full abilities
--  Have a command to control NPCs, such as +npc/cmd (name)=(command)
-   (stand-in for the NPC code)
+   recent “Combat Score” roll was (stand-in for the combat code).
+-  Have a command (e.g. ``+createNPC Jenkins``) that creates an NPC with
+   full abilities.
+-  Have a command to control NPCs, such as ``+npc/cmd (name)=(command)``
+   (stand-in for the NPC controlling code).
 
 In this tutorial we will assume you are starting from an empty database
 without any previous modifications.
@@ -77,7 +76,18 @@ yourself, run
 
 ::
 
-     @typeclass/force/reset self=characters.Character
+     @typeclass/force self
+
+This resets your own typeclass (the
+/force``switch is a safety measure to not do this accidentally), this means that``\ at\_object\_creation\`
+is re-run.
+
+::
+
+     examine self
+
+Under the “Persistent attributes” heading you should now find the new
+Attributes set on yourself by ``at_object_creation``.
 
 Character Generation
 --------------------
@@ -124,7 +134,7 @@ Add the following to the end of the ``command.py`` file:
 
 .. code:: python
 
-    # end of commands.py
+    # end of command.py
     from evennia import Command # just for clarity; already imported above
 
     class CmdSetPower(Command):
@@ -169,14 +179,17 @@ accessed (in a full chargen system you would of course have more than
 one command here).
 
 Open ``mygame/commands/default_cmdsets.py`` and import your
-``command.py`` module at the top:
+``command.py`` module at the top. We also import the default ``CmdSet``
+class for the next step:
 
 .. code:: python
 
+    from evennia import CmdSet
     from commands import command
 
-Next scroll down and define a new command set at the end of this file,
-to hold only our chargen-specific command(s):
+Next scroll down and define a new command set (based on the base
+``CmdSet`` class we just imported at the end of this file, to hold only
+our chargen-specific command(s):
 
 .. code:: python
 
@@ -288,8 +301,8 @@ influenced by the ``power`` stat set during Character generation:
     > +attack
     You +attack with a combat score of 12!
 
-Go back to ``mygame/commands/commands.py`` and add the command to the
-end like this:
+Go back to ``mygame/commands/command.py`` and add the command to the end
+like this:
 
 .. code:: python
 
@@ -331,12 +344,12 @@ inbuilt ``random.randint()`` function. We then store that and echo the
 result to everyone involved.
 
 To make the ``+attack`` command available to you in game, go back to
-``mygame/commands/command.py`` and scroll down to the
+``mygame/commands/default_cmdsets.py`` and scroll down to the
 ``CharacterCmdSet`` class. At the correct place add this line:
 
 .. code:: python
 
-    self.add(mushcommands.CmdAttack)
+    self.add(command.CmdAttack())
 
 ``@reload`` Evennia and the ``+attack`` command should be available to
 you. Run it and use e.g. ``@ex`` to make sure the ``combat_score``
@@ -443,7 +456,7 @@ command:
     > +createnpc Anna
     You created the NPC 'Anna'.  
 
-At the end of ``commands.py``, create our new command:
+At the end of ``command.py``, create our new command:
 
 .. code:: python
 
@@ -533,7 +546,7 @@ useful. Let’s make a ``+editNPC`` command.
     Set Anna's property 'power' to 10. 
 
 This is a slightly more complex command. It goes at the end of your
-``commands.py`` file as before.
+``command.py`` file as before.
 
 .. code:: python
 
@@ -645,7 +658,7 @@ commands). This makes the ``+npc`` command simple:
     +npc Anna = say Hello!
     Anna says, 'Hello!'
 
-Again, add to the end of your ``commands.py`` module:
+Again, add to the end of your ``command.py`` module:
 
 .. code:: python
 
@@ -725,6 +738,7 @@ determine a result.
 For more specific ideas, see the `other tutorials and hints`_ as well
 | as the `Developer Central`_.
 
+.. _MUSH: http://en.wikipedia.org/wiki/MUSH
 .. _First Steps Coding: First-Steps-Coding.html
 .. _Attributes: Attributes.html
 .. _Command: Commands.html

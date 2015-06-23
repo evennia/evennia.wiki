@@ -64,7 +64,11 @@ Here is how you add a new database table:
    under the main Evennia program. For this example we’ll call it
    “myapp”. Run the following (you need to have a working Evennia
    running before you do this, so make sure you have run the steps in
-   `Getting Started`_ first): cd mygame/world evennia startapp myapp
+   `Getting Started`_ first):
+
+   ::
+
+       cd mygame/world evennia startapp myapp
 
 #. A new folder ``myapp`` is created.
 #. The ``myapp`` folder contains a few empty default files. What we are
@@ -84,8 +88,10 @@ Here is how you add a new database table:
 
 #. From ``mygame/``, run
 
-   | evennia makemigrations
-   | evennia migrate
+   ::
+
+       evennia makemigrations
+       evennia migrate
 
 This will add your new database table to the database. If you have put
 your game under version control (and `you should`_), don’t forget to

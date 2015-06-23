@@ -27,12 +27,17 @@ in a property) does survive a Server reload but *not* a server shutdown
 or reboot - whenever the Client reconnects it is required to
 re-negotiate the OOB communication.
 
-Evennia’s OOB management has many parts. First let’s consider sending
-OOB data from the client into the server.
+Evennia’s OOB management has many parts.
 
-#. *Client->Portal communication*. This is the binary form of the data
-   being sent across the wire from the client. Evenna supports three
-   such communication protocols:
+Protocol identification
+~~~~~~~~~~~~~~~~~~~~~~~
+
+When a new Client connects to Evennia, it is usually up to that Client
+to tell Evennia that it supports OOB and want to use it. This is so that
+the binary OOB data Evennia and the Client exchange over the wire is on
+a form both sides understand.
+
+Evenna supports three OOB communication protocols:
 
 -  `MSDP`_, *Mud Server Data Protocol* is a Telnet Protocol that has the
    advantage of being well documented and described.
@@ -42,25 +47,43 @@ OOB data from the client into the server.
    seemingly using the `Ironrealms`_ example or looking at how other
    muds do it.
 -  `JSON`_, *Javascript Object Notation* is a commonly used standard for
-   web data serialization. It is used by our webclient.
+   web data serialization. It is used by our websocket webclient.
 
+Telnet clients use a so-called telnet *subnegotiation* handshake to tell
+Evennia which, if any OOB protocols they support. The websocket
+webclient is controlled by us and when it connects Evennia always
+activates OOB via JSON.
+
+Path of OOB data from Client to Evennia
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. *Client->Portal communication*. This is the binary form of the data
+   being sent across the wire from the client. As mentioned above, MSDP,
+   GMCP and JSON are supported.
 #. *Decoding* is the first thing Evennia’s Portal does when receiving
    what it identifies as an OOB message. Evennia can handle all three
-   forms of communication independently. It decodes the data stream,
-   parses it and converts it into the general form
-   ``"OOBcommandname", (args,), {kwargs})``. Here, the
-   ``OOBcommandname`` is the name of the instruction the client wants to
-   send to the server.
+   supported OOB protocols independently. It decodes the data stream and
+   identifies the relevant parts of the message.
+#. *Normalization* means that Evennia takes the parsed stream and
+   converts it into a generic tuple
+   ``("oocommandname", (args,), {kwargs})`` that is identical regardless
+   of which protocol was used to receive it. Here, ``oocommandname`` is
+   the name of the “oob command” instruction the client wants to send to
+   the server and ``args``/``kwargs`` are the arguments to use with that
+   command.
 #. *Sending from Portal to Server* - this is more important to consider
    on the way back (see below). All processing of OOB commands happen on
    the Server side.
 #. *OOBHandler* is the central OOB processor of Evennia, available as
    ``evennia.OOB_HANDLER``. It maintains a list of OOB commands that
    your game understands. These are functions in a module that you can
-   expand on yourself. If the incoming ``OOBcommandname`` matches an
+   expand on yourself. If the incoming ``oobcommandname`` matches an
    available command, this will be executed with the accompanying
    arguments and keyword arguments, otherwise an error message will be
    returned.
+
+Path of OOB data from Evennia to the Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Some OOB command instructions may trigger a return message immediately,
 but other will not. The instruction may for example tell Evennia to
@@ -68,29 +91,40 @@ but other will not. The instruction may for example tell Evennia to
 and only send a returns when it changes. Once a return message is to be
 sent, this is the process:
 
-#. ``msg(oob=("oobcmdname", (args), {kwargs}))`` is the way to send OOB
-   messages from the server side. Using the ``oob`` keyword will relay
-   the command and its arguments as given. Note that this call will not
-   go via ``OOBHandler`` (so the command will not be executed on the
-   Server side). If you want that, use ``OOBHandler.execute_cmd()``.
+#. *Creating OOB messages* is normally done using
+   ``msg(oob=("oobcmdname", (args), {kwargs}))``. Using the ``oob``
+   keyword will relay the command and its arguments as given.
+
+-  Note that if you use ``msg`` the ``oobcmdname`` and its arguments are
+   only used as a label for the remote client to deal with best it can.
+   It will *not* go via ``OOBHandler`` and thus
+   ``oobcmdname(*args, **kwargs)`` will not be executed. This is the
+   most common case when returning results from previous (maybe
+   long-running) OOB calls. An example might be
+   ``msg(oob="current_health", (12,),{})`` to update a health bar. If
+   you do want to force the execution of an OOB command from the Server
+   side, use ``OOBhandler.execute_cmd`` instead.
+
 #. *Normalizing* - The ``msg(oob=...)`` call is parsed and put on the
    general form ``(commandname, (args), {kwargs})``. This may be a list
    of multiple commands after one another.
-#. *Sending from Server to Portal* - you must be aware that this
-   happens, because you can *not* send raw database objects across the
-   wire. Therefore you must make sure that if you send any database
-   Objects/Typeclass instances across, you first convert them into their
-   string representations using something like ``str(myobject)``, or
-   send ``obj.key`` instead of the naked ``obj``. Remember, the Portal
-   does not deal with database objects and the Clients have no use for
-   them either. Repeat: So clean the output before sending.
-#. Based on which protocols the Client has reported to support, the
-   Portal chooses a Protocol for converting the OOB command into a
-   client-sendable form. Note that if the client has reported that it
-   wants both MSDP and GMCP (for example), Evennia will return the
-   message using both protocols, and it is up to the client to handle
-   it. You can change ``settings.OOB_PROTOCOLS`` to change this
-   behavior.
+#. *Sending from Server to Portal* - this is an important step to be
+   aware of since you can *not* send raw database objects across the
+   wire - this will lead to an AMP error. It is also pointless since
+   neither the Portal nor the remote Client knows anything about
+   database objects at all. So if your data contains any Typeclass
+   instances you must first convert them into their string- or number
+   representations; for example you can use ``str(obj)`` or ``obj.key``
+   instead of the naked ``obj``.
+#. *Portal->Client communication*. Again, Evennia supports MSDP, GMCP
+   and/or JSON for this step. Based on which protocol(s) the Client has
+   reported to support, the Portal converts the normalized OOB command
+   tuple into the appropriate wire protocol format.
+
+    Note that if the client has reported that it wants both MSDP and
+    GMCP (for example), Evennia will return the message using both
+    protocols, and it is up to the client to handle it. You can change
+    ``settings.OOB_PROTOCOLS`` to change this behavior.
 
 Sending using Direct OOB call
 -----------------------------
@@ -111,9 +145,11 @@ example.
 Here the ``oobcmd`` is an OOB command with arguments. This will
 immediately be sent out to all sessions connected to the object (or
 none, if it is an un-puppeted object). Which ``cmdnames`` and arguments
-are supported depends on which oob functions have been defined.
+are supported depends on which functions the client supports (see your
+client’s respective documentation).
 
-If want to send to a specific Session you need to supply its session id:
+If you want to send to a specific Session you need to supply its session
+id:
 
 .. code:: python
 
@@ -122,13 +158,13 @@ If want to send to a specific Session you need to supply its session id:
 Definition of an OOBcommand
 ---------------------------
 
-When Evennia starts the server will look through all modules listed in
+When Evennia starts, the server will look through all modules listed in
 the list ``settings.OOB_PLUGIN_MODULES``. These are read in order, with
-the latter in list overloading the ones coming earlier (such as the
-defaults).
+the latter entries overloading the ones coming earlier. This makes it
+easy to overload the defaults.
 
-An OOB command definition module is a Python module with a dictionary
-``CMD_MAP`` that converts functions of the form
+An “OOB command-definition module” is a Python module with a dictionary
+``CMD_MAP``. This dictionary converts functions of the form
 ``funcname(session, *args, **kwargs)`` to oob-command names:
 
 .. code:: python
@@ -137,7 +173,10 @@ An OOB command definition module is a Python module with a dictionary
     def funcname(session, *args, **kwargs):
         # oob functionality here
 
-    CMD_MAP = {"oobname": funcname}
+    CMD_MAP = {"oobcmdname": funcname}
+
+When Evennia receives an OOB command from the Client, it will simply
+check the ``CMD_MAP`` to figure out which function to call.
 
 OOBHandler
 ----------
@@ -157,8 +196,8 @@ detected coming from the Client. But you can also call it directly:
 Methods of OOBHandler
 ~~~~~~~~~~~~~~~~~~~~~
 
-``OOBHandler`` has several useful methods. They are usually imported
-from the oob function.
+``OOBHandler`` has several useful methods. Many are most often triggered
+from within the oob function.
 
 -  ``execute_cmd`` is used to execute OOB commands manually.
 -  ``add/remove_field_monitor`` allows you to specify an object and

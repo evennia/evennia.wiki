@@ -558,10 +558,17 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 
     Usage:
       @desc [<obj> =] <description>
+<<<<<<< HEAD
 
     Switches:
       edit - Open up a line editor for more advanced editing.
 
+=======
+
+    Switches:
+      edit - Open up a line editor for more advanced editing.
+
+>>>>>>> master
     Sets the "desc" attribute on an object. If an object is not given,
     describe the current room.
 ```
@@ -776,7 +783,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     object.
 
     Lockstring is on the form
-       'access_type:[NOT] func1(args)[ AND|OR][ NOT] func2(args) ...]
+       access_type:[NOT] func1(args)[ AND|OR][ NOT] func2(args) ...]
     Where func1, func2 ... valid lockfuncs with or without arguments.
     Separator expressions need not be capitalized.
 
@@ -1752,7 +1759,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     define a personal alias/nick
 
     Usage:
-      nick[/switches] <nickname> = [<string>]
+      nick[/switches] <nickname> [= [<string>]]
       alias             ''
 
     Switches:
@@ -1764,6 +1771,8 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     Examples:
       nick hi = say Hello, I'm Sarah!
       nick/object tom = the tall man
+      nick hi              (shows the nick substitution)
+      nick hi =            (removes nick 'hi')
 
     A 'nick' is a personal shortcut you create for your own use. When
     you enter the nick, the alternative string will be sent instead.

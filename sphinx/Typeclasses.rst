@@ -56,7 +56,16 @@ and two important limitations:
    in a predictable way. One normally uses the ``at_*_creation`` hook
    for setting things the very first time the typeclass is saved to the
    database or the ``at_init`` hook which is called every time the
-   object is cached to memory.
+   object is cached to memory. If ``__init__`` *is* called for some
+   reason, it must accept arbitrary keyword arguments. It *must* also
+   use ``super`` to call its parent. So something like this:
+
+   .. code:: python
+
+       def __init__(self, **kwargs):
+           # my content
+           super(MyTypeclass, self).__init__(**kwargs)
+           # my content
 
 Apart from this, a typeclass works like a normal Python class and you
 can treat it as such.
@@ -226,6 +235,30 @@ would be ``ObjectDB`` in the diagram above):
 When querying from the database model parent you don’t need to use
 ``filter_family`` or ``get_family`` - you will always query all children
 on the database model.
+
+Updating existing typeclass instances
+-------------------------------------
+
+If you already have created instances of Typeclasses, you can modify the
+*Python code* at any time - due to how Python inheritance works your
+changes will automatically be applied to all children once you have
+reloaded the server.
+
+However, database-saved data, like ``db_*`` fields, `Attributes`_,
+`Tags`_ etc, are not themselves embedded into the class and will *not*
+be updated automatically. This you need to manage yourself, by searching
+for all relevant objects and updating or adding the data:
+
+.. code:: python
+
+    # add a worth Attribute to all existing Furniture
+    for obj in Furniture.objects.all():
+        # this will loop over all Furniture instances
+        obj.db.worth = 100
+
+It is recommended that you plan your game properly before starting to
+build, to avoid having to retroactively update objects more than
+necessary.
 
 How typeclasses actually work
 -----------------------------

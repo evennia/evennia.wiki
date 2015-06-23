@@ -3,7 +3,7 @@ Evennia API
 
 Evennia makes much of its programming tools available already from the
 top-level evennia library. This is referred to as the Evennia “flat”
-API.
+`API`_.
 
 A good way to explore the API is to use `IPython`_, a more flexible
 version of the default Python shell. Inside your virtual environment you
@@ -62,7 +62,7 @@ can do
 .. code:: python
 
         import evennia
-        print ev.default_cmds.CmdLook 
+        print evennia.default_cmds.CmdLook 
 
 or import one level down
 
@@ -78,12 +78,15 @@ but you *cannot* import two levels down
          from evennia.default_cmds import CmdLook # error!
 
 This will give you an ``ImportError`` telling you that the module
-``default_cmds`` cannot be found. If you really want full control over
-which level of package you import you can always bypass the root package
-and import directly from from the real location. For example
+``default_cmds`` cannot be found - this is becasue ``default_cmds`` is
+just a variable stored in ``evennia.__init__.py``; this cannot be
+imported from. If you really want full control over which level of
+package you import you can always bypass the root package and import
+directly from from the real location. For example
 ``evennia.DefaultObject`` is a shortcut to
 ``evennia.objects.objects.DefaultObject``. See ``evennia/__init__.py``
 to see where the package imports from.
 
+.. _API: https://en.wikipedia.org/wiki/Application_programming_interface
 .. _IPython: http://ipython.org/
 .. _PyReadline: http://ipython.org/pyreadline.html

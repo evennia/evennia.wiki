@@ -21,8 +21,9 @@ begins with a forward slash (``/``). The *arguments* are one or more
 inputs to the commands. It’s common to use an equal sign (``=``) when
 assigning something to an object.
 
-Below are some examples of commands. Use ``help <command>`` for learning
-more about each command and their detailed options.
+Below are some examples of commands you can try when logged in to the
+game. Use ``help <command>`` for learning more about each command and
+their detailed options.
 
 Stepping down from godhood
 --------------------------
@@ -34,11 +35,11 @@ as locks. This can be useful, but it also hides some functionality that
 you might want to test.
 
 To temporarily step down from your superuser position you can use the
-``@quell`` command:
+``@quell`` command in-game:
 
 ::
 
-    > @quell
+    @quell
 
 This will make you start using the permission of your current
 character’s level instead of your superuser level. If you didn’t change
@@ -55,7 +56,7 @@ characters. They are created using the ``@create`` command:
 
 ::
 
-    > @create box
+    @create box
 
 This created a new ‘box’ (of the default object type) in your inventory.
 Use the command ``inventory`` (or ``i``) to see it. Now, ‘box’ is a
@@ -63,7 +64,7 @@ rather short name, let’s rename it and tack on a few aliases.
 
 ::
 
-    > @name box = very large box;box;very;crate
+    @name box = very large box;box;very;crate
 
 We now renamed the box to *very large box* (and this is what we will see
 when looking at it), but we will also recognize it by any of the other
@@ -74,19 +75,19 @@ this is true for all creation commands - you can always tag on a list of
 wanted to not change the name itself, but to only add aliases, you could
 have used the ``@alias`` command.
 
-We are currently carrying the box. Let’s drop it.
+We are currently carrying the box. Let’s drop it (there is also a short
+cut to create and drop in one go by using the ``/drop`` switch, for
+example ``@create/drop box``).
 
 ::
 
-    > drop box 
+    drop box 
 
-Hey presto - there it is on the ground, in all its normality (there is
-also a shortcut to create and drop in one go by using the ``/drop``
-switch, for example ``@create/drop box``).
+Hey presto - there it is on the ground, in all its normality.
 
 ::
 
-    > examine box
+    examine box
 
 This will show some technical details about the box object. For now we
 will ignore what this information means.
@@ -95,13 +96,13 @@ Try to ``look`` at the box to see the (default) description.
 
 ::
 
-    > look box
+    look box
 
 The description you get is not very exciting. Let’s add some flavor.
 
 ::
 
-    > @describe box = This is a large and very heavy box.
+    @describe box = This is a large and very heavy box.
 
 If you try the ``get`` command we will pick up the box. So far so good,
 but if we really want this to be a large and heavy box, people should
@@ -111,7 +112,7 @@ box was dropped in the room, then try this:
 
 ::
 
-    > @lock box = get:false()
+    @lock box = get:false()
 
 Locks represent a rather `big topic`_, but for now that will do what we
 want. This will lock the box so noone can lift it. The exception is
@@ -121,9 +122,9 @@ sure you are quelling your superuser powers and try to get the box now:
 ::
 
     > get box
-    You can't get that. 
+    You can't get that
 
-Think the default error message looks dull? The ``get`` command looks
+Think thís default error message looks dull? The ``get`` command looks
 for an `Attribute`_ named ``get_err_msg`` for returning a nicer error
 message (we just happen to know this, you would need to peek into the
 code for the ``get`` command to find out). You set attributes using the
@@ -131,7 +132,7 @@ code for the ``get`` command to find out). You set attributes using the
 
 ::
 
-    > @set box/get_err_msg = It's way too heavy for you to lift. 
+    @set box/get_err_msg = It's way too heavy for you to lift. 
 
 Try to get it now and you should see a nicer error message echoed back
 to you.
@@ -148,7 +149,7 @@ command:
 
 ::
 
-    > @script self = tutorial_examples.bodyfunctions.BodyFunctions
+    @script self = tutorial_examples.bodyfunctions.BodyFunctions
 
 (note that you don’t have to give the full path as long as you are
 pointing to a place inside the ``contrib`` directory, it’s one of the
@@ -157,7 +158,7 @@ yourself starting making random observations.
 
 ::
 
-    > @script self 
+    @script self 
 
 This will show details about scripts on yourself (also ``examine``
 works). You will see how long it is until it “fires” next. Don’t be
@@ -169,7 +170,7 @@ When you are tired of your character’s “insights”, kill the script with
 
 ::
 
-    > @script/stop self = tutorial_examples.bodyfunctions.BodyFunctions
+    @script/stop self = tutorial_examples.bodyfunctions.BodyFunctions
 
 Pushing your buttons
 --------------------
@@ -191,7 +192,7 @@ Let’s make us one of *those*!
 
 ::
 
-    > @create/drop button:tutorial_examples.red_button.RedButton
+    @create/drop button:tutorial_examples.red_button.RedButton
 
 We import the RedButton python class the same way you would import it in
 Python except Evennia makes sure to look in\ ``evennia/contrib/`` so you
@@ -215,7 +216,7 @@ like this:
 
 ::
 
-    > @dig house = large red door;door;in,to the outside;out
+    @dig house = large red door;door;in,to the outside;out
 
 This will create a new room named ‘house’. Spaces at the start/end of
 names and aliases are ignored so you could put more air if you wanted.
@@ -231,7 +232,7 @@ up/down and in/out). It’s called ``@tunnel``:
 
 ::
 
-    > @tunnel sw = cliff
+    @tunnel sw = cliff
 
 This will create a new room “cliff” with an exit “southwest” leading
 there and a path “northeast” leading back from the cliff to your current
@@ -241,7 +242,7 @@ You can create new exits from where you are using the ``@open`` command:
 
 ::
 
-    > @open north;n = house
+    @open north;n = house
 
 This opens an exit ``north`` (with an alias ``n``) to the previously
 created room ``house``.
@@ -256,20 +257,20 @@ Follow the north exit to your ‘house’ or ``@teleport`` to it:
 
 ::
 
-    > north
+    north
 
 or:
 
 ::
 
-    > @teleport house
+    @teleport house
 
 To manually open an exit back to Limbo (if you didn’t do so with the
 ``@dig`` command):
 
 ::
 
-    > @open door = limbo
+    @open door = limbo
 
 (or give limbo’s dbref which is #2)
 
@@ -293,12 +294,13 @@ We can still find the box by using @find:
     One Match(#1-#8):
     very large box(#8) - src.objects.objects.Object
 
-Knowing the #dbref of the box (#8 in this example), you can grab the box
-and get it back here without actually yourself going to ``house`` first:
+Knowing the ``#dbref`` of the box (#8 in this example), you can grab the
+box and get it back here without actually yourself going to ``house``
+first:
 
 ::
 
-    > @teleport #8 = here
+    @teleport #8 = here
 
 (You can usually use ``here`` to refer to your current location. To
 refer to yourself you can use ``self`` or ``me``). The box should now be
@@ -308,7 +310,7 @@ We are getting tired of the box. Let’s destroy it.
 
 ::
 
-    > @destroy box
+    @destroy box
 
 You can destroy many objects in one go by giving a comma-separated list
 of objects (or their #dbrefs, if they are not in the same location) to
@@ -323,7 +325,7 @@ command.
 
 ::
 
-    > @sethelp/add MyTopic = This help topic is about ... 
+    @sethelp/add MyTopic = This help topic is about ... 
 
 Adding a World
 --------------
@@ -338,7 +340,7 @@ command:
 
 ::
 
-    > @batchcommand tutorial_world.build
+    @batchcommand tutorial_world.build
 
 This will take a while (be patient and don’t re-run the command). You
 will see all the commands used to build the world scroll by as the world

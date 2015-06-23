@@ -20,6 +20,10 @@ Evennia projects
 
 *Let us know if you don’t find your project here!*
 
+-  `Project Redshift`_ - Sci-fi RPI-mud under development, using
+   Evennia.
+-  `Eidy`_ - Educational game project aiming to use Evennia in
+   combination with a minecraft-like client.
 -  `Muddery`_ - A mud framework under development, based on Evennia. It
    has some specific design goals for building and extending the game
    based on input files.
@@ -42,6 +46,8 @@ Third-party Evennia utilities and resources
    Evennia. It is created semi-regularly from the latest sources and
    ships with all dependencies pre-installed in a zip file (Windows
    only).
+-  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
+   in the `vim`_ text editor (Emacs users can use `evennia-mode.el`_).
 -  `Evennia on Ohloh`_
 -  `Evennia on OpenHatch`_
 -  `Evennia on PyPi`_
@@ -54,9 +60,11 @@ General mud/game development ideas and discussions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Imaginary Realities`_ - An e-magazine on game and MUD design that
-   has several articles about Evennia. An archive of older issues
-   (1998-2001 but still relevant!) can be found `here`_.
--  `Optional Realities`_ - Mud development discussion forums
+   has several articles about Evennia. There is also an `archive of
+   older issues`_ from 1998-2001 that are still very relevant.
+-  `Optional Realities`_ - Mud development discussion forums that has
+   regular articles on MUD development focused on roleplay-intensive
+   games.
 -  `MudLab`_ - Mud design discussion forum
 -  `MudConnector`_ - Mud listing and forums
 -  `MudBytes`_ - Mud listing and forums
@@ -91,8 +99,8 @@ Literature
 
 -  Richard Bartle *Designing Virtual Worlds* (`amazon page`_) -
    Essential reading for the design of any persistent game world,
-   written by the co-creator of the original game *MUD*. Discusses
-   basically everything you need to think about and more.
+   written by the co-creator of the original game *MUD*. Covers
+   everything you need to know and then some.
 -  Richard Cantillon *An Essay on Economic Theory* (`free pdf`_) - A
    very good English translation of *Essai sur la Nature du Commerce en
    Général*, one of the foundations of modern economic theory. Written
@@ -144,6 +152,8 @@ Credits
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
+.. _Project Redshift: http://optionalrealities.com/forums/index.php?board=1.0
+.. _Eidy: http://www.eidy.org/
 .. _Muddery: https://github.com/muddery/muddery
 .. _: -%20[Avaloria](http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
 .. _ZetaCron Omega: http://zetacron-omega.webs.com/
@@ -154,6 +164,9 @@ Credits
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
 .. _Evennia’s docs in Chinese: http://www.evenniacn.com/
 .. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
+.. _vim-evennia: https://github.com/amfl/vim-evennia
+.. _vim: http://www.vim.org/
+.. _evennia-mode.el: https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el
 .. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
 .. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
 .. _Evennia on PyPi: http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha
@@ -161,7 +174,7 @@ Credits
 .. _Evennia subreddit: http://www.reddit.com/r/Evennia/
 .. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
-.. _here: http://disinterest.org/resource/imaginary-realities/
+.. _archive of older issues: http://disinterest.org/resource/imaginary-realities/
 .. _Optional Realities: http://optionalrealities.com/
 .. _MudLab: http://mudlab.org/
 .. _MudConnector: http://www.mudconnect.com/

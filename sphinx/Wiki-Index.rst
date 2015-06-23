@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 91 entries in the wiki.
+There are 92 entries in the wiki.
 
 -  `Adding command tutorial`_ - First steps for changing commands.
 -  `Adding object typeclass tutorial`_ - Describes adding a simple
@@ -154,6 +154,8 @@ There are 91 entries in the wiki.
 -  `Version control`_ - A tutorial on using version control for your own
    sanity and safety.
 -  `Weather tutorial`_ - A tutorial on using tickers to make days go by.
+-  `Web character generation`_ - A tutorial for making a web-based
+   chargen app for your game.
 -  `Web character view tutorial`_ - Create a new web page displaying
    character info
 -  `Web features`_ - Gets you started on using Evennia’s web integration
@@ -235,7 +237,7 @@ There are 91 entries in the wiki.
 .. _Text encodings: Text-Encodings.html
 .. _Texttags: TextTags.html
 .. _Tickerhandler: TickerHandler.html
-.. _Turn based combat system: Turn%20based%20Combat%20System.html
+.. _Turn based combat system: Turn-based-Combat-System.html
 .. _Tutorial for basic mush like game: Tutorial-for-basic-MUSH-like-game.html
 .. _Tutorial world introduction: Tutorial-World-Introduction.html
 .. _`Tutorial: aggressive npcs`: Tutorial:--Aggressive-NPCs.html
@@ -249,6 +251,7 @@ There are 91 entries in the wiki.
 .. _Using mux as a standard: Using-MUX-as-a-Standard.html
 .. _Version control: Version-Control.html
 .. _Weather tutorial: Weather-Tutorial.html
+.. _Web character generation: Web-Character-Generation.html
 .. _Web character view tutorial: Web-Character-View-Tutorial.html
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html

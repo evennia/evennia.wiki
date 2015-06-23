@@ -4,12 +4,12 @@ Getting Started
 This will help you download, install and start Evennia for the first
 time.
 
-*Note: You don’t need to make anything visible to the ’net in order to
-run and test out Evennia. Apart from installing and updating you don’t
-even need to have an internet connection. Of course you’ll probably want
-to put your game online once it matures enough, but until then it works
-fine to develop and play around completely in the sanctity and isolation
-of your local machine.*
+    Note: You don’t need to make anything visible to the ’net in order
+    to run and test out Evennia. Apart from installing and updating you
+    don’t even need to have an internet connection. Of course you’ll
+    probably want to put your game online once it matures enough, but
+    until then it works fine to develop and play around completely in
+    the sanctity and isolation of your local machine.
 
 Quick start
 ~~~~~~~~~~~
@@ -116,6 +116,11 @@ development:
     pip install virtualenv 
     virtualenv pyenv
 
+    Note: If your computer has Python3 configured as default Python
+    interpreter, you need to install Python2.7+ as well, and make sure
+    ``virtualenv`` uses it with the ``-p`` flag; for example
+    ``virtualenv -p /usr/bin/python2.7 pyenv``.
+
 This will first download and install the
 `virtualenv <https://virtualenv.pypa.io/en/latest/>`__ program in a
 folder we choose to call ``pyenv`` for this example. This allows us to
@@ -196,8 +201,13 @@ be a Windows Administrator to install packages. You want Python version
 installing, make sure to checkmark all install options, especially the
 one about making Python available on the path (this allows you to just
 write ``python`` in any console without first finding where the
-``python`` program actually sits on your hard drive). You need to also
-get `GIT <http://git-scm.com/downloads>`__ and install it.
+``python`` program actually sits on your hard drive).
+
+You need to also get `GIT <http://git-scm.com/downloads>`__ and install
+it. You can use the default install options but when you get asked to
+“Adjust your PATH environment”, you should select the second option “Use
+Git from the Windows Command Prompt”, which gives you more freedom as to
+where you can use the program.
 
 Next ``cd`` to a place where you want to set up your Python development.
 If you installed Python 2.7.9 or later, the ``pip`` program will be
@@ -209,6 +219,11 @@ available to you (otherwise it can be downloaded separately with
     cd path\to\my\pythondev
     pip install virtualenv
     virtualenv pyenv
+
+    Note: If your computer has Python3 configured as default Python
+    interpreter, you need to install Python2.7+ as well, and make sure
+    ``virtualenv`` uses it with the ``-p`` flag; for example
+    ``virtualenv -p C:\Python27\python.exe pyenv``.
 
 A new folder ``pyenv`` will be created in your current directory. This
 is where we will install all our Python packages. We need to activate

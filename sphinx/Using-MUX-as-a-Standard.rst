@@ -45,30 +45,34 @@ doc-strings formatted on a similar form:
         
           """
 
-Two spaces are used for indentation in all default commands. The
-``Switches`` and ``Examples`` headers are optional. Here is the ``nick``
-command as an example:
+Two spaces are used for indentation in all default commands. As per
+standard computer convention, square brackets ``[ ]`` surround *optional
+arguments* whereas angled brackets ``< >`` surround a *description* of
+what to write rather than the exact syntax. The ``Switches`` and
+``Examples`` blocks are added as required by the Command.
+
+Here is the ``nick`` command as an example:
 
 .. code:: python
 
           """
           Define a personal alias/nick
         
-            Usage:
-              nick[/switches] <nickname> = [<string>]
-              alias             ''
+          Usage:
+            nick[/switches] <nickname> = [<string>]
+            alias             ''
         
-            Switches:
-              object   - alias an object
-              player   - alias a player
-              clearall - clear all your aliases
-              list     - show all defined aliases (also "nicks" works)
+          Switches:
+            object   - alias an object
+            player   - alias a player
+            clearall - clear all your aliases
+            list     - show all defined aliases (also "nicks" works)
         
-            Examples:
-              nick hi = say Hello, I'm Sarah!
-              nick/object tom = the tall man
+          Examples:
+            nick hi = say Hello, I'm Sarah!
+            nick/object tom = the tall man
         
-            A 'nick' is a personal shortcut you create for your own use [...]
+          A 'nick' is a personal shortcut you create for your own use [...]
         
             """
 
