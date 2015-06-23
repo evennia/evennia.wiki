@@ -54,16 +54,15 @@ transparently through the decorating TypeClass.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L27)]
 
 
- > Handles and caches the contents of an object
- > to avoid excessive lookups (this is done very
- > often due to cmdhandler needing to look for
- > object-cmdsets). It is stored on the 'contents_cache'
- > property of the ObjectDB.
+ > Handles and caches the contents of an object to avoid excessive
+ > lookups (this is done very often due to cmdhandler needing to look
+ > for object-cmdsets). It is stored on the 'contents_cache' property
+ > of the ObjectDB.
 
 
 
 ### ContentsHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L35)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
 
 ```python
 __init__(self, obj)
@@ -81,7 +80,7 @@ __init__(self, obj)
 
 
 ### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L79)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L78)]
 
 ```python
 add(self, obj)
@@ -94,7 +93,7 @@ add(self, obj)
  - **obj** (Object):  object to add
 
 ### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L99)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L98)]
 
 ```python
 clear(self)
@@ -104,7 +103,7 @@ clear(self)
  > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L57)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L56)]
 
 ```python
 get(self, exclude=None)
@@ -120,7 +119,7 @@ get(self, exclude=None)
  - **objects** (list):  the Objects inside this location
 
 ### ContentsHandler.init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L49)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L48)]
 
 ```python
 init(self)
@@ -130,7 +129,7 @@ init(self)
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L88)]
 
 ```python
 remove(self, obj)
@@ -147,7 +146,7 @@ remove(self, obj)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L112)]
 
 
  > All objects in the game use the ObjectDB model to store
@@ -159,31 +158,31 @@ remove(self, obj)
  > type class with new database-stored variables.
 
  > The TypedObject supplies the following (inherited) properties:
-  key - main name
-  name - alias for key
-  typeclass_path - the path to the decorating typeclass
-  typeclass - auto-linked typeclass
-  date_created - time stamp of object creation
-  permissions - perm strings
-  locks - lock definitions (handler)
-  dbref - #id of object
-  db - persistent attribute storage
-  ndb - non-persistent attribute storage
+
+  - key - main name
+  - name - alias for key
+  - db_typeclass_path - the path to the decorating typeclass
+  - db_date_created - time stamp of object creation
+  - permissions - perm strings
+  - locks - lock definitions (handler)
+  - dbref - #id of object
+  - db - persistent attribute storage
+  - ndb - non-persistent attribute storage
 
  > The ObjectDB adds the following properties:
-  player - optional connected player (always together with sessid)
-  sessid - optional connection session id (always together with player)
-  location - in-game location of object
-  home - safety location for object (handler)
 
-  scripts - scripts assigned to object (handler from typeclass)
-  cmdset - active cmdset on object (handler from typeclass)
-  aliases - aliases for this object (property)
-  nicks - nicknames for *other* things in Evennia (handler)
-  sessions - sessions connected to this object (see also player)
-  has_player - bool if an active player is currently connected
-  contents - other objects having this object as location
-  exits - exits from this object
+  - player - optional connected player (always together with sessid)
+  - sessid - optional connection session id (always together with player)
+  - location - in-game location of object
+  - home - safety location for object (handler)
+  - scripts - scripts assigned to object (handler from typeclass)
+  - cmdset - active cmdset on object (handler from typeclass)
+  - aliases - aliases for this object (property)
+  - nicks - nicknames for *other* things in Evennia (handler)
+  - sessions - sessions connected to this object (see also player)
+  - has_player - bool if an active player is currently connected
+  - contents - other objects having this object as location
+  - exits - exits from this object
 
 
 #### ObjectDB.cmdset_storage
@@ -318,6 +317,9 @@ at_db_location_postsave(self, new)
  > _safe_contents_update to know if the save was triggered via
  > the location handler (which updates the contents cache) or
  > not.
+
+#### Args:
+ - **new** (bool):  Set if this location has not yet been saved before.
 
 
 

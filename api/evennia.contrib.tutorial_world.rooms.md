@@ -79,7 +79,7 @@ in a separate module (e.g. if they could have been re-used elsewhere.)
 
 
 ### BridgeCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -839,7 +839,7 @@ func(self)
 
 
 ### DarkCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -2002,7 +2002,7 @@ set_detail(self, detailkey, description)
 
 
 ### TutorialRoomCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

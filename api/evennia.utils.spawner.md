@@ -20,6 +20,7 @@ GOBLIN = {
  "resists": ["cold", "poison"],
  "attacks": ["fists"],
  "weaknesses": ["fire", "light"]
+ "tags:": ["mob", "evil"]
  }
 ```
 
@@ -34,7 +35,7 @@ Possible keywords are:
     permissions - string or list of permission strings
     locks - a lock-string
     aliases - string or list of strings
-
+    tags - string or list of strings
     ndb_<name> - value of a nattribute (ndb_ is stripped)
     any other keywords are interpreted as Attributes and their values.
 
@@ -99,7 +100,7 @@ many traits with a normal *goblin*.
 -------------------
 
 ### spawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L166)]
 
 ```python
 spawn(*prototypes, **kwargs)

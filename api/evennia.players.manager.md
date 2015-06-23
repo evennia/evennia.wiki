@@ -82,7 +82,11 @@ get_connected_players(self, *args, **kwargs)
 ```
 
 
- > Returns a list of player objects with currently connected users/players.
+ > Get all currently connected players.
+
+#### Returns:
+ - **count** (list):  Player objects with currently
+  connected sessions.
 
 ### PlayerDBManager.get_player_from_email
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
@@ -92,7 +96,14 @@ get_player_from_email(self, *args, **kwargs)
 ```
 
 
- > Returns a player object when given an email address.
+ > Search player by
+ > Returns a player object based on email address.
+
+#### Args:
+ - **uemail** (str):  An email address to search for.
+
+#### Returns:
+ - **player** (Player):  A found player, if found.
 
 ### PlayerDBManager.get_player_from_name
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
@@ -102,7 +113,13 @@ get_player_from_name(self, *args, **kwargs)
 ```
 
 
- > Get player object based on name
+ > Get player object based on name.
+
+#### Args:
+ - **uname** (str):  The Player name to search for.
+
+#### Returns:
+ - **player** (Player):  The found player.
 
 ### PlayerDBManager.get_player_from_uid
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
@@ -112,7 +129,13 @@ get_player_from_uid(self, *args, **kwargs)
 ```
 
 
- > Returns a player object based on User id.
+ > Get a player by id.
+
+#### Args:
+ - **uid** (int):  Player database id.
+
+#### Returns:
+ - **player** (Player):  The result.
 
 ### PlayerDBManager.get_recently_connected_players
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -122,10 +145,14 @@ get_recently_connected_players(self, *args, **kwargs)
 ```
 
 
- > Returns a QuerySet containing the player accounts that have been
- > connected within the last <days> days.
+ > Get players recently connected to the game.
 
- > days - number of days backwards to check
+#### Args:
+ - **days** (int, optional):  Number of days backwards to check
+
+#### Returns:
+ - **players** (list):  The Players connected to the game in the
+  last `days` interval.
 
 ### PlayerDBManager.get_recently_created_players
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -135,8 +162,13 @@ get_recently_created_players(self, *args, **kwargs)
 ```
 
 
- > Returns a QuerySet containing the player User accounts that have been
- > connected within the last <days> days.
+ > Get players recently created.
+
+#### Args:
+ - **days** (int, optional):  How many days in the past "recently" means.
+
+#### Returns:
+ - **players** (list):  The Players created the last `days` interval.
 
 ### PlayerDBManager.num_total_players
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L44)]
@@ -146,7 +178,10 @@ num_total_players(self)
 ```
 
 
- > Returns the total number of registered players.
+ > Get total number of players.
+
+#### Returns:
+ - **count** (int):  The total number of registered players.
 
 ### PlayerDBManager.player_search
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -159,15 +194,19 @@ player_search(self, *args, **kwargs)
  > Searches for a particular player by name or
  > database id.
 
- > ostring - a string or database id.
- > exact - allow for a partial match
+#### Args:
+ - **ostring** (str or int):  A key string or database id.
+ - **exact** (bool, optional):  Only valid for string matches. If
+  `True`, requires exact (non-case-sensitive) match,
+  otherwise also match also keys containing the `ostring`
+  (non-case-sensitive fuzzy match).
 
 
 
 -------------------
 
 ## PlayerManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L155)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L177)]
 
 
 
@@ -190,7 +229,11 @@ get_connected_players(self, *args, **kwargs)
 ```
 
 
- > Returns a list of player objects with currently connected users/players.
+ > Get all currently connected players.
+
+#### Returns:
+ - **count** (list):  Player objects with currently
+  connected sessions.
 
 ### PlayerManager.get_player_from_email
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
@@ -200,7 +243,14 @@ get_player_from_email(self, *args, **kwargs)
 ```
 
 
- > Returns a player object when given an email address.
+ > Search player by
+ > Returns a player object based on email address.
+
+#### Args:
+ - **uemail** (str):  An email address to search for.
+
+#### Returns:
+ - **player** (Player):  A found player, if found.
 
 ### PlayerManager.get_player_from_name
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
@@ -210,7 +260,13 @@ get_player_from_name(self, *args, **kwargs)
 ```
 
 
- > Get player object based on name
+ > Get player object based on name.
+
+#### Args:
+ - **uname** (str):  The Player name to search for.
+
+#### Returns:
+ - **player** (Player):  The found player.
 
 ### PlayerManager.get_player_from_uid
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
@@ -220,7 +276,13 @@ get_player_from_uid(self, *args, **kwargs)
 ```
 
 
- > Returns a player object based on User id.
+ > Get a player by id.
+
+#### Args:
+ - **uid** (int):  Player database id.
+
+#### Returns:
+ - **player** (Player):  The result.
 
 ### PlayerManager.get_recently_connected_players
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -230,10 +292,14 @@ get_recently_connected_players(self, *args, **kwargs)
 ```
 
 
- > Returns a QuerySet containing the player accounts that have been
- > connected within the last <days> days.
+ > Get players recently connected to the game.
 
- > days - number of days backwards to check
+#### Args:
+ - **days** (int, optional):  Number of days backwards to check
+
+#### Returns:
+ - **players** (list):  The Players connected to the game in the
+  last `days` interval.
 
 ### PlayerManager.get_recently_created_players
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -243,8 +309,13 @@ get_recently_created_players(self, *args, **kwargs)
 ```
 
 
- > Returns a QuerySet containing the player User accounts that have been
- > connected within the last <days> days.
+ > Get players recently created.
+
+#### Args:
+ - **days** (int, optional):  How many days in the past "recently" means.
+
+#### Returns:
+ - **players** (list):  The Players created the last `days` interval.
 
 ### PlayerManager.num_total_players
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L44)]
@@ -254,7 +325,10 @@ num_total_players(self)
 ```
 
 
- > Returns the total number of registered players.
+ > Get total number of players.
+
+#### Returns:
+ - **count** (int):  The total number of registered players.
 
 ### PlayerManager.player_search
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
@@ -267,8 +341,12 @@ player_search(self, *args, **kwargs)
  > Searches for a particular player by name or
  > database id.
 
- > ostring - a string or database id.
- > exact - allow for a partial match
+#### Args:
+ - **ostring** (str or int):  A key string or database id.
+ - **exact** (bool, optional):  Only valid for string matches. If
+  `True`, requires exact (non-case-sensitive) match,
+  otherwise also match also keys containing the `ostring`
+  (non-case-sensitive fuzzy match).
 
 
 

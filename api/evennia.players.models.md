@@ -66,21 +66,23 @@ account info and OOC account configuration variables etc.
  > our liking.
 
  > The TypedObject supplies the following (inherited) properties:
-  key - main name
-  typeclass_path - the path to the decorating typeclass
-  typeclass - auto-linked typeclass
-  date_created - time stamp of object creation
-  permissions - perm strings
-  dbref - #id of object
-  db - persistent attribute storage
-  ndb - non-persistent attribute storage
+
+  - key - main name
+  - typeclass_path - the path to the decorating typeclass
+  - typeclass - auto-linked typeclass
+  - date_created - time stamp of object creation
+  - permissions - perm strings
+  - dbref - #id of object
+  - db - persistent attribute storage
+  - ndb - non-persistent attribute storage
 
  > The PlayerDB adds the following properties:
-  user - Connected User object. django field, needs to be save():d.
-  name - alias for user.username
-  sessions - sessions connected to this player
-  is_superuser - bool if this player is a superuser
-  is_bot - bool if this player is a bot and not a real player
+
+  - is_connected - If any Session is currently connected to this Player
+  - name - alias for user.username
+  - sessions - sessions connected to this player
+  - is_superuser - bool if this player is a superuser
+  - is_bot - bool if this player is a bot and not a real player
 
 
 #### PlayerDB.characters
@@ -195,37 +197,6 @@ __init__(self, *args, **kwargs)
 
 
 
-
-### PlayerDB.cmdset_storage_del
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L136)]
-
-```python
-cmdset_storage_del(self)
-```
-
-
- > Deleter. Allows for del self.name
-
-### PlayerDB.cmdset_storage_get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L118)]
-
-```python
-cmdset_storage_get(self)
-```
-
-
- > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
-
-### PlayerDB.cmdset_storage_set
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L127)]
-
-```python
-cmdset_storage_set(self, value)
-```
-
-
- > Setter. Allows for self.name = value. Stores as a comma-separated
- > string.
 
 
 

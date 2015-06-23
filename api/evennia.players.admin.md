@@ -49,10 +49,10 @@
 -------------------
 
 ## PlayerAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L158)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L177)]
 
 
-
+ > Inline Player Attributes.
 
 
 #### PlayerAttributeInline.declared_fieldsets
@@ -73,7 +73,7 @@
 -------------------
 
 ## PlayerDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L162)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L185)]
 
 
  > This is the main creation screen for Users/players
@@ -97,14 +97,20 @@
 
 
 ### PlayerDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L203)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L227)]
 
 ```python
 save_model(self, request, obj, form, change)
 ```
 
 
+ > Custom save actions.
 
+#### Args:
+ - **request** (Request):  Incoming request.
+ - **obj** (Object):  Object to save.
+ - **form** (Form):  Related form instance.
+ - **change** (bool):  False if this is a new save and not an update.
 
 
 
@@ -114,7 +120,7 @@ save_model(self, request, obj, form, change)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L17)]
 
 
-
+ > Modify the playerdb class.
 
 
 #### PlayerDBChangeForm.changed_data
@@ -135,24 +141,24 @@ save_model(self, request, obj, form, change)
 
 
 ### PlayerDBChangeForm.clean_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L35)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L38)]
 
 ```python
 clean_username(self)
 ```
 
 
-
+ > Clean the username and check its existence.
 
 
 
 -------------------
 
 ## PlayerDBCreationForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L52)]
 
 
-
+ > Create a new PlayerDB instance.
 
 
 #### PlayerDBCreationForm.changed_data
@@ -173,21 +179,21 @@ clean_username(self)
 
 
 ### PlayerDBCreationForm.clean_username
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L63)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L73)]
 
 ```python
 clean_username(self)
 ```
 
 
-
+ > Cleanup username.
 
 
 
 -------------------
 
 ## PlayerForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L71)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L84)]
 
 
  > Defines how to display Players
@@ -215,7 +221,7 @@ clean_username(self)
 -------------------
 
 ## PlayerInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L146)]
 
 
  > Inline creation of Player
@@ -239,10 +245,10 @@ clean_username(self)
 -------------------
 
 ## PlayerTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L169)]
 
 
-
+ > Inline Player Tags.
 
 
 #### PlayerTagInline.declared_fieldsets

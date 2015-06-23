@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 91 entries in the wiki.
+There are 92 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
@@ -78,7 +78,7 @@ There are 91 entries in the wiki.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
 - [Texttags](TextTags) - Describes the markup for adding colours and other tags to text.
 - [Tickerhandler](TickerHandler) - Used to repeatedly 'tick' a method on an Object.
-- [Turn based combat system](Turn based Combat System) - Describes how to build a combat system from scratch
+- [Turn based combat system](Turn-based-Combat-System) - Describes how to build a combat system from scratch
 - [Tutorial for basic mush like game](Tutorial-for-basic-MUSH-like-game) - A long tutorial for building a simple MUSH in Evennia, from scratch.
 - [Tutorial world introduction](Tutorial-World-Introduction) - This is a small single-player quest with code you can learn from.
 - [Tutorial:  aggressive npcs](Tutorial:--Aggressive-NPCs) - A tutorial on making NPC's do things (like attack) when a character enters.
@@ -92,6 +92,7 @@ There are 91 entries in the wiki.
 - [Using mux as a standard](Using-MUX-as-a-Standard) - A policy discussion about how why the default commands look the way they do.
 - [Version control](Version-Control) - A tutorial on using version control for your own sanity and safety.
 - [Weather tutorial](Weather-Tutorial) - A tutorial on using tickers to make days go by.
+- [Web character generation](Web-Character-Generation) - A tutorial for making a web-based chargen app for your game.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create a new web page displaying character info
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
 - [Web tutorial](Web-Tutorial) - Gives examples on how to customize the the web interface.

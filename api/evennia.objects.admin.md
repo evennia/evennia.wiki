@@ -44,7 +44,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14)]
 
 
-
+ > Defines inline descriptions of Attributes (experimental)
 
 
 #### ObjectAttributeInline.declared_fieldsets
@@ -65,10 +65,10 @@
 -------------------
 
 ## ObjectCreateForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L30)]
 
 
- > This form details the look of the fields
+ > This form details the look of the fields.
 
 
 #### ObjectCreateForm.changed_data
@@ -93,10 +93,10 @@
 -------------------
 
 ## ObjectDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L67)]
 
 
-
+ > Describes the admin page for Objects.
 
 
 #### ObjectDBAdmin.declared_fieldsets
@@ -117,41 +117,55 @@
 
 
 ### ObjectDBAdmin.get_fieldsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L85)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
 
 ```python
 get_fieldsets(self, request, obj=None)
 ```
 
 
+ > Return fieldsets.
 
+#### Args:
+ - **request** (Request):  Incoming request.
+ - **obj** (ObjectDB, optional):  Database object.
 
 ### ObjectDBAdmin.get_form
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L90)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L115)]
 
 ```python
 get_form(self, request, obj=None, **kwargs)
 ```
 
 
- > Use special form during creation
+ > Use special form during creation.
+
+#### Args:
+ - **request** (Request):  Incoming request.
+ - **obj** (Object, optional):  Database object.
 
 ### ObjectDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L133)]
 
 ```python
 save_model(self, request, obj, form, change)
 ```
 
 
+ > Model-save hook.
 
+#### Args:
+ - **request** (Request):  Incoming request.
+ - **obj** (Object):  Database object.
+ - **form** (Form):  Form instance.
+ - **change** (bool):  If this is a change or a new object.
 
 
 
 -------------------
 
 ## ObjectEditForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L42)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)]
 
 
  > Form used for editing. Extends the create one with more fields
@@ -179,10 +193,10 @@ save_model(self, request, obj, form, change)
 -------------------
 
 ## ObjectTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L18)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
 
 
-
+ > Defines inline descriptions of Tags (experimental)
 
 
 #### ObjectTagInline.declared_fieldsets

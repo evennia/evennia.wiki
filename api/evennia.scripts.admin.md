@@ -38,10 +38,10 @@
 -------------------
 
 ## ScriptAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L15)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L19)]
 
 
-
+ > Inline attribute tags.
 
 
 #### ScriptAttributeInline.declared_fieldsets
@@ -62,10 +62,10 @@
 -------------------
 
 ## ScriptDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L27)]
 
 
-
+ > Displaying the main Script page.
 
 
 #### ScriptDBAdmin.declared_fieldsets
@@ -93,7 +93,7 @@
 [[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L11)]
 
 
-
+ > Inline script tags.
 
 
 #### ScriptTagInline.declared_fieldsets

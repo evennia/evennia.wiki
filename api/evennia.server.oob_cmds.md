@@ -127,7 +127,7 @@ oob_error(session, errmsg, *args, **kwargs)
 
 
 ### oob_list
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L311)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L326)]
 
 ```python
 oob_list(session, mode, *args, **kwargs)
@@ -202,13 +202,14 @@ oob_report(session, *args, **kwargs)
 #### Notes:
 When the property updates, the monitor will send a MSDP_ARRAY
 to the session of the form `(SEND, fieldname, new_value)`
+
 #### Examples:
 ("REPORT", "CHARACTER_NAME")
 ("MSDP_TABLE", "CHARACTER_NAME", "Amanda")
 
 
 ### oob_return_attribute_report
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L282)]
 
 ```python
 oob_return_attribute_report(session, fieldname, obj, *args, **kwargs)
@@ -224,9 +225,13 @@ oob_return_attribute_report(session, fieldname, obj, *args, **kwargs)
  > a callback used by the monitor to format the result before sending
  > it on.
 
+#### Args:
+ - **session** (Session):  The Session object controlling this oob function.
+ - **fieldname** (str):  The name of the Attribute to report on.
+
 
 ### oob_return_field_report
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L266)]
 
 ```python
 oob_return_field_report(session, fieldname, obj, *args, **kwargs)
@@ -237,6 +242,10 @@ oob_return_field_report(session, fieldname, obj, *args, **kwargs)
  > changes. It is not part of the official MSDP specification but is
  > a callback used by the monitor to format the result before sending
  > it on.
+
+#### Args:
+ - **session** (Session):  The Session object controlling this oob function.
+ - **fieldname** (str):  The name of the Field to report on.
 
 
 ### oob_send
@@ -283,7 +292,7 @@ The command checks so that it cannot repeat itself.
 
 
 ### oob_unreport
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L292)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L303)]
 
 ```python
 oob_unreport(session, *args, **kwargs)
@@ -291,6 +300,9 @@ oob_unreport(session, *args, **kwargs)
 
 
  > This removes tracking for the given data.
+
+#### Args:
+ - **session** (Session):  Session controling this command.
 
 
 

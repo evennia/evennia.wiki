@@ -40,7 +40,7 @@ This module stores session-level commands.
 
 
 ### SessionCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)

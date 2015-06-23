@@ -629,7 +629,7 @@ parse(self)
 
 
 ### CmdsetTrade.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -931,15 +931,15 @@ unjoin(self, partB)
 
 #### TradeTimeout.obj
  
- > property wrapper that homogenizes access to either
- > the db_player or db_obj field, using the same obj
- > property name
+ > Property wrapper that homogenizes access to either the
+ > db_player or db_obj field, using the same object property
+ > name.
 
 #### TradeTimeout.object
  
- > property wrapper that homogenizes access to either
- > the db_player or db_obj field, using the same obj
- > property name
+ > Property wrapper that homogenizes access to either the
+ > db_player or db_obj field, using the same object property
+ > name.
 
 #### TradeTimeout.persistent
  

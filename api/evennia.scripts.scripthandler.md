@@ -3,10 +3,10 @@
 
 -------------------
 
-The script handler makes sure to check through all stored scripts
-to make sure they are still relevant.
-A scripthandler is automatically added to all game objects. You
-access it through the property `scripts` on the game object.
+The script handler makes sure to check through all stored scripts to
+make sure they are still relevant. A scripthandler is automatically
+added to all game objects. You access it through the property
+`scripts` on the game object.
 
 -------------------
 
@@ -36,7 +36,7 @@ access it through the property `scripts` on the game object.
 -------------------
 
 ## ScriptHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L14)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L15)]
 
 
  > Implements the handler.  This sits on each game object.
@@ -44,7 +44,7 @@ access it through the property `scripts` on the game object.
 
 
 ### ScriptHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L18)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L20)]
 
 ```python
 __init__(self, obj)
@@ -52,18 +52,17 @@ __init__(self, obj)
 
 
  > Set up internal state.
- > obj - a reference to the object this handler is attached to.
 
- > We retrieve all scripts attached to this object and check
- > if they are all persistent. If they are not, they are just
- > cruft left over from a server shutdown.
+#### Args:
+ - **obj** (Object):  A reference to the object this handler is
+  attached to.
 
 
 
 
 
 ### ScriptHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L50)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L55)]
 
 ```python
 add(self, scriptclass, key=None, autostart=True)
@@ -72,78 +71,103 @@ add(self, scriptclass, key=None, autostart=True)
 
  > Add a script to this object.
 
- > scriptclass - either a class object
-  inheriting from Script, an instantiated script object
-  or a python path to such a class object.
- > key - optional identifier for the script (often set in script
-  definition)
- > autostart - start the script upon adding it
+#### Args:
+ - **scriptclass** (Scriptclass, Script or str):  Either a class
+  object inheriting from DefaultScript, an instantiated
+  script object or a python path to such a class object.
+ - **key** (str, optional):  Identifier for the script (often set
+  in script definition and listings)
+ - **autostart** (bool, optional):  Start the script upon adding it.
 
 ### ScriptHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L131)]
 
 ```python
-all(self, scriptid=None)
+all(self)
 ```
 
 
- > Get all scripts stored in the handler, alternatively all matching a key.
+ > Get all scripts stored in this handler.
 
 ### ScriptHandler.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L91)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L111)]
 
 ```python
-delete(self, scriptid=None)
+delete(self, key=None)
 ```
 
 
  > Forcibly delete a script from this object.
 
- > scriptid can be a script key or the path to a script (in the
+#### Args:
+ - **key** (str, optional):  A script key or the path to a script (in the
   latter case all scripts with this path will be deleted!)
-  If no scriptid is set, delete all scripts on the object.
+  If no key is given, delete *all* scripts on the object!
 
 ### ScriptHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L98)]
 
 ```python
-get(self, scriptid)
+get(self, key)
 ```
 
 
- > Return one or all scripts on this object matching `scriptid`. Will return
- > a list.
+ > Search scripts on this object.
+
+#### Args:
+ - **key** (str):  Search criterion, the script's key or dbref.
+
+#### Returns:
+ - **scripts** (list):  The found scripts matching `key`.
 
 ### ScriptHandler.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L74)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L81)]
 
 ```python
-start(self, scriptid)
+start(self, key)
 ```
 
 
- > Find an already added script and force-start it
+ > Find scripts and force-start them
 
-### ScriptHandler.stop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L108)]
+#### Args:
+ - **key** (str):  The script's key or dbref.
+
+#### Returns:
+ - **nr_started** (int):  The number of started scripts found.
+
+### ScriptHandler.delete
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L111)]
 
 ```python
-stop(self, scriptid=None)
+delete(self, key=None)
 ```
 
 
- > Alias for delete. scriptid can be a script key or a script path string.
+ > Forcibly delete a script from this object.
+
+#### Args:
+ - **key** (str, optional):  A script key or the path to a script (in the
+  latter case all scripts with this path will be deleted!)
+  If no key is given, delete *all* scripts on the object!
 
 ### ScriptHandler.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripthandler.py#L138)]
 
 ```python
 validate(self, init_mode=False)
 ```
 
 
- > Runs a validation on this object's scripts only.
- > This should be called regularly to crank the wheels.
+ > Runs a validation on this object's scripts only.  This should
+ > be called regularly to crank the wheels.
+
+#### Args:
+ - **init_mode** (str, optional):  - This is used during server
+  upstart and can have three values:
+  - `False` (no init mode). Called during run.
+  - `"reset"` - server reboot. Kill non-persistent scripts
+  - `"reload"` - server reload. Keep non-persistent scripts.
 
 
 

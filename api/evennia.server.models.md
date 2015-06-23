@@ -45,8 +45,9 @@ manager's conf() method.
  > On-the fly storage of global settings.
 
  > Properties defined on ServerConfig:
-  key - main identifier
-  value - value stored in key. This is a pickled storage.
+
+  - key: Main identifier
+  - value: Value stored in key. This is a pickled storage.
 
 
 #### ServerConfig.key
@@ -67,14 +68,18 @@ manager's conf() method.
 
 
 ### ServerConfig.store
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L114)]
 
 ```python
 store(self, key, value)
 ```
 
 
- > Wrap the storage (handles pickling)
+ > Wrap the storage.
+
+#### Args:
+ - **key** (str):  The name of this store.
+ - **value** (str):  The data to store with this `key`.
 
 
 

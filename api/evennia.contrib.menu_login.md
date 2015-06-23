@@ -33,10 +33,11 @@ login. You can change the screen used by editing
 **Module global variables**
 
 - **CMD_LOGINSTART**
+- **MULTISESSION_MODE**
 - **CMD_NOMATCH**
-- **CONNECTION_SCREEN_MODULE**
 - **CMD_NOINPUT**
 - **LOGIN_SCREEN_HELP**
+- **CONNECTION_SCREEN_MODULE**
 
 -------------------
 
@@ -63,6 +64,8 @@ login. You can change the screen used by editing
     - _**[CmdUsernameSelect](evennia.contrib.menu_login#cmdusernameselect)**_
   - [MenuNode](evennia.contrib.menusystem#menunode)
   - [MenuTree](evennia.contrib.menusystem#menutree)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [ObjectDB](evennia.objects.models#objectdb)
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
@@ -73,7 +76,7 @@ login. You can change the screen used by editing
 -------------------
 
 ## CmdBackToStart
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L59)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L61)]
 
 
  > Step back to node0
@@ -97,7 +100,7 @@ __init__(self, **kwargs)
 
 
 ### CmdBackToStart.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L66)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L68)]
 
 ```python
 func(self)
@@ -111,7 +114,7 @@ func(self)
 -------------------
 
 ## CmdPasswordCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L190)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L192)]
 
 
  > Handle the creation of a password. This also creates the actual Player/User object.
@@ -135,7 +138,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPasswordCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L195)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L197)]
 
 ```python
 func(self)
@@ -149,7 +152,7 @@ func(self)
 -------------------
 
 ## CmdPasswordCreateBack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L179)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L181)]
 
 
  > Step back from the password creation
@@ -173,7 +176,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPasswordCreateBack.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L184)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L186)]
 
 ```python
 func(self)
@@ -187,7 +190,7 @@ func(self)
 -------------------
 
 ## CmdPasswordSelect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L109)]
 
 
  > Handles the entering of a password and logs into the game.
@@ -211,7 +214,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPasswordSelect.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L116)]
 
 ```python
 func(self)
@@ -225,7 +228,7 @@ func(self)
 -------------------
 
 ## CmdPasswordSelectBack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L96)]
 
 
  > Steps back from the Password selection
@@ -249,7 +252,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPasswordSelectBack.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L101)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L103)]
 
 ```python
 func(self)
@@ -263,7 +266,7 @@ func(self)
 -------------------
 
 ## CmdUnloggedinLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L341)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L336)]
 
 
  > An unloggedin version of the look command. This is called by the server
@@ -289,7 +292,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnloggedinLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L347)]
 
 ```python
 func(self)
@@ -303,7 +306,7 @@ func(self)
 -------------------
 
 ## CmdUnloggedinQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L277)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L272)]
 
 
  > We maintain a different version of the quit command
@@ -329,7 +332,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUnloggedinQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L287)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L282)]
 
 ```python
 func(self)
@@ -343,7 +346,7 @@ func(self)
 -------------------
 
 ## CmdUsernameCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L150)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L152)]
 
 
  > Handle the creation of a valid username
@@ -367,7 +370,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUsernameCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L159)]
 
 ```python
 func(self)
@@ -381,7 +384,7 @@ func(self)
 -------------------
 
 ## CmdUsernameSelect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L71)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L73)]
 
 
  > Handles the entering of a username and
@@ -406,7 +409,7 @@ __init__(self, **kwargs)
 
 
 ### CmdUsernameSelect.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L79)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L81)]
 
 ```python
 func(self)
@@ -420,7 +423,7 @@ func(self)
 -------------------
 
 ## UnloggedInCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L331)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L326)]
 
 
  > Cmdset for the unloggedin state
@@ -428,7 +431,7 @@ func(self)
 
 
 ### UnloggedInCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L160)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
 
 ```python
 __init__(self, cmdsetobj=None, key=None)
@@ -450,7 +453,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### UnloggedInCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L336)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/menu_login.py#L331)]
 
 ```python
 at_cmdset_creation(self)

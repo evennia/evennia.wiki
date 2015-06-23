@@ -269,19 +269,25 @@ __init__(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L466)]
 
 ```python
-access(self, accessing_obj, access_type="read", default=False, **kwargs)
+access(self, accessing_obj, access_type="read", default=False, \
+    no_superuser_bypass=False, **kwargs)
 ```
 
 
- > Determines if another object has permission to access.
- > accessing_obj - object trying to access this one
- > access_type - type of access sought
- > default - what to return if no lock of access_type was found
- > **kwargs - this is ignored, but is there to make the api consistent with the
+ > Determines if another object has permission to access this one.
+
+#### Args:
+ - **accessing_obj** (str):  Object trying to access this one.
+ - **access_type** (str, optional):  Type of access sought.
+ - **default** (bool, optional):  What to return if no lock of access_type was found
+ - **no_superuser_bypass** (bool, optional):  Turn off the superuser lock bypass (be careful with this one).
+
+#### Kwargs:
+ - **kwargs** (any):  Ignored, but is there to make the api consistent with the
   object-typeclass method access, which use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L477)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L484)]
 
 ```python
 check_permstring(self, permstring)
@@ -289,10 +295,10 @@ check_permstring(self, permstring)
 
 
  > This explicitly checks if we hold particular permission without
- > involving any locks. It does -not- trigger the at_access hook.
+ > involving any locks.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L511)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L518)]
 
 ```python
 delete(self)
@@ -300,6 +306,49 @@ delete(self)
 
 
  > Cleaning up handlers on the typeclass level
+
+### TypedObject.get_display_name
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L613)]
+
+```python
+get_display_name(self, looker, **kwargs)
+```
+
+
+ > Displays the name of the object in a viewer-aware manner.
+
+#### Args:
+ - **looker** (TypedObject):  The object or player that is looking at/getting inforamtion for this object.
+
+#### Returns:
+A string containing the name of the object, including the DBREF if this user is privileged to control
+said object.
+
+#### Notes:
+This function could be extended to change how object names
+appear to users in character, but be wary. This function does not change an object's keys or
+aliases when searching, and is expected to produce something useful for builders.
+
+### TypedObject.get_extra_info
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L634)]
+
+```python
+get_extra_info(self, looker, **kwargs)
+```
+
+
+ > Used when an object is in a list of ambiguous objects as an additional
+ > information tag.
+
+ > For instance, if you had potions which could have varying levels of liquid
+ > left in them, you might want to display how many drinks are left in each when
+ > selecting which to drop, but not in your normal inventory listing.
+
+#### Args:
+ - **looker** (TypedObject):  The object or player that is looking at/getting information for this object.
+
+#### Returns:
+A string with disambiguating information, conventionally with a leading space.
 
 ### TypedObject.is_typeclass
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L365)]

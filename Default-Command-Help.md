@@ -2,7 +2,7 @@
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-The full set of default Evennia commands currently contains 88 commands in 9 source files.
+The full set of default Evennia commands currently contains 89 commands in 10 source files.
 Our policy for adding default commands is outlined [here](Using Mux as a Standard). More information about how
 commands work can be found in the documentation for [Commands](Commands).
 
@@ -34,8 +34,8 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - describe an object
 - [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - permanently delete objects
 - [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - build new rooms and connect them to the current location
+- [@editor](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-editor-cmdeditor) - Start editor
 - [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
-- [@encoding](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-encoding-cmdencoding) - set which text encoding to use
 - [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - get detailed information about an object
 - [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - search the database for objects
 - [@help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp) - edit the help database
@@ -49,6 +49,7 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@objects](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-objects-cmdobjects) - statistics on objects in the database
 - [@ooc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ooc-cmdooc) - stop puppeting and go ooc
 - [@open](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-open-cmdopen) - open a new exit from the current room
+- [@option](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-option-cmdoption) - Set an account option
 - [@password](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-password-cmdpassword) - change your password
 - [@perm](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-perm-cmdperm) - set the permissions of a player/object
 - [@py](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-py-cmdpy) - execute a snippet of python code
@@ -556,10 +557,12 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     describe an object
 
     Usage:
-      @desc [<obj> =] >description>
+      @desc [<obj> =] <description>
 
-    Setts the "desc" attribute on an
-    object. If an object is not given,
+    Switches:
+      edit - Open up a line editor for more advanced editing.
+
+    Sets the "desc" attribute on an object. If an object is not given,
     describe the current room.
 ```
 [open source (building.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/building.py)
@@ -773,7 +776,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     object.
 
     Lockstring is on the form
-       'access_type:[NOT] func1(args)[ AND|OR][ NOT] func2(args) ...]
+       access_type:[NOT] func1(args)[ AND|OR][ NOT] func2(args) ...]
     Where func1, func2 ... valid lockfuncs with or without arguments.
     Separator expressions need not be capitalized.
 
@@ -1095,7 +1098,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
 
 
 - key = "@typeclass"
-- aliases = ['@type', '@parent']
+- aliases = ['@swap', '@type', '@parent']
 - [locks](Locks) = "cmd:perm(typeclass) or perm(Builders)"
 - [help_category](Help System) = "Building"
 - `__doc__` string ([auto-help](Help System)):
@@ -1110,12 +1113,16 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
       @swap - this is a shorthand for using /force/reset flags.
 
     Switch:
+      show - display the current typeclass of object
       reset - clean out *all* the attributes on the object -
               basically making this a new clean object.
       force - change to the typeclass also if the object
               already has a typeclass of the same name.
     Example:
       @type button = examples.red_button.RedButton
+
+    If the typeclass.path is not given, the current object's
+    typeclass is assumed.
 
     View or set an object's typeclass. If setting, the creation hooks
     of the new typeclass will be run on the object. If you have
@@ -1745,7 +1752,7 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     define a personal alias/nick
 
     Usage:
-      nick[/switches] <nickname> = [<string>]
+      nick[/switches] <nickname> [= [<string>]]
       alias             ''
 
     Switches:
@@ -1757,6 +1764,8 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     Examples:
       nick hi = say Hello, I'm Sarah!
       nick/object tom = the tall man
+      nick hi              (shows the nick substitution)
+      nick hi =            (removes nick 'hi')
 
     A 'nick' is a personal shortcut you create for your own use. When
     you enter the nick, the alternative string will be sent instead.
@@ -1888,6 +1897,33 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 ```
 [open source (help.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/help.py)
 
+### `lineeditor.py`
+
+[View Source](https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py)
+
+#### @editor (CmdEditor)
+
+Belongs to the [cmdset](Command Sets) <Unknown> ([<Unknown>](https://github.com/evennia/evennia/tree/master/src/commands/default/)).
+
+
+- key = "@editor"
+- aliases = ['@edit']
+- [locks](Locks) = "cmd:perm(editor) or perm(Builders)"
+- [help_category](Help System) = "Building"
+- `__doc__` string ([auto-help](Help System)):
+
+```
+    Start editor
+
+    Usage:
+        @editor <obj>/<attr>
+
+    This will start Evennia's powerful line editor to edit an
+    Attribute. The editor has a host of commands on its own. Use :h
+    for a list of commands.
+```
+[open source (lineeditor.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py)
+
 ### `player.py`
 
 [View Source](https://github.com/evennia/evennia/tree/master/src/commands/default/player.py)
@@ -1941,40 +1977,6 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 ```
 [open source (player.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/player.py)
 
-#### @encoding (CmdEncoding)
-
-Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py)).
-
-
-- key = "@encoding"
-- aliases = ['@encode']
-- [locks](Locks) = "cmd:all()"
-- [help_category](Help System) = "General"
-- `__doc__` string ([auto-help](Help System)):
-
-```
-    set which text encoding to use
-
-    Usage:
-      @encoding/switches [<encoding>]
-
-    Switches:
-      clear - clear your custom encoding
-
-
-    This sets the text encoding for communicating with Evennia. This is mostly
-    an issue only if you want to use non-ASCII characters (i.e. letters/symbols
-    not found in English). If you see that your characters look strange (or you
-    get encoding errors), you should use this command to set the server
-    encoding to be the same used in your client program.
-
-    Common encodings are utf-8 (default), latin-1, ISO-8859-1 etc.
-
-    If you don't submit an encoding, the current encoding will be displayed
-    instead.
-```
-[open source (player.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/player.py)
-
 #### @ic (CmdIC)
 
 Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py)).
@@ -2024,6 +2026,37 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     Go out-of-character (OOC).
 
     This will leave your current character and put you in a incorporeal OOC state.
+```
+[open source (player.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/player.py)
+
+#### @option (CmdOption)
+
+Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py)).
+
+
+- key = "@option"
+- aliases = ['@options']
+- [locks](Locks) = "cmd:all()"
+- [help_category](Help System) = "General"
+- `__doc__` string ([auto-help](Help System)):
+
+```
+    Set an account option
+
+    @option
+    @option encoding = [encoding]
+    @option screenreader = on|off
+
+    The text encoding is mostly an issue only if you want to use
+    non-ASCII characters (i.e. letters/symbols not found in English).
+    If you see that your characters look strange (or you get encoding
+    errors), you should use this command to set the server encoding to
+    be the same used in your client program. If given the empty string
+    (default), the custom encoding will be removed and only Evennia's
+    defaults will be used.
+
+    The screenreader setting strips the text output for users using
+    screen readers. It strips based on settings.SCREENREADER_REGEX_STRIP.
 ```
 [open source (player.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/player.py)
 
@@ -2292,10 +2325,17 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     Usage:
       @reset
 
-    A cold reboot. This works like a mixture of @reload and @shutdown,
-    - all shutdown hooks will be called and non-persistent scripts will
-    be purged. But the Portal will not be affected and the server will
-    automatically restart again.
+    Notes:
+      For normal updating you are recommended to use @reload rather
+      than this command. Use @shutdown for a complete stop of
+      everything.
+
+    This emulates a cold reboot of the Server component of Evennia.
+    The difference to @shutdown is that the Server will auto-reboot
+    and that it does not affect the Portal, so no users will be
+    disconnected. Contrary to @reload however, all shutdown hooks will
+    be called and any non-database saved scripts, ndb-attributes,
+    cmdsets etc will be wiped.
 ```
 [open source (system.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/system.py)
 

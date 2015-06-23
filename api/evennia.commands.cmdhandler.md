@@ -67,7 +67,7 @@ command line. The processing of a command works as follows:
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1262)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -108,7 +108,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1262)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
@@ -144,7 +144,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ErrorReported
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L122)]
 
 
  > Re-raised when a subsructure already reported the error
@@ -160,7 +160,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ExecSystemCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
 
 
  > Run a system command
@@ -168,7 +168,7 @@ over same-named and same-prio commands on Player and Session).
 
 
 ### ExecSystemCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L117)]
 
 ```python
 __init__(self, syscmd, sysarg)
@@ -186,7 +186,7 @@ __init__(self, syscmd, sysarg)
 -------------------
 
 ## NoCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L110)]
 
 
  > No cmdsets found. Critical error.

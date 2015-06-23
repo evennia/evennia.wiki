@@ -58,7 +58,7 @@ Models covered:
 -------------------
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L274)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -79,7 +79,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L274)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -100,7 +100,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L193)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L194)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None)
@@ -115,7 +115,7 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L230)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -148,8 +148,8 @@ create_message(senderobj, message, channels=None, receivers=None, \
 
 ```python
 create_object(typeclass=None, key=None, location=None, home=None, \
-    permissions=None, locks=None, aliases=None, destination=None, \
-    report_to=None, nohome=False)
+    permissions=None, locks=None, aliases=None, tags=None, \
+    destination=None, report_to=None, nohome=False)
 ```
 
 
@@ -162,6 +162,7 @@ create_object(typeclass=None, key=None, location=None, home=None, \
   permissions - a comma-separated string of permissions
   locks - one or more lockstrings, separated by semicolons
   aliases - a list of alternative keys
+  tags - a list of tag keys (using no category)
   destination - obj or #dbref to use as an Exit's target
 
   nohome - this allows the creation of objects without a default home location;
@@ -169,7 +170,7 @@ create_object(typeclass=None, key=None, location=None, home=None, \
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L316)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -199,7 +200,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L123)]
 
 ```python
 create_script(typeclass, key=None, obj=None, player=None, locks=None, \
@@ -233,7 +234,7 @@ create_script(typeclass, key=None, obj=None, player=None, locks=None, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L193)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L194)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None)
@@ -248,7 +249,7 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L229)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L230)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -281,8 +282,8 @@ create_message(senderobj, message, channels=None, receivers=None, \
 
 ```python
 create_object(typeclass=None, key=None, location=None, home=None, \
-    permissions=None, locks=None, aliases=None, destination=None, \
-    report_to=None, nohome=False)
+    permissions=None, locks=None, aliases=None, tags=None, \
+    destination=None, report_to=None, nohome=False)
 ```
 
 
@@ -295,6 +296,7 @@ create_object(typeclass=None, key=None, location=None, home=None, \
   permissions - a comma-separated string of permissions
   locks - one or more lockstrings, separated by semicolons
   aliases - a list of alternative keys
+  tags - a list of tag keys (using no category)
   destination - obj or #dbref to use as an Exit's target
 
   nohome - this allows the creation of objects without a default home location;
@@ -302,7 +304,7 @@ create_object(typeclass=None, key=None, location=None, home=None, \
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L316)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -332,7 +334,7 @@ operations and is thus not suitable for play-testing the game.
 
 
 ### create_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L123)]
 
 ```python
 create_script(typeclass, key=None, obj=None, player=None, locks=None, \

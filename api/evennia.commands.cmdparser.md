@@ -32,7 +32,7 @@ same inputs as the default one.
 -------------------
 
 ### at_multimatch_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L267)]
 
 ```python
 at_multimatch_cmd(caller, matches)
@@ -51,7 +51,7 @@ at_multimatch_cmd(caller, matches)
 
 
 ### at_multimatch_input
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L219)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L210)]
 
 ```python
 at_multimatch_input(ostring)
@@ -98,7 +98,7 @@ There where multiple matches for ball:
 
 
 ### at_search_result
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L144)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L145)]
 
 ```python
 at_search_result(msg_obj, ostring, results, global_search=False, \
