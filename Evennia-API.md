@@ -1,6 +1,6 @@
 [](The top level evennia API module.)
 
-Evennia makes much of its programming tools available already from the top-level evennia library. This is referred to as the Evennia "flat" API.
+Evennia makes much of its programming tools available already from the top-level evennia library. This is referred to as the Evennia "flat" [API](https://en.wikipedia.org/wiki/Application_programming_interface).
 
 A good way to explore the API is to use [IPython](http://ipython.org/), a more flexible version of the default Python shell. Inside your virtual environment you can install IPython simply by
 
@@ -36,7 +36,7 @@ Properties on the root of the `evennia` package are *not* modules in their own r
 
 ```python
     import evennia
-    print ev.default_cmds.CmdLook 
+    print evennia.default_cmds.CmdLook 
 ```
 
 or import one level down
@@ -52,4 +52,4 @@ but you *cannot* import two levels down
      from evennia.default_cmds import CmdLook # error!
 ```
 
-This will give you an `ImportError` telling you that the module `default_cmds` cannot be found.  If you really want full control over which level of package you import you can always bypass the root package and import directly from from the real location. For example `evennia.DefaultObject` is a shortcut to `evennia.objects.objects.DefaultObject`.  See `evennia/__init__.py` to see where the package imports from.
+This will give you an `ImportError` telling you that the module `default_cmds` cannot be found - this is becasue `default_cmds` is just a variable stored in `evennia.__init__.py`; this cannot be imported from. If you really want full control over which level of package you import you can always bypass the root package and import directly from from the real location. For example `evennia.DefaultObject` is a shortcut to `evennia.objects.objects.DefaultObject`.  See `evennia/__init__.py` to see where the package imports from.

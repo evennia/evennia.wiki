@@ -4,18 +4,19 @@ Evennia development can be made also without any internet connection (except to 
 
 ## Settings for allowing external connections
 
-By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file)
+By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file). To have Evennia recognize changed port settings you have to do a full stop of the server (not just a reload), via `evennia stop` before starting again.
 
-Given are the default settings and what to change.
+Given are the default settings and what they mean: 
 
 ### Telnet
 
 ```python
-# Optional. Change to whichever Telnet port(s) 
-# you are allowed to use
+# Required. Change to whichever Telnet port(s) 
+# you are allowed to use on your host.
 TELNET_PORTS = [4000]
 # Required. This needs to be set to your 
-# outward-facing IP address(es). 
+# outward-facing IP address(es) (default
+# is local-machine only). 
 TELNET_INTERFACES = ['127.168.0.1']
 ```
 
@@ -27,8 +28,7 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 # Required. This is a list of tuples 
 # (outgoing_port, server_to_portal_internal_port).
 # set outgoing port to 80 if you want to run Evennia
-# as the only web server on your machine (and the port
-# is available). 
+# as the only web server on your machine (if available).
 WEBSERVER_PORTS = [(8888, 5001)]
 # Required for security. Change this to the IP your 
 # server can be reached at (normally the same 
@@ -64,7 +64,8 @@ With these changes in place, the server should be ready to accept external conne
 ### Other ports
 
 ```python
-# Required. But you should only change this if there is a clash.
+# Required. But you should only change this if there is a clash
+# with other services on your host.
 AMP_PORT = 5000
 # Optional, only if you allow SSH connections (off by default).
 SSH_PORTS = [8022]
@@ -74,11 +75,11 @@ SSL_PORTS = [4001]
 SSL_INTERFACES = ['0.0.0.0']
 ```
 
-The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal and Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not commonly used. 
+The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal and Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
 
 ### Offline mode
 
-After having made these changes and later want to temporarily take your game offline (for example for maintenance) you can do the following: 
+If you later want to temporarily take your game offline (for example for maintenance) you can do the following (you can keep these lines commented out when not needed): 
 
 ```python
 TELNET_INTERFACES = '127.0.0.1'
@@ -86,7 +87,7 @@ WEBCLIENT_ENABLED = False
 WEBSERVER_ENABLED = False
 ```
 
-The server (including its website) is now closed from outside traffic and you can only access it via local telnet. 
+Remember that you need to hard-stop the server and portal to make these changes active. After starting again the server (including its website) is now closed from outside traffic and you can only access it via local telnet. 
 
 ## Using your own computer as a server
 

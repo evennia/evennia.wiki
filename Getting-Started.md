@@ -2,7 +2,7 @@
 
 This will help you download, install and start Evennia for the first time.
 
-*Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from installing and updating you don't even need to have an internet connection. Of course you'll probably want to put your game online once it matures enough, but until then it works fine to develop and play around completely in the sanctity and isolation of your local machine.* 
+> Note: You don't need to make anything visible to the 'net in order to run and test out Evennia. Apart from installing and updating you don't even need to have an internet connection. Of course you'll probably want to put your game online once it matures enough, but until then it works fine to develop and play around completely in the sanctity and isolation of your local machine.
 
 <wiki:toc max_depth="2" />
 
@@ -79,6 +79,8 @@ pip install virtualenv
 virtualenv pyenv
 ```
 
+> Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p /usr/bin/python2.7 pyenv`.
+
 This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program in a folder we choose to call `pyenv` for this example. This allows us to install new Python packages without interfering with default packages on your system. Activate the virtual environment:
 
 ```
@@ -124,7 +126,9 @@ From there on, use `pip` to get virtualenv and set things up the same way as des
 
 Windows users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/). 
 
-Install Python from the Python homepage [here](https://www.python.org/downloads/windows/). You will need to be a Windows Administrator to install packages. You want Python version 2.7+ (Evennia does not support Python3), ideally 2.7.9 or later. When installing, make sure to checkmark all install options, especially the one about making Python available on the path (this allows you to just write `python` in any console without first finding where the `python` program actually sits on your hard drive). You need to also get [GIT](http://git-scm.com/downloads) and install it.
+Install Python from the Python homepage [here](https://www.python.org/downloads/windows/). You will need to be a Windows Administrator to install packages. You want Python version 2.7+ (Evennia does not support Python3), ideally 2.7.9 or later. When installing, make sure to checkmark all install options, especially the one about making Python available on the path (this allows you to just write `python` in any console without first finding where the `python` program actually sits on your hard drive). 
+
+You need to also get [GIT](http://git-scm.com/downloads) and install it. You can use the default install options but when you get asked to "Adjust your PATH environment", you should select the second option "Use Git from the Windows Command Prompt", which gives you more freedom as to where you can use the program. 
 
 Next `cd` to a place where you want to set up your Python development. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). 
 
@@ -133,6 +137,8 @@ cd path\to\my\pythondev
 pip install virtualenv
 virtualenv pyenv
 ```
+
+> Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p C:\Python27\python.exe pyenv`.
 
 A new folder `pyenv` will be created in your current directory. This is where we will install all our Python packages. We need to activate this "[virtual environment](https://virtualenv.pypa.io/en/latest/)" so that Python and `pip` knows to install things here: 
 
