@@ -1,4 +1,4 @@
-Evennia uses [Travis CI](http://travis-ci.org/) to check that it's building successfully after every commit to its Github repository (you can see the 'build: passing' badge [in the Readme file](https://github.com/evennia/evennia)). If your game is open source on Github you also can use Travis for free. See [the Travis docs](http://docs.travis-ci.com/user/getting-started/) for how to get started. Here is an example Travis config file that you would include with your game repository:
+Evennia uses [Travis CI](http://travis-ci.org/) to check that it's building successfully after every commit to its Github repository (you can see the 'build: passing' badge [in the Readme file](https://github.com/evennia/evennia)). If your game is open source on Github you also can use Travis for free. See [the Travis docs](http://docs.travis-ci.com/user/getting-started/) for how to get started. You basically need to add and commit a config file named `.travis.yml` (note the initial period `.` to the root of your game directory. Here is an example `.travis.yml` file that you would include with your game repository:
 
 ``` yaml
 language: python
