@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 92 entries in the wiki.
+There are 96 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
@@ -36,9 +36,12 @@ There are 92 entries in the wiki.
 - [Default exit errors](Default-Exit-Errors) - A tutorial for changing what error you get when walking in a non-existing direction.
 - [Developer central](Developer-Central) - Main hub for all technical developer and coding information.
 - [Directory overview](Directory-Overview) - Shows where everything is in the codebase.
+- [Eveditor](EvEditor) - Describes the use of the Line editor
 - [Evennia api](Evennia-API) - The top level evennia API module.
 - [Evennia devel](Evennia-Devel) - Changelog over Evennia development over the years.
 - [Evennia introduction](Evennia-Introduction) - The first introduction to what Evennia is. You should have read this already.
+- [Evmenu](EvMenu) - Describes the in-build menu creation tool
+- [Evmore](EvMore) - Describes the pager utility
 - [Execute python code](Execute-Python-Code) - How to run snippets of Python code from inside the game, for testing and experimenting.
 - [First steps coding](First-Steps-Coding) - Tutorial describing the very first steps for setting everything up before you can start to code.
 - [Game planning](Game-Planning) - A list of things to think about before jumping into making your first game.
@@ -90,6 +93,7 @@ There are 92 entries in the wiki.
 - [Unit testing](Unit-Testing) - Describes how to expand the code with automatic testing suites.
 - [Updating your game](Updating-Your-Game) - Describes how to update the source from the repo and how to reset the database.
 - [Using mux as a standard](Using-MUX-as-a-Standard) - A policy discussion about how why the default commands look the way they do.
+- [Using travis](Using-Travis) - A page about Using travis.
 - [Version control](Version-Control) - A tutorial on using version control for your own sanity and safety.
 - [Weather tutorial](Weather-Tutorial) - A tutorial on using tickers to make days go by.
 - [Web character generation](Web-Character-Generation) - A tutorial for making a web-based chargen app for your game.
