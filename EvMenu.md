@@ -1,4 +1,4 @@
-[](Describes the in-build menu creation tool
+[](Describes the in-build menu creation tool)
 
 The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game. 
 
