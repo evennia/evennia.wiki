@@ -66,7 +66,7 @@ Commands that are available from the connect screen.
 
 
 ### CmdUnconnectedConnect.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -116,7 +116,7 @@ func(self)
 
 
 ### CmdUnconnectedCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -172,7 +172,7 @@ func(self)
 
 
 ### CmdUnconnectedEncoding.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -216,7 +216,7 @@ func(self)
 
 
 ### CmdUnconnectedHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -262,7 +262,7 @@ func(self)
 
 
 ### CmdUnconnectedLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -307,7 +307,7 @@ func(self)
 
 
 ### CmdUnconnectedQuit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -351,7 +351,7 @@ func(self)
 
 
 ### CmdUnconnectedScreenreader.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)

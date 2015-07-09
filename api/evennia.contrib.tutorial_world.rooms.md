@@ -374,7 +374,7 @@ update_weather(self, *args, **kwargs)
 
 
 ### CmdBridgeHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -412,7 +412,7 @@ func(self)
 
 
 ### CmdDarkHelp.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -454,7 +454,7 @@ func(self)
 
 
 ### CmdDarkNoMatch.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -503,7 +503,7 @@ The room must also have the following Attributes
 
 
 ### CmdEast.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -546,7 +546,7 @@ func(self)
 
 
 ### CmdLookBridge.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -590,7 +590,7 @@ func(self)
 
 
 ### CmdLookDark.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -637,7 +637,7 @@ func(self)
 
 
 ### CmdTutorial.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -690,7 +690,7 @@ func(self)
 
 
 ### CmdTutorialLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -745,7 +745,7 @@ func(self)
 
 
 ### CmdTutorialSetDetail.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -795,7 +795,7 @@ The room must also have the following property:
 
 
 ### CmdWest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)

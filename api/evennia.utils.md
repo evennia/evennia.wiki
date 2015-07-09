@@ -23,6 +23,7 @@ functionality.
     - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
   - [evennia.utils.gametime](evennia.utils.gametime)
   - [evennia.utils.evtable](evennia.utils.evtable)
+  - [evennia.utils.eveditor](evennia.utils.eveditor)
   - [evennia.utils.dbserialize](evennia.utils.dbserialize)
   - [evennia.utils.create](evennia.utils.create)
     - [evennia.utils.logger](evennia.utils.logger)

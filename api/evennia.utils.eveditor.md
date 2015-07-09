@@ -1,0 +1,482 @@
+
+**Source:** [evennia/utils/eveditor.py#L0](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L0) | **[^up](evennia.utils)**
+
+-------------------
+
+EvEditor (Evennia Line Editor)
+
+This implements an advanced line editor for editing longer texts
+in-game. The editor mimics the command mechanisms of the "VI" editor
+(a famous line-by-line editor) as far as reasonable.
+
+Features of the editor:
+
+ - undo/redo.
+ - edit/replace on any line of the buffer.
+ - search&replace text anywhere in buffer.
+ - formatting of buffer, or selection, to certain width + indentations.
+ - allow to echo the input or not, depending on your client.
+
+To use the editor, just import EvEditor from this module
+and initialize it:
+
+    from evennia.utils.eveditor import EvEditor
+
+    EvEditor(caller, loadfunc=None, savefunc=None, quitfunc=None, key="")
+
+ - caller is the user of the editor, the one to see all feedback.
+ - loadfunc(caller) is called when the editor is first launched; the
+   return from this function is loaded as the starting buffer in the
+   editor.
+ - safefunc(caller, buffer) is called with the current buffer when
+   saving in the editor. The function should return True/False depending
+   on if the saving was successful or not.
+ - quitfunc(caller) is called when the editor exits. If this is given,
+   no automatic quit messages will be given.
+ - key is an optional identifier for the editing session, to be
+   displayed in the editor.
+
+-------------------
+
+**Module global variables**
+
+*No variables found.*
+
+-------------------
+
+**Module functions**
+
+*No functions in this module.*
+
+-------------------
+
+ **Module classes** (classes defined in this module are _**bold**_)
+
+- object (_builtin_)
+  - [CmdSet](evennia.commands.cmdset#cmdset)
+    - _**[EvEditorCmdSet](evennia.utils.eveditor#eveditorcmdset)**_
+    - _**[SaveYesNoCmdSet](evennia.utils.eveditor#saveyesnocmdset)**_
+  - [Command](evennia.commands.command#command)
+    - _**[CmdEditorBase](evennia.utils.eveditor#cmdeditorbase)**_
+      - _**[CmdEditorGroup](evennia.utils.eveditor#cmdeditorgroup)**_
+      - _**[CmdLineInput](evennia.utils.eveditor#cmdlineinput)**_
+    - _**[CmdSaveYesNo](evennia.utils.eveditor#cmdsaveyesno)**_
+  - _**[EvEditor](evennia.utils.eveditor#eveditor)**_
+
+-------------------
+
+*No functions found.*
+
+-------------------
+
+## CmdEditorBase
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L181)]
+
+
+ > Base parent for editor commands
+
+
+
+### CmdEditorBase.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdEditorBase.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L191)]
+
+```python
+parse(self)
+```
+
+
+ > Handles pre-parsing
+
+ > Editor commands are on the form
+ - ****: cmd [li] [w] [txt]
+
+ > Where all arguments are optional.
+li  - line number (int), starting from 1. This could also
+  be a range given as <l>:<l>.
+w   - word(s) (string), could be encased in quotes.
+txt - extra text (string), could be encased in quotes.
+
+
+
+-------------------
+
+## CmdEditorGroup
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L313)]
+
+
+ > Commands for the editor
+
+
+
+### CmdEditorGroup.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdEditorGroup.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L323)]
+
+```python
+func(self)
+```
+
+
+ > This command handles all the in-editor :-style commands. Since
+ > each command is small and very limited, this makes for a more
+ > efficient presentation.
+
+### CmdEditorGroup.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L191)]
+
+```python
+parse(self)
+```
+
+
+ > Handles pre-parsing
+
+ > Editor commands are on the form
+ - ****: cmd [li] [w] [txt]
+
+ > Where all arguments are optional.
+li  - line number (int), starting from 1. This could also
+  be a range given as <l>:<l>.
+w   - word(s) (string), could be encased in quotes.
+txt - extra text (string), could be encased in quotes.
+
+
+
+-------------------
+
+## CmdLineInput
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L287)]
+
+
+ > No command match - Inputs line of text into buffer.
+
+
+
+### CmdLineInput.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdLineInput.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L294)]
+
+```python
+func(self)
+```
+
+
+ > Adds the line without any formatting changes.
+
+### CmdLineInput.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L191)]
+
+```python
+parse(self)
+```
+
+
+ > Handles pre-parsing
+
+ > Editor commands are on the form
+ - ****: cmd [li] [w] [txt]
+
+ > Where all arguments are optional.
+li  - line number (int), starting from 1. This could also
+  be a range given as <l>:<l>.
+w   - word(s) (string), could be encased in quotes.
+txt - extra text (string), could be encased in quotes.
+
+
+
+-------------------
+
+## CmdSaveYesNo
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L138)]
+
+
+ > Save the editor state on quit. This catches
+ > nomatches (defaults to Yes), and avoid saves only if
+ > command was given specifically as "no" or "n".
+
+
+
+### CmdSaveYesNo.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### CmdSaveYesNo.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L149)]
+
+```python
+func(self)
+```
+
+
+ > Implement the yes/no choice.
+
+
+
+-------------------
+
+## EvEditor
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L541)]
+
+
+ > This defines a line editor object. It creates all relevant commands
+ > and tracks the current state of the buffer. It also cleans up after
+ > itself.
+
+
+
+### EvEditor.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L549)]
+
+```python
+__init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="")
+```
+
+
+#### Args:
+ - **caller** (Object):  Who is using the editor.
+ - **loadfunc** (callable, optional):  This will be called as
+  `loadfunc(caller)` when the editor is first started. Its
+  return will be used as the editor's starting buffer.
+ - **savefunc** (callable, optional):  This will be called as
+  `savefunc(caller, buffer)` when the save-command is given and
+  is used to actually determine where/how result is saved.
+  It should return `True` if save was successful and also
+  handle any feedback to the user.
+ - **quitfunc** (callable, optional):  This will optionally be
+  called as `quitfunc(caller)` when the editor is
+  exited. If defined, it should handle all wanted feedback
+  to the user.
+ - **quitfunc_args** (tuple, optional):  Optional tuple of arguments to
+  supply to `quitfunc`.
+ - **key** (str, optional):  An optional key for naming this
+  session and make it unique from other editing sessions.
+
+
+
+
+
+### EvEditor.display_buffer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L705)]
+
+```python
+display_buffer(self, buf=None, offset=0, linenums=True, raw=False)
+```
+
+
+ > This displays the line editor buffer, or selected parts of it.
+
+ > If `buf` is set and is not the full buffer, `offset` should define
+ > the starting line number, to get the linenum display right.
+
+### EvEditor.display_help
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L733)]
+
+```python
+display_help(self)
+```
+
+
+ > Shows the help entry for the editor.
+
+### EvEditor.get_buffer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L632)]
+
+```python
+get_buffer(self)
+```
+
+
+ > Return the current buffer
+
+### EvEditor.load_buffer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L623)]
+
+```python
+load_buffer(self)
+```
+
+
+ > Load the buffer using the load function hook.
+
+### EvEditor.quit
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L651)]
+
+```python
+quit(self)
+```
+
+
+ > Cleanly exit the editor.
+
+### EvEditor.save_buffer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L662)]
+
+```python
+save_buffer(self)
+```
+
+
+ > Saves the content of the buffer. The 'quitting' argument is a bool
+ > indicating whether or not the editor intends to exit after saving.
+
+### EvEditor.update_buffer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L638)]
+
+```python
+update_buffer(self, buf)
+```
+
+
+ > This should be called when the buffer has been changed
+ > somehow.  It will handle unsaved flag and undo updating.
+
+### EvEditor.update_undo
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L679)]
+
+```python
+update_undo(self, step=None)
+```
+
+
+ > This updates the undo position.
+
+
+
+-------------------
+
+## EvEditorCmdSet
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L530)]
+
+
+ > CmdSet for the editor commands
+
+
+
+### EvEditorCmdSet.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+
+```python
+__init__(self, cmdsetobj=None, key=None)
+```
+
+
+ > Creates a new CmdSet instance.
+
+#### Args:
+ - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+  to which this particular instance of cmdset is related. It
+  is often a character but may also be a regular object, Player
+  or Session.
+ - **key** (str, optional):  The idenfier for this cmdset. This
+  helps if wanting to selectively remov cmdsets.
+
+
+
+
+
+
+
+-------------------
+
+## SaveYesNoCmdSet
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L164)]
+
+
+ > Stores the yesno question
+
+
+
+### SaveYesNoCmdSet.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
+
+```python
+__init__(self, cmdsetobj=None, key=None)
+```
+
+
+ > Creates a new CmdSet instance.
+
+#### Args:
+ - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
+  to which this particular instance of cmdset is related. It
+  is often a character but may also be a regular object, Player
+  or Session.
+ - **key** (str, optional):  The idenfier for this cmdset. This
+  helps if wanting to selectively remov cmdsets.
+
+
+
+
+
+### SaveYesNoCmdSet.at_cmdset_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L170)]
+
+```python
+at_cmdset_creation(self)
+```
+
+
+ > at cmdset creation
+
+
+
+
+

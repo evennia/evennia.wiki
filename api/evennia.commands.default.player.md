@@ -80,7 +80,7 @@ method. Otherwise all text will be returned to all connected sessions.
 
 
 ### CmdCharCreate.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -127,7 +127,7 @@ func(self)
 
 
 ### CmdColorTest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -189,7 +189,7 @@ table_format(self, table)
 
 
 ### CmdIC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -234,7 +234,7 @@ func(self)
 
 
 ### CmdOOC.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -277,7 +277,7 @@ func(self)
 
 
 ### CmdOOCLook.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -350,7 +350,7 @@ no_look_target(self)
 
 
 ### CmdOption.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -393,7 +393,7 @@ func(self)
 
 
 ### CmdPassword.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -443,7 +443,7 @@ func(self)
 
 
 ### CmdQuell.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -490,7 +490,7 @@ func(self)
 
 
 ### CmdQuit.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -533,7 +533,7 @@ func(self)
 
 
 ### CmdSessions.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -578,7 +578,7 @@ func(self)
 
 
 ### CmdWho.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)

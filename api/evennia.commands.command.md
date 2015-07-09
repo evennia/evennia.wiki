@@ -60,6 +60,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
   help entries and lists)
  > cmd.obj - the object on which this command is defined. If a default command,
   this is usually the same as caller.
+ > cmd.rawstring - the full raw string input, including any args and no parsing.
 
  > The following class properties can/should be defined on your child class:
 
@@ -80,7 +81,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 
 
 ### Command.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
 
 ```python
 __init__(self, **kwargs)
@@ -98,7 +99,7 @@ __init__(self, **kwargs)
  *Handler*
 
 ### Command.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L234)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L283)]
 
 ```python
 access(self, srcobj, access_type="cmd", default=False)
@@ -117,7 +118,7 @@ access(self, srcobj, access_type="cmd", default=False)
   of matching `access_type` is found on this Command.
 
 ### Command.at_post_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L307)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L356)]
 
 ```python
 at_post_cmd(self)
@@ -128,7 +129,7 @@ at_post_cmd(self)
  > (after self.func()).
 
 ### Command.at_pre_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L347)]
 
 ```python
 at_pre_cmd(self)
@@ -140,7 +141,7 @@ at_pre_cmd(self)
  > sequence is aborted.
 
 ### Command.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L377)]
 
 ```python
 func(self)
@@ -153,7 +154,7 @@ func(self)
  > set in self.parse())
 
 ### Command.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L401)]
 
 ```python
 get_extra_info(self, caller, **kwargs)
@@ -173,7 +174,7 @@ get_extra_info(self, caller, **kwargs)
 A string with identifying information to disambiguate the object, conventionally with a preceding space.
 
 ### Command.match
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L219)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L268)]
 
 ```python
 match(self, cmdname)
@@ -191,7 +192,7 @@ match(self, cmdname)
  - **result** (bool):  Match result.
 
 ### Command.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L250)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L299)]
 
 ```python
 msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
@@ -219,7 +220,7 @@ msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
   keywords are `oob` and `raw`.
 
 ### Command.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L315)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L364)]
 
 ```python
 parse(self)
@@ -233,6 +234,40 @@ parse(self)
  > same form inherit from this. See the docstring of this module
  > for which object properties are available to use (notably
  > self.args).
+
+### Command.set_aliases
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L245)]
+
+```python
+set_aliases(self, new_aliases)
+```
+
+
+ > Update aliases.
+
+#### Args:
+ - **new_aliases** (list): 
+
+#### Notes:
+This is necessary to use to make sure the optimization
+caches are properly updated as well.
+
+### Command.set_key
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L230)]
+
+```python
+set_key(self, new_key)
+```
+
+
+ > Update key.
+
+#### Args:
+ - **new_key** (str):  The new key.
+
+#### Notes:
+This is necessary to use to make sure the optimization
+caches are properly updated as well.
 
 
 

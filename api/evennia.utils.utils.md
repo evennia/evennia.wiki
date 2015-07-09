@@ -36,7 +36,6 @@ be of use when designing your own game.
 - [fuzzy_import_from_module](evennia.utils.utils#fuzzy_import_from_module)
 - [get_evennia_pids](evennia.utils.utils#get_evennia_pids)
 - [get_evennia_version](evennia.utils.utils#get_evennia_version)
-- [get_line_editor](evennia.utils.utils#get_line_editor)
 - [has_parent](evennia.utils.utils#has_parent)
 - [host_os_is](evennia.utils.utils#host_os_is)
 - [inherits_from](evennia.utils.utils#inherits_from)
@@ -365,17 +364,6 @@ get_evennia_version()
 
 
 
-
-
-### get_line_editor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/utils.py#L1231)]
-
-```python
-get_line_editor()
-```
-
-
- > Get the line editor for this game.
 
 
 ### has_parent

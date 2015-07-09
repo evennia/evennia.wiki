@@ -94,7 +94,7 @@ the 'Fishing' set. Fishing from a boat? No problem!
 -------------------
 
 ### import_cmdset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L95)]
 
 ```python
 import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
@@ -107,6 +107,7 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
  > path - This is the full path to the cmdset object on python dot-form
 
 #### Args:
+ - **path** (str):  The path to the command set to load.
  - **cmdsetobj** (CmdSet):  The database object/typeclass on which this cmdset is to be
   assigned (this can be also channels and exits, as well as players
   but there will always be such an object)
@@ -116,15 +117,16 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
   This can be useful if import_cmdset is just used to check if
   this is a valid python path or not.
 #### Returns:
- - **cmdset** (CmdSet):  If an error was encountered, `commands.cmdsethandler._ErrorCmdSet`
-  is returned for the benefit of the handler.
+ - **cmdset** (CmdSet):  The imported command set. If an error was
+  encountered, `commands.cmdsethandler._ErrorCmdSet` is returned
+  for the benefit of the handler.
 
 
 
 -------------------
 
 ## CmdSetHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L180)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L197)]
 
 
  > The CmdSetHandler is always stored on an object, this object is supplied
@@ -139,7 +141,7 @@ import_cmdset(path, cmdsetobj, emit_to_obj=None, no_logging=False)
 
 
 ### CmdSetHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L192)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L209)]
 
 ```python
 __init__(self, obj, init_true=True)
@@ -159,7 +161,7 @@ __init__(self, obj, init_true=True)
 
 
 ### CmdSetHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L320)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L337)]
 
 ```python
 add(self, cmdset, emit_to_obj=None, permanent=False, \
@@ -191,7 +193,7 @@ than the handler. Not sure when this would be useful, but
 it's a 'quirk' that has to be documented.
 
 ### CmdSetHandler.add_default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L371)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L388)]
 
 ```python
 add_default(self, cmdset, emit_to_obj=None, permanent=True)
@@ -206,7 +208,7 @@ add_default(self, cmdset, emit_to_obj=None, permanent=True)
  - **permanent** (bool, optional):  The new Cmdset should survive a server reboot.
 
 ### CmdSetHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L467)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L484)]
 
 ```python
 all(self)
@@ -219,7 +221,7 @@ all(self)
  - **cmdsets** (list):  All the command sets currently in the handler.
 
 ### CmdSetHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L477)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L494)]
 
 ```python
 clear(self)
@@ -230,7 +232,7 @@ clear(self)
  > (use `self.remove_default` to remove that).
 
 ### CmdSetHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L383)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L400)]
 
 ```python
 remove(self, cmdset=None, default_cmdset=False)
@@ -249,7 +251,7 @@ remove(self, cmdset=None, default_cmdset=False)
   default cmdset (at the bottom of the stack).
 
 ### CmdSetHandler.remove_default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L457)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L474)]
 
 ```python
 remove_default(self)
@@ -259,7 +261,7 @@ remove_default(self)
  > This explicitly deletes only the default cmdset.
 
 ### CmdSetHandler.has_cmdset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L490)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L507)]
 
 ```python
 has_cmdset(self, cmdset_key, must_be_default=False)
@@ -277,7 +279,7 @@ has_cmdset(self, cmdset_key, must_be_default=False)
  - **has_cmdset** (bool):  Whether or not the cmdset is in the handler.
 
 ### CmdSetHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L383)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L400)]
 
 ```python
 remove(self, cmdset=None, default_cmdset=False)
@@ -296,7 +298,7 @@ remove(self, cmdset=None, default_cmdset=False)
   default cmdset (at the bottom of the stack).
 
 ### CmdSetHandler.remove_default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L457)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L474)]
 
 ```python
 remove_default(self)
@@ -306,7 +308,7 @@ remove_default(self)
  > This explicitly deletes only the default cmdset.
 
 ### CmdSetHandler.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L508)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L525)]
 
 ```python
 reset(self)
@@ -318,7 +320,7 @@ reset(self)
  > handled automatically by @reload).
 
 ### CmdSetHandler.update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L283)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L300)]
 
 ```python
 update(self, init_mode=False)
