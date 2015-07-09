@@ -69,7 +69,7 @@ This page serves as a central nexus for useful information regarding coding usin
   - [Text paging/scrolling](EvMore) (EvMore)
   - [Text Line Editor](EvEditor) (EvEditor)
   - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
-  - [Text Form generation](EvForm) (EvForm)
+  - [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
   - [Spawner](Spawner)
   - [Inlinefuncs](TextTags#inline-functions)
   - [Asynchronous execution](Async Process)
