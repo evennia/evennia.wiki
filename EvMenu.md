@@ -6,7 +6,7 @@ A menu is created of two components, a Python module with functions, each repres
 
 ### The Menu nodes
 
-A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. *All* global-level functions in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
+A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
 
 ```python
 def menunodename(caller):
