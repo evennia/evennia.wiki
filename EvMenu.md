@@ -198,7 +198,9 @@ class CmdTestMenu(Command):
             self.caller.msg("Usage: testmenu menumodule")
             return
         # start menu
-        EvMenu(self.caller, self.args.strip(), startnode="test_start_node", cmdset_mergetype="Replace")
+        EvMenu(self.caller, self.args.strip(), 
+               startnode="test_start_node", 
+               cmdset_mergetype="Replace")
 
 ```
 
