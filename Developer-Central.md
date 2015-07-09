@@ -68,7 +68,7 @@ This page serves as a central nexus for useful information regarding coding usin
   - [Game Menus](EvMenu) (EvMenu)
   - [Text paging/scrolling](EvMore) (EvMore)
   - [Text Line Editor](EvEditor) (EvEditor)
-  - [Text Tables](EvTable) (EvTable)
+  - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
   - [Text Form generation](EvForm) (EvForm)
   - [Spawner](Spawner)
   - [Inlinefuncs](TextTags#inline-functions)
