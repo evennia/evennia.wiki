@@ -1,0 +1,121 @@
+EvEditor
+========
+
+Evennia offers a powerful in-game line editor in
+``evennia.utils.eveditor.EvEditor``. This editor, mimicking the
+well-known VI line editor. It offers line-by-line editing, undo/redo,
+line deletes, search/replace, fill, dedent and more.
+
+Launching the editor
+~~~~~~~~~~~~~~~~~~~~
+
+The editor is created as follows:
+
+.. code:: python
+
+    from evennia.utils.eveditor import EvEditor
+
+    EvEditor(caller, 
+             loadfunc=None, savefunc=None, quitfunc=None, 
+             key="")
+
+-  ``caller`` (Object or Player): The user of the editor.
+-  ``loadfunc`` (callable, optional): This is a function called when the
+   editor is first started. It is called with ``caller`` as its only
+   argument. The return value from this function is used as the starting
+   text in the editor buffer.
+-  ``savefunc`` (callable, optional): This is called when the user saves
+   their buffer in the editor is called with two arguments, ``caller``
+   and ``buffer``, where ``buffer`` is the current buffer.
+-  ``quitfunc`` (callable, optional): This is called when the user quits
+   the editor. If given, all cleanup and exit messages to the user must
+   be handled by this function.
+-  ``key`` (str, optional): This text will be displayed as an identifier
+   and reminder while editing. It has no other mechanical function.
+
+Example of usage
+~~~~~~~~~~~~~~~~
+
+This is an example command for setting a specific Attribute using the
+editor.
+
+.. code:: python
+
+    from evennia import Command
+    from evennia.utils import eveditor
+
+    class CmdSetTestAttr(Command):
+        """
+        Set the "test" Attribute using 
+        the line editor.
+
+        Usage:
+           settestattr
+
+        """
+        key = "settestattr"
+        def func(self):
+            "Set up the callbacks and launch the editor"
+            def load(caller):
+                "get the current value"
+                return caller.attributes.get("test")
+            def save(caller, buffer):
+                "save the buffer"
+                caller.attributes.set("test", buffer)
+            def quit(caller):
+                "Since we define it, we must handle messages"
+                caller.msg("Editor exited")
+            key = "%s/test" % self.caller
+            # launch the editor
+            eveditor.EvEditor(self.caller, 
+                              loadfunc=load, savefunc=save, quitfunc=quit, 
+                              key=key)            
+
+Line editor usage
+~~~~~~~~~~~~~~~~~
+
+The editor mimics the ``VIM`` editor as best as possible. The below is
+an excerpt of the return from the in-editor help command (``:h``).
+
+::
+
+     <txt>  - any non-command is appended to the end of the buffer.
+     :  <l> - view buffer or only line <l>
+     :: <l> - view buffer without line numbers or other parsing
+     :::    - print a ':' as the only character on the line...
+     :h     - this help.
+
+     :w     - save the buffer (don't quit)
+     :wq    - save buffer and quit
+     :q     - quit (will be asked to save if buffer was changed)
+     :q!    - quit without saving, no questions asked
+
+     :u     - (undo) step backwards in undo history
+     :uu    - (redo) step forward in undo history
+     :UU    - reset all changes back to initial state
+
+     :dd <l>     - delete line <n>
+     :dw <l> <w> - delete word or regex <w> in entire buffer or on line <l>
+     :DD         - clear buffer
+
+     :y  <l>        - yank (copy) line <l> to the copy buffer
+     :x  <l>        - cut line <l> and store it in the copy buffer
+     :p  <l>        - put (paste) previously copied line directly after <l>
+     :i  <l> <txt>  - insert new text <txt> at line <l>. Old line will move down
+     :r  <l> <txt>  - replace line <l> with text <txt>
+     :I  <l> <txt>  - insert text at the beginning of line <l>
+     :A  <l> <txt>  - append text after the end of line <l>
+
+     :s <l> <w> <txt> - search/replace word or regex <w> in buffer or on line <l>
+
+     :f <l>    - flood-fill entire buffer or line <l>
+     :fi <l>   - indent entire buffer or line <l>
+     :fd <l>   - de-indent entire buffer or line <l>
+
+     :echo - turn echoing of the input on/off (helpful for some clients)
+
+        Legend:
+        <l> - line numbers, or range lstart:lend, e.g. '3:7'.
+        <w> - one word or several enclosed in quotes.
+        <txt> - longer string, usually not needed to be enclosed in quotes.
+

@@ -18,6 +18,8 @@ General Evennia development information
 -  `Code Style Guide`_ (Important!)
 -  `Policy for ‘MUX-like’ default commands`_
 -  `Setting up a Git environment for coding`_
+-  `Getting started with Travis and Github for continuous integration
+   testing`_
 -  `Planning your own Evennia game`_
 -  `First steps coding Evennia`_
 -  `Translating Evennia`_
@@ -79,9 +81,14 @@ Other systems
 -  `Web`_
 -  `Utils`_
 -  `Game time`_
+-  `Game Menus`_ (EvMenu)
+-  `Text paging/scrolling`_ (EvMore)
+-  `Text Line Editor`_ (EvEditor)
+-  `Text Tables`_ (EvTable)
+-  `Text Form generation`_ (EvForm)
+-  `Spawner`_
 -  `Inlinefuncs`_
 -  `Asynchronous execution`_
--  `Spawner`_
 
 Developer brainstorms and whitepages
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -100,6 +107,7 @@ Developer brainstorms and whitepages
 .. _Code Style Guide: https://github.com/evennia/evennia/blob/master/CODING_STYLE.md
 .. _Policy for ‘MUX-like’ default commands: Using%20MUX%20As%20a%20Standard
 .. _Setting up a Git environment for coding: Version-Control.html
+.. _Getting started with Travis and Github for continuous integration testing: Using-Travis.html
 .. _Planning your own Evennia game: Game-Planning.html
 .. _First steps coding Evennia: First-Steps-Coding.html
 .. _Translating Evennia: Internationalization#translating-evennia
@@ -139,8 +147,13 @@ Developer brainstorms and whitepages
 .. _Web: Web%20features
 .. _Utils: Coding-Utils.html
 .. _Game time: Coding-Utils#game-time
+.. _Game Menus: EvMenu.html
+.. _Text paging/scrolling: EvMore.html
+.. _Text Line Editor: EvEditor.html
+.. _Text Tables: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
+.. _Text Form generation: EvForm
+.. _Spawner: Spawner.html
 .. _Inlinefuncs: TextTags#inline-functions
 .. _Asynchronous execution: Async-Process.html
-.. _Spawner: Spawner.html
 .. _Roadmap: Roadmap.html
 .. _Change log: Evennia-Devel.html

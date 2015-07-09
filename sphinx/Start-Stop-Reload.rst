@@ -1,11 +1,11 @@
 Start Stop Reload
 =================
 
-You control Evennia from your game folder (we refer tot it as
-``mygame/`` here), using the ``evennia`` program. If the ``evennia``
-program is not available on the command line you must first install
-Evennia as described in the `Getting Started`_ page. Below are described
-the various management options.
+You control Evennia from your game folder (we refer to it as ``mygame/``
+here), using the ``evennia`` program. If the ``evennia`` program is not
+available on the command line you must first install Evennia as
+described in the `Getting Started`_ page. Below are described the
+various management options.
 
 ::
 

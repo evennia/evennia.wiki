@@ -27,7 +27,7 @@ that is aware of the day-night cycle.
 
 
         import random
-        from evennia import DefaultRoom, TICKER_HANDLERr
+        from evennia import DefaultRoom, TICKER_HANDLER
         
         ECHOES = ["The sky is clear.", 
                   "Clouds gather overhead.",

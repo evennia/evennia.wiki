@@ -325,7 +325,8 @@ look through all valid ``CmdSet``\ s for your custom system command.
 Only after that will it resort to its own, hard-coded implementation.
 
 Here are the exceptional situations that triggers system commands. You
-can find the command keys they use as properties on ``ev.syscmdkeys``
+can find the command keys they use as properties on
+``evennia.syscmdkeys``
 
 -  No input (``syscmdkeys.CMD_NOINPUT``) - the player just pressed
    return without any input. Default is to do nothing, but it can be

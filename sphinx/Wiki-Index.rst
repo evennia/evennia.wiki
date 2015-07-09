@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 92 entries in the wiki.
+There are 96 entries in the wiki.
 
 -  `Adding command tutorial`_ - First steps for changing commands.
 -  `Adding object typeclass tutorial`_ - Describes adding a simple
@@ -62,10 +62,13 @@ There are 92 entries in the wiki.
 -  `Developer central`_ - Main hub for all technical developer and
    coding information.
 -  `Directory overview`_ - Shows where everything is in the codebase.
+-  `Eveditor`_ - Describes the use of the Line editor
 -  `Evennia api`_ - The top level evennia API module.
 -  `Evennia devel`_ - Changelog over Evennia development over the years.
 -  `Evennia introduction`_ - The first introduction to what Evennia is.
    You should have read this already.
+-  `Evmenu`_ - Describes the in-build menu creation tool
+-  `Evmore`_ - Describes the pager utility
 -  `Execute python code`_ - How to run snippets of Python code from
    inside the game, for testing and experimenting.
 -  `First steps coding`_ - Tutorial describing the very first steps for
@@ -151,6 +154,7 @@ There are 92 entries in the wiki.
    repo and how to reset the database.
 -  `Using mux as a standard`_ - A policy discussion about how why the
    default commands look the way they do.
+-  `Using travis`_ - A page about Using travis.
 -  `Version control`_ - A tutorial on using version control for your own
    sanity and safety.
 -  `Weather tutorial`_ - A tutorial on using tickers to make days go by.
@@ -195,9 +199,12 @@ There are 92 entries in the wiki.
 .. _Default exit errors: Default-Exit-Errors.html
 .. _Developer central: Developer-Central.html
 .. _Directory overview: Directory-Overview.html
+.. _Eveditor: EvEditor.html
 .. _Evennia api: Evennia-API.html
 .. _Evennia devel: Evennia-Devel.html
 .. _Evennia introduction: Evennia-Introduction.html
+.. _Evmenu: EvMenu.html
+.. _Evmore: EvMore.html
 .. _Execute python code: Execute-Python-Code.html
 .. _First steps coding: First-Steps-Coding.html
 .. _Game planning: Game-Planning.html
@@ -249,6 +256,7 @@ There are 92 entries in the wiki.
 .. _Unit testing: Unit-Testing.html
 .. _Updating your game: Updating-Your-Game.html
 .. _Using mux as a standard: Using-MUX-as-a-Standard.html
+.. _Using travis: Using-Travis.html
 .. _Version control: Version-Control.html
 .. _Weather tutorial: Weather-Tutorial.html
 .. _Web character generation: Web-Character-Generation.html
