@@ -11,7 +11,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
 ```python
 
     import random
-    from evennia import DefaultRoom, TICKER_HANDLERr
+    from evennia import DefaultRoom, TICKER_HANDLER
     
     ECHOES = ["The sky is clear.", 
               "Clouds gather overhead.",

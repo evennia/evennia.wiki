@@ -1,0 +1,205 @@
+[](Describes the in-build menu creation tool)
+
+The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game. 
+
+A menu is created of two components, a Python module with functions, each representing a node in the menu tree and an instance of `evennia.utils.evmenu.EvMenu` initiated with the path to said module.
+
+### The Menu nodes
+
+A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
+
+```python
+def menunodename(caller):
+    # code
+    return text, options
+
+def menunodename2(caller, raw_input):
+    # code
+    return text, options  
+```
+
+Each function  can have either one or two arguments depending on what data you need in that node - the menu mechanism will analyze the function before calling it to make sure to always call it correctly. 
+
+ - `caller` (Object or Player): The object using the menu - usually a Character.
+ - `raw_input` (str): The raw input string entered on the *previous* node (that is, the command entered to get to this node. On the starting-node of the menu, this will be an empty string. 
+
+Each function must return two variables, 
+
+ - `text` (str or tuple): This text will be displayed when the user reaches this node. If this is a tuple, then the first element of the tuple will be considered the displayed text and the second the help-text to display when the user enters the `help` command on this node. 
+ - `options` (tuple or dict): This is a tuple of dictionaries, one dictionary for each option made available at this node. If only one option is available, the tuple can be skipped. If no option is returned, the Menu is exited immediately after the node has been executed. The `option` dictionary has the following possible keys: 
+  - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically be numbered `1..N` (in fact, the user will always be able to use the number, also if not given). If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. There should only be one `_default` per set of options.
+  - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
+  - `goto` (str): This is a node identifier (function name) to go to if this node is selected. 
+  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a callable, this should accept either one or two arguments, like a menu node. 
+
+Below is an example of a valid menu node: 
+
+```python
+def node_1(caller):
+    text = \
+    """
+    This is a nice node text.
+    """
+    options = ({"key": "node2",
+                "desc": "Go to node 2",
+                "goto": "node_2"},
+               {"desc": "Go to node 3",
+                "goto": "node_3"
+    return text, options
+```
+
+This will result in the following node display: 
+
+```
+This is a nice node text.
+_________________________
+node2: Go to node 2
+2: Go to node 3
+```
+
+Note how the second option has no explicit `key`, so its running number (2) is used instead.
+
+#### Launching the menu
+
+Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` class. It has the following callsign: 
+
+```python
+EvMenu(caller, menu_module_path,
+       startnode="start",
+       cmdset_mergetype="Replace", cmdset_priority=1,
+       allow_quit=True, cmd_on_quit="look")
+```
+
+ - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
+ - `menu_module_path` (str): is a python path to a module with menu-node functions. See above. 
+ - `startnode` (str): is the name of the menu-node (in the module given by `menu_module_path` to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
+ - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu us exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
+ - `cmdset_priority` (int): The priority with which to merge in the menu cmdset. This allows for advanced usage. 
+ - `allow_quit` (bool): If `True`, the menu automatically make a `quit` command available to the user, so they can exit the menu at any time. If `False`, the menu *must* itself supply an "exit node" (a node without any options), or the user will be stuck in the menu until the server reloads!
+ - `cmd_on_quit` (str): This command will be executed right *after* the menu has closed down. From experience, it's useful to trigger a "look" command to make sure the user is aware of the change of state; but any command can be used. If set to `None`, no command will be triggered after exiting the menu. 
+
+### Example:
+
+Below is a complete example of a menu, with a command to trigger it. It's all stored in the same module and you can find this example at the end of `evennia/utils/evmenu.py`. 
+
+```python
+
+# Menu nodes 
+
+def test_start_node(caller):
+    text = """
+    This is an example menu.
+
+    If you enter anything except the valid options, your input will be
+    recorded and you will be brought to a menu entry showing your
+    input.
+
+    Select options or use 'quit' to exit the menu.
+    """
+    options = ({"key": ("Set", "s"),
+                "desc": "Set an attribute on yourself.",
+                "exec": lambda caller: caller.attributes.add("menuattrtest", "Test value"),
+                "goto": "test_set_node"},
+               {"key": ("View", "v"),
+                "desc": "View your own name",
+                "goto": "test_view_node"},
+               {"key": ("Quit", "quit", "q", "Q"),
+                "desc": "Quit this menu example.",
+                "goto": "test_end_node"},
+               {"key": "_default",
+                "goto": "test_displayinput_node"})
+    return text, options
+
+
+def test_set_node(caller):
+    text = ("""
+    The attribute 'menuattrtest' was set to
+
+            %s
+
+    (check it with examine after quitting the menu).
+
+    This node's has only one option, and one of its key aliases is the
+    string "_default", meaning it will catch any input, in this case
+    to return to the main menu.  So you can e.g. press <return> to go
+    back now.
+    """ % caller.db.menuattrtest,
+
+    # optional help text for this node
+    """
+    This is the help entry for this node. It is created by returning
+    the node text as a tuple - the second string in that tuple will be
+    used as the help text.
+    """)
+    options = {"key": ("back (default)", "_default"),
+               "desc": "back to main",
+               "goto": "test_start_node"}
+    return text, options
+
+
+def test_view_node(caller):
+    text = """
+    Your name is %s!
+
+    This node's option has no explicit key (nor the "_default" key
+    set), and so gets assigned a number automatically. You can infact
+    -always- use numbers (1...N) to refer to listed options also if you
+    don't see a string option key (try it!).
+    """ % caller.key
+    options = {"desc": "back to main",
+               "goto": "test_start_node"}
+    return text, options
+
+def  test_displayinput_node(caller, raw_string):
+    text = """
+    You entered the text:
+
+        "%s"
+
+    ... which could now be handled or stored here in some way if this
+    was not just an example.
+
+    This node has an option with a single alias "_default", which
+    makes it hidden from view. It catches all input (except the
+    in-menu help/quit commands) and will, in this case, bring you back
+    to the start node.
+    """ % raw_string
+    options = {"key": "_default",
+              "goto": "test_start_node"}
+    return text, options
+
+
+def test_end_node(caller):
+    text = """
+    This is the end of the menu and since it has no options the menu
+    will exit here, followed by a call of the "look" command.
+    """
+    return text, None
+
+# Menu command to create the menu
+
+class CmdTestMenu(Command):
+    """
+    Test menu
+
+    Usage:
+      testmenu <menumodule>
+
+    Starts a demo menu from a menu node definition module.
+
+    """
+    key = "testmenu"
+
+    def func(self):
+
+        if not self.args:
+            self.caller.msg("Usage: testmenu menumodule")
+            return
+        # start menu
+        EvMenu(self.caller, self.args.strip(), 
+               startnode="test_start_node", 
+               cmdset_mergetype="Replace")
+
+```
+
+To test the example menu, add CmdTestMenu from the module to the default cmdset and run it with itself as `testmenu evennia.utils.evmenu`.

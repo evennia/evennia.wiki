@@ -10,6 +10,7 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Code Style Guide](https://github.com/evennia/evennia/blob/master/CODING_STYLE.md) (Important!)
 - [Policy for 'MUX-like' default commands](Using MUX As a Standard)
 - [Setting up a Git environment for coding](Version Control)
+- [Getting started with Travis and Github for continuous integration testing](Using Travis)
 - [Planning your own Evennia game](Game Planning)
 - [First steps coding Evennia](First Steps Coding)
 - [Translating Evennia](Internationalization#translating-evennia)
@@ -64,9 +65,14 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Web](Web features)
 - [Utils](Coding Utils)
   - [Game time](Coding-Utils#game-time)
+  - [Game Menus](EvMenu) (EvMenu)
+  - [Text paging/scrolling](EvMore) (EvMore)
+  - [Text Line Editor](EvEditor) (EvEditor)
+  - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
+  - [Text Form generation](EvForm) (EvForm)
+  - [Spawner](Spawner)
   - [Inlinefuncs](TextTags#inline-functions)
   - [Asynchronous execution](Async Process)
-  - [Spawner](Spawner)
 
 ### Developer brainstorms and whitepages
 
