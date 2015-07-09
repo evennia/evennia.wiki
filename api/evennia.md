@@ -103,6 +103,7 @@ from sources. Manual changes will be lost.*
     - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
   - [evennia.utils.gametime](evennia.utils.gametime)
   - [evennia.utils.evtable](evennia.utils.evtable)
+  - [evennia.utils.evform](evennia.utils.evform)
   - [evennia.utils.eveditor](evennia.utils.eveditor)
   - [evennia.utils.dbserialize](evennia.utils.dbserialize)
   - [evennia.utils.create](evennia.utils.create)
