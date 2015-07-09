@@ -96,14 +96,14 @@ def test_start_node(caller):
 
     Select options or use 'quit' to exit the menu.
     """
-    options = ({"key": ("{yS{net", "s"),
+    options = ({"key": ("Set", "s"),
                 "desc": "Set an attribute on yourself.",
                 "exec": lambda caller: caller.attributes.add("menuattrtest", "Test value"),
                 "goto": "test_set_node"},
-               {"key": ("{yV{niew", "v"),
+               {"key": ("View", "v"),
                 "desc": "View your own name",
                 "goto": "test_view_node"},
-               {"key": ("{yQ{nuit", "quit", "q", "Q"),
+               {"key": ("Quit", "quit", "q", "Q"),
                 "desc": "Quit this menu example.",
                 "goto": "test_end_node"},
                {"key": "_default",
@@ -115,7 +115,7 @@ def test_set_node(caller):
     text = ("""
     The attribute 'menuattrtest' was set to
 
-            {w%s{n
+            %s
 
     (check it with examine after quitting the menu).
 
@@ -124,13 +124,13 @@ def test_set_node(caller):
     to return to the main menu.  So you can e.g. press <return> to go
     back now.
     """ % caller.db.menuattrtest,
+
     # optional help text for this node
     """
     This is the help entry for this node. It is created by returning
     the node text as a tuple - the second string in that tuple will be
     used as the help text.
     """)
-
     options = {"key": ("back (default)", "_default"),
                "desc": "back to main",
                "goto": "test_start_node"}
@@ -139,9 +139,8 @@ def test_set_node(caller):
 
 def test_view_node(caller):
     text = """
-    Your name is {g%s{n!
+    Your name is %s!
 
-    click {lclook{lthere{le to trigger a look command under MXP.
     This node's option has no explicit key (nor the "_default" key
     set), and so gets assigned a number automatically. You can infact
     -always- use numbers (1...N) to refer to listed options also if you
@@ -151,12 +150,11 @@ def test_view_node(caller):
                "goto": "test_start_node"}
     return text, options
 
-
 def  test_displayinput_node(caller, raw_string):
     text = """
     You entered the text:
 
-        "{w%s{n"
+        "%s"
 
     ... which could now be handled or stored here in some way if this
     was not just an example.
