@@ -6,7 +6,7 @@ The name comes from the famous unix pager utility *more* which performs just thi
 
 ### Using EvMore
 
-To use the pager, just pass the long text through it. To send a long text to the user with possible paging, just pass it through the evmore msg handler: 
+To use the pager, just pass the long text through it:
 
 ```python
 from evennia.utils import evmore
