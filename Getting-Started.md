@@ -175,7 +175,7 @@ Evennia and all its dependencies are now installed. If you don't have a compiler
 You have now installed the Evennia library. As long as we are inside the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now `cd` to a place where you want to create your new game folder. Avoid storing your game inside the `evennia` folder to keep the two separate. You can name your game whatever you want, for now we will call it "mygame".
 
 ```
-evennnia --init mygame
+evennia --init mygame
 ```
 
 A new folder `mygame` will appear and you will get a informative text echoed to you. The `mygame` folder (or whatever you chose to name it) is where you will create everything unique to your game. 
