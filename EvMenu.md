@@ -1,8 +1,23 @@
 [](Describes the in-build menu creation tool)
 
-The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game. 
+The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game; for example to implement Character creation, building commands or similar. Below is an example of offering NPC conversation choices: 
 
-A menu is created of two components, a Python module with functions, each representing a node in the menu tree and an instance of `evennia.utils.evmenu.EvMenu` initiated with the path to said module.
+```
+The guard looks at you suspiciously.
+"Noone is supposed to be in here ..." he  says, 
+a hand on his weapon.
+_______________________________________________
+ 1. Try to bribe him [Cha + 10 gold]
+ 2. Convince him you work here [Int]
+ 3. Appeal to his vanity [Cha]
+ 4. Try to knock him out [Luck + Dex]
+ 5. Try to run away [Dex]
+```
+
+A menu is created from two components:
+
+ 1. A Python module with globally-defined functions, each representing a "node" in the menu tree. Each node shows text and can perform arbitrary actions as well as offer the user choices for moving to other nodes.
+ 2. An instance of `evennia.utils.evmenu.EvMenu` initiated with the path to the above module.
 
 ### The Menu nodes
 
