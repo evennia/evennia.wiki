@@ -67,13 +67,13 @@ The managers are useful for all sorts of database studies.
 
 Go to the `game` directory and get into a new terminal.
 
-    python manage.py shell
+    evennia shell
 
 Your default Python interpreter will start up, configured to be able to work with and import all modules of your Evennia installation. From here you can explore the database and test-run individual modules as desired. Most of the time you can get by with just the [ev module](ev API) though. 
 
 It's recommended that you get a more fully featured Python interpreter like [iPython](http://ipython.scipy.org/moin/). If you use a virtual environment, you can just get it with `pip install ipython`. IPython allows you to better work over several lines, and also has a lot of other editing features, such as tab-completion and `__doc__`-string reading.
 
-    $ python manage.py shell
+    $ evennia shell
     
     IPython 0.10 -- An enhanced Interactive Python
     ...
