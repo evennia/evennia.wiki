@@ -12,9 +12,12 @@ Options for securing:
 * Disable web interface [instructions forthcoming]
 * Firewall external traffic [instructions forthcoming]
 
-## Telnet Login
+## Telnet
 ### Plaintext
-By nature of the protocol, Telnet transmits passwords and all messages in plain text. There is no transport-layer security involved. Anybody sitting between you and your server can sniff your password and any commands entered. Enable SSH for your administrative-level account. Enabling it for users is a nice option, but if you make it mandatory many clients will not be able to connect.
+By nature of the protocol, Telnet transmits passwords and all messages in plain text. There is no transport-layer security involved-- anybody sitting between you and your server can sniff your password and any commands entered.
+Options for securing:
+* Enable SSH for your administrative-level account. 
+* Enabling SSH for users is a nice option, but if you make it mandatory many clients will not be able to connect.
 
 ### Brute Force
 Telnet is easy to script brute-force attacks against, where an attacker randomly guesses at passwords until they guess correctly. Bots regularly crawl the internet looking for vulnerable ports and services to launch automated attacks against. Evennia has rudimentary rate-limiting measures, but you may want to shore these up using external access controls.
