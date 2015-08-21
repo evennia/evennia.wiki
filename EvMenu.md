@@ -93,6 +93,8 @@ EvMenu(caller, menu_module_path,
  - `allow_quit` (bool): If `True`, the menu automatically make a `quit` command available to the user, so they can exit the menu at any time. If `False`, the menu *must* itself supply an "exit node" (a node without any options), or the user will be stuck in the menu until the server reloads!
  - `cmd_on_quit` (str): This command will be executed right *after* the menu has closed down. From experience, it's useful to trigger a "look" command to make sure the user is aware of the change of state; but any command can be used. If set to `None`, no command will be triggered after exiting the menu. 
 
+You don't need to store the EvMenu instance anywhere - the very act of initializing it will store it in the right way on the `caller` object you supply. 
+
 ### Example:
 
 Below is a complete example of a menu, with a command to trigger it. It's all stored in the same module and you can find this example at the end of `evennia/utils/evmenu.py`. 
