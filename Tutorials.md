@@ -50,6 +50,7 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
+- [Hints: Asking the user a question and deal with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command Duration)
 - [Hints: Show a different message when trying a non-existent exit](Default Exit Errors)
 - [Hints: Implementing command cooldowns](Command Cooldown)
