@@ -4,8 +4,8 @@ The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://githu
 
 ```
 The guard looks at you suspiciously.
-"Noone is supposed to be in here ..." he  says, 
-a hand on his weapon.
+"No one is supposed to be in here ..." 
+he  says, a hand on his weapon.
 _______________________________________________
  1. Try to bribe him [Cha + 10 gold]
  2. Convince him you work here [Int]
@@ -19,7 +19,7 @@ A menu is created from two components:
  1. A Python module with globally-defined functions, each representing a "node" in the menu tree. Each node shows text and can perform arbitrary actions as well as offer the user choices for moving to other nodes.
  2. An instance of `evennia.utils.evmenu.EvMenu` initiated with the path to the above module.
 
-### The Menu nodes
+## The Menu nodes
 
 A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
 
@@ -36,7 +36,7 @@ def menunodename2(caller, raw_input):
 Each function  can have either one or two arguments depending on what data you need in that node - the menu mechanism will analyze the function before calling it to make sure to always call it correctly. 
 
  - `caller` (Object or Player): The object using the menu - usually a Character.
- - `raw_input` (str): The raw input string entered on the *previous* node (that is, the command entered to get to this node. On the starting-node of the menu, this will be an empty string. 
+ - `raw_input` (str): The raw input string entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
 Each function must return two variables, 
 
@@ -74,7 +74,7 @@ node2: Go to node 2
 
 Note how the second option has no explicit `key`, so its running number (2) is used instead.
 
-#### Launching the menu
+### Launching the menu
 
 Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` class. It has the following callsign: 
 
@@ -220,3 +220,62 @@ class CmdTestMenu(Command):
 ```
 
 To test the example menu, add CmdTestMenu from the module to the default cmdset and run it with itself as `testmenu evennia.utils.evmenu`.
+
+## Ask for simple input 
+
+The evmenu module also has a helper function named `get_input`. This allows you to ask and receive simple one-line input from the user without launching the full power of the menu to do so. To use, call `get_input` like this: 
+
+```python
+get_input(caller, prompt, callback)
+```
+
+Here `caller` is the entity that should be asked the question given in `prompt`. The `callback` is a callable  that you define to handle the result. When run, the caller will see `prompt`appear on their screens and *any* text they enter will be sent into the callback for any processing you want. 
+
+Below is a fully explained callback and example call: 
+
+```python
+from evennia import Command
+from evennia.utils.evmenu import get_input
+
+def callback(caller, prompt, reply):
+    """
+    This is a callback you define yourself.
+
+    Args:
+        caller (Player or Object): The one being asked for input
+        prompt (str): A copy of the current prompt
+        reply (str): The input from the player.
+
+    Returns:
+        repeat (bool): If not set or False, exit the input prompt and clean up.
+             If returning anything True, stay in the prompt, which means this callback
+             will be called again with the next user input.
+
+    """
+    caller.msg("Asked '%s', you answered '%s'." % (prompt, reply)
+
+get_input(caller, "Write something! ", callback)
+```
+
+Normally, the `get_input` function quits after any input, but as seen in the example, you could return True from the callback to stay in the prompt until you pass whatever check you want. 
+
+### Yes/No prompt
+
+Below is an example of a Yes/No prompt using the `get_input` function:
+
+```python
+def yesno(caller, prompt, result): 
+    if result.lower() in ("y", "yes", "n", "no"):
+        # do stuff to handle the yes/no answer
+        # ...
+        # if we return None/False the prompt state
+        # will quit after this         
+    else:
+        # the answer is not on the right yes/no form
+        caller.msg("Please answer Yes or No. \n%s" % prompt)
+        # returning True will make sure the prompt state is not exited
+        return True
+
+# ask the question
+get_input(caller, "Is Evennia great (Yes/No)?", yesno)
+```
