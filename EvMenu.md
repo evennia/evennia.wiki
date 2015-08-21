@@ -115,7 +115,8 @@ def test_start_node(caller):
     """
     options = ({"key": ("Set", "s"),
                 "desc": "Set an attribute on yourself.",
-                "exec": lambda caller: caller.attributes.add("menuattrtest", "Test value"),
+                "exec": lambda caller: \
+                   caller.attributes.add("menuattrtest", "Test value"),
                 "goto": "test_set_node"},
                {"key": ("View", "v"),
                 "desc": "View your own name",
@@ -242,15 +243,16 @@ def callback(caller, prompt, reply):
     This is a callback you define yourself.
 
     Args:
-        caller (Player or Object): The one being asked for input
+        caller (Player or Object): The one being asked 
+          for input
         prompt (str): A copy of the current prompt
         reply (str): The input from the player.
 
     Returns:
-        repeat (bool): If not set or False, exit the input prompt and clean up.
-             If returning anything True, stay in the prompt, which means this callback
-             will be called again with the next user input.
-
+        repeat (bool): If not set or False, exit the 
+          input prompt and clean up. If returning anything 
+          True, stay in the prompt, which means this callback
+          will be called again with the next user input.
     """
     caller.msg("Asked '%s', you answered '%s'." % (prompt, reply)
 
