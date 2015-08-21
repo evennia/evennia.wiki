@@ -1,10 +1,10 @@
 [](Shows where everything is in the codebase.)
 
-This is an overview of the top-level packages making up the Evennia library. If you cloned the GIT repo, you will find it as the `evennia/` folder. 
+This is an overview of the top-level packages making up the Evennia library. If you cloned the GIT repo following the instructions, you will find it as a folder named `evennia`, containing two more folders `bin/` and `evennia/` (again).  
 
 ## Evennia library layout:
 
-Evennia's main repository (the folder you get when pulling from GIT) has two main directories, `bin/` and `evennia/`. The `bin/` directory holds OS-specific binaries that not relevant once you have installed Evennia with `pip` as per the [Getting started](Getting-Started) instructions. The library itself is always accessed from the `evennia` folder as outlined below:  
+The `bin/` directory holds OS-specific binaries that not relevant once you have installed Evennia with `pip` as per the [Getting started](Getting-Started) instructions. The library itself is always accessed from the `evennia` folder and from your code you can always reach this simply by `import evennia`. 
 
  - evennia
    - [`__init__.py`](Evennia-API) - The "flat API" of Evennia resides here. 
