@@ -58,8 +58,8 @@ class CmdEnterTrain(Command):
     Usage:
       enter train
 
-    This will embark on the train when
-    it is in the same location. 
+    This will be available to players in the same location
+    as the train and allows them to embark. 
     """
 
     key = "enter train"
@@ -78,8 +78,9 @@ class CmdLeaveTrain(Command):
     Usage:
       leave train
 
-    This will exit the train into the 
-    current location of the train.
+    This will be available to everyone inside the 
+    train. It allows them to exit to the train's
+    current location. 
     """
 
     key = "leave train"
@@ -97,8 +98,9 @@ class CmdSetTrain(CmdSet):
         self.add(CmdEnterTrain())
         self.add(CmdLeaveTrain())
 ```
+Note that while this seems like a lot of text, the majority of lines here are taken up by documentation.
 
-These commands are obvious: `CmdEnterTrain` moves the location of the player to inside the train and `CmdLeaveTrain` does the opposite: it moves the player back to the current location of the train (back outside to its current location). We stacked them in a [cmdset](CmdSets) `CmdSetTrain` so they can be used.
+These commands are work in a pretty straightforward way: `CmdEnterTrain` moves the location of the player to inside the train and `CmdLeaveTrain` does the opposite: it moves the player back to the current location of the train (back outside to its current location). We stacked them in a [cmdset](CmdSets) `CmdSetTrain` so they can be used.
 
 To make the commands work we need to add this cmdset to our train typeclass:
 
@@ -110,7 +112,7 @@ from commands.train import CmdSetTrain
 
 class TrainObject(DefaultObject):
 
-    def at_object_creation(self):
+    def at_object_creation(self):        
         self.cmdset.add_default(CmdSetTrain)
 
 ```
@@ -124,7 +126,7 @@ enter train
 leave train
 ```
 
-Note the `@typeclass` command: this makes sure to reset already exixting train objects (instances of `train.TrainObject`). This makes sure the typeclass' `at_object_creation()` is called again (otherwise it is only called the very first an instance is created). 
+Note the switches used with the `@typeclass` command: The `/force` switch is necessary to assign our object the same typeclass we already have. The `/reset` re-triggers the typeclass' `at_object_creation()` hook (which is otherwise only called the very first an instance is created). As seen above, when this hook is called on our train, our new cmdset will be loaded. 
 
 ## Locking down the commands
 
