@@ -134,7 +134,7 @@ If you have played around a bit, you've probably figured out that you can use `l
 
 Right now commands defaults to the lock `cmd:all()`. The `cmd` lock type in combination with the `all()` lock function means that everyone can run those commands as long as they are in the same room as the train *or* inside the train. We're going to change this to check the location of the player and *only* allow access if they are inside the train.
 
-First of all we need to create a new lock function. Evennia comes with many lock functions built-in already, but none that we can use for locking a command in this particular case. Create a new file in `mygame/server/conf/lockfuncs.py`:
+First of all we need to create a new lock function. Evennia comes with many lock functions built-in already, but none that we can use for locking a command in this particular case. Create a new entry in `mygame/server/conf/lockfuncs.py`:
 
 ```python
 
@@ -149,8 +149,9 @@ def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
     return accessed_obj.obj == accessing_obj.location
 
 ```
+If you didn't know, Evennia is by default set up to use all functions in this module as lock functions (there is a setting variable that points to it). 
 
-Our new lock function, `cmdinside`, is to be used by functions.  The `accessed_obj` is the Command object (in our case this will be `CmdEnterTrain` and `CmdLeaveTrain`) — Every command has an `obj` property: this is the the object on which the command "sits".  Since we added those commands to our train object, the `.obj` property will be set to the train object. Conversely, `accessing_obj` is the object that called the command: in our case it's the Character trying to enter or leave the train.
+Our new lock function, `cmdinside`, is to be used by Commands.  The `accessed_obj` is the Command object (in our case this will be `CmdEnterTrain` and `CmdLeaveTrain`) — Every command has an `obj` property: this is the the object on which the command "sits".  Since we added those commands to our train object, the `.obj` property will be set to the train object. Conversely, `accessing_obj` is the object that called the command: in our case it's the Character trying to enter or leave the train.
 
 What this function does is to check that the player's location is the same as the train object. If it is, it means the player is inside the train. Otherwise it means the player is somewhere else and the check will fail.
 
