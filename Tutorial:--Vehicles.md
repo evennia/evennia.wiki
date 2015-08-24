@@ -4,9 +4,9 @@ This tutorial explains how you can create vehicles that can move around in your 
 
 ## How it works
 
-Objects in Evennia have an interesting property: you can put any object inside another object. This is most obvious in rooms: a room in Evennia is just like any other game objects except other entities (objects, characters etc) are regularly put inside them by the default commands.
+Objects in Evennia have an interesting property: you can put any object inside another object. This is most obvious in rooms: a room in Evennia is just like any other game object (except rooms tend to not themselves be inside anything else).
 
-Our train will be similar: it will be an object in which other objects can get inside.
+Our train will be similar: it will be an object into which other objects can get inside.
 
 ## Creating our train object
 
@@ -40,7 +40,9 @@ Now this is just an object that doesn't do much yet... but we can already force 
 
 ## Entering and leaving the train
 
-Using the `@tel`command like shown above is obviously not what we want: normal players will never be able to enter the train! To fix that we need to create some [commands](Commands): one for entering the train and another for leaving it again.
+Using the `@tel`command like shown above is obviously not what we want. `@tel` is an admin command and normal players will thus never be able to enter the train! It is also not really a good idea to use [Exits](Objects) to get in and out of the train - Exits are (at least by default) objects too. They point to a specific destination. If we put an Exit in this room leading inside the train it would stay here when the train moved away (still leading into the train like a magic portal!). In the same way, if we put an Exit object inside the train, it would always point back to this room, regardless of where the Train has moved. Now, one *could* define custome Exit types that move with the train or change their destination in the right way - but this seems to be a pretty cumbersome solution.
+
+What we will do instead is to create some new [commands](Commands): one for entering the train and another for leaving it again. These will be stored *on the train object* and will thus be made available to whomever is either inside it or in the same room as the train. 
 
 Let's create a new command module as `mygame/commands/train.py`:
 
