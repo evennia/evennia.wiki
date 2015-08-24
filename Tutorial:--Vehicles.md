@@ -162,12 +162,12 @@ The next step is to actually use this new lock function to create a lock of type
 class CmdEnterTrain(Command):
     key = "enter train"
     locks = "cmd:not cmdinside()"
-...
+    # ...
 
 class CmdLeaveTrain(Command):
     key = "leave train"
     locks = "cmd:cmdinside()"
-...
+    # ...
 ```
 
 Notice how we use the `not` here so that we can use the same `cmdinside` to check if we are inside and outside, without having to create two separate lock functions. After a `@reload` our commands should be locked down appropriately and you should only be able to use them at the right places. 
@@ -321,7 +321,7 @@ from trainscript import TrainStoppedScript
 class TrainObject(Object):
 
     def at_object_creation(self):
-         ...
+        # ...
         self.scripts.add(TrainStoppedScript)
 ```
 
