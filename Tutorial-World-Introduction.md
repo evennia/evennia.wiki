@@ -7,7 +7,7 @@ The source code is fully documented. You can find the whole thing in `evennia/co
 Some features exemplified by the tutorial world: 
 
 - Tutorial command, giving "behind-the-scenes" help for every room and some of the special objects
-- Rooms with custom Details `return_appearance`. 
+- Rooms with custom `return_appearance` to show details. 
 - Hidden exit#s
 - Objects with multiple custom interactions
 - Large-area rooms
