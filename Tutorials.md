@@ -52,8 +52,8 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
 - [Hints: Asking the user a question and deal with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command Duration)
+- [Hints: Adding cooldowns to commands](Command Cooldown)
 - [Hints: Show a different message when trying a non-existent exit](Default Exit Errors)
-- [Hints: Implementing command cooldowns](Command Cooldown)
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 
 ### Web tutorials
