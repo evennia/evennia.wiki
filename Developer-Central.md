@@ -1,6 +1,6 @@
 [](Main hub for all technical developer and coding information.)
 
-This page serves as a central nexus for information on developing using Evennia as well as developing the library itself. Everyone is welcome to [help out](Contributing)! If you have any questions, please feel free to ask them in the [Forum/Discussion Group][group]. If you want more docs on a particular issue, consider filling out our [online form][online-form] and tell us! Downright bugs should be reported to the [Issue tracker][issues]. 
+This page serves as a central nexus for information on developing using Evennia as well as developing the library itself.
 
 ### General Evennia development information
 
