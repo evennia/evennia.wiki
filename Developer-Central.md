@@ -1,6 +1,6 @@
 [](Main hub for all technical developer and coding information.)
 
-This page serves as a central nexus for information on developing using Evennia as well as developing the library itself.
+This page serves as a central nexus for information on using Evennia as well as developing the library itself.
 
 ### General Evennia development information
 
