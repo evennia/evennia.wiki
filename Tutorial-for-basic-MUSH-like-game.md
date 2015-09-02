@@ -318,7 +318,7 @@ class CmdCreateNPC(Command):
             caller.msg("You must have a location to create an npc.")
             return
         # make name always start with capital letter
-        name = self.args.capitalize()
+        name = self.args.strip().capitalize()
         # create npc in caller's location
         npc = create_object("characters.Character", 
                       key=name, 
