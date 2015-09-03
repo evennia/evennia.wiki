@@ -28,7 +28,7 @@ Inside our `static_overrides` we must replicate the part of the path inside the 
 
 So, to change the logo, we need to create the folder path `evennia_general/images/` in `static_overrides`. We then rename our own logo file to `evennia_logo.png` and copy it there. The final path for this file would thus be: `web/static_overrides/evennia_general/images/evennia_logo.png` in your local game folder.
 
-To get this file pulled in, just change to the `game` directory and reload the server:
+To get this file pulled in, just change to your own game directory and reload the server:
 
 ```
 evennia reload
@@ -41,6 +41,8 @@ evennia collectstatic
 ```
 
 to only update the static files without any other changes.
+
+> Note: Evennia will collect static files automatically during startup. So if `evennia collectstatic` reports finding 0 files to collect, make sure you didn't start the engine at some point - if so the collector has already done its work! To make sure, connect to the website and check so the logo has actually changed to your own version.
 
 ## Changing the Front Page's Text
 
