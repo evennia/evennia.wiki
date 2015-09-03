@@ -65,7 +65,7 @@ The managers are useful for all sorts of database studies.
 
 `@py` has the advantage of operating inside a running server (sharing the same process), where you can test things in real time. Much of this *can* be done from the outside too though. 
 
-Go to the `game` directory and get into a new terminal.
+In a terminal, cd to the top of your game directory (this bit is important since we need access to your config file) and run
 
     evennia shell
 
