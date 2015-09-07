@@ -30,7 +30,8 @@ Note that you have to also supply `interval` to identify which subscription to r
 The full definition of the `tickerhandler.add` method is
 
 ```python
-    tickerhandler.add(obj, interval, idstring="", hook_key="at_tick", *args, **kwargs)
+    tickerhandler.add(obj, interval, idstring="", 
+                      hook_key="at_tick", *args, **kwargs)
 ```
 
 You can customize your tickers further, for example to call an object method with another name: 
