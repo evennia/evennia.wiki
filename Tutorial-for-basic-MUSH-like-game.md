@@ -28,6 +28,8 @@ First thing is to choose how our Character class works. We don't need to define 
 Make your changes in the `mygame/typeclasses/characters.py` file:
 
 ```python
+# mygame/typeclasses/characters.py
+
 from evennia import DefaultCharacter
 
 class Character(DefaultCharacter):
@@ -44,7 +46,7 @@ We defined two new [Attributes](Attributes) `power` and `combat_score` and set t
 
      @typeclass/force self
 
-This resets your own typeclass (the /force` switch is a safety measure to not do this accidentally), this means that `at_object_creation` is re-run. 
+This resets your own typeclass (the `/force` switch is a safety measure to not do this accidentally), this means that `at_object_creation` is re-run. 
 
      examine self
 
@@ -58,7 +60,12 @@ Note that this again is made so as to be easy to expand to a full-fledged game. 
 
 What we need are the following:
 
-- One character generation [Command](Commands) to set the "Power" on the Character.  - A chargen [CmdSet](Command Sets) to hold this command. Lets call it ChargenCmdset.  - A custom ChargenRoom type that makes this set of commands available to players in such rooms.  - One such room to test things in.  ### The +setpower command
+- One character generation [Command](Commands) to set the "Power" on the `Character`.  
+- A chargen [CmdSet](Command Sets) to hold this command. Lets call it `ChargenCmdset`.  
+- A custom `ChargenRoom` type that makes this set of commands available to players in such rooms.  
+- One such room to test things in.  
+
+### The +setpower command
 
 For this tutorial we will add all our new commands to `mygame/commands/command.py` but you could split your commands into multiple module if you prefered.
 
