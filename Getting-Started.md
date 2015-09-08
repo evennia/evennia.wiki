@@ -191,7 +191,9 @@ cd mygame
 evennia migrate
 ```
 
-You will see the game database being created. If you are converting from an existing Evennia database you might get questions about removing certain models - answer "yes" to those questions.
+You will see the game database being created. 
+
+> If you are converting from an existing Evennia database you might get questions about removing certain models - answer "yes" to those questions.
 
 
 ### Step 3: Starting and Stopping the Server
