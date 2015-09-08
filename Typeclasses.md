@@ -82,7 +82,7 @@ chair = create_object(Furniture, key="Chair")
 chair = create_object("furniture.Furniture", key="Chair")
 ```
 
-The `create_object` (`create_player`, `create_script` etc) takes the typeclass as its first argument; this can both be the actual class or the python path to the typeclass as found in your game directory (if you put it in e.g. `mygame/typeclasses/` you don't need to give the full path). The create-functions take a lot of extra keywords allowing you to set things like [Attributes](Attributes) and [Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also automatically save the new instance to the database, so you don't need to call `save()` explicitly.  
+The `create_object` (`create_player`, `create_script` etc) takes the typeclass as its first argument; this can both be the actual class or the python path to the typeclass as found under your game directory. So if your `Furniture` typeclass sits in `mygame/typeclasses/furniture.py`, you could point to it as `typeclasses.furniture.Furniture`. Since Evennia will itself look in `mygame/typeclasses`, you can shorten this even further to just `furniture.Furniture`. The create-functions take a lot of extra keywords allowing you to set things like [Attributes](Attributes) and [Tags](Tags) all in one go. These keywords don't use the `db_*` prefix. This will also automatically save the new instance to the database, so you don't need to call `save()` explicitly. 
 
 ### About typeclass properties
 
@@ -124,7 +124,7 @@ The typeclassed entity has several common handlers:
  - `ndb` (NotDataBase) - a shortcut property to the Non-peristent AttributeHandler. Allows `obj.ndb.attrname = value`
  - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
 
-Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Players](Players) and [Channels](Comms) for more info.  
+Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Players](Players) and [Channels](Comms) for more info. It's also recommended that you explore the available entities using [Evennia's flat API](Evennia API) to explore which properties and methods they have available.
 
 ### Overloading hooks
 
@@ -134,14 +134,14 @@ The way to customize typeclasses is usually to overload *hook methods* on them. 
 
 Most of the time you search for objects in the database by using convenience methods like the `caller.search()` of [Commands](Commands) or the search functions like `evennia.search_objects`. 
 
-You can however also query for them directly using [Django's query language](https://docs.djangoproject.com/en/1.7/topics/db/queries/). When using Django queries, you need to use the full field names (like `db_key`) to search: 
+You can however also query for them directly using [Django's query language](https://docs.djangoproject.com/en/1.7/topics/db/queries/). This makes use of a _database manager_ that sits on all typeclasses, named `objects`. This manager holds methods that allow database searches against that particular type of object (this is the way Django normally works too). When using Django queries, you need to use the full field names (like `db_key`) to search: 
 
 ```python
 matches = Furniture.objects.get(db_key="Chair")
 
 ```
 
-It is important that this will *only* find objects inheriting directly from `Furniture` in your database. If there was a subclass of `Furniture` named `Sitables` you would not find any chairs derived from them this way. This is not a Django feature but special to Evennia. To find objects from subclasses Evennia makes the `get_family` and `filter_family` query methods available: 
+It is important that this will *only* find objects inheriting directly from `Furniture` in your database. If there was a subclass of `Furniture` named `Sitables` you would not find any chairs derived from `Sitables` with this query (this is not a Django feature but special to Evennia). To find objects from subclasses Evennia instead makes the `get_family` and `filter_family` query methods available: 
 
 ```python
 # search for all furnitures and subclasses of furnitures
@@ -150,7 +150,7 @@ matches = Furniture.objects.filter_family(db_key__startswith="Chair")
 
 ```
 
-To make sure to search, say, all `Scripts` regardless of typeclass, you need to query from the database model itself (for Objects, this would be `ObjectDB` in the diagram above):
+To make sure to search, say, all `Scripts` *regardless* of typeclass, you need to query from the database model itself. So for Objects, this would be `ObjectDB` in the diagram above. Here's an example for Scripts:
 
 ```
 from evennia import ScriptDB
@@ -178,7 +178,7 @@ It is recommended that you plan your game properly before starting to build, to 
 
 *This is considered an advanced section.*
 
-Technically, typeclasses are [Django proxy models](https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models).  The only database models that are "real" in the typeclass system are `PlayerDB`, `ObjectDB`, `ScriptDB` and `ChannelDB`, the subclasses of them are "proxies" for them, extending them with Python code without actually modifying the database layout.
+Technically, typeclasses are [Django proxy models](https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models).  The only database models that are "real" in the typeclass system (that is, are represented by actual tables in the database) are `PlayerDB`, `ObjectDB`, `ScriptDB` and `ChannelDB`. All the subclasses of them are "proxies", extending them with Python code without actually modifying the database layout.
 
 Evennia modifies Django's proxy model in various ways to allow them to work without any boiler plate (for example you don't need to set the Django "proxy" property in the model `Meta` subclass, Evennia handles this for you using metaclasses). Evennia also makes sure you can query subclasses as well as patches django to allow multiple inheritance from the same base class. 
 
