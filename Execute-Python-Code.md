@@ -29,7 +29,7 @@ Note that we didn't get any return value, all we where told is that the code fin
     09:15
     <<< Done.
 
-If you were to use Python's standard `print`, you will see the result in your current `stdout` (your terminal by default), *if* you are running Evennia in *interactive mode* (with the `-i` flag). 
+If you were to use Python's standard `print`, you will see the result in your current `stdout` (your terminal by default, otherwise your log file).
 
 ## Finding objects
 
