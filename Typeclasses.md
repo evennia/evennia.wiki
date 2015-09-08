@@ -8,19 +8,24 @@ This is how the inheritance looks for the typeclasses in Evennia:
 
 ```
                   TypedObject
-      _________________|_____________________________
-     |                 |             |               |
-1: PlayerDB        ObjectDB         ScriptDB         ChannelDB   
-     |                 |             |               |
-2: DefaultPlayer   DefaultObject    DefaultScript    DefaultChannel
-     |                 |             |               |
-3: Player          Object           Script           Channel
-
-```
+      _________________|_________________________________
+     |                 |                 |               |
+1: PlayerDB        ObjectDB           ScriptDB         ChannelDB   
+     |                 |                 |               |
+2: DefaultPlayer   DefaultObject      DefaultScript    DefaultChannel
+     |              DefaultCharacter     |               |
+     |              DefaultRoom          |               |
+     |              DefaultExit          |               |
+     |                 |                 |               |
+3: Player          Object              Script           Channel
+                   Character
+                   Room
+                   Exit                       
+``` 
 
 **Level 1** above is the "database model" level. This describes the database tables and fields (this is technically a [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)).  
 
-**Level 2** is where we find Evennia's default implementations of the various game entities, on top of the database. This defines all the hook methods that Evennia calls in various situations. 
+**Level 2** is where we find Evennia's default implementations of the various game entities, on top of the database. These classes define all the hook methods that Evennia calls in various situations. 
 
 **Level 3**, finally, holds empty template classes created in your game directory. This is the level you are meant to modify and tweak as you please, overloading the defaults as befits your game.
 
