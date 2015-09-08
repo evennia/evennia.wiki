@@ -24,7 +24,7 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `evennia --init mygame`
 1. `cd mygame`
 1. `evennia migrate`
-1. `evennia -i start` (make sure to make a  superuser when asked)
+1. `evennia start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
 
 Read on for more detailed instructions. 
@@ -106,7 +106,7 @@ cd evennia
 pip install -e .
 ```
 
-**Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
+> **Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
 
 Evennia and all its dependencies are now installed.
 
@@ -165,7 +165,7 @@ cd evennia
 pip install -e .
 ```
 
-**Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository.
+> **Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository.
 
 Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
 
@@ -197,10 +197,8 @@ You will see the game database being created. If you are converting from an exis
 To start the server, make sure you're in your `mygame` directory and run
 
 ```
-     evennia -i start
+     evennia start
 ```
-
-The `-i` flag means that the server starts in *interactive mode*, as a foreground process. You will see debug/log messages directly in the terminal window instead of logging them to a file. This is useful to easily check everything works as it should. 
 
 You should be asked to create a superuser, make sure to do so. The superuser you register becomes your superuser (owner) account in the game. You will be asked for email address and password. The email address does not have to exist (evennia does not check it by default).
 
@@ -210,7 +208,7 @@ To stop Evennia later, do:
 
      evennia stop
 
-See [Running Evennia](Start Stop Reload) for more advanced options on controlling Evennia's processes. 
+See [Running Evennia](Start Stop Reload) for more advanced options on controlling Evennia's processes. You can also start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
 
 ### Step 4: Connecting to the server
 
@@ -239,7 +237,7 @@ Next you activate the virtual environment as normal. Make sure to install all de
 
 Download and configure Evennia as usual. Then just start it like this: 
 
-     pypy evennia.py -i start
+     pypy evennia.py start
 
 Inside the game you can do the following (as superuser) to test that PyPy is working: 
 
