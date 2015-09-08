@@ -34,9 +34,7 @@ Read on for more detailed instructions.
 As far as operating systems go, any system with Python support should work.
 - Linux/Unix
 - Windows (2000, XP, Vista, Win7, Win8, Win10)
-- Mac OSX (>=10.5 recommended) 
-
-If you run into problems, or have success running Evennia on another platform, please let us know. 
+- Mac OSX (>=10.5 recommended)
 
 #### Need to be installed manually (details below):
 - [Python](http://www.python.org) (v2.7+, not supporting v3.x).
