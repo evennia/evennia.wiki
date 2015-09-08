@@ -210,7 +210,7 @@ To stop Evennia later, do:
 
      evennia stop
 
-Use `evennia -h` to get help on more launch options or see [Running Evennia](Start Stop Reload). You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
+Use `evennia -h` to get help on more launch options or see the [Running Evennia](Start Stop Reload) wiki page. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
 
 ### Step 4: Connecting to the server
 
