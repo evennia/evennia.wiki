@@ -27,14 +27,14 @@ This tutorial will implement the slightly more complex turn-based combat system.
 
 For creating the combat system we will need the following components:
 
-- A combat handler. This is the main mechanic of the system. This is a global [Script](Scripts) object that is created for each combat.  It shared by the combating characters and handles all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
+- A combat handler. This is the main mechanic of the system. This is a [Script](Scripts) object created for each combat.  It is not assigned to a specific object but is shared by the combating characters and handles all the combat information. Since Scripts are database entities it also means that the combat will not be affected by a server reload.
 - A combat [command set](Command Sets) with the relevant commands needed for combat, such as the various attack/defend options and the `flee/disengage` command to leave the combat mode.
 - A rule resolution system. The basics of making such a module is described in the [rule system tutorial](Implementing a game rule system). We will only sketch such a module here for our end-turn combat resolution.
 - An `attack` [command](Commands) for initiating the combat mode. This is added to the default command set. It will create the combat handler and add the character(s) to it. It will also assign the combat command set to the characters. 
 
 ## The combat handler
 
-The _combat handler_ is implemented as a global [Script](Scripts).  This Script is created by the first player to attack another and is deleted when no one is fighting anymore. Each handler represents one instance of combat and one combat only. Each instance of combat can hold any number of characters but each character can only be part of one combat at a time (a player would need to disengage from the first combat before they could join another). 
+The _combat handler_ is implemented as a stand-alone [Script](Scripts).  This Script is created when the first Character decides to attack another and is deleted when no one is fighting any more. Each handler represents one instance of combat and one combat only. Each instance of combat can hold any number of characters but each character can only be part of one combat at a time (a player would need to disengage from the first combat before they could join another). 
 
 The reason we don't store this Script "on" any specific character is because any character may leave the combat at any time. Instead the script holds references to all characters involved in the combat.  Vice-versa, all characters holds a back-reference to the current combat handler. While we don't use this very much here this might allow the combat commands on the characters to access and update the combat handler state directly. 
 
@@ -124,10 +124,12 @@ class CombatHandler(DefaultScript):
 
     def add_character(self, character):
         "Add combatant to handler"
-        self.db.characters[character.id] = character        
-        self.db.action_count[character.id] = 0
-        self.db.turn_actions[character.id] = [("defend", character, None),
-                                              ("defend", character, None)]
+        dbref = character.id
+        self.db.characters[dbref] = character        
+        self.db.action_count[dbref] = 0
+        self.db.turn_actions[dbref] = [("defend", character, None),
+                                       ("defend", character, None)]
+        # set up back-reference
         self._init_character(character)
        
     def remove_character(self, character):
