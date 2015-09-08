@@ -1,14 +1,14 @@
 [](How to control the Server and Portal process from the terminal and inside the game.)
 
-You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting Started) page. Below are described the various management options. 
+You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting Started) page. Below are described the various management options. Run
 
     evennia -h 
 
-Will give you a brief help and 
+to give you a brief help and 
 
     evennia menu
 
-Will give you a menu with options. 
+to give you a menu with options. 
 
 
 ## Starting Evennia
@@ -17,20 +17,18 @@ Evennia consists of two components, the Evennia [Server and Portal](Portal And S
 
      evennia start
 
-The above command automatically starts both Portal and Server at the same time, logging to the log files in `mygame/server/log`.
-
-During development it is recommended that you log error messages to the terminal rather than to a log. This is done with the `-i` (interactive) flag:
-
-     evennia -i start 
-
-This will start the *Server* in interactive mode. The Portal will continue to log to its log file. This is normally what you want unless you are debugging the Portal. 
+The above command automatically starts both Portal and Server at the same time. The Server will log to the terminal (`stdout`), while the Portal will log to its log file in `mygame/server/log`. This is the most useful mode for development since you see logged errors directly in the terminal.
 
 You can also start the two components one at a time:
 
      evennia start server
      evennia start portal
 
-Adding `-i` to either of these explicit commands will start that component in interactive mode.
+You can also start the server in *interactive mode* with the `-i` flag:
+
+     evennia -i start 
+
+This will start Evennia as a foreground process. You can then stop it completely with `Ctrl-C`. 
 
 ## Reloading
 
@@ -42,7 +40,7 @@ You can also reload the server from outside the game (not available in Windows u
 
      evennia reload
 
-This is very useful when testing new functionality and getting a Syntax Error that causes the Server itself to traceback. A terminal-line reload (or even a start) will recover once the bug in your code is fixed.
+This is very useful when testing new functionality and getting a Syntax Error that causes the Server itself to traceback. A terminal-line reload (or even a start) will reboot your server once the bug in your code is fixed.
 
 ## Resetting
 
@@ -61,7 +59,7 @@ From command line you do
 
      evennia stop
 
-You will see messages of both Server and Portal closing down. All players will see the shutdown message and then be disconnected. 
+You will see messages of both Server and Portal closing down. All players will see the shutdown message and then be disconnected. The same effect happens if you press `Ctrl+C` while the server runs in interactive mode. 
 
 ## Django options
 
