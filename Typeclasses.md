@@ -18,12 +18,16 @@ This is how the inheritance looks for the typeclasses in Evennia:
 
 ```
 
-**Level 1** above is the "database model" level. This describes the database tables and fields (this is technically a [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)).  At **Level 2** we find Evennia's default implementations of the various game entities, on top of the database. This defines all the hook methods that Evennia calls in various situations. **Level 3**, finally, holds empty template classes created in your game directory. This is the level you are meant to modify and tweak as you please, overloading the defaults as befits your game.
+**Level 1** above is the "database model" level. This describes the database tables and fields (this is technically a [Django model](https://docs.djangoproject.com/en/1.7/topics/db/models/)).  
 
-All classes inheriting from the table above share one important feature and two important limitations: 
+**Level 2** is where we find Evennia's default implementations of the various game entities, on top of the database. This defines all the hook methods that Evennia calls in various situations. 
 
- 1. It can save itself to the database. This means that some properties (actually not that many) on the class actually represents database fields and can only hold very specific data types. This is detailed [below](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
- 1. Its class name must be *unique* across the entire server. There must never be two same-named classes defined anywhere. So this would give an error (since `DefaultObject` is now globally found both in this module and in the default library): 
+**Level 3**, finally, holds empty template classes created in your game directory. This is the level you are meant to modify and tweak as you please, overloading the defaults as befits your game.
+
+All classes inheriting from the table above share one important feature and two important limitations (which is why we don't simply call them "classes" but "typeclasses"): 
+
+ 1. A typeclass can save itself to the database. This means that some properties (actually not that many) on the class actually represents database fields and can only hold very specific data types. This is detailed [below](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
+ 1. The typeclass' name must be *unique* across the _entire_ server namespace. That is, there must never be two same-named classes defined anywhere. So the below code would give an error (since `DefaultObject` is now globally found both in this module and in the default library): 
 
     ```python
     from evennia import DefaultObject as BaseObject
@@ -31,7 +35,7 @@ All classes inheriting from the table above share one important feature and two 
          pass
     ```
 
- 1. Its `__init__` method should normally not be overloaded. This has mostly to do with the fact that the `__init__` method is not called in a predictable way.  One normally uses the `at_*_creation` hook for setting things the very first time the typeclass is saved to the database or the `at_init` hook which is called every time the object is cached to memory. If `__init__` *is* called for some reason, it must accept arbitrary keyword arguments. It *must* also use `super` to call its parent. So something like this: 
+ 1. A typeclass' `__init__` method should normally not be overloaded. This has mostly to do with the fact that the `__init__` method is not called in a predictable way. Instead Evennia suggest you use the `at_*_creation` hooks (like `at_object_creation` for Objects) for setting things the very first time the typeclass is saved to the database or the `at_init` hook which is called every time the object is cached to memory. If you know what you are doing and want to use `__init__`, it *must* both accept arbitrary keyword arguments and use `super` to call its parent:: 
  
     ```python
     def __init__(self, **kwargs):
@@ -40,7 +44,7 @@ All classes inheriting from the table above share one important feature and two 
         # my content
     ```
 
-Apart from this, a typeclass works like a normal Python class and you can treat it as such. 
+Apart from this, a typeclass works like any normal Python class and you can treat it as such. 
 
 
 ## Creating a new typeclass
