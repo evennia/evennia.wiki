@@ -24,7 +24,7 @@ By default the `timeit` function will run each test 1000000 times and give you t
 
 Python comes with its own profiler, named cProfile (this is for cPython, no tests have been done with `pypy` at this point). Due to the way Evennia's processes are handled, there is no point in using the normal way to start the profiler (`python -m cProfile evennia.py`). Instead you start the profiler through the launcher: 
 
-   evennia --profiler start
+    evennia --profiler start
  
 This will start Evennia with the Server component running (in daemon mode) under cProfile. You could instead try `--profile` with the `portal` argument to profile the Portal (you would then need to start the Server separately).
 
