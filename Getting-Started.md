@@ -33,26 +33,27 @@ Read on for more detailed instructions.
 
 As far as operating systems go, any system with Python support should work.
 - Linux/Unix
-- Windows (2000, XP, Vista, Win7, Win8)
+- Windows (2000, XP, Vista, Win7, Win8, Win10)
 - Mac OSX (>=10.5 recommended) 
 
 If you run into problems, or have success running Evennia on another platform, please let us know. 
 
-You'll need the following packages and minimum versions in order to run Evennia (you *don't* need to install most of them manually though, read on):
-
+#### Need to be installed manually (details below):
 - [Python](http://www.python.org) (v2.7+, not supporting v3.x).
+ - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
+ - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with pip. 
+- [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
+ - Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/)
+ - Mac users can use the [git-osx-installer](http://code.google.com/p/git-osx-installer/) or the [MacPorts version](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
+
+#### Installed automatically: 
 - [Twisted](http://twistedmatrix.com) (v12.0+)
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
  - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
 - [Django](http://www.djangoproject.com) (v1.7+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
- - [Pip](https://pypi.python.org/pypi/pip) (Python Installer). This is packaged with Python starting with Python2.7.9. 
-- [virtualenv](http://pypi.python.org/pypi/virtualenv) - the defacto standard way of keeping any mix of Python library versions updated on the same computer without conflicts. 
-- [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
- - Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/)
- - Mac users can use the [git-osx-installer](http://code.google.com/p/git-osx-installer/) or MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
-Optional:
+#### Optional install:
 
 - [PyPy](http://pypy.org) (v1.7+)
  - Optional faster implementation of Python. See [here](#optional-running-under-pypy) for how to run Evennia under PyPy.
@@ -81,15 +82,16 @@ virtualenv pyenv
 
 > Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p /usr/bin/python2.7 pyenv`.
 
-This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program in a folder we choose to call `pyenv` for this example. This allows us to install new Python packages without interfering with default packages on your system. Activate the virtual environment:
+This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program and then use it to create a folder we choose to call `pyenv` for this example. This folder will contain a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtual environment:
 
 ```
 source pyenv/bin/activate
 ```
 
-The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). We need to activate the virtual environment like this every time we start a new terminal if we want to have access to the Evennia-related environment. We don't have to be "inside" the `pyenv` folder though, as long as the environment is active we can do everything else without caring about `pyenv`. Now go to a place where you want a folder `evennia` to be created and download evennia itself: 
+The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). We need to activate the virtual environment like this every time we start a new terminal if we want to have access to the Evennia-related environment. We don't have to be "inside" the `pyenv` folder though, as long as the environment is active we can do everything else without caring about the `pyenv` folder at all. So now go to a place where you want a folder `evennia` to be created and download evennia itself: 
 
 ```
+cd <path/where/installing/evennia>
 git clone https://github.com/evennia/evennia.git     
 ```
 
