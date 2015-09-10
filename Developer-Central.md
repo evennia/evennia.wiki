@@ -64,6 +64,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Help System](Help System)
 - [Web](Web features)
 - [Utils](Coding Utils)
+  - [Utils in evennia.utils.utils](evennia.utils.utils)
   - [Game time](Coding-Utils#game-time)
   - [Game Menus](EvMenu) (EvMenu)
   - [Text paging/scrolling](EvMore) (EvMore)
