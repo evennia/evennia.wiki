@@ -12,14 +12,14 @@ A common thing to do is to search for objects. The most common time one needs to
 
 Give the keyword `global_search=True` to extend search to encompass entire database. Also aliases with be matched by this search. You will find multiple examples of this functionality in the default command set. 
 
-If you need to search for objects in a code module you can use the functions in `evennia.utils.search`. You can access these as shortcuts `ev.search_*`. 
+If you need to search for objects in a code module you can use the functions in `evennia.utils.search`. You can access these as shortcuts `evennia.search_*`. 
 
 ```python
      from evennia import search_object
      obj = search_object(objname)
 ```
 
-Note that these latter methods will always return a `list` or results, even if the list has one or zero entries. 
+Note that these latter methods will always return a `list` of results, even if the list has one or zero entries. 
 
 ## Create
 
