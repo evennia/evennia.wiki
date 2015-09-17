@@ -243,12 +243,14 @@ class CmdBuildShop(Command):
          shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
 ```
 
-Our typeclass is simple and so is our `buildshop` command. The latter receives names both the shop and the store room to go with it. It then creates these rooms and connects them with a two-way exit. 
+Our typeclass is simple and so is our `buildshop` command. The command just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. 
 
-To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the store room door. It's a simple lock that requires the one entering to carry an object `shopname-storekey`, where shopname is the name of this particular shop. We even create such a key object and drop it in the shop for the new shop keeper to pick up. 
+To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object `shopname-storekey`, where shopname is the name of this particular shop. We even create such a key object and drop it in the shop for the new shop keeper to pick up. 
+
+> We add no descriptions to all these objects here so looking "at" them will not be too thrilling. You could add better default descriptions as part of the `buildshop` command or leave this up to the Builder. 
 
 ### The shop is open for business!
 
-We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sellable items in the store room. For Characters to be able to buy stuff they need to have the `gold` Attribute set on themselves - we leave this as an exercise. 
+We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves - we leave this as an exercise. 
 
-If you want to keep the shop fully NPC-run you could add a [Script](Scripts) to refill the store room regularly. Otherwise this could easily be owned by a human Player (while run by and NPC) - the shop owner would get the key to the store room and is responsible for keeping it well stocked.
+If you want to keep the shop fully NPC-run you could add a [Script](Scripts) to restock the shop's store room regularly. Otherwise this shop example could easily be owned by a human Player (run for them by an NPC) - the shop owner would get the key to the store room and be responsible for keeping it well stocked.
