@@ -37,3 +37,5 @@ long-time disbanded army. It is rusty and in bad condition.
 ```
 
 ... and that's all we need from the shop interface. 
+
+(To be continued)
