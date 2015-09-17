@@ -243,7 +243,7 @@ class CmdBuildShop(Command):
          shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
 ```
 
-Our typeclass is simple and so is our `buildshop` command. The command just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. 
+Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. 
 
 To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object `shopname-storekey`, where shopname is the name of this particular shop. We even create such a key object and drop it in the shop for the new shop keeper to pick up. 
 
