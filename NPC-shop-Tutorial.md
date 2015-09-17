@@ -58,36 +58,114 @@ For compactness we will make our shop all in one module, `mygame/typeclasses/npc
 
 from evennia.utils import evmenu
 
-# The menu "front page"
-
 def menunode_shopfront(caller): 
-    
+    "This is the top-menu screen."
+
     shopname = caller.location.key     
     wares = caller.location.db.storeroom.contents  
 
     text = "*** Welcome to %s! ***\n" % shopname    
     if wares:
-           text += "   Things for sale (choose 1-%i to inspect), quit to exit:" % len(wares)
+        text += "   Things for sale (choose 1-%i to inspect);" \
+                " quit to exit:" % len(wares)
     else:
-           text += "   There is nothings for sale. Use quit to exit."      
+        text += "   There is nothing for sale; quit to exit."      
 
     options = []
     for ware in wares:
         # add an option for every ware in store
         options.append({"desc": "%s (%s gold)" % 
-                             (ware.key, ware.db_gold_value or 1,
+                             (ware.key, ware.db.gold_value or 1,
                         "goto": "menunode_inspect_and_buy"}) 
     return text, options  
 ```
 
 We make a few assumptions here. Firstly, we expect the caller to inside the shop when accessing the menu, so we can get to the shop room via `caller.location`. We use the location's `key` as the name of the shop (seems reasonable). 
 
-We also assume that the store front room will have an Attribute `storeroom` pointing to the shop's storage location. We need to actually remember to add this Attribute when we build our store later! We use this Attribute to get the contents of the store room (our "wares"). We loop over them to build up the menu's options. Note that *all options point to the same menu node* called `inspect_and_buy`! We do this because we can't know before hand how many objects are going to be for sale so we can't create "fixed" nodes for all possibilities. Finally we return the text and options to display to the user, as EvMenu requires us to do. 
+We also assume that the store front room will have an Attribute `storeroom` pointing to the shop's storage location. We need to actually remember to add this Attribute when we build our store later! We use this Attribute to get the contents of the store room (our "wares"). We loop over them to build up the menu's options. Note that *all options point to the same menu node* called `menunode_inspect_and_buy`! We do this because we can't know before hand how many objects are going to be for sale so we can't create "fixed" nodes for all possibilities. Finally we return the text and options to display to the user, as EvMenu requires us to do. 
 
-Next, let's make the `inspect_and_buy` menu node.
+Next, let's make the `menunode_inspect_and_buy` function/menu node.
 
 ```python
+# further down in mygame/typeclasses/npcshop.py
+
+def menunode_inspect_and_buy(caller, raw_input):
+    "Sets up the buy menu screen."
+
+    wares = caller.location.db.storeroom.contents
+    iware = int(raw_input) - 1
+    ware = wares[iware]
+    value = ware.db.gold_value or 1
+    text = "You inspect %s:\n\n%s" % (ware.key, ware.db.desc)
+ 
+    def buy_ware_result(caller):
+        "This will be executed first when choosing to buy."
+        if caller.db.gold >= value or 1:
+            rtext = "You pay %i gold and purchase %s!" % \
+                         (value, ware.key)
+            caller.db.gold -= value
+            ware.move_to(caller, quiet=True)
+         else:  
+            rtext = "You cannot afford %i gold for %s!" % \
+                          (value, ware.key)
+         caller.msg(rtext)
+
+    options = ({"desc": "Buy %s for %s gold" % \
+                        (ware.key, ware.db.gold_value or 1),
+                "goto": "menunode_shopfront",
+                "exec": buy_ware_result},
+               {"desc": "Look for something else",
+                "goto": "menunode_shopfront"}) 
+
+    return text, options
+```
+
+In this menu node we just show the customer the `desc` of the item. In a more elaborate setup you might want to show things like weapon damage and special stats here as well. 
+
+The option to "buy" is a little special since we tell the system to go to back the top of the menu but we also give the `exec` keyword to that option. EvTable will execute the `exec` instruction *before* we go to the top node. In this case we make our own little function `buy_ware_result`. EvMenu will call this like any menu node but it does not need to return anything. We use this dynamically created function to determine if the customer can afford the cost and give proper return messages. That is also where we actually move the purchase into the inventory of the customer. 
+
+#### The commands to start the menu
+
+We could *in principle* launch the shopping menu the moment a customer steps into our room, but this would probably be considered pretty annoying and disruptive for RP games. It's better to create a [Command](Commands) for customers wanting to look around.
+
+```python
+# mygame/typeclasses/npcshop.py
+
+from evennia import Command
+
+class CmdBuy(Command):
+    """
+    Start to do some shopping
+
+    Usage:
+      buy
+      shop
+      browse
+    
+    This will allow you to browse the wares of the
+    current shop and buy items you want.
+    """
+    key = "buy"
+    aliases = ("shop", "browse")
+
+    def func(self):
+        "Starts the shop EvMenu instance"        
+        evmenu.EvMenu(self.caller, 
+                      "typeclasses.npcshop",
+                      startnode="menunode_shopfront",
+                      allow_quit=True)
+```
+
+This command simply initializes the EvMenu with the path this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
 
 ```
+from evennia import CmdSet
+
+class ShopCmdSet(CmdSet):
+    def at_cmdset_creation(self):
+        self.add(CmdBuy())
+```
+
+### Building the shop
 
 (To be continued)
