@@ -79,14 +79,14 @@ Note how the second option has no explicit `key`, so its running number (2) is u
 Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` class. It has the following callsign: 
 
 ```python
-EvMenu(caller, menu_module_path,
+EvMenu(caller, menu_data,
        startnode="start",
        cmdset_mergetype="Replace", cmdset_priority=1,
        allow_quit=True, cmd_on_quit="look")
 ```
 
  - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
- - `menu_module_path` (str): is a python path to a module with menu-node functions. See above. 
+ - `menu_data` (str, module or dict): is a python path to a module with menu-node functions or the module itself. Alternatively you can give a Python dictionary with already prepared menu nodes here. This must in that case be on the form `{"menunodename":callable,...}` where `callable` must behave like the menu node functions described earlier. This allows for more dynamic menu content creation. 
  - `startnode` (str): is the name of the menu-node (in the module given by `menu_module_path` to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
  - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu us exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
  - `cmdset_priority` (int): The priority with which to merge in the menu cmdset. This allows for advanced usage. 
