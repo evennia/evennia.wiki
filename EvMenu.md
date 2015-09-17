@@ -16,7 +16,7 @@ _______________________________________________
 
 A menu is created from two components:
 
- 1. A Python module with globally-defined functions, each representing a "node" in the menu tree. Each node shows text and can perform arbitrary actions as well as offer the user choices for moving to other nodes.
+ 1. A Python module with globally-defined functions, each representing a "node" in the menu tree. Each node shows text and can perform arbitrary actions as well as offer the user choices for moving to other nodes. This menu tree *can* also be directly supplied as a dictionary of `nodename:function` pairs instead of them being read from a module. 
  2. An instance of `evennia.utils.evmenu.EvMenu` initiated with the path to the above module.
 
 ## The Menu nodes
