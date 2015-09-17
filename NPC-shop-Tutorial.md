@@ -25,7 +25,6 @@ The shopping menu's design is straightforward and EvMenu will handle most work f
 1. A rusty sword (5 gold)
 2. A sword with a leather handle (10 gold)
 3. Excalibur (100 gold) 
-
 ```
 
 There are only three items to buy in this example but the menu should expand to however many items are needed. When you make a selection you will get a new screen showing the options for that particular item:
