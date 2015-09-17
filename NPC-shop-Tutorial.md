@@ -97,11 +97,12 @@ def menunode_inspect_and_buy(caller, raw_input):
     iware = int(raw_input) - 1
     ware = wares[iware]
     value = ware.db.gold_value or 1
+    wealth = caller.db.gold or 0
     text = "You inspect %s:\n\n%s" % (ware.key, ware.db.desc)
  
     def buy_ware_result(caller):
         "This will be executed first when choosing to buy."
-        if caller.db.gold >= value or 1:
+        if wealth >= value:
             rtext = "You pay %i gold and purchase %s!" % \
                          (value, ware.key)
             caller.db.gold -= value
