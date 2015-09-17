@@ -13,7 +13,7 @@ Our shop extends over two rooms - a "front" room open to the shop's customers an
 
 ### The shop menu 
 
-We want to show a simple menu to the customer to easily list and buy items in the store. For this we use Evennia's [EvMenu](EvMenu) utility. Read up on EvMenu if you are not familiar with it.
+We want to show a menu to the customer where they can list, examine and buy items in the store. Evennia's *EvMenu* utility will manage the menu for us. It's a good idea to [read up on EvMenu](EvMenu) if you are not familiar with it.
 
 #### Designing the menu
 
