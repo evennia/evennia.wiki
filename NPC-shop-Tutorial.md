@@ -33,8 +33,8 @@ There are only three items to buy in this example but the menu should expand to 
 ```
 You inspect A rusty sword:
 
-This is an old weapon maybe once found in the armory of a
-long since disbanded army. It is rusty and in bad condition.
+This is an old weapon maybe once used by soldiers in some
+long forgotten army. It is rusty and in bad condition.
 
 1. Buy A rusty sword (5 gold)
 2. Look for something else.
