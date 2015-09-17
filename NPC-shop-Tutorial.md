@@ -85,7 +85,7 @@ def menunode_shopfront(caller):
 Above, we assume the caller to be *inside* the shop when accessing the menu. This means we can get to the shop room via `caller.location` and get its `key` to display as the shop's name. We also assume the shop has an Attribute `storeroom` we can use to get to our stock. We loop over our goods to build up the menu's options. 
 > Note that *all options point to the same menu node* called `menunode_inspect_and_buy`! We do this because we can't know beforehand how many objects are going to be for sale. So we rely on this node to modify itself depending on the circumstances. 
 
-Finally we return the text and options to display to the user, as EvMenu requires us to do. Next, let's make `menunode_inspect_and_buy`.
+Next, let's make `menunode_inspect_and_buy`.
 
 ```python
 # further down in mygame/typeclasses/npcshop.py
