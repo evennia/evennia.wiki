@@ -35,7 +35,7 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
-- [Tutorial: Making an NPC shop](NPC shop Tutorial)
+- [Tutorial: Making an NPC shop](NPC shop Tutorial) (also advanced [EvMenu](EvMenu) usage)
 
 ### Game mechanics tutorials
 
