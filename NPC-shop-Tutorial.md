@@ -5,7 +5,7 @@ This tutorial will describe how to make an NPC-run shop. We will make use of the
 Our shop extends over two rooms - a "front" room open to the shop's customers and a locked "store room" holding the wares the shop should be able to sell. We aim for the following features: 
 
  - The front room should have an Attribute `storeroom` that points to the store room.
- - Inside the front room, the customer should have a command `browse` or `buy`. This will open a menu listing all stores available to buy from the store room. 
+ - Inside the front room, the customer should have a command `buy` or `browse`. This will open a menu listing all items available to buy from the store room. 
  - A customer should be able to look at individual items before buying. 
  - We use "gold" as an example currency. To determine cost, the system will look for an Attribute `gold_value` on the items in the store room. If not found, a fixed base value of 1 will be assumed. The wealth of the customer should be set as an Attribute `gold` on the Character. If not set, they have no gold and can't buy anything. 
  - When the customer makes a purchase, the system will check the `gold_value` of the goods and compare it to the `gold` Attribute of the customer. If enough gold is available, this will be deducted and the goods transferred from the store room to the inventory of the customer. 
