@@ -122,7 +122,9 @@ def menunode_inspect_and_buy(caller, raw_input):
     return text, options
 ```
 
-In this menu node we just show the customer the `desc` of the item. In a more elaborate setup you might want to show things like weapon damage and special stats here as well. 
+In this menu node we make use of the `raw_input` argument to the node. This is the text the menu user entered on the *previous* node to get here. Since we only allow numbered options in this menu, `raw_input` must be an number. So we convert it to an integer and use it to get the corresponding item from storage. 
+
+We just show the customer the `desc` of the item. In a more elaborate setup you might want to show things like weapon damage and special stats here as well. 
 
 The option to "buy" is a little special since we tell the system to go to back the top of the menu but we also give the `exec` keyword to that option. EvTable will execute the `exec` instruction *before* we go to the top node. In this case we make our own little function `buy_ware_result`. EvMenu will call this like any menu node but it does not need to return anything. We use this dynamically created function to determine if the customer can afford the cost and give proper return messages. That is also where we actually move the purchase into the inventory of the customer. 
 
