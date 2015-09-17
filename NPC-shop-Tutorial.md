@@ -158,7 +158,7 @@ class CmdBuy(Command):
                       allow_quit=True)
 ```
 
-This command simply initializes the EvMenu with the path this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
+This command simply initializes the EvMenu with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
 
 ```python
 from evennia import CmdSet
