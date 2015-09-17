@@ -21,7 +21,8 @@ The shopping menu's design is straightforward and EvMenu will handle most work f
 
 ```
 *** Welcome to ye Old Sword shop! *** 
-   Things for sale (choose 1-3 to inspect, quit to exit): 
+   Things for sale (choose 1-3 to inspect, quit to exit):
+_________________________________________________________
 1. A rusty sword (5 gold)
 2. A sword with a leather handle (10 gold)
 3. Excalibur (100 gold) 
@@ -34,7 +35,7 @@ You inspect A rusty sword:
 
 This is an old weapon maybe once used by soldiers in some
 long forgotten army. It is rusty and in bad condition.
-
+__________________________________________________________
 1. Buy A rusty sword (5 gold)
 2. Look for something else.
 ```
