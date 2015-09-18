@@ -21,7 +21,7 @@ A menu is created from two components:
 
 ## The Menu nodes
 
-A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
+A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are normally all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
 
 ```python
 def menunodename(caller):
@@ -74,6 +74,34 @@ node2: Go to node 2
 
 Note how the second option has no explicit `key`, so its running number (2) is used instead.
 
+#### Defining nodes in a dictionary
+
+You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
+
+```python
+def mynode(caller):
+   # a normal menu node function
+   return text, options
+
+menutree = {"node1": mynode, 
+            "node2: lambda caller: (
+                      "This is the node text",
+                     ({"key": "lambda node 1",
+                       "desc": "go to node 1 (mynode)",
+                       "goto": "node1"},
+                      {"key": "lambda node 2",
+                       "desc": "go to thirdnode",
+                       "goto": "node3"})),
+             "node3": lambda caller, raw_input: (
+                       # ... etc ) }
+```
+
+The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
+
+Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't other keywords like `if` in a `lambda`. 
+
+Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
+
 ### Launching the menu
 
 Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` class. It has the following callsign: 
@@ -86,7 +114,7 @@ EvMenu(caller, menu_data,
 ```
 
  - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
- - `menu_data` (str, module or dict): is a python path to a module with menu-node functions or the module itself. Alternatively you can give a Python dictionary with already prepared menu nodes here. This must in that case be on the form `{"menunodename":callable,...}` where `callable` must behave like the menu node functions described earlier. This allows for more dynamic menu content creation. 
+ - `menu_data` (str, module or dict): is a python path to a module with menu-node functions or the module itself. Alternatively you can give a Python dictionary `{"nodename":callable, ...}` as described in the previous subsection.  
  - `startnode` (str): is the name of the menu-node (in the module given by `menu_module_path` to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
  - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu us exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
  - `cmdset_priority` (int): The priority with which to merge in the menu cmdset. This allows for advanced usage. 
