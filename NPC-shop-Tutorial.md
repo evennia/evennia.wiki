@@ -13,11 +13,11 @@ Our shop extends over two rooms - a "front" room open to the shop's customers an
 
 ### The shop menu 
 
-We want to show a menu to the customer where they can list, examine and buy items in the store. Evennia's *EvMenu* utility will manage the menu for us. It's a good idea to [read up on EvMenu](EvMenu) if you are not familiar with it.
+We want to show a menu to the customer where they can list, examine and buy items in the store. This menu should change depending on what is currently for sale. Evennia's *EvMenu* utility will manage the menu for us. It's a good idea to [read up on EvMenu](EvMenu) if you are not familiar with it.
 
 #### Designing the menu
 
-The shopping menu's design is straightforward and EvMenu will handle most work for us. First we want the main screen. You get this when you enter a shop and use the `browse` or `buy` command: 
+The shopping menu's design is straightforward. First we want the main screen. You get this when you enter a shop and use the `browse` or `buy` command: 
 
 ```
 *** Welcome to ye Old Sword shop! *** 
@@ -33,7 +33,7 @@ There are only three items to buy in this example but the menu should expand to 
 ```
 You inspect A rusty sword:
 
-This is an old weapon maybe once used by soldiers in some
+This is an old weapon maybe once used by soldiers in some 
 long forgotten army. It is rusty and in bad condition.
 __________________________________________________________
 1. Buy A rusty sword (5 gold)
@@ -53,7 +53,7 @@ After this you should be back to the top level of the shopping menu again and ca
 
 #### Coding the menu
 
-The *nodes* (screens of options) making up the menu are defined as normal Python functions. EvMenu will automatically make the `quit` command available to us so we won't add that manually. For compactness we will make our shop all in one module, `mygame/typeclasses/npcshop.py`: 
+EvMenu defines the *nodes* (each menu screen with options) as normal Python functions. Each node must be able to change on the fly depending on what items are currently for sale. EvMenu will automatically make the `quit` command available to us so we won't add that manually. For compactness we will put everything needed for our shop in one module, `mygame/typeclasses/npcshop.py`. 
 
 ```python
 # mygame/typeclasses/npcshop.py
@@ -82,10 +82,9 @@ def menunode_shopfront(caller):
     return text, options  
 ```
 
-Above, we assume the caller to be *inside* the shop when accessing the menu. This means we can get to the shop room via `caller.location` and get its `key` to display as the shop's name. We also assume the shop has an Attribute `storeroom` we can use to get to our stock. We loop over our goods to build up the menu's options. 
-> Note that *all options point to the same menu node* called `menunode_inspect_and_buy`! We do this because we can't know beforehand how many objects are going to be for sale. So we rely on this node to modify itself depending on the circumstances. 
+In this code we assume the caller to be *inside* the shop when accessing the menu. This means we can access the shop room via `caller.location` and get its `key` to display as the shop's name. We also assume the shop has an Attribute `storeroom` we can use to get to our stock. We loop over our goods to build up the menu's options. 
 
-Next, let's make `menunode_inspect_and_buy`.
+Note that *all options point to the same menu node* called `menunode_inspect_and_buy`! We can't know which goods will be available to sale so we rely on this node to modify itself depending on the circumstances. Let's create it now. 
 
 ```python
 # further down in mygame/typeclasses/npcshop.py
