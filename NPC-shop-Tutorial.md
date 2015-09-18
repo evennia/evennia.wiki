@@ -121,15 +121,15 @@ def menunode_inspect_and_buy(caller, raw_input):
     return text, options
 ```
 
-In this menu node we make use of the `raw_input` argument to the node. This is the text the menu user entered on the *previous* node to get here. Since we only allow numbered options in this menu, `raw_input` must be an number. So we convert it to an integer and use it to get the corresponding item from storage. 
+In this menu node we make use of the `raw_input` argument to the node. This is the text the menu user entered on the *previous* node to get here. Since we only allow numbered options in our menu, `raw_input` must be an number for the player to get to this point. So we convert it to an integer index (menu lists start from 1, whereas Python indices always starts at 0, so we need to subtract 1). We then use the index to get the corresponding item from storage. 
 
 We just show the customer the `desc` of the item. In a more elaborate setup you might want to show things like weapon damage and special stats here as well. 
 
-The option to "buy" is a little special since we tell the system to go to back the top of the menu but we also give the `exec` keyword to that option. EvTable will execute the `exec` instruction *before* we go to the top node. In this case we make our own little function `buy_ware_result`. EvMenu will call this like any menu node but it does not need to return anything. We use this dynamically created function to determine if the customer can afford the cost and give proper return messages. That is also where we actually move the purchase into the inventory of the customer. 
+When the user choose the "buy" option, EvTable will execute the `exec` instruction *before* we go back to the top node (the `goto` instruction). For this we make a little inline function `buy_ware_result`. EvMenu will call the function given to `exec` like any menu node but it does not need to return anything. In `buy_ware_result` we determine if the customer can afford the cost and give proper return messages. This is also where we actually move the bought item into the inventory of the customer. 
 
-#### The commands to start the menu
+#### The command to start the menu
 
-We could *in principle* launch the shopping menu the moment a customer steps into our room, but this would probably be considered pretty annoying and disruptive for RP games. It's better to create a [Command](Commands) for customers wanting to look around.
+We could *in principle* launch the shopping menu the moment a customer steps into our shop room, but this would probably be considered pretty annoying. It's better to create a [Command](Commands) for customers to explicitly wanting to shop around. 
 
 ```python
 # mygame/typeclasses/npcshop.py
@@ -159,7 +159,7 @@ class CmdBuy(Command):
                       allow_quit=True)
 ```
 
-This command simply initializes the EvMenu with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
+This will launch the menu. EvMenu instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
 
 ```python
 from evennia import CmdSet
@@ -174,9 +174,9 @@ class ShopCmdSet(CmdSet):
 There are really only two things that separate our shop from any other Room: 
 
 - The shop has the `storeroom` Attribute set on it, pointing to a second (completely normal) room.
-- It has the `ShopCmdSet` stored on itself, making it available to users entering the shop.
+- It has the `ShopCmdSet` stored on itself. This makes the `buy` command available to users entering the shop.
 
-For testing we could easily add these features manually using `@py` or other admin commands. Just to show how it can be done we'll instead make a custom [Typeclass](Typeclasses) for it and make a small command builders can use to build both the shop and the storeroom at once. 
+For testing we could easily add these features manually to a room using `@py` or other admin commands. Just to show how it can be done we'll instead make a custom [Typeclass](Typeclasses) for the shop room and make a small command that builders can use to build both the shop and the storeroom at once. 
 
 ```python
 # bottom of mygame/typeclasses/npcshop.py
@@ -196,7 +196,7 @@ class CmdBuildShop(Command):
     Build a new shop
 
     Usage:
-        buildshop shopname
+        @buildshop shopname
 
     This will create a new NPCshop room
     as well as a linked store room (named 
@@ -205,14 +205,14 @@ class CmdBuildShop(Command):
     accessed through a locked door in 
     the shop.
     """
-    key = "buildshop"
+    key = "@buildshop"
     locks = "cmd:perm(Builders)"    
     help_category = "Builders"
     
     def func(self):
         "Create the shop rooms"
         if not self.args:
-            self.msg("Usage: buildshop <storename>")
+            self.msg("Usage: @buildshop <storename>")
             return 
          # create the shop and storeroom
          shopname = self.args.strip()
@@ -233,23 +233,25 @@ class CmdBuildShop(Command):
                                    key="door",
                                    location=storeroom,
                                    destination=shop)
-
-         # lock the store room door with a key and drop it in the shop
+         # make a key for accessing the store room
          storeroom_key_name = "%s-storekey" % shopname
          storeroom_key = create_object(DefaultObject,
                                         key=storeroom_key_name,
                                         location=shop)
+         # only allow chars with this key to enter the store room
          shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
 ```
 
 Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. 
 
-To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object `shopname-storekey`, where shopname is the name of this particular shop. We even create such a key object and drop it in the shop for the new shop keeper to pick up. 
+To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object named `<shopname>-storekey`. We even create such a key object and drop it in the shop for the new shop keeper to pick up.
 
-> We add no descriptions to all these objects here so looking "at" them will not be too thrilling. You could add better default descriptions as part of the `buildshop` command or leave this up to the Builder. 
+> If players are given the right to name their own objects, this simple lock is not very secure and you need to come up with a more robust lock-key solution.
+
+> We don't add any descriptions to all these objects so looking "at" them will not be too thrilling. You could add better default descriptions as part of the `@buildshop` command or leave descriptions this up to the Builder. 
 
 ### The shop is open for business!
 
 We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves - we leave this as an exercise. 
 
-If you want to keep the shop fully NPC-run you could add a [Script](Scripts) to restock the shop's store room regularly. Otherwise this shop example could easily be owned by a human Player (run for them by an NPC) - the shop owner would get the key to the store room and be responsible for keeping it well stocked.
+If you want to keep the shop fully NPC-run you could add a [Script](Scripts) to restock the shop's store room regularly. This shop example could also easily be owned by a human Player (run for them by a hired NPC) - the shop owner would get the key to the store room and be responsible for keeping it well stocked.
