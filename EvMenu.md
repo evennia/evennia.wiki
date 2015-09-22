@@ -98,7 +98,7 @@ menutree = {"node1": mynode,
 
 The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
 
-Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't other keywords like `if` in a `lambda`. 
+Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
 
 Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
 
@@ -252,13 +252,13 @@ To test the example menu, add CmdTestMenu from the module to the default cmdset 
 
 ## Ask for simple input 
 
-The evmenu module also has a helper function named `get_input`. This allows you to ask and receive simple one-line input from the user without launching the full power of the menu to do so. To use, call `get_input` like this: 
+The evmenu module also offers a helper function named `get_input`. It's technically unrelated to EvMenu itself but is here since it offers stateful input in a similar way. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
 
 ```python
 get_input(caller, prompt, callback)
 ```
 
-Here `caller` is the entity that should be asked the question given in `prompt`. The `callback` is a callable  that you define to handle the result. When run, the caller will see `prompt`appear on their screens and *any* text they enter will be sent into the callback for any processing you want. 
+Here `caller` is the entity that should receive the prompt for input given as `prompt`. The `callback` is a callable `function(caller, prompt, user_input)` that you define to handle the answer from the user. When run, the caller will see `prompt` appear on their screens and *any* text they enter will be sent into the callback for whatever processing you want. 
 
 Below is a fully explained callback and example call: 
 
@@ -266,7 +266,7 @@ Below is a fully explained callback and example call:
 from evennia import Command
 from evennia.utils.evmenu import get_input
 
-def callback(caller, prompt, reply):
+def callback(caller, prompt, user_input):
     """
     This is a callback you define yourself.
 
@@ -274,7 +274,7 @@ def callback(caller, prompt, reply):
         caller (Player or Object): The one being asked 
           for input
         prompt (str): A copy of the current prompt
-        reply (str): The input from the player.
+        user_input (str): The input from the player.
 
     Returns:
         repeat (bool): If not set or False, exit the 
@@ -282,12 +282,12 @@ def callback(caller, prompt, reply):
           True, stay in the prompt, which means this callback
           will be called again with the next user input.
     """
-    caller.msg("Asked '%s', you answered '%s'." % (prompt, reply)
+    caller.msg("Asked '%s', you answered '%s'." % (prompt, user_input)
 
 get_input(caller, "Write something! ", callback)
 ```
 
-Normally, the `get_input` function quits after any input, but as seen in the example, you could return True from the callback to stay in the prompt until you pass whatever check you want. 
+Normally, the `get_input` function quits after any input, but as seen in the example docs, you could return True from the callback to repeat the prompt until you pass whatever check you want. 
 
 ### Yes/No prompt
 
