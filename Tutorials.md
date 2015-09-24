@@ -36,7 +36,7 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
 - [Tutorial: Making an NPC shop](NPC shop Tutorial) (also advanced [EvMenu](EvMenu) usage)
-- [Tutorial: Building a Giant Mech](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) (published in Imaginary Realities)
+- [Tutorial: Building a Giant Mech](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) (published in Imaginary Realities, note that this tutorial doesn't work directly with the latest Evennia, but the principles are the same)
 
 ### Game mechanics tutorials
 
