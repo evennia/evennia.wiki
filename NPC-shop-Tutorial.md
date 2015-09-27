@@ -77,7 +77,7 @@ def menunode_shopfront(caller):
     for ware in wares:
         # add an option for every ware in store
         options.append({"desc": "%s (%s gold)" % 
-                             (ware.key, ware.db.gold_value or 1,
+                             (ware.key, ware.db.gold_value or 1),
                         "goto": "menunode_inspect_and_buy"}) 
     return text, options  
 ```
