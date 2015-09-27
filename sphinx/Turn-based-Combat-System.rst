@@ -57,14 +57,16 @@ system. Our example has the following properties:
 -  Characters may join an ongoing battle using ``attack <target>``
    against a character already in combat.
 -  Each turn every combating character will get to enter two commands,
-   their internal order matters and they are compared in the order. Use
-   of ``say`` and ``pose`` is free.
+   their internal order matters and they are compared one-to-one in the
+   order given by each combatant. Use of ``say`` and ``pose`` is free.
 -  The commands are (in our example) simple; they can either
    ``hit <target>``, ``feint <target>`` or ``parry <target>``. They can
    also ``defend``, a generic passive defense. Finally they may choose
    to ``disengage/flee``.
--  ``hit`` is countered by ``parry`` which is countered by ``feint``
-   which is defeated by ``hit``.
+-  When attacking we use a classic `rock-paper-scissors`_ mechanic to
+   determine succhess: ``hit`` defeats ``feint``, which defeats
+   ``parry`` which defeats ``hit``. ``defend`` is a general passive
+   action that has a percentage chance to win against ``hit`` (only).
 -  ``disengage/flee`` must be entered two times in a row and will only
    succeed if there is no ``hit`` against them in that time. If so they
    will leave combat mode.
@@ -76,10 +78,10 @@ system. Our example has the following properties:
 For creating the combat system we will need the following components:
 
 -  A combat handler. This is the main mechanic of the system. This is a
-   global `Script`_ object that is created for each combat. It shared by
-   the combating characters and handles all the combat information.
-   Since Scripts are database entities it also means that the combat
-   will not be affected by a server reload.
+   `Script`_ object created for each combat. It is not assigned to a
+   specific object but is shared by the combating characters and handles
+   all the combat information. Since Scripts are database entities it
+   also means that the combat will not be affected by a server reload.
 -  A combat `command set`_ with the relevant commands needed for combat,
    such as the various attack/defend options and the ``flee/disengage``
    command to leave the combat mode.
@@ -94,13 +96,13 @@ For creating the combat system we will need the following components:
 The combat handler
 ------------------
 
-The *combat handler* is implemented as a global `Script`_. This Script
-is created by the first player to attack another and is deleted when no
-one is fighting anymore. Each handler represents one instance of combat
-and one combat only. Each instance of combat can hold any number of
-characters but each character can only be part of one combat at a time
-(a player would need to disengage from the first combat before they
-could join another).
+The *combat handler* is implemented as a stand-alone `Script`_. This
+Script is created when the first Character decides to attack another and
+is deleted when no one is fighting any more. Each handler represents one
+instance of combat and one combat only. Each instance of combat can hold
+any number of characters but each character can only be part of one
+combat at a time (a player would need to disengage from the first combat
+before they could join another).
 
 The reason we don’t store this Script “on” any specific character is
 because any character may leave the combat at any time. Instead the
@@ -203,10 +205,12 @@ Here is a basic combat handler. Assuming our game folder is named
 
         def add_character(self, character):
             "Add combatant to handler"
-            self.db.characters[character.id] = character        
-            self.db.action_count[character.id] = 0
-            self.db.turn_actions[character.id] = [("defend", character, None),
-                                                  ("defend", character, None)]
+            dbref = character.id
+            self.db.characters[dbref] = character        
+            self.db.action_count[dbref] = 0
+            self.db.turn_actions[dbref] = [("defend", character, None),
+                                           ("defend", character, None)]
+            # set up back-reference
             self._init_character(character)
            
         def remove_character(self, character):
@@ -562,6 +566,7 @@ information should probably be echoed to the room to
 .. _commands: Commands.html
 .. _cooldown: Command-Cooldown.html
 .. _game rule module: Implementing-a-game-rule-system.html
+.. _rock-paper-scissors: https://en.wikipedia.org/wiki/Rock-paper-scissors
 .. _Script: Scripts.html
 .. _command set: Command-Sets.html
 .. _rule system tutorial: Implementing-a-game-rule-system.html

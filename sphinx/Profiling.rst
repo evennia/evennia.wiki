@@ -40,7 +40,9 @@ Evennia’s processes are handled, there is no point in using the normal
 way to start the profiler (``python -m cProfile evennia.py``). Instead
 you start the profiler through the launcher:
 
-evennia –profiler start
+::
+
+    evennia --profiler start
 
 This will start Evennia with the Server component running (in daemon
 mode) under cProfile. You could instead try ``--profile`` with the

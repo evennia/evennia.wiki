@@ -32,10 +32,13 @@ vanilla Evennia install running.
 #. ``evennia --init mygame``
 #. ``cd mygame``
 #. ``evennia migrate``
-#. ``evennia -i start`` (make sure to make a superuser when asked)
+#. ``evennia start`` (make sure to make a superuser when asked)
    Evennia should now be running and you can connect to it by pointing a
    web browser to ``http://localhost:8000`` or a MUD telnet client to
    ``localhost:4000``.
+
+One of our devs also `made a video`_ explaining the installation, check
+it out!
 
 Read on for more detailed instructions.
 
@@ -46,17 +49,26 @@ As far as operating systems go, any system with Python support should
 work.
 
 -  Linux/Unix
--  Windows (2000, XP, Vista, Win7, Win8)
+-  Windows (2000, XP, Vista, Win7, Win8, Win10)
 -  Mac OSX (>=10.5 recommended)
 
-If you run into problems, or have success running Evennia on another
-platform, please let us know.
-
-You’ll need the following packages and minimum versions in order to run
-Evennia (you *don’t* need to install most of them manually though, read
-on):
+Need to be installed manually (details below):
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 -  `Python`_ (v2.7+, not supporting v3.x).
+-  `Pip`_. Python installer, included with Python 2.7.9+ but can also be
+   installed separately.
+-  `virtualenv`_ for making isolated Python environments. Installed with
+   pip.
+-  `GIT`_ - version control software for getting and updating Evennia
+   itself
+-  Windows users are recommended to use `GIT for Windows`_
+-  Mac users can use the `git-osx-installer`_ or the `MacPorts
+   version`_.
+
+Installed automatically:
+^^^^^^^^^^^^^^^^^^^^^^^^
+
 -  `Twisted`_ (v12.0+)
 -  `ZopeInterface`_ (v3.0+) - usually included in Twisted packages
 -  Windows users need `pypiwin32`_.
@@ -65,22 +77,13 @@ on):
 -  `Pillow`_ (Python Image Library). This is often distributed with
    Django. As a backup you can also try the older `PIL`_, on which
    Pillow is based.
--  `Pip`_ (Python Installer). This is packaged with Python starting with
-   Python2.7.9.
--  `virtualenv`_ - the defacto standard way of keeping any mix of Python
-   library versions updated on the same computer without conflicts.
--  `GIT`_ - version control software for getting and updating Evennia
-   itself
--  Windows users are recommended to use `GIT for Windows`_
--  Mac users can use the `git-osx-installer`_ or MacPorts as described
-   `here`_.
 
-Optional:
+Optional install:
+^^^^^^^^^^^^^^^^^
 
 -  `PyPy`_ (v1.7+)
--  Optional faster implementation of Python. See
-   `here <#optional-running-under-pypy>`__ for how to run Evennia under
-   PyPy.
+-  Optional faster implementation of Python. See `here`_ for how to run
+   Evennia under PyPy.
 
 Step 1: Installing pre-requisites
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -104,7 +107,9 @@ manager, is packaged with Python. If your Python version is lower than
 If you don’t have root access, these are standard packages you should
 easily be able to request your sysadmin to install for you. If you later
 get errors with a missing ``Python.h`` when installing ``Pillow``, you
-should ``apt-get install python-dev`` as well.
+should ``apt-get install python-dev`` as well. If you plan on using
+mysql as your database, you should ``apt-get install python-mysqldb`` as
+well.
 
 We will henceforth use ``pip`` to install the remaining python packages
 we need. Go to a directory where you want to host your python
@@ -122,10 +127,11 @@ development:
     ``virtualenv -p /usr/bin/python2.7 pyenv``.
 
 This will first download and install the
-`virtualenv <https://virtualenv.pypa.io/en/latest/>`__ program in a
-folder we choose to call ``pyenv`` for this example. This allows us to
-install new Python packages without interfering with default packages on
-your system. Activate the virtual environment:
+`virtualenv <https://virtualenv.pypa.io/en/latest/>`__ program and then
+use it to create a folder we choose to call ``pyenv`` for this example.
+This folder will contain a self-contained setup of Python packages
+without interfering with default Python packages on your system.
+Activate the virtual environment:
 
 ::
 
@@ -137,11 +143,12 @@ need to activate the virtual environment like this every time we start a
 new terminal if we want to have access to the Evennia-related
 environment. We don’t have to be “inside” the ``pyenv`` folder though,
 as long as the environment is active we can do everything else without
-caring about ``pyenv``. Now go to a place where you want a folder
-``evennia`` to be created and download evennia itself:
+caring about the ``pyenv`` folder at all. So now go to a place where you
+want a folder ``evennia`` to be created and download evennia itself:
 
 ::
 
+    cd <path/where/installing/evennia>
     git clone https://github.com/evennia/evennia.git     
 
 If you have ssh keys set up in github you might want to use this
@@ -159,10 +166,10 @@ Henceforth you just stand in the ``evennia`` directory and use
     cd evennia 
     pip install -e .
 
-**Note the period (``.``) at the end!** The period means that we should
-install the package from the current directory. The ``-e`` flag installs
-Evennia via linking so that it immediately updates when you update the
-git repository.
+    **Note the period (``.``) at the end!** The period means that we
+    should install the package from the current directory. The ``-e``
+    flag installs Evennia via linking so that it immediately updates
+    when you update the git repository.
 
 Evennia and all its dependencies are now installed.
 
@@ -171,7 +178,8 @@ MacOSX
 
 Users of recent MacOSX have Python 2.7 installed from the onset (`this`_
 discusses how you may upgrade it). GIT can be obtained with
-`git-osx-installer`_ or otherwise via MacPorts as described `here`_.
+`git-osx-installer`_ or otherwise via MacPorts as described
+`here <http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac>`__.
 
 If your Python version is lower than 2.7.9 you will need to install
 ``pip`` manually:
@@ -263,10 +271,10 @@ folder and do ``git pull`` to get the latest updates. Now we will use
     cd evennia
     pip install -e .
 
-**Note the period (``.``) at the end!** The period means that we should
-install the package from the current directory. The ``-e`` flag installs
-Evennia via linking so that it immediately updates when you update the
-git repository.
+    **Note the period (``.``) at the end!** The period means that we
+    should install the package from the current directory. The ``-e``
+    flag installs Evennia via linking so that it immediately updates
+    when you update the git repository.
 
 Evennia and all its dependencies are now installed. If you don’t have a
 compiler installed (most Windows users don’t) you might get a warning
@@ -286,7 +294,7 @@ whatever you want, for now we will call it “mygame”.
 
 ::
 
-    evennnia --init mygame
+    evennia --init mygame
 
 A new folder ``mygame`` will appear and you will get a informative text
 echoed to you. The ``mygame`` folder (or whatever you chose to name it)
@@ -306,9 +314,11 @@ need to change anything, Evennia will start with sane defaults.
     cd mygame
     evennia migrate
 
-You will see the game database being created. If you are converting from
-an existing Evennia database you might get questions about removing
-certain models - answer “yes” to those questions.
+You will see the game database being created.
+
+    If you are converting from an existing Evennia database you might
+    get questions about removing certain models - answer “yes” to those
+    questions.
 
 Step 3: Starting and Stopping the Server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -318,12 +328,7 @@ run
 
 ::
 
-         evennia -i start
-
-The ``-i`` flag means that the server starts in *interactive mode*, as a
-foreground process. You will see debug/log messages directly in the
-terminal window instead of logging them to a file. This is useful to
-easily check everything works as it should.
+         evennia start
 
 You should be asked to create a superuser, make sure to do so. The
 superuser you register becomes your superuser (owner) account in the
@@ -341,8 +346,10 @@ To stop Evennia later, do:
 
      evennia stop
 
-See `Running Evennia`_ for more advanced options on controlling
-Evennia’s processes.
+Use ``evennia -h`` to get help on more launch options or see the
+`Running Evennia`_ wiki page. You can for example start the server in
+interactive mode using ``evennia -i start`` - it will then run as a
+foreground process you can stop with Ctrl-C.
 
 Step 4: Connecting to the server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -395,7 +402,7 @@ Download and configure Evennia as usual. Then just start it like this:
 
 ::
 
-     pypy evennia.py -i start
+     pypy evennia.py start
 
 Inside the game you can do the following (as superuser) to test that
 PyPy is working:
@@ -407,20 +414,22 @@ PyPy is working:
 If this works Evennia is running under pypy. If you get an ImportError
 there was some problem and normal cPython is still being used.
 
+.. _made a video: https://youtu.be/tjiS2Bx5xb0
 .. _Python: http://www.python.org
+.. _Pip: https://pypi.python.org/pypi/pip
+.. _virtualenv: http://pypi.python.org/pypi/virtualenv
+.. _GIT: http://git-scm.com/
+.. _GIT for Windows: http://msysgit.github.io/
+.. _git-osx-installer: http://code.google.com/p/git-osx-installer/
+.. _MacPorts version: http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac
 .. _Twisted: http://twistedmatrix.com
 .. _ZopeInterface: http://www.zope.org/Products/ZopeInterface
 .. _pypiwin32: https://pypi.python.org/pypi/pypiwin32
 .. _Django: http://www.djangoproject.com
 .. _Pillow: http://python-imaging.github.io/
 .. _PIL: http://www.pythonware.com/products/pil
-.. _Pip: https://pypi.python.org/pypi/pip
-.. _virtualenv: http://pypi.python.org/pypi/virtualenv
-.. _GIT: http://git-scm.com/
-.. _GIT for Windows: http://msysgit.github.io/
-.. _git-osx-installer: http://code.google.com/p/git-osx-installer/
-.. _here: http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac
 .. _PyPy: http://pypy.org
+.. _here: #optional-running-under-pypy
 .. _this: http://docs.python-guide.org/en/latest/starting/install/osx/
 .. _virtual environment: https://virtualenv.pypa.io/en/latest/
 .. _version control: http://en.wikipedia.org/wiki/Revision_control

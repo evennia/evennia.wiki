@@ -5,7 +5,10 @@ So you have Evennia up and running. You have a great game idea in mind.
 Now it’s time to start cracking! But where to start? Here are some ideas
 for a workflow. Note that the suggestions on this page are just that -
 suggestions. Also, they are primarily aimed at a lone hobby designer or
-a small team developing a game in their free time.
+a small team developing a game in their free time. There is an article
+in the Imaginary Realities e-zine which was written by the Evennia lead
+dev. It focuses more on you finding out your motivations for making a
+game - you can `read the article here`_.
 
 Below are some minimal steps for getting the first version of a new game
 world going with players. It’s worth to at least make the attempt to do
@@ -268,6 +271,7 @@ Congratulate yourself!
 You are worthy of a celebration since at this point you have joined the
 small, exclusive crowd who have made their dream game a reality!
 
+.. _read the article here: http://journal.imaginary-realities.com/volume-07/issue-03/where-do-i-begin/index.html
 .. _Developer Central: Developer-Central.html
 .. _Tutorials: Tutorials.html
 .. _Objects: Objects.html

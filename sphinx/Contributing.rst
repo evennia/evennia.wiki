@@ -51,7 +51,9 @@ Refer to the `Forking Evennia`_ version control instructions for
 detailed instructions.
 
 Once you have a fork set up, you can not only work on your own game in a
-separate branch, you can also commit your fixes to Evennia itself. If
+separate branch, you can also commit your fixes to Evennia itself (make
+separate branches for Evennia additions too (don’t push changes from
+your ``master`` branch), it will make your own life a lot easier). If
 you have a change that you think is suitable for the main Evennia
 repository, you issue a `Pull Request`_. This will let Evennia devs know
 you have stuff to share.
@@ -92,22 +94,24 @@ above.
 -  The code must be well documented, including comments as well as a
    header describing what the user should do to include the contribution
    into their game.
--  The code itself should follow Evennia’s `Code style guidelines`_
+-  The code itself should follow Evennia’s `Code style guidelines`_.
 -  Within the scope of your contribution, try to make it as general as
-   possible. Limit the amount of game-style-specific code if you can.
-   Assume your code will be applied to a very different game than you
-   had in mind when creating it.
+   possible and isolated so it can be easily dropped into use. Limit the
+   amount of game-style-specific code if you can. Assume your code will
+   be applied to a very different game than you had in mind when
+   creating it.
 -  To make the licensing situation clear we assume all contributions are
    released with the same `license as Evennia`_. If this is not possible
    for some reason, talk to us and we’ll handle it on a case-by-case
    basis.
 -  Be ready for getting feedback and to be asked to make corrections
    before your code can potentially be accepted into Evennia proper. We
-   don’t guarantee that all contribs will be merged though - merging
-   means that we accept the responsibility of maintaining it and this
-   may sometimes be beyond our manpower. If not accepted for merger we
-   will of course link to your repository externally so people can find
-   and use it.
+   are, for example, unlikely to accept contribs that require large
+   modifications of the game directory structure. We don’t guarantee
+   that all contribs will be merged either - merging means that we
+   accept the responsibility of maintaining it and this may sometimes be
+   beyond our manpower. If not accepted for merger we will of course
+   link to your repository externally so people can find and use it.
 
 .. _ohloh: http://www.ohloh.net/p/evennia
 .. _Evennia patron: https://www.patreon.com/griatch

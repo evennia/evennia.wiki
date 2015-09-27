@@ -57,6 +57,8 @@ Make your changes in the ``mygame/typeclasses/characters.py`` file:
 
 .. code:: python
 
+    # mygame/typeclasses/characters.py
+
     from evennia import DefaultCharacter
 
     class Character(DefaultCharacter):
@@ -78,9 +80,9 @@ yourself, run
 
      @typeclass/force self
 
-This resets your own typeclass (the
-/force``switch is a safety measure to not do this accidentally), this means that``\ at\_object\_creation\`
-is re-run.
+This resets your own typeclass (the ``/force`` switch is a safety
+measure to not do this accidentally), this means that
+``at_object_creation`` is re-run.
 
 ::
 
@@ -107,10 +109,15 @@ functionality later.
 What we need are the following:
 
 -  One character generation `Command`_ to set the “Power” on the
-   Character. - A chargen `CmdSet`_ to hold this command. Lets call it
-   ChargenCmdset. - A custom ChargenRoom type that makes this set of
-   commands available to players in such rooms. - One such room to test
-   things in. ### The +setpower command
+   ``Character``.
+-  A chargen `CmdSet`_ to hold this command. Lets call it
+   ``ChargenCmdset``.
+-  A custom ``ChargenRoom`` type that makes this set of commands
+   available to players in such rooms.
+-  One such room to test things in.
+
+The +setpower command
+~~~~~~~~~~~~~~~~~~~~~
 
 For this tutorial we will add all our new commands to
 ``mygame/commands/command.py`` but you could split your commands into
@@ -372,8 +379,8 @@ output, like this:
 
 We don’t actually have to modify the ``look`` command itself however. To
 understand why, take a look at how the default ``look`` is actually
-defined. It sits in ``evennia/commands/default/general/`` (or browse it
-online `here`_). You will find that the actual return text is done by
+defined. It sits in ``evennia/commands/default/general.py`` (or browse
+it online `here`_). You will find that the actual return text is done by
 the ``look`` command calling a *hook method* named ``return_appearance``
 on the object looked at. All the ``look`` does is to echo whatever this
 hook returns. So what we need to do is to edit our custom Character
@@ -487,7 +494,7 @@ At the end of ``command.py``, create our new command:
                 caller.msg("You must have a location to create an npc.")
                 return
             # make name always start with capital letter
-            name = self.args.capitalize()
+            name = self.args.strip().capitalize()
             # create npc in caller's location
             npc = create_object("characters.Character", 
                           key=name, 

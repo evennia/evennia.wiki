@@ -23,7 +23,7 @@ model” - let objects sign up to be triggered at the same interval,
 unsubscribing when the updating is no longer desired.
 
 Evennia offers an optimized implementation of the subscription model -
-the *TickerHandler*. This is a global handler reachable from
+the *TickerHandler*. This is a singleton global handler reachable from
 ``evennia.TICKER_HANDLER``. Typeclassed objects add themselves
 (“subscribe”) to this handler. It will then call a hook method on them
 (called ``at_tick`` by default) at regular intervals, using the
@@ -31,21 +31,21 @@ arguments you specify. This continues until the object un-subscribes
 from the ticker. The handler survives a reboot and is highly optimized
 in resource usage.
 
-Here is an example of its use:
+Here is an example of importing ``TICKER_HANDLER`` and using it:
 
 .. code:: python
 
         # we assume that obj already has a hook "at_tick" defined on itself
-        from evennia import TICKER_HANDLER
+        from evennia import TICKER_HANDLER as tickerhandler
      
-        TICKER_HANDLER.add(obj, 20)
+        tickerhandler.add(obj, 20)
 
 That’s it - from now on, ``obj.at_tick()`` will be called every 20
 seconds.
 
 .. code:: python
 
-        TICKER_HANDLER.remove(obj, 20)
+        tickerhandler.remove(obj, 20)
 
 Note that you have to also supply ``interval`` to identify which
 subscription to remove. This is because the TickerHandler maintains a
@@ -56,14 +56,15 @@ The full definition of the ``tickerhandler.add`` method is
 
 .. code:: python
 
-        TICKER_HANDLER.add(obj, interval, idstring="", hook_key="at_tick", *args, **kwargs)
+        tickerhandler.add(obj, interval, idstring="", 
+                          hook_key="at_tick", *args, **kwargs)
 
 You can customize your tickers further, for example to call an object
 method with another name:
 
 .. code:: python
 
-        TICKER_HANDLER.add(obj, 10, hook_key="at_ten_seconds")
+        tickerhandler.add(obj, 10, hook_key="at_ten_seconds")
 
 And finally, you can identify different tickers for the same interval,
 using the ``idstring`` keyword:

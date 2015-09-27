@@ -56,7 +56,7 @@ The command is not available to use until it is part of a Command Set.
 In this example we will go the easiest route and add it to the default
 Character command set we already prepared.
 
-#. Edit ``mygame/default_cmdsets.py``
+#. Edit ``mygame/commands/default_cmdsets.py``
 #. Import your new command with
    ``from commands.command import CmdEcho``.
 #. Add a line ``self.add(CmdEcho())`` to ``CharacterCmdSet``, in the

@@ -1,13 +1,8 @@
 Developer Central
 =================
 
-This page serves as a central nexus for useful information regarding
-coding using the Evennia codebase or developing the codebase itself.
-Everyone is welcome to `help out`_! If you have any questions, please
-feel free to ask them in the `Forum/Discussion Group`_. If you want more
-docs on a particular issue, consider filling out our `online form`_ and
-tell us! Bugs should be reported to the `Issue tracker`_. You can find
-more links to Evennia resources from the `Links`_ page.
+This page serves as a central nexus for information on using Evennia as
+well as developing the library itself.
 
 General Evennia development information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -80,6 +75,7 @@ Other systems
 -  `Help System`_
 -  `Web`_
 -  `Utils`_
+-  `Utils in evennia.utils.utils`_
 -  `Game time`_
 -  `Game Menus`_ (EvMenu)
 -  `Text paging/scrolling`_ (EvMore)
@@ -96,11 +92,6 @@ Developer brainstorms and whitepages
 -  `Roadmap`_, a tentative list of future major features
 -  `Change log`_ of big Evennia updates over time
 
-.. _help out: Contributing.html
-.. _Forum/Discussion Group: https://groups.google.com/forum/#!forum/evennia
-.. _online form: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
-.. _Issue tracker: https://github.com/evennia/evennia/issues
-.. _Links: Links.html
 .. _Introduction to coding with Evennia: Coding-Introduction.html
 .. _Evennia Licensing FAQ: Licensing.html
 .. _Contributing to Evennia: Contributing.html
@@ -146,12 +137,13 @@ Developer brainstorms and whitepages
 .. _Help System: Help-System.html
 .. _Web: Web%20features
 .. _Utils: Coding-Utils.html
+.. _Utils in evennia.utils.utils: evennia.utils.utils
 .. _Game time: Coding-Utils#game-time
 .. _Game Menus: EvMenu.html
 .. _Text paging/scrolling: EvMore.html
 .. _Text Line Editor: EvEditor.html
 .. _Text Tables: https://github.com/evennia/evennia/wiki/evennia.utils.evtable
-.. _Text Form generation: EvForm
+.. _Text Form generation: https://github.com/evennia/evennia/wiki/evennia.utils.evform
 .. _Spawner: Spawner.html
 .. _Inlinefuncs: TextTags#inline-functions
 .. _Asynchronous execution: Async-Process.html

@@ -15,11 +15,13 @@ Evennia links
 -  `Evennia’s manual on ReadTheDocs`_ - Read and download offline in
    html, PDF or epub formats.
 
-Evennia projects
-~~~~~~~~~~~~~~~~
+Evennia game projects
+~~~~~~~~~~~~~~~~~~~~~
 
 *Let us know if you don’t find your project here!*
 
+-  `mu2chan`_ (`repo`_) - Russian-only community built around the
+   “mythology” of Russian message boards, using Evennia.
 -  `Project Redshift`_ - Sci-fi RPI-mud under development, using
    Evennia.
 -  `Eidy`_ - Educational game project aiming to use Evennia in
@@ -39,13 +41,17 @@ Evennia projects
 Third-party Evennia utilities and resources
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  `Evennia’s docs in Chinese`_ - A translated mirror. Announcement
-   [here]
-   (https://groups.google.com/forum/\ #!topic/evennia/3AXS8ZTzJaA).
+*Let us know if you don’t find your project here!*
+
+-  `Evennia-docker`_ - Evennia in a `Docker container`_ for quick
+   install and deployment in just a few commands.
 -  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
    Evennia. It is created semi-regularly from the latest sources and
    ships with all dependencies pre-installed in a zip file (Windows
    only).
+-  `Evennia’s docs in Chinese`_ - A translated mirror of a slightly
+   older Evennia version. Announcement [here]
+   (https://groups.google.com/forum/\ #!topic/evennia/3AXS8ZTzJaA).
 -  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
    in the `vim`_ text editor (Emacs users can use `evennia-mode.el`_).
 -  `Evennia on Ohloh`_
@@ -152,6 +158,8 @@ Credits
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
+.. _mu2chan: http://mu2ch.epac.to:8000/webclient/
+.. _repo: https://github.com/op-hui/mu2ch
 .. _Project Redshift: http://optionalrealities.com/forums/index.php?board=1.0
 .. _Eidy: http://www.eidy.org/
 .. _Muddery: https://github.com/muddery/muddery
@@ -162,8 +170,10 @@ Credits
 .. _Ellorias: https://sites.google.com/site/elloriasgame/
 .. _Deep Shadows: https://www.deepshadowsmush.com/
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
-.. _Evennia’s docs in Chinese: http://www.evenniacn.com/
+.. _Evennia-docker: https://github.com/gtaylor/evennia-docker
+.. _Docker container: https://www.docker.com/
 .. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
+.. _Evennia’s docs in Chinese: http://www.evenniacn.com/
 .. _vim-evennia: https://github.com/amfl/vim-evennia
 .. _vim: http://www.vim.org/
 .. _evennia-mode.el: https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el

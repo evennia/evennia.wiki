@@ -73,4 +73,35 @@ class:
                 prompt = "%i HP, %i MP, %i SP" % (hp, mp, sp)
                 self.caller.msg(text, prompt=prompt)
 
+A prompt sent with every command
+--------------------------------
+
+The prompt sent as described above uses a standard telnet instruction
+(the Evennia web client gets a special flag). Most MUD telnet clients
+will understand and allow users to catch this and keep the prompt in
+place until it updates. So *in principle* you’d not need to update the
+prompt every command.
+
+However, with a varying user base it can be unclear which clients are
+used and which skill level the users have. So sending a prompt with
+every command is a safe catch-all. You don’t need to manually go in and
+edit every command you have though. Instead you edit the base command
+class (like ``MuxCommand`` in your ``mygame/commands/command.py``
+folder) and overload the ``at_post_command()`` hook. This hook is always
+called *after* the main ``func()`` method of the Command.
+
+.. code:: python
+
+    from evennia import default_cmds
+
+    class MuxCommand(default_cmds.MuxCommand):
+        # ...
+        def at_post_command(self):
+            "called after self.func()."
+            caller = self.caller        
+            prompt = "%i HP, %i MP, %i SP" % (caller.db.hp, 
+                                              caller.db.mp, 
+                                              caller.db.sp)
+            caller.msg(prompt=prompt)
+
 .. _OOB: OOB.html

@@ -416,12 +416,13 @@ Step 2: Define user/e-mail Settings for Git
 To avoid a common issue later, you will need to set a couple of
 settings; first you will need to tell Git your username, followed by
 your e-mail address, so that when you commit code later you will be
-properly credited. 1. Set the default name for git to use when you
-commit:
+properly credited.
 
-::
+#. Set the default name for git to use when you commit:
 
-        git config --global user.name "Your Name Here"
+   ::
+
+       git config --global user.name "Your Name Here"
 
 #. Set the default email for git to use when you commit:
 

@@ -56,11 +56,6 @@ design.
 Can I test it somewhere?
 ------------------------
 
-There is a demo install of Evennia available. You can test it directly
-in your browser by `clicking here`_. If you prefer using a third-party
-mud client you can instead connect it to *176.58.89.89* using port
-*4444*.
-
 There are multiple Evennia-based muds under development but they are
 still not publicly available. If you do try to install Evennia (it’s not
 hard), it comes with its own tutorial though - this shows off some of
@@ -228,7 +223,6 @@ Some more hints:
 .. _Wikipedia: http://en.wikipedia.org/wiki/MUD
 .. _MUD/MUX/MUSH: http://tinyurl.com/c5sc4bm
 .. _this: Soft-Code.html
-.. _clicking here: http://176.58.89.89:8888/
 .. _here: Tutorial-World-Introduction.html
 .. _screenshot: Screenshot.html
 .. _MCCP: http://tintin.sourceforge.net/mccp/

@@ -23,14 +23,14 @@ find multiple examples of this functionality in the default command set.
 
 If you need to search for objects in a code module you can use the
 functions in ``evennia.utils.search``. You can access these as shortcuts
-``ev.search_*``.
+``evennia.search_*``.
 
 .. code:: python
 
          from evennia import search_object
          obj = search_object(objname)
 
-Note that these latter methods will always return a ``list`` or results,
+Note that these latter methods will always return a ``list`` of results,
 even if the list has one or zero entries.
 
 Create

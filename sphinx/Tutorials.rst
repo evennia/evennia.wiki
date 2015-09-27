@@ -55,6 +55,10 @@ Custom objects and typeclasses
 -  `Tutorial: Rooms with Weather`_
 -  `Tutorial: Aggressive NPC’s`_
 -  `Tutorial: Creating a vehicle`_
+-  `Tutorial: Making an NPC shop`_ (also advanced `EvMenu`_ usage)
+-  `Tutorial: Building a Giant Mech`_ (published in Imaginary Realities,
+   note that this tutorial doesn’t work directly with the latest
+   Evennia, but the principles are the same)
 
 Game mechanics tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -72,9 +76,10 @@ Miscellaneous system tutorials
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
 -  `Tutorial: Letting players manually configure colour settings`_
+-  `Hints: Asking the user a question and deal with the result`_
 -  `Hints: Designing commands that take time to finish`_
+-  `Hints: Adding cooldowns to commands`_
 -  `Hints: Show a different message when trying a non-existent exit`_
--  `Hints: Implementing command cooldowns`_
 -  `Tutorial: Make automatic tweets of game statistics`_
 
 Web tutorials
@@ -105,14 +110,18 @@ Web tutorials
 .. _`Tutorial: Rooms with Weather`: Weather-Tutorial.html
 .. _`Tutorial: Aggressive NPC’s`: https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs
 .. _`Tutorial: Creating a vehicle`: https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles
+.. _`Tutorial: Making an NPC shop`: NPC-shop-Tutorial.html
+.. _EvMenu: EvMenu.html
+.. _`Tutorial: Building a Giant Mech`: http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html
 .. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Tutorial: Implementing a Combat system`: Turn-based-Combat-System.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
 .. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
+.. _`Hints: Asking the user a question and deal with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
+.. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
-.. _`Hints: Implementing command cooldowns`: Command-Cooldown.html
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html

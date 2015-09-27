@@ -11,11 +11,11 @@ How it works
 
 Objects in Evennia have an interesting property: you can put any object
 inside another object. This is most obvious in rooms: a room in Evennia
-is just a specific type of object that holds other objects (including
-players).
+is just like any other game object (except rooms tend to not themselves
+be inside anything else).
 
-Our train will be similar: it will be an object in which other objects
-can get inside.
+Our train will be similar: it will be an object that other objects can
+get inside. We then simply move the Train and and everyone inside it.
 
 Creating our train object
 -------------------------
@@ -54,9 +54,22 @@ Entering and leaving the train
 ------------------------------
 
 Using the ``@tel``\ command like shown above is obviously not what we
-want: normal players will never be able to enter the train! To fix that
-we need to create some `commands`_: one for entering the train and
-another for leaving it again.
+want. ``@tel`` is an admin command and normal players will thus never be
+able to enter the train! It is also not really a good idea to use
+`Exits`_ to get in and out of the train - Exits are (at least by
+default) objects too. They point to a specific destination. If we put an
+Exit in this room leading inside the train it would stay here when the
+train moved away (still leading into the train like a magic portal!). In
+the same way, if we put an Exit object inside the train, it would always
+point back to this room, regardless of where the Train has moved. Now,
+one *could* define custom Exit types that move with the train or change
+their destination in the right way - but this seems to be a pretty
+cumbersome solution.
+
+What we will do instead is to create some new `commands`_: one for
+entering the train and another for leaving it again. These will be
+stored *on the train object* and will thus be made available to whomever
+is either inside it or in the same room as the train.
 
 Let’s create a new command module as ``mygame/commands/train.py``:
 
@@ -73,8 +86,8 @@ Let’s create a new command module as ``mygame/commands/train.py``:
         Usage:
           enter train
 
-        This will embark on the train when
-        it is in the same location. 
+        This will be available to players in the same location
+        as the train and allows them to embark. 
         """
 
         key = "enter train"
@@ -93,8 +106,9 @@ Let’s create a new command module as ``mygame/commands/train.py``:
         Usage:
           leave train
 
-        This will exit the train into the 
-        current location of the train.
+        This will be available to everyone inside the 
+        train. It allows them to exit to the train's
+        current location. 
         """
 
         key = "leave train"
@@ -112,11 +126,14 @@ Let’s create a new command module as ``mygame/commands/train.py``:
             self.add(CmdEnterTrain())
             self.add(CmdLeaveTrain())
 
-These commands are obvious: ``CmdEnterTrain`` moves the location of the
-player to inside the train and ``CmdLeaveTrain`` does the opposite: it
-moves the player back to the current location of the train (back outside
-to its current location). We stacked them in a `cmdset`_ ``CmdSetTrain``
-so they can be used.
+Note that while this seems like a lot of text, the majority of lines
+here are taken up by documentation.
+
+These commands are work in a pretty straightforward way:
+``CmdEnterTrain`` moves the location of the player to inside the train
+and ``CmdLeaveTrain`` does the opposite: it moves the player back to the
+current location of the train (back outside to its current location). We
+stacked them in a `cmdset`_ ``CmdSetTrain`` so they can be used.
 
 To make the commands work we need to add this cmdset to our train
 typeclass:
@@ -130,7 +147,7 @@ typeclass:
 
     class TrainObject(DefaultObject):
 
-        def at_object_creation(self):
+        def at_object_creation(self):        
             self.cmdset.add_default(CmdSetTrain)
 
 If we now ``@reload`` our game and reset our train, those commands
@@ -143,10 +160,12 @@ should work and we can now enter and leave the train:
     enter train
     leave train
 
-Note the ``@typeclass`` command: this makes sure to reset already
-exixting train objects (instances of ``train.TrainObject``). This makes
-sure the typeclass’ ``at_object_creation()`` is called again (otherwise
-it is only called the very first an instance is created).
+Note the switches used with the ``@typeclass`` command: The ``/force``
+switch is necessary to assign our object the same typeclass we already
+have. The ``/reset`` re-triggers the typeclass’ ``at_object_creation()``
+hook (which is otherwise only called the very first an instance is
+created). As seen above, when this hook is called on our train, our new
+cmdset will be loaded.
 
 Locking down the commands
 -------------------------
@@ -167,7 +186,7 @@ of the player and *only* allow access if they are inside the train.
 
 First of all we need to create a new lock function. Evennia comes with
 many lock functions built-in already, but none that we can use for
-locking a command in this particular case. Create a new file in
+locking a command in this particular case. Create a new entry in
 ``mygame/server/conf/lockfuncs.py``:
 
 .. code:: python
@@ -183,7 +202,11 @@ locking a command in this particular case. Create a new file in
         """
         return accessed_obj.obj == accessing_obj.location
 
-Our new lock function, ``cmdinside``, is to be used by functions. The
+If you didn’t know, Evennia is by default set up to use all functions in
+this module as lock functions (there is a setting variable that points
+to it).
+
+Our new lock function, ``cmdinside``, is to be used by Commands. The
 ``accessed_obj`` is the Command object (in our case this will be
 ``CmdEnterTrain`` and ``CmdLeaveTrain``) — Every command has an ``obj``
 property: this is the the object on which the command “sits”. Since we
@@ -207,12 +230,12 @@ of type ``cmd``:
     class CmdEnterTrain(Command):
         key = "enter train"
         locks = "cmd:not cmdinside()"
-    ...
+        # ...
 
     class CmdLeaveTrain(Command):
         key = "leave train"
         locks = "cmd:cmdinside()"
-    ...
+        # ...
 
 Notice how we use the ``not`` here so that we can use the same
 ``cmdinside`` to check if we are inside and outside, without having to
@@ -397,7 +420,7 @@ around!
     class TrainObject(Object):
 
         def at_object_creation(self):
-             ...
+            # ...
             self.scripts.add(TrainStoppedScript)
 
 ::
@@ -429,16 +452,17 @@ do:
 -  Make it impossible to exit and enter the train mid-ride. This could
    be made by having the enter/exit commands check so the train is not
    moving before allowing the caller to proceed.
--  Have train conductor commands (set in the train’s locomotive
-   location) that can override the automatic start/stop.
+-  Have train conductor commands that can override the automatic
+   start/stop.
 -  Allow for in-between stops between the start- and end station
--  Have a railroad track instead of hard-coding the rooms in the train
+-  Have a rail road track instead of hard-coding the rooms in the train
    object. This could for example be a custom `Exit`_ only traversable
    by trains. The train will follow the track. Some track segments can
    split to lead to two different rooms and a player can switch the
    direction to which room it goes.
 -  Create another kind of vehicle!
 
+.. _Exits: Objects#exits
 .. _commands: Commands.html
 .. _cmdset: CmdSets
 .. _locks: Locks.html

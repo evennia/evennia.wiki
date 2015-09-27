@@ -54,8 +54,8 @@ system to echo it to us explicitly with ``self.msg()``.
     <<< Done.
 
 If you were to use Python’s standard ``print``, you will see the result
-in your current ``stdout`` (your terminal by default), *if* you are
-running Evennia in *interactive mode* (with the ``-i`` flag).
+in your current ``stdout`` (your terminal by default, otherwise your log
+file).
 
 Finding objects
 ---------------
@@ -113,16 +113,16 @@ Testing code outside the game
 the same process), where you can test things in real time. Much of this
 *can* be done from the outside too though.
 
-Go to the ``game`` directory and get into a new terminal.
+In a terminal, cd to the top of your game directory (this bit is
+important since we need access to your config file) and run
 
 ::
 
-    python manage.py shell
+    evennia shell
 
 Your default Python interpreter will start up, configured to be able to
 work with and import all modules of your Evennia installation. From here
 you can explore the database and test-run individual modules as desired.
-Most of the time you can get by with just the `ev module`_ though.
 
 It’s recommended that you get a more fully featured Python interpreter
 like `iPython`_. If you use a virtual environment, you can just get it
@@ -132,7 +132,7 @@ tab-completion and ``__doc__``-string reading.
 
 ::
 
-    $ python manage.py shell
+    $ evennia shell
 
     IPython 0.10 -- An enhanced Interactive Python
     ...
@@ -146,6 +146,5 @@ See the page about the `ev API`_ for more things to explore.
 .. _Object: Objects.html
 .. _flat API: evennia-API
 .. _below: https://github.com/evennia/evennia/wiki/Execute%20Python%20Code#finding-objects
-.. _ev module: ev%20API
 .. _iPython: http://ipython.scipy.org/moin/
 .. _ev API: ev%20API

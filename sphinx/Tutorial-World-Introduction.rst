@@ -14,8 +14,8 @@ Some features exemplified by the tutorial world:
 
 -  Tutorial command, giving “behind-the-scenes” help for every room and
    some of the special objects
--  Rooms with custom Details ``return_appearance``.
--  Hidden exit#s
+-  Rooms with custom ``return_appearance`` to show details.
+-  Hidden exits
 -  Objects with multiple custom interactions
 -  Large-area rooms
 -  Outdoor weather rooms
@@ -25,13 +25,13 @@ Some features exemplified by the tutorial world:
 -  Aggressive mobile with roam, pursue and battle state-engine AI
 -  Weapons, also used by mobs
 -  Simple combat system with attack/defend commands
--  Object spawn
+-  Object spawning
 -  Teleporter trap rooms
 
 Install
 -------
 
-The tutorial world consists of a a few modules in
+The tutorial world consists of a few modules in
 ``evennia/contrib/tutorial_world/`` containing custom `Typeclasses`_ for
 `rooms and objects`_ and associated `Commands`_.
 
