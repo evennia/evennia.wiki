@@ -16,7 +16,7 @@ In order for Django to find our new web app, we'll need to add it to the `INSTAL
 INSTALLED_APPS += ('web.character',)
 ```
 
-**Note**: That end comma is important. It makes sure that Python interprets the addition as a tuple instead of a string.
+> Note: That end comma is important. It makes sure that Python interprets the addition as a tuple instead of a string.
 
 The first thing we need to do is to create a *view* and an *URL pattern* to point to it. A view is a function that generates the web page that a visitor wants to see, while the URL pattern lets Django know what URL should trigger the view. The pattern may also provide some information of its own as we shall see.
 

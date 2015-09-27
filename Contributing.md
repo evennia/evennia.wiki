@@ -20,9 +20,9 @@ The documentation is a wiki and as long as you have a GitHub account you can edi
 
 We always need more eyes and hands on the code. Even if you don't feel confident with tackling any major bugs or features, just correcting typos, adjusting formatting or simply using the thing helps us a lot in improving things.
 
-The most elegant way to contribute code to Evennia is to use GitHub to create a *fork* of the Evennia repository and make your changes to that. Refer to the [Forking Evennia][forking] version control instructions for detailed instructions.
+The most elegant way to contribute code to Evennia is to use GitHub to create a *fork* of the Evennia repository and make your changes to that. Refer to the [Forking Evennia][forking] version control instructions for detailed instructions. 
 
-Once you have a fork set up, you can not only work on your own game in a separate branch, you can also commit your fixes to Evennia itself.  If you have a change that you think is suitable for the main Evennia repository, you issue a [Pull Request][pullrequest]. This will let Evennia devs know you have stuff to share.
+Once you have a fork set up, you can not only work on your own game in a separate branch, you can also commit your fixes to Evennia itself (make separate branches for Evennia additions too (don't push changes from your `master` branch), it will make your own life a lot easier). If you have a change that you think is suitable for the main Evennia repository, you issue a [Pull Request][pullrequest]. This will let Evennia devs know you have stuff to share.
  
 ## Contributing with Patches
 
@@ -38,10 +38,10 @@ While Evennia's core is pretty much game-agnostic, Evennia comes with a `contrib
 * If your code is intended *primarily* as an example or shows a concept/principle rather than a working system, it is probably not something for contrib. Instead we would be happy if you present this code in the wiki as part of a new tutorial! 
 * The code should be contained within a single Python module if possible. If your contribution is bigger and it makes sense we can group multiple modules in its own subfolder.
 * The code must be well documented, including comments as well as a header describing what the user should do to include the contribution into their game.
-* The code itself should follow Evennia's [Code style guidelines][codestyle]
-* Within the scope of your contribution, try to make it as general as possible. Limit the amount of game-style-specific code if you can.  Assume your code will be applied to a very different game than you had in mind when creating it.
+* The code itself should follow Evennia's [Code style guidelines][codestyle].
+* Within the scope of your contribution, try to make it as general as possible and isolated so it can be easily dropped into use. Limit the amount of game-style-specific code if you can.  Assume your code will be applied to a very different game than you had in mind when creating it. 
 * To make the licensing situation clear we assume all contributions are released with the same [license as Evennia](Licensing). If this is not possible for some reason, talk to us and we'll handle it on a case-by-case basis.
-* Be ready for getting feedback and to be asked to make corrections before your code can potentially be accepted into Evennia proper. We don't guarantee that all contribs will be merged though - merging means that we accept the responsibility of maintaining it and this may sometimes be beyond our manpower.  If not accepted for merger we will of course link to your repository externally so people can find and use it. 
+* Be ready for getting feedback and to be asked to make corrections before your code can potentially be accepted into Evennia proper. We are, for example, unlikely to accept contribs that require large modifications of the game directory structure. We don't guarantee that all contribs will be merged either - merging means that we accept the responsibility of maintaining it and this may sometimes be beyond our manpower.  If not accepted for merger we will of course link to your repository externally so people can find and use it. 
 
 [ohloh]: http://www.ohloh.net/p/evennia
 [patron]: https://www.patreon.com/griatch

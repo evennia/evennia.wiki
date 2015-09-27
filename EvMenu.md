@@ -1,12 +1,27 @@
 [](Describes the in-build menu creation tool)
 
-The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game. 
+The `EvMenu` utility class is located in [evennia/utils/evmenu.py](https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py). It allows for easily adding interactive menus to the game; for example to implement Character creation, building commands or similar. Below is an example of offering NPC conversation choices: 
 
-A menu is created of two components, a Python module with functions, each representing a node in the menu tree and an instance of `evennia.utils.evmenu.EvMenu` initiated with the path to said module.
+```
+The guard looks at you suspiciously.
+"No one is supposed to be in here ..." 
+he  says, a hand on his weapon.
+_______________________________________________
+ 1. Try to bribe him [Cha + 10 gold]
+ 2. Convince him you work here [Int]
+ 3. Appeal to his vanity [Cha]
+ 4. Try to knock him out [Luck + Dex]
+ 5. Try to run away [Dex]
+```
 
-### The Menu nodes
+A menu is created from two components:
 
-A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
+ 1. A Python module with globally-defined functions, each representing a "node" in the menu tree. Each node shows text and can perform arbitrary actions as well as offer the user choices for moving to other nodes. This menu tree *can* also be directly supplied as a dictionary of `nodename:function` pairs instead of them being read from a module. 
+ 2. An instance of `evennia.utils.evmenu.EvMenu` initiated with the path to the above module (or the dictionary holding the menu tree).
+
+## The Menu nodes
+
+A menu consists of series of *menu nodes* that the user moves between by entering choices from a list tied to each node. These nodes are normally all stored in a normal Python module. All global-level *functions* in that module, whose name does not start with `_`, will be considered to be menu nodes. The name of the functions are the lookup-names of the nodes. Classes and other variables will be ignored, meaning you can define the nodes together with Commands (like the one starting the menu in the first place). The menu node functions must be on one of the following forms: 
 
 ```python
 def menunodename(caller):
@@ -21,7 +36,7 @@ def menunodename2(caller, raw_input):
 Each function  can have either one or two arguments depending on what data you need in that node - the menu mechanism will analyze the function before calling it to make sure to always call it correctly. 
 
  - `caller` (Object or Player): The object using the menu - usually a Character.
- - `raw_input` (str): The raw input string entered on the *previous* node (that is, the command entered to get to this node. On the starting-node of the menu, this will be an empty string. 
+ - `raw_input` (str): The raw input string entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
 Each function must return two variables, 
 
@@ -59,24 +74,54 @@ node2: Go to node 2
 
 Note how the second option has no explicit `key`, so its running number (2) is used instead.
 
-#### Launching the menu
+#### Defining nodes in a dictionary
+
+You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
+
+```python
+def mynode(caller):
+   # a normal menu node function
+   return text, options
+
+menutree = {"node1": mynode, 
+            "node2: lambda caller: (
+                      "This is the node text",
+                     ({"key": "lambda node 1",
+                       "desc": "go to node 1 (mynode)",
+                       "goto": "node1"},
+                      {"key": "lambda node 2",
+                       "desc": "go to thirdnode",
+                       "goto": "node3"})),
+             "node3": lambda caller, raw_input: (
+                       # ... etc ) }
+```
+
+The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
+
+Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
+
+Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
+
+### Launching the menu
 
 Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` class. It has the following callsign: 
 
 ```python
-EvMenu(caller, menu_module_path,
+EvMenu(caller, menu_data,
        startnode="start",
        cmdset_mergetype="Replace", cmdset_priority=1,
        allow_quit=True, cmd_on_quit="look")
 ```
 
  - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
- - `menu_module_path` (str): is a python path to a module with menu-node functions. See above. 
+ - `menu_data` (str, module or dict): is a python path to a module with menu-node functions or the module itself. Alternatively you can give a Python dictionary `{"nodename":callable, ...}` as described in the previous subsection.  
  - `startnode` (str): is the name of the menu-node (in the module given by `menu_module_path` to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
  - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu us exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
  - `cmdset_priority` (int): The priority with which to merge in the menu cmdset. This allows for advanced usage. 
  - `allow_quit` (bool): If `True`, the menu automatically make a `quit` command available to the user, so they can exit the menu at any time. If `False`, the menu *must* itself supply an "exit node" (a node without any options), or the user will be stuck in the menu until the server reloads!
  - `cmd_on_quit` (str): This command will be executed right *after* the menu has closed down. From experience, it's useful to trigger a "look" command to make sure the user is aware of the change of state; but any command can be used. If set to `None`, no command will be triggered after exiting the menu. 
+
+You don't need to store the EvMenu instance anywhere - the very act of initializing it will store it as `caller.ndb._menutree` on the `caller`. This object will be deleted automatically when the menu is exited and you can also use it to store your own temporary variables for access throughout the menu. 
 
 ### Example:
 
@@ -98,7 +143,8 @@ def test_start_node(caller):
     """
     options = ({"key": ("Set", "s"),
                 "desc": "Set an attribute on yourself.",
-                "exec": lambda caller: caller.attributes.add("menuattrtest", "Test value"),
+                "exec": lambda caller: \
+                   caller.attributes.add("menuattrtest", "Test value"),
                 "goto": "test_set_node"},
                {"key": ("View", "v"),
                 "desc": "View your own name",
@@ -203,3 +249,63 @@ class CmdTestMenu(Command):
 ```
 
 To test the example menu, add CmdTestMenu from the module to the default cmdset and run it with itself as `testmenu evennia.utils.evmenu`.
+
+## Ask for simple input 
+
+The evmenu module also offers a helper function named `get_input`. It's technically unrelated to EvMenu itself but is here since it offers stateful input in a similar way. The `get_input` allows you to ask and receive simple one-line input from the user without launching the full power of a menu to do so. To use, call `get_input` like this: 
+
+```python
+get_input(caller, prompt, callback)
+```
+
+Here `caller` is the entity that should receive the prompt for input given as `prompt`. The `callback` is a callable `function(caller, prompt, user_input)` that you define to handle the answer from the user. When run, the caller will see `prompt` appear on their screens and *any* text they enter will be sent into the callback for whatever processing you want. 
+
+Below is a fully explained callback and example call: 
+
+```python
+from evennia import Command
+from evennia.utils.evmenu import get_input
+
+def callback(caller, prompt, user_input):
+    """
+    This is a callback you define yourself.
+
+    Args:
+        caller (Player or Object): The one being asked 
+          for input
+        prompt (str): A copy of the current prompt
+        user_input (str): The input from the player.
+
+    Returns:
+        repeat (bool): If not set or False, exit the 
+          input prompt and clean up. If returning anything 
+          True, stay in the prompt, which means this callback
+          will be called again with the next user input.
+    """
+    caller.msg("Asked '%s', you answered '%s'." % (prompt, user_input)
+
+get_input(caller, "Write something! ", callback)
+```
+
+Normally, the `get_input` function quits after any input, but as seen in the example docs, you could return True from the callback to repeat the prompt until you pass whatever check you want. 
+
+### Yes/No prompt
+
+Below is an example of a Yes/No prompt using the `get_input` function:
+
+```python
+def yesno(caller, prompt, result): 
+    if result.lower() in ("y", "yes", "n", "no"):
+        # do stuff to handle the yes/no answer
+        # ...
+        # if we return None/False the prompt state
+        # will quit after this         
+    else:
+        # the answer is not on the right yes/no form
+        caller.msg("Please answer Yes or No. \n%s" % prompt)
+        # returning True will make sure the prompt state is not exited
+        return True
+
+# ask the question
+get_input(caller, "Is Evennia great (Yes/No)?", yesno)
+```

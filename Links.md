@@ -9,10 +9,11 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia development blog](http://evennia.blogspot.se/) - Musings from the lead developer.
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) - Read and download offline in html, PDF or epub formats.
 
-### Evennia projects
+### Evennia game projects
 
 *Let us know if you don't find your project here!*
 
+- [mu2chan](http://mu2ch.epac.to:8000/webclient/) ([repo](https://github.com/op-hui/mu2ch)) - Russian-only community built around the "mythology" of Russian message boards, using Evennia.
 - [Project Redshift](http://optionalrealities.com/forums/index.php?board=1.0) - Sci-fi RPI-mud under development, using Evennia.
 - [Eidy](http://www.eidy.org/) - Educational game project aiming to use Evennia in combination with a minecraft-like client. 
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
@@ -27,9 +28,12 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 ### Third-party Evennia utilities and resources
 
-- [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror. Announcement [here]
-(https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
+*Let us know if you don't find your project here!*
+
+- [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
 - [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only).
+- [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror of a slightly older Evennia version. Announcement [here]
+(https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
 - [vim-evennia](https://github.com/amfl/vim-evennia) - A mode for editing batch-build files (`.ev`) files in the [vim](http://www.vim.org/) text editor (Emacs users can use [evennia-mode.el](https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el)). 
 - [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
 - [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)

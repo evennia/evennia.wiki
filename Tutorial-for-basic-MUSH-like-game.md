@@ -28,6 +28,8 @@ First thing is to choose how our Character class works. We don't need to define 
 Make your changes in the `mygame/typeclasses/characters.py` file:
 
 ```python
+# mygame/typeclasses/characters.py
+
 from evennia import DefaultCharacter
 
 class Character(DefaultCharacter):
@@ -44,7 +46,7 @@ We defined two new [Attributes](Attributes) `power` and `combat_score` and set t
 
      @typeclass/force self
 
-This resets your own typeclass (the /force` switch is a safety measure to not do this accidentally), this means that `at_object_creation` is re-run. 
+This resets your own typeclass (the `/force` switch is a safety measure to not do this accidentally), this means that `at_object_creation` is re-run. 
 
      examine self
 
@@ -58,7 +60,12 @@ Note that this again is made so as to be easy to expand to a full-fledged game. 
 
 What we need are the following:
 
-- One character generation [Command](Commands) to set the "Power" on the Character.  - A chargen [CmdSet](Command Sets) to hold this command. Lets call it ChargenCmdset.  - A custom ChargenRoom type that makes this set of commands available to players in such rooms.  - One such room to test things in.  ### The +setpower command
+- One character generation [Command](Commands) to set the "Power" on the `Character`.  
+- A chargen [CmdSet](Command Sets) to hold this command. Lets call it `ChargenCmdset`.  
+- A custom `ChargenRoom` type that makes this set of commands available to players in such rooms.  
+- One such room to test things in.  
+
+### The +setpower command
 
 For this tutorial we will add all our new commands to `mygame/commands/command.py` but you could split your commands into multiple module if you prefered.
 
@@ -238,7 +245,7 @@ Players should be able to view all current combat scores in the room.  We could 
     Tom (combat score: 3)
     This is a great warrior.
 
-We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `evennia/commands/default/general/` (or browse it online [here](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L43)).  You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns.  So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
+We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `evennia/commands/default/general.py` (or browse it online [here](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L43)).  You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns.  So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
 Go back to your custom Character typeclass in `mygame/typeclasses/characters.py`. The default implementation of `return appearance` is found in  `evennia.DefaultCharacter` (or online [here](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)).  If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
 
@@ -318,7 +325,7 @@ class CmdCreateNPC(Command):
             caller.msg("You must have a location to create an npc.")
             return
         # make name always start with capital letter
-        name = self.args.capitalize()
+        name = self.args.strip().capitalize()
         # create npc in caller's location
         npc = create_object("characters.Character", 
                       key=name, 

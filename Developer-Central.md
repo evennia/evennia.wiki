@@ -1,6 +1,6 @@
 [](Main hub for all technical developer and coding information.)
 
-This page serves as a central nexus for useful information regarding coding using the Evennia codebase or developing the codebase itself.  Everyone is welcome to [help out](Contributing)! If you have any questions, please feel free to ask them in the [Forum/Discussion Group][group]. If you want more docs on a particular issue, consider filling out our [online form][online-form] and tell us! Bugs should be reported to the [Issue tracker][issues]. You can find more links to Evennia resources from the [Links](Links) page.
+This page serves as a central nexus for information on using Evennia as well as developing the library itself.
 
 ### General Evennia development information
 
@@ -64,12 +64,13 @@ This page serves as a central nexus for useful information regarding coding usin
 - [Help System](Help System)
 - [Web](Web features)
 - [Utils](Coding Utils)
+  - [Utils in evennia.utils.utils](evennia.utils.utils)
   - [Game time](Coding-Utils#game-time)
   - [Game Menus](EvMenu) (EvMenu)
   - [Text paging/scrolling](EvMore) (EvMore)
   - [Text Line Editor](EvEditor) (EvEditor)
   - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
-  - [Text Form generation](EvForm) (EvForm)
+  - [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
   - [Spawner](Spawner)
   - [Inlinefuncs](TextTags#inline-functions)
   - [Asynchronous execution](Async Process)

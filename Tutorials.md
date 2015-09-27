@@ -35,6 +35,8 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Rooms with Weather](Weather Tutorial)
 - [Tutorial: Aggressive NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs)
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
+- [Tutorial: Making an NPC shop](NPC shop Tutorial) (also advanced [EvMenu](EvMenu) usage)
+- [Tutorial: Building a Giant Mech](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) (published in Imaginary Realities, note that this tutorial doesn't work directly with the latest Evennia, but the principles are the same)
 
 ### Game mechanics tutorials
 
@@ -50,9 +52,10 @@ _Design various game systems and achieve particular effects._
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
+- [Hints: Asking the user a question and deal with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command Duration)
+- [Hints: Adding cooldowns to commands](Command Cooldown)
 - [Hints: Show a different message when trying a non-existent exit](Default Exit Errors)
-- [Hints: Implementing command cooldowns](Command Cooldown)
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 
 ### Web tutorials

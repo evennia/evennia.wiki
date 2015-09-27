@@ -8,6 +8,8 @@ When storing a CmdSet on an object, will you make the commands in that command s
 
 An example is the default command set stored on new Characters. This command set contains all the useful commands, from `look` and `inventory` to `@dig` and `@reload` ([permissions](Locks#Permissions) then limit which players may use them, but that's a separate topic). 
 
+> Important: Commands are identified uniquely by key *or* alias (see [Commands](Commands)). If any overlap exists, two commands are considered identical. Adding a Command to a command set that already has an identical command will *overload* the previous command. This is very important in order to easily overload default Evennia commands with your own, but you need be aware of this or you may accidentally "hide" your own command in your command set because you add a new one that happen to have a matching alias. 
+
 Another example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on.
 
 CmdSets can be stored either on game [Sessions](Sessions), [Objects](Objects) or on [Players](Players). There is also a special (Session-) command set used when Players are not yet logged into the game. 
