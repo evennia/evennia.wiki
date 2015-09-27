@@ -40,10 +40,10 @@
 -------------------
 
 ## AttributeAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L51)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L60)]
 
 
- > Defines how to display the attributes
+ > Defines how to display the attributes.
 
 
 #### AttributeAdmin.declared_fieldsets
@@ -64,7 +64,7 @@
 
 
 ### AttributeAdmin.get_readonly_fields
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L62)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L72)]
 
 ```python
 get_readonly_fields(self, request, obj=None)
@@ -78,10 +78,10 @@ get_readonly_fields(self, request, obj=None)
 -------------------
 
 ## AttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L18)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L26)]
 
 
- > Inline creation of player attributes
+ > Inline creation of player attributes.j
 
 
 #### AttributeInline.declared_fieldsets
@@ -98,7 +98,7 @@ get_readonly_fields(self, request, obj=None)
 
 
 ### AttributeInline.key
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L39)]
 
 ```python
 key(self, instance)
@@ -108,7 +108,7 @@ key(self, instance)
 
 
 ### AttributeInline.strvalue
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L54)]
 
 ```python
 strvalue(self, instance)
@@ -118,7 +118,7 @@ strvalue(self, instance)
 
 
 ### AttributeInline.value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L40)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L49)]
 
 ```python
 value(self, instance)
@@ -135,7 +135,7 @@ value(self, instance)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L7)]
 
 
-
+ > A django Admin wrapper for Tags.
 
 
 #### TagAdmin.declared_fieldsets
@@ -160,10 +160,10 @@ value(self, instance)
 -------------------
 
 ## TagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L11)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/admin.py#L15)]
 
 
-
+ > A handler for inline Tags.
 
 
 #### TagInline.declared_fieldsets

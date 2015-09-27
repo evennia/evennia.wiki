@@ -59,6 +59,8 @@ command line. The processing of a command works as follows:
 
 - UserDict
   - WeakValueDictionary
+- dict (_builtin_)
+  - defaultdict
 - Exception
   - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
   - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
@@ -144,7 +146,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ErrorReported
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L130)]
 
 
  > Re-raised when a subsructure already reported the error
@@ -160,7 +162,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ExecSystemCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L123)]
 
 
  > Run a system command
@@ -168,7 +170,7 @@ over same-named and same-prio commands on Player and Session).
 
 
 ### ExecSystemCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L117)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L125)]
 
 ```python
 __init__(self, syscmd, sysarg)
@@ -186,7 +188,7 @@ __init__(self, syscmd, sysarg)
 -------------------
 
 ## NoCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L110)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L119)]
 
 
  > No cmdsets found. Critical error.

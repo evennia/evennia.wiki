@@ -314,7 +314,7 @@ __init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="")
 
 
 ### EvEditor.display_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L705)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L719)]
 
 ```python
 display_buffer(self, buf=None, offset=0, linenums=True, raw=False)
@@ -323,11 +323,17 @@ display_buffer(self, buf=None, offset=0, linenums=True, raw=False)
 
  > This displays the line editor buffer, or selected parts of it.
 
- > If `buf` is set and is not the full buffer, `offset` should define
- > the starting line number, to get the linenum display right.
+#### Args:
+ - **buf** (str, optional):  The buffer or part of buffer to display.
+ - **offset** (int, optional):  If `buf` is set and is not the full buffer,
+  `offset` should define the actual starting line number, to
+  get the linenum display right.
+ - **linenums** (bool, optional):  Show line numbers in buffer.
+ - **raw** (bool, optional):  Tell protocol to not parse
+  formatting information.
 
 ### EvEditor.display_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L733)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L754)]
 
 ```python
 display_help(self)
@@ -344,7 +350,8 @@ get_buffer(self)
 ```
 
 
- > Return the current buffer
+ > Return:
+ - **buffer** (str):  The current buffer.
 
 ### EvEditor.load_buffer
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L623)]
@@ -357,7 +364,7 @@ load_buffer(self)
  > Load the buffer using the load function hook.
 
 ### EvEditor.quit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L651)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L657)]
 
 ```python
 quit(self)
@@ -367,7 +374,7 @@ quit(self)
  > Cleanly exit the editor.
 
 ### EvEditor.save_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L662)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L669)]
 
 ```python
 save_buffer(self)
@@ -378,7 +385,7 @@ save_buffer(self)
  > indicating whether or not the editor intends to exit after saving.
 
 ### EvEditor.update_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L638)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L640)]
 
 ```python
 update_buffer(self, buf)
@@ -388,8 +395,11 @@ update_buffer(self, buf)
  > This should be called when the buffer has been changed
  > somehow.  It will handle unsaved flag and undo updating.
 
+#### Args:
+ - **buf** (str):  The text to update the buffer with.
+
 ### EvEditor.update_undo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L679)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L687)]
 
 ```python
 update_undo(self, step=None)
@@ -397,6 +407,12 @@ update_undo(self, step=None)
 
 
  > This updates the undo position.
+
+#### Args:
+ - **step** (int, optional):  The amount of steps
+  to progress the undo position to. This
+  may be a negative value for undo and
+  a positive value for redo.
 
 
 

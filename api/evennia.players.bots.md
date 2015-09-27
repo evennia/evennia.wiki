@@ -69,6 +69,11 @@ Player that are  controlled by the server.
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
+#### Bot.connection_time
+ 
+ > Returns the maximum connection time of all connected sessions
+ > in seconds. Returns nothing if there are no sessions.
+
 #### Bot.date_created
  
  > A wrapper for getting database field `db_date_created`.
@@ -93,6 +98,11 @@ Player that are  controlled by the server.
 #### Bot.dbref
  
  > Returns the object's dbref on the form #NN.
+
+#### Bot.idle_time
+ 
+ > Returns the idle time of the least idle session in seconds. If
+ > no sessions are connected it returns nothing.
 
 #### Bot.is_bot
  
@@ -555,6 +565,11 @@ func(self)
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
+#### IMC2Bot.connection_time
+ 
+ > Returns the maximum connection time of all connected sessions
+ > in seconds. Returns nothing if there are no sessions.
+
 #### IMC2Bot.date_created
  
  > A wrapper for getting database field `db_date_created`.
@@ -579,6 +594,11 @@ func(self)
 #### IMC2Bot.dbref
  
  > Returns the object's dbref on the form #NN.
+
+#### IMC2Bot.idle_time
+ 
+ > Returns the idle time of the least idle session in seconds. If
+ > no sessions are connected it returns nothing.
 
 #### IMC2Bot.is_bot
  
@@ -780,6 +800,11 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
+#### IRCBot.connection_time
+ 
+ > Returns the maximum connection time of all connected sessions
+ > in seconds. Returns nothing if there are no sessions.
+
 #### IRCBot.date_created
  
  > A wrapper for getting database field `db_date_created`.
@@ -804,6 +829,11 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
 #### IRCBot.dbref
  
  > Returns the object's dbref on the form #NN.
+
+#### IRCBot.idle_time
+ 
+ > Returns the idle time of the least idle session in seconds. If
+ > no sessions are connected it returns nothing.
 
 #### IRCBot.is_bot
  
@@ -1004,6 +1034,11 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
 
+#### RSSBot.connection_time
+ 
+ > Returns the maximum connection time of all connected sessions
+ > in seconds. Returns nothing if there are no sessions.
+
 #### RSSBot.date_created
  
  > A wrapper for getting database field `db_date_created`.
@@ -1028,6 +1063,11 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 #### RSSBot.dbref
  
  > Returns the object's dbref on the form #NN.
+
+#### RSSBot.idle_time
+ 
+ > Returns the idle time of the least idle session in seconds. If
+ > no sessions are connected it returns nothing.
 
 #### RSSBot.is_bot
  

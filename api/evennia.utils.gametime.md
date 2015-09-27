@@ -44,7 +44,7 @@ total runtime of the server and the current uptime.
 -------------------
 
 ### gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L81)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L102)]
 
 ```python
 gametime(format=False)
@@ -53,9 +53,16 @@ gametime(format=False)
 
  > Get the total gametime of the server since first start (minus downtimes)
 
+#### Args:
+ - **format** (bool, optional):  Format into time representation.
+
+#### Returns:
+ - **time** (float or tuple):  The gametime or the same time split up
+  into time units.
+
 
 ### gametime_to_realtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L120)]
 
 ```python
 gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
@@ -68,13 +75,21 @@ gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
  > in-game, you will be able to find the number of real-world seconds this
  > corresponds to (hint: Interval events deal with real life seconds).
 
+#### Kwargs:
+ - **times** (int):  The various components of the time.
+ - **format** (bool):  Formatting the output.
+
+#### Returns:
+ - **time** (float or tuple):  The realtime difference or the same
+  time split up into time units.
+
 #### Example:
-gametime_to_realtime(days=2) -> number of seconds in real life from
+  gametime_to_realtime(days=2) -> number of seconds in real life from
   now after which 2 in-game days will have passed.
 
 
 ### realtime_to_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L148)]
 
 ```python
 realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
@@ -83,11 +98,19 @@ realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
 
 
  > This method calculates how much in-game time a real-world time
- > interval would correspond to. This is usually a lot less interesting
- > than the other way around.
+ > interval would correspond to. This is usually a lot less
+ > interesting than the other way around.
+
+#### Kwargs:
+ - **times** (int):  The various components of the time.
+ - **format** (bool):  Formatting the output.
+
+#### Returns:
+ - **time** (float or tuple):  The gametime difference or the same
+  time split up into time units.
 
 #### Example:
-   realtime_to_gametime(days=2) -> number of game-world seconds
+realtime_to_gametime(days=2) -> number of game-world seconds
    corresponding to 2 real days.
 
 
@@ -99,11 +122,19 @@ runtime(format=False)
 ```
 
 
- > Get the total runtime of the server since first start (minus downtimes)
+ > Get the total runtime of the server since first start (minus
+ > downtimes)
+
+#### Args:
+ - **format** (bool, optional):  Format into a time representation.
+
+#### Returns:
+ - **time** (float or tuple):  The runtime or the same time split up
+  into time units.
 
 
 ### uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L74)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L85)]
 
 ```python
 uptime(format=False)
@@ -111,6 +142,13 @@ uptime(format=False)
 
 
  > Get the current uptime of the server since last reload
+
+#### Args:
+ - **format** (bool, optional):  Format into time representation.
+
+#### Returns:
+ - **time** (float or tuple):  The uptime or the same time split up
+  into time units.
 
 
 

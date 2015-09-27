@@ -131,7 +131,7 @@ announce_all(self, message)
  - **message** (str):  Message to send.
 
 ### ServerSessionHandler.data_in
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L589)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/sessionhandler.py#L592)]
 
 ```python
 data_in(self, sessid, text="", **kwargs)

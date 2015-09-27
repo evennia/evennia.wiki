@@ -266,7 +266,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L466)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L472)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -279,26 +279,35 @@ access(self, accessing_obj, access_type="read", default=False, \
 #### Args:
  - **accessing_obj** (str):  Object trying to access this one.
  - **access_type** (str, optional):  Type of access sought.
- - **default** (bool, optional):  What to return if no lock of access_type was found
- - **no_superuser_bypass** (bool, optional):  Turn off the superuser lock bypass (be careful with this one).
+ - **default** (bool, optional):  What to return if no lock of
+  access_type was found
+ - **no_superuser_bypass** (bool, optional):  Turn off the
+  superuser lock bypass (be careful with this one).
 
 #### Kwargs:
- - **kwargs** (any):  Ignored, but is there to make the api consistent with the
-  object-typeclass method access, which use it to feed to its hook methods.
+ - **kwargs** (any):  Ignored, but is there to make the api
+  consistent with the object-typeclass method access, which
+  use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L484)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L493)]
 
 ```python
 check_permstring(self, permstring)
 ```
 
 
- > This explicitly checks if we hold particular permission without
- > involving any locks.
+ > This explicitly checks if we hold particular permission
+ > without involving any locks.
+
+#### Args:
+ - **permstring** (str):  The permission string to check against.
+
+#### Returns:
+ - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L518)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L536)]
 
 ```python
 delete(self)
@@ -308,7 +317,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L613)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L634)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -318,37 +327,44 @@ get_display_name(self, looker, **kwargs)
  > Displays the name of the object in a viewer-aware manner.
 
 #### Args:
- - **looker** (TypedObject):  The object or player that is looking at/getting inforamtion for this object.
+ - **looker** (TypedObject):  The object or player that is looking
+  at/getting inforamtion for this object.
 
 #### Returns:
-A string containing the name of the object, including the DBREF if this user is privileged to control
-said object.
+ - **name** (str):  A string containing the name of the object,
+  including the DBREF if this user is privileged to control
+  said object.
 
 #### Notes:
 This function could be extended to change how object names
-appear to users in character, but be wary. This function does not change an object's keys or
-aliases when searching, and is expected to produce something useful for builders.
+appear to users in character, but be wary. This function
+does not change an object's keys or aliases when
+searching, and is expected to produce something useful for
+builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L634)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L659)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
 ```
 
 
- > Used when an object is in a list of ambiguous objects as an additional
- > information tag.
+ > Used when an object is in a list of ambiguous objects as an
+ > additional information tag.
 
- > For instance, if you had potions which could have varying levels of liquid
- > left in them, you might want to display how many drinks are left in each when
- > selecting which to drop, but not in your normal inventory listing.
+ > For instance, if you had potions which could have varying
+ > levels of liquid left in them, you might want to display how
+ > many drinks are left in each when selecting which to drop, but
+ > not in your normal inventory listing.
 
 #### Args:
- - **looker** (TypedObject):  The object or player that is looking at/getting information for this object.
+ - **looker** (TypedObject):  The object or player that is looking
+  at/getting information for this object.
 
 #### Returns:
-A string with disambiguating information, conventionally with a leading space.
+ - **info** (str):  A string with disambiguating information,
+  conventionally with a leading space.
 
 ### TypedObject.is_typeclass
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L365)]
@@ -365,13 +381,18 @@ is_typeclass(self, typeclass, exact=True)
  > loaded) typeclass - can be a class object or the python path
  > to such an object to match against.
 
- > typeclass - a class or the full python path to the class
- > exact - returns true only
-  if the object's type is exactly this typeclass, ignoring
-  parents.
+#### Args:
+ - **typeclass** (str or class):  A class or the full python path
+  to the class to check.
+ - **exact** (bool, optional):  Returns true only if the object's
+  type is exactly this typeclass, ignoring parents.
+
+#### Returns:
+ - **is_typeclass** (bool):  If this typeclass matches the given
+  typeclass.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L392)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L398)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
@@ -392,24 +413,24 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
  > to create a new object and just swap the player over to
  > that one instead.
 
- > Arguments:
- > new_typeclass (path/classobj) - type to switch to
- > clean_attributes (bool/list) - will delete all attributes
-  stored on this object (but not any
-  of the database fields such as name or
-  location). You can't get attributes back,
-  but this is often the safest bet to make
-  sure nothing in the new typeclass clashes
-  with the old one. If you supply a list,
-  only those named attributes will be cleared.
- > run_start_hooks - trigger the start hooks of the object, as if
-  it was created for the first time.
- > no_default - if this is active, the swapper will not allow for
-  swapping to a default typeclass in case the given
-  one fails for some reason. Instead the old one
-  will be preserved.
+#### Args:
+ - **new_typeclass** (str or classobj):  Type to switch to.
+ - **clean_attributes** (bool or list, optional):  Will delete all
+  attributes stored on this object (but not any of the
+  database fields such as name or location). You can't get
+  attributes back, but this is often the safest bet to make
+  sure nothing in the new typeclass clashes with the old
+  one. If you supply a list, only those named attributes
+  will be cleared.
+ - **run_start_hooks** (bool, optional):  Trigger the start hooks
+  of the object, as if it was created for the first time.
+ - **no_default** (bool, optiona):  If set, the swapper will not
+  allow for swapping to a default typeclass in case the
+  given one fails for some reason. Instead the old one will
+  be preserved.
 #### Returns:
-  boolean True/False depending on if the swap worked or not.
+ - **result** (bool):  True/False depending on if the swap worked
+  or not.
 
 
 

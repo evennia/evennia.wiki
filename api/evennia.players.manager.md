@@ -75,7 +75,7 @@ The managers for the custom Player object and permissions.
 
 
 ### PlayerDBManager.get_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_connected_players(self, *args, **kwargs)
@@ -89,7 +89,7 @@ get_connected_players(self, *args, **kwargs)
   connected sessions.
 
 ### PlayerDBManager.get_player_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_player_from_email(self, *args, **kwargs)
@@ -106,7 +106,7 @@ get_player_from_email(self, *args, **kwargs)
  - **player** (Player):  A found player, if found.
 
 ### PlayerDBManager.get_player_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_player_from_name(self, *args, **kwargs)
@@ -122,7 +122,7 @@ get_player_from_name(self, *args, **kwargs)
  - **player** (Player):  The found player.
 
 ### PlayerDBManager.get_player_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_player_from_uid(self, *args, **kwargs)
@@ -138,7 +138,7 @@ get_player_from_uid(self, *args, **kwargs)
  - **player** (Player):  The result.
 
 ### PlayerDBManager.get_recently_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_recently_connected_players(self, *args, **kwargs)
@@ -155,7 +155,7 @@ get_recently_connected_players(self, *args, **kwargs)
   last `days` interval.
 
 ### PlayerDBManager.get_recently_created_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_recently_created_players(self, *args, **kwargs)
@@ -184,7 +184,7 @@ num_total_players(self)
  - **count** (int):  The total number of registered players.
 
 ### PlayerDBManager.player_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 player_search(self, *args, **kwargs)
@@ -222,7 +222,7 @@ player_search(self, *args, **kwargs)
 
 
 ### PlayerManager.get_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_connected_players(self, *args, **kwargs)
@@ -236,7 +236,7 @@ get_connected_players(self, *args, **kwargs)
   connected sessions.
 
 ### PlayerManager.get_player_from_email
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_player_from_email(self, *args, **kwargs)
@@ -253,7 +253,7 @@ get_player_from_email(self, *args, **kwargs)
  - **player** (Player):  A found player, if found.
 
 ### PlayerManager.get_player_from_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_player_from_name(self, *args, **kwargs)
@@ -269,7 +269,7 @@ get_player_from_name(self, *args, **kwargs)
  - **player** (Player):  The found player.
 
 ### PlayerManager.get_player_from_uid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_player_from_uid(self, *args, **kwargs)
@@ -285,7 +285,7 @@ get_player_from_uid(self, *args, **kwargs)
  - **player** (Player):  The result.
 
 ### PlayerManager.get_recently_connected_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_recently_connected_players(self, *args, **kwargs)
@@ -302,7 +302,7 @@ get_recently_connected_players(self, *args, **kwargs)
   last `days` interval.
 
 ### PlayerManager.get_recently_created_players
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_recently_created_players(self, *args, **kwargs)
@@ -331,7 +331,7 @@ num_total_players(self)
  - **count** (int):  The total number of registered players.
 
 ### PlayerManager.player_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 player_search(self, *args, **kwargs)

@@ -20,6 +20,7 @@ menu. Run the script with the -h flag to see usage information.
 - **CMDLINE_HELP**
 - **ERROR_NOTWISTED**
 - **CREATED_NEW_GAMEDIR**
+- **NOTE_KEYBOARDINTERRUPT**
 - **ERROR_INPUT**
 - **ERROR_DJANGO_MIN**
 - **EVENNIA_PROFILING**
@@ -110,7 +111,7 @@ menu. Run the script with the -h flag to see usage information.
 -------------------
 
 ### check_database
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L493)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L510)]
 
 ```python
 check_database()
@@ -124,7 +125,7 @@ check_database()
 
 
 ### check_main_evennia_dependencies
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L364)]
 
 ```python
 check_main_evennia_dependencies()
@@ -139,7 +140,7 @@ check_main_evennia_dependencies()
 
 
 ### create_game_directory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L463)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L478)]
 
 ```python
 create_game_directory(dirname)
@@ -155,7 +156,7 @@ create_game_directory(dirname)
 
 
 ### create_secret_key
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L427)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L441)]
 
 ```python
 create_secret_key()
@@ -166,7 +167,7 @@ create_secret_key()
 
 
 ### create_settings_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L441)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L455)]
 
 ```python
 create_settings_file()
@@ -178,7 +179,7 @@ create_settings_file()
 
 
 ### create_superuser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L484)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L499)]
 
 ```python
 create_superuser()
@@ -189,7 +190,7 @@ create_superuser()
 
 
 ### del_pid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L584)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L601)]
 
 ```python
 del_pid(pidfile)
@@ -205,7 +206,7 @@ del_pid(pidfile)
 
 
 ### error_check_python_modules
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L659)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L679)]
 
 ```python
 error_check_python_modules()
@@ -224,7 +225,7 @@ error_check_python_modules()
 
 
 ### evennia_version
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L334)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L341)]
 
 ```python
 evennia_version()
@@ -235,7 +236,7 @@ evennia_version()
 
 
 ### get_pid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L566)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L583)]
 
 ```python
 get_pid(pidfile)
@@ -252,7 +253,7 @@ get_pid(pidfile)
 
 
 ### getenv
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L552)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L569)]
 
 ```python
 getenv()
@@ -266,7 +267,7 @@ getenv()
 
 
 ### init_game_directory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L730)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L758)]
 
 ```python
 init_game_directory(path, check_db=True)
@@ -283,7 +284,7 @@ init_game_directory(path, check_db=True)
 
 
 ### kill
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L598)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L615)]
 
 ```python
 kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, \
@@ -305,7 +306,7 @@ kill(pidfile, signal=2, succmsg="", errmsg="", restart_file=None, \
 
 
 ### list_settings
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L864)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L895)]
 
 ```python
 list_settings(keys)
@@ -320,7 +321,7 @@ list_settings(keys)
 
 
 ### main
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1034)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L1099)]
 
 ```python
 main()
@@ -331,7 +332,7 @@ main()
 
 
 ### run_dummyrunner
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L841)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L871)]
 
 ```python
 run_dummyrunner(number_of_dummies)
@@ -350,7 +351,7 @@ directory.
 
 
 ### run_menu
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L894)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L926)]
 
 ```python
 run_menu()
@@ -361,10 +362,10 @@ run_menu()
 
 
 ### server_operation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L958)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L990)]
 
 ```python
-server_operation(mode, service, interactive, profiler)
+server_operation(mode, service, interactive, profiler, logserver=False)
 ```
 
 
@@ -375,10 +376,12 @@ server_operation(mode, service, interactive, profiler)
  - **service** (str):  "server", "portal" or "all".
 interactive (bool). Use interactive mode or daemon.
  - **profiler** (bool):  Run the service under the profiler.
+ - **logserver** (bool, optional):  Log Server data to logfile
+  specified by settings.SERVER_LOG_FILE.
 
 
 ### set_gamedir
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L415)]
 
 ```python
 set_gamedir(path)
@@ -390,7 +393,7 @@ set_gamedir(path)
 
 
 ### show_version_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L637)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/evennia_launcher.py#L656)]
 
 ```python
 show_version_info(about=False)

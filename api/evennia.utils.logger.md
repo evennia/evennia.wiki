@@ -46,29 +46,35 @@ log_typemsg(). This is for historical, back-compatible reasons.
 -------------------
 
 ### log_dep
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L95)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L103)]
 
 ```python
 log_dep(depmsg)
 ```
 
 
- > Prints a deprecation message
+ > Prints a deprecation message.
+
+#### Args:
+ - **depmsg** (str):  The deprecation message to log.
 
 
 ### log_dep
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L95)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L103)]
 
 ```python
 log_dep(depmsg)
 ```
 
 
- > Prints a deprecation message
+ > Prints a deprecation message.
+
+#### Args:
+ - **depmsg** (str):  The deprecation message to log.
 
 
 ### log_err
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L52)]
 
 ```python
 log_err(errmsg)
@@ -77,11 +83,12 @@ log_err(errmsg)
 
  > Prints/logs an error message to the server log.
 
- > errormsg: (string) The message to be logged.
+#### Args:
+ - **errormsg** (str):  The message to be logged.
 
 
 ### log_err
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L52)]
 
 ```python
 log_err(errmsg)
@@ -90,24 +97,28 @@ log_err(errmsg)
 
  > Prints/logs an error message to the server log.
 
- > errormsg: (string) The message to be logged.
+#### Args:
+ - **errormsg** (str):  The message to be logged.
 
 
 ### log_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L123)]
 
 ```python
 log_file(msg, filename="game.log")
 ```
 
 
- > Arbitrary file logger using threads.  Filename defaults to
- > 'game.log'. All logs will appear in the logs directory and log
- > entries will start on new lines following datetime info.
+ > Arbitrary file logger using threads.
+
+#### Args:
+ - **filename** (str, optional):  Defaults to 'game.log'. All logs
+  will appear in the logs directory and log entries will start
+  on new lines following datetime info.
 
 
 ### log_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L80)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L88)]
 
 ```python
 log_info(infomsg)
@@ -120,7 +131,7 @@ log_info(infomsg)
 
 
 ### log_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L80)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L88)]
 
 ```python
 log_info(infomsg)
@@ -140,9 +151,12 @@ log_trace(errmsg=None)
 ```
 
 
- > Log a traceback to the log. This should be called
- > from within an exception. errmsg is optional and
- > adds an extra line with added info.
+ > Log a traceback to the log. This should be called from within an
+ > exception.
+
+#### Args:
+ - **errmsg** (str, optional):  Adds an extra line with added info
+  at the end of the traceback in the log.
 
 
 ### log_trace
@@ -153,13 +167,16 @@ log_trace(errmsg=None)
 ```
 
 
- > Log a traceback to the log. This should be called
- > from within an exception. errmsg is optional and
- > adds an extra line with added info.
+ > Log a traceback to the log. This should be called from within an
+ > exception.
+
+#### Args:
+ - **errmsg** (str, optional):  Adds an extra line with added info
+  at the end of the traceback in the log.
 
 
 ### log_warn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L64)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L70)]
 
 ```python
 log_warn(warnmsg)
@@ -168,11 +185,12 @@ log_warn(warnmsg)
 
  > Prints/logs any warnings that aren't critical but should be noted.
 
- > warnmsg: (string) The message to be logged.
+#### Args:
+ - **warnmsg** (str):  The message to be logged.
 
 
 ### log_warn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L64)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/logger.py#L70)]
 
 ```python
 log_warn(warnmsg)
@@ -181,7 +199,8 @@ log_warn(warnmsg)
 
  > Prints/logs any warnings that aren't critical but should be noted.
 
- > warnmsg: (string) The message to be logged.
+#### Args:
+ - **warnmsg** (str):  The message to be logged.
 
 
 

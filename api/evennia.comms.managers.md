@@ -127,7 +127,7 @@ to_object(inp, objtype="player")
 
 
 ### ChannelDBManager.channel_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 channel_search(self, *args, **kwargs)
@@ -142,7 +142,7 @@ channel_search(self, *args, **kwargs)
   case sensitive) match.
 
 ### ChannelDBManager.get_all_channels
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_all_channels(self, *args, **kwargs)
@@ -155,7 +155,7 @@ get_all_channels(self, *args, **kwargs)
  - **channels** (list):  All channels in game.
 
 ### ChannelDBManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_channel(self, *args, **kwargs)
@@ -172,7 +172,7 @@ get_channel(self, *args, **kwargs)
  - **channel** (Channel or None):  A channel match.
 
 ### ChannelDBManager.get_subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_subscriptions(self, *args, **kwargs)
@@ -208,7 +208,7 @@ get_subscriptions(self, *args, **kwargs)
 
 
 ### ChannelManager.channel_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 channel_search(self, *args, **kwargs)
@@ -223,7 +223,7 @@ channel_search(self, *args, **kwargs)
   case sensitive) match.
 
 ### ChannelManager.get_all_channels
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_all_channels(self, *args, **kwargs)
@@ -236,7 +236,7 @@ get_all_channels(self, *args, **kwargs)
  - **channels** (list):  All channels in game.
 
 ### ChannelManager.get_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L41)]
 
 ```python
 get_channel(self, *args, **kwargs)
@@ -253,7 +253,7 @@ get_channel(self, *args, **kwargs)
  - **channel** (Channel or None):  A channel match.
 
 ### ChannelManager.get_subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_subscriptions(self, *args, **kwargs)

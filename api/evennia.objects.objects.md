@@ -944,7 +944,7 @@ return_appearance(self, looker)
  - **looker** (Object):  Object doing the looking.
 
 ### DefaultCharacter.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L219)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -1955,7 +1955,7 @@ return_appearance(self, looker)
  - **looker** (Object):  Object doing the looking.
 
 ### DefaultExit.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L219)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -2960,7 +2960,7 @@ return_appearance(self, looker)
  - **looker** (Object):  Object doing the looking.
 
 ### DefaultObject.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L219)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \
@@ -3955,7 +3955,7 @@ return_appearance(self, looker)
  - **looker** (Object):  Object doing the looking.
 
 ### DefaultRoom.search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L219)]
 
 ```python
 search(self, searchdata, global_search=False, use_nicks=True, \

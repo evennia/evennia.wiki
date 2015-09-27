@@ -111,7 +111,7 @@ This might be needed for global scripts not tied to a
 specific game object
 
 ### ScriptDBManager.get_all_scripts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_all_scripts(self, *args, **kwargs)
@@ -128,7 +128,7 @@ get_all_scripts(self, *args, **kwargs)
  - **scripts** (list):  All scripts found, or those matching `key`.
 
 ### ScriptDBManager.get_all_scripts_on_obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_all_scripts_on_obj(self, *args, **kwargs)
@@ -161,7 +161,7 @@ remove_non_persistent(self, obj=None)
   assigned to this object.
 
 ### ScriptDBManager.script_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 script_search(self, *args, **kwargs)
@@ -277,7 +277,7 @@ This might be needed for global scripts not tied to a
 specific game object
 
 ### ScriptManager.get_all_scripts
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_all_scripts(self, *args, **kwargs)
@@ -294,7 +294,7 @@ get_all_scripts(self, *args, **kwargs)
  - **scripts** (list):  All scripts found, or those matching `key`.
 
 ### ScriptManager.get_all_scripts_on_obj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 get_all_scripts_on_obj(self, *args, **kwargs)
@@ -327,7 +327,7 @@ remove_non_persistent(self, obj=None)
   assigned to this object.
 
 ### ScriptManager.script_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
 script_search(self, *args, **kwargs)

@@ -70,7 +70,7 @@ be out of sync with the database.
 -------------------
 
 ### dbserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L380)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L411)]
 
 ```python
 dbserialize(data)
@@ -81,7 +81,7 @@ dbserialize(data)
 
 
 ### dbunserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L385)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L416)]
 
 ```python
 dbunserialize(data, db_obj=None)
@@ -92,7 +92,7 @@ dbunserialize(data, db_obj=None)
 
 
 ### do_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L401)]
 
 ```python
 do_pickle(data)
@@ -103,7 +103,7 @@ do_pickle(data)
 
 
 ### do_unpickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L375)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L406)]
 
 ```python
 do_unpickle(data)
@@ -114,7 +114,7 @@ do_unpickle(data)
 
 
 ### from_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L277)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L303)]
 
 ```python
 from_pickle(data, db_obj=None)
@@ -126,17 +126,22 @@ from_pickle(data, db_obj=None)
  > object was removed (or changed in-place) in the database, None will be
  > returned.
 
- > db_obj - this is the model instance (normally an Attribute) that
-  _Saver*-type iterables (_SaverList etc) will save to when they
-  update. It must have a 'value' property that saves assigned data
-  to the database. Skip if not serializing onto a given object.
+ > Args_
+ - **data** (any):  Pickled data to unpickle.
+ - **db_obj** (Atribute, any):  This is the model instance (normally
+  an Attribute) that _Saver*-type iterables (_SaverList etc)
+  will save to when they update. It must have a 'value' property
+  that saves assigned data to the database. Skip if not
+  serializing onto a given object.  If db_obj is given, this
+  function will convert lists, dicts and sets to their
+  _SaverList, _SaverDict and _SaverSet counterparts.
 
- > If db_obj is given, this function will convert lists, dicts and sets
- > to their _SaverList, _SaverDict and _SaverSet counterparts.
+#### Returns:
+ - **data** (any):  Unpickled data.
 
 
 ### pack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L209)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L214)]
 
 ```python
 pack_dbobj(item)
@@ -144,37 +149,55 @@ pack_dbobj(item)
 
 
  > Check and convert django database objects to an internal representation.
- > This either returns the original input item or a tuple
-  ("__packed_dbobj__", key, creation_time, id)
+
+#### Args:
+ - **item** (any):  A database entity to pack
+
+#### Returns:
+ - **packed** (any or tuple):  Either returns the original input item
+  or the packing tuple `("__packed_dbobj__", key, creation_time, id)`.
 
 
 ### to_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L245)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L264)]
 
 ```python
 to_pickle(data)
 ```
 
 
- > This prepares data on arbitrary form to be pickled. It handles any nested
- > structure and returns data on a form that is safe to pickle (including
- > having converted any database models to their internal representation).
- > We also convert any Saver*-type objects back to their normal
- > representations, they are not pickle-safe.
+ > This prepares data on arbitrary form to be pickled. It handles any
+ > nested structure and returns data on a form that is safe to pickle
+ > (including having converted any database models to their internal
+ > representation).  We also convert any Saver*-type objects back to
+ > their normal representations, they are not pickle-safe.
+
+#### Args:
+ - **data** (any):  Data to pickle.
+
+#### Returns:
+ - **data** (any):  Pickled data.
 
 
 ### unpack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L225)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L236)]
 
 ```python
 unpack_dbobj(item)
 ```
 
 
- > Check and convert internal representations back to Django database models.
- > The fact that item is a packed dbobj should be checked before this call.
- > This either returns the original input or converts the internal store back
- > to a database representation (its typeclass is returned if applicable).
+ > Check and convert internal representations back to Django database
+ > models.
+
+#### Args:
+ - **item** (packed_dbobj):  The fact that item is a packed dbobj
+  should be checked before this call.
+
+#### Returns:
+ - **unpacked** (any):  Either the original input or converts the
+  internal store back to a database representation (its
+  typeclass is returned if applicable).
 
 
 
