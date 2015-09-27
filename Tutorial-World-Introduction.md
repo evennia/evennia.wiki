@@ -7,8 +7,8 @@ The source code is fully documented. You can find the whole thing in `evennia/co
 Some features exemplified by the tutorial world: 
 
 - Tutorial command, giving "behind-the-scenes" help for every room and some of the special objects
-- Rooms with custom Details `return_appearance`. 
-- Hidden exit#s
+- Rooms with custom `return_appearance` to show details. 
+- Hidden exits
 - Objects with multiple custom interactions
 - Large-area rooms
 - Outdoor weather rooms
@@ -18,13 +18,13 @@ Some features exemplified by the tutorial world:
 - Aggressive mobile with roam, pursue and battle state-engine AI
 - Weapons, also used by mobs
 - Simple combat system with attack/defend commands
-- Object spawn
+- Object spawning
 - Teleporter trap rooms
 
 
 ## Install
 
-The tutorial world consists of a a few modules in `evennia/contrib/tutorial_world/` containing custom [Typeclasses](Typeclasses) for [rooms and objects](Objects) and associated [Commands](Commands).
+The tutorial world consists of a few modules in `evennia/contrib/tutorial_world/` containing custom [Typeclasses](Typeclasses) for [rooms and objects](Objects) and associated [Commands](Commands).
 
 These reusable bits and pieces are then put together into a functioning game area ("world" is maybe too big a word for such a small zone) using a [batch script](Batch Processors) called `build.ev`. To install, log into the server as the superuser (user #1) and run:
 
