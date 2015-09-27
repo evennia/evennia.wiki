@@ -106,10 +106,10 @@ def menunode_inspect_and_buy(caller, raw_input):
                          (value, ware.key)
             caller.db.gold -= value
             ware.move_to(caller, quiet=True)
-         else:  
+        else:  
             rtext = "You cannot afford %i gold for %s!" % \
                           (value, ware.key)
-         caller.msg(rtext)
+        caller.msg(rtext)
 
     options = ({"desc": "Buy %s for %s gold" % \
                         (ware.key, ware.db.gold_value or 1),
