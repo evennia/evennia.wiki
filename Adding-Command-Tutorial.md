@@ -40,7 +40,7 @@ Let's assume you have just downloaded Evennia, installed it and created your gam
 
 The command is not available to use until it is part of a Command Set. In this example we will go the easiest route and add it to the default Character command set we already prepared. 
 
-1. Edit `mygame/default_cmdsets.py`
+1. Edit `mygame/commands/default_cmdsets.py`
 1. Import your new command with  `from commands.command import CmdEcho`.
 1. Add a line `self.add(CmdEcho())` to `CharacterCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point:
 ```python
