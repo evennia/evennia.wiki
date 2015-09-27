@@ -2,7 +2,7 @@
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-The full set of default Evennia commands currently contains 89 commands in 10 source files.
+The full set of default Evennia commands currently contains 88 commands in 9 source files.
 Our policy for adding default commands is outlined [here](Using Mux as a Standard). More information about how
 commands work can be found in the documentation for [Commands](Commands).
 
@@ -34,7 +34,6 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@desc](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc) - describe an object
 - [@destroy](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy) - permanently delete objects
 - [@dig](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig) - build new rooms and connect them to the current location
-- [@editor](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-editor-cmdeditor) - Start editor
 - [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
 - [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - get detailed information about an object
 - [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - search the database for objects
@@ -916,6 +915,9 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
       @set <obj>/<attr> =
       @set <obj>/<attr>
       @set *<player>/attr = <value>
+
+    Switch:
+        edit: Open the line editor (string values only)
 
     Sets attributes on objects. The second form clears
     a previously set attribute while the last form
@@ -1896,33 +1898,6 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     topics related to the game.
 ```
 [open source (help.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/help.py)
-
-### `lineeditor.py`
-
-[View Source](https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py)
-
-#### @editor (CmdEditor)
-
-Belongs to the [cmdset](Command Sets) <Unknown> ([<Unknown>](https://github.com/evennia/evennia/tree/master/src/commands/default/)).
-
-
-- key = "@editor"
-- aliases = ['@edit']
-- [locks](Locks) = "cmd:perm(editor) or perm(Builders)"
-- [help_category](Help System) = "Building"
-- `__doc__` string ([auto-help](Help System)):
-
-```
-    Start editor
-
-    Usage:
-        @editor <obj>/<attr>
-
-    This will start Evennia's powerful line editor to edit an
-    Attribute. The editor has a host of commands on its own. Use :h
-    for a list of commands.
-```
-[open source (lineeditor.py)](https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py)
 
 ### `player.py`
 
