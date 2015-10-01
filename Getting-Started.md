@@ -112,6 +112,9 @@ pip install -e .
 
 Evennia and all its dependencies are now installed.
 
+> Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install -e .` again. 
+
+
 #### MacOSX
 
 Users of recent MacOSX have Python 2.7 installed from the onset ([this](http://docs.python-guide.org/en/latest/starting/install/osx/) discusses how you may upgrade it). GIT can be obtained with [git-osx-installer](http://code.google.com/p/git-osx-installer/) or otherwise via MacPorts as described [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac). 
