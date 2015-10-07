@@ -9,54 +9,53 @@ One encouraging recent port to Python 3 in Twisted is its Trial test framework, 
 * [Twisted Python3 bugs](https://twistedmatrix.com/trac/query?status=assigned&status=new&status=reopened&group=status&milestone=Python-3.x)
 
 # Twisted module status
-```
-twisted.application.internet /
-twisted.application.service /
-twisted.conch x (not used directly)
-    https://twistedmatrix.com/trac/ticket/5102
-    https://twistedmatrix.com/trac/ticket/4993
-    5 years old, no recent activity
-twisted.conch.insults.insults x
-twisted.conch.interfaces x
-twisted.conch.manhole x
-twisted.conch.manhole_ssh x
-twisted.conch.ssh.common x
-twisted.conch.ssh.keys x
-    https://twistedmatrix.com/trac/ticket/7998
-    twisted.conch.ssh.keys should be ported to Python 3
-twisted.conch.ssh.userauth x
-twisted.conch.telnet x
-twisted.cred.checkers /
-twisted.cred.portal /
-twisted.internet.defer /
-twisted.internet.interfaces /
-twisted.internet.protocol /
-twisted.internet.reactor /
-twisted.internet.ssl /
-twisted.internet.task /
-twisted.internet.threads /
-twisted.protocols.amp x
-    https://twistedmatrix.com/trac/ticket/6833
-    "Port twisted.protocols.amp to Python 3"
+
+* twisted.application.internet /
+* twisted.application.service /
+* twisted.conch x (not used directly)
+ * https://twistedmatrix.com/trac/ticket/5102
+ * https://twistedmatrix.com/trac/ticket/4993
+  * 5 years old, no recent activity
+* twisted.conch.insults.insults x
+* twisted.conch.interfaces x
+* twisted.conch.manhole x
+* twisted.conch.manhole_ssh x
+* twisted.conch.ssh.common x
+* twisted.conch.ssh.keys x
+  * https://twistedmatrix.com/trac/ticket/7998
+  * "twisted.conch.ssh.keys should be ported to Python 3"
+* twisted.conch.ssh.userauth x
+* twisted.conch.telnet x
+* twisted.cred.checkers /
+* twisted.cred.portal /
+* twisted.internet.defer /
+* twisted.internet.interfaces /
+* twisted.internet.protocol /
+* twisted.internet.reactor /
+* twisted.internet.ssl /
+* twisted.internet.task /
+* twisted.internet.threads /
+* twisted.protocols.amp x
+ * https://twistedmatrix.com/trac/ticket/6833
+  * "Port twisted.protocols.amp to Python 3"
     Nothing apparent done, though :(
-twisted.protocols.policies /
-twisted.python.components /
-twisted.python.log /
-twisted.python.threadpool /
-twisted.web.http (x)
-    Partial support. Sufficient?
-twisted.web.resource /
-twisted.web.server (x)
-    Partial support. Sufficient?
-twisted.web.static /
-twisted.web.proxy /
-twisted.web.wsgi x
-    https://twistedmatrix.com/trac/ticket/7993
-    "'twisted.web.wsgi' should be ported to Python 3"
-    Seems to be making good progress
-twisted.words.protocols.irc x
-    https://twistedmatrix.com/trac/ticket/6320
-    "Python 3 support for twisted.words.protocols.irc"
-    https://twistedmatrix.com/trac/ticket/6564
-    "Replace usage of builtin reduce in twisted.words"
-```
+* twisted.protocols.policies /
+* twisted.python.components /
+* twisted.python.log /
+* twisted.python.threadpool /
+* twisted.web.http (x)
+ * Partial support. Sufficient?
+* twisted.web.resource /
+* twisted.web.server (x)
+ * Partial support. Sufficient?
+* twisted.web.static /
+* twisted.web.proxy /
+* twisted.web.wsgi x
+ * https://twistedmatrix.com/trac/ticket/7993
+  * "'twisted.web.wsgi' should be ported to Python 3"
+  * Seems to be making good progress
+* twisted.words.protocols.irc x
+ * https://twistedmatrix.com/trac/ticket/6320
+  * "Python 3 support for twisted.words.protocols.irc"
+ * https://twistedmatrix.com/trac/ticket/6564
+  * "Replace usage of builtin reduce in twisted.words"
