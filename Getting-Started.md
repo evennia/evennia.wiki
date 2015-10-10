@@ -50,7 +50,7 @@ As far as operating systems go, any system with Python support should work.
 - [Twisted](http://twistedmatrix.com) (v12.0+)
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
  - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
-- [Django](http://www.djangoproject.com) (v1.7+, be warned that latest dev version is usually untested with Evennia)
+- [Django](http://www.djangoproject.com) (v1.8+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 #### Optional install:
