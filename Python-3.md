@@ -10,6 +10,9 @@ One encouraging recent port to Python 3 in Twisted is its Trial test framework, 
 
 # Twisted module status
 
+x = not ported to Python 3
+/ = ported to Python 3
+
 * twisted.application.internet /
 * twisted.application.service /
 * twisted.conch x (not used directly)
