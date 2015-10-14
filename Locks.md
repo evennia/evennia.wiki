@@ -296,7 +296,7 @@ If you wanted to set this up in python code, it would look something like this:
     box = create_object(None, key="box")
     box.locks.add("get:attr_gt(strength, 50)")
     
-    # or we can assign locks in one goright away
+    # or we can assign locks in one go right away
     box = create_object(None, key="box", locks="get:attr_gt(strength, 50)")
     
     # set the attributes
