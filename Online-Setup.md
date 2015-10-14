@@ -33,7 +33,7 @@ WEBSERVER_PORTS = [(8888, 5001)]
 # Required for security. Change this to the IP your 
 # server can be reached at (normally the same 
 # as TELNET_INTERFACES)
-WEBSERVER_INTERFACES = [`0.0.0.0`]
+WEBSERVER_INTERFACES = ['0.0.0.0']
 # Required for security, protecting against 
 # man-in-the-middle attacks. Change  it to your server's 
 # IP address as above when you run a production server. 
