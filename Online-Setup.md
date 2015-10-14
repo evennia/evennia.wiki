@@ -48,8 +48,10 @@ The internal port (`5001` by default) is used internally by Evennia to communica
 ```python
 # Required. Change this to the main IP address of your server.
 WEBSOCKET_CLIENT_INTERFACE = '0.0.0.0'
-# Required. Change to the IP or address where the client can reach 
-# your server. The ws:// part is required. 
+# Optional and needed only if using a proxy or similar. Change 
+# to the IP or address where the client can reach 
+# your server. The ws:// part is then required. If not given, the client
+# will use its host location.  
 WEBSOCKET_CLIENT_URL = "ws://localhost"
 # Required. Change to a free port for the websocket client to reach
 # the server on. This will be automatically appended 
