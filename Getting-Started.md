@@ -27,7 +27,7 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `evennia start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
 
-One of our devs also [made a video](https://youtu.be/tjiS2Bx5xb0) explaining the installation, check it out!
+There is also a [video tutorial on installing Evennia](https://youtu.be/tjiS2Bx5xb0) made by one of our devs, check it out!
 
 Read on for more detailed instructions. 
 
