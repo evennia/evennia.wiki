@@ -1,6 +1,6 @@
 See the Python2and3 branch for work on making Evennia Python 3 compatible. Django can work with Python 2 and 3 already, though changes may be required to how the Evennia code uses it. Twisted has much Python 3 compatibility, but not all modules within it have been ported yet. The [twisted.python.dist3](https://twistedmatrix.com/documents/current/api/twisted.python.dist3.html) module gives some information about what's ported, and I'm compiling a list of missing modules with related bug reports which can be found below. The list is based on a search for import statements in the Evennia source code, please add anything that's missing.
 
-One encouraging recent port to Python 3 in Twisted is its Trial test framework, which is used by Evennia. Part of this process is expected to be writing more tests for Evennia.
+Part of this process is expected to be writing more tests for Evennia. One encouraging recent port to Python 3 in Twisted is its Trial test framework, which may need to be used by Evennia to ensure it still works correctly with Twisted on Python 3.
 
 # Links
 
