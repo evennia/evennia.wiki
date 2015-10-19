@@ -159,7 +159,7 @@ Only certain functions are available. Since the game developer may add their own
 
 To add new inlinefuncs, edit the file `mygame/server/conf/inlinefuncs.py`.
 
-*All globally defined functions in this module* are considered inline functions by the system. The only exception is functions whose name starts with an underscore `_`.  An inlinefunc must be on the following form: 
+*All globally defined functions in this module* are considered inline functions by the system. The only exception is functions whose name starts with an underscore `_`.  An inlinefunc must be of the following form: 
 
 ```python
 def funcname(text, *args, **kwargs):
