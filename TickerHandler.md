@@ -47,7 +47,7 @@ And finally, you can identify different tickers for the same interval, using the
     tickerhandler.add(obj, 10, idstring="ticker2")
 ```
 
-Tickers are identified and stored as a combination of the `obj`, their interval and their `idstring` (the latter being an empty string when not given explicitly). Note that the `hook_key` is not part of this identification, so if you add two tickers with the same interval and want them to call different hooks, you must use `idstring` to separate them, otherwise the second ticker you add will overwrite the first one.  So to delete remove an object from a specific ticker later you must specify it completely: 
+Tickers are identified and stored as a combination of the `obj`, their interval and their `idstring` (the latter being an empty string when not given explicitly). Note that the `hook_key` is not part of this identification, so if you add two tickers with the same interval and want them to call different hooks, you must use `idstring` to separate them, otherwise the second ticker you add will overwrite the first one.  So to remove an object from a specific ticker later you must specify it completely: 
 
 ```python
     tickerhandler.remove(obj, 10, idstring="ticker1")
