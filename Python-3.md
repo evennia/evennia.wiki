@@ -3,7 +3,7 @@ Django can work with Python 2 and 3 already, though changes may be required to h
 Part of this process is expected to be writing more tests for Evennia. One encouraging recent port to Python 3 in Twisted is its Trial test framework, which may need to be used by Evennia to ensure it still works correctly with Twisted on Python 3.
 
 # "Strings"
-Broadly:
+Broadly (and perhaps over-simplified):
 
 * Twisted [expects bytes](http://twistedmatrix.com/trac/wiki/FrequentlyAskedQuestions#WhydontTwistedsnetworkmethodssupportUnicodeobjectsaswellasstrings)
 * Django [expects "" to be unicode](https://docs.djangoproject.com/en/1.8/topics/python3/#unicode-literals)
