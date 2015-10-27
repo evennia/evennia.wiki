@@ -12,7 +12,7 @@ This will help you download, install and start Evennia for the first time.
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
 
 1. Download and install Python and GIT. Start a Console/Terminal
-1. `pip install virtualenv`
+1. `pip install virtualenv` (may need to be root/admin)
 1. `cd` to some place to put your virtualenv
 1. `virtualenv pyenv`
 1. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
@@ -76,7 +76,7 @@ We will henceforth use `pip` to install the remaining python packages we need. G
 
 ```
 cd /path/to/my/pythondevel/
-pip install virtualenv 
+sudo pip install virtualenv 
 virtualenv pyenv
 ```
 
