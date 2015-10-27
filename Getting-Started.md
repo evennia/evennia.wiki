@@ -72,7 +72,7 @@ apt-get install python git python-pip
 
 If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you later get errors with a missing `Python.h` when installing `Pillow`, you should `apt-get install python-dev` as well. If you plan on using mysql as your database, you should `apt-get install python-mysqldb` as well.
 
-We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to host your python development: 
+We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development: 
 
 ```
 cd /path/to/my/pythondevel/
