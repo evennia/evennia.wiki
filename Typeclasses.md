@@ -179,6 +179,28 @@ for obj in Furniture.objects.all():
 
 It is recommended that you plan your game properly before starting to build, to avoid having to retroactively update objects more than necessary. 
 
+## Swap typeclass 
+
+If you want to swap an already existing typeclass, there are two ways to do so: From in-game and via code. From inside the game you can use the default `@typeclass` command: 
+
+```
+@typeclass objname = path.to.new.typeclass
+``` 
+
+There are two important switches to this command: 
+- `/reset` - This will purge all existing Attributes on the object and re-run the creation hook (like `at_object_creation` for Objects). This assures you get an object which is purely of this new class.
+- `/force` - This is required if you are changing the class to be *the same* class the object already has - it's a safety check to avoid user errors. This is usually used together with `/reset` to re-run the creation hook on an existing class. 
+
+In code you instead use the `swap_typeclass` method which you can find on all typeclassed entities: 
+
+```python
+obj_to_change.swap_typeclass(new_typeclass_path, clean_attributes=False,
+                   run_start_hooks=True, no_default=True)
+```
+
+The arguments to this method are described [in the API docs here](https://github.com/evennia/evennia/wiki/evennia.typeclasses.models#typedobjectswap_typeclass).
+
+
 ## How typeclasses actually work
 
 *This is considered an advanced section.*
