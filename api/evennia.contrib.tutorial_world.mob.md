@@ -232,7 +232,7 @@ Also available as the `contents` property.
 
 
 ### Mob.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
 
 ```python
 __init__(self, *args, **kwargs)

@@ -29,10 +29,6 @@ instead for most things).
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
-  - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
-  - [lazy_property](evennia.utils.utils#lazy_property)
 - AbstractUser
   - [PlayerDB](evennia.players.models#playerdb)
     - _**[DefaultPlayer](evennia.players.players#defaultplayer)**_
@@ -50,6 +46,10 @@ instead for most things).
       - _**[DefaultGuest](evennia.players.players#defaultguest)**_
 - [SharedMemoryModelBase](evennia.utils.idmapper.models#sharedmemorymodelbase)
   - [TypeclassBase](evennia.typeclasses.models#typeclassbase)
+- newobject
+  - [CmdSetHandler](evennia.commands.cmdsethandler#cmdsethandler)
+  - [ScriptHandler](evennia.scripts.scripthandler#scripthandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
 
 -------------------
 
@@ -58,7 +58,7 @@ instead for most things).
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L769)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L841)]
 
 
  > This class is used for guest logins. Unlike Players, Guests and
@@ -175,7 +175,7 @@ instead for most things).
 
 
 ### DefaultGuest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -291,7 +291,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultGuest.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L786)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L858)]
 
 ```python
 at_disconnect(self)
@@ -358,6 +358,26 @@ at_init(self)
  > happens the moment the player logs in or reconnects after a
  > reload.
 
+### DefaultGuest.at_look
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L768)]
+
+```python
+at_look(self, target=None, sessid=None)
+```
+
+
+ > Called when this object executes a look. It allows to customize
+ > just what this means.
+
+#### Args:
+ - **target** (Object or list, optional):  An object or a list
+  objects to inspect.
+ - **sessid** (int, optional):  Id of the session doing this look.
+
+#### Returns:
+ - **look_string** (str):  A prepared look string, ready to send
+  off to any recipient (usually to ourselves)
+
 ### DefaultGuest.at_message_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L738)]
 
@@ -392,7 +412,7 @@ at_player_creation(self)
  > configuration values etc.
 
 ### DefaultGuest.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L879)]
 
 ```python
 at_post_disconnect(self)
@@ -404,7 +424,7 @@ at_post_disconnect(self)
  > though.
 
 ### DefaultGuest.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L774)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L846)]
 
 ```python
 at_post_login(self, sessid=None)
@@ -442,7 +462,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultGuest.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L797)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L869)]
 
 ```python
 at_server_shutdown(self)
@@ -682,7 +702,7 @@ RuntimeError With message about error.
 -------------------
 
 ## DefaultPlayer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L41)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L43)]
 
 
  > This is the base Typeclass for all Players. Players represent
@@ -863,7 +883,7 @@ at_player_creation()
 
 
 ### DefaultPlayer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1048,6 +1068,26 @@ at_init(self)
  > restart or reload. In the case of player objects, this usually
  > happens the moment the player logs in or reconnects after a
  > reload.
+
+### DefaultPlayer.at_look
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L768)]
+
+```python
+at_look(self, target=None, sessid=None)
+```
+
+
+ > Called when this object executes a look. It allows to customize
+ > just what this means.
+
+#### Args:
+ - **target** (Object or list, optional):  An object or a list
+  objects to inspect.
+ - **sessid** (int, optional):  Id of the session doing this look.
+
+#### Returns:
+ - **look_string** (str):  A prepared look string, ready to send
+  off to any recipient (usually to ourselves)
 
 ### DefaultPlayer.at_message_receive
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L738)]

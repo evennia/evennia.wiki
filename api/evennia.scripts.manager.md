@@ -71,7 +71,7 @@ The custom manager for Scripts.
 
 
 ### ScriptDBManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L252)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -221,7 +221,7 @@ the property 'is_running' set and will be skipped.
 -------------------
 
 ## ScriptManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L277)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L273)]
 
 
 
@@ -237,7 +237,7 @@ the property 'is_running' set and will be skipped.
 
 
 ### ScriptManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L252)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \

@@ -26,12 +26,7 @@ method. Otherwise all text will be returned to all connected sessions.
 
 **Module global variables**
 
-- **PERMISSION_HIERARCHY_LOWER**
-- **MAX_NR_CHARACTERS**
-- **MULTISESSION_MODE**
-- **BASE_PLAYER_TYPECLASS**
-- **perm**
-- **PERMISSION_HIERARCHY**
+*No variables found.*
 
 -------------------
 
@@ -43,19 +38,22 @@ method. Otherwise all text will be returned to all connected sessions.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- Sequence
+  - newrange
 - [MuxCommand](evennia.commands.default.muxcommand#muxcommand)
   - [MuxPlayerCommand](evennia.commands.default.muxcommand#muxplayercommand)
     - _**[CmdCharCreate](evennia.commands.default.player#cmdcharcreate)**_
     - _**[CmdColorTest](evennia.commands.default.player#cmdcolortest)**_
     - _**[CmdIC](evennia.commands.default.player#cmdic)**_
-    - _**[CmdOOC](evennia.commands.default.player#cmdooc)**_
-    - _**[CmdOOCLook](evennia.commands.default.player#cmdooclook)**_
     - _**[CmdOption](evennia.commands.default.player#cmdoption)**_
     - _**[CmdPassword](evennia.commands.default.player#cmdpassword)**_
     - _**[CmdQuell](evennia.commands.default.player#cmdquell)**_
     - _**[CmdQuit](evennia.commands.default.player#cmdquit)**_
     - _**[CmdSessions](evennia.commands.default.player#cmdsessions)**_
     - _**[CmdWho](evennia.commands.default.player#cmdwho)**_
+    - _**[MuxPlayerLookCommand](evennia.commands.default.player#muxplayerlookcommand)**_
+      - _**[CmdOOC](evennia.commands.default.player#cmdooc)**_
+      - _**[CmdOOCLook](evennia.commands.default.player#cmdooclook)**_
 
 -------------------
 
@@ -64,7 +62,7 @@ method. Otherwise all text will be returned to all connected sessions.
 -------------------
 
 ## CmdCharCreate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L158)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L107)]
 
 
  > create a new character
@@ -96,7 +94,7 @@ __init__(self, **kwargs)
 
 
 ### CmdCharCreate.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L174)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L123)]
 
 ```python
 func(self)
@@ -110,7 +108,7 @@ func(self)
 -------------------
 
 ## CmdColorTest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L541)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L499)]
 
 
  > testing which colors your client support
@@ -143,7 +141,7 @@ __init__(self, **kwargs)
 
 
 ### CmdColorTest.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L575)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L533)]
 
 ```python
 func(self)
@@ -153,7 +151,7 @@ func(self)
  > Show color tables
 
 ### CmdColorTest.table_format
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L559)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L517)]
 
 ```python
 table_format(self, table)
@@ -168,7 +166,7 @@ table_format(self, table)
 -------------------
 
 ## CmdIC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L213)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L162)]
 
 
  > control an object you have permission to puppet
@@ -205,7 +203,7 @@ __init__(self, **kwargs)
 
 
 ### CmdIC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L186)]
 
 ```python
 func(self)
@@ -219,7 +217,7 @@ func(self)
 -------------------
 
 ## CmdOOC
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L216)]
 
 
  > stop puppeting and go ooc
@@ -250,7 +248,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOC.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L282)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L233)]
 
 ```python
 func(self)
@@ -259,12 +257,22 @@ func(self)
 
  > Implement function
 
+### CmdOOC.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L45)]
+
+```python
+parse(self)
+```
+
+
+ > Custom parsing
+
 
 
 -------------------
 
 ## CmdOOCLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L75)]
 
 
  > look while out-of-character
@@ -293,7 +301,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOOCLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L142)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L95)]
 
 ```python
 func(self)
@@ -302,32 +310,22 @@ func(self)
 
  > implement the ooc look command
 
-### CmdOOCLook.look_target
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L66)]
+### CmdOOCLook.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L45)]
 
 ```python
-look_target(self)
+parse(self)
 ```
 
 
- > Hook method for when an argument is given.
-
-### CmdOOCLook.no_look_target
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L79)]
-
-```python
-no_look_target(self)
-```
-
-
- > Hook method for default look without a specified target
+ > Custom parsing
 
 
 
 -------------------
 
 ## CmdOption
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L414)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L372)]
 
 
  > Set an account option
@@ -366,7 +364,7 @@ __init__(self, **kwargs)
 
 
 ### CmdOption.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L438)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L396)]
 
 ```python
 func(self)
@@ -380,7 +378,7 @@ func(self)
 -------------------
 
 ## CmdPassword
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L472)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L430)]
 
 
  > change your password
@@ -409,7 +407,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPassword.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L484)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L442)]
 
 ```python
 func(self)
@@ -423,7 +421,7 @@ func(self)
 -------------------
 
 ## CmdQuell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L623)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L580)]
 
 
  > use character's permissions instead of player's
@@ -459,7 +457,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuell.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L656)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L613)]
 
 ```python
 func(self)
@@ -473,7 +471,7 @@ func(self)
 -------------------
 
 ## CmdQuit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L503)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L461)]
 
 
  > quit the game
@@ -506,7 +504,7 @@ __init__(self, **kwargs)
 
 
 ### CmdQuit.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L520)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L478)]
 
 ```python
 func(self)
@@ -520,7 +518,7 @@ func(self)
 -------------------
 
 ## CmdSessions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L304)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L262)]
 
 
  > check your connected session(s)
@@ -549,7 +547,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSessions.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L276)]
 
 ```python
 func(self)
@@ -563,7 +561,7 @@ func(self)
 -------------------
 
 ## CmdWho
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L339)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L297)]
 
 
  > list who is currently online
@@ -594,7 +592,7 @@ __init__(self, **kwargs)
 
 
 ### CmdWho.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L355)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L313)]
 
 ```python
 func(self)
@@ -602,6 +600,45 @@ func(self)
 
 
  > Get all connected players by polling session.
+
+
+
+-------------------
+
+## MuxPlayerLookCommand
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L39)]
+
+
+ > Custom parent (only) parsing for OOC looking, sets a "playable"
+ > property on the command based on the parsing.
+
+
+
+### MuxPlayerLookCommand.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+
+```python
+__init__(self, **kwargs)
+```
+
+
+ > The lockhandler works the same as for objects.
+ > optional kwargs will be set as properties on the Command at runtime,
+ > overloading evential same-named class properties.
+
+
+
+
+
+### MuxPlayerLookCommand.parse
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/player.py#L45)]
+
+```python
+parse(self)
+```
+
+
+ > Custom parsing
 
 
 

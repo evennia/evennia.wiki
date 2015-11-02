@@ -34,10 +34,11 @@ an object's properties or start a repeating action.
 - dict (_builtin_)
   - defaultdict
 - object (_builtin_)
-  - [TickerHandler](evennia.scripts.tickerhandler#tickerhandler)
-    - _**[OOBHandler](evennia.server.oobhandler#oobhandler)**_
-  - _**[OOBAtRepeater](evennia.server.oobhandler#oobatrepeater)**_
-  - _**[OOBFieldMonitor](evennia.server.oobhandler#oobfieldmonitor)**_
+  - newobject
+    - [TickerHandler](evennia.scripts.tickerhandler#tickerhandler)
+      - _**[OOBHandler](evennia.server.oobhandler#oobhandler)**_
+    - _**[OOBAtRepeater](evennia.server.oobhandler#oobatrepeater)**_
+    - _**[OOBFieldMonitor](evennia.server.oobhandler#oobfieldmonitor)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
@@ -48,7 +49,7 @@ an object's properties or start a repeating action.
 -------------------
 
 ## OOBAtRepeater
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L110)]
 
 
  > This object is created and used by the `OOBHandler.repeat` method.
@@ -70,7 +71,7 @@ an object's properties or start a repeating action.
 -------------------
 
 ## OOBFieldMonitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L40)]
 
 
  > This object should be stored on the
@@ -82,7 +83,7 @@ an object's properties or start a repeating action.
 
 
 ### OOBFieldMonitor.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L49)]
 
 ```python
 __init__(self, obj)
@@ -99,7 +100,7 @@ __init__(self, obj)
 
 
 ### OOBFieldMonitor.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L75)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L76)]
 
 ```python
 add(self, sessid, oobfuncname, *args, **kwargs)
@@ -119,7 +120,7 @@ tuples, all of which will be executed when the
 field updates.
 
 ### OOBFieldMonitor.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L92)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L93)]
 
 ```python
 remove(self, sessid, oobfuncname=None)
@@ -138,7 +139,7 @@ remove(self, sessid, oobfuncname=None)
 -------------------
 
 ## OOBHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L128)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L129)]
 
 
  > The OOBHandler manages all server-side OOB functionality
@@ -146,7 +147,7 @@ remove(self, sessid, oobfuncname=None)
 
 
 ### OOBHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L133)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L134)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -160,7 +161,7 @@ __init__(self, *args, **kwargs)
 
 
 ### OOBHandler.add_attribute_monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L369)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L370)]
 
 ```python
 add_attribute_monitor(self, obj, sessid, attr_name, oobfuncname, *args, \
@@ -178,7 +179,7 @@ add_attribute_monitor(self, obj, sessid, attr_name, oobfuncname, *args, \
  - **oobfuncname** (str):  OOB function to call when Attribute updates.
 
 ### OOBHandler.add_field_monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L314)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L315)]
 
 ```python
 add_field_monitor(self, obj, sessid, field_name, oobfuncname, *args, \
@@ -205,7 +206,7 @@ where `fieldname` is the name of the monitored field and
 can also easily get the new field value if you want.
 
 ### OOBHandler.add_repeater
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L271)]
 
 ```python
 add_repeater(self, obj, sessid, oobfuncname, interval=20, *args, **kwargs)
@@ -223,7 +224,7 @@ add_repeater(self, obj, sessid, oobfuncname, interval=20, *args, **kwargs)
   *args, **kwargs are used as extra arguments to the oobfunc.
 
 ### OOBHandler.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L429)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L430)]
 
 ```python
 execute_cmd(self, session, oobfuncname, *args, **kwargs)
@@ -242,7 +243,7 @@ If the oobfuncname is a valid oob function, `args` and
 `kwargs` are passed into the oob command.
 
 ### OOBHandler.get_all_monitors
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L407)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L408)]
 
 ```python
 get_all_monitors(self, sessid)
@@ -259,7 +260,7 @@ stored monitors (tuple): A list of tuples
 the monitoring the Session with the given sessid is doing.
 
 ### OOBHandler.remove_attribute_monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L389)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L390)]
 
 ```python
 remove_attribute_monitor(self, obj, sessid, attr_name, oobfuncname)
@@ -275,7 +276,7 @@ remove_attribute_monitor(self, obj, sessid, attr_name, oobfuncname)
  - **oobfuncname** (str):  OOB function name called when Attribute updates.
 
 ### OOBHandler.remove_field_monitor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L342)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L343)]
 
 ```python
 remove_field_monitor(self, obj, sessid, field_name, oobfuncname=None)
@@ -302,7 +303,7 @@ where `fieldname` is the name of the monitored field and
 can also easily get the new field value if you want.
 
 ### OOBHandler.remove_repeater
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L293)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L294)]
 
 ```python
 remove_repeater(self, obj, sessid, oobfuncname, interval=20)
@@ -318,7 +319,7 @@ remove_repeater(self, obj, sessid, oobfuncname, interval=20)
  - **interval** (int, optional):  Number of seconds between repeats
 
 ### OOBHandler.restore
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L238)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L239)]
 
 ```python
 restore(self)
@@ -332,7 +333,7 @@ restore(self)
  > monitor and repeater objecth on all saved objects.
 
 ### OOBHandler.save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L222)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oobhandler.py#L223)]
 
 ```python
 save(self)

@@ -61,7 +61,8 @@ and initialize it:
       - _**[CmdEditorGroup](evennia.utils.eveditor#cmdeditorgroup)**_
       - _**[CmdLineInput](evennia.utils.eveditor#cmdlineinput)**_
     - _**[CmdSaveYesNo](evennia.utils.eveditor#cmdsaveyesno)**_
-  - _**[EvEditor](evennia.utils.eveditor#eveditor)**_
+  - newobject
+    - _**[EvEditor](evennia.utils.eveditor#eveditor)**_
 
 -------------------
 
@@ -70,7 +71,7 @@ and initialize it:
 -------------------
 
 ## CmdEditorBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L181)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L182)]
 
 
  > Base parent for editor commands
@@ -94,7 +95,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEditorBase.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L192)]
 
 ```python
 parse(self)
@@ -117,7 +118,7 @@ txt - extra text (string), could be encased in quotes.
 -------------------
 
 ## CmdEditorGroup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L314)]
 
 
  > Commands for the editor
@@ -141,7 +142,7 @@ __init__(self, **kwargs)
 
 
 ### CmdEditorGroup.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L323)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L324)]
 
 ```python
 func(self)
@@ -153,7 +154,7 @@ func(self)
  > efficient presentation.
 
 ### CmdEditorGroup.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L192)]
 
 ```python
 parse(self)
@@ -176,7 +177,7 @@ txt - extra text (string), could be encased in quotes.
 -------------------
 
 ## CmdLineInput
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L287)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L288)]
 
 
  > No command match - Inputs line of text into buffer.
@@ -200,7 +201,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLineInput.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L294)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L295)]
 
 ```python
 func(self)
@@ -210,7 +211,7 @@ func(self)
  > Adds the line without any formatting changes.
 
 ### CmdLineInput.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L192)]
 
 ```python
 parse(self)
@@ -233,7 +234,7 @@ txt - extra text (string), could be encased in quotes.
 -------------------
 
 ## CmdSaveYesNo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L138)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L139)]
 
 
  > Save the editor state on quit. This catches
@@ -259,7 +260,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSaveYesNo.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L149)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L150)]
 
 ```python
 func(self)
@@ -273,7 +274,7 @@ func(self)
 -------------------
 
 ## EvEditor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L541)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L542)]
 
 
  > This defines a line editor object. It creates all relevant commands
@@ -283,7 +284,7 @@ func(self)
 
 
 ### EvEditor.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L549)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L550)]
 
 ```python
 __init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="")
@@ -314,7 +315,7 @@ __init__(self, caller, loadfunc=None, savefunc=None, quitfunc=None, key="")
 
 
 ### EvEditor.display_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L719)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L720)]
 
 ```python
 display_buffer(self, buf=None, offset=0, linenums=True, raw=False)
@@ -333,7 +334,7 @@ display_buffer(self, buf=None, offset=0, linenums=True, raw=False)
   formatting information.
 
 ### EvEditor.display_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L754)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L755)]
 
 ```python
 display_help(self)
@@ -343,7 +344,7 @@ display_help(self)
  > Shows the help entry for the editor.
 
 ### EvEditor.get_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L632)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L633)]
 
 ```python
 get_buffer(self)
@@ -354,7 +355,7 @@ get_buffer(self)
  - **buffer** (str):  The current buffer.
 
 ### EvEditor.load_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L623)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L624)]
 
 ```python
 load_buffer(self)
@@ -364,7 +365,7 @@ load_buffer(self)
  > Load the buffer using the load function hook.
 
 ### EvEditor.quit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L657)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L658)]
 
 ```python
 quit(self)
@@ -374,7 +375,7 @@ quit(self)
  > Cleanly exit the editor.
 
 ### EvEditor.save_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L669)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L670)]
 
 ```python
 save_buffer(self)
@@ -385,7 +386,7 @@ save_buffer(self)
  > indicating whether or not the editor intends to exit after saving.
 
 ### EvEditor.update_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L640)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L641)]
 
 ```python
 update_buffer(self, buf)
@@ -399,7 +400,7 @@ update_buffer(self, buf)
  - **buf** (str):  The text to update the buffer with.
 
 ### EvEditor.update_undo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L687)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L688)]
 
 ```python
 update_undo(self, step=None)
@@ -419,7 +420,7 @@ update_undo(self, step=None)
 -------------------
 
 ## EvEditorCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L530)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L531)]
 
 
  > CmdSet for the editor commands
@@ -453,7 +454,7 @@ __init__(self, cmdsetobj=None, key=None)
 -------------------
 
 ## SaveYesNoCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L165)]
 
 
  > Stores the yesno question
@@ -483,7 +484,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### SaveYesNoCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L170)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L171)]
 
 ```python
 at_cmdset_creation(self)

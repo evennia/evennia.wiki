@@ -46,14 +46,15 @@ these to create custom managers.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
-  - [LockHandler](evennia.locks.lockhandler#lockhandler)
-  - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
-  - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
-  - _**[DbHolder](evennia.typeclasses.models#dbholder)**_
-  - [TagHandler](evennia.typeclasses.tags#taghandler)
-    - [AliasHandler](evennia.typeclasses.tags#aliashandler)
-    - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
-  - [lazy_property](evennia.utils.utils#lazy_property)
+  - newobject
+    - [LockHandler](evennia.locks.lockhandler#lockhandler)
+    - [AttributeHandler](evennia.typeclasses.attributes#attributehandler)
+    - [NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)
+    - _**[DbHolder](evennia.typeclasses.models#dbholder)**_
+    - [TagHandler](evennia.typeclasses.tags#taghandler)
+      - [AliasHandler](evennia.typeclasses.tags#aliashandler)
+      - [PermissionHandler](evennia.typeclasses.tags#permissionhandler)
+    - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -68,7 +69,7 @@ these to create custom managers.
 -------------------
 
 ### post_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L71)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L72)]
 
 ```python
 post_save(sender, instance, created, **kwargs)
@@ -82,7 +83,7 @@ post_save(sender, instance, created, **kwargs)
 -------------------
 
 ## DbHolder
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L116)]
 
 
  > Holder for allowing property access of attributes
@@ -94,7 +95,7 @@ post_save(sender, instance, created, **kwargs)
 
 
 ### DbHolder.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L117)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L118)]
 
 ```python
 __init__(self, obj, name, manager_name="attributes")
@@ -108,7 +109,7 @@ __init__(self, obj, name, manager_name="attributes")
 
 
 ### DbHolder.get_all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L136)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L135)]
 
 ```python
 get_all(self)
@@ -122,7 +123,7 @@ get_all(self)
 -------------------
 
 ## TypeclassBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L79)]
 
 
  > Metaclass which should be set for the root of model proxies
@@ -140,7 +141,7 @@ get_all(self)
 -------------------
 
 ## TypedObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L144)]
 
 
  > Abstract Django model.
@@ -214,7 +215,7 @@ get_all(self)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -266,7 +267,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L472)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L470)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -290,7 +291,7 @@ access(self, accessing_obj, access_type="read", default=False, \
   use it to feed to its hook methods.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L493)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L491)]
 
 ```python
 check_permstring(self, permstring)
@@ -307,7 +308,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L536)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L534)]
 
 ```python
 delete(self)
@@ -317,7 +318,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L634)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L632)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -343,7 +344,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L659)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L657)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
@@ -367,7 +368,7 @@ get_extra_info(self, looker, **kwargs)
   conventionally with a leading space.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L365)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L364)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -392,7 +393,7 @@ is_typeclass(self, typeclass, exact=True)
   typeclass.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L398)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L397)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \

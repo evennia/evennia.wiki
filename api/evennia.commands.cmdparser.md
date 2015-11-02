@@ -29,7 +29,7 @@ same inputs as the default one.
 -------------------
 
 ### cmdparser
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L16)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdparser.py#L17)]
 
 ```python
 cmdparser(raw_string, cmdset, caller, match_index=None)

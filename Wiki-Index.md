@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 96 entries in the wiki.
+There are 98 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
@@ -61,17 +61,20 @@ There are 96 entries in the wiki.
 - [Manually configuring colour](Manually-Configuring-Colour) - A tutorial on how to make it so players can turn on and off colour in your game.
 - [New models](New-Models) - Expanding the database with new models (advanced). 
 - [Nicks](Nicks) - Re-naming how to access and find other entities, without modifying them.
+- [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.
 - [Objects](Objects) - Describes the basic Object typeclass - the base for all in-game things.
 - [Online setup](Online-Setup) - Goes through the options for getting your game visible online and how to do it.
 - [Oob](OOB) - Out-of-band communication.
 - [Players](Players) - This stores passwords and acts as the 'account' that controls in-game characters.
 - [Portal and server](Portal-And-Server) - The two processes that make up the running Evennia server are described.
 - [Profiling](Profiling) - A page about Profiling.
+- [Python 3](Python-3) - A page about Python 3.
 - [Quirks](Quirks) - Some less-than-intuitive things we know people have trouble getting their heads around.
 - [Roadmap](Roadmap) - A tentative list of future Evennia milestones
 - [Rss](RSS) - How to connect your game to an external RSS feed.
 - [Screenshot](Screenshot) - A screenshot of Evennia running.
 - [Scripts](Scripts) - Controls time and can store data that has no in-game existence.
+- [Security](Security) - A page about Security.
 - [Server conf](Server-Conf) - Some things to remember when dealing with the settings.py file.
 - [Sessions](Sessions) - Summarizes the use of Sessions.
 - [Soft code](Soft-Code) - Details Evennia's position on using Softcode along with some history.
@@ -100,5 +103,4 @@ There are 96 entries in the wiki.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create a new web page displaying character info
 - [Web features](Web-Features) - Gets you started on using Evennia's web integration abilities.
 - [Web tutorial](Web-Tutorial) - Gives examples on how to customize the the web interface.
-- [Wiki index](Wiki-Index) - This very index.
 - [Zones](Zones) - Using Tags to implement game Zones.

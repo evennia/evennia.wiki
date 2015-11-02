@@ -58,7 +58,7 @@ Set theory.
 -------------------
 
 ## CmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L59)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L60)]
 
 
  > This class describes a unique cmdset that understands priorities.
@@ -192,7 +192,7 @@ are made, rather later added commands will simply replace
 existing ones to make a unique set.
 
 ### CmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L607)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L606)]
 
 ```python
 at_cmdset_creation(self)
@@ -204,7 +204,7 @@ at_cmdset_creation(self)
  > self.add().
 
 ### CmdSet.count
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L532)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L531)]
 
 ```python
 count(self)
@@ -217,7 +217,7 @@ count(self)
  - **N** (int):  Number of commands in this Cmdset.
 
 ### CmdSet.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L515)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L514)]
 
 ```python
 get(self, cmd)
@@ -234,7 +234,7 @@ get(self, cmd)
  - **cmd** (Command):  The first matching Command in the set.
 
 ### CmdSet.get_all_cmd_keys_and_aliases
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L585)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L584)]
 
 ```python
 get_all_cmd_keys_and_aliases(self, caller=None)
@@ -253,7 +253,7 @@ get_all_cmd_keys_and_aliases(self, caller=None)
   the `call` locktype check.
 
 ### CmdSet.get_system_cmds
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L542)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L541)]
 
 ```python
 get_system_cmds(self)
@@ -271,7 +271,7 @@ commands with a key starting with double underscore __.
 These are excempt from merge operations.
 
 ### CmdSet.make_unique
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L557)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L556)]
 
 ```python
 make_unique(self, caller)
@@ -293,7 +293,7 @@ be weeded out with preference to commands defined on
 caller, otherwise just by first-come-first-served.
 
 ### CmdSet.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L503)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L502)]
 
 ```python
 remove(self, cmd)

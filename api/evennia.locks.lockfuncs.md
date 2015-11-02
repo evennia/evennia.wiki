@@ -142,7 +142,7 @@ DefaultLock:   Exits:          controls who may traverse the exit to
 -------------------
 
 ### all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L113)]
 
 ```python
 all(*args, **kwargs)
@@ -153,7 +153,7 @@ all(*args, **kwargs)
 
 
 ### attr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L290)]
 
 ```python
 attr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -182,7 +182,7 @@ attr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_eq
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L407)]
 
 ```python
 attr_eq(accessing_obj, accessed_obj, *args, **kwargs)
@@ -194,7 +194,7 @@ attr_eq(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_ge
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L424)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L425)]
 
 ```python
 attr_ge(accessing_obj, accessed_obj, *args, **kwargs)
@@ -208,7 +208,7 @@ attr_ge(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_gt
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L414)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L415)]
 
 ```python
 attr_gt(accessing_obj, accessed_obj, *args, **kwargs)
@@ -222,7 +222,7 @@ attr_gt(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_le
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L444)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L445)]
 
 ```python
 attr_le(accessing_obj, accessed_obj, *args, **kwargs)
@@ -236,7 +236,7 @@ attr_le(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_lt
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L434)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L435)]
 
 ```python
 attr_lt(accessing_obj, accessed_obj, *args, **kwargs)
@@ -250,7 +250,7 @@ attr_lt(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### attr_ne
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L454)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L455)]
 
 ```python
 attr_ne(accessing_obj, accessed_obj, *args, **kwargs)
@@ -264,7 +264,7 @@ attr_ne(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L242)]
 
 ```python
 dbref(accessing_obj, accessed_obj, *args, **kwargs)
@@ -281,7 +281,7 @@ dbref(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### false
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L116)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L117)]
 
 ```python
 false(*args, **kwargs)
@@ -328,7 +328,7 @@ holds(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### id
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L269)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L270)]
 
 ```python
 id(accessing_obj, accessed_obj, *args, **kwargs)
@@ -353,7 +353,7 @@ inside(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### locattr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L367)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L368)]
 
 ```python
 locattr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -373,7 +373,7 @@ locattr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### none
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L121)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L122)]
 
 ```python
 none(*args, **kwargs)
@@ -384,7 +384,7 @@ none(*args, **kwargs)
 
 
 ### objattr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L354)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L355)]
 
 ```python
 objattr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -401,7 +401,7 @@ objattr(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### objlocattr
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L386)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L387)]
 
 ```python
 objlocattr(accessing_obj, accessed_obj, *args, **kwargs)
@@ -437,7 +437,7 @@ objtag(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pdbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L263)]
 
 ```python
 pdbref(accessing_obj, accessed_obj, *args, **kwargs)
@@ -448,7 +448,7 @@ pdbref(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### perm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L138)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L139)]
 
 ```python
 perm(accessing_obj, accessed_obj, *args, **kwargs)
@@ -475,7 +475,7 @@ perm(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### perm_above
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L205)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L206)]
 
 ```python
 perm_above(accessing_obj, accessed_obj, *args, **kwargs)
@@ -489,7 +489,7 @@ perm_above(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L274)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L275)]
 
 ```python
 pid(accessing_obj, accessed_obj, *args, **kwargs)
@@ -500,7 +500,7 @@ pid(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pperm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L216)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L217)]
 
 ```python
 pperm(accessing_obj, accessed_obj, *args, **kwargs)
@@ -519,7 +519,7 @@ pperm(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### pperm_above
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L231)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L232)]
 
 ```python
 pperm_above(accessing_obj, accessed_obj, *args, **kwargs)
@@ -533,7 +533,7 @@ pperm_above(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### self
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L125)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L126)]
 
 ```python
 self(accessing_obj, accessed_obj, *args, **kwargs)
@@ -583,7 +583,7 @@ superuser(*args, **kwargs)
 
 
 ### tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L463)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L464)]
 
 ```python
 tag(accessing_obj, accessed_obj, *args, **kwargs)
@@ -601,7 +601,7 @@ tag(accessing_obj, accessed_obj, *args, **kwargs)
 
 
 ### true
-[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/locks/lockfuncs.py#L108)]
 
 ```python
 true(*args, **kwargs)

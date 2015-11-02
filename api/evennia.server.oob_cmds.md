@@ -127,7 +127,7 @@ oob_error(session, errmsg, *args, **kwargs)
 
 
 ### oob_list
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L326)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L324)]
 
 ```python
 oob_list(session, mode, *args, **kwargs)
@@ -177,7 +177,7 @@ The command checks so that it cannot repeat itself.
 
 
 ### oob_report
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L219)]
 
 ```python
 oob_report(session, *args, **kwargs)
@@ -209,7 +209,7 @@ to the session of the form `(SEND, fieldname, new_value)`
 
 
 ### oob_return_attribute_report
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L282)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L280)]
 
 ```python
 oob_return_attribute_report(session, fieldname, obj, *args, **kwargs)
@@ -231,7 +231,7 @@ oob_return_attribute_report(session, fieldname, obj, *args, **kwargs)
 
 
 ### oob_return_field_report
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L264)]
 
 ```python
 oob_return_field_report(session, fieldname, obj, *args, **kwargs)
@@ -292,7 +292,7 @@ The command checks so that it cannot repeat itself.
 
 
 ### oob_unreport
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L303)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/oob_cmds.py#L301)]
 
 ```python
 oob_unreport(session, *args, **kwargs)

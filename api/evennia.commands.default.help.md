@@ -98,7 +98,7 @@ __init__(self, **kwargs)
 
 
 ### CmdHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L90)]
 
 ```python
 func(self)
@@ -108,7 +108,7 @@ func(self)
  > Run the dynamic help entry creator.
 
 ### CmdHelp.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L82)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L83)]
 
 ```python
 parse(self)
@@ -122,7 +122,7 @@ parse(self)
 -------------------
 
 ## CmdSetHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L159)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L160)]
 
 
  > edit the help database
@@ -168,7 +168,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L192)]
 
 ```python
 func(self)

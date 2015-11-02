@@ -25,10 +25,13 @@ All commands in Evennia inherit from the 'Command' class in this module.
 
 - object (_builtin_)
   - _**[Command](evennia.commands.command#command)**_
-  - [LockHandler](evennia.locks.lockhandler#lockhandler)
-  - [lazy_property](evennia.utils.utils#lazy_property)
 - type (_builtin_)
   - _**[CommandMeta](evennia.commands.command#commandmeta)**_
+- Sequence
+  - newrange
+- newobject
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
 
 -------------------
 
@@ -37,7 +40,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 -------------------
 
 ## Command
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L90)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L92)]
 
 
  > Base command
@@ -277,7 +280,7 @@ caches are properly updated as well.
 -------------------
 
 ## CommandMeta
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L74)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L76)]
 
 
  > The metaclass cleans up all properties on the class
@@ -285,7 +288,7 @@ caches are properly updated as well.
 
 
 ### CommandMeta.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L80)]
 
 ```python
 __init__(mcs, *args, **kwargs)

@@ -28,16 +28,16 @@ game world, policy info, rules and similar.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - [LockHandler](evennia.locks.lockhandler#lockhandler)
-  - [TagHandler](evennia.typeclasses.tags#taghandler)
-  - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - _**[HelpEntry](evennia.help.models#helpentry)**_
 - Manager
   - [HelpEntryManager](evennia.help.manager#helpentrymanager)
+- newobject
+  - [LockHandler](evennia.locks.lockhandler#lockhandler)
+  - [TagHandler](evennia.typeclasses.tags#taghandler)
+  - [lazy_property](evennia.utils.utils#lazy_property)
 
 -------------------
 

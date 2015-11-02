@@ -44,7 +44,7 @@ total runtime of the server and the current uptime.
 -------------------
 
 ### gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L102)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L103)]
 
 ```python
 gametime(format=False)
@@ -62,7 +62,7 @@ gametime(format=False)
 
 
 ### gametime_to_realtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L120)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L121)]
 
 ```python
 gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
@@ -89,7 +89,7 @@ gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
 
 
 ### realtime_to_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L148)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L149)]
 
 ```python
 realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
@@ -115,7 +115,7 @@ realtime_to_gametime(days=2) -> number of game-world seconds
 
 
 ### runtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L67)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L68)]
 
 ```python
 runtime(format=False)
@@ -134,7 +134,7 @@ runtime(format=False)
 
 
 ### uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L85)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L86)]
 
 ```python
 uptime(format=False)

@@ -34,8 +34,9 @@ transparently through the decorating TypeClass.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
-  - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
-  - [lazy_property](evennia.utils.utils#lazy_property)
+  - newobject
+    - _**[ContentsHandler](evennia.objects.models#contentshandler)**_
+    - [lazy_property](evennia.utils.utils#lazy_property)
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ObjectDBManager](evennia.objects.manager#objectdbmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -51,7 +52,7 @@ transparently through the decorating TypeClass.
 -------------------
 
 ## ContentsHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L28)]
 
 
  > Handles and caches the contents of an object to avoid excessive
@@ -62,7 +63,7 @@ transparently through the decorating TypeClass.
 
 
 ### ContentsHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L34)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L35)]
 
 ```python
 __init__(self, obj)
@@ -80,7 +81,7 @@ __init__(self, obj)
 
 
 ### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L78)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L79)]
 
 ```python
 add(self, obj)
@@ -93,7 +94,7 @@ add(self, obj)
  - **obj** (Object):  object to add
 
 ### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L98)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L99)]
 
 ```python
 clear(self)
@@ -103,7 +104,7 @@ clear(self)
  > Clear the contents cache and re-initialize
 
 ### ContentsHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L57)]
 
 ```python
 get(self, exclude=None)
@@ -119,7 +120,7 @@ get(self, exclude=None)
  - **objects** (list):  the Objects inside this location
 
 ### ContentsHandler.init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L49)]
 
 ```python
 init(self)
@@ -129,7 +130,7 @@ init(self)
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L89)]
 
 ```python
 remove(self, obj)
@@ -146,7 +147,7 @@ remove(self, obj)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L112)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L113)]
 
 
  > All objects in the game use the ObjectDB model to store
@@ -263,7 +264,7 @@ remove(self, obj)
 
 
 ### ObjectDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L199)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -305,7 +306,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L281)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L282)]
 
 ```python
 at_db_location_postsave(self, new)

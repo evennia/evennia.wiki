@@ -103,7 +103,7 @@ commands work can be found in the documentation for [Commands](Commands).
 ## Command details
 
 These are generated from the auto-documentation and are ordered by their source file location in
-`src/commands/default/`.
+`evennia/commands/default/`.
 
 ### `admin.py`
 
@@ -836,7 +836,8 @@ Belongs to the [cmdset](Command Sets) DefaultCharacter ([CharacterCmdSet](https:
     Usage:
       @name obj = name;alias1;alias2
 
-    Rename an object to something new.
+    Rename an object to something new. Use *obj to
+    rename a player.
 ```
 [open source (building.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py)
 

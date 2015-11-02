@@ -40,7 +40,7 @@ Comm system components.
 -------------------
 
 ### dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L32)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L34)]
 
 ```python
 dbref(dbref, reqhash=True)
@@ -60,7 +60,7 @@ dbref(dbref, reqhash=True)
 
 
 ### identify_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L58)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L60)]
 
 ```python
 identify_object(inp)
@@ -80,7 +80,7 @@ identify_object(inp)
 
 
 ### to_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L88)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L90)]
 
 ```python
 to_object(inp, objtype="player")
@@ -102,7 +102,7 @@ to_object(inp, objtype="player")
 -------------------
 
 ## ChannelDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L316)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L318)]
 
 
  > This ChannelManager implements methods for searching and
@@ -192,7 +192,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L415)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L417)]
 
 
  > Wrapper to group the typeclass manager to a consistent name.
@@ -273,7 +273,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 
 ## CommError
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L21)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L23)]
 
 
  > Raised by comm system, to allow feedback to player when caught.
@@ -289,7 +289,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 
 ## MsgManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L136)]
 
 
  > This MsgManager implements methods for searching and manipulating
@@ -314,7 +314,7 @@ get_subscriptions(self, *args, **kwargs)
 
 
 ### MsgManager.get_message_by_id
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L164)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L166)]
 
 ```python
 get_message_by_id(self, idnum)
@@ -330,7 +330,7 @@ get_message_by_id(self, idnum)
  - **message** (Msg):  The message.
 
 ### MsgManager.get_messages_by_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L241)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L243)]
 
 ```python
 get_messages_by_channel(self, channel)
@@ -346,7 +346,7 @@ get_messages_by_channel(self, channel)
  - **messages** (list):  Persistent Msg objects saved for this channel.
 
 ### MsgManager.get_messages_by_receiver
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L217)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L219)]
 
 ```python
 get_messages_by_receiver(self, recipient)
@@ -365,7 +365,7 @@ get_messages_by_receiver(self, recipient)
  - **CommError**:  If the `recipient` is not of a valid type.
 
 ### MsgManager.get_messages_by_sender
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L180)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L182)]
 
 ```python
 get_messages_by_sender(self, sender, exclude_channel_messages=False)
@@ -387,7 +387,7 @@ get_messages_by_sender(self, sender, exclude_channel_messages=False)
  - **CommError**:  For incorrect sender types.
 
 ### MsgManager.identify_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L149)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L151)]
 
 ```python
 identify_object(self, inp)
@@ -405,7 +405,7 @@ identify_object(self, inp)
   "string", "dbref" or None.
 
 ### MsgManager.message_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L254)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L256)]
 
 ```python
 message_search(self, sender=None, receiver=None, freetext=None, \

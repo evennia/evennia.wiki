@@ -27,11 +27,12 @@ which is a non-db version of Attributes.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
-  - [LockHandler](evennia.locks.lockhandler#lockhandler)
-  - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
-    - _**[NickHandler](evennia.typeclasses.attributes#nickhandler)**_
-  - _**[NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)**_
-  - [lazy_property](evennia.utils.utils#lazy_property)
+  - newobject
+    - [LockHandler](evennia.locks.lockhandler#lockhandler)
+    - _**[AttributeHandler](evennia.typeclasses.attributes#attributehandler)**_
+      - _**[NickHandler](evennia.typeclasses.attributes#nickhandler)**_
+    - _**[NAttributeHandler](evennia.typeclasses.attributes#nattributehandler)**_
+    - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
@@ -45,7 +46,7 @@ which is a non-db version of Attributes.
 -------------------
 
 ## Attribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L32)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L33)]
 
 
  > Attributes are things that are specific to different types of objects. For
@@ -116,7 +117,7 @@ which is a non-db version of Attributes.
  *Handler*
 
 ### Attribute.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L166)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L167)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, **kwargs)
@@ -143,7 +144,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 -------------------
 
 ## AttributeHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L192)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L193)]
 
 
  > Handler for adding Attributes to the object.
@@ -151,7 +152,7 @@ access(self, accessing_obj, access_type="read", default=False, **kwargs)
 
 
 ### AttributeHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L202)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L203)]
 
 ```python
 __init__(self, obj)
@@ -268,7 +269,7 @@ clear(self, category=None, accessing_obj=None, default_access=True)
   type `attredit` on the Attribute in question.
 
 ### AttributeHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L242)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L243)]
 
 ```python
 get(self, key=None, default=None, category=None, return_obj=False, \
@@ -308,7 +309,7 @@ get(self, key=None, default=None, category=None, return_obj=False, \
   was found matching `key`.
 
 ### AttributeHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L219)]
 
 ```python
 has(self, key, category=None)
@@ -489,7 +490,7 @@ remove(self, key)
 
 
 ### NickHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L202)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L203)]
 
 ```python
 __init__(self, obj)

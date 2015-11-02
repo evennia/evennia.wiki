@@ -44,7 +44,8 @@ does this for you.
  **Module classes** (classes defined in this module are _**bold**_)
 
 - object (_builtin_)
-  - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
+  - newobject
+    - _**[ChannelHandler](evennia.comms.channelhandler#channelhandler)**_
 - [Command](evennia.commands.command#command)
   - _**[ChannelCommand](evennia.comms.channelhandler#channelcommand)**_
 - [TypedObject](evennia.typeclasses.models#typedobject)
@@ -57,7 +58,7 @@ does this for you.
 -------------------
 
 ## ChannelCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L32)]
 
 
  > Channel
@@ -88,7 +89,7 @@ __init__(self, **kwargs)
 
 
 ### ChannelCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L59)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L60)]
 
 ```python
 func(self)
@@ -99,7 +100,7 @@ func(self)
  > the already formatted input.
 
 ### ChannelCommand.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L84)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L85)]
 
 ```python
 get_extra_info(self, caller, **kwargs)
@@ -115,7 +116,7 @@ get_extra_info(self, caller, **kwargs)
 A string with identifying information to disambiguate the object, conventionally with a preceding space.
 
 ### ChannelCommand.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L51)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L52)]
 
 ```python
 parse(self)
@@ -129,7 +130,7 @@ parse(self)
 -------------------
 
 ## ChannelHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L97)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L98)]
 
 
  > The ChannelHandler manages all active in-game channels and
@@ -143,7 +144,7 @@ parse(self)
 
 
 ### ChannelHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L109)]
 
 ```python
 __init__(self)
@@ -157,7 +158,7 @@ __init__(self)
 
 
 ### ChannelHandler.add_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L158)]
 
 ```python
 add_channel(self, channel)
@@ -177,7 +178,7 @@ handled automatically by one of the deletion methos of
 the Channel itself.
 
 ### ChannelHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L124)]
 
 ```python
 clear(self)
@@ -187,7 +188,7 @@ clear(self)
  > Reset the cache storage.
 
 ### ChannelHandler.get_cmdset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L194)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L195)]
 
 ```python
 get_cmdset(self, source_object)
@@ -206,7 +207,7 @@ get_cmdset(self, source_object)
   access to.
 
 ### ChannelHandler.update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L183)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L184)]
 
 ```python
 update(self)

@@ -26,8 +26,8 @@ functionality.
   - [evennia.utils.eveditor](evennia.utils.eveditor)
   - [evennia.utils.dbserialize](evennia.utils.dbserialize)
   - [evennia.utils.create](evennia.utils.create)
-    - [evennia.utils.logger](evennia.utils.logger)
   - [evennia.utils.batchprocessors](evennia.utils.batchprocessors)
   - [evennia.utils.ansi](evennia.utils.ansi)
     - [evennia.utils.utils](evennia.utils.utils)
+      - [evennia.utils.logger](evennia.utils.logger)
 

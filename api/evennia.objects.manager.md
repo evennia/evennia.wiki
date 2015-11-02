@@ -21,6 +21,8 @@ Custom manager for Objects.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- long (_builtin_)
+  - newint
 - object (_builtin_)
   - chain
 - Node
@@ -39,7 +41,7 @@ Custom manager for Objects.
 -------------------
 
 ## ObjectDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L25)]
 
 
  > This ObjectManager implements methods for searching
@@ -77,7 +79,7 @@ Custom manager for Objects.
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L480)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L481)]
 
 ```python
 clear_all_sessids(self)
@@ -88,7 +90,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectDBManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L407)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -315,7 +317,7 @@ object_search(self, *args, **kwargs)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L488)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L489)]
 
 
 
@@ -331,7 +333,7 @@ object_search(self, *args, **kwargs)
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L480)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L481)]
 
 ```python
 clear_all_sessids(self)
@@ -342,7 +344,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L406)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L407)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
