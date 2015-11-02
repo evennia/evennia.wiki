@@ -80,8 +80,8 @@ not given explicitly). Note that the ``hook_key`` is not part of this
 identification, so if you add two tickers with the same interval and
 want them to call different hooks, you must use ``idstring`` to separate
 them, otherwise the second ticker you add will overwrite the first one.
-So to delete remove an object from a specific ticker later you must
-specify it completely:
+So to remove an object from a specific ticker later you must specify it
+completely:
 
 .. code:: python
 

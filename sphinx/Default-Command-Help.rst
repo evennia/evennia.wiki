@@ -4,8 +4,8 @@ Default Command Help
 *This wiki page is auto-generated. Do not modify, your changes will be
 lost.*
 
-| The full set of default Evennia commands currently contains 89
-commands in 10 source files.
+| The full set of default Evennia commands currently contains 88
+commands in 9 source files.
 | Our policy for adding default commands is outlined `here`_. More
 information about how
 | commands work can be found in the documentation for `Commands`_.
@@ -37,7 +37,6 @@ A-Z
 -  `@desc`_ - describe an object
 -  `@destroy`_ - permanently delete objects
 -  `@dig`_ - build new rooms and connect them to the current location
--  `@editor`_ - Start editor
 -  `@emit`_ - admin command for emitting message to multiple objects
 -  `@examine`_ - get detailed information about an object
 -  `@find`_ - search the database for objects
@@ -111,7 +110,7 @@ Command details
 
 | These are generated from the auto-documentation and are ordered by
 their source file location in
-| ``src/commands/default/``.
+| ``evennia/commands/default/``.
 
 ``admin.py``
 ~~~~~~~~~~~~
@@ -353,7 +352,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 ~~~~~~~~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py>`__
 
 @batchcode (CmdBatchCode)
 ^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -417,7 +416,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 ~~~~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/building.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py>`__
 
 @alias (CmdSetObjAlias)
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -881,7 +880,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         Usage:
           @name obj = name;alias1;alias2
 
-        Rename an object to something new.
+        Rename an object to something new. Use *obj to
+        rename a player.
 
 `open source (building.py)`_
 
@@ -963,6 +963,9 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @set <obj>/<attr> =
           @set <obj>/<attr>
           @set *<player>/attr = <value>
+
+        Switch:
+            edit: Open the line editor (string values only)
 
         Sets attributes on objects. The second form clears
         a previously set attribute while the last form
@@ -1277,7 +1280,7 @@ Belongs to the `cmdset`_ (``_).
 ~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py>`__
 
 @cboot (CmdCBoot)
 ^^^^^^^^^^^^^^^^^
@@ -1655,7 +1658,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 ~~~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/general.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py>`__
 
 access (CmdAccess)
 ^^^^^^^^^^^^^^^^^^
@@ -1919,7 +1922,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 ~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/help.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py>`__
 
 @help (CmdSetHelp)
 ^^^^^^^^^^^^^^^^^^
@@ -1985,41 +1988,11 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
 `open source (help.py)`_
 
-``lineeditor.py``
-~~~~~~~~~~~~~~~~~
-
-`View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py>`__
-
-@editor (CmdEditor)
-^^^^^^^^^^^^^^^^^^^
-
-Belongs to the `cmdset`_ (``_).
-
--  key = `"@editor`_"
--  aliases = ['@edit'\ ]
--  `locks`_ = “cmd:perm(editor) or perm(Builders)”
--  `help\_category`_ = “Building”
--  ``__doc__`` string (`auto-help`_):
-
-::
-
-        Start editor
-
-        Usage:
-            @editor <obj>/<attr>
-
-        This will start Evennia's powerful line editor to edit an
-        Attribute. The editor has a host of commands on its own. Use :h
-        for a list of commands.
-
-`open source (lineeditor.py)`_
-
 ``player.py``
 ~~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/player.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/player.py>`__
 
 @charcreate (CmdCharCreate)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2307,7 +2280,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 ~~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/system.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py>`__
 
 @about (CmdAbout)
 ^^^^^^^^^^^^^^^^^
@@ -2613,7 +2586,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 ~~~~~~~~~~~~~~~~~
 
 `View
-Source <https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py>`__
+Source <https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py>`__
 
 \_\_unloggedin\_look\_command (CmdUnconnectedLook)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -2767,7 +2740,6 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _@desc: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-desc-cmddesc
 .. _@destroy: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-destroy-cmddestroy
 .. _@dig: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-dig-cmddig
-.. _@editor: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-editor-cmdeditor
 .. _@emit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit
 .. _@examine: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine
 .. _@find: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind
@@ -2830,16 +2802,16 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _quit: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit
 .. _say: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-say-cmdsay
 .. _who: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho
-.. _View Source: https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py
+.. _View Source: https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py
 .. _cmdset: Command-Sets.html
-.. _CharacterCmdSet: https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_character.py
+.. _CharacterCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py
 .. _"@ban: mailto:"@ban
 .. _locks: Locks.html
 .. _help\_category: Help-System.html
 .. _auto-help: Help-System.html
-.. _open source (admin.py): https://github.com/evennia/evennia/tree/master/src/commands/default/admin.py
+.. _open source (admin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/admin.py
 .. _"@boot: mailto:"@boot
-.. _PlayerCmdSet: https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_player.py
+.. _PlayerCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_player.py
 .. _"@delplayer: mailto:"@delplayer
 .. _"@emit: mailto:"@emit
 .. _"@perm: mailto:"@perm
@@ -2847,10 +2819,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@userpassword: mailto:"@userpassword
 .. _"@wall: mailto:"@wall
 .. _"@batchcode: mailto:"@batchcode
-.. _open source (batchprocess.py): https://github.com/evennia/evennia/tree/master/src/commands/default/batchprocess.py
+.. _open source (batchprocess.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/batchprocess.py
 .. _"@batchcommands: mailto:"@batchcommands
 .. _"@alias: mailto:"@alias
-.. _open source (building.py): https://github.com/evennia/evennia/tree/master/src/commands/default/building.py
+.. _open source (building.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/building.py
 .. _"@cmdsets: mailto:"@cmdsets
 .. _"@copy: mailto:"@copy
 .. _"@cpattr: mailto:"@cpattr
@@ -2875,9 +2847,9 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@typeclass: mailto:"@typeclass
 .. _"@unlink: mailto:"@unlink
 .. _"@wipe: mailto:"@wipe
-.. _: https://github.com/evennia/evennia/tree/master/src/commands/default/
+.. _: https://github.com/evennia/evennia/tree/master/evennia/commands/default/
 .. _"@cboot: mailto:"@cboot
-.. _open source (comms.py): https://github.com/evennia/evennia/tree/master/src/commands/default/comms.py
+.. _open source (comms.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py
 .. _"@ccreate: mailto:"@ccreate
 .. _"@cdesc: mailto:"@cdesc
 .. _"@cdestroy: mailto:"@cdestroy
@@ -2887,13 +2859,11 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@cwho: mailto:"@cwho
 .. _"@irc2chan: mailto:"@irc2chan
 .. _"@rss2chan: mailto:"@rss2chan
-.. _open source (general.py): https://github.com/evennia/evennia/tree/master/src/commands/default/general.py
+.. _open source (general.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py
 .. _"@help: mailto:"@help
-.. _open source (help.py): https://github.com/evennia/evennia/tree/master/src/commands/default/help.py
-.. _"@editor: mailto:"@editor
-.. _open source (lineeditor.py): https://github.com/evennia/evennia/tree/master/src/commands/default/lineeditor.py
+.. _open source (help.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py
 .. _"@charcreate: mailto:"@charcreate
-.. _open source (player.py): https://github.com/evennia/evennia/tree/master/src/commands/default/player.py
+.. _open source (player.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/player.py
 .. _"@color: mailto:"@color
 .. _"@ic: mailto:"@ic
 .. _"@ooc: mailto:"@ooc
@@ -2901,10 +2871,10 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@password: mailto:"@password
 .. _"@quell: mailto:"@quell
 .. _"@quit: mailto:"@quit
-.. _SessionCmdSet: https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_session.py
+.. _SessionCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_session.py
 .. _"@sessions: mailto:"@sessions
 .. _"@about: mailto:"@about
-.. _open source (system.py): https://github.com/evennia/evennia/tree/master/src/commands/default/system.py
+.. _open source (system.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py
 .. _"@objects: mailto:"@objects
 .. _"@py: mailto:"@py
 .. _"@reload: mailto:"@reload
@@ -2914,5 +2884,5 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _"@service: mailto:"@service
 .. _"@shutdown: mailto:"@shutdown
 .. _"@time: mailto:"@time
-.. _UnloggedinCmdSet: https://github.com/evennia/evennia/tree/master/src/commands/default/cmdset_unloggedin.py
-.. _open source (unloggedin.py): https://github.com/evennia/evennia/tree/master/src/commands/default/unloggedin.py
+.. _UnloggedinCmdSet: https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_unloggedin.py
+.. _open source (unloggedin.py): https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py

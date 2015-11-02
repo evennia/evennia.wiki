@@ -30,6 +30,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 *Let us know if you don't find your project here!*
 
+- [EvCast video series](https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl) - Tutorial videos explaining installing Evennia, basic Python etc. 
 - [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
 - [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only).
 - [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror of a slightly older Evennia version. Announcement [here]

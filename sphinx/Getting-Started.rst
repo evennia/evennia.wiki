@@ -18,7 +18,7 @@ For you who are extremely impatient, here’s the gist of getting a
 vanilla Evennia install running.
 
 #. Download and install Python and GIT. Start a Console/Terminal
-#. ``pip install virtualenv``
+#. ``pip install virtualenv`` (may need to be root/admin)
 #. ``cd`` to some place to put your virtualenv
 #. ``virtualenv pyenv``
 #. ``source pyenv/bin/activate`` (Linux, Mac),
@@ -37,8 +37,8 @@ vanilla Evennia install running.
    web browser to ``http://localhost:8000`` or a MUD telnet client to
    ``localhost:4000``.
 
-One of our devs also `made a video`_ explaining the installation, check
-it out!
+There is also a `video tutorial on installing Evennia`_ made by one of
+our devs, check it out!
 
 Read on for more detailed instructions.
 
@@ -72,7 +72,7 @@ Installed automatically:
 -  `Twisted`_ (v12.0+)
 -  `ZopeInterface`_ (v3.0+) - usually included in Twisted packages
 -  Windows users need `pypiwin32`_.
--  `Django`_ (v1.7+, be warned that latest dev version is usually
+-  `Django`_ (v1.8+, be warned that latest dev version is usually
    untested with Evennia)
 -  `Pillow`_ (Python Image Library). This is often distributed with
    Django. As a backup you can also try the older `PIL`_, on which
@@ -112,13 +112,12 @@ mysql as your database, you should ``apt-get install python-mysqldb`` as
 well.
 
 We will henceforth use ``pip`` to install the remaining python packages
-we need. Go to a directory where you want to host your python
-development:
+we need. Go to a directory where you want to do your python development:
 
 ::
 
     cd /path/to/my/pythondevel/
-    pip install virtualenv 
+    sudo pip install virtualenv 
     virtualenv pyenv
 
     Note: If your computer has Python3 configured as default Python
@@ -172,6 +171,12 @@ Henceforth you just stand in the ``evennia`` directory and use
     when you update the git repository.
 
 Evennia and all its dependencies are now installed.
+
+    Under some not-updated Linux distributions you may run into errors
+    with a too-old ``setuptools`` or missing ``functools``. If so,
+    update your environment with
+    ``pip install --upgrade pip wheel setuptools``. Then try
+    ``pip install -e .`` again.
 
 MacOSX
 ^^^^^^
@@ -414,7 +419,7 @@ PyPy is working:
 If this works Evennia is running under pypy. If you get an ImportError
 there was some problem and normal cPython is still being used.
 
-.. _made a video: https://youtu.be/tjiS2Bx5xb0
+.. _video tutorial on installing Evennia: https://youtu.be/tjiS2Bx5xb0
 .. _Python: http://www.python.org
 .. _Pip: https://pypi.python.org/pypi/pip
 .. _virtualenv: http://pypi.python.org/pypi/virtualenv

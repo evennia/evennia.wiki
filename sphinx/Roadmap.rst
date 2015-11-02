@@ -47,18 +47,23 @@ This concerns development towards an Evennia Pypi package, to allow for
    that MXP could in principle support this as well but it would need to
    be examined just how “modern” MXP actually is for a Python
    implementation not limited to telnet.
-#. `#709`_ **Convert docstrings for api2md** - this means converting
-   docs to use “Google-style” formatting, which is both readable
-   in-source as well as parseable into pretty output by our own api2md
-   converter.
-#. `#120`_ **Add more unittests** - this involves unittests for the main
-   sub-packages in ``evennia/``
+#. [STRIKEOUT:`#709`_ **Convert docstrings for api2md**] - this means
+   converting docs to use “Google-style” formatting, which is both
+   readable in-source as well as parseable into pretty output by our own
+   api2md converter.
 #. [STRIKEOUT:`#604`_ **Game initializer script**] - this will probably
    merge with a general restructuring of the entire package (see next
    section).
 #. [STRIKEOUT:**Merge manage.py into evennia.py**] for succinctness
+#. `#120`_ **Add more unittests** - this involves unittests for the main
+   sub-packages in ``evennia/``
+#. `#846`_ **Establish third-party-client support grid** - this will
+   likely lead to updates in handhshake protocol and OOB extensions.
+#. Finish `Web expansion milestone`_ in order to present a coherent web
+   presence.
 #. **Move to a master/stable cycle** with formal releases (probably in a
-   “stable” branch). Versioning scheme is not determined at this point.
+   “stable” branch). Versioning scheme is not yet determined at this
+   point.
 #. An evennia **Pypi release package** for “stable” releases.
 
 *To be continued …*
@@ -73,5 +78,7 @@ This concerns development towards an Evennia Pypi package, to allow for
 .. _#207: https://github.com/evennia/evennia/issues/207
 .. _#502: https://github.com/evennia/evennia/issues/502
 .. _#709: https://github.com/evennia/evennia/issues/649
-.. _#120: https://github.com/evennia/evennia/issues/120
 .. _#604: https://github.com/evennia/evennia/issues/604
+.. _#120: https://github.com/evennia/evennia/issues/120
+.. _#846: https://github.com/evennia/evennia/issues/846
+.. _Web expansion milestone: https://github.com/evennia/evennia/wiki/Roadmap#Web_expansion_milestone

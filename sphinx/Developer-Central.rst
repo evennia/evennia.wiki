@@ -27,8 +27,8 @@ Evennia API
 -  `evennia - the flat API`_
 -  `Running and Testing Python code`_
 
-Core components
-^^^^^^^^^^^^^^^
+Core components and protocols
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 -  `Server and Portal`_
 -  `Adding new Portal/Server protocols`_
@@ -39,10 +39,10 @@ Core components
 -  `Running and writing unit tests`_
 -  `Profiler`_
 
-Commands
-^^^^^^^^
+In-game Commands
+^^^^^^^^^^^^^^^^
 
--  `Command System`_
+-  `Command System overview`_
 -  `Commands`_
 -  `Command Sets`_
 -  `Command Auto-help`_
@@ -50,22 +50,21 @@ Commands
 Typeclasses and related concepts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
--  `General about Typeclasses`_
--  `Attributes`_
--  `Nicks`_
--  `Tags`_
-
-   -  `Tags for Aliases and Permissions`_
-
--  `Objects`_
--  `Characters`_
--  `Rooms`_
--  `Exits`_
--  `Players`_
--  `Communications`_
--  `Channels`_
--  `Scripts`_
--  `TickerHandler`_
+-  [[General about Typeclasses\|Typeclasses]]
+-  [[Objects]]
+-  [[Characters\|Objects#characters]]
+-  [[Rooms\|Objects#rooms]]
+-  [[Exits\|Objects#exits]]
+-  [[Players]]
+-  [[Communications]]
+-  [[Channels\|Communications#channels]]
+-  [[Scripts]]
+-  [[TickerHandler]]
+-  [[Attributes]]
+-  [[Nicks]]
+-  [[Tags]]
+-  [[Tags for Aliases and
+   Permissions\|Tags#using-aliases-and-permissions]]
 
 Other systems
 ^^^^^^^^^^^^^
@@ -74,7 +73,7 @@ Other systems
 -  `Permissions`_
 -  `Help System`_
 -  `Web`_
--  `Utils`_
+-  `General coding utilities`_
 -  `Utils in evennia.utils.utils`_
 -  `Game time`_
 -  `Game Menus`_ (EvMenu)
@@ -114,29 +113,15 @@ Developer brainstorms and whitepages
 .. _Adding new database models: New-Models.html
 .. _Running and writing unit tests: Unit-Testing.html
 .. _Profiler: Profiling.html
-.. _Command System: Command-System.html
+.. _Command System overview: Command-System.html
 .. _Commands: Commands.html
 .. _Command Sets: Command-Sets.html
 .. _Command Auto-help: Help-System#command-auto-help-system
-.. _General about Typeclasses: Typeclasses.html
-.. _Attributes: Attributes.html
-.. _Nicks: Nicks.html
-.. _Tags: Tags.html
-.. _Tags for Aliases and Permissions: Tags#using-aliases-and-permissions
-.. _Objects: Objects.html
-.. _Characters: Objects#Characters
-.. _Rooms: Objects#Rooms
-.. _Exits: Objects#Exits
-.. _Players: Players.html
-.. _Communications: Communications.html
-.. _Channels: https://github.com/evennia/evennia/wiki/Communications#channels
-.. _Scripts: Scripts.html
-.. _TickerHandler: TickerHandler.html
 .. _Locks: Locks.html
 .. _Permissions: Locks#Permissions
 .. _Help System: Help-System.html
 .. _Web: Web%20features
-.. _Utils: Coding-Utils.html
+.. _General coding utilities: Coding-Utils.html
 .. _Utils in evennia.utils.utils: evennia.utils.utils
 .. _Game time: Coding-Utils#game-time
 .. _Game Menus: EvMenu.html

@@ -22,40 +22,40 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [evennia - the flat API](Evennia-API)
   - [Running and Testing Python code](Execute Python Code)
 
-#### Core components
+#### Core components and protocols
 
 - [Server and Portal](Portal and Server)
   - [Adding new Portal/Server protocols](Custom-Protocols)
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server Conf)
- - [Out-of-band communication](OOB)
- - [Adding new database models](New Models)
- - [Running and writing unit tests](Unit Testing)
- - [Profiler](Profiling) 
+- [Out-of-band communication](OOB)
+- [Adding new database models](New Models)
+- [Running and writing unit tests](Unit Testing)
+- [Profiler](Profiling) 
 
-#### Commands
+#### In-game Commands
 
-- [Command System](Command System)
-  - [Commands](Commands) 
-  - [Command Sets](Command Sets)
-  - [Command Auto-help](Help-System#command-auto-help-system)
+- [Command System overview](Command System)
+- [Commands](Commands) 
+- [Command Sets](Command Sets)
+- [Command Auto-help](Help-System#command-auto-help-system)
 
 #### Typeclasses and related concepts
 
-- [General about Typeclasses](Typeclasses)
-  - [Attributes](Attributes)
-  - [Nicks](Nicks)
-  - [Tags](Tags)
-    - [Tags for Aliases and Permissions](Tags#using-aliases-and-permissions)
-- [Objects](Objects)
-  - [Characters](Objects#Characters)
-  - [Rooms](Objects#Rooms)
-  - [Exits](Objects#Exits)
-- [Players](Players)
-- [Communications](Communications)
-  - [Channels](https://github.com/evennia/evennia/wiki/Communications#channels)
-- [Scripts](Scripts)
-  - [TickerHandler](TickerHandler)
+- [[General about Typeclasses|Typeclasses]]
+- [[Objects]]
+  - [[Characters|Objects#characters]]
+  - [[Rooms|Objects#rooms]]
+  - [[Exits|Objects#exits]]
+- [[Players]]
+- [[Communications]]
+  - [[Channels|Communications#channels]]
+- [[Scripts]]
+  - [[TickerHandler]]
+- [[Attributes]]
+- [[Nicks]]
+- [[Tags]]
+  - [[Tags for Aliases and Permissions|Tags#using-aliases-and-permissions]]
 
 #### Other systems
 
@@ -63,17 +63,17 @@ This page serves as a central nexus for information on using Evennia as well as 
    - [Permissions](Locks#Permissions)
 - [Help System](Help System)
 - [Web](Web features)
-- [Utils](Coding Utils)
+- [General coding utilities](Coding Utils)
   - [Utils in evennia.utils.utils](evennia.utils.utils)
-  - [Game time](Coding-Utils#game-time)
-  - [Game Menus](EvMenu) (EvMenu)
-  - [Text paging/scrolling](EvMore) (EvMore)
-  - [Text Line Editor](EvEditor) (EvEditor)
-  - [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
-  - [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
-  - [Spawner](Spawner)
-  - [Inlinefuncs](TextTags#inline-functions)
-  - [Asynchronous execution](Async Process)
+- [Game time](Coding-Utils#game-time)
+- [Game Menus](EvMenu) (EvMenu)
+- [Text paging/scrolling](EvMore) (EvMore)
+- [Text Line Editor](EvEditor) (EvEditor)
+- [Text Tables](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) (EvTable)
+- [Text Form generation](https://github.com/evennia/evennia/wiki/evennia.utils.evform) (EvForm)
+- [Spawner](Spawner)
+- [Inlinefuncs](TextTags#inline-functions)
+- [Asynchronous execution](Async Process)
 
 ### Developer brainstorms and whitepages
 

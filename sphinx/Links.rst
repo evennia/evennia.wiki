@@ -43,6 +43,8 @@ Third-party Evennia utilities and resources
 
 *Let us know if you don’t find your project here!*
 
+-  `EvCast video series`_ - Tutorial videos explaining installing
+   Evennia, basic Python etc.
 -  `Evennia-docker`_ - Evennia in a `Docker container`_ for quick
    install and deployment in just a few commands.
 -  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
@@ -170,6 +172,7 @@ Credits
 .. _Ellorias: https://sites.google.com/site/elloriasgame/
 .. _Deep Shadows: https://www.deepshadowsmush.com/
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
+.. _EvCast video series: https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl
 .. _Evennia-docker: https://github.com/gtaylor/evennia-docker
 .. _Docker container: https://www.docker.com/
 .. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE

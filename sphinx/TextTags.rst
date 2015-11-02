@@ -307,7 +307,7 @@ To add new inlinefuncs, edit the file
 
 *All globally defined functions in this module* are considered inline
 functions by the system. The only exception is functions whose name
-starts with an underscore ``_``. An inlinefunc must be on the following
+starts with an underscore ``_``. An inlinefunc must be of the following
 form:
 
 .. code:: python
@@ -319,10 +319,10 @@ form:
 where ``text`` is the text between the starting ``{funcname(*args)`` tag
 and the ending ``{/funcname`` tag. If no ``{/funcname`` was given, this
 will be the empty string ``""``. The inline function is expected to
-clean arguments and check so that they are valid - and if not, use
-default values. If no defaults can be given, the unmodified ``text``
-should be returned. An inlinefunc should never cause a traceback (but it
-could log errors if appropriate).
+clean arguments and check that they are valid - and if not, use default
+values. If no defaults can be given, the unmodified ``text`` should be
+returned. An inlinefunc should never cause a traceback (but it could log
+errors if appropriate).
 
 Note that whereas the function should accept ``**kwargs``, keyword input
 is *not* supported from the text input, only arguments. The ``kwargs``
@@ -335,12 +335,11 @@ opened up for your inline functions. This is showcased by the default
 currently puppeted object’s key to make sure to show a different name
 depending on who sees the string.
 
-| The ``INLINEFUNC_MODULES`` setting is a list that decides which
-modules should be parsed for inline function defintions. The list is
-read from left to right so if you want to overload default functions you
-just have to put your custom module-paths later in the list and name
-your
-| functions the same as default ones.
+The ``INLINEFUNC_MODULES`` setting is a list that decides which modules
+should be parsed for inline function definitions. The list is read from
+left to right so if you want to overload default functions you just have
+to put your custom module-paths later in the list and name your
+functions the same as default ones.
 
 .. _Understanding Color Tags: Understanding-Color-Tags.html
 .. _here: Manually-Configuring-Colour.html

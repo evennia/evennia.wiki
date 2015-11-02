@@ -12,7 +12,7 @@ The in-game command for setting locks on objects is `@lock`:
 
      > @lock obj = <lockstring>
 
-The `<lockstring>` is a string on a certain form that defines the behaviour of the lock. We will go into more detail on how `<lockstring>` should look in the next section.
+The `<lockstring>` is a string of a certain form that defines the behaviour of the lock. We will go into more detail on how `<lockstring>` should look in the next section.
 
 Code-wise, Evennia handles locks through what is usually called `locks` on all relevant entities. This is a handler that allows you to add, delete and check locks. 
 
@@ -296,7 +296,7 @@ If you wanted to set this up in python code, it would look something like this:
     box = create_object(None, key="box")
     box.locks.add("get:attr_gt(strength, 50)")
     
-    # or we can assign locks in one goright away
+    # or we can assign locks in one go right away
     box = create_object(None, key="box", locks="get:attr_gt(strength, 50)")
     
     # set the attributes

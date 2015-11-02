@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 96 entries in the wiki.
+There are 98 entries in the wiki.
 
 -  `Adding command tutorial`_ - First steps for changing commands.
 -  `Adding object typeclass tutorial`_ - Describes adding a simple
@@ -101,6 +101,7 @@ There are 96 entries in the wiki.
 -  `New models`_ - Expanding the database with new models (advanced).
 -  `Nicks`_ - Re-naming how to access and find other entities, without
    modifying them.
+-  `Npc shop tutorial`_ - A page about Npc shop tutorial.
 -  `Objects`_ - Describes the basic Object typeclass - the base for all
    in-game things.
 -  `Online setup`_ - Goes through the options for getting your game
@@ -111,6 +112,7 @@ There are 96 entries in the wiki.
 -  `Portal and server`_ - The two processes that make up the running
    Evennia server are described.
 -  `Profiling`_ - A page about Profiling.
+-  `Python 3`_ - A page about Python 3.
 -  `Quirks`_ - Some less-than-intuitive things we know people have
    trouble getting their heads around.
 -  `Roadmap`_ - A tentative list of future Evennia milestones
@@ -118,6 +120,7 @@ There are 96 entries in the wiki.
 -  `Screenshot`_ - A screenshot of Evennia running.
 -  `Scripts`_ - Controls time and can store data that has no in-game
    existence.
+-  `Security`_ - A page about Security.
 -  `Server conf`_ - Some things to remember when dealing with the
    settings.py file.
 -  `Sessions`_ - Summarizes the use of Sessions.
@@ -166,7 +169,6 @@ There are 96 entries in the wiki.
    abilities.
 -  `Web tutorial`_ - Gives examples on how to customize the the web
    interface.
--  `Wiki index`_ - This very index.
 -  `Zones`_ - Using Tags to implement game Zones.
 
 .. _Adding command tutorial: Adding-Command-Tutorial.html
@@ -224,17 +226,20 @@ There are 96 entries in the wiki.
 .. _Manually configuring colour: Manually-Configuring-Colour.html
 .. _New models: New-Models.html
 .. _Nicks: Nicks.html
+.. _Npc shop tutorial: NPC-shop-Tutorial.html
 .. _Objects: Objects.html
 .. _Online setup: Online-Setup.html
 .. _Oob: OOB.html
 .. _Players: Players.html
 .. _Portal and server: Portal-And-Server.html
 .. _Profiling: Profiling.html
+.. _Python 3: Python-3.html
 .. _Quirks: Quirks.html
 .. _Roadmap: Roadmap.html
 .. _Rss: RSS.html
 .. _Screenshot: Screenshot.html
 .. _Scripts: Scripts.html
+.. _Security: Security.html
 .. _Server conf: Server-Conf.html
 .. _Sessions: Sessions.html
 .. _Soft code: Soft-Code.html
@@ -263,5 +268,4 @@ There are 96 entries in the wiki.
 .. _Web character view tutorial: Web-Character-View-Tutorial.html
 .. _Web features: Web-Features.html
 .. _Web tutorial: Web-Tutorial.html
-.. _Wiki index: Wiki-Index.html
 .. _Zones: Zones.html

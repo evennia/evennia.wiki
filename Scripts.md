@@ -82,6 +82,8 @@ Running methods (usually called automatically by the engine, but possible to als
 - `force_repeat()` - this will forcibly step the script, regardless of when it would otherwise have fired. The timer will reset and the `at_repeat()` hook is called as normal. This also counts towards the total number of repeats, if limited. 
 - `time_until_next_repeat()` - for timed scripts, this returns the time in seconds until it next fires. Returns `None` if `interval==0`.
 - `remaining_repeats()` - if the Script should run a limited amount of times, this tells us how many are currently left.  
+- `reset_callcount(value=0)` - this allows you to reset the number of times the Script has fired. It only makes sense if `repeats > 0`. 
+- `restart(interval=None, repeats=None, start_delay=None)` - this method allows you to restart the Script in-place with different run settings. If you do, the `at_stop` hook will be called and the Script brought to a halt, then the `at_script` hook will be called as the Script starts up, possibly with different settings. Any keyword left at `None` means to use the previous value of that property. 
 
 ## Defining new Scripts
 

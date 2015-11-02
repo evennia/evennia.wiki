@@ -227,4 +227,4 @@ read the full Django tutorial to get a better idea of what it can do.
 
 .. _Basic Web tutorial: Web-Tutorial.html
 .. _here: https://docs.python.org/2/howto/regex.html
-.. _You can find Django’s tutorial here: https://docs.djangoproject.com/en/1.7/intro/tutorial01/
+.. _You can find Django’s tutorial here: https://docs.djangoproject.com/en/1.8/intro/tutorial01/

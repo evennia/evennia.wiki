@@ -50,7 +50,7 @@ Web server
     # Required for security. Change this to the IP your 
     # server can be reached at (normally the same 
     # as TELNET_INTERFACES)
-    WEBSERVER_INTERFACES = [`0.0.0.0`]
+    WEBSERVER_INTERFACES = ['0.0.0.0']
     # Required for security, protecting against 
     # man-in-the-middle attacks. Change  it to your server's 
     # IP address as above when you run a production server. 
@@ -73,8 +73,10 @@ Web client
 
     # Required. Change this to the main IP address of your server.
     WEBSOCKET_CLIENT_INTERFACE = '0.0.0.0'
-    # Required. Change to the IP or address where the client can reach 
-    # your server. The ws:// part is required. 
+    # Optional and needed only if using a proxy or similar. Change 
+    # to the IP or address where the client can reach 
+    # your server. The ws:// part is then required. If not given, the client
+    # will use its host location.  
     WEBSOCKET_CLIENT_URL = "ws://localhost"
     # Required. Change to a free port for the websocket client to reach
     # the server on. This will be automatically appended 

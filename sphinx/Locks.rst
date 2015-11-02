@@ -32,7 +32,7 @@ The in-game command for setting locks on objects is ``@lock``:
 
      > @lock obj = <lockstring>
 
-The ``<lockstring>`` is a string on a certain form that defines the
+The ``<lockstring>`` is a string of a certain form that defines the
 behaviour of the lock. We will go into more detail on how
 ``<lockstring>`` should look in the next section.
 
@@ -517,7 +517,7 @@ like this:
         box = create_object(None, key="box")
         box.locks.add("get:attr_gt(strength, 50)")
         
-        # or we can assign locks in one goright away
+        # or we can assign locks in one go right away
         box = create_object(None, key="box", locks="get:attr_gt(strength, 50)")
         
         # set the attributes

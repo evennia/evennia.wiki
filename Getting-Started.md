@@ -12,7 +12,7 @@ This will help you download, install and start Evennia for the first time.
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
 
 1. Download and install Python and GIT. Start a Console/Terminal
-1. `pip install virtualenv`
+1. `pip install virtualenv` (may need to be root/admin)
 1. `cd` to some place to put your virtualenv
 1. `virtualenv pyenv`
 1. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
@@ -27,7 +27,7 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `evennia start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
 
-One of our devs also [made a video](https://youtu.be/tjiS2Bx5xb0) explaining the installation, check it out!
+There is also a [video tutorial on installing Evennia](https://youtu.be/tjiS2Bx5xb0) made by one of our devs, check it out!
 
 Read on for more detailed instructions. 
 
@@ -50,7 +50,7 @@ As far as operating systems go, any system with Python support should work.
 - [Twisted](http://twistedmatrix.com) (v12.0+)
  - [ZopeInterface](http://www.zope.org/Products/ZopeInterface) (v3.0+)  - usually included in Twisted packages
  - Windows users need [pypiwin32](https://pypi.python.org/pypi/pypiwin32).
-- [Django](http://www.djangoproject.com) (v1.7+, be warned that latest dev version is usually untested with Evennia)
+- [Django](http://www.djangoproject.com) (v1.8+, be warned that latest dev version is usually untested with Evennia)
  - [Pillow](http://python-imaging.github.io/) (Python Image Library). This is often distributed with Django. As a backup you can also try the older [PIL](http://www.pythonware.com/products/pil), on which Pillow is based.
 
 #### Optional install:
@@ -72,11 +72,11 @@ apt-get install python git python-pip
 
 If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you later get errors with a missing `Python.h` when installing `Pillow`, you should `apt-get install python-dev` as well. If you plan on using mysql as your database, you should `apt-get install python-mysqldb` as well.
 
-We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to host your python development: 
+We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development: 
 
 ```
 cd /path/to/my/pythondevel/
-pip install virtualenv 
+sudo pip install virtualenv 
 virtualenv pyenv
 ```
 
@@ -111,6 +111,9 @@ pip install -e .
 > **Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
 
 Evennia and all its dependencies are now installed.
+
+> Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install -e .` again. 
+
 
 #### MacOSX
 

@@ -141,7 +141,10 @@ The Object Typeclass defines many more *hook methods* beyond
 When implementing your custom objects, you will inherit from the base
 parent and overload these hooks with your own custom code. See
 ``evennia.objects.objects`` for an updated list of all the available
-hooks. ## Subclasses of ``Object``
+hooks or the `API for DefaultObject here`_.
+
+Subclasses of ``Object``
+------------------------
 
 There are three special subclasses of *Object* in default Evennia -
 *Characters*, *Rooms* and *Exits*. The reason they are separated is
@@ -237,6 +240,7 @@ message. If this is not found, the Exit will instead call
 .. _Nick: Nicks.html
 .. _Player: Players.html
 .. _command sets: Commands#Command_Sets
+.. _API for DefaultObject here: evennia.objects.objects#defaultobject
 .. _Players: Players.html
 .. _Default Commandset: Commands#Command_Sets
 .. _Transit Command: Commands.html

@@ -24,11 +24,13 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. ~~[#529](https://github.com/evennia/evennia/issues/529) **Refactor Attribute/Tag handlers**~~ - this is an internal structure change that leads to more logical code.
  1. ~~[#208](https://github.com/evennia/evennia/issues/208) **Add GMCP**~~ - OOB protocol, to supplement the already supported MSDP.
  1. ~~[#207](https://github.com/evennia/evennia/issues/207) **Add MXP/inline text format**~~ - telnet text decoration protocol. Note that there is also a suggestion for a more extensive dynamic text formatting protocol (see [#502](https://github.com/evennia/evennia/issues/502)); it may be that MXP could in principle support this as well but it would need to be examined just how "modern" MXP actually is for a Python implementation not limited to telnet. 
- 1. [#709](https://github.com/evennia/evennia/issues/649) **Convert docstrings for api2md** - this means converting docs to use "Google-style" formatting, which is both readable in-source as well as parseable into pretty output by our own api2md converter. 
- 1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for the main sub-packages in `evennia/`
+ 1. ~~[#709](https://github.com/evennia/evennia/issues/649) **Convert docstrings for api2md**~~ - this means converting docs to use "Google-style" formatting, which is both readable in-source as well as parseable into pretty output by our own api2md converter. 
  1. ~~[#604](https://github.com/evennia/evennia/issues/604) **Game initializer script**~~ - this will probably merge with a general restructuring of the entire package (see next section).
  1. ~~**Merge manage.py into evennia.py**~~ for succinctness 
- 1. **Move to a master/stable cycle** with formal releases (probably in a "stable" branch). Versioning scheme is not determined at this point.
+ 1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for the main sub-packages in `evennia/`
+ 1. [#846](https://github.com/evennia/evennia/issues/846) **Establish third-party-client support grid** - this will likely lead to updates in handhshake protocol and OOB extensions. 
+ 1. Finish [Web expansion milestone](https://github.com/evennia/evennia/wiki/Roadmap#Web_expansion_milestone) in order to present a coherent web presence.
+ 1. **Move to a master/stable cycle** with formal releases (probably in a "stable" branch). Versioning scheme is not yet determined at this point.
  1. An evennia **Pypi release package** for "stable" releases. 
 
 *To be continued ...*
