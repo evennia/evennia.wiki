@@ -67,10 +67,12 @@ Generally, you only need to "manually" download and install Python and GIT, the 
 Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python. If your Python version is lower than 2.7.9 you need to install pip separately. In Debian-derived systems (like Ubuntu, Mint etc) this will work (as root): 
 
 ```
-apt-get install python git python-pip
+apt-get install python git python-pip 
 ```
 
 If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you later get errors with a missing `Python.h` when installing `Pillow`, you should `apt-get install python-dev` as well. If you plan on using mysql as your database, you should `apt-get install python-mysqldb` as well.
+
+If you get an error compiling twisted on a line trying to include Python.h then try `apt-get install python-setuptools python-dev`.
 
 We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development: 
 
