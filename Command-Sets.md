@@ -96,7 +96,23 @@ This will stay with you until you `@reset` or `@shutdown` the server, or you run
     @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 ```
 
-For a quick tutorial on setting up things more permanently  read the [Step by step tutorial](Adding Command Tutorial) for a different way of approaching it. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
+Above a specific Cmdset class is removed. Calling `delete` without arguments will remove the latest added cmdset. 
+
+If you want the cmdset to survive a reload, you can do 
+
+```
+@py self.cmdset.add(commands.mycmdset.MyCmdSet, permanent=True)
+```
+
+or you could add the cmdset as the *default* cmdset: 
+
+```
+@py self.cmdset.add_default(commands.mycmdset.MyCmdSet)
+```
+
+An object can only have one "default" cmdset (but can also have none). This is meant as a safe fall-back even if all other cmdsets fail or are removed. It is always persistent and will not be affected by `cmdset.delete()`. To remove a default cmdset you must explicitly call `cmdset.remove_default()`.
+
+Command sets are often added to an object in its `at_object_creation` method. For more examples of adding commands, read the [Step by step tutorial](Adding Command Tutorial). Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
 ### Properties on command sets
 
