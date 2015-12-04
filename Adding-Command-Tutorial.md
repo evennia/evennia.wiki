@@ -88,7 +88,7 @@ You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example
 ```
 Now you just need to add this to an object. To test things (as superuser) you can do
 
-     @py self.cmdset.add("cmdset.MyCmdSet")
+     @py self.cmdset.add("mycmdset.MyCmdSet")
 
 This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
 
@@ -102,14 +102,14 @@ To make sure all new created objects get your new merged set, put the `cmdset.ad
         
         def at_object_creation(self):
             "called when the object is first created"
-            self.cmdset.add("cmdset.MyCmdSet")
+            self.cmdset.add("mycmdset.MyCmdSet")
 ```           
 
 All new objects of this typeclass will now start with this cmdset. 
 
 *Note:* An important caveat with this is that `at_object_creation` is only called *once*, when the object is first created. This means that if you already have existing objects in your databases using that typeclass, they will not have been initiated the same way. There are many ways to update them; since it's a one-time update you can usually just simply loop through them. As superuser, try the following: 
 
-     @py from typeclasses.objects import MyObject; [o.cmdset.add("cmdset.MyCmdSet") for o in MyObject.objects.all()]
+     @py from typeclasses.objects import MyObject; [o.cmdset.add("mycmdset.MyCmdSet") for o in MyObject.objects.all()]
 
 This goes through all objects in your database having the right typeclass, adding the new cmdset to each. The good news is that you only have to do this if you want to post-add *cmdsets*. If you just want to add a new *command*, you can simply add that command to the cmdset's `at_cmdset_creation` and `@reload`.
 
