@@ -98,6 +98,8 @@ This will stay with you until you `@reset` or `@shutdown` the server, or you run
 
 Above a specific Cmdset class is removed. Calling `delete` without arguments will remove the latest added cmdset. 
 
+> Note: Command sets added using `cmdset.add` are by default *not* persistent in the database. 
+
 If you want the cmdset to survive a reload, you can do 
 
 ```
