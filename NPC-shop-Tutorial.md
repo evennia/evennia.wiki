@@ -187,7 +187,8 @@ from evennia.utils.create import create_object
 # class for our front shop room
 class NPCShop(DefaultRoom):
     def at_object_creation(self):
-        self.cmdset.add(ShopCmdSet)
+        # we could also use add(ShopCmdSet, permanent=True)
+        self.cmdset.add_default(ShopCmdSet)
         self.db.storerroom = None
 
 # command to build a complete shop
@@ -240,9 +241,12 @@ class CmdBuildShop(Command):
                                         location=shop)
          # only allow chars with this key to enter the store room
          shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
+
+         # inform the builder about progress
+         self.caller.msg("The shop %s was created!" % shop)
 ```
 
-Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. 
+Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@telelport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
 
 To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object named `<shopname>-storekey`. We even create such a key object and drop it in the shop for the new shop keeper to pick up.
 
