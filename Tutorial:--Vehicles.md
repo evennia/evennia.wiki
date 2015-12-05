@@ -206,7 +206,7 @@ Put the train onto the tracks:
 Next we will tell the train how to move and which route to take.
 
 ```python
-# file objects/train.py
+# file typeclasses/train.py
 
 from evennia import DefaultObject, search_object
 
