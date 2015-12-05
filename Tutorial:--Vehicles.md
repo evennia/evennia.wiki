@@ -290,7 +290,7 @@ class TrainStoppedScript(DefaultScript):
         self.obj.scripts.add(TrainDrivingScript)
 
 
-class TrainDrivingScript(Script):
+class TrainDrivingScript(DefaultScript):
 
     def at_script_creation(self):
         self.key = "traindriving"
@@ -315,11 +315,11 @@ Those scripts work as a state system: when the train is stopped, it waits for 30
 As a last step we need to link the stopped-state script to our train, reload the game and reset our train again., and we're ready to ride it around!
 
 ```python
-# file objects/train.py
+# file typeclasses/train.py
 
 from trainscript import TrainStoppedScript
 
-class TrainObject(Object):
+class TrainObject(DefaultObject):
 
     def at_object_creation(self):
         # ...
