@@ -138,7 +138,7 @@ First of all we need to create a new lock function. Evennia comes with many lock
 
 ```python
 
-# file myconf/server/conf/lockfuncs.py
+# file mygame/server/conf/lockfuncs.py
 
 def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
     """
