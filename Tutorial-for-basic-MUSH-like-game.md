@@ -330,7 +330,7 @@ class CmdCreateNPC(Command):
         npc = create_object("characters.Character", 
                       key=name, 
                       location=caller.location,
-                      locks="edit:id(%i) and perm(Builders)" % caller.id)
+                      locks="edit:id(%i) and perm(Builders);call:false()" % caller.id)
         # announce 
         message = "%s created the NPC '%s'."
         caller.msg(message % ("You", name)) 
