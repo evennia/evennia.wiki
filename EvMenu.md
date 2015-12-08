@@ -45,7 +45,7 @@ Each function must return two variables,
   - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically be numbered `1..N` (in fact, the user will always be able to use the number, also if not given). If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. There should only be one `_default` per set of options.
   - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
   - `goto` (str): This is a node identifier (function name) to go to if this node is selected. 
-  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a *callable*, this should accept either one or two arguments, like a menu node. Again, this should be a *callable* that EvMenu can trigger when it needs, not an actual function call (which would be triggered the moment the option dict is initialized). If you want to call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfuntion(caller)`.
+  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a *callable*, this should accept either one or two arguments, like a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`.
 
 Below is an example of a valid menu node: 
 
@@ -59,7 +59,7 @@ def node_1(caller):
                 "desc": "Go to node 2",
                 "goto": "node_2"},
                {"desc": "Go to node 3",
-                "exec": lambda caller: external_function(caller),
+                "exec": lambda caller: myfunction(caller),
                 "goto": "node_3"
     return text, options
 ```
@@ -73,7 +73,7 @@ node2: Go to node 2
 2: Go to node 3
 ```
 
-Note how the second option has no explicit `key`, so its running number (2) is used instead.
+Note how the second option has no explicit `key`, so its running number (2) is used instead. If picking this second option, `my_function` will be triggered first. 
 
 #### Defining nodes in a dictionary
 
