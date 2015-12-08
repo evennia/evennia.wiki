@@ -73,7 +73,7 @@ node2: Go to node 2
 2: Go to node 3
 ```
 
-Note how the second option has no explicit `key`, so its running number (2) is used instead. If picking this second option, `my_function` will be triggered first. 
+Note how the second option has no explicit `key`, so its running number (2) is used instead. If picking this second option, `myfunction` will be triggered first. 
 
 #### Defining nodes in a dictionary
 
