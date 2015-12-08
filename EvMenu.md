@@ -59,6 +59,7 @@ def node_1(caller):
                 "desc": "Go to node 2",
                 "goto": "node_2"},
                {"desc": "Go to node 3",
+                "exec": lambda caller: external_function(caller),
                 "goto": "node_3"
     return text, options
 ```
