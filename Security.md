@@ -1,25 +1,40 @@
-Evennia has a few potential attack surfaces.
+Hackers these days aren't discriminating. Most attacks are automated so if they can find a vulnerable server, it doesn't matter if it belongs to you or to the Pentagon. Here are a few tips to increase the security of your Evennia install.
 
-## Web Interface
-The web interface allows visitors to see an informational page as well as log into a browser-based telnet client with which to access Evennia. If you don't want/need these features, it is best to disable or prevent access.
-Options for securing:
-* Disable web interface [instructions forthcoming]
-* Firewall external traffic (block port 8000)
+### Disable the web interface 
+The web interface allows visitors to see an informational page as well as log into a browser-based telnet client with which to access Evennia. Django's security is robust, but if you don't want/need these features, and you don't mind forcing your players to use standard MUD clients like it's 1996, just disable them to eliminate the possibility of future vulnerabilities being exploited.
 
-### Django Admin
-The Django Admin interface is accessible by adding "/admin" to your server's URL ("http://www.xyzserver.com:8000/admin") and allows modification of in-game objects. The interface does not mitigate brute-force attacks.
-Options for securing:
-* Disable web interface [instructions forthcoming]
-* Firewall external traffic [instructions forthcoming]
+Add the following line to server/conf/settings.py:
 
-## Telnet
-### Plaintext
-By nature of the protocol, Telnet transmits passwords and all messages in plain text. There is no transport-layer security involved-- anybody sitting between you and your server can sniff your password and any commands entered.
-Options for securing:
-* Enable SSH for your administrative-level account. 
-* Enabling SSH for users is a nice option, but if you make it mandatory many clients will not be able to connect.
+    WEBSERVER_ENABLED = False
 
-### Brute Force
-Telnet is easy to script brute-force attacks against, where an attacker randomly guesses at passwords until they guess correctly. Bots regularly crawl the internet looking for vulnerable ports and services to launch automated attacks against. Evennia has rudimentary rate-limiting measures, but you may want to shore these up using external access controls.
-* Fail2ban [instructions forthcoming]
-* iptables [instructions forthcoming]
+### Change your ssh port
+Automated attacks will target port 22 seeing as how it's the standard port for SSH traffic. Also, many public wifi hotspots block ssh traffic over port 22 so you might not be able to access your server from these locations.
+
+You can mitigate both problems by changing the port used for ssh to 443, which everybody assumes is HTTPS traffic and allows through.
+
+(Ubuntu) In /etc/ssh/sshd_config, change the following variable:
+
+    # What ports, IPs and protocols we listen for
+    Port 443
+
+Save, close, then run the following command:
+
+    sudo service ssh restart
+    
+### Set up a firewall
+Ubuntu users can make use of the simple ufw utility. Anybody else can use iptables.
+
+    sudo apt-get install ufw
+    sudo ufw allow 4000/tcp
+
+Use ONE of the next two commands depending on which port your ssh daemon is listening on:
+
+    sudo ufw allow 22/tcp
+    sudo ufw allow 443/tcp
+
+Finally:
+
+    sudo ufw logging on
+    sudo ufw enable
+
+Now the only two ports open will be ssh on 22 and evennia on 4000.
