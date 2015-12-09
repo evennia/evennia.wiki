@@ -36,14 +36,14 @@ Properties on the root of the `evennia` package are *not* modules in their own r
 
 ```python
     import evennia
-    print evennia.default_cmds.CmdLook 
+    print evennia.default_cmds.CmdLook # do stuff
 ```
 
 or import one level down
 
 ```python
     from evennia import default_cmds
-    print default_cmds.CmdLook
+    print default_cmds.CmdLook # do stuff
 ```
 
 but you *cannot* import two levels down
@@ -52,4 +52,4 @@ but you *cannot* import two levels down
      from evennia.default_cmds import CmdLook # error!
 ```
 
-This will give you an `ImportError` telling you that the module `default_cmds` cannot be found - this is becasue `default_cmds` is just a variable stored in `evennia.__init__.py`; this cannot be imported from. If you really want full control over which level of package you import you can always bypass the root package and import directly from from the real location. For example `evennia.DefaultObject` is a shortcut to `evennia.objects.objects.DefaultObject`.  See `evennia/__init__.py` to see where the package imports from.
+This will give you an `ImportError` telling you that the module `default_cmds` cannot be found - this is becasue `default_cmds` is just a *variable* stored in `evennia.__init__.py`; this cannot be imported from. If you really want full control over which level of package you import you can always bypass the root package and import directly from from the real location. For example `evennia.DefaultObject` is a shortcut to `evennia.objects.objects.DefaultObject`. Using this full path will have the import mechanism work normally.  See `evennia/__init__.py` to see where the package imports from.
