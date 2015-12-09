@@ -1,6 +1,6 @@
 [](The top level evennia API module.)
 
-Evennia makes much of its programming tools available already from the top-level evennia library. This is referred to as the Evennia "flat" [API](https://en.wikipedia.org/wiki/Application_programming_interface).
+Evennia makes much of its programming tools available already from the top-level evennia library. This is referred to as the Evennia "flat" [API](https://en.wikipedia.org/wiki/Application_programming_interface). The entirety of Evennia's API is searchable directly through the auto-generated [API Library refence](https://github.com/evennia/evennia/wiki/evennia).
 
 A good way to explore the API is to use [IPython](http://ipython.org/), a more flexible version of the default Python shell. Inside your virtual environment you can install IPython simply by
 
