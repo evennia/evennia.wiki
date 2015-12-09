@@ -23,11 +23,11 @@ Followed by
 
     evennia.<TAB>
 
-That is, write `evennia.` and press the TAB key. You will get a list of all the contents of the Evennia API. 
+That is, write `evennia.` and press the TAB key. You will get a list of the top-level Evennia API. 
 
     evennia.DefaultObject?
 
-will for example give you the help info about the `DefaultObject`. Use `??` to see its source code. This way you can quickly get a feel for Evennia.
+(adding a question mark at the end) will show you the help info about the `DefaultObject` class. Append `??` to see the class' actual source code. This way you can quickly get a feel for Evennia and what is available.
 
 
 ## To remember when importing from `evennia`
