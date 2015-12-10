@@ -305,7 +305,7 @@ class CmdCreateNPC(Command):
     create a new npc
 
     Usage:
-    +createNPC <name>
+        +createNPC <name>
 
     Creates a new, named NPC. The NPC will start with a Power of 1.
     """ 
