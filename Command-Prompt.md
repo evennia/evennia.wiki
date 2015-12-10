@@ -78,7 +78,9 @@ class MuxCommand(default_cmds.MuxCommand):
 
 ```
 
-If you want to add something like this to Evennia's default commands without modifying them directly the easiest way is to just wrap those with a multiple inheritance to your own base class: 
+### Modifying default commands
+
+If you want to add something small like this to Evennia's default commands without modifying them directly the easiest way is to just wrap those with a multiple inheritance to your own base class: 
 
 ```python
 # in (for example) mygame/commands/mycommands.py
