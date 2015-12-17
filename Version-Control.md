@@ -23,7 +23,9 @@ If you have gotten Evennia installed, you will have Git already and can skip to 
  
 ### Step 2: Define user/e-mail Settings for Git
 
-To avoid a common issue later, you will need to set a couple of settings; first you will need to tell Git your username, followed by your e-mail address, so that when you commit code later you will be properly credited.  
+To avoid a common issue later, you will need to set a couple of settings; first you will need to tell Git your username, followed by your e-mail address, so that when you commit code later you will be properly credited. 
+
+> Note that your commit information will be visible to everyone if you ever contribute to Evennia or use an online service like github to host your code. So if you are not comfortable with using your real, full name online, put a nickname here.  
 
 1. Set the default name for git to use when you commit:
 
