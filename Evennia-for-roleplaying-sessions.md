@@ -361,7 +361,6 @@ class Character(DefaultCharacter):
     [...]
     def at_object_creation(self):
         "called only once, when object is first created"
-        self.reset_charsheet()       
         # we will use this to stop player from changing sheet
         self.db.sheet_locked = False 
         # we store these so we can build these on demand
@@ -373,15 +372,6 @@ class Character(DefaultCharacter):
                              "cha": 0,
                              "advantages": "",
                              "disadvantages": ""}
-
-    def reset_charsheet(self):
-        """
-        This is called when the Character is first created 
-        but must also be used if you change the charsheetform.py 
-        *after* this Character was created. It loads a fresh form
-        from disk (this then has to be re-populated, so make sure 
-        you know what was on the old one!)
-        """
         self.db.charsheet = evform.EvForm("world/charsheetform.py")
         self.update_charsheet()
 
@@ -402,9 +392,7 @@ class Character(DefaultCharacter):
                                       cells={"1":self.key,
                                              "3":data["advantages"],
                                              "4":data["disadvantages"]})
-    def display_charsheet(self):
-        "Call this to display the character sheet."
-        return unicode(self.db.charsheet)
+
 ```
 
 Use `@reload` to make this change available to all *newly created* Characters. *Already existing* Characters will *not* have the charsheet defined, since `at_object_creation` is only called once. The easiest to force an existing Character to re-fire its `at_object_creation` is to use the `@typeclass` command in-game:
@@ -415,10 +403,25 @@ Use `@reload` to make this change available to all *newly created* Characters. *
 
 ### Command for Player to change Character sheet
 
-We will add a command to edit sections of our Character sheet. Open `mygame/commands/command.py`.
+We will add a command to edit the sections of our Character sheet. Open `mygame/commands/command.py`.
 
 ```python
 # at the end of mygame/commands/command.py
+
+ALLOWED_ATTRS = ("str", "con", "dex", "int", "wis", "cha")
+ALLOWED_FIELDNAMES = ALLOWED_ATTRS + \
+                     ("name", "advantages", "disadvantages")
+
+def _validate_fieldname(caller, fieldname):
+    "Helper function to validate field names."
+    if fieldname not in ALLOWED_FIELDNAMES:
+        err = "Allowed field names: %s" % (", ".join(ALLOWED_FIELDNAMES))
+        caller.msg(err)
+        return False
+    if fieldname in ALLOWED_ATTRS and not value.isdigit():
+        caller.msg("%s must receive a number." % fieldname)
+        return False
+    return True   
 
 class CmdSheet(MuxCommand)
     """
@@ -442,21 +445,15 @@ class CmdSheet(MuxCommand)
     """
     key = @sheet
     aliases = @editsheet
-    # lock this command only to Wizards or to callers NOT 
-    # having the "sheetlocked" Attribute set on themselves.
     locks = "cmd: perm(Players)"
     help_category = "RP"
-
-    allowed_attrs = ("str", "con", "dex", "int", "wis", "cha")
-    allowed_fieldnames = allowed_attrs + \
-                         ("name", "advantages", "disadvantages")
 
     def func(self):
         caller = self.caller
         if not self.args or len(self.args) < 2:
             # not enough arguments. Display the sheet
             if sheet:
-                caller.msg(caller.display_charsheet())
+                caller.msg(unicode(caller.db.charsheet))
             else:
                 caller.msg("You have no character sheet.")
             return
@@ -469,17 +466,11 @@ class CmdSheet(MuxCommand)
         fieldname, value = self.args.split(None, 1)
         fieldname = fieldname.lower() # ignore case
 
-        if fieldname not in self.allowed_fieldnames:
-            err = "Allowed field names: %s" % (", ".join(self.allowed_fieldnames))
-            caller.msg(err)
-            return
-
+        if not _validate_fieldnames(caller, fieldname):
+            return 
         if fieldname == "name":
             self.key = value
         else:
-            if fieldname in allowed_attrs and not value.isdigit():
-                caller.msg("%s must receive a number." % fieldname)
-                return     
             caller.chardata[fieldname] = value
         caller.update_charsheet()
         caller.msg("%s was set to %s." % (fieldname, value)
@@ -492,8 +483,82 @@ This command you import into `mygame/commands/default_cmdsets.py` and add to the
 
 ### Commands for GM to change Character sheet
 
-Game masters get use basically the same input as Players do to edit a character sheet, excet
+Game masters get use basically the same input as Players do to edit a character sheet, except they can do it on other players then themselves and are not stopped by any `sheet_locked` flags. 
 
+```python
+# continuing in mygame/commands/command.py
+
+class CmdGMsheet(MuxCommand):
+    """
+    GM-modification of char sheets
+
+    Usage:
+      @gmsheet character [= fieldname value]
+
+    Switches:
+      lock - lock the character sheet so the player
+             can no longer edit it (GM's still can)
+      unlock - unlock character sheet for Player 
+             editing.
+
+    Examples:
+      @gmsheet Tom
+      @gmsheet Anna = str 12 
+      @gmsheet/lock Tom
+    """
+    key = @gmsheet
+    locks = "cmd: perm(Wizards)"
+    help_category = "RP"
+
+    def func(self):
+        caller = self.caller
+        if not self.args:
+            caller.msg("Usage: @gmsheet character [= fieldname value])
+             
+        if self.rhs:
+            # rhs (right-hand-side) is set only if a '=' 
+            # was given.
+            if len(self.rhs) < 2:
+                caller.msg("You must specify both a fieldname and value.")
+                return  
+            fieldname, value = self.rhs.split(None, 1)
+            fieldname = fieldname.lower()
+            if not _validate_fieldname(caller, fieldname):
+                return           
+            charname = self.lhs
+        else:
+            # no '=', so we must be aiming to look at a charsheet
+            fieldname, value = None, None
+            charname = self.args.strip()
+        
+        character = caller.search(charname, global_search=True)
+        if not character:
+            return
+        
+        if "lock" in self.switches:
+            if character.db.sheet_locked:
+                caller.msg("The character sheet is already locked.")
+            else:
+                character.db.sheet_locked = True
+                caller.msg("%s can no longer edit their character sheet." % character.key)
+        elif "unlock" in self.switches:
+            if not character.db.sheet_locked:
+                caller.msg("The character sheet is already unlocked.")
+            else:
+                character.db.sheet_locked = False 
+                caller.msg("%s can now edit their character sheet." % character.key)
+
+        if fieldname:
+            character.db.chardata[fieldname] = value
+            character.update_charsheet()
+            caller.msg("You set %s's %s to %s." % (character.key, fieldname, value)
+        else:
+            caller.msg(unicode(character.db.charsheet))          
+```
+
+This command takes an additional argument to specify which Character's character sheet to edit. It also takes `/lock` and `/unlock` switches to block the Player from tweaking their sheet.
+
+Before this can be used, it should be added to the default `CharacterCmdSet` in the same way as the normal `@sheet`. Due to the lock set on it, this command will only be available to `Wizards` (i.e. GMs) or higher permission levels. 
 
 ## Dice roller
 
