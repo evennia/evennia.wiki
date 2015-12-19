@@ -6,14 +6,14 @@ The scenario is thus: You and a bunch of friends want to play a tabletop role pl
 
 This is the functionality we will be needing and using: 
 
-* The ability to make one of you the GM, with special abilities.
+* The ability to make one of you the *GM* (game master), with special abilities.
 * A *Character sheet* that players can create, view and fill in. It can also be locked so only the GM can modify it.
 * A *dice roller* mechanism, for whatever type of dice the RPG rules require. 
 * *Rooms*, to give a sense of location and to compartmentalize play going on- This means both Character movements from location to location and GM explicitly moving them around.
-* Channels, for easily sending text to all subscribing players, regardless of location.
-* Player-to-Player messaging capability, including sending to multiple recipients simultaneously, regardless of location. 
+* *Channels*, for easily sending text to all subscribing players, regardless of location.
+* Player-to-Player *messaging* capability, including sending to multiple recipients simultaneously, regardless of location. 
 
-So we are basically looking mainly at a chat system with RPG features. Below we will flesh out these components from start to finish.
+We will find most of these things are already part of vanilla Evennia, but that we can expand on the defaults for our particular use-case. Below we will flesh out these components from start to finish.
 
 ## Starting out
 
@@ -30,11 +30,13 @@ We will assume you start from scratch. You need Evennia installed, as per the [G
 
 Evennia has the following [permission hierarchy](https://github.com/evennia/evennia/wiki/Building%20Permissions#assigning-permissions) out of the box: *Players, PlayerHelpers, Builders, Wizards* and finally *Immortals*. We could change these but then we'd need to update our Default commands to use the changes. We want to keep this simple, so instead we map our different roles on top of this permission ladder. 
 
-1. `Players` are the normal players. 
-2. `PlayerHelpers` are like `Players` except they also have the ability to create/edit new help entries. This the GM could grant to players who are willing to help the GM with writing lore or custom logs for everyone. 
+1. `Players` is the permission set on normal players. This is the default for anyone creating a new account on the server.
+2. `PlayerHelpers` are like `Players` except they also have the ability to create/edit new help entries. This could be granted to players who are willing to help with writing lore or custom logs for everyone. 
 3. `Builders` is not used in our case since the GM should be the only world-builder. 
-4. `Wizards` is the permission level the GM should have. Wizards can do everything builders can (create/describe rooms etc) but also kick players and grant lower-level permissions. 
-5. `Immortals`-level permission would be the administrator of the server, the one with the ability to restart/shutdown the server as well as uplifting Players to `Wizard`. This user is often also the [superuser](https://github.com/evennia/evennia/wiki/Building%20Permissions#the-super-user). 
+4. `Wizards` is the permission level the GM should have. Wizards can do everything builders can (create/describe rooms etc) but also kick players, rename them and things like that. 
+5. `Immortals`-level permission are the server administrators, the ones with the ability to restart/shutdown the server as well as changing the permission levels. 
+
+> The [superuser](https://github.com/evennia/evennia/wiki/Building%20Permissions#the-super-user) is not part of the hierarchy and completely bypass it. We won't go into the superuser further here, assuming server admin(s) will "just" be Immortals. 
 
 ### How to grant permissions
 
@@ -53,7 +55,7 @@ Permissions on Yvonne: players, wizards
 Permissions on Yvonne: players
 ```
 
-As seen, there is no need to remove the basic `Players` permission when adding the higher permission: the highest will be used and can then be removed. Permission level names are *not* case sensitive. 
+There is no need to remove the basic `Players` permission when adding the higher permission: the highest will be used. Permission level names are *not* case sensitive.
 
 > Don't forget that the default permission levels are always plural. So it must be `Wizards`, not `Wizard`. Evennia can work with any type of identifier as a lock, so it won't complain if you enter the wrong one - you will just find the player does not get the access they expect. 
 
@@ -195,6 +197,190 @@ class PlayerCmdSet(default_cmds.PlayerCmdSet):
 Finally, issue the `@reload` command to update the server to your changes. Immortal-level players (or the superuser) should now have the `@gm/@ungm` command available. 
 
 ## Character sheet
+
+### Short version
+
+* Use Evennia's EvTable/EvForm to build a Character sheet
+* Tie individual sheets to a given Character.
+* Add new commands to modify the Character sheet, both by Players and GMs.
+* Make the Character sheet lockable by a GM, so the Player can no longer modify it. 
+
+### Building a Character sheet
+
+There are many ways to build a Character sheet in text, from manually pasting strings together to more automated ways. Exactly what is the best/easiest way depends on the sheet one tries to create. We will here show two examples using the *EvTable* and *EvForm* utilities. First Later we will create Commands to edit and display the output from those utilities.
+
+> Note that due to the limitations of the wiki, no color is used in any of the examples. See [the text tag documentation](TextTags) for how to add color to the tables and forms. 
+
+#### Making a sheet with EvTable
+
+[EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) is a text-table generator. It helps with displaying text in ordered rows and columns. This is an example of using it in code: 
+
+````python
+# this can be tried out in a Python shell like iPython
+
+from evennia.utils import evtable
+
+# we hardcode these for now, we'll get them as input later
+STR, CON, DEX, INT, WIS, CHA = 12, 13, 8, 10, 9, 13
+
+table = evtable.EvTable("Attr", "Value",
+                        table = [
+                           ["STR", "CON", "DEX", "INT", "WIS", "CHA"],
+                           [STR, CON, DEX, INT, WIS, CHA]
+                        ], align='r', border="incols")
+````
+
+Above, we create a two-column table by supplying the two columns directly. We also tell the table to be right-aligned and to use the "incols" border type (borders drawns only in between columns). The `EvTable` class takes a lot of arguments for customizing its look, you can see [some of the possible keyword arguments here](https://github.com/evennia/evennia/wiki/evennia.utils.evtable#evtable__init__). Once you have the `table` you could also retroactively add new columns and rows to it with `table.add_row()` and `table.add_column()`: if necessary the table will expand with empty rows/columns to always remain rectangular. 
+
+The result from printing the above table will be
+
+```python
+# make sure to generate the text with a unicode() call, 
+# especially when using colored text!
+table_string = unicode(table)
+
+print(table_string)
+
+ Attr | Value 
+~~~~~~+~~~~~~~
+  STR |    12 
+  CON |    13 
+  DEX |     8 
+  INT |    10 
+  WIS |     9 
+  CHA |    13 
+```
+
+This is a minimalistic but effective Character sheet. By combining the `table_string` with other strings one could build up a reasonably full graphical representation of a Character. For more advanced layouts we'll look into EvForm next. 
+
+#### Making a sheet with EvForm
+
+[EvForm](https://github.com/evennia/evennia/wiki/evennia.utils.evform) allows the creation of a two-dimensional "graphic" made by text characters. On this surface, one marks and tags rectangular regions ("cells") to be filled with content. This content can be either normal strings or `EvTable` instances (see the previous section, one such instance would be the `table` variable in that example). 
+
+In the case of a Character sheet, these cells would be comparable to a line or box where you could enter the name of your character or their strength score. EvMenu also easily allows to update the content of those fields in code (if use EvTables, you need to rebuild the table first before updating sending it to EvForm). 
+
+The drawback of EvForm is that its shape is static; if you try to put more text in a region than it was sized for, the text will be cropped. Similarly, if you try to put an EvTable instance in a field too small for it, the EvTable will do its best to try to resize to fit, but will eventually resort to cropping its data or even give an error if too small to fit any data.
+
+An EvForm is defined in a Python module. Create a new file `mygame/world/charsheetform.py' and modify it thus: 
+
+````python
+#coding=utf-8
+
+# in mygame/world/charsheetform.py
+
+FORMCHAR = "x"
+TABLECHAR = "c"
+
+FORM = """
+.--------------------------------------.
+|                                      |
+| Name: xxxxxxxxxxxxxx1xxxxxxxxxxxxxxx |
+|       xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+|                                      |
+ >------------------------------------<
+|                                      |
+| ccccccccccc  Advantages:             |
+| ccccccccccc   xxxxxxxxxxxxxxxxxxxxxx |
+| ccccccccccc   xxxxxxxxxx3xxxxxxxxxxx |
+| ccccccccccc   xxxxxxxxxxxxxxxxxxxxxx |
+| ccccc2ccccc  Disadvantages:          |
+| ccccccccccc   xxxxxxxxxxxxxxxxxxxxxx |
+| ccccccccccc   xxxxxxxxxx4xxxxxxxxxxx |
+| ccccccccccc   xxxxxxxxxxxxxxxxxxxxxx |
+|                                      |
++--------------------------------------+
+"""
+````
+The `#coding statement (which must be put on the very first line to work) tells Python to use the utf-8 encoding for the file. Using the `FORMCHAR` and `TABLECHAR` we define what single-character we want to use to defined cells and tables respectively. Within each block (which must be separated from one another by at least one character) we embed markers 1-4 to identify each block. The identifier could be any single character except for the `FORMCHAR` and `TABLECHAR`. 
+
+Now we will map content to this form.
+
+````python
+# again, this can be tested in a Python shell
+
+# hard-code this info here, later we'll ask the 
+# player for this info. We will re-use the 'table' 
+# variable from the EvTable example.
+
+NAME = "John, the wise old wizard with a chip on his shoulder"
+ADVANTAGES = "Language-wiz, Intimidation, Firebreathing"
+DISADVANTAGES = "Bad body odor, Poor eyesight, Troubled history"
+
+from evennia.utils import evform
+
+# load the form from the module
+form = evform.EvForm("world/charsheetform.py")
+
+# map the data to the form
+form.map(cells={"1":NAME, "3": ADVANTAGES, "4": DISADVANTAGES},
+         tables={"2":table})
+````
+
+We create some RP-sounding input and re-use the `table` variable from the previous `EvTable` example. 
+
+> Note, that if you didn't want to create the form in a separate module you *could* also load it directly into the `EvForm` call like this: `EvForm(form={"FORMCHAR":"x", "TABLECHAR":"c", "FORM": formstring})` where `FORM` specifies the form as a string in the same way as listed in the module above.
+
+We then map those to the cells of the form: 
+
+````python
+print unicode(form)
+
+.--------------------------------------.
+|                                      |
+| Name: John, the wise old wizard with |
+|        a chip on his shoulder        |
+|                                      |
+ >------------------------------------<
+|                                      |
+|  Attr|Value  Advantages:             |
+| ~~~~~+~~~~~   Language-wiz,          |
+|   STR|   12   Intimidation,          |
+|   CON|   13   Firebreathing          |
+|   DEX|    8  Disadvantages:          |
+|   INT|   10   Bad body odor, Poor    |
+|   WIS|    9   eyesight, Troubled     |
+|   CHA|   13   history                |
+|                                      |
++--------------------------------------+
+```` 
+
+As seen, the texts and tables have been slotted into the text areas and line breaks have been added where needed. We chose to just enter the Advantages/Disadvantages as plain strings here, meaning long names ended up split between rows. If we wanted more control over the display we could have inserted `\n` line breaks after each line or used a borderless `EvTable` to display those as well.  
+
+### Tie a Character sheet to a Character
+
+We will assume we go with the `EvForm` example above. We now need to attach this to a Character so it can be modified. For this we will modify our `Character` class a little more: 
+
+```python
+# mygame/typeclasses/character.py
+
+from evennia.utils import evform
+
+[...]
+
+class Character(DefaultCharacter):
+    [...]
+    def at_object_creation(self):
+        "called only once, when object is first created"
+        self.reset_charsheet()
+
+    def reset_charsheet(self):
+        """
+        This is called when the Character is first created 
+        but must also be used if you change the charsheetform.py 
+        *after* this Character was created. It loads a fresh form
+        from disk (this then has to be re-populated, so make sure 
+        you know what was on the old one!)
+        """
+        self.db.charsheet = evform.EvForm("world/charsheetform.py")
+```
+
+Use `@reload` to make this change available to all *newly created* Characters. *Already existing* Characters will *not* have the charsheet defined, since `at_object_creation` is only called once. The easiest to force an existing Character to re-fire its `at_object_creation` is to use the `@typeclass` command in game:
+
+```
+@typeclass/force <Character Name>
+```
+
+
 
 ## Dice roller
 
