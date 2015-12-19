@@ -549,14 +549,18 @@ class CmdGMsheet(MuxCommand):
                 caller.msg("%s can now edit their character sheet." % character.key)
 
         if fieldname:
-            character.db.chardata[fieldname] = value
+            if fieldname == "name":
+                character.key = value
+            else:
+                character.db.chardata[fieldname] = value
             character.update_charsheet()
             caller.msg("You set %s's %s to %s." % (character.key, fieldname, value)
         else:
+            # just display
             caller.msg(unicode(character.db.charsheet))          
 ```
 
-This command takes an additional argument to specify which Character's character sheet to edit. It also takes `/lock` and `/unlock` switches to block the Player from tweaking their sheet.
+The `@gmsheet` command takes an additional argument to specify which Character's character sheet to edit. It also takes `/lock` and `/unlock` switches to block the Player from tweaking their sheet.
 
 Before this can be used, it should be added to the default `CharacterCmdSet` in the same way as the normal `@sheet`. Due to the lock set on it, this command will only be available to `Wizards` (i.e. GMs) or higher permission levels. 
 
