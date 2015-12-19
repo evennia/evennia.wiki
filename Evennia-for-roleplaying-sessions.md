@@ -21,6 +21,10 @@ We will assume you start from scratch. You need Evennia installed, as per the [G
 
 ## The Game Master role
 
+**Short version:**
+* Simplest: Being an admin, just give one player `Wizards` permission using the standard `@perm` command.
+* Better but more work: Make a custom command to the above, tweaking to allow extra features.
+
 Evennia has the following [permission hierarchy](https://github.com/evennia/evennia/wiki/Building%20Permissions#assigning-permissions) out of the box: *Players, PlayerHelpers, Builders, Wizards* and finally *Immortals*. We could change these but then we'd need to update our Default commands to use the changes. We want to keep this simple, so instead we map our different roles on top of this permission ladder. 
 
 1. `Players` are the normal players. 
@@ -59,7 +63,11 @@ So let's make this possible. This is what we'll do:
 1. We'll customize the default Character class. If an object of this class has a particular flag, its name will have the string`(GM)` added to the end. 
 2. We'll add a new command, for the server admin to assign the GM-flag properly. 
 
-Let's first start by customizing the Character. Open `mygame/typeclasses/characters.py` and modify the default `Character` class: 
+##### Character modification
+
+Let's first start by customizing the Character. We recommend you browse the beginning of the [Player](Players) page to make sure you know how Evennia differentiates between the OOC "Player objects" (not to be confused with the `Players` permission, which is just a string specifying your access) and the IC "Character objects". 
+
+Open `mygame/typeclasses/characters.py` and modify the default `Character` class: 
 
 ```python
 # in mygame/typeclasses/characters.py
@@ -75,19 +83,25 @@ class Character(DefaultCharacter):
         special attention.
         """
         name = self.key
-        if self.db.is_gm:
+        selfplayer = self.player     # will be None if we are not puppeted
+        lookplayer = looker.player   #              - " -
+
+        if selfplayer and selfplayer.db.is_gm:
            # A GM. Show name as name(GM)
            name = "%s(GM)" % name
 
-        if looker.permissions.get("Immortals"):
-            # Immortals see name(#dbref) or name(GM)(#dbref)"
+        if lookplayer and \
+          lookplayer.permissions.get("Immortals") or lookplayer.db.is_gm:
+            # Immortals/GMs see name(#dbref) or name(GM)(#dbref)"
             return "%s(#%s)" % (name, self.id) 
         else:
             return name
 
 ```
 
-Above, we change how a name is displayed, by attaching one or more postfixes to it, depending on if they are GMs or if the one looking is an Immortal. We base the "gm-ingness" on having an flag (an [Attribute](Attributes)) named `is_gm`. We'll make sure new GM's get this flag next. 
+Above, we change how the Character's name is displayed: If the player controlling this Character is a GM, we attach the string `(GM)` to the Character's name so everyone can tell who's the boss. If we ourselves are Immortals or GM's we will see database ids attached to Characters names, which can help if doing database searches against Characters of exactly the same name. We base the "gm-ingness" on having an flag (an [Attribute](Attributes)) named `is_gm`. We'll make sure new GM's actually get this flag below.  
+
+##### New @gm/@ungm command
 
 We will describe in some detail how to create and add an Evennia [command](Commands) here with the hope that we don't need to be as detailed when adding commands in the future. We will build on Evennia's default "mux-like" commands here. 
 
@@ -174,7 +188,6 @@ class PlayerCmdSet(default_cmds.PlayerCmdSet):
 ``` 
 
 Finally, issue the `@reload` command to update the server to your changes. Immortal-level players (or the superuser) should now have the `@gm/@ungm` command available. 
-
 
 ## Character sheet
 
