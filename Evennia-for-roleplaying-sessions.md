@@ -361,7 +361,9 @@ class Character(DefaultCharacter):
     [...]
     def at_object_creation(self):
         "called only once, when object is first created"
-        self.reset_charsheet()        
+        self.reset_charsheet()       
+        # we will use this to stop player from changing sheet
+        self.db.sheet_locked = False 
         # we store these so we can build these on demand
         self.db.chardata  = {"str": 0,
                              "con": 0,
@@ -411,7 +413,7 @@ Use `@reload` to make this change available to all *newly created* Characters. *
 @typeclass/force <Character Name>
 ```
 
-### Commands to modify the Character sheet
+### Command for Player to change Character sheet
 
 We will add a command to edit sections of our Character sheet. Open `mygame/commands/command.py`.
 
@@ -442,7 +444,7 @@ class CmdSheet(MuxCommand)
     aliases = @editsheet
     # lock this command only to Wizards or to callers NOT 
     # having the "sheetlocked" Attribute set on themselves.
-    locks = "cmd: not attr(sheetlocked) or perm(Wizards)"
+    locks = "cmd: perm(Players)"
     help_category = "RP"
 
     allowed_attrs = ("str", "con", "dex", "int", "wis", "cha")
@@ -458,6 +460,10 @@ class CmdSheet(MuxCommand)
             else:
                 caller.msg("You have no character sheet.")
             return
+
+        # if caller.db.sheet_locked:
+            caller.msg("Your character sheet is locked.")
+            return 
 
         # split input by whitespace, once
         fieldname, value = self.args.split(None, 1)
@@ -479,6 +485,14 @@ class CmdSheet(MuxCommand)
         caller.msg("%s was set to %s." % (fieldname, value)
 
 ```
+
+Most of this command is error-checking to make sure the right type of data was input. Note how the `sheet_locked` Attribute is checked and will return if not set. 
+
+This command you import into `mygame/commands/default_cmdsets.py` and add to the `CharacterCmdSet`, in the same way the `@gm` command was added to the `PlayerCmdSet` earlier. 
+
+### Commands for GM to change Character sheet
+
+Game masters get use basically the same input as Players do to edit a character sheet, excet
 
 
 ## Dice roller
