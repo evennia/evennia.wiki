@@ -85,11 +85,15 @@ class CmdMakeGM(MuxCommand):
             caller.msg("Usage: @gm player or @ungm player")
             return
 
-        player = evennia.search_player(self.args)        
-        if not player:
+        playerlist = evennia.search_player(self.args) # returns a list
+        if not playerlist:
             caller.msg("Could not find player '%s'" % self.args)
             return
-        player = player[0] # search_player returns a list
+        elif len(playerlist) > 1:
+            caller.msg("Multiple matches for '%s': %s" % (self.args, playerlist))
+            return
+        else:
+            player = playerlist[0] 
 
         if self.cmdstring == "@gm":
             # turn someone into a GM
