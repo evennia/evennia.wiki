@@ -52,7 +52,44 @@ As seen, there is no need to remove the basic `Players` permission when adding t
 
 #### Optional: Making a GM-granting command
 
-Use of `@perm` works out of the box, but it would be easier if we could just do `@gm <player>` and `@notgm <player>`. So let's make this possible. We will describe in some detail how to create and add an Evennia [command](Commands) here with the hope that we don't need to be as detailed when adding commands in the future. We will build on Evennia's default "mux-like" commands here. 
+Use of `@perm` works out of the box, but it's really the bare minimum. Would it not be nice if other players could tell at a glance who the GM is? Also, we shouldn't really need to remember that the permission level is called "Wizards". It would be easier if we could just do `@gm <player>` and `@notgm <player>` and at the same time change something make the new GM status apparent.
+
+So let's make this possible. This is what we'll do: 
+
+1. We'll customize the default Character class. If an object of this class has a particular flag, its name will have the string`(GM)` added to the end. 
+2. We'll add a new command, for the server admin to assign the GM-flag properly. 
+
+Let's first start by customizing the Character. Open `mygame/typeclasses/characters.py` and modify the default `Character` class: 
+
+```python
+# in mygame/typeclasses/characters.py
+
+# [...]
+
+class Character(DefaultCharacter):
+    # [...]
+    def get_display_name(self, looker, **kwargs):
+        """
+        This method customizes how character names are displayed. We assume
+        only permissions of types "Immortals" and "Wizards" require
+        special attention.
+        """
+        name = self.key
+        if self.db.is_gm:
+           # A GM. Show name as name(GM)
+           name = "%s(GM)" % name
+
+        if looker.permissions.get("Immortals"):
+            # Immortals see name(#dbref) or name(GM)(#dbref)"
+            return "%s(#%s)" % (name, self.id) 
+        else:
+            return name
+
+```
+
+Above, we change how a name is displayed, by attaching one or more postfixes to it, depending on if they are GMs or if the one looking is an Immortal. We base the "gm-ingness" on having an flag (an [Attribute](Attributes)) named `is_gm`. We'll make sure new GM's get this flag next. 
+
+We will describe in some detail how to create and add an Evennia [command](Commands) here with the hope that we don't need to be as detailed when adding commands in the future. We will build on Evennia's default "mux-like" commands here. 
 
 Open `mygame/commands/command.py` and add a new Command class at the bottom: 
 
@@ -103,6 +140,7 @@ class CmdMakeGM(MuxCommand):
                 player.permissions.add("Wizards")
                 caller.msg("Player %s is now a GM." % player)
                 player.msg("You are now a GM (changed by %s)." % caller)
+                player.character.db.is_gm = True
         else:
             # revoke GM status from someone
             if not player.permissions.get("Wizards"):
@@ -111,9 +149,13 @@ class CmdMakeGM(MuxCommand):
                 player.permissions.remove("Wizards")
                 caller.msg("Player %s is no longer a GM." % player)
                 player.msg("You are no longer a GM (changed by %s)." % caller)
+                del player.character.db.is_gm
+
 ```                
 
-All we do here is to locate the player target and assign it the `Wizards` permission if we used `@gm` or revoke it if using the `@unban` command. We could have made this into two separate commands or opted for a syntax like `@gm/revoke <playername>`. Instead we examine how this command was called (stored in `self.cmdstring`) and act accordingly. 
+All the command does is to locate the player target and assign it the `Wizards` permission if we used `@gm` or revoke it if using the `@unban` command. We also set/unset the `is_gm` Attribute that is expected by our new `Character.get_display_name` method from earlier.
+
+> We could have made this into two separate commands or opted for a syntax like `@gm/revoke <playername>`. Instead we examine how this command was called (stored in `self.cmdstring`) in order to act accordingly. What way to use is more a matter of what is practical than anything. 
 
 To actually make this command available (only to Immortals, due to the lock on it), we add it to the default Player command set. Open the file `mygame/commands/default_cmdsets.py` and find the `PlayerCmdSet` class: 
 
