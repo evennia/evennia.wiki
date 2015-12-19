@@ -566,8 +566,62 @@ Before this can be used, it should be added to the default `CharacterCmdSet` in 
 
 ## Dice roller
 
+Evennia's *contrib* folder already comes with a full dice roller. To add it to the game, simply import `contrib.dice.CmdDice` into `mygame/commands/default_cmdsets.py` and add `CmdDice` to the `CharacterCmdset` as done with other commands in this tutorial. After a `@reload` you will be able to roll dice using normal RPG-style format:
+
+```
+roll 2d6 + 3
+7
+```
+
+Use `help dice` to see what syntax is supported or look at `evennia/contrib/dice.py` to see how it's implemented. 
+
 ## Rooms
+
+Evennia comes with rooms out of the box, so no extra work needed. A GM will automatically have all needed building commands available. A fuller go-through is found in the [Building tutorial](Building quickstart). Here are some useful highlights: 
+
+* `@dig roomname;alias = exit_there;alias, exit_back;alias` - this is the basic command for digging a new room. You can specify any exit-names and just enter the name of that exit to go there. 
+* `@tunnel direction = roomname` - this is a specialized command that only accepts directions in the cardinal directions (n,ne,e,se,s,sw,w,nw) as well as in/out and up/down. It also automatically builds "matching" exits back in the opposite direction. 
+* `@create/drop objectname` - this creates and drops a new simple object in the current location.
+* `@desc obj` - change the look-description of the object.
+* `@tel object = location` - teleport an object to a named location. 
+* `@search objectname` - locate an object in the database. 
+
+> TODO: Describe how to add a logging room, that logs says and poses to a log file that people can access after the fact. 
 
 ## Channels
 
+Evennia comes with [Channels](Channels) in-built and they are described fully in the documentation. For brevity, here are the relevant commands for normal use: 
+
+* `@ccreate new_channel;alias;alias = short description` - Creates a new channel.
+* `addcom channel` - join an existing channel. Use `addcom alias = channel` to add a new alias you can use to talk to the channel, as many as desired.  
+* `delcom alias or channel` - remove an alias from a channel or, if the real channel name is given, unsubscribe completely. 
+* `@channels` lists all available channels, including your subscriptions and any aliases you have set up for them.
+
+### Making Channels log everything
+
+By default Channels don't log messages sent to them to the database. They can be switched to do that though. To turn this on by default, modify `mygame/typeclasses/channels.py`:
+
+```python
+# in mygame/typeclasses/channels.py
+
+# [...]
+class Channel(DefaultChannel):
+    # [...]
+    def msg(msgobj, **kwargs):
+        super(Channel, self).msg(msgobj, persistent=True, **kwargs)
+```
+
+This simply overloads the `msg` method (which the engine calls to send text to a channel) to always send with the `persistent` flag set, meaning database entries will be created. 
+
+> TODO: Add a history command to view past channel entries. 
+
 ## PMs 
+
+To send PMs to one another, players can use the `@page` (or `tell`) command: 
+
+```
+page recipient = message
+page recipient, recipient, ... = message
+```
+
+Players can use `page` alone to see the latest messages. This also works if they were not online when the message was sent. 
