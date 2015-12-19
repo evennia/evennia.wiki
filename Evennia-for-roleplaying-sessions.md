@@ -21,9 +21,12 @@ We will assume you start from scratch. You need Evennia installed, as per the [G
 
 ## The Game Master role
 
-**Short version:**
-* Simplest: Being an admin, just give one player `Wizards` permission using the standard `@perm` command.
-* Better but more work: Make a custom command to the above, tweaking to allow extra features.
+### Short version
+
+* Simplest way: Being an admin, just give one player `Wizards` permission using the standard `@perm` command.
+* Better but more work: Make a custom command to set/unset the above, while tweaking the Character to show your renewed GM status to the other players.
+
+### The permission hierarchy
 
 Evennia has the following [permission hierarchy](https://github.com/evennia/evennia/wiki/Building%20Permissions#assigning-permissions) out of the box: *Players, PlayerHelpers, Builders, Wizards* and finally *Immortals*. We could change these but then we'd need to update our Default commands to use the changes. We want to keep this simple, so instead we map our different roles on top of this permission ladder. 
 
@@ -33,9 +36,9 @@ Evennia has the following [permission hierarchy](https://github.com/evennia/even
 4. `Wizards` is the permission level the GM should have. Wizards can do everything builders can (create/describe rooms etc) but also kick players and grant lower-level permissions. 
 5. `Immortals`-level permission would be the administrator of the server, the one with the ability to restart/shutdown the server as well as uplifting Players to `Wizard`. This user is often also the [superuser](https://github.com/evennia/evennia/wiki/Building%20Permissions#the-super-user). 
 
-#### How to grant permissions
+### How to grant permissions
 
-Only `Immortals` can (by default) change permission level, since they have access to the `@perm` command: 
+Only `Immortals` can (by default) change permission level. Only they have access to the `@perm` command: 
 
 ```
 > @perm Yvonne
@@ -54,7 +57,7 @@ As seen, there is no need to remove the basic `Players` permission when adding t
 
 > Don't forget that the default permission levels are always plural. So it must be `Wizards`, not `Wizard`. Evennia can work with any type of identifier as a lock, so it won't complain if you enter the wrong one - you will just find the player does not get the access they expect. 
 
-#### Optional: Making a GM-granting command
+### Optional: Making a GM-granting command
 
 Use of `@perm` works out of the box, but it's really the bare minimum. Would it not be nice if other players could tell at a glance who the GM is? Also, we shouldn't really need to remember that the permission level is called "Wizards". It would be easier if we could just do `@gm <player>` and `@notgm <player>` and at the same time change something make the new GM status apparent.
 
@@ -63,7 +66,7 @@ So let's make this possible. This is what we'll do:
 1. We'll customize the default Character class. If an object of this class has a particular flag, its name will have the string`(GM)` added to the end. 
 2. We'll add a new command, for the server admin to assign the GM-flag properly. 
 
-##### Character modification
+#### Character modification
 
 Let's first start by customizing the Character. We recommend you browse the beginning of the [Player](Players) page to make sure you know how Evennia differentiates between the OOC "Player objects" (not to be confused with the `Players` permission, which is just a string specifying your access) and the IC "Character objects". 
 
@@ -101,7 +104,9 @@ class Character(DefaultCharacter):
 
 Above, we change how the Character's name is displayed: If the player controlling this Character is a GM, we attach the string `(GM)` to the Character's name so everyone can tell who's the boss. If we ourselves are Immortals or GM's we will see database ids attached to Characters names, which can help if doing database searches against Characters of exactly the same name. We base the "gm-ingness" on having an flag (an [Attribute](Attributes)) named `is_gm`. We'll make sure new GM's actually get this flag below.  
 
-##### New @gm/@ungm command
+> **Extra exercise:** This will only show the `(GM)` text on *Characters* puppeted by a GM player, that is, it will show only to those in the same location. If we wanted it to also pop up in, say, `who` listings and channels, we'd need to make a similar change to the `Player` typeclass in `mygame/typeclasses/players.py`. We leave this as an exercise to the reader. **Hint:** In the Player class, "self" would already represent the player object from the onset.
+
+#### New @gm/@ungm command
 
 We will describe in some detail how to create and add an Evennia [command](Commands) here with the hope that we don't need to be as detailed when adding commands in the future. We will build on Evennia's default "mux-like" commands here. 
 
@@ -124,7 +129,7 @@ class CmdMakeGM(MuxCommand):
 
     """
     key = "@gm"
-    alias = "@ungm"
+    aliases = "@ungm"
     locks = "cmd:perm(Immortals)"
     help_category = "RP"
 
