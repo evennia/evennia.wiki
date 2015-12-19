@@ -261,7 +261,7 @@ In the case of a Character sheet, these cells would be comparable to a line or b
 
 The drawback of EvForm is that its shape is static; if you try to put more text in a region than it was sized for, the text will be cropped. Similarly, if you try to put an EvTable instance in a field too small for it, the EvTable will do its best to try to resize to fit, but will eventually resort to cropping its data or even give an error if too small to fit any data.
 
-An EvForm is defined in a Python module. Create a new file `mygame/world/charsheetform.py' and modify it thus: 
+An EvForm is defined in a Python module. Create a new file `mygame/world/charsheetform.py´ and modify it thus: 
 
 ````python
 #coding=utf-8
@@ -318,7 +318,7 @@ form.map(cells={"1":NAME, "3": ADVANTAGES, "4": DISADVANTAGES},
 
 We create some RP-sounding input and re-use the `table` variable from the previous `EvTable` example. 
 
-> Note, that if you didn't want to create the form in a separate module you *could* also load it directly into the `EvForm` call like this: `EvForm(form={"FORMCHAR":"x", "TABLECHAR":"c", "FORM": formstring})` where `FORM` specifies the form as a string in the same way as listed in the module above.
+> Note, that if you didn't want to create the form in a separate module you *could* also load it directly into the `EvForm` call like this: `EvForm(form={"FORMCHAR":"x", "TABLECHAR":"c", "FORM": formstring})` where `FORM` specifies the form as a string in the same way as listed in the module above. Note however that the very first line of the `FORM` string is ignored, so start with a `\n`. 
 
 We then map those to the cells of the form: 
 
@@ -353,7 +353,7 @@ We will assume we go with the `EvForm` example above. We now need to attach this
 ```python
 # mygame/typeclasses/character.py
 
-from evennia.utils import evform
+from evennia.utils import evform, evtable
 
 [...]
 
@@ -361,7 +361,16 @@ class Character(DefaultCharacter):
     [...]
     def at_object_creation(self):
         "called only once, when object is first created"
-        self.reset_charsheet()
+        self.reset_charsheet()        
+        # we store these so we can build these on demand
+        self.db.chardata  = {"str": 0,
+                             "con": 0,
+                             "dex": 0,
+                             "int": 0,
+                             "wis": 0,
+                             "cha": 0,
+                             "advantages": "",
+                             "disadvantages": ""}
 
     def reset_charsheet(self):
         """
@@ -372,14 +381,104 @@ class Character(DefaultCharacter):
         you know what was on the old one!)
         """
         self.db.charsheet = evform.EvForm("world/charsheetform.py")
+        self.update_charsheet()
+
+    def update_charsheet(self):
+        """
+        Call this to update the sheet after any of the ingoing data
+        has changed.
+        """
+        sheet = self.db.charsheet 
+        data = self.db.chardata
+        table = evtable.EvTable("Attr", "Value",
+                        table = [
+                           ["STR", "CON", "DEX", "INT", "WIS", "CHA"],
+                           [data["str"], data["con"], data["dex"], 
+                            data["int"], data["wis"], data["cha"]],
+                           align='r', border="incols")
+        self.db.charsheet = sheet.map(tables={"2": table},
+                                      cells={"1":self.key,
+                                             "3":data["advantages"],
+                                             "4":data["disadvantages"]})
+    def display_charsheet(self):
+        "Call this to display the character sheet."
+        return unicode(self.db.charsheet)
 ```
 
-Use `@reload` to make this change available to all *newly created* Characters. *Already existing* Characters will *not* have the charsheet defined, since `at_object_creation` is only called once. The easiest to force an existing Character to re-fire its `at_object_creation` is to use the `@typeclass` command in game:
+Use `@reload` to make this change available to all *newly created* Characters. *Already existing* Characters will *not* have the charsheet defined, since `at_object_creation` is only called once. The easiest to force an existing Character to re-fire its `at_object_creation` is to use the `@typeclass` command in-game:
 
 ```
 @typeclass/force <Character Name>
 ```
 
+### Commands to modify the Character sheet
+
+We will add a command to edit sections of our Character sheet. Open `mygame/commands/command.py`.
+
+```python
+# at the end of mygame/commands/command.py
+
+class CmdSheet(MuxCommand)
+    """
+    Edit a field on the character sheet
+    
+    Usage:
+      @sheet field value
+   
+    Examples:
+      @sheet name Ulrik the Warrior
+      @sheet str 12
+      @sheet advantages Super strength, Night vision
+
+    If given without arguments, will view the current character sheet.
+
+    Allowed field names are:
+       name,
+       str, con, dex, int, wis, cha,
+       advantages, disadvantages
+
+    """
+    key = @sheet
+    aliases = @editsheet
+    # lock this command only to Wizards or to callers NOT 
+    # having the "sheetlocked" Attribute set on themselves.
+    locks = "cmd: not attr(sheetlocked) or perm(Wizards)"
+    help_category = "RP"
+
+    allowed_attrs = ("str", "con", "dex", "int", "wis", "cha")
+    allowed_fieldnames = allowed_attrs + \
+                         ("name", "advantages", "disadvantages")
+
+    def func(self):
+        caller = self.caller
+        if not self.args or len(self.args) < 2:
+            # not enough arguments. Display the sheet
+            if sheet:
+                caller.msg(caller.display_charsheet())
+            else:
+                caller.msg("You have no character sheet.")
+            return
+
+        # split input by whitespace, once
+        fieldname, value = self.args.split(None, 1)
+        fieldname = fieldname.lower() # ignore case
+
+        if fieldname not in self.allowed_fieldnames:
+            err = "Allowed field names: %s" % (", ".join(self.allowed_fieldnames))
+            caller.msg(err)
+            return
+
+        if fieldname == "name":
+            self.key = value
+        else:
+            if fieldname in allowed_attrs and not value.isdigit():
+                caller.msg("%s must receive a number." % fieldname)
+                return     
+            caller.chardata[fieldname] = value
+        caller.update_charsheet()
+        caller.msg("%s was set to %s." % (fieldname, value)
+
+```
 
 
 ## Dice roller
