@@ -46,9 +46,9 @@ Permissions on Yvonne: players, wizards
 Permissions on Yvonne: players
 ```
 
-As seen, there is no need to remove the basic `Players` permission when adding the higher permission: the highest will be used and can then be removed. 
+As seen, there is no need to remove the basic `Players` permission when adding the higher permission: the highest will be used and can then be removed. Permission level names are *not* case sensitive. 
 
-> While the case doesn't matter, don't forget that the default permission levels are always plural. So it must be `Wizards`, not `Wizard`. Evennia can work with any type of identifier as a lock, so it won't complain if you enter the wrong one - you will just find the player does not get the access they expect. 
+> Don't forget that the default permission levels are always plural. So it must be `Wizards`, not `Wizard`. Evennia can work with any type of identifier as a lock, so it won't complain if you enter the wrong one - you will just find the player does not get the access they expect. 
 
 #### Making a GM-granting command
 
@@ -58,6 +58,8 @@ Open `mygame/commands/command.py` and add a new Command class at the bottom:
 
 ```python
 # in mygame/commands/command.py
+
+# [...]
 
 import evennia
 
@@ -87,6 +89,7 @@ class CmdMakeGM(MuxCommand):
         if not player:
             caller.msg("Could not find player '%s'" % self.args)
             return
+        player = player[0] # search_player returns a list
 
         if self.cmdstring == "@gm":
             # turn someone into a GM
