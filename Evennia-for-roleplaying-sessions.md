@@ -50,7 +50,7 @@ As seen, there is no need to remove the basic `Players` permission when adding t
 
 > Don't forget that the default permission levels are always plural. So it must be `Wizards`, not `Wizard`. Evennia can work with any type of identifier as a lock, so it won't complain if you enter the wrong one - you will just find the player does not get the access they expect. 
 
-#### Making a GM-granting command
+#### Optional: Making a GM-granting command
 
 Use of `@perm` works out of the box, but it would be easier if we could just do `@gm <player>` and `@notgm <player>`. So let's make this possible. We will describe in some detail how to create and add an Evennia [command](Commands) here with the hope that we don't need to be as detailed when adding commands in the future. We will build on Evennia's default "mux-like" commands here. 
 
