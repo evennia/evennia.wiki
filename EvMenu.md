@@ -290,6 +290,8 @@ get_input(caller, "Write something! ", callback)
 
 Normally, the `get_input` function quits after any input, but as seen in the example docs, you could return True from the callback to repeat the prompt until you pass whatever check you want. 
 
+> Note: You cannot link consecutive questions by putting a new `get_input` call inside the callback. If you want that you can either peek at the implementation of `get_input` and implement your own mechanism (it's just using cmdset nesting) or you can look at [this extension suggested on the mailing list](https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U).
+
 ### Yes/No prompt
 
 Below is an example of a Yes/No prompt using the `get_input` function:
