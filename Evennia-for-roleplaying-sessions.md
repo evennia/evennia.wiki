@@ -1,4 +1,4 @@
-> NOTE: This tutorial is a work in progress and is not finished. It should NOT be used yet. 
+> NOTE: Most of this tutorial is currently untested. Keep this in mind and edit as needed (or create issues if you can't figure out the problem yourself). Also, while the overall concepts are sound there are still some extensions that are not yet ready. 
 
 This tutorial will explain how to set up a play-by-post tabletop style game using a fresh Evennia server. 
 
@@ -291,7 +291,7 @@ FORM = """
 +--------------------------------------+
 """
 ````
-The `#coding statement (which must be put on the very first line to work) tells Python to use the utf-8 encoding for the file. Using the `FORMCHAR` and `TABLECHAR` we define what single-character we want to use to defined cells and tables respectively. Within each block (which must be separated from one another by at least one character) we embed markers 1-4 to identify each block. The identifier could be any single character except for the `FORMCHAR` and `TABLECHAR`. 
+The `#coding` statement (which must be put on the very first line to work) tells Python to use the utf-8 encoding for the file. Using the `FORMCHAR` and `TABLECHAR` we define what single-character we want to use to defined cells and tables respectively. Within each block (which must be separated from one another by at least one character) we embed markers 1-4 to identify each block. The identifier could be any single character except for the `FORMCHAR` and `TABLECHAR`. 
 
 Now we will map content to this form.
 
@@ -324,7 +324,8 @@ We then map those to the cells of the form:
 
 ````python
 print unicode(form)
-
+````
+````
 .--------------------------------------.
 |                                      |
 | Name: John, the wise old wizard with |
@@ -423,7 +424,7 @@ def _validate_fieldname(caller, fieldname):
         return False
     return True   
 
-class CmdSheet(MuxCommand)
+class CmdSheet(MuxCommand):
     """
     Edit a field on the character sheet
     
@@ -432,7 +433,7 @@ class CmdSheet(MuxCommand)
    
     Examples:
       @sheet name Ulrik the Warrior
-      @sheet str 12
+      @sheet dex 12
       @sheet advantages Super strength, Night vision
 
     If given without arguments, will view the current character sheet.
@@ -441,8 +442,8 @@ class CmdSheet(MuxCommand)
        name,
        str, con, dex, int, wis, cha,
        advantages, disadvantages
-
     """
+
     key = @sheet
     aliases = @editsheet
     locks = "cmd: perm(Players)"
