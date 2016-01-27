@@ -44,6 +44,7 @@ _Creating the underlying game mechanics of game play._
 
 - [Hints: Implementing a game rule system](Implementing a game rule system)
 - [Tutorial: Implementing a Combat system](Turn based Combat System)
+- [Tutorial: Evennia for running tabletop rpgs](Evennia for roleplaying sessions)
 
 ### Miscellaneous system tutorials
 
