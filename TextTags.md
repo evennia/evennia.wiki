@@ -143,7 +143,7 @@ $funcname(arg, arg, ...)
 ```
 
 Each embedded inlinefunc will always return a string which replaces its call location in the finalized string. 
-Any number of comma-separated arguments can be given (no keywords are supported), and an argument can itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings.
+Any number of comma-separated arguments can be given of which some may be omitted depending on the function (no keywords are supported). An argument can itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings. 
 
 ```
    > say  "This is $pad(a center-padded text, 30,c,-) of width 30."
@@ -154,9 +154,9 @@ A special case happens if wanting to use an inlinefunc argument that itself incl
 
 Only certain functions are available to use as inlinefuncs and the game developer may add their own functions as needed. Evennia itself offers the following default inline functions (mostly as examples):
 
-* `$pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
-* `$crop(text, width=78, suffix='[...]')` - crops the text to given width. If the text is too wide, the end of the string will show the suffix. 
-* `$clr(startclr, text, endclr)` - A programmatic way to enter colored text. The color arguments are the same as the color markers except without the actual pre-marker, so `|r` (or `{r`) would be just 'r`. 
+* `pad(text, width, align, fillchar)` - this pads the text given `width (default 78), alignment ("c", "l" or "r", defaulting to "c") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
+* `crop(text, width=78, suffix='[...]')` - crops the text to given width (default 78). If the text is too wide, the end of the string will show the suffix (default `[...]`). 
+* `clr(startclr, text, endclr)` - A programmatic way to enter colored text for those who don't want to use the normal `|c` type color markers for some reason. The color arguments will surround the given text and are the same as the color markers except without the actual pre-marker, so `|r` (or `{r`) would be just 'r`. If `endclr` is not given, it defaults to resetting the color (`n`).
 
 ### New inlinefuncs 
 
@@ -170,8 +170,39 @@ def funcname(*args, **kwargs):
     return modified_text
 ```
 
-where `*args` denotes all the arguments this function will accept as an `$inlinefunc`. The inline function is expected to clean arguments and check that they are valid - and if not, use default values. The function should always return a string (even if it's empty). An inlinefunc should never cause a traceback (but it could log errors as appropriate). 
+where `*args` denotes all the arguments this function will accept as an `$inlinefunc`. The inline function is expected to clean arguments and check that they are valid. If needed arguments are not given, default values should be used. The function should always return a string (even if it's empty). An inlinefunc should never cause a traceback regardless of the input (but it could log errors if desired). 
 
-Note that whereas the function should accept `**kwargs`, keyword input is *not* supported to the `$inlinefunc` from the text input, only arguments. The `kwargs` part is intended for Evennia to be able to supply extra information. Currently Evennia sends a single keyword to every inline function and that is `session`, which holds the [serversession](Sessions) this text is being sent to. Through the session object, a lot of dynamic possibilities are opened up for your inline functions. 
+Note that whereas the function should accept `**kwargs`, keyword inputs are *not* usable in the call to the inlinefunction. The `kwargs` part is instead intended for Evennia to be able to supply extra information. Currently Evennia sends a single keyword to every inline function and that is `session`, which holds the [serversession](Sessions) this text is being sent to. Through the session object, a lot of dynamic possibilities are opened up for your inline functions. 
 
 The `settings.INLINEFUNC_MODULES` configuration option is a list that decides which modules should be parsed for inline function definitions. This will include `mygame/server/conf/inlinefuncs.py` but more could be added. The list is read from left to right so if you want to overload default functions you just have to put your custom module-paths later in the list and name your functions the same as default ones.
+
+Here is an example, the `crop` default inlinefunction:
+
+```python
+from evennia.utils import utils
+
+def crop(*args, **kwargs):
+    """
+    Inlinefunc. Crops ingoing text to given widths.
+    Args:
+        text (str, optional): Text to crop.
+        width (str, optional): Will be converted to an integer. Width of
+            crop in characters.
+        suffix (str, optional): End string to mark the fact that a part
+            of the string was cropped. Defaults to `[...]`.
+    Kwargs:
+        session (Session): Session performing the crop.
+    Example:
+        `$crop(text, 50, [...])`
+
+    """
+    text, width, suffix = "", 78, "[...]"
+    nargs = len(args)
+    if nargs > 0:
+        text = args[0]
+    if nargs > 1:
+        width = int(args[1]) if args[1].strip().isdigit() else 78
+    if nargs > 2:
+        suffix = args[2]
+    return utils.crop(text, width=width, suffix=suffix)
+```
