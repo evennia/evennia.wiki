@@ -18,6 +18,8 @@ To see which colours your client support, use the default `@color` command. This
 
 ### ANSI colours
 
+> Deprecation warning: The use of `{`-type markers is deprecated due to `{}` being commonly used as format()-markers in modern Python strings. Rather it's recommended you the alternate `|`-type format is used. Just replace `{` with `|`, the colors otherwise works identically as described below. For now, both formats works in parallel and Evennia examples still use `{` almost everywhere.
+
 Evennia supports the `ANSI` standard for text. This is by far the most supported standard, available in all but the most ancient mud clients. The ANSI colours are **r**ed, **g**reen, **y**ellow, **b**lue, **m**agenta, **c**yan, **w**hite and black. They are abbreviated by their first letter except for black which is abbreviated with the letter **x**. In ANSI there are "bright" and "normal" (darker) versions of each color, adding up to a total of 16 colours to use for foreground text. There are also 8 "background" colours. These have no bright alternative in ANSI (but Evennia uses the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours) extension behind the scenes to offer them anyway). 
 
 To colour your text you put special tags in it. Evennia will parse these and convert them to the correct markup for the client used. If the user's client/console/display supports ANSI colour, they will see the text in the specified colour, otherwise the tags will be stripped (uncolored text). This works also for non-terminal clients, such as the webclient. For the webclient, Evennia will translate the codes to HTML colors.
@@ -130,30 +132,29 @@ This will display as "If you go __to the north__ you will find a cottage." where
 
 ## Inline functions
 
-Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically. 
+Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically by each session that receives them. 
 
 Inlinefuncs are not activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
 
-* `{funcname(args)`  - this starts the function. Any number of arguments can be given (no keywords are supported). Note also that since inline functions are given as part of strings, no quotes around strings are necessary. Example: `{pad(78,r)`
-* `{/funcname` - this ends a function operating on text. This funcname
-    must match the correcsponding starting function name. Example: `{/pad`. Any text between the end tag and its matching start tag will be sent into the function as its first argument. If no matching end tag is found, the function will be called with the empty string. 
-
+To add an inlinefunc, you embed it in text strings on this form: 
 
 ```
-   > say  "This is {pad(30,c,-) a center-padded text{/pad of width 30."
-   You say, "This is ---- a center-padded text----- of width 30."
+$funcname(arg, arg, ...)
+```
 
-   > say The time is {time().
-   You say "The time is Mar 02, 18:07."
+Each embedded inlinefunc will always return a string which replaces its call location in the finalized string. 
+Any number of comma-separated arguments can be given (no keywords are supported), and an argument can itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings.
+
+```
+   > say  "This is $pad(center-padded text, 30,c,-) of width 30."
+   You say, "This is ---- a center-padded text----- of width 30."
 ```
 
 Only certain functions are available. Since the game developer may add their own functions this may vary from game to game. Evennia itself offers the following default inline functions:
 
-* `pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
+* `$pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
 * `crop(text, width=78, suffix='[...]')` - crops the text to given width. If the text is too wide, the end of the string will show the suffix. 
-* `wrap(text, width=78, indent=0)` - safely line-wraps a text to the given width, starting with the given number of `indent` steps if desired. This may produce multiple lines of output.
-* `time(strformat="%h %d, %H:%M")` - this outputs the current server wall time, optionally displaying the time using a the [time format of Python's time module](https://docs.python.org/2/library/time.html#time.strftime).
-* `you()` - this returns the key of any object currently being puppeted by the session being shown this string. 
+* `$clr(startclr, text, endclr)` - A programmatic way to enter colored text. The color arguments are the same as the color markers except without the actual pre-marker, so `|r` (or `{r`) would be just 'r`. 
 
 ### Custom inlinefuncs 
 
@@ -162,13 +163,13 @@ To add new inlinefuncs, edit the file `mygame/server/conf/inlinefuncs.py`.
 *All globally defined functions in this module* are considered inline functions by the system. The only exception is functions whose name starts with an underscore `_`.  An inlinefunc must be of the following form: 
 
 ```python
-def funcname(text, *args, **kwargs):
+def funcname(*args, **kwargs):
     # ...
     return modified_text
 ```
 
-where `text` is the text between the starting `{funcname(*args)` tag and the ending `{/funcname` tag. If no `{/funcname` was given, this will be the empty string `""`. The inline function is expected to clean arguments and check that they are valid - and if not, use default values. If no defaults can be given, the unmodified `text` should be returned. An inlinefunc should never cause a traceback (but it could log errors if appropriate). 
+where `*args` denotes all the arguments this function will accept as an `$inlinefunc`. The inline function is expected to clean arguments and check that they are valid - and if not, use default values. The function should always return a string (even if it's empty). An inlinefunc should never cause a traceback (but it could log errors as appropriate). 
 
-Note that whereas the function should accept `**kwargs`, keyword input is *not* supported from the text input, only arguments. The `kwargs` part is intended for Evennia to be able to supply extra information. Currently Evennia sends a single keyword to every inline function and that is `session`, which holds the [serversession](Sessions) this text is being sent to. Through the session object, a lot of dynamic possibilities are opened up for your inline functions. This is showcased by the default `you()` inlinefunc, where the session object is used to extract the currently puppeted object's key to make sure to show a different name depending on who sees the string. 
+Note that whereas the function should accept `**kwargs`, keyword input is *not* supported to the `$inlinefunc` from the text input, only arguments. The `kwargs` part is intended for Evennia to be able to supply extra information. Currently Evennia sends a single keyword to every inline function and that is `session`, which holds the [serversession](Sessions) this text is being sent to. Through the session object, a lot of dynamic possibilities are opened up for your inline functions. 
 
-The `INLINEFUNC_MODULES` setting is a list that decides which modules should be parsed for inline function definitions. The list is read from left to right so if you want to overload default functions you just have to put your custom module-paths later in the list and name your functions the same as default ones.
+The `settings.INLINEFUNC_MODULES` configuration option is a list that decides which modules should be parsed for inline function definitions. This will include `mygame/server/conf/inlinefuncs.py` but more could be added. The list is read from left to right so if you want to overload default functions you just have to put your custom module-paths later in the list and name your functions the same as default ones.
