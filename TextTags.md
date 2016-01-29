@@ -150,6 +150,8 @@ Any number of comma-separated arguments can be given (no keywords are supported)
    You say, "This is ---- a center-padded text----- of width 30."
 ```
 
+A special case happens if wanting to use an inlinefunc argument that itself includes a comma - this would be parsed as an argument separator. To escape commas you can either escape each comma manually with a backslash `\,`, or you can embed the entire string in python triple-quotes `"""` or `'''` - this will escape the entire argument, including commas and any nested inlinefunc calls within. 
+
 Only certain functions are available. Since the game developer may add their own functions this may vary from game to game. Evennia itself offers the following default inline functions:
 
 * `$pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
