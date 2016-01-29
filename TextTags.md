@@ -18,7 +18,7 @@ To see which colours your client support, use the default `@color` command. This
 
 ### ANSI colours
 
-> Deprecation warning: The use of `{`-type markers is deprecated due to `{}` being commonly used as format()-markers in modern Python strings. Rather it's recommended you the alternate `|`-type format is used. Just replace `{` with `|`, the colors otherwise works identically as described below. For now, both formats works in parallel and Evennia examples still use `{` almost everywhere.
+> Deprecation warning: The use of `{`-type markers is deprecated due to `{}` being commonly used as format()-markers in modern Python strings. Rather it's recommended you use the alternate `|`-type format, which is meant to replace the `{`-one in the future. Just replace `{` with `|`, the color codes otherwise works identically as described below. For now, both formats works in parallel and Evennia examples still use `{` almost everywhere.
 
 Evennia supports the `ANSI` standard for text. This is by far the most supported standard, available in all but the most ancient mud clients. The ANSI colours are **r**ed, **g**reen, **y**ellow, **b**lue, **m**agenta, **c**yan, **w**hite and black. They are abbreviated by their first letter except for black which is abbreviated with the letter **x**. In ANSI there are "bright" and "normal" (darker) versions of each color, adding up to a total of 16 colours to use for foreground text. There are also 8 "background" colours. These have no bright alternative in ANSI (but Evennia uses the [Xterm256](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours) extension behind the scenes to offer them anyway). 
 
