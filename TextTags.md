@@ -132,9 +132,9 @@ This will display as "If you go __to the north__ you will find a cottage." where
 
 ## Inline functions
 
-Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically by each session that receives them. 
+> Note: Inlinefuncs are **not** activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
 
-Inlinefuncs are not activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
+Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically by each session that receives them. 
 
 To add an inlinefunc, you embed it in text strings on this form: 
 
