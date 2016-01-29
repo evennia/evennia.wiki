@@ -152,13 +152,13 @@ Any number of comma-separated arguments can be given (no keywords are supported)
 
 A special case happens if wanting to use an inlinefunc argument that itself includes a comma - this would be parsed as an argument separator. To escape commas you can either escape each comma manually with a backslash `\,`, or you can embed the entire string in python triple-quotes `"""` or `'''` - this will escape the entire argument, including commas and any nested inlinefunc calls within. 
 
-Only certain functions are available. Since the game developer may add their own functions this may vary from game to game. Evennia itself offers the following default inline functions:
+Only certain functions are available to use as inlinefuncs and the game developer may add their own functions as needed. Evennia itself offers the following default inline functions (mostly as examples):
 
 * `$pad(text, width=78, align='c', fillchar=' ')` - this pads the text given width, alignment ("c", "l" or "r") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
-* `crop(text, width=78, suffix='[...]')` - crops the text to given width. If the text is too wide, the end of the string will show the suffix. 
+* `$crop(text, width=78, suffix='[...]')` - crops the text to given width. If the text is too wide, the end of the string will show the suffix. 
 * `$clr(startclr, text, endclr)` - A programmatic way to enter colored text. The color arguments are the same as the color markers except without the actual pre-marker, so `|r` (or `{r`) would be just 'r`. 
 
-### Custom inlinefuncs 
+### New inlinefuncs 
 
 To add new inlinefuncs, edit the file `mygame/server/conf/inlinefuncs.py`.
 
