@@ -146,7 +146,7 @@ Each embedded inlinefunc will always return a string which replaces its call loc
 Any number of comma-separated arguments can be given (no keywords are supported), and an argument can itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings.
 
 ```
-   > say  "This is $pad(center-padded text, 30,c,-) of width 30."
+   > say  "This is $pad(a center-padded text, 30,c,-) of width 30."
    You say, "This is ---- a center-padded text----- of width 30."
 ```
 
