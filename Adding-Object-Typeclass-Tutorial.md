@@ -45,7 +45,7 @@ Say you want to create a new "Heavy" object-type that characters should not have
 ```
 1. Once you are done, log into the game with a build-capable account and do `@create/drop rock:objects.Heavy` to drop a new heavy "rock" object in your location. Next try to pick it up (`@quell` yourself first if you are a superuser).
 
-Note that the [Locks](locks) and [Attribute](Attribute) which are set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example.
+Note that the [Locks](locks) and [Attribute](Attributes) which are set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example.
 
 ## Storing data on initialization
 
