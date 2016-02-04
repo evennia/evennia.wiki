@@ -97,7 +97,7 @@ class Character(DefaultCharacter):
 
         if lookplayer and \
           lookplayer.permissions.get("Immortals") or lookplayer.db.is_gm:
-            # Immortals/GMs see name(#dbref) or name(GM)(#dbref)"
+            # Immortals/GMs see name(#dbref) or name(GM)(#dbref)
             return "%s(#%s)" % (name, self.id) 
         else:
             return name
@@ -106,7 +106,7 @@ class Character(DefaultCharacter):
 
 Above, we change how the Character's name is displayed: If the player controlling this Character is a GM, we attach the string `(GM)` to the Character's name so everyone can tell who's the boss. If we ourselves are Immortals or GM's we will see database ids attached to Characters names, which can help if doing database searches against Characters of exactly the same name. We base the "gm-ingness" on having an flag (an [Attribute](Attributes)) named `is_gm`. We'll make sure new GM's actually get this flag below.  
 
-> **Extra exercise:** This will only show the `(GM)` text on *Characters* puppeted by a GM player, that is, it will show only to those in the same location. If we wanted it to also pop up in, say, `who` listings and channels, we'd need to make a similar change to the `Player` typeclass in `mygame/typeclasses/players.py`. We leave this as an exercise to the reader. **Hint:** In the Player class, "self" would already represent the player object from the onset.
+> **Extra exercise:** This will only show the `(GM)` text on *Characters* puppeted by a GM player, that is, it will show only to those in the same location. If we wanted it to also pop up in, say, `who` listings and channels, we'd need to make a similar change to the `Player` typeclass in `mygame/typeclasses/players.py`. We leave this as an exercise to the reader.
 
 #### New @gm/@ungm command
 
@@ -174,9 +174,9 @@ class CmdMakeGM(MuxCommand):
 
 ```                
 
-All the command does is to locate the player target and assign it the `Wizards` permission if we used `@gm` or revoke it if using the `@unban` command. We also set/unset the `is_gm` Attribute that is expected by our new `Character.get_display_name` method from earlier.
+All the command does is to locate the player target and assign it the `Wizards` permission if we used `@gm` or revoke it if using the `@ungm` command. We also set/unset the `is_gm` Attribute that is expected by our new `Character.get_display_name` method from earlier.
 
-> We could have made this into two separate commands or opted for a syntax like `@gm/revoke <playername>`. Instead we examine how this command was called (stored in `self.cmdstring`) in order to act accordingly. What way to use is more a matter of what is practical than anything. 
+> We could have made this into two separate commands or opted for a syntax like `@gm/revoke <playername>`. Instead we examine how this command was called (stored in `self.cmdstring`) in order to act accordingly. Either way works, practicality and coding style decides which to go with.
 
 To actually make this command available (only to Immortals, due to the lock on it), we add it to the default Player command set. Open the file `mygame/commands/default_cmdsets.py` and find the `PlayerCmdSet` class: 
 
