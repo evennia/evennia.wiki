@@ -257,11 +257,11 @@ This is a minimalistic but effective Character sheet. By combining the `table_st
 
 [EvForm](https://github.com/evennia/evennia/wiki/evennia.utils.evform) allows the creation of a two-dimensional "graphic" made by text characters. On this surface, one marks and tags rectangular regions ("cells") to be filled with content. This content can be either normal strings or `EvTable` instances (see the previous section, one such instance would be the `table` variable in that example). 
 
-In the case of a Character sheet, these cells would be comparable to a line or box where you could enter the name of your character or their strength score. EvMenu also easily allows to update the content of those fields in code (if use EvTables, you need to rebuild the table first before updating sending it to EvForm). 
+In the case of a Character sheet, these cells would be comparable to a line or box where you could enter the name of your character or their strength score. EvMenu also easily allows to update the content of those fields in code (it use EvTables so you rebuild the table first before re-sending it to EvForm). 
 
 The drawback of EvForm is that its shape is static; if you try to put more text in a region than it was sized for, the text will be cropped. Similarly, if you try to put an EvTable instance in a field too small for it, the EvTable will do its best to try to resize to fit, but will eventually resort to cropping its data or even give an error if too small to fit any data.
 
-An EvForm is defined in a Python module. Create a new file `mygame/world/charsheetform.py´ and modify it thus: 
+An EvForm is defined in a Python module. Create a new file `mygame/world/charsheetform.py` and modify it thus: 
 
 ````python
 #coding=utf-8
@@ -291,7 +291,9 @@ FORM = """
 +--------------------------------------+
 """
 ````
-The `#coding` statement (which must be put on the very first line to work) tells Python to use the utf-8 encoding for the file. Using the `FORMCHAR` and `TABLECHAR` we define what single-character we want to use to defined cells and tables respectively. Within each block (which must be separated from one another by at least one character) we embed markers 1-4 to identify each block. The identifier could be any single character except for the `FORMCHAR` and `TABLECHAR`. 
+The `#coding` statement (which must be put on the very first line to work) tells Python to use the utf-8 encoding for the file. Using the `FORMCHAR` and `TABLECHAR` we define what single-character we want to use to "mark" the regions of the character sheet holding cells and tables respectively. Within each block (which must be separated from one another by at least one non-marking character) we embed identifiers 1-4 to identify each block. The identifier could be any single character except for the `FORMCHAR` and `TABLECHAR`
+
+> You can still use `FORMCHAR` and `TABLECHAR` elsewhere in your sheet, but not in a way that it would identify a cell/table. The smallest identifiable cell/table area is 3 characters wide including the identifier (for example `x2x`). 
 
 Now we will map content to this form.
 
@@ -442,10 +444,11 @@ class CmdSheet(MuxCommand):
        name,
        str, con, dex, int, wis, cha,
        advantages, disadvantages
+
     """
 
-    key = @sheet
-    aliases = @editsheet
+    key = "@sheet"
+    aliases = "@editsheet"
     locks = "cmd: perm(Players)"
     help_category = "RP"
 
@@ -484,7 +487,7 @@ This command you import into `mygame/commands/default_cmdsets.py` and add to the
 
 ### Commands for GM to change Character sheet
 
-Game masters get use basically the same input as Players do to edit a character sheet, except they can do it on other players then themselves and are not stopped by any `sheet_locked` flags. 
+Game masters use basically the same input as Players do to edit a character sheet, except they can do it on other players than themselves. They are also not stopped by any `sheet_locked` flags. 
 
 ```python
 # continuing in mygame/commands/command.py
@@ -506,8 +509,9 @@ class CmdGMsheet(MuxCommand):
       @gmsheet Tom
       @gmsheet Anna = str 12 
       @gmsheet/lock Tom
+
     """
-    key = @gmsheet
+    key = "@gmsheet"
     locks = "cmd: perm(Wizards)"
     help_category = "RP"
 
