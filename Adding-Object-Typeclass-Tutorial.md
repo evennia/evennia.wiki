@@ -1,32 +1,30 @@
 [](Describes adding a simple typeclass.)
 Evennia comes with a few very basic classes of in-game entities:
 
-    Object
-       |
-       Character
-       Room
-       Exit
+    DefaultObject
+       |           
+       DefaultCharacter
+       DefaultRoom
+       DefaultExit
 
-The more specific object-types are just children of the basic `DefaultObject` class (technically these are all [Typeclassed](Typeclasses) entities, ignore that for now).
+When you create a new Evennia game (with for example `evennia --init mygame`) Evennia will automatically create empty child classes `Object`, `Character`, `Room` and `Exit` respectively. They are found `mygame/typeclasses/objects.py`, `mygame/typeclasses/rooms.py` etc. 
 
-For your own game you will most likely want to expand on these very simple beginnings. It's normal to want your Characters to have various attributes. Maybe Rooms should hold extra information or even *all* Objects in your game should have properties not included in basic Evennia. 
+> Technically these are all [Typeclassed](Typeclasses), which can be ignored for now. In `mygame/typeclasses` are also base typeclasses for out-of-character things, notably [Channels](Communications), [Players](Players) and [Scripts](Scripts). We don't cover those in this tutorial.
 
-The default classes are defined under `evennia/objects/objects.py` but you can also get to them directly as `evennia.DefaultObject`, `evennia.DefaultRoom` etc.
-
-You will create your own object classes in your own game directory `mygame/typeclasses/`. This folder contains modules with templates. You can expand on the `Object`, `Room`. 
+For your own game you will most likely want to expand on these very simple beginnings. It's normal to want your Characters to have various attributes, for example. Maybe Rooms should hold extra information or even *all* Objects in your game should have properties not included in basic Evennia. 
 
 ## Change Default Rooms, Exits, Character Typeclass
 
 This is the simplest case.
 
-Evennia uses the `Room`, `Exit` and `Character` classes found in the same-named modules under `mygame/typeclasses/`. By default these are empty and just implements the default parents from the Evennia library. Just add the changes you want to these classes and run `@reload` to add your new functionality. 
+The default build commands of a new Evennia game is set up to use the `Room`, `Exit` and `Character` classes found in the same-named modules under `mygame/typeclasses/`. By default these are empty and just implements the default parents from the Evennia library (`DefaultRoom`etc). Just add the changes you want to these classes and run `@reload` to add your new functionality. 
 
-## Create a new Typeclass
+## Create a new type of object
 
 Say you want to create a new "Heavy" object-type that characters should not have the ability to pick up.
 
-1. Edit `mygame/typeclasses/objects.py` (you could also create a new module there, named something like `heavy.py` if you preferred).
-1. Create a new class inheriting from `DefaultObject`. It could look something like this:
+1. Edit `mygame/typeclasses/objects.py` (you could also create a new module there, named something like `heavy.py`, that's up to how you want to organize things).
+1. Create a new class inheriting at any distance from `DefaultObject`. It could look something like this:
 ```python
     # end of file mygame/typeclasses/objects.py
     from evennia import DefaultObject
@@ -43,17 +41,17 @@ Say you want to create a new "Heavy" object-type that characters should not have
            # find out).
            self.db.get_err_msg = "This is too heavy to pick up."
 ```
-1. Once you are done, log into the game with a build-capable account and do `@create/drop rock:objects.Heavy` to drop a new heavy "rock" object in your location. Next try to pick it up (`@quell` yourself first if you are a superuser).
+1. Once you are done, log into the game with a build-capable account and do `@create/drop rock:objects.Heavy` to drop a new heavy "rock" object in your location. Next try to pick it up (`@quell` yourself first if you are a superuser). If you get errors, look at your log files where you will find the traceback. The most common error is that you have some sort of syntax error in your class. 
 
 Note that the [Locks](locks) and [Attribute](Attributes) which are set in the typeclass could just as well have been set using commands in-game, so this is a *very* simple example.
 
 ## Storing data on initialization
 
-The `at_object_creation` is only called once, when the object is first created. This makes it ideal for database-bound things like Attributes. But sometimes you want to create temporary properties (things that are not to be stored in the database but still always exist every time the object is created). Such properties can be initialized in the `at_init` method on the object. `at_init` is called every time the object is loaded into memory. 
+The `at_object_creation` is only called once, when the object is first created. This makes it ideal for database-bound things like [Attributes](Attributes). But sometimes you want to create temporary properties (things that are not to be stored in the database but still always exist every time the object is created). Such properties can be initialized in the `at_init` method on the object. `at_init` is called every time the object is loaded into memory. 
 
 > Note: It's usually pointless and wasteful to assign database data in `at_init`, since this will hit the database with the same value over and over. Put those in `at_object_creation` instead. 
 
-You are wise to use `ndb` (non-database Attributes) to store these properties, since ndb-properties are protected against being cached out in various ways and also allows you to list them using various in-game tools:
+You are wise to use `ndb` (non-database Attributes) to store non-persistent these properties, since ndb-properties are protected against being cached out in various ways and also allows you to list them using various in-game tools:
 
 ```python
 def at_init(self):
