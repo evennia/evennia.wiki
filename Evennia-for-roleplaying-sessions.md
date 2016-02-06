@@ -477,7 +477,7 @@ class CmdSheet(MuxCommand):
         else:
             caller.chardata[fieldname] = value
         caller.update_charsheet()
-        caller.msg("%s was set to %s." % (fieldname, value)
+        caller.msg("%s was set to %s." % (fieldname, value))
 
 ```
 
