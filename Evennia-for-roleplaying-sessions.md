@@ -389,7 +389,7 @@ class Character(DefaultCharacter):
                         table = [
                            ["STR", "CON", "DEX", "INT", "WIS", "CHA"],
                            [data["str"], data["con"], data["dex"], 
-                            data["int"], data["wis"], data["cha"]],
+                            data["int"], data["wis"], data["cha"]]],
                            align='r', border="incols")
         self.db.charsheet = sheet.map(tables={"2": table},
                                       cells={"1":self.key,
