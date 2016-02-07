@@ -46,7 +46,7 @@ Next we need to overload the `msg()` method. What we want is to check the config
 As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
 
 ```python    
-    class ColourableCharacter(DefaultCharacter):
+    class ColourableCharacter(Character):
         # [...]
         msg(self, text=None, from_obj=None, sessid=None, **kwargs):
             "our custom msg()"        
