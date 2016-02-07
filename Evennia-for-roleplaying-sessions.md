@@ -96,7 +96,7 @@ class Character(DefaultCharacter):
            name = "%s(GM)" % name
 
         if lookplayer and \
-          lookplayer.permissions.get("Immortals") or lookplayer.db.is_gm:
+          (lookplayer.permissions.get("Immortals") or lookplayer.db.is_gm):
             # Immortals/GMs see name(#dbref) or name(GM)(#dbref)
             return "%s(#%s)" % (name, self.id) 
         else:
