@@ -159,7 +159,7 @@ class CmdBuy(Command):
                       allow_quit=True)
 ```
 
-This will launch the menu. EvMenu instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
+This will launch the menu. The `EvMenu` instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
 
 ```python
 from evennia import CmdSet
@@ -191,7 +191,8 @@ class NPCShop(DefaultRoom):
         self.cmdset.add_default(ShopCmdSet)
         self.db.storerroom = None
 
-# command to build a complete shop
+# command to build a complete shop (the Command base class 
+# should already have been imported earlier in this file)
 class CmdBuildShop(Command):
     """
     Build a new shop
