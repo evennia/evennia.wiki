@@ -48,11 +48,11 @@ As long as we define a method on our custom object with the same name and keep t
 ```python    
     class ColourableCharacter(Character):
         # [...]
-        msg(self, text=None, from_obj=None, sessid=None, **kwargs):
+        msg(self, text=None, from_obj=None, session=None, **kwargs):
             "our custom msg()"        
             if self.db.config_colour is not None: # this would mean it was not set
                 kwargs["ansi"] = self.db.config_colour
-            super(MyCharacter, self).msg(text=text, from_obj=from_obj, sessid=sessid, **kwargs)
+            super(MyCharacter, self).msg(text=text, from_obj=from_obj, session=session, **kwargs)
 ``` 
 
 Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument and calls the parent's `msg()` as usual. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). You need to `@reload` before your changes become visible.
