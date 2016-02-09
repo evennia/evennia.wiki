@@ -104,5 +104,5 @@ Apart from ANSI colours, Evennia also supports **Xterm256** colours (See [Colour
 
 To get a better understanding of how `msg()` works with keywords, you can try this as superuser: 
 
-    @py self.msg("123Dark blue with xterm256, bright blue with ANSI", xterm256=True)
-    @py self.msg("{gThis should be uncoloured", nomarkup=True)
+    @py self.msg("|123Dark blue with xterm256, bright blue with ANSI", xterm256=True)
+    @py self.msg("|gThis should be uncoloured", nomarkup=True)
