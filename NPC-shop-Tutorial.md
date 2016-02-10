@@ -216,35 +216,35 @@ class CmdBuildShop(Command):
         if not self.args:
             self.msg("Usage: @buildshop <storename>")
             return 
-         # create the shop and storeroom
-         shopname = self.args.strip()
-         shop = create_object(NPCShop, 
-                              key=shopname,
-                              location=None)
-         storeroom = create_object(DefaultRoom,
-                              key="%s-storage" % shopname,
-                              location=None)
-         shop.db.storeroom = storeroom
-         # create a door between the two
-         shop_exit = create_object(DefaultExit, 
-                                   key="back door",
-                                   aliases=["storage", "store room"],
-                                   location=shop,
-                                   destination=storeroom)
-         storeroom_exit = create_object(DefaultExit,
-                                   key="door",
-                                   location=storeroom,
-                                   destination=shop)
-         # make a key for accessing the store room
-         storeroom_key_name = "%s-storekey" % shopname
-         storeroom_key = create_object(DefaultObject,
-                                        key=storeroom_key_name,
-                                        location=shop)
-         # only allow chars with this key to enter the store room
-         shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
+        # create the shop and storeroom
+        shopname = self.args.strip()
+        shop = create_object(NPCShop, 
+                             key=shopname,
+                             location=None)
+        storeroom = create_object(DefaultRoom,
+                             key="%s-storage" % shopname,
+                             location=None)
+        shop.db.storeroom = storeroom
+        # create a door between the two
+        shop_exit = create_object(DefaultExit, 
+                                  key="back door",
+                                  aliases=["storage", "store room"],
+                                  location=shop,
+                                  destination=storeroom)
+        storeroom_exit = create_object(DefaultExit,
+                                  key="door",
+                                  location=storeroom,
+                                  destination=shop)
+        # make a key for accessing the store room
+        storeroom_key_name = "%s-storekey" % shopname
+        storeroom_key = create_object(DefaultObject,
+                                       key=storeroom_key_name,
+                                       location=shop)
+        # only allow chars with this key to enter the store room
+        shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
 
-         # inform the builder about progress
-         self.caller.msg("The shop %s was created!" % shop)
+        # inform the builder about progress
+        self.caller.msg("The shop %s was created!" % shop)
 ```
 
 Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@telelport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
