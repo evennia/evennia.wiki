@@ -181,7 +181,7 @@ For testing we could easily add these features manually to a room using `@py` or
 ```python
 # bottom of mygame/typeclasses/npcshop.py
 
-from evennia import DefaultRoom, DefaultExit
+from evennia import DefaultRoom, DefaultExit, DefaultObject
 from evennia.utils.create import create_object
 
 # class for our front shop room
