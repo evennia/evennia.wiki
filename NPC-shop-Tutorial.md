@@ -257,6 +257,11 @@ To avoid customers walking in and stealing everything, we create a [Lock](Locks)
 
 ### The shop is open for business!
 
-We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves - we leave this as an exercise. 
+We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. Our shop does have some shortcomings: 
+
+- For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves.
+- Our Shop menu automatically fills with the contents of the storeroom, including the door!
+- What if someone buys the item we're looking at before we buy it! The shop would pass us the next item in the list.
+Fixing these issues we leave as an exercise. 
 
 If you want to keep the shop fully NPC-run you could add a [Script](Scripts) to restock the shop's store room regularly. This shop example could also easily be owned by a human Player (run for them by a hired NPC) - the shop owner would get the key to the store room and be responsible for keeping it well stocked.
