@@ -66,6 +66,12 @@ def menunode_shopfront(caller):
     shopname = caller.location.key     
     wares = caller.location.db.storeroom.contents  
 
+    #Wares includes all items inside the storeroom, including the 
+    #door! Let's remove that from our for sale list.
+    for ware in wares:
+        if ware.key=="door":
+            wares.remove(ware)
+
     text = "*** Welcome to %s! ***\n" % shopname    
     if wares:
         text += "   Things for sale (choose 1-%i to inspect);" \
@@ -260,7 +266,7 @@ To avoid customers walking in and stealing everything, we create a [Lock](Locks)
 We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. Our shop does have some shortcomings: 
 
 - For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves.
-- Our Shop menu automatically fills with the contents of the storeroom, including the door!
+- We manually remove the door from our items for sale. But what if there were others? We could include an exclusion list.
 - What if someone buys the item we're looking at before we buy it! The shop would pass us the next item in the list.
 Fixing these issues we leave as an exercise. 
 
