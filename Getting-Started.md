@@ -74,26 +74,25 @@ If you don't have root access, these are standard packages you should easily be 
 
 If you get an error compiling twisted on a line trying to include Python.h then try `apt-get install python-setuptools python-dev`.
 
-We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development: 
+We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development. This folder can really be wherever you want to, but let's say we put all Evennia stuff in one single folder: 
 
 ```
-cd /path/to/my/pythondevel/
+cd /path/to/my/evenniafolder/
 sudo pip install virtualenv 
 virtualenv pyenv
 ```
 
 > Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p /usr/bin/python2.7 pyenv`.
 
-This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program and then use it to create a folder we choose to call `pyenv` for this example. This folder will contain a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtual environment:
+This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program and then use it to create a new folder we choose to call `pyenv` for this example. This folder will contain a self-contained setup of Python packages without interfering with default Python packages on your system. Activate the virtual environment:
 
 ```
 source pyenv/bin/activate
 ```
 
-The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). We need to activate the virtual environment like this every time we start a new terminal if we want to have access to the Evennia-related environment. We don't have to be "inside" the `pyenv` folder though, as long as the environment is active we can do everything else without caring about the `pyenv` folder at all. So now go to a place where you want a folder `evennia` to be created and download evennia itself: 
+The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). We need to activate the virtual environment like this every time we start a new terminal if we want to have access to the Evennia-related environment. We don't have to be "inside" the `pyenv` folder though, as long as the environment is active we can do everything else without caring about the `pyenv` folder at all. So you could install Evennia at any location you prefer, but here we'll put it in the same folder as the virtualenv folder: 
 
 ```
-cd <path/where/installing/evennia>
 git clone https://github.com/evennia/evennia.git     
 ```
 
@@ -103,7 +102,7 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we install Evennia itself:
+Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we install Evennia itself inside the active virtual environment:
 
 ```
 cd evennia 
@@ -137,10 +136,10 @@ Install Python from the Python homepage [here](https://www.python.org/downloads/
 
 You need to also get [GIT](http://git-scm.com/downloads) and install it. You can use the default install options but when you get asked to "Adjust your PATH environment", you should select the second option "Use Git from the Windows Command Prompt", which gives you more freedom as to where you can use the program. 
 
-Next `cd` to a place where you want to set up your Python development. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). 
+Next `cd` to a place where you want to set up your Python development. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). We will here install it all in a separate folder. 
 
 ```
-cd path\to\my\pythondev
+cd path\to\my\evenniafolder
 pip install virtualenv
 virtualenv pyenv
 ```
@@ -153,7 +152,7 @@ A new folder `pyenv` will be created in your current directory. This is where we
 pyenv\Scripts\activate
 ```
 
-If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this every time we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. So, with the virtual environment active, `cd` somewhere you want to install evennia and run: 
+If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this every time we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. In this example we'll install evennia right next to the `pyenv` folder. 
 
 ```
 git clone https://github.com/evennia/evennia.git     
