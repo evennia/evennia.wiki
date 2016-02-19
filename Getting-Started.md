@@ -11,7 +11,7 @@ This will help you download, install and start Evennia for the first time.
 
 For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
 
-1. Download and install Python and GIT. Start a Console/Terminal
+1. Download and install Python and GIT. Start a Console/Terminal.
 1. `pip install virtualenv` (may need to be root/admin)
 1. `cd` to some place you want to do your development (like a folder `/home/devel/mud-devel/` on Linux or a folder in your personal user directory on Windows).
 1. `virtualenv pyenv`
@@ -99,13 +99,13 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-A new folder `evennia` will have appeared (next to the `pyenv` one). Now we install Evennia itself inside the active virtual environment:
+A new folder `evennia` will have appeared (next to the `pyenv` one). We will point to this folder to install Evennia itself inside our active virtual environment:
 
 ```
 pip install -e evennia
 ```
 
-The `-e` flag installs Evennia via soft-linking so that it immediately updates when you update the git repository. In the future, you can just `cd` to the `evennia` directory and use `git pull` to get the latest updates.
+> The `-e` flag installs Evennia via soft-linking so that it immediately updates when you update the git repository. In the future, you can just `cd` to the `evennia` directory and use `git pull` to get the latest updates.
 
 Evennia and all its dependencies are now installed.
 
@@ -132,10 +132,10 @@ Install Python from the Python homepage [here](https://www.python.org/downloads/
 
 You need to also get [GIT](http://git-scm.com/downloads) and install it. You can use the default install options but when you get asked to "Adjust your PATH environment", you should select the second option "Use Git from the Windows Command Prompt", which gives you more freedom as to where you can use the program. 
 
-Next `cd` to a place where you want to set up your Python development. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). We will here install it all in a separate folder. 
+Next `cd` to a place where you want to set up your mud development, for example in a new directory `mud-dev` in your personal user folder. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). We will here install it all in a separate folder. 
 
 ```
-cd path\to\my\evenniafolder
+cd path\to\my\mud-dev
 pip install virtualenv
 virtualenv pyenv
 ```
@@ -148,7 +148,7 @@ A new folder `pyenv` will be created in your current directory. This is where we
 pyenv\Scripts\activate
 ```
 
-If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this every time we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. In this example we'll install evennia right next to the `pyenv` folder. 
+If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this every time we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. In this example we'll install everything in the same place though, right next to the `pyenv` folder. 
 
 ```
 git clone https://github.com/evennia/evennia.git     
@@ -160,13 +160,13 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-A new folder `evennia` appeared (next to the `pyenv` one). Now we will install Evennia itself into our active virtual environment:
+A new folder `evennia` appeared (next to the `pyenv` one). We will point to this folder to install Evennia into our active virtual environment:
 
 ```
 pip install -e evennia
 ```
 
-The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. In the future, just `cd` to the `evennia` folder and do `git pull` to get the latest updates.
+> The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. In the future, just `cd` to the `evennia` folder and do `git pull` to get the latest updates.
 
 Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
 
