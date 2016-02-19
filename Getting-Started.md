@@ -13,19 +13,16 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 
 1. Download and install Python and GIT. Start a Console/Terminal
 1. `pip install virtualenv` (may need to be root/admin)
-1. `cd` to some place to put your virtualenv
+1. `cd` to some place you want to do your development (like a folder `/home/devel/mud-devel/` on Linux or a folder in your personal user directory on Windows).
 1. `virtualenv pyenv`
 1. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
-1. `cd` to some place to put evennia
 1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
-1. `cd evennia` 
-1. `pip install -e .`
-1. `cd` to some place to put your game
+1. `pip install -e evennia`
 1. `evennia --init mygame`
 1. `cd mygame`
 1. `evennia migrate`
 1. `evennia start` (make sure to make a  superuser when asked)
-Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`.
+Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`. 
 
 There is also a [video tutorial on installing Evennia](https://youtu.be/tjiS2Bx5xb0) made by one of our devs, check it out!
 
@@ -102,18 +99,17 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-Henceforth you just stand in the `evennia` directory and use `git pull` to get the latest updates. Next we install Evennia itself inside the active virtual environment:
+A new folder `evennia` will have appeared (next to the `pyenv` one). Now we install Evennia itself inside the active virtual environment:
 
 ```
-cd evennia 
-pip install -e .
+pip install -e evennia
 ```
 
-> **Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. 
+The `-e` flag installs Evennia via soft-linking so that it immediately updates when you update the git repository. In the future, you can just `cd` to the `evennia` directory and use `git pull` to get the latest updates.
 
 Evennia and all its dependencies are now installed.
 
-> Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install -e .` again. 
+> Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
 
 
 #### MacOSX
@@ -164,21 +160,20 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-A new folder `evennia` appeared. In the future, just stand in this folder and do `git pull` to get the latest updates. Now we will use `pip` to install all of Evennia's dependencies.
+A new folder `evennia` appeared (next to the `pyenv` one). Now we will install Evennia itself into our active virtual environment:
 
 ```
-cd evennia
-pip install -e .
+pip install -e evennia
 ```
 
-> **Note the period (`.`) at the end!** The period means that we should install the package from the current directory. The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository.
+The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. In the future, just `cd` to the `evennia` folder and do `git pull` to get the latest updates.
 
 Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
 
 
 ### Step 2: Setting up your game
 
-You have now installed the Evennia library. As long as we have activated the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now we'll create your game directory with your particular game. You could, again, put this wherever you wanted, but here we'll create it alongside our `pyenv` and `evennia` folders (it's recommended you don't put it inside the `evennia` folder to keep your work separate). You can name your game whatever you want, for now we will call it "mygame".
+You have now installed the Evennia library. As long as we have activated the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now we'll initialize your own game project. You could, again, create thiut this wherever you wanted, but here we'll create it alongside our `pyenv` and `evennia` folders (it's recommended you don't put it inside the `evennia` folder to keep your work separate). You can name your game whatever you want, for now we will call it "mygame".
 
 ```
 evennia --init mygame
