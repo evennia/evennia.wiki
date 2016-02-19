@@ -178,7 +178,7 @@ Evennia and all its dependencies are now installed. If you don't have a compiler
 
 ### Step 2: Setting up your game
 
-You have now installed the Evennia library. As long as we are inside the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now `cd` to a place where you want to create your new game folder. Avoid storing your game inside the `evennia` folder to keep the two separate. You can name your game whatever you want, for now we will call it "mygame".
+You have now installed the Evennia library. As long as we have activated the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now we'll create your game directory with your particular game. You could, again, put this wherever you wanted, but here we'll create it alongside our `pyenv` and `evennia` folders (it's recommended you don't put it inside the `evennia` folder to keep your work separate). You can name your game whatever you want, for now we will call it "mygame".
 
 ```
 evennia --init mygame
