@@ -121,6 +121,8 @@ limbo = search_object('Limbo')[0]
 limbo_exit = create_object(exits.Exit, key="enter world", aliases=["enter"], location=limbo, destination=centre)
 ```
 
+Apply the batch code with `@batchcode batchcode_world`
+
 We now have a nice mini-world to explore. Remember if you get lost you can use your map! But what we really want is a mini-map to display whenever we move to a room or use the `look` command. We could manually enter it into the description of every room like we did our map object description but some MUDs have 16,000 rooms! If we then changed our map we would have to manually alter each of those rooms again. What we want instead is one central module to hold our map for our maps and rooms to reference. One place to change is much better than 16,000 after all.
 
 ## Map Module
@@ -236,3 +238,8 @@ west.db.desc = evtable.EvTable(map_method.return_minimap(2,5),
                                 "The dark forest halts to a sandy beach. The sound of crashing waves calms the soul.", 
                                 border=None)
 west.db.desc.reformat_column(1, width=70)
+```
+
+Before we run our new batchcode, if you are anything like me you would have something like 100 maps lying around and 3-4 different versions of our rooms extending from limbo. Let's wipe it all and start with a clean slate. In Command Prompt you can run `evennia flush` to clear the database and start anew. It won't reset dbref values however, so if you are at #100 it will start from there. Alternatively you can navigate to `mygame/server` and delete the `evennia.db3` file. Now in the Command Prompt use `evennia migrate` to have a freshly made database.
+
+Log in to evennia and run `@batchcode batchcode_world`
