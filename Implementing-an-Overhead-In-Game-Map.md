@@ -16,9 +16,9 @@ To simplify development and error-checking we'll break down the work into bite-s
     ```
 crossroads(#3)
 ↑╚∞╝↑                                                                                       
-≈↑│↑∩  The merger of two roads. A single lamp post dimly illuminates the lonely crossroads.
-O─O─O  To the north looms a mighty castle. To the south the glow of a campfire can be seen.
-≈↑│↑∩  To the east lie a wall of mountains and to the west the dull roar of the open sea.
+≈↑│↑∩  The merger of two roads. To the north looms a mighty castle.
+O─O─O  To the south, the glow of a campfire can be seen. To the east lie
+≈↑│↑∩  the vast mountains and to the west is heard the waves of the sea.
 ↑▲O▲↑                                                                                       
                                                                                              
 Exits: north(#8), east(#9), south(#10), west(#11)
