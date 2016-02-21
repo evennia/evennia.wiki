@@ -10,7 +10,7 @@ To simplify development and error-checking we'll break down the work into bite-s
 
 1. **Planning the map** - Here we'll come up with a small example map to use for the rest of the tutorial.
 2. **Making a map object** - This will showcase how to make a static in-game "map" object a Character could pick up and look at. 
-3. **Building our game areas** - Here we'll actually create the small example area according to the map we designed before. 
+3. **Building the map areas** - Here we'll actually create the small example area according to the map we designed before. 
 4. **Map code** - This will link the map to the location so our output looks something like this:
 
     ```
@@ -70,10 +70,12 @@ from evennia import DefaultObject
 
 # We use the create_object function to call into existence a 
 # DefaultObject named "Map" wherever you are standing.
-Map = create_object(DefaultObject, key="Map", location=caller.location)
+
+map = create_object(DefaultObject, key="Map", location=caller.location)
 
 # We then access its description directly to make it our map.
-Map.db.desc = """
+
+map.db.desc = """
 ≈≈↑↑↑↑↑∩∩
 ≈≈↑╔═╗↑∩∩
 ≈≈↑║O║↑∩∩
@@ -89,44 +91,50 @@ Map.db.desc = """
 # This message lets us know our map was created successfully.
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
+
 Log into your game project as the superuser and run the command 
+
 ```
 @batchcode batchcode_map`
 ```
 
-This will load your file and execute the commands within (Evennia will look in your `world/` folder automatically so you don't need to specify it). A new map object should have appeared on the ground! You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
+This will load your `batchcode_map.py` file and execute the code within (Evennia will look in your `world/` folder automatically so you don't need to specify it). A new map object should have appeared on the ground! You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
 
-## Laying the Foundations
+## Building the map areas
 
-We've just used batchcode to create an object we might need for our adventures but now we're all mapped up with no where to go! Let's use batchcode to build a game area based on our map. We have 5 areas outlined: a castle, a cottage, a campsite, a coastal beach and the crossroads which connects them.
+We've just used batchcode to create an object useful for our adventures but no actual locations exist yet - we're all mapped up with nowhere to go! Let's use batchcode to build a game area based on our map. We'll use 5 areas outlined: a castle, a cottage, a campsite, a coastal beach and the crossroads which connects them. Create a new batchcode file for this in `mygame/world`, named `batchcode_world.py`.
 
-`mygame/world/batchcode_world.py`
 ```Python
 # -*- coding: utf-8 -*-
+
+# mygame/world/batchcode_world.py
 
 #CODE
 
 from evennia import create_object, search_object
 from typeclasses import rooms, exits
 
-#We begin by creating our rooms so we can detail them later.
+# We begin by creating our rooms so we can detail them later.
+
 centre = create_object(rooms.Room, key="crossroads")
 north = create_object(rooms.Room, key="castle")
 east = create_object(rooms.Room, key="cottage")
 south = create_object(rooms.Room, key="camp")
 west = create_object(rooms.Room, key="coast")
 
-#This is where we set up the cross roads.
-#The rooms description is what we see with the 'look' command.
+# This is where we set up the cross roads.
+# The rooms description is what we see with the 'look' command.
+
 centre.db.desc = """
 The merger of two roads. A single lamp post dimly illuminates the lonely crossroads.
 To the north looms a mighty castle. To the south the glow of a campfire can be seen.
 To the east lie a wall of mountains and to the west the dull roar of the open sea.
 """
 
-#Here we are creating exits from the centre "crossroads" location to 
-#destinations to the north, east, south, and west. We will be able 
-#to use the exit by typing it's key e.g. "north" or an alias e.g. "n".
+# Here we are creating exits from the centre "crossroads" location to 
+# destinations to the north, east, south, and west. We will be able 
+# to use the exit by typing it's key e.g. "north" or an alias e.g. "n".
+
 centre_north = create_object(exits.Exit, key="north", 
                             aliases=["n"], location=centre, destination=north)
 centre_east = create_object(exits.Exit, key="east", 
@@ -136,42 +144,49 @@ centre_south = create_object(exits.Exit, key="south",
 centre_west = create_object(exits.Exit, key="west", 
                             aliases=["w"], location=centre, destination=west)
 
-#Now we repeat this for the other rooms we'll be implementing.
-#This is where we set up the northern castle.
+# Now we repeat this for the other rooms we'll be implementing.
+# This is where we set up the northern castle.
+
 north.db.desc = "An impressive castle surrounds you. " \
                 "There might be a princess in one of these towers."
 north_south = create_object(exits.Exit, key="south", 
                             aliases=["s"], location=north, destination=centre)
 
-#This is where we set up the eastern cottage.
+# This is where we set up the eastern cottage.
+
 east.db.desc = "A cosy cottage nestled among mountains " \
                "stretching east as far as the eye can see."
 east_west = create_object(exits.Exit, key="west", 
                             aliases=["w"], location=east, destination=centre)
 
-#This is where we set up the southern camp.
+# This is where we set up the southern camp.
+
 south.db.desc = "Surrounding a clearing are a number of " \
                 "tribal tents and at their centre a roaring fire."
 south_north = create_object(exits.Exit, key="north", 
                             aliases=["n"], location=south, destination=centre)
 
-#This is where we set up the western coast.
+# This is where we set up the western coast.
+
 west.db.desc = "The dark forest halts to a sandy beach. " \
                "The sound of crashing waves calms the soul."
 west_east = create_object(exits.Exit, key="east", 
                             aliases=["e"], location=west, destination=centre)
 
-#Lastly, lets make an entrance to our world from the Limbo room.
+# Lastly, lets make an entrance to our world from the default Limbo room.
+
 limbo = search_object('Limbo')[0]
 limbo_exit = create_object(exits.Exit, key="enter world", 
                             aliases=["enter"], location=limbo, destination=centre)
+
 ```
 
-Apply the batch code with `@batchcode batchcode_world`
+Apply this new batch code with `@batchcode batchcode_world`. If there are no errors in the code we now have a nice mini-world to explore. Remember that if you get lost you can look at the map! 
 
-We now have a nice mini-world to explore. Remember if you get lost you can use your map! But what we really want is a mini-map to display whenever we move to a room or use the `look` command. We could manually enter it into the description of every room like we did our map object description but some MUDs have 16,000 rooms! If we then changed our map we would have to manually alter each of those rooms again. What we want instead is one central module to hold our map for our maps and rooms to reference. One place to change is much better than 16,000 after all.
+## Map Code Module
 
-## Map Module
+Our next step is to make the map update as we move rather than being a fixed thing to look at. We want a mini-map to show whenever we move to a room or use the `look` command. We *could* manually enter it into the description of every room like we did our map object description but some MUDs have tens of thousands of rooms! If we changed our map we would have to potentially alter a lot of those room descriptions manually to match the change. So instead we will make one central module to hold our map. Rooms will reference this central location and map changes will thus come into effect immediately. 
+
 To be able to cut our map into parts for our mini-map, we'll need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
 
 `mygame/world/map_method.py`
