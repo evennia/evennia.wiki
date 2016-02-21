@@ -16,9 +16,9 @@ Our end result should look something like this:
 ```
 crossroads(#3)
 ↑╚∞╝↑                                                                                       
-≈↑│↑∩  The merger of two roads. A single lamp post dimly illuminates the lonely crossroads. 
-O─O─O  To the north looms a mighty castle. To the south the glow of a campfire can be seen. 
-≈↑│↑∩  To the east lie a wall of mountains and to the west the dull roar of the open sea.   
+≈↑│↑∩  The merger of two roads. A single lamp post dimly illuminates the lonely crossroads.
+O─O─O  To the north looms a mighty castle. To the south the glow of a campfire can be seen.
+≈↑│↑∩  To the east lie a wall of mountains and to the west the dull roar of the open sea.
 ↑▲O▲↑                                                                                       
                                                                                              
 Exits: north(#8), east(#9), south(#10), west(#11)
