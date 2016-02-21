@@ -20,7 +20,7 @@ You can update the prompt on demand, this is normally done using [OOB](OOB)-trac
 Here is a simple example of the prompt sent/updated from a command class: 
 
 ```python
-    from evenia import Command
+    from evennia import Command
 
     class CmdDiagnose(Command):
         """
