@@ -187,7 +187,7 @@ Apply this new batch code with `@batchcode batchcode_world`. If there are no err
 
 Our next step is to make the map update as we move rather than being a fixed thing to look at. We want a mini-map to show whenever we move to a room or use the `look` command. We *could* manually enter it into the description of every room like we did our map object description but some MUDs have tens of thousands of rooms! If we changed our map we would have to potentially alter a lot of those room descriptions manually to match the change. So instead we will make one central module to hold our map. Rooms will reference this central location and map changes will thus come into effect immediately. 
 
-To be able to cut our map into parts for our mini-map, we'll need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
+To make our mini-mao we need to be able to cut our full map into parts. To do this we need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
 
 `mygame/world/map_method.py`
 ```Python
@@ -236,25 +236,26 @@ def return_minimap(x, y, radius = 2):
     return map
 ```
 
-With our map_module set up, let's replace our hardcoded map in our map batchcode with a reference to our map module:
+With our map_module set up, let's replace our hardcoded map in `mygame/world/batchcode_map.py` with a reference to our map module.
 
-`mygame\world\batchcode_map.py`
-```Python
+```python
 
 #CODE
+
+# mygame/world/batchcode_map.py
 
 from evennia import create_object
 from evennia import DefaultObject
 from world import map_method
 
-Map = create_object(DefaultObject, key="Map", location=caller.location)
+map = create_object(DefaultObject, key="Map", location=caller.location)
 
-Map.db.desc = map_method.return_map()
+map.db.desc = map_method.return_map()
 
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
 
-Now that this works, let's use the return_minimap method to include a minimap in our room descriptions. To make our minimap and room description play nice we'll use the Evennia EvTable to keep those two elements separate.
+After checking this works, let's use the `return_minimap` method to include a minimap in our room descriptions. To make our minimap and room description play nice we'll use the Evennia EvTable to keep those two elements separate.
 
 `mygame\world\batchcode_world.py`
 ```Python
