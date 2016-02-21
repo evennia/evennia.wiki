@@ -40,18 +40,21 @@ For this exercise, we've copy-and-pasted from the pallet of special characters u
 ≈≈↑║O║↑∩∩   Up the top is a castle visitable by the player.
 ≈≈↑╚∞╝↑∩∩   To the right is a cottage and to the left the beach.
 ≈≈≈↑│↑∩∩∩   And down the bottom is a camp site with tents.
-≈≈O─O─O⌂∩   In the centre is the starting location, a crossroads
+≈≈O─O─O⌂∩   In the center is the starting location, a crossroads
 ≈≈≈↑│↑∩∩∩   which connect the four other areas.
 ≈≈↑▲O▲↑∩∩   
 ≈≈↑↑▲↑↑∩∩
 ≈≈↑↑↑↑↑∩∩
 ```
-There are many considerations when making a game map depending on the play style and requirements you intend to implement. For instance, I intend our game to display a 5 by 5 map of the area surrounding the player so I've made sure to account for 2 squares around every visitable location. Good planning at this stage can solve many problems before they happen.
-
-Lets see how our map looks in-game!
+There are many considerations when making a game map depending on the play style and requirements you intend to implement. Here we will display 5x5 character map of the area surrounding the player. This means making sure to account for 2 characters around every visitable location. Good planning at this stage can solve many problems before they happen.
 
 ## Creating a Map Object
-Evennia has default commands available to the player to [create objects and rooms in game](https://github.com/evennia/evennia/wiki/Building%20Quickstart). While readily accessible, these commands have shortcomings. One is that you are usually restricted to only the commands the client understands (For an advanced exception see [in-line functions](https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs). Additionally it can become tedious to work with complicated objects or objects with long descriptions in the web client. To overcome this Evennia has [batch processors](https://github.com/evennia/evennia/wiki/Batch-Processors) which allows a series of commands to be planned and stored externally before loading into the game for execution. In this tutorial we'll be using the more powerful of the batch processors: [batchcode](https://github.com/evennia/evennia/wiki/Batch-code%20processor). Batchcode is an immensely powerful tool which allows you to plan a blueprint of your entire game world using Evennia's API directly for easy editing and creation, saving the time and hassle of manually world building in the in-game. Batchcode is so powerful it should be reserved only for yourself, the superuser, and a select few individuals who you trust with the power to radically alter the game.
+
+Evennia offers a range of [default commands](Default Command Help) for [creating objects and rooms in-game](https://github.com/evennia/evennia/wiki/Building%20Quickstart). While readily accessible, these commands are made to do very specific, restricted things and will thus not offer as much flexibility to experiment (for an advanced exception see [in-line functions](https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs). Additionally, entering long descriptions and properties over and over in the game client can become tedious; especially when testing and you may want to delete and recreate things over and over. 
+
+To overcome this, Evennia offers [batch processors](https://github.com/evennia/evennia/wiki/Batch-Processors) that work in input-files created out-of-game. In this tutorial we'll be using the more powerful of the two available batch processors, the [Batch Code Procesor ](https://github.com/evennia/evennia/wiki/Batch-code%20processor), called with the `@batchcode` command. This is a very powerful tool. It allows you to craft Python files to act as blueprints of your entire game world. These files have access to use Evennia's Python API directly. Batchcode allows for easy editing and creation in whatever text editor you prefer, avoiding having to manually build the world line-by-line inside the game. 
+
+> Important warning: `@batchcode´'s power is only rivaled by the `@py` command. Batchcode is so powerful it should be reserved only for the [superuser](Building Permissions). Think carefully before you let others (such as `Immortals`- level staff) run `batchcode on their own, make sure you are okay with them running *arbitrary Python code* on your server. 
 
 While the creation of a single game object is trivial, we'll use this opportunity for testing purposes as an easy introduction to the use of batchcode so we can build on that experience later to build our game world.
 
