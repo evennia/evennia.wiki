@@ -1,8 +1,18 @@
 > This tutorial is still under development.
 
+## Tutorial Overview
 This tutorial will provide an example implementation of a simple but flexible overhead in-game map system.
 
-## Example
+As we progress through this tutorial we will move through different levels of complexity until we reach our desired result, testing our progress as we go. This mirrors one style of development where tasks are broken down and tackled in bite sized chunks, simplifying the development and error checking process. The tutorial will progress in the following steps:
+
+- Planning our game map.
+- Making a map object for the player to read.
+- Building our game areas with [batchcode](https://github.com/evennia/evennia/wiki/Batch-Processors), and
+- Creating our map code.
+
+To minimise errors, I suggest beginning the tutorial with a fresh game project [(from step 8 onwards)](https://github.com/evennia/evennia/wiki/Getting%20Started).
+
+Our end result should look something like this:
 ```
 crossroads(#3)
 ↑╚∞╝↑                                                                                       
@@ -14,37 +24,31 @@ O─O─O  To the north looms a mighty castle. To the south the glow of a campfi
 Exits: north(#8), east(#9), south(#10), west(#11)
 ```
 
-## Tutorial Overview
-As we progress through this tutorial we will move through different levels of complexity until we reach our desired result, testing our progress as we go. This mirrors one style of development where tasks are broken down and tackled in bite sized chunks, simplifying the development and error checking process. The tutorial will progress in the following steps:
-
-- Planning our game map.
-- Making a map object for the player to read.
-- Building our game areas with [batchcode](https://github.com/evennia/evennia/wiki/Batch-Processors), and
-- Creating our map code.
-
-To minimise errors, I suggest beginning the tutorial with a fresh game project [(from step 8 onwards)](https://github.com/evennia/evennia/wiki/Getting%20Started).
-
 ##Planning our Map
-Let's begin with the fun part! Maps in MUDs come in many different shapes and sizes. Some appear as just boxes connected by lines. Others have complex graphics that are external to the game itself. For this exercise, I've borrowed the ASCII pallet from our friends over at Dwarf Fortress to create what is hopefully a readily understood landscape:
+Let's begin with the fun part! Maps in MUDs come in many different [shapes and sizes](http://journal.imaginary-realities.com/volume-05/issue-01/modern-interface-modern-mud/index.html). Some appear as just boxes connected by lines. Others have complex graphics that are external to the game itself. 
+
+Our map will be in-game text but that doesn't mean we're restricted to the alphabet! There also exists special characters which you've might have seen if you've ever selected the 'Wingdings' font in Microsoft Word. When creating your game with Evennia you have access to [UTF-8 character encoding](https://en.wikipedia.org/wiki/UTF-8) which put at your disposal [thousands of letters, number and geometric shapes.](http://mcdlr.com/utf-8/#1) For this exercise, I've copy and pasted from the pallet of special characters used by our friends over at [Dwarf Fortress](http://dwarffortresswiki.org/index.php/Character_table) to create what is hopefully a pleasing and easy to understood landscape:
 
 ```
 ≈≈↑↑↑↑↑∩∩
 ≈≈↑╔═╗↑∩∩   Places the player can visit are indicated by "O".
-≈≈↑║O║↑∩∩ 
-≈≈↑╚∞╝↑∩∩   Up the top is a castle visitable by the player.
-≈≈≈↑│↑∩∩∩
-≈≈O─O─O⌂∩   To the right is a cottage and to the left the beach.
-≈≈≈↑│↑∩∩∩
-≈≈↑▲O▲↑∩∩   And down the bottom is a camp site with tents.
+≈≈↑║O║↑∩∩   Up the top is a castle visitable by the player.
+≈≈↑╚∞╝↑∩∩   To the right is a cottage and to the left the beach.
+≈≈≈↑│↑∩∩∩   And down the bottom is a camp site with tents.
+≈≈O─O─O⌂∩   In the centre is the starting location, a crossroads
+≈≈≈↑│↑∩∩∩   which connect the four other areas.
+≈≈↑▲O▲↑∩∩   
 ≈≈↑↑▲↑↑∩∩
 ≈≈↑↑↑↑↑∩∩
 ```
-A game map has many considerations depending on the game play style and requirements. I intend our game to display a 5 by 5 map of the area surrounding the player so I've made sure to account for 2 squares around every visitable location.
+There are many considerations when making a game map depending on the play style and requirements you intend to implement. For instance, I intend our game to display a 5 by 5 map of the area surrounding the player so I've made sure to account for 2 squares around every visitable location. Good planning at this stage can solve many problems before they happen.
 
 Lets see how our map looks in-game!
 
 ## Creating a Map Object
-We'll use this opportunity to introduce batchcode. Batchcode is an immensely powerful tool which allows you to build a blueprint of your game piecemeal which you can then load in, saving a lot of time compared to manually world-building in-game. Batchcode is so powerful it should be reserved only for yourself, the superuser. We will use this later to build our game area but for now we'll use it to build a map we can load in where ever we go!
+Evennia has default commands available to the player to [create objects and rooms in game](https://github.com/evennia/evennia/wiki/Building%20Quickstart). While readily accessible, these commands have shortcomings. One is that you are usually restricted to only the commands the client understands (For an advanced exception see [in-line functions](https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs). Additionally it can become tedious to work with complicated objects or objects with long descriptions in the web client. To overcome this Evennia has [batch processors](https://github.com/evennia/evennia/wiki/Batch-Processors) which allows a series of commands to be planned and stored externally before loading into the game for execution. In this tutorial we'll be using the more powerful of the batch processors: [batchcode](https://github.com/evennia/evennia/wiki/Batch-code%20processor). Batchcode is an immensely powerful tool which allows you to plan a blueprint of your entire game world using Evennia's API directly for easy editing and creation, saving the time and hassle of manually world building in the in-game. Batchcode is so powerful it should be reserved only for yourself, the superuser, and a select few individuals who you trust with the power to radically alter the game.
+
+While the creation of a single game object is trivial, we'll use this opportunity for testing purposes as an easy introduction to the use of batchcode so we can build on that experience later to build our game world.
 
 `mygame/world/batchcode_map.py`
 ```Python
@@ -55,8 +59,11 @@ We'll use this opportunity to introduce batchcode. Batchcode is an immensely pow
 from evennia import create_object
 from evennia import DefaultObject
 
+#We use the create_object function to call into existence a 
+#DefaultObject named "Map" wherever you are standing.
 Map = create_object(DefaultObject, key="Map", location=caller.location)
 
+#We then access its description directly to make it our map.
 Map.db.desc = """
 ≈≈↑↑↑↑↑∩∩
 ≈≈↑╔═╗↑∩∩
@@ -70,11 +77,12 @@ Map.db.desc = """
 ≈≈↑↑↑↑↑∩∩
 """
 
+#This message lets us know our map was created successfully.
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
 Log into your game project as the superuser. We can now summon our map with the command `@batchcode batchcode_map`.
 
-You can now view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
+You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
 
 ## Laying the Foundations
 We've just used batchcode to create an object we might need for our adventures but now we're all mapped up with no where to go! Let's use batchcode to build a game area based on our map. We have 5 areas outlined: a castle, a cottage, a campsite, a coastal beach and the crossroads which connects them.
@@ -88,7 +96,7 @@ We've just used batchcode to create an object we might need for our adventures b
 from evennia import create_object, search_object
 from typeclasses import rooms, exits
 
-#We begin by creating our rooms which we'll detail later.
+#We begin by creating our rooms so we can detail them later.
 centre = create_object(rooms.Room, key="crossroads")
 north = create_object(rooms.Room, key="castle")
 east = create_object(rooms.Room, key="cottage")
@@ -96,36 +104,54 @@ south = create_object(rooms.Room, key="camp")
 west = create_object(rooms.Room, key="coast")
 
 #This is where we set up the cross roads.
+#The rooms description is what we see with the 'look' command.
 centre.db.desc = """
 The merger of two roads. A single lamp post dimly illuminates the lonely crossroads.
 To the north looms a mighty castle. To the south the glow of a campfire can be seen.
 To the east lie a wall of mountains and to the west the dull roar of the open sea.
 """
 
-centre_north = create_object(exits.Exit, key="north", aliases=["n"], location=centre, destination=north)
-centre_east = create_object(exits.Exit, key="east", aliases=["e"], location=centre, destination=east)
-centre_south = create_object(exits.Exit, key="south", aliases=["s"], location=centre, destination=south)
-centre_west = create_object(exits.Exit, key="west", aliases=["w"], location=centre, destination=west)
+#Here we are creating exits from the centre "crossroads" location to 
+#destinations to the north, east, south, and west. We will be able 
+#to use the exit by typing it's key e.g. "north" or an alias e.g. "n".
+centre_north = create_object(exits.Exit, key="north", 
+                            aliases=["n"], location=centre, destination=north)
+centre_east = create_object(exits.Exit, key="east", 
+                            aliases=["e"], location=centre, destination=east)
+centre_south = create_object(exits.Exit, key="south", 
+                            aliases=["s"], location=centre, destination=south)
+centre_west = create_object(exits.Exit, key="west", 
+                            aliases=["w"], location=centre, destination=west)
 
+#Now we repeat this for the other rooms we'll be implementing.
 #This is where we set up the northern castle.
-north.db.desc = "An impressive castle surrounds you. There might be a princess in one of these towers."
-north_south = create_object(exits.Exit, key="south", aliases=["s"], location=north, destination=centre)
+north.db.desc = "An impressive castle surrounds you. " \
+                "There might be a princess in one of these towers."
+north_south = create_object(exits.Exit, key="south", 
+                            aliases=["s"], location=north, destination=centre)
 
 #This is where we set up the eastern cottage.
-east.db.desc = "A cosy cottage nestled among mountains stretching east as far as the eye can see."
-east_west = create_object(exits.Exit, key="west", aliases=["w"], location=east, destination=centre)
+east.db.desc = "A cosy cottage nestled among mountains " \
+               "stretching east as far as the eye can see."
+east_west = create_object(exits.Exit, key="west", 
+                            aliases=["w"], location=east, destination=centre)
 
 #This is where we set up the southern camp.
-south.db.desc = "Surrounding a clearing are a number of tribal tents and at their centre a roaring fire."
-south_north = create_object(exits.Exit, key="north", aliases=["n"], location=south, destination=centre)
+south.db.desc = "Surrounding a clearing are a number of " \
+                "tribal tents and at their centre a roaring fire."
+south_north = create_object(exits.Exit, key="north", 
+                            aliases=["n"], location=south, destination=centre)
 
 #This is where we set up the western coast.
-west.db.desc = "The dark forest halts to a sandy beach. The sound of crashing waves calms the soul."
-west_east = create_object(exits.Exit, key="east", aliases=["e"], location=west, destination=centre)
+west.db.desc = "The dark forest halts to a sandy beach. " \
+               "The sound of crashing waves calms the soul."
+west_east = create_object(exits.Exit, key="east", 
+                            aliases=["e"], location=west, destination=centre)
 
 #Lastly, lets make an entrance to our world from the Limbo room.
 limbo = search_object('Limbo')[0]
-limbo_exit = create_object(exits.Exit, key="enter world", aliases=["enter"], location=limbo, destination=centre)
+limbo_exit = create_object(exits.Exit, key="enter world", 
+                            aliases=["enter"], location=limbo, destination=centre)
 ```
 
 Apply the batch code with `@batchcode batchcode_world`
