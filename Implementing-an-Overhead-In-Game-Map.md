@@ -15,12 +15,12 @@ To simplify development and error-checking we'll break down the work into bite-s
 
     ```
 crossroads(#3)
-↑╚∞╝↑                                                                                       
+↑╚∞╝↑
 ≈↑│↑∩  The merger of two roads. To the north looms a mighty castle.
 O─O─O  To the south, the glow of a campfire can be seen. To the east lie
 ≈↑│↑∩  the vast mountains and to the west is heard the waves of the sea.
-↑▲O▲↑                                                                                       
-                                                                                             
+↑▲O▲↑
+
 Exits: north(#8), east(#9), south(#10), west(#11)
     ```
 
