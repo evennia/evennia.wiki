@@ -1,19 +1,19 @@
 > This tutorial is still under development.
 
 ## Tutorial Overview
-This tutorial will provide an example implementation of a simple but flexible overhead in-game map system.
 
-As we progress through this tutorial we will move through different levels of complexity until we reach our desired result, testing our progress as we go. This mirrors one style of development where tasks are broken down and tackled in bite sized chunks, simplifying the development and error checking process. The tutorial will progress in the following steps:
+Evennia does not require its rooms to be positioned in a "logical" way. Your exits could be named anything. You could make an exit "west" that leads to a room described to be in the far north. You could have rooms inside one another, exits leading back to the same room or describing spatial geometries impossible in the real world. 
 
-- Planning our game map.
-- Making a map object for the player to read.
-- Building our game areas with [batchcode](https://github.com/evennia/evennia/wiki/Batch-Processors), and
-- Creating our map code.
+That said, most games *do* organize their rooms in a logical fashion, if nothing else to retain the sanity of their players. And when they do, the game becomes possible to map. This tutorial will give an example of a simple but flexible in-game map system to further help player's to navigate. 
 
-To minimise errors, I suggest beginning the tutorial with a fresh game project [(from step 8 onwards)](https://github.com/evennia/evennia/wiki/Getting%20Started).
+To simplify development and error-checking we'll break down the work into bite-size chunks, each building on what came before. For this we'll make extensive use of the [Batch code processor](Batch code processor), so you may want to familiarize yourself with that.
 
-Our end result should look something like this:
-```
+1. **Planning our game map** - Here we'll come up with a small example map to use for the rest of the tutorial.
+2. **Making a map object** - This will showcase how to make a static in-game "map" object a Character could pick up and look at. 
+3. **Building our game areas** - Here we'll actually create the small example area according to the map we designed before. 
+4. **Map code** - This will link the map to the location so our output looks something like this:
+
+    ```
 crossroads(#3)
 ↑╚∞╝↑                                                                                       
 ≈↑│↑∩  The merger of two roads. A single lamp post dimly illuminates the lonely crossroads.
@@ -22,12 +22,15 @@ O─O─O  To the north looms a mighty castle. To the south the glow of a campfi
 ↑▲O▲↑                                                                                       
                                                                                              
 Exits: north(#8), east(#9), south(#10), west(#11)
-```
+    ```
+
+We will assume you start this tutorial with a fresh game project ([Getting started](https://github.com/evennia/evennia/wiki/Getting%20Started) from step 8 onwards).
 
 ##Planning our Map
-Let's begin with the fun part! Maps in MUDs come in many different [shapes and sizes](http://journal.imaginary-realities.com/volume-05/issue-01/modern-interface-modern-mud/index.html). Some appear as just boxes connected by lines. Others have complex graphics that are external to the game itself. 
 
-Our map will be in-game text but that doesn't mean we're restricted to the alphabet! There also exists special characters which you've might have seen if you've ever selected the 'Wingdings' font in Microsoft Word. When creating your game with Evennia you have access to [UTF-8 character encoding](https://en.wikipedia.org/wiki/UTF-8) which put at your disposal [thousands of letters, number and geometric shapes.](http://mcdlr.com/utf-8/#1) For this exercise, I've copy and pasted from the pallet of special characters used by our friends over at [Dwarf Fortress](http://dwarffortresswiki.org/index.php/Character_table) to create what is hopefully a pleasing and easy to understood landscape:
+Let's begin with the fun part! Maps in MUDs come in many different [shapes and sizes](http://journal.imaginary-realities.com/volume-05/issue-01/modern-interface-modern-mud/index.html). Some appear as just boxes connected by lines. Others have complex graphics that are external to the game itself.
+
+Our map will be in-game text but that doesn't mean we're restricted to the normal alphabet! There also exists special characters which you've might have seen if you've ever selected the 'Wingdings' font in Microsoft Word. When creating your game with Evennia you have access to [UTF-8 character encoding](https://en.wikipedia.org/wiki/UTF-8) which put at your disposal [thousands of letters, number and geometric shapes.](http://mcdlr.com/utf-8/#1) For this exercise, I've copy and pasted from the pallet of special characters used by our friends over at [Dwarf Fortress](http://dwarffortresswiki.org/index.php/Character_table) to create what is hopefully a pleasing and easy to understood landscape:
 
 ```
 ≈≈↑↑↑↑↑∩∩
