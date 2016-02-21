@@ -48,6 +48,8 @@ We'll use this opportunity to introduce batchcode. Batchcode is an immensely pow
 ```Python
 # -*- coding: utf-8 -*-
 
+#CODE
+
 from evennia import create_object
 from evennia import DefaultObject
 
@@ -78,6 +80,9 @@ We've just used batchcode to create an object we might need for our adventures b
 `mygame/world/batchcode_world.py`
 ```Python
 # -*- coding: utf-8 -*-
+
+#CODE
+
 from evennia import create_object, search_object
 from typeclasses import rooms, exits
 
@@ -179,6 +184,9 @@ With our map_module set up, let's replace our hardcoded map in our map batchcode
 
 `mygame\world\batchcode_map.py`
 ```Python
+
+#CODE
+
 from evennia import create_object
 from evennia import DefaultObject
 from world import map_method
