@@ -24,7 +24,7 @@ O─O─O  To the south, the glow of a campfire can be seen. To the east lie
 Exits: north(#8), east(#9), south(#10), west(#11)
     ```
 
-We will assume you start this tutorial with a fresh game project ([Getting started](https://github.com/evennia/evennia/wiki/Getting%20Started) from step 8 onwards). Please note that [Colors](TextTags#colored-text) does not show in this wiki and so are not used. 
+We will henceforth assume your game folder is name named `mygame` and that you haven't modified the default commands. We will also not be using [Colors](TextTags#colored-text) for our map since they don't show in the documentation wiki.
 
 ## Planning the Map
 
@@ -56,22 +56,23 @@ To overcome this, Evennia offers [batch processors](https://github.com/evennia/e
 
 > Important warning: `@batchcode`'s power is only rivaled by the `@py` command. Batchcode is so powerful it should be reserved only for the [superuser](Building Permissions). Think carefully before you let others (such as `Immortals`- level staff) run `@batchcode` on their own - make sure you are okay with them running *arbitrary Python code* on your server.
 
-While the creation of a single game object is trivial, we'll use this opportunity for testing purposes as an easy introduction to the use of batchcode so we can build on that experience later to build our game world.
+We will start by creating a single map object. While a simple example, it serves as good way to try out `@batchcode`. Go to `mygame/world` and create a new file there named `batchcode_map.py`:
 
-`mygame/world/batchcode_map.py`
 ```Python
 # -*- coding: utf-8 -*-
+
+# mygame/world/batchcode_map.py
 
 #CODE
 
 from evennia import create_object
 from evennia import DefaultObject
 
-#We use the create_object function to call into existence a 
-#DefaultObject named "Map" wherever you are standing.
+# We use the create_object function to call into existence a 
+# DefaultObject named "Map" wherever you are standing.
 Map = create_object(DefaultObject, key="Map", location=caller.location)
 
-#We then access its description directly to make it our map.
+# We then access its description directly to make it our map.
 Map.db.desc = """
 ≈≈↑↑↑↑↑∩∩
 ≈≈↑╔═╗↑∩∩
@@ -85,14 +86,18 @@ Map.db.desc = """
 ≈≈↑↑↑↑↑∩∩
 """
 
-#This message lets us know our map was created successfully.
+# This message lets us know our map was created successfully.
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
-Log into your game project as the superuser. We can now summon our map with the command `@batchcode batchcode_map`.
+Log into your game project as the superuser and run the command 
+```
+@batchcode batchcode_map`
+```
 
-You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
+This will load your file and execute the commands within (Evennia will look in your `world/` folder automatically so you don't need to specify it). A new map object should have appeared on the ground! You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
 
 ## Laying the Foundations
+
 We've just used batchcode to create an object we might need for our adventures but now we're all mapped up with no where to go! Let's use batchcode to build a game area based on our map. We have 5 areas outlined: a castle, a cottage, a campsite, a coastal beach and the crossroads which connects them.
 
 `mygame/world/batchcode_world.py`
