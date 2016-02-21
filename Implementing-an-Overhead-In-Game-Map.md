@@ -8,7 +8,7 @@ That said, most games *do* organize their rooms in a logical fashion, if nothing
 
 To simplify development and error-checking we'll break down the work into bite-size chunks, each building on what came before. For this we'll make extensive use of the [Batch code processor](Batch code processor), so you may want to familiarize yourself with that.
 
-1. **Planning our game map** - Here we'll come up with a small example map to use for the rest of the tutorial.
+1. **Planning the map** - Here we'll come up with a small example map to use for the rest of the tutorial.
 2. **Making a map object** - This will showcase how to make a static in-game "map" object a Character could pick up and look at. 
 3. **Building our game areas** - Here we'll actually create the small example area according to the map we designed before. 
 4. **Map code** - This will link the map to the location so our output looks something like this:
@@ -24,13 +24,15 @@ O─O─O  To the north looms a mighty castle. To the south the glow of a campfi
 Exits: north(#8), east(#9), south(#10), west(#11)
     ```
 
-We will assume you start this tutorial with a fresh game project ([Getting started](https://github.com/evennia/evennia/wiki/Getting%20Started) from step 8 onwards).
+We will assume you start this tutorial with a fresh game project ([Getting started](https://github.com/evennia/evennia/wiki/Getting%20Started) from step 8 onwards). Please note that [Colors](TextTags#colored-text) does not show in this wiki and so are not used. 
 
-##Planning our Map
+## Planning the Map
 
 Let's begin with the fun part! Maps in MUDs come in many different [shapes and sizes](http://journal.imaginary-realities.com/volume-05/issue-01/modern-interface-modern-mud/index.html). Some appear as just boxes connected by lines. Others have complex graphics that are external to the game itself.
 
-Our map will be in-game text but that doesn't mean we're restricted to the normal alphabet! There also exists special characters which you've might have seen if you've ever selected the 'Wingdings' font in Microsoft Word. When creating your game with Evennia you have access to [UTF-8 character encoding](https://en.wikipedia.org/wiki/UTF-8) which put at your disposal [thousands of letters, number and geometric shapes.](http://mcdlr.com/utf-8/#1) For this exercise, I've copy and pasted from the pallet of special characters used by our friends over at [Dwarf Fortress](http://dwarffortresswiki.org/index.php/Character_table) to create what is hopefully a pleasing and easy to understood landscape:
+Our map will be in-game text but that doesn't mean we're restricted to the normal alphabet! If you've ever selected the [Wingdings font](https://en.wikipedia.org/wiki/Wingdings) in Microsoft Word you will know there are a multitude of other characters around to use. When creating your game with Evennia you have access to the [UTF-8 character encoding](https://en.wikipedia.org/wiki/UTF-8) which put at your disposal [thousands of letters, number and geometric shapes](http://mcdlr.com/utf-8/#1). 
+
+For this exercise, we've copy-and-pasted from the pallet of special characters used over at [Dwarf Fortress](http://dwarffortresswiki.org/index.php/Character_table) to create what is hopefully a pleasing and easy to understood landscape:
 
 ```
 ≈≈↑↑↑↑↑∩∩
