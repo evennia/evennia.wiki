@@ -32,7 +32,7 @@ This is how the inheritance looks for the typeclasses in Evennia:
 All classes inheriting from the table above share one important feature and two important limitations (which is why we don't simply call them "classes" but "typeclasses"): 
 
  1. A typeclass can save itself to the database. This means that some properties (actually not that many) on the class actually represents database fields and can only hold very specific data types. This is detailed [below](https://github.com/evennia/evennia/wiki/Typeclasses#about-typeclass-properties). 
- 1. The typeclass' name must be *unique* across the _entire_ server namespace. That is, there must never be two same-named classes defined anywhere. So the below code would give an error (since `DefaultObject` is now globally found both in this module and in the default library): 
+ 1. Due to its connection to the database, the typeclass' name must be *unique* across the _entire_ server namespace. That is, there must never be two same-named classes defined anywhere. So the below code would give an error (since `DefaultObject` is now globally found both in this module and in the default library): 
 
     ```python
     from evennia import DefaultObject as BaseObject
@@ -118,17 +118,22 @@ Each typeclass entity has some unique fields relevant to that type.  But all als
  - `key` (str): The main identifier for the entity, like "Rose", "myscript" or "Paul". `name` is an alias. 
  - `date_created` (datetime): Time stamp when this object was created.
  - `typeclass_path` (str): A python path pointing to the location of this (type)class
+ 
+There is one special field that doesn't use the `db_` prefix (it's defined by Django): 
+
+ - `id` (int): the database id (database ref) of the object. This is an ever-increasing, unique integer. It can also be accessed as `dbid` (database ID) or `pk` (primary key). The `dbref` property returns the string form "#id".  
 
 The typeclassed entity has several common handlers: 
 
  - `tags` - the [TagHandler](Tags) that handles tagging. Use `tags.add()` , `tags.get()` etc.
  - `locks` - the [LockHandler](Locks) that manages access restrictions. Use `locks.add()`, `locks.get()` etc.
- - `attributes` - the [AttributeHandler](Attributes) that manages Attributes on the object. Use `attributes.add()` etc.
+ - `attributes` - the [AttributeHandler](Attributes) that manages Attributes on the object. Use `attributes.add()` 
+etc.
  - `db` (DataBase) - a shortcut property to the AttributeHandler; allowing `obj.db.attrname = value`
  - `nattributes` - the [Non-persistent AttributeHandler](Attributes) for attributes not saved in the database.
  - `ndb` (NotDataBase) - a shortcut property to the Non-peristent AttributeHandler. Allows `obj.ndb.attrname = value`
- - `dbref` - the database id (database ref) of the object. This is a unique integer. You can usually also use `id`.
 
+ 
 Each of the typeclassed entities then extend this list with their own properties. Go to the respective pages for [Objects](Objects), [Scripts](Scripts), [Players](Players) and [Channels](Comms) for more info. It's also recommended that you explore the available entities using [Evennia's flat API](Evennia API) to explore which properties and methods they have available.
 
 ### Overloading hooks
@@ -157,9 +162,9 @@ matches = Furniture.objects.filter_family(db_key__startswith="Chair")
 
 To make sure to search, say, all `Scripts` *regardless* of typeclass, you need to query from the database model itself. So for Objects, this would be `ObjectDB` in the diagram above. Here's an example for Scripts:
 
-```
+```python
 from evennia import ScriptDB
-matches = ScriptDB.objects.filter(db_key__contains("Combat")
+matches = ScriptDB.objects.filter(db_key__contains="Combat")
 ```
 
 When querying from the database model parent you don't need to use `filter_family` or `get_family` - you will always query all children on the database model.
