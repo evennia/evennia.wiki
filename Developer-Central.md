@@ -31,7 +31,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [Out-of-band communication](OOB)
 - [Adding new database models](New Models)
 - [Running and writing unit tests](Unit Testing)
-- [Profiler](Profiling) 
+- [Running profiling](Profiling) 
 
 #### In-game Commands
 
