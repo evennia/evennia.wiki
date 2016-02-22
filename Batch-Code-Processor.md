@@ -63,7 +63,8 @@ Below is a version of the example file found in `evennia/contrib/tutorial_exampl
     table = create.create_object(Object, key="Blue Table", location=limbo)
     chair = create.create_object(Object, key="Blue Chair", location=limbo)
     
-    string = "A %s and %s were created. If debug was active, they were deleted again." 
+    string = "A %s and %s were created. If debug was active, " \
+             "they were deleted again." 
     caller.msg(string % (table, chair))
 ```
 
