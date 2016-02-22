@@ -193,23 +193,26 @@ To make our mini-mao we need to be able to cut our full map into parts. To do th
 ```Python
 # -*- coding: utf-8 -*-
 
-#Our map split into rows as items in a list.
-#Accessing it looks like this coordinates[5][5]
-world_map = [
-#012345678 X Y
-"≈≈↑↑↑↑↑∩∩",#0
-"≈≈↑╔═╗↑∩∩",#1
-"≈≈↑║O║↑∩∩",#2
-"≈≈↑╚∞╝↑∩∩",#3
-"≈≈≈↑│↑∩∩∩",#4
-"≈≈O─O─O⌂∩",#5
-"≈≈≈↑│↑∩∩∩",#6
-"≈≈↑▲O▲↑∩∩",#7
-"≈≈↑↑▲↑↑∩∩",#8
-"≈≈↑↑↑↑↑∩∩"]#9
+#We place our map into a sting here.
+world_map = """\
+≈≈↑↑↑↑↑∩∩
+≈≈↑╔═╗↑∩∩
+≈≈↑║O║↑∩∩
+≈≈↑╚∞╝↑∩∩
+≈≈≈↑│↑∩∩∩
+≈≈O─O─O⌂∩
+≈≈≈↑│↑∩∩∩
+≈≈↑▲O▲↑∩∩
+≈≈↑↑▲↑↑∩∩
+≈≈↑↑↑↑↑∩∩
+"""
+
+#This turns our map string into a list of rows.
+#Accessed by world_map[5][5] where world_map[row][column].
+world_map = world_map.split('\n')
 
 #This allows UTF-8 charcters to be handled cleanly.
-coordinates = [character.decode('UTF-8') if isinstance(character, basestring) 
+world_map = [character.decode('UTF-8') if isinstance(character, basestring) 
                 else character for character in world_map]
 
 def return_map():
@@ -217,7 +220,7 @@ def return_map():
     map = ""
     
     #For each row in our map, add it to map
-    for valuey in coordinates:
+    for valuey in world_map:
         map += valuey
         map += "\n"
     
@@ -228,7 +231,7 @@ def return_minimap(x, y, radius = 2):
     map = ""
     
     #For each row we need, add the characters we need.
-    for valuey in coordinates[y-radius:y+radius+1]:
+    for valuey in world_map[y-radius:y+radius+1]:
         for valuex in valuey[x-radius:x+radius+1]:
             map += valuex
         map += "\n"
