@@ -29,26 +29,36 @@ You can tag any *typeclassed* object, namely [Objects](Objects), [Players](Playe
      myroom.tags.add("dungeon#01")
      myscript.tags.add("weather", category="climate")
      myplayer.tags.add("guestaccount")
+
+     mychair.tags.all()  # returns a list of Tags
+     mychair.tags.remove("furniture") 
+     mychari.tags.clear()    
 ```
 
-The taghandler allows you to `add`, `remove` the tags on the respective object using the name. The `Tag` objects are not deleted doing this, but are just disconnected from the object, making these very quick operations. The `clear` method removes (disconnects) all Tags from the object. You can also use the default `@tag` command: 
+Adding a new tag will either create a new Tag or re-use an already existing one. When using `remove`, the `Tag` is not deleted but are just disconnected from the tagged object. This makes for very quick operations. The `clear` method removes (disconnects) all Tags from the object. You can also use the default `@tag` command: 
 
      @tag mychair = furniture
 
-This will creates a Tag behind the scenes, or re-use an existing one. 
-
-A main use of Tag is to use it to search objects. You can retrieve all objects with a given Tag like this in code: 
+A main use of Tag is to use it to search for tagged database entities. You can retrieve all objects with a given Tag like this in code: 
 
 ```python
      import evennia
+     
+     # search for objects (most common)
      objs = evennia.search_tag("furniture")
+     dungeon = evennia.search_tag("dungeon#01")
+
+     # search for scripts
+     weather = evennia.search_tag_script("weather")
+     climates = evennia.search_tag_script(category="climate")
+
+     # search for players
+     players = evennia.search_tag_player("guestaccount")          
 ```
 
-or
+There is also an in-game command that deals with assigning and using ([Object-](Objects)) tags:
 
      @tag/search furniture
-
-This searches for [Objects](Objects), the most common case. There are also search methods for searching for the other entities, like `search_tag_channel` or `search_tag_player`. 
 
 ## Using Aliases and Permissions
 
@@ -57,16 +67,16 @@ Aliases and Permissions are implemented using normal TagHandlers that simply sav
 ```python
     boy.aliases.add("rascal")
     boy.permissions.add("Builders")
-    boy.permissions.remove("Builders)
+    boy.permissions.remove("Builders")
 
     all_aliases = boy.aliases.all()
 ```
 
-and so on. The only difference between them and what the handler `tags` does is that they use the `tagattr` database field to separate themselves from each other and from the base Tags.
+and so on. Similarly to how `@tag` works in-game, there is also the `@perm` command for assigning permissions and `@alias` command for aliases. 
 
 ## Using Tag categories
 
-Generally, tags are enough on their own for grouping objects. Having no tag category is perfectly fine and the normal operation. Simply adding a new Tag for grouping objects is often better than making a new category. So think hard before deciding you really need to categorize your Tags. 
+Generally, tags are enough on their own for grouping objects. Having no tag `category` is perfectly fine and the normal operation. Simply adding a new Tag for grouping objects is often better than making a new category. So think hard before deciding you really need to categorize your Tags. 
 
 That said, tag categories can be useful if you build some game system that uses tags. You can then use tag categories to make sure to separate tags created with this system from any other tags created elsewhere. You can then supply custom search methods that *only* find objects tagged with tags of that category. An example of this 
-is found in the [Zones tutorial](Zones). 
+is found in the [Zone tutorial](Zones). 
