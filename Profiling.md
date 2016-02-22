@@ -1,6 +1,14 @@
 *This is considered an advanced topic mainly of interest to server developers.*
 
-Evennia offers several ways to test the performance of the server. 
+## Introduction
+
+Sometimes it can be useful to try to determine just how efficient a particular piece of code is, or to figure out if one could speed up things more than they are. There are many ways to test the performance of Python and the running server. 
+
+Before digging into this section, remember Donald Knuth's [words of wisdom](https://en.wikipedia.org/wiki/Program_optimization#When_to_optimize): 
+
+> *[...]about 97% of the time: Premature optimization is the root of all evil*. 
+
+That is, don't start to try to optimize your code until you have actually identified a need to do so. This means your code must actually be working before you start to consider optimization. Optimization will also often make your code more complex and harder to read. Consider readability and maintainability and you may find that a small gain in speed is just not worth it. 
 
 ## Simple timer tests
 
@@ -18,7 +26,7 @@ Python's `timeit` module is very good for testing small things. For example, in 
 
 The `setup` keyword is used to set up things that should not be included in the time measurement, like `a = []` in the first call. 
 
-By default the `timeit` function will run each test 1000000 times and give you the total time to do this. A hint is to not use the default for testint something that includes database writes, for that you may want to set a lower number using the `number` keyword.
+By default the `timeit` function will re-run the given test 1000000 times and returns the *total time* to do so (so *not* the average per test). A hint is to not use this default for testing something that includes database writes - for that you may want to use a lower number of repeats (say 100 or 1000) using the `number=100` keyword.
 
 ## Using cProfile
 
@@ -26,13 +34,13 @@ Python comes with its own profiler, named cProfile (this is for cPython, no test
 
     evennia --profiler start
  
-This will start Evennia with the Server component running (in daemon mode) under cProfile. You could instead try `--profile` with the `portal` argument to profile the Portal (you would then need to start the Server separately).
+This will start Evennia with the Server component running (in daemon mode) under cProfile. You could instead try `--profile` with the `portal` argument to profile the Portal (you would then need to [start the Server separately](Start Stop Reload)).
 
-Please note that while the profiler is running, your process will use a lot more memory than usual - and memory usage will usually climb over time. So don't leave it running but monitor it carefully. 
+Please note that while the profiler is running, your process will use a lot more memory than usual. Memory usage is even likely to climb over time. So don't leave it running perpetually but monitor it carefully (for example using the `top` command on Linux or the Task Manager's memory display on Windows). 
 
 Once you have run the server for a while, you need to stop it so the profiler can give its report. Do *not* kill the program from your task manager or by sending it a kill signal - this will most likely also mess with the profiler. Instead either use `evennia.py stop` or (which may be even better), use `@shutdown` from inside the game. 
 
-Once the server have shut down you will find a new file `mygame/server/logs/server.prof` that the profiler created. 
+Once the server has fully shut down (this may be a lot slower than usual) you will find that profiler has created a new file `mygame/server/logs/server.prof`.
 
 ## Analyzing the profile
 
@@ -41,32 +49,28 @@ The `server.prof` file is a binary file. There are many ways to analyze and disp
 We recommend the
 [Runsnake](http://www.vrplumber.com/programming/runsnakerun/) visualizer to see the processor usage of different processes in a graphical form. For more detailed listing of usage time, you can use [KCachegrind](http://kcachegrind.sourceforge.net/html/Home.html). To make KCachegrind work with Python profiles you also need the wrapper script [pyprof2calltree](https://pypi.python.org/pypi/pyprof2calltree/). You can get pyprof2calltree via `pip` whereas KCacheGrind is something you need to get via your package manager or their homepage.
 
-How to analyze and interpret profiling data is not a trivial issue and depends on what you profiling for. Ask on the mailing list if you need help and be ready to be able to supply your `server.prof` file for comparison, along with the exact conditions under which it was obtained. 
+How to analyze and interpret profiling data is not a trivial issue and depends on what you are profiling for. Evennia being an asynchronous server can also confuse profiling. Ask on the mailing list if you need help and be ready to be able to supply your `server.prof` file for comparison, along with the exact conditions under which it was obtained. 
 
-## The dummyrunner
+## The Dummyrunner
 
-It is difficult to test "actual" game performance without having players in your game. Evennia comes with a way to have simulated players ("bots" or "dummies") log into your game. This called the *Dummyrunner* system and sits in `evennia/server/profiling/`.
+It is difficult to test "actual" game performance without having players in your game. For this reason Evennia comes with the *Dummyrunner* system. The Dummyrunner is a stress-testing system: a separate program that logs into your game with simulated players (aka "bots" or "dummies"). Once connected these dummies will semi-randomly perform various tasks from a list of possible actions. Use `Ctrl-C` to stop the Dummyrunner.
 
-> Warning: You should not run the dummyrunner on a production database. It will spawn many objects and also needs to run with general permissions.
+> Warning: You should not run the Dummyrunner on a production database. It will spawn many objects and also needs to run with general permissions.
 
-To launch the dummyrunner, first start your server normally (with or without profiling, as above). It's usually best to run the following command in a new terminal (make sure to start the virtualenv in it first): 
+To launch the Dummyrunner, first start your server normally (with or without profiling, as above). Then start a new terminal/console window and active your virtualenv there too. In the new terminal, try to connect 10 dummy players: 
 
     evennia --dummyrunner 10
 
-This will start 10 dummy players trying to connect to your game on default ports. 
+The first time you do this you will most likely get a warning from Dummyrunner. It will tell you to copy an import string to the end of your settings file. Quit the Dummyrunner (`Ctrl-C`) and follow the instructions. Restart Evennia and try `evennia --dummyrunner 10` again. Make sure to remove that extra settings line when running a public server.
 
-> You will most likely get a warning from dummyrunner that your settings  file is not properly set up. It will tell you to copy an import string  to the end of your settings file. Do so, restart Evennia and try the  dummyrunner command again. Make sure to remove this line when running a public server.
-
-The dummyrunner is a separate program that spawns a number of fake players and has them log into the game on whichever port you define.  Once logged in, they will start to randomly perform various actions.  Just what "profile" of player you want to emulate is defined by your `dummyrunner_settings` file.
-
-The default dummyrunner settings file is `server/server/profiling/dummyrunner_settings.py` but you shouldn't modify those directly. Rather create / copy this file to your own game folder, in `mygame/server/conf/` and modify it there. Lastly you add the folowing line to your settings file:
+The actions perform by the dummies is controlled by a settings file. The default Dummyrunner settings file is `evennia/server/server/profiling/dummyrunner_settings.py` but you shouldn't modify this directly. Rather create/copy the default file to `mygame/server/conf/` and modify it there. To make sure to use your file over the default, add the following line to your settings file:
 
 ```python
 DUMMYRUNNER_SETTINGS_MODULE = "server/conf/dummyrunner_settings.py"
 ```
 
-> Hint: Don't start with too many dummies. The dummyrunner is very intensive for the server, running much more intensely than an equal number of human players. A good start number is 10-100. 
+> Hint: Don't start with too many dummies. The Dummyrunner defaults to taxing the server much more intensely than an equal number of human players. A good dummy number to start with is 10-100. 
 
 Once you have the dummyrunner running, stop it with `Ctrl-C`. 
 
-Generally, the dummyrunner system makes for a decent test of general performance; but it is of course hard to actually mimic actual user behavior. For this actual real-game testing is required. 
+Generally, the dummyrunner system makes for a decent test of general performance; but it is of course hard to actually mimic human user behavior. For this, actual real-game testing is required. 
