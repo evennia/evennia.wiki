@@ -189,7 +189,7 @@ Our next step is to make the map update as we move rather than being a fixed thi
 
 To make our mini-mao we need to be able to cut our full map into parts. To do this we need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
 
-`mygame/world/map_method.py`
+`mygame/world/map_module.py`
 ```Python
 # -*- coding: utf-8 -*-
 
@@ -249,11 +249,11 @@ With our map_module set up, let's replace our hardcoded map in `mygame/world/bat
 
 from evennia import create_object
 from evennia import DefaultObject
-from world import map_method
+from world import map_module
 
 map = create_object(DefaultObject, key="Map", location=caller.location)
 
-map.db.desc = map_method.return_map()
+map.db.desc = map_module.return_map()
 
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
@@ -264,13 +264,13 @@ After checking this works, let's use the `return_minimap` method to include a mi
 ```Python
 #Add to imports
 from evennia.utils import evtable
-from world import map_method
+from world import map_module
 
 ...
 
 #Replace the descriptions with the below code.
 #The cross roads.
-centre.db.desc = evtable.EvTable(map_method.return_minimap(4,5), 
+centre.db.desc = evtable.EvTable(map_module.return_minimap(4,5), 
                             "The merger of two roads. A single lamp post dimly illuminates the lonely crossroads. To the north looms a mighty castle. To the south the glow of a campfire can be seen. To the east lie a wall of mountains and to the west the dull roar of the open sea.", 
                             border=None)
 centre.db.desc.reformat_column(1, width=70)
@@ -278,7 +278,7 @@ centre.db.desc.reformat_column(1, width=70)
 ...
 
 #The northern castle.
-north.db.desc = evtable.EvTable(map_method.return_minimap(4,2), 
+north.db.desc = evtable.EvTable(map_module.return_minimap(4,2), 
                                 "An impressive castle surrounds you. There might be a princess in one of these towers.", 
                                 border=None)
 north.db.desc.reformat_column(1, width=70)   
@@ -286,7 +286,7 @@ north.db.desc.reformat_column(1, width=70)
 ...
 
 #The eastern cottage.
-east.db.desc = evtable.EvTable(map_method.return_minimap(6,5), 
+east.db.desc = evtable.EvTable(map_module.return_minimap(6,5), 
                                 "A cosy cottage nestled among mountains stretching east as far as the eye can see.", 
                                 border=None)
 east.db.desc.reformat_column(1, width=70)
@@ -294,7 +294,7 @@ east.db.desc.reformat_column(1, width=70)
 ...
 
 #The southern camp.
-south.db.desc = evtable.EvTable(map_method.return_minimap(4,7), 
+south.db.desc = evtable.EvTable(map_module.return_minimap(4,7), 
                                 "Surrounding a clearing are a number of tribal tents and at their centre a roaring fire.", 
                                 border=None)
 south.db.desc.reformat_column(1, width=70)
@@ -302,7 +302,7 @@ south.db.desc.reformat_column(1, width=70)
 ...
 
 #The western coast.
-west.db.desc = evtable.EvTable(map_method.return_minimap(2,5), 
+west.db.desc = evtable.EvTable(map_module.return_minimap(2,5), 
                                 "The dark forest halts to a sandy beach. The sound of crashing waves calms the soul.", 
                                 border=None)
 west.db.desc.reformat_column(1, width=70)
