@@ -185,9 +185,9 @@ Apply this new batch code with `@batchcode batchcode_world`. If there are no err
 
 ## Map Code Module
 
-Our next step is to make the map update as we move rather than being a fixed thing to look at. We want a mini-map to show whenever we move to a room or use the `look` command. We *could* manually enter it into the description of every room like we did our map object description but some MUDs have tens of thousands of rooms! If we changed our map we would have to potentially alter a lot of those room descriptions manually to match the change. So instead we will make one central module to hold our map. Rooms will reference this central location and map changes will thus come into effect immediately. 
+Now we have a landscape and matching map, but what we really want is a mini-map that displays whenever we move to a room or use the `look` command. We *could* manually enter it into the description of every room like we did our map object description but some MUDs have tens of thousands of rooms! If we changed our map we would have to potentially alter a lot of those room descriptions manually to match the change. So instead we will make one central module to hold our map. Rooms will reference this central location and map changes will thus come into effect immediately. 
 
-To make our mini-mao we need to be able to cut our full map into parts. To do this we need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
+To make our mini-map we need to be able to cut our full map into parts. To do this we need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
 
 `mygame/world/map_module.py`
 ```Python
@@ -207,8 +207,9 @@ world_map = """\
 ≈≈↑↑↑↑↑∩∩
 """
 
-#This turns our map string into a list of rows.
-#Accessed by world_map[5][5] where world_map[row][column].
+#This turns our map string into a list of rows. Because python 
+#allows us to treat strings as a list of characters, we can access 
+#those characters with world_map[5][5] where world_map[row][column].
 world_map = world_map.split('\n')
 
 #This allows UTF-8 charcters to be handled cleanly.
@@ -216,7 +217,9 @@ world_map = [character.decode('UTF-8') if isinstance(character, basestring)
                 else character for character in world_map]
 
 def return_map():
-    
+    """
+    This function returns the whole map
+    """
     map = ""
     
     #For each row in our map, add it to map
@@ -227,7 +230,10 @@ def return_map():
     return map
 
 def return_minimap(x, y, radius = 2):
-
+    """
+    This function returns only part of the map.
+    Returning all chars in a 2 char radius from (x,y)
+    """
     map = ""
     
     #For each row we need, add the characters we need.
@@ -239,7 +245,7 @@ def return_minimap(x, y, radius = 2):
     return map
 ```
 
-With our map_module set up, let's replace our hardcoded map in `mygame/world/batchcode_map.py` with a reference to our map module.
+With our map_module set up, let's replace our hardcoded map in `mygame/world/batchcode_map.py` with a reference to our map module. Make sure to import our map_module!
 
 ```python
 
@@ -258,7 +264,7 @@ map.db.desc = map_module.return_map()
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
 
-After checking this works, let's use the `return_minimap` method to include a minimap in our room descriptions. To make our minimap and room description play nice we'll use the Evennia EvTable to keep those two elements separate.
+Log into Evennia as the superuser and run our batchcode. If everything worked our new map should look exactly the same as the old map. Now lets turn our attention towards our game rooms. Let's use the `return_minimap` method to include a minimap in our room descriptions. This is a little more complicated. By itself we would have to settle for either the map being above the description with `room.db.desc = map_string + description_string`, or the map going below by changing their order. Both options are rather satisfactory. For the solution we'll explore the utilities that ship with Evennia. Tucked away in `evennia\evennia\utils` is a little module called [EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) . This is an advanced ASCII table creator for you to utilise in your game. We'll use it by creating a basic table with 1 row and two columns (one for our map and one for our text) whilst also hiding the borders. 
 
 `mygame\world\batchcode_world.py`
 ```Python
@@ -311,3 +317,6 @@ west.db.desc.reformat_column(1, width=70)
 Before we run our new batchcode, if you are anything like me you would have something like 100 maps lying around and 3-4 different versions of our rooms extending from limbo. Let's wipe it all and start with a clean slate. In Command Prompt you can run `evennia flush` to clear the database and start anew. It won't reset dbref values however, so if you are at #100 it will start from there. Alternatively you can navigate to `mygame/server` and delete the `evennia.db3` file. Now in the Command Prompt use `evennia migrate` to have a freshly made database.
 
 Log in to evennia and run `@batchcode batchcode_world`
+
+## Where to go from here
+It's also worth having a look at the other utilities available to use in the util folder.
