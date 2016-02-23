@@ -275,7 +275,11 @@ from world import map_module
 ...
 
 #Replace the descriptions with the below code.
+
 #The cross roads.
+#We pass what we want in our table and EvTable does the rest.
+#Passing two arguments will create two columns but we could add more.
+#We also specify no border.
 centre.db.desc = evtable.EvTable(map_module.return_minimap(4,5), 
                  "The merger of two roads. A single lamp post dimly " \
                  "illuminates the lonely crossroads. To the north " \
@@ -283,6 +287,9 @@ centre.db.desc = evtable.EvTable(map_module.return_minimap(4,5),
                  "a campfire can be seen. To the east lie a wall of " \
                  "mountains and to the west the dull roar of the open sea.", 
                  border=None)
+#EvTable allows formatting individual columns and cells. We use that here
+#to set a maximum width for our description, but letting the map fill
+#whatever space it needs. 
 centre.db.desc.reformat_column(1, width=70)
 
 ...
@@ -327,6 +334,4 @@ Before we run our new batchcode, if you are anything like me you would have some
 Log in to evennia and run `@batchcode batchcode_world`
 
 ## Conclusion
-Fill in descriptions/expand map
-Make NPCs that speak / Basic combat / Add colour
-It's also worth having a look at the other utilities available to use in the util folder.
+You should now have a mapped little world and a basic understanding of batchcode, EvTable and how easily new game defining features can be added to Evennia. You can easily build from this tutorial by expanding the map and creating more rooms to explore. Why not add more features to your game by trying other tutorials: [Add weather to your world](https://github.com/evennia/evennia/wiki/Weather%20Tutorial), [fill your world with NPC's](https://github.com/evennia/evennia/wiki/Tutorial:--Aggressive-NPCs) or [implement a combat system](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System).
