@@ -46,13 +46,13 @@ For this exercise, we've copy-and-pasted from the pallet of special characters u
 ≈≈↑↑▲↑↑∩∩
 ≈≈↑↑↑↑↑∩∩
 ```
-There are many considerations when making a game map depending on the play style and requirements you intend to implement. Here we will display 5x5 character map of the area surrounding the player. This means making sure to account for 2 characters around every visitable location. Good planning at this stage can solve many problems before they happen.
+There are many considerations when making a game map depending on the play style and requirements you intend to implement. Here we will display a 5x5 character map of the area surrounding the player. This means making sure to account for 2 characters around every visitable location. Good planning at this stage can solve many problems before they happen.
 
 ## Creating a Map Object
 
-Evennia offers a range of [default commands](Default Command Help) for [creating objects and rooms in-game](https://github.com/evennia/evennia/wiki/Building%20Quickstart). While readily accessible, these commands are made to do very specific, restricted things and will thus not offer as much flexibility to experiment (for an advanced exception see [in-line functions](https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs). Additionally, entering long descriptions and properties over and over in the game client can become tedious; especially when testing and you may want to delete and recreate things over and over. 
+Evennia offers a range of [default commands](Default Command Help) for [creating objects and rooms in-game](https://github.com/evennia/evennia/wiki/Building%20Quickstart). While readily accessible, these commands are made to do very specific, restricted things and will thus not offer as much flexibility to experiment (for an advanced exception see [in-line functions](https://github.com/evennia/evennia/wiki/TextTags#new-inlinefuncs)). Additionally, entering long descriptions and properties over and over in the game client can become tedious; especially when testing and you may want to delete and recreate things over and over. 
 
-To overcome this, Evennia offers [batch processors](https://github.com/evennia/evennia/wiki/Batch-Processors) that work in input-files created out-of-game. In this tutorial we'll be using the more powerful of the two available batch processors, the [Batch Code Procesor ](https://github.com/evennia/evennia/wiki/Batch-code%20processor), called with the `@batchcode` command. This is a very powerful tool. It allows you to craft Python files to act as blueprints of your entire game world. These files have access to use Evennia's Python API directly. Batchcode allows for easy editing and creation in whatever text editor you prefer, avoiding having to manually build the world line-by-line inside the game. 
+To overcome this, Evennia offers [batch processors](https://github.com/evennia/evennia/wiki/Batch-Processors) that work as input-files created out-of-game. In this tutorial we'll be using the more powerful of the two available batch processors, the [Batch Code Procesor ](https://github.com/evennia/evennia/wiki/Batch-code%20processor), called with the `@batchcode` command. This is a very powerful tool. It allows you to craft Python files to act as blueprints of your entire game world. These files have access to use Evennia's Python API directly. Batchcode allows for easy editing and creation in whatever text editor you prefer, avoiding having to manually build the world line-by-line inside the game. 
 
 > Important warning: `@batchcode`'s power is only rivaled by the `@py` command. Batchcode is so powerful it should be reserved only for the [superuser](Building Permissions). Think carefully before you let others (such as `Immortals`- level staff) run `@batchcode` on their own - make sure you are okay with them running *arbitrary Python code* on your server.
 
@@ -95,10 +95,10 @@ caller.msg("A map appears out of thin air and falls to the ground.")
 Log into your game project as the superuser and run the command 
 
 ```
-@batchcode batchcode_map`
+@batchcode batchcode_map
 ```
 
-This will load your `batchcode_map.py` file and execute the code within (Evennia will look in your `world/` folder automatically so you don't need to specify it). A new map object should have appeared on the ground! You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
+This will load your `batchcode_map.py` file and execute the code (Evennia will look in your `world/` folder automatically so you don't need to specify it). A new map object should have appeared on the ground. You can view the map by using `look map`. Let's take it with the `get map` command. We'll need it in case we get lost!
 
 ## Building the map areas
 
@@ -185,7 +185,7 @@ Apply this new batch code with `@batchcode batchcode_world`. If there are no err
 
 ## Map Code Module
 
-Now we have a landscape and matching map, but what we really want is a mini-map that displays whenever we move to a room or use the `look` command. We *could* manually enter it into the description of every room like we did our map object description but some MUDs have tens of thousands of rooms! If we changed our map we would have to potentially alter a lot of those room descriptions manually to match the change. So instead we will make one central module to hold our map. Rooms will reference this central location and map changes will thus come into effect immediately. 
+Now we have a landscape and matching map, but what we really want is a mini-map that displays whenever we move to a room or use the `look` command. We *could* manually enter it into the description of every room like we did our map object description but some MUDs have tens of thousands of rooms! If we changed our map we would have to potentially alter a lot of those room descriptions manually to match the change. So instead we will make one central module to hold our map. Rooms will reference this central location on creation and the map changes will thus come into effect when next running our batchcode. 
 
 To make our mini-map we need to be able to cut our full map into parts. To do this we need to put it in a format which allows us to do that easily. Luckily, python allows us to treat strings as lists of characters allowing us to pick out the characters we need.
 
@@ -264,7 +264,7 @@ map.db.desc = map_module.return_map()
 caller.msg("A map appears out of thin air and falls to the ground.")
 ```
 
-Log into Evennia as the superuser and run our batchcode. If everything worked our new map should look exactly the same as the old map. Now lets turn our attention towards our game rooms. Let's use the `return_minimap` method to include a minimap in our room descriptions. This is a little more complicated. By itself we would have to settle for either the map being above the description with `room.db.desc = map_string + description_string`, or the map going below by changing their order. Both options are rather satisfactory. For the solution we'll explore the utilities that ship with Evennia. Tucked away in `evennia\evennia\utils` is a little module called [EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) . This is an advanced ASCII table creator for you to utilise in your game. We'll use it by creating a basic table with 1 row and two columns (one for our map and one for our text) whilst also hiding the borders. 
+Log into Evennia as the superuser and run our batchcode. If everything worked our new map should look exactly the same as the old map. Now lets turn our attention towards our game rooms. Let's use the `return_minimap` method to include a minimap in our room descriptions. This is a little more complicated. By itself we would have to settle for either the map being above the description with `room.db.desc = map_string + description_string`, or the map going below by changing their order. Both options are rather unsatisfactory. For the solution we'll explore the utilities that ship with Evennia. Tucked away in `evennia\evennia\utils` is a little module called [EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) . This is an advanced ASCII table creator for you to utilise in your game. We'll use it by creating a basic table with 1 row and two columns (one for our map and one for our text) whilst also hiding the borders. 
 
 `mygame\world\batchcode_world.py`
 ```Python
@@ -329,7 +329,7 @@ west.db.desc = evtable.EvTable(map_module.return_minimap(2,5),
 west.db.desc.reformat_column(1, width=70)
 ```
 
-Before we run our new batchcode, if you are anything like me you would have something like 100 maps lying around and 3-4 different versions of our rooms extending from limbo. Let's wipe it all and start with a clean slate. In Command Prompt you can run `evennia flush` to clear the database and start anew. It won't reset dbref values however, so if you are at #100 it will start from there. Alternatively you can navigate to `mygame/server` and delete the `evennia.db3` file. Now in the Command Prompt use `evennia migrate` to have a freshly made database.
+Before we run our new batchcode, if you are anything like me you would have something like 100 maps lying around and 3-4 different versions of our rooms extending from limbo. Let's wipe it all and start with a clean slate. In Command Prompt you can run `evennia flush` to clear the database and start anew. It won't reset dbref values however, so if you are at #100 it will start from there. Alternatively you can navigate to `mygame/server` and delete the `evennia.db3` file. Now in  Command Prompt use `evennia migrate` to have a freshly made database.
 
 Log in to evennia and run `@batchcode batchcode_world`
 
