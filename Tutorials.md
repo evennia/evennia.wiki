@@ -1,8 +1,10 @@
 [](Overview of all tutorial-type documentation.)
 
-Before continuing reading these tutorials (and especially before you start to code or build) it's strongly recommended that you read the [Evennia coding introduction](Coding Introduction) as well as the [Planning your own game](Game Planning) pages. 
+Before continuing to read these tutorials (and especially before you start to code or build your game in earnest) it's strongly recommended that you read the [Evennia coding introduction](Coding Introduction) as well as the [Planning your own game](Game Planning) pages first. 
 
-The main resource for builders are the [Builder Docs](Builder Docs). Coders should refer to the [Developer Central](Developer Central) if a tutorial mentions a feature you are not familiar with.
+Please note that it's not within the scope of our tutorials to teach you basic Python. If you are new to the language, expect to have to look up concepts you are unfamiliar with. Usually a quick internet search will give you all info you need. Furthermore, our tutorials tend to focus on implementation and concepts. As such they give only brief explanations to used Evennia features while providing ample links to the relevant detailed documentation.
+
+The main information resource for builders is the [Builder Documentation](Builder Docs). Coders should refer to the [Developer Central](Developer Central) for further information.
 
 ### Building
 
@@ -16,8 +18,10 @@ _Help with populating your game world._
 
 _General code practices for newbie game developers._
 
-- [Tutorial: Version Control](Version Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.  
+To use Evennia, you need basic understanding of Python [modules](http://docs.python.org/2/tutorial/modules.html), [variables](http://www.tutorialspoint.com/python/python_variable_types.htm), [conditional statements](http://docs.python.org/tutorial/controlflow.html#if-statements), [loops](http://docs.python.org/tutorial/controlflow.html#for-statements), [functions](http://docs.python.org/tutorial/controlflow.html#defining-functions), [lists, dictionaries, list comprehensions](http://docs.python.org/tutorial/datastructures.html) and [string formatting](http://docs.python.org/tutorial/introduction.html#strings). You should also have a basic understanding of [object-oriented programming](http://www.tutorialspoint.com/python/python_classes_objects.htm) and what Python [Classes](http://docs.python.org/tutorial/classes.html) are.
+
 - [Python tutorials for beginners](https://wiki.python.org/moin/BeginnersGuide/NonProgrammers) - external link with tutorials for those not familiar with coding in general or Python in particular.
+- [Tutorial: Version Control](Version Control) - use GIT to organize your code both for your own game project and for contributing to Evennia.  
 
 ### Coding - First Step tutorials
 
