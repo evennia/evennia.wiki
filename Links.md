@@ -13,6 +13,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 *Let us know if you don't find your project here!*
 
+- [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
 - [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
 - [mu2chan](http://mu2ch.epac.to:8000/webclient/) ([repo](https://github.com/op-hui/mu2ch)) - Russian-only community built around the "mythology" of Russian message boards, using Evennia.
 - [Project Redshift](http://optionalrealities.com/forums/index.php?board=1.0) - Sci-fi RPI-mud under development, using Evennia.
