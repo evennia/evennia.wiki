@@ -20,9 +20,9 @@ Here's how to define a new Player typeclass in code:
 
 ```python
     from evennia import DefaultPlayer
-    class ConfigPlayer(DefaultPlayer):
+    class Player(DefaultPlayer):
         """
-        This creates a Player with some configuration options
+        This was an empty template
         """        
         at_player_creation(self):
             "this is called only once, when player is first created"
@@ -33,6 +33,15 @@ Here's how to define a new Player typeclass in code:
             self.db.config_3 = 1          #       "
             # ... whatever else our game needs to know
 ```
+Note that `at_player_creation` is only called the very first time the Player is called. So if you change this, you need to make sure to re-fire the hook on all the Players you have already created. Here is an example of how to do this using `@py`:
+
+```
+@py [player.at_player_creation() for player in evennia.managers.players.all()]
+```
+
+
+If you wanted Evennia to default to a completely different Player class, you should add `BASE_PLAYER_TYPECLASS` to your settings file, and give the python path to your custom class as its value.
+
 
 ## Properties on Players
 
