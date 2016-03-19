@@ -41,6 +41,7 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
 - [Tutorial: Making an NPC shop](NPC shop Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Building a Giant Mech](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) (published in Imaginary Realities, note that this tutorial doesn't work directly with the latest Evennia, but the principles are the same)
+- [Tutorial: Implementing an Overhead In Game Map](https://github.com/evennia/evennia/wiki/Implementing-an-Overhead-In-Game-Map) (also [Batch Code](https://github.com/evennia/evennia/wiki/Batch%20code%20processor) usage)
 
 ### Game mechanics tutorials
 
