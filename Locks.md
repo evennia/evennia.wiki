@@ -38,7 +38,7 @@ Here are some examples of lock strings (not including the quotes):
      delete:id(34)   # only allow obj #34 to delete
      edit:all()      # let everyone edit 
      # only those who are not "very_weak" or are Wizards may pick this up
-     get: not attr(very_weak) or perm(Wizard) 
+     get: not attr(very_weak) or perm(Wizards) 
 ```
 
 Formally, a lockstring has the following syntax: 
