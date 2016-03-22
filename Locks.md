@@ -44,7 +44,7 @@ Here are some examples of lock strings (not including the quotes):
 Formally, a lockstring has the following syntax: 
 
 ```python
-     access_type: [AND] lockfunc1([arg1,..]) [AND|OR] [NOT] lockfunc2([arg1,...]) [...]
+     access_type: [NOT] lockfunc1([arg1,..]) [AND|OR] [NOT] lockfunc2([arg1,...]) [...]
 ```
 
 where `[]` marks optional parts. `AND`, `OR` and `NOT` are not case sensitive and excess spaces are ignored. `lockfunc1, lockfunc2` etc are special _lock functions_ available to the lock system. 
