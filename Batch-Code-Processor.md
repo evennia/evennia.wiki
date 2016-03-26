@@ -42,7 +42,7 @@ Below is a version of the example file found in `evennia/contrib/tutorial_exampl
     
     from evennia.utils import create, search
     from evennia.contrib.tutorial_examples import red_button
-    from typeclasses.objects Object
+    from typeclasses.objects import Object
     
     limbo = search.objects(caller, 'Limbo', global_search=True)[0]
     
