@@ -1,5 +1,3 @@
-> This tutorial is still under development.
-
 ## Tutorial Overview
 
 Evennia does not require its rooms to be positioned in a "logical" way. Your exits could be named anything. You could make an exit "west" that leads to a room described to be in the far north. You could have rooms inside one another, exits leading back to the same room or describing spatial geometries impossible in the real world. 
