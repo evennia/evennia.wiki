@@ -182,16 +182,14 @@ class CmdAttack(Command):
     def func(self):
         "Implementing combat"
 
+        caller = self.caller
         if not self.args:
-            caller = self.caller
             caller.msg("You need to pick a target to attack.")
             return
 
-        character1 = self.caller
-        character2 = self.caller.search(self.args)
-
-        if character2:
-            rules.roll_challenge(character1, character2, "combat")
+        target = caller.search(self.args)
+        if target:
+            rules.roll_challenge(caller, target, "combat")
 ```
 
 Note how simple the command becomes and how generic you can make it.  It becomes simple to offer any number of Combat commands by just extending this functionality. And if you ever decided to, say, roll some other dice to determine hit chance, you don't have to change anything in your commands, but only inside your rules module. 
