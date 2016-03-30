@@ -16,7 +16,7 @@ We strongly recommend that you code your rule system as stand-alone as possible.
 
 - Put everything you would need to look up in a rule book into a module in `mygame/world`. Hide away as much as you can.  Think of it as a black box (or maybe the code representation of an all-knowing game master). The rest of your game will ask this black box questions and get answers back. Exactly how it arrives at those results should not need to be known outside the box.  Doing it this way makes it easier to change and update things in one place later.
 - Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store those things on the Character - don't store how to roll or change them. 
-- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Finally you could even go with a custom django model. Which is the better depends on your game and the complexity of your system. 
+- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Finally you could even go with a [custom django model](New Models). Which is the better depends on your game and the complexity of your system. 
 - Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check. That is, you want something similar to this: 
         
     ```python
@@ -55,7 +55,7 @@ Here is a simple example of a rule module. This is what we assume about our simp
 
 ### Character
 
-The Character typeclass is simple. 
+The Character typeclass is simple. It goes in `mygame/typeclasses/characters.py`. There is already an empty `Character` class there that Evennia will look to and use.  
 
 ```python
 from random import randint
@@ -74,6 +74,14 @@ class Character(DefaultCharacter):
         self.db.STR = randint(1, 10)
         self.db.combat = randint(5, 10)
 ```
+
+`@reload` the server to load up the new code. Doing `examine self` will however *not* show the new Attributes on yourself. This is because the `at_object_creation` hook is only called on *new* Characters. Your Character was already created and will thus not have them. To force a reload, use the following command: 
+
+```
+@typeclass/force/reset self
+```
+
+The `examine self` command will now show the new Attributes. 
 
 ### Rule module
 
