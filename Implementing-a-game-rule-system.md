@@ -192,4 +192,4 @@ class CmdAttack(Command):
             rules.roll_challenge(caller, target, "combat")
 ```
 
-Note how simple the command becomes and how generic you can make it.  It becomes simple to offer any number of Combat commands by just extending this functionality. And if you ever decided to, say, roll some other dice to determine hit chance, you don't have to change anything in your commands, but only inside your rules module. 
+Note how simple the command becomes and how generic you can make it.  It becomes simple to offer any number of Combat commands by just extending this functionality - you can easily roll challenges and pick different skills to check. And if you ever decided to, say, change how to determine hit chance, you don't have to change every command, but need only change the single `roll_hit` function inside your `rules` module. 
