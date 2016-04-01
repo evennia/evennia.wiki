@@ -61,15 +61,13 @@ Generally, you only need to "manually" download and install Python and GIT, the 
 
 #### Linux
 
-Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python. If your Python version is lower than 2.7.9 you need to install pip separately. In Debian-derived systems (like Ubuntu, Mint etc) this will work (as root): 
+Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python. If your Python version is lower than 2.7.9 you need to install pip separately. In Debian-derived systems (like Ubuntu, Mint etc) this will work: 
 
 ```
-apt-get install python git python-pip 
+sudo apt-get install python git python-pip 
 ```
 
 If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you later get errors with a missing `Python.h` when installing `Pillow`, you should `apt-get install python-dev` as well. If you plan on using mysql as your database, you should `apt-get install python-mysqldb` as well.
-
-If you get an error compiling twisted on a line trying to include Python.h then try `apt-get install python-setuptools python-dev`.
 
 We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development. This folder can really be wherever you want to, but let's say we put all Evennia stuff in one single folder: 
 
@@ -108,6 +106,8 @@ pip install -e evennia
 > The `-e` flag installs Evennia via soft-linking so that it immediately updates when you update the git repository. In the future, you can just `cd` to the `evennia` directory and use `git pull` to get the latest updates.
 
 Evennia and all its dependencies are now installed.
+
+> Note: If you get an error at this step when compiling Twisted (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools python-dev`. Once installed, run `pip install -e evennia` again.
 
 > Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
 
