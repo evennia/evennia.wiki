@@ -8,6 +8,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia forums/mailing list](http://groups.google.com/group/evennia) - Web interface to our google group.
 - [Evennia development blog](http://evennia.blogspot.se/) - Musings from the lead developer.
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) - Read and download offline in html, PDF or epub formats.
+- [Evennia game directory](http://evennia-game-directory.appspot.com/) - An experimental automated listing of Evennia games.
 
 ### Evennia game projects
 
