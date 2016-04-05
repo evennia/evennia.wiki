@@ -67,7 +67,6 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [General coding utilities](Coding Utils)
    - [Utils in evennia.utils.utils](evennia.utils.utils)
 - [Game time](Coding-Utils#game-time)
-- [Game text markup](https://github.com/evennia/evennia/wiki/TextTags) (Colors and inlinefuncs)
 - [Game Menus](EvMenu) (EvMenu)
 - [Text paging/scrolling](EvMore) (EvMore)
 - [Text Line Editor](EvEditor) (EvEditor)
