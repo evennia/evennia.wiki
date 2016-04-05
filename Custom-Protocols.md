@@ -13,21 +13,21 @@ Evennia has a plugin-system that add the protocol as a new "service" to the appl
 
 Take a look at `evennia/server/portal/portal.py`, notably the sections towards the end of that file. These are where the various in-built services like telnet, ssh, webclient etc are added to the Portal (there is an equivalent but shorter list in `evennia/server/server.py`). 
 
-To add a new service of your own (for example your own custom client protocol) to the Portal or Server, create a new module in `mygame/server/conf/`. Let's call it `myproc_plugin.py`. We need to tell the Server or Portal that they need to import this module. In `mygame/server/conf/settings.py`, add one of the following: 
+To add a new service of your own (for example your own custom client protocol) to the Portal or Server, look at  `mygame/server/conf/server_services_plugins` and `portal_services_plugins`. By default Evennia will look into these modules to find plugins. If you wanted to have it look for more modules, you could do the following: 
 
 ```python
     # add to the Server
-    SERVER_SERVICES_PLUGIN_MODULES.append('server.conf.myproc_plugin')
+    SERVER_SERVICES_PLUGIN_MODULES.append('server.conf.my_server_plugins')
     # or, if you want to add to the Portal
-    PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.myproc_plugin') 
+    PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.my_portal_plugins') 
 ```
 
 This module can contain whatever you need to define your protocol, but it *must* contain a function `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function `start_plugin_services` must contain all startup code the server need.  The `app` argument is a reference to the Portal/Server application itself so the custom service can be added to it. The function should not return anything. 
 
-This is how it can look: 
+This is how it looks: 
 
 ```python
-    # mygame/server/conf/myproc_plugin.py
+    # mygame/server/conf/portal_services_plugins.py
     
     # here the new Portal Twisted protocol is defined
     class MyOwnFactory( ... ):
