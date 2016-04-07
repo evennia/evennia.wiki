@@ -13,9 +13,9 @@ The server ships with a default set of player commands that are similar to the M
 
 ## Can I test it somewhere?
 
-There are multiple Evennia-based muds under development but they are still not publicly available. If you do try to install Evennia (it's not hard), it comes with its own tutorial though - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [here](Tutorial World Introduction).
+Evennia's demo server can be found at [http://horizondark.com:8000](http://horizondark.com:8000). If you prefer to connect via your own telnet client you can do so at `horizondark.com`, port `4444`. Here is a [screenshot](Screenshot).
 
-Here is a [screenshot](Screenshot) of Evennia.
+Once you installed Evennia yourself it comes with its own tutorial - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [here](Tutorial World Introduction).
 
 ## Brief summary of features
 
