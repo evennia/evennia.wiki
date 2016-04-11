@@ -197,7 +197,7 @@ password <my_github_password>
 
 _Contributing_ can mean both bug-fixes or adding new features to Evennia.  Please note that if your change is not already listed and accepted in the [Issue Tracker](https://github.com/evennia/evennia/issues), it is recommended that you first hit the developer mailing list or IRC chat to see beforehand if your feature is deemed suitable to include as a core feature in the engine. When it comes to bug-fixes, other developers may also have good input on how to go about resolving the issue.
 
-To contribute you need to have [forked Evennia](Version_Control#forking_evennia) first.
+To contribute you need to have [forked Evennia](#Forking-Evennia) first.
 
 For your own sanity you should *never* commit any changes to your local copy of Evennia's master branch. When you do, your master is suddenly different from our master which will cause problems for you later. A good rule of thumb is that the only event that should modify master is when you do `git pull` from us. 
 
