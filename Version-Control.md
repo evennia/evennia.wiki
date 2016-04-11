@@ -197,32 +197,38 @@ password <my_github_password>
 
 _Contributing_ can mean both bug-fixes or adding new features to Evennia.  Please note that if your change is not already listed and accepted in the [Issue Tracker](https://github.com/evennia/evennia/issues), it is recommended that you first hit the developer mailing list or IRC chat to see beforehand if your feature is deemed suitable to include as a core feature in the engine. When it comes to bug-fixes, other developers may also have good input on how to go about resolving the issue.
 
-You want to make your changes to the "clean" Evennia. Do this in separate branches. This makes it easier for Evennia developers to later pull in only the changes that are relevant.
+To commit fixes, you need to have an [online fork](https://github.com/evennia/evennia/wiki/Version-Control#Forking_Evennia) first. 
 
-First commit any changes you may have made elsewhere and then update the master branch to the latest Evennia version:
+For your own sanity you should *never* commit any changes to your local copy of Evennia's master branch. When you do, your master is suddenly different from our master which will cause problems for you later. A good rule of thumb is that the only event that should modify master is when you do `git pull` from us. 
+
+So what you do instead is that you create a new local *branch* off Evennia's master and do your changes in that branch. This branch is what you then present to us (as a *Push request*, see below). We can then merge your change into the upstream master and you then do `git pull` to update as usual. Now that the master is updated with your fixes, you can safely delete your local work branch. Below we describe this work flow.
+
+First update the Evennia master branch to the latest Evennia version:
 
 ```
 git checkout master
 git pull upstream
 ```
 
-Now you create a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
+Next, reate a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
 
 ```
 git checkout -b fixing_strange_bug
 ```
 
-It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. Now you code and test things in here, committing as you go:
+It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. You can list all branches with `git branches` and jump between branches with `git checkout <branchname>`. Code and test things in here, committing as you go:
 
 ```
 git commit --all -m "Fixed strange bug in look command. Resolves #123."
 ```
 
-Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to issue number 123, write `#123`, it will turn to a link on GitHub. If you include the text "Resolves #123", that issue will be auto-closed on GitHub if your commit gets merged into main Evennia. 
+You can make multiple commits if you want, depending on your work flow and progress. Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to, say, issue number 123, write `#123`, it will turn to a link on GitHub. If you include the text "Resolves #123", that issue will be auto-closed on GitHub if your commit gets merged into main Evennia. 
 
 >If you refer to in-game commands that start with `@`(such as `@examine`), please put them in backticks \`, for example \`@examine\`. The reason for this is because GitHub uses `@username` to refer to GitHub users, so if you forget the ticks, any user happening to be named `examine` will get a notification .... 
 
-If you implement multiple separate features/bug-fixes, split them into different branches if they are very different and should be handled as separate PRs. You can do any number of commits to your branch as you work. Once you are at a stage where you want to show the world what you did you might want to consider making it clean for merging into Evennia's master branch by using [git rebase](https://www.git-scm.com/book/en/v2/Git-Branching-Rebasing) (this is not always necessary, and if it sounds too hard, say so and we'll handle it on our end). Once you are ready, push all the so-far committed changes to your online clone, in a new remote branch:
+If you implement multiple separate features/bug-fixes, split them into different branches if they are very different and should be handled as separate PRs. You can do any number of commits to your branch as you work. Once you are at a stage where you want to show the world what you did you might want to consider making it clean for merging into Evennia's master branch by using [git rebase](https://www.git-scm.com/book/en/v2/Git-Branching-Rebasing) (this is not always necessary, and if it sounds too hard, say so and we'll handle it on our end). 
+
+Once you are ready, push your work to your online Evennia fork on github, in a new remote branch:
 
 ```
 git push -u origin fixing_strange_bug
@@ -230,7 +236,7 @@ git push -u origin fixing_strange_bug
 
 The `-u` flag is only needed the first time - this tells GIT to create a remote branch. If you already created the remote branch earlier, just stand in your `fixing_strange_bug` branch and do `git push`.
 
-You next need to tell the Evennia developers that they should consider merging your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your `fixing_strange_bug` branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it's deemed suitable. 
+Now you should tell the Evennia developers that they should consider merging your brilliant changes into Evennia proper. [Create a pull request](https://github.com/evennia/evennia/pulls) and follow the instructions. Make sure to specifically select your `fixing_strange_bug` branch to be the source of the merge. Evennia developers will then be able to examine your request and merge it if it's deemed suitable. 
 
 Once your changes have been merged into Evennia your local `fixing_strange_bug` can be deleted (since your changes are now available in the "clean" Evennia repository). Do 
 
@@ -238,7 +244,7 @@ Once your changes have been merged into Evennia your local `fixing_strange_bug` 
 git branch -D fixing_strange_bug
 ```
 
-to delete your work branch. Update your master branch and you should get your fix back, now as a part of official Evennia! 
+to delete your work branch. Update your master branch ('checkout master` and then `git pull`) and you should get your fix back, now as a part of official Evennia! 
 
 
 ## GIT tips and tricks
