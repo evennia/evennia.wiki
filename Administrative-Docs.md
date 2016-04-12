@@ -9,7 +9,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Keeping your game up to date](Updating Your Game)
  - [Resetting your database](https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database)
 - [Making your game available online](Online Setup)
-- [Adding your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/gamedir_client/README.md) to the online [Evennia game directory](http://evennia-game-directory.appspot.com/)
+- [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/gamedir_client/README.md) with the online [Evennia game directory](http://evennia-game-directory.appspot.com/)
 
 ### Customizing the server
 
