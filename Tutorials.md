@@ -55,6 +55,7 @@ _Creating the underlying game mechanics of game play._
 
 _Design various game systems and achieve particular effects._
 
+- [FAQ](Coding FAQ): A place for users to enter their own hints on achieving various goals in Evennia.
 - [Tutorial: Adding a Command prompt](Command Prompt)
 - [Tutorial: Creating a Zoning system](Zones)
 - [Tutorial: Letting players manually configure colour settings](Manually Configuring Colour)
