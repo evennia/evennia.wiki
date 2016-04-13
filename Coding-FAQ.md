@@ -12,8 +12,8 @@ Go to `mygame/typclasses/characters.py`. Add the following code:
 
     def at_before_move(self, destination):
 
-            if self.db.cantmove: # replace with condition you want to test.
-                # tell the player describing why they can't move:
+            if self.db.cantmove: # replace with condition you want to test
+                # tell the player describing why they can't move
                 self.msg("Something is preventing you from moving!")
                 return False
             return True
