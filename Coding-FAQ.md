@@ -8,7 +8,7 @@ Go to `mygame/commands/default_cmdsets.py`. Find the `CharacterCmdSet` class. It
 ## Q: Preventing using exits based on a condition
 How does one keep a character from using any exit, if they meet a certain condition? (I.E. in combat, immobilized, etc.)
 ## A: 
-Go to `mygame/typclasses/characters.py`. Add the following code:
+Go to `mygame/typclasses/characters.py`. Add the following code to the `Character` class:
 
 ```python
     def at_before_move(self, destination):
