@@ -11,8 +11,9 @@ How does one keep a character from using any exit, if they meet a certain condit
 Go to `mygame/typclasses/characters.py`. Add the following code:
 
     def at_before_move(self, destination):
-            if self.db.cantmove: # Replace this with whatever condition you want to test.
-                # You can also send a message to the player describing why they can't move:
+
+            if self.db.cantmove: # replace with condition you want to test.
+                # tell the player describing why they can't move:
                 self.msg("Something is preventing you from moving!")
                 return False
             return True
