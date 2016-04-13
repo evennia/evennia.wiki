@@ -11,13 +11,13 @@ How does one keep a character from using any exit, if they meet a certain condit
 Go to `mygame/typclasses/characters.py`. Add the following code to the `Character` class:
 
 ```python
-    def at_before_move(self, destination):
+def at_before_move(self, destination):
 
-            if self.db.cantmove: # replace with condition you want to test
-                # tell the player why they can't move
-                self.msg("Something is preventing you from moving!")
-                return False
-            return True
+        if self.db.cantmove: # replace with condition you want to test
+            # tell the player why they can't move
+            self.msg("Something is preventing you from moving!")
+            return False
+        return True
 ```
 
 The `at_before_move()` hook is defined on the default character - if it returns `False`, it keeps the player from using the exit.
