@@ -1,8 +1,10 @@
 [](Describes how to expand the code with automatic testing suites.)
 
-*This topic is mainly of interest to people interested in helping to develop Evennia itself.*
+*This topic is mainly of interest to people interested in helping to develop Evennia itself, although game developers can use testing to strengthen their project.*
 
 *Unit testing* means testing components of a program in isolation from each other to make sure every part works on its own before using it with others. Extensive testing helps avoid new updates causing unexpected side effects as well as alleviates general code rot (a more comprehensive wikipedia article on unit testing can be found [here](http://en.wikipedia.org/wiki/Unit_test)).
+
+For game developers wishing to test their custom commands and game, see the section dedicated to game development.
 
 A typical unit test calls some component of Evennia with a given input, looks at the result and makes sure that this result looks as expected. Rather than having lots of stand-alone test programs, Evennia makes use of a central *test runner*. This is a program that gathers all available tests all over the Evennia source code (called *test suites*) and runs them all in one go. Errors and tracebacks are reported. 
 
@@ -72,3 +74,105 @@ Each command tested should have its own `TestCase` class. Inherit this class fro
 ## A note on adding new tests
 
 Having an extensive tests suite is very important for avoiding code degradation as Evennia is developed. Only a small fraction of the Evennia codebase is covered by test suites at this point. Writing new tests is not hard, it's more a matter of finding the time to do so. So adding new tests is really an area where everyone can contribute, also with only limited Python skills. 
+
+## Game development
+
+Unit testing can be of paramount importance to game developers, those using the library to create their own game.  It is most advised to create unit testing as soon as possible, since an already huge game can be hard to test.  The benefits of testing a game aren't different from the ones regarding library testing.  It can become, after some time of development, somewhat hard to know whether all commands work perfectly well despite a modification in code which is supposed, for instance, to fix a bug.  Testing is there to ensure your project behaves the way it should and continue to do so.
+
+If you have never used unit testing (with Python or another language), you might want to check the [official Python documentation about unit testing](https://docs.python.org/2/library/unittest.html), particularly the first section dedicated to a basic example.
+
+### Basic testing using Evennia
+
+Evennia uses a test runner to discover and launch tests in the project.  This runner can also be used to launch tests in your game directory (like 'mygame').  You will not call the unittest module directly, for Evennia's test runner does a few useful things:
+
+* It creates and sets up an empty database, with some useful objects (players, characters and rooms, among others).
+* It provides simple ways to test commands, which can be somewhat tricky at times, if not tested properly.
+
+Therefore, you should use the evennia command-line to execute the test runner, while specifying your own game directories (not the one containing evennia).  Go to your game directory (referred as 'mygame' in this section) and execute the test runner:
+
+    > evennia test commands
+
+This command will execute Evennia's test runner (setting up a database for testing), but will look into the 'commands' package defined in your game directory (in mygame/commands, in this example) to find tests.  A test is a module that can be imported from the root of your project (all python names, contained in sub-directories with the '__init__.py' file).  The module's name should begin by 'test_' and contain one or more TestCase.  A full example can be found below.
+
+### A simple example
+
+For this short introduction, we will place our unittests in the same folder created in the 'mygame' directory.  We will call it 'unit'.  It's not an obligation and might actually not be a great idea, depending on your way to organize things around.  You can place your unittest right with your other files (the 'test_' prefix is enough to differentiate them).  Keeping them separated can be a good practice, however.
+
+So to follow this simple example, you should:
+
+* Create the 'unit' folder in 'mygame'.
+* Create the empty '__init__.py' file in your 'unit' folder.  You can leave it empty, it's just so Python can use 'unit' as a package.
+* Create a 'test_str.py' file which will contain our first test.
+
+In this file, you can use this very simplistic code:
+
+```python
+    import unittest
+    
+    class TestString(unittest.TestCase):
+    
+        """Unittest for strings (just a basic example)."""
+    
+        def test_upper(self):
+            """Test the upper() str method."""
+            self.assertEqual('foo'.upper(), 'FOO')
+```
+
+This example, inspired from the Python documentation, is used to test the 'upper()' method of the 'str' class.  Not very useful, but it should give you a basic idea of how tests are used.
+
+Let's execute that test to see if it works.  You should use the 'evennia test' command, while specifying the package we'd like to test ('unit' here).
+
+    > evennia test unit
+    Creating test database for alias 'default'...
+    .
+    ----------------------------------------------------------------------
+    Ran 1 test in 0.001s
+    
+    OK
+    Destroying test database for alias 'default'...
+
+Our test works, which is a good thing, seeing its purpose.  You can try to have it fail and see what happens.
+
+### Testing commands
+
+This section will test the proper execution of the 'abilities' command, as described in the [First Steps Coding](https://github.com/evennia/evennia/wiki/First-Steps-Coding) page.  Follow this tutorial to create the 'abilities' command, we will need it to test it.
+
+Testing commands in Evennia is a bit more complex than the simple testing example we have seen.  Hopefully, Evennia has created a class to do just that... we just need to inherit from it and use it properly.
+
+This class is called 'CommandTest' and is defined in the 'evennia.commands.default.tests' package.  To create a test for our 'abilities' command, we just need to create a class that inherits from 'CommandTest' and add methods.
+
+1. In 'mygame/unit', create a 'test_abilities.py' file.  Remember, we could put this file everywhere else in our directory structure, but we will keep on separating tests and functions in that example.
+2. In the 'mygame/unit/test_abilities.py' file, enter:
+
+```python
+    from evennia.commands.default.tests import CommandTest
+    
+    from commands.command import CmdAbilities
+    from typeclasses.characters import Character
+    
+    class TestAbilities(CommandTest):
+    
+        character_typeclass = Character
+    
+        def test_simple(self):
+            self.call(CmdAbilities(), "", "STR: 5, AGI: 4, MAG: 2")
+```
+
+* Line 1-4:  we do some importing.  'CommandTest' is going to be our base class for our test, so we need it.  We also import our command ('CmdAbilities' in this case).  Finally we import the 'Character' typeclass.  We need it, since 'CommandTest' doesn't use 'Character', but 'DefaultCharacter', which means the character calling the command won't have the abilities we have written in the 'Character' typeclass.
+* Line 6-8:  that's the body of our test.  Here, a single command is tested in an entire class.  Default commands are usually grouped by category in a single class.  There is no rule, as long as you know where you put your tests.  Note that we set the 'character_typeclass' class attribute to Character.  As explained above, if you didn't do that, the system would create a 'DefaultCharacter' object, not a 'Character'.  You can try to remove line 4 and 8 to see what happens when running the test.
+* Line 10-11:  our unique testing method.  Note its name:  it should begin by 'test_'.  Apart from that, the method is quite simple:  it's an instance method (so it takes the 'self' argument) but no other arguments is needed.  The line 11 uses the 'call' method, which is defined in 'CommandTest'.  It's a useful method that compares a command against an expected result.  It would be like comparing two strings with 'assertEqual', but the 'call' method does more things, including testing the command in a realistic way (calling its hooks in the right order, so you don't have to worry about that).
+
+Our line 11 could be understood as:  test the 'abilities' command (first parameter), with no argument (second parameter), and check that the character using it receives his/her abilities (third parameter).
+
+Let's run our new test:
+
+    > evennia test unit
+    Creating test database for alias 'default'...
+    ..
+    ----------------------------------------------------------------------
+    Ran 2 tests in 0.156s
+    
+    OK
+    Destroying test database for alias 'default'...
+
+Two tests were executed, since we have kept 'test_str' from last time.  In case of failure, you will get much more information to help you fix the bug.
