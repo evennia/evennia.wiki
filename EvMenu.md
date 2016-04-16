@@ -60,7 +60,7 @@ def node_1(caller):
                 "goto": "node_2"},
                {"desc": "Go to node 3",
                 "exec": lambda caller: myfunction(caller),
-                "goto": "node_3"
+                "goto": "node_3"})
     return text, options
 ```
 
