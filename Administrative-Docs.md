@@ -9,7 +9,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Keeping your game up to date](Updating Your Game)
  - [Resetting your database](https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database)
 - [Making your game available online](Online Setup)
-- [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/gamedir_client/README.md) at the online [Evennia game index](http://games.evennia.com)
+- [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md) at the online [Evennia game index](http://games.evennia.com)
 
 ### Customizing the server
 
