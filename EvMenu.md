@@ -19,7 +19,7 @@ A menu is created from two components:
  1. A series of normal Python functions. Each such function represents a single *node* in the menu - With a node we mean one  "screen" (like the one above) where the menu shows text and lets the user choose between various options.
  2. An instance of `evennia.utils.evmenu.EvMenu`. This is initiated either with a module containing the node-functions needed (each function name is the same as the function name in the module), *or* a dictionary `{"nodename": function, ...}`
 
-### Launching the menu
+## Launching the menu
 
 Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` class. It has the following callsign: 
 
@@ -235,7 +235,7 @@ And so on.
 
 Here the nodes are calling themselves if there is an error. Note how we store the number of failed login attempts on the caller. Once we fail 3 attempts we will be disconnected. We send the error message directly with `caller.msg()` to make sure it happens *before* the disconnect. If we did not, the message we put into `text` would be displayed by `EvMenu` by handling the return value from this function - at which point the user will already have disconnected and wouldn't be able to see it. Finally, returning an empty `options` dict will tell `EvMenu` to exit the menu.
 
-### Full Menu Example:
+### Example: Full Menu:
 
 Below is a complete example of a menu, with a command to trigger it. It's all stored in the same module and you can find this example at the end of `evennia/utils/evmenu.py`. 
 
@@ -268,7 +268,6 @@ def test_start_node(caller):
                 "goto": "test_displayinput_node"})
     return text, options
 
-
 def test_set_node(caller):
     text = ("""
     The attribute 'menuattrtest' was set to
@@ -293,7 +292,6 @@ def test_set_node(caller):
                "desc": "back to main",
                "goto": "test_start_node"}
     return text, options
-
 
 def test_view_node(caller):
     text = """
@@ -325,7 +323,6 @@ def  test_displayinput_node(caller, raw_string):
     options = {"key": "_default",
               "goto": "test_start_node"}
     return text, options
-
 
 def test_end_node(caller):
     text = """
@@ -360,7 +357,11 @@ class CmdTestMenu(Command):
 
 ```
 
-To test the example menu, add CmdTestMenu from the module to the default cmdset and run it with itself as `testmenu evennia.utils.evmenu`.
+To test this example menu, add `evennia.utils.evmenu.CmdTestMenu` to the default cmdset and run it with itself as `testmenu evennia.utils.evmenu`. Alternatively you can try 
+
+```
+@py from evennia.utils.evmenu import EvMenu; EvMenu(self, 'evennia.utils.evmenu', startnode="test_start_node")
+```
 
 ## Ask for simple input 
 
@@ -399,11 +400,19 @@ def callback(caller, prompt, user_input):
 get_input(caller, "Write something! ", callback)
 ```
 
+This will show as
+
+```
+Write something! 
+> Hello
+Asked 'Write something!', you answerered 'Hello'.
+```
+
 Normally, the `get_input` function quits after any input, but as seen in the example docs, you could return True from the callback to repeat the prompt until you pass whatever check you want. 
 
-> Note: You cannot link consecutive questions by putting a new `get_input` call inside the callback. If you want that you should probably use an EvMenu instead. Otherwise you can either peek at the implementation of `get_input` and implement your own mechanism (it's just using cmdset nesting) or you can look at [this extension suggested on the mailing list](https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U).
+> Note: You *cannot* link consecutive questions by putting a new `get_input` call inside the callback If you want that you should use an EvMenu instead (see the [Repeating the same node](EvMenu#example-repeating-the-same-node) example above). Otherwise you can either peek at the implementation of `get_input` and implement your own mechanism (it's just using cmdset nesting) or you can look at [this extension suggested on the mailing list](https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U).
 
-### Yes/No prompt
+### Example: Yes/No prompt
 
 Below is an example of a Yes/No prompt using the `get_input` function:
 
