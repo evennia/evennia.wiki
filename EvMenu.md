@@ -16,7 +16,7 @@ _______________________________________________
 
 A menu is created from two components:
 
- 1. A series of normal Python functions. Each such function represents a single *node* in the menu - With a node we mean one  "screen" where the menu shows text and lets the user choose between various options.
+ 1. A series of normal Python functions. Each such function represents a single *node* in the menu - With a node we mean one  "screen" (like the one above) where the menu shows text and lets the user choose between various options.
  2. An instance of `evennia.utils.evmenu.EvMenu`. This is initiated either with a module containing the node-functions needed (each function name is the same as the function name in the module), *or* a dictionary `{"nodename": function, ...}`
 
 ### Launching the menu
