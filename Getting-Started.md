@@ -148,7 +148,7 @@ A new folder `pyenv` will be created in your current directory. This is where we
 pyenv\Scripts\activate
 ```
 
-If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this every time we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. In this example we'll install everything in the same place though, right next to the `pyenv` folder. 
+If the prompt changes to show `(pyenv)` then the virtual environment is active (you can turn it off with the single command `deactivate` later if you want). We must activate `pyenv` like this *every time* we start a new Console in order to have access to the Python environment. Once active we don't have to care about the `pyenv` folder itself though - we can put our other files wherever we want. In this example we'll install everything in the same place though, right next to the `pyenv` folder. 
 
 ```
 git clone https://github.com/evennia/evennia.git     
@@ -168,7 +168,10 @@ pip install -e evennia
 
 > The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. In the future, just `cd` to the `evennia` folder and do `git pull` to get the latest updates.
 
+> Note: Some Windows users get an error installing the Twisted 'wheel' at this point. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. If that doesn't work either, you could also try to get a 64-bit version of Python. If so, you should `deactivate` the virtualenv, delete the `pyenv` folder and recreate it anew as above. 
+
 Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
+
 
 
 ### Step 2: Setting up your game
