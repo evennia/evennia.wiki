@@ -91,6 +91,21 @@ WEBSERVER_ENABLED = False
 
 Remember that you need to hard-stop the server and portal to make these changes active. After starting again the server (including its website) is now closed from outside traffic and you can only access it via local telnet. 
 
+## Example
+
+Below are the settings for a normal Evennia server. It has both telnet and webclient/websockets and webserver. The server's out-facing IP address is `198.51.100.0`. The ports we chose to use is arbitrary but they should be unused by other programs. In this example the firewall is open on ports `4500` (telnet), `8500` (webserver proxy) and `8501` (websockets for the web client). The internal ports `4001` (AMP) and `5001` (webserver) should *not* be open to the world but they must still be un-used by other programs. 
+
+```python
+TELNET_PORTS = [4500]  # external
+TELNET_INTERFACES = ['198.51.100.0']
+WEBSERVER_PORTS = [(8500, 5001)] # (external, internal)
+WEBSOCKET_CLIENT_PORT = 8501 # external
+WEBSOCKET_CLIENT_INTERFACE = '198.51.100.0'
+AMP_PORT = 4001 # internal
+```
+
+When running, the external user should be able to connect with a telnet client to host `198.51.100.0` and port `4500` and use a web browser to connect to `http://198.51.100.0:8500`.
+
 ## Using your own computer as a server
 
 By far the simplest and probably cheapest option. Evennia will run on your own home computer. Moreover, since Evennia is its own web server, you don't need to install anything extra to also run its website.
