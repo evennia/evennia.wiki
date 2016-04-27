@@ -93,7 +93,9 @@ Remember that you need to hard-stop the server and portal to make these changes 
 
 ## Example
 
-Below are the settings for a normal Evennia server. It has both telnet and webclient/websockets and webserver. The server's out-facing IP address is `198.51.100.0`. The ports we chose to use is arbitrary but they should be unused by other programs. In this example the firewall is open on ports `4500` (telnet), `8500` (webserver proxy) and `8501` (websockets for the web client). The internal ports `4001` (AMP) and `5001` (webserver) should *not* be open to the world but they must still be un-used by other programs. 
+Below are the settings for a normal Evennia server. It has both telnet and webclient/websockets and webserver. The server's out-facing IP address is `198.51.100.0`. The ports we chose to use is somewhat arbitrary but must not be reserved or used by other programs (so numbers in the thousands is the most common). 
+
+In this example the firewall is open on ports `4500` (telnet), `8500` (webserver proxy) and `8501` (websockets for the web client). The internal ports `4001` (AMP) and `5001` (webserver) should *not* be open in the firewall.
 
 ```python
 TELNET_PORTS = [4500]  # external
