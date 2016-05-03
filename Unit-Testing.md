@@ -64,6 +64,7 @@ In-game Commands are a special case. Tests for the default commands are put in `
 Each command tested should have its own `TestCase` class. Inherit this class from the `CommandTest` class in the same module to get access to the command-specific utilities mentioned.
 
 ```python
+    from evennia.commands.default.tests import CommandTest
     from evennia.commands.default import general
     class TestSet(CommandTest):
         "tests the look command by simple call"
