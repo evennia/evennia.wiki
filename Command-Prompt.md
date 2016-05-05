@@ -68,7 +68,7 @@ from evennia import default_cmds
 
 class MuxCommand(default_cmds.MuxCommand):
     # ...
-    def at_post_command(self):
+    def at_post_cmd(self):
         "called after self.func()."
         caller = self.caller        
         prompt = "%i HP, %i MP, %i SP" % (caller.db.hp, 
