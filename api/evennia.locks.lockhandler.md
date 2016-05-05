@@ -237,7 +237,7 @@ check(self, accessing_obj, access_type, default=False, \
   to the lock check.
 
 #### Notes:
-A lock is executed in the follwoing way:
+A lock is executed in the following way:
 
 Parsing the lockstring, we (during cache) extract the valid
 lock functions and store their function objects in the right
