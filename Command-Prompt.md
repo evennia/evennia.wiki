@@ -61,7 +61,7 @@ Here is a simple example of the prompt sent/updated from a command class:
 
 The prompt sent as described above uses a standard telnet instruction (the Evennia web client gets a special flag). Most MUD telnet clients will understand and allow users to catch this and keep the prompt in place until it updates. So *in principle* you'd not need to update the prompt every command. 
 
-However, with a varying user base it can be unclear which clients are used and which skill level the users have. So sending a prompt with every command is a safe catch-all. You don't need to manually go in and edit every command you have though. Instead you edit the base command class for your custom commands (like `MuxCommand` in your `mygame/commands/command.py` folder) and overload the `at_post_command()` hook. This hook is always called *after* the main `func()` method of the Command.
+However, with a varying user base it can be unclear which clients are used and which skill level the users have. So sending a prompt with every command is a safe catch-all. You don't need to manually go in and edit every command you have though. Instead you edit the base command class for your custom commands (like `MuxCommand` in your `mygame/commands/command.py` folder) and overload the `at_post_cmd()` hook. This hook is always called *after* the main `func()` method of the Command.
 
 ```python
 from evennia import default_cmds
@@ -86,7 +86,7 @@ If you want to add something small like this to Evennia's default commands witho
 # in (for example) mygame/commands/mycommands.py
 
 from evennia import default_cmds
-# our custom MuxCommand with at_post_command hook
+# our custom MuxCommand with at_post_cmd hook
 from commands.command import MuxCommand
 
 # overloading the look command
