@@ -93,7 +93,7 @@ Therefore, you should use the evennia command-line to execute the test runner, w
 
     > evennia test commands
 
-This command will execute Evennia's test runner (setting up a database for testing), but will look into the 'commands' package defined in your game directory (in mygame/commands, in this example) to find tests.  A test is a module that can be imported from the root of your project (all python names, contained in sub-directories with the '__init__.py' file).  The module's name should begin by 'test_' and contain one or more TestCase.  A full example can be found below.
+This command will execute Evennia's test runner (setting up a database for testing), but will look into the 'commands' package defined in your game directory (in mygame/commands, in this example) to find tests.  A test is a module that can be imported from the root of your project (all python names, contained in sub-directories with the ````'__init__.py'```` file).  The module's name should begin by 'test_' and contain one or more TestCase.  A full example can be found below.
 
 ### A simple example
 
@@ -102,7 +102,7 @@ For this short introduction, we will place our unittests in the same folder crea
 So to follow this simple example, you should:
 
 * Create the 'unit' folder in 'mygame'.
-* Create the empty '__init__.py' file in your 'unit' folder.  You can leave it empty, it's just so Python can use 'unit' as a package.
+* Create the empty `'__init__.py'` file in your 'unit' folder.  You can leave it empty, it's just so Python can use 'unit' as a package.
 * Create a 'test_str.py' file which will contain our first test.
 
 In this file, you can use this very simplistic code:
