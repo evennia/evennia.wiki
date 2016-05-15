@@ -1,6 +1,6 @@
 [](Main technical description of commands and how they work.)
 
-Commands are intimately linked to [Command Sets](Command Sets) and you need to read that page too to be familiar with how the command system works. The two pages where split in two for easy reading. 
+Commands are intimately linked to [Command Sets](Command Sets) and you need to read that page too to be familiar with how the command system works. The two pages were split for easy reading. 
 
 The basic way for users to communicate with the game is through *Commands*. These can be commands directly related to the game world such as *look*, *get*, *drop* and so on, or administrative commands such as *examine* or *@dig*. 
 
