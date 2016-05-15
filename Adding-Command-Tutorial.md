@@ -78,8 +78,9 @@ You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example
     # file mygame/commands/mycmdsets.py
     #[...]
     from commands.command import CmdEcho
+    from evennia import CmdSet
     #[...]
-    class MyCmdSet(default_cmds.CmdSet):
+    class MyCmdSet(CmdSet):
         
         key = MyCmdSet
     
@@ -88,7 +89,7 @@ You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example
 ```
 Now you just need to add this to an object. To test things (as superuser) you can do
 
-     @py self.cmdset.add("mycmdset.MyCmdSet")
+     @py self.cmdset.add("mycmdsets.MyCmdSet")
 
 This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
 
