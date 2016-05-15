@@ -42,6 +42,9 @@ To play the tutorial "correctly", you should *not* do so as superuser.  The reas
 
 ## Gameplay
 
+![the castle off the moor](http://img05.deviantart.net/6490/i/2016/136/e/8/the_castle_off_the_moor_by_griatch_art-da2pmzu.jpg?1)
+
+
 *To get into the mood of this miniature quest, imagine you are an adventurer out to find fame and fortune. You have heard rumours of an old castle ruin by the coast. In its depth a warrior  princess was buried together with her powerful magical weapon - a valuable prize, if it's true. Of course this is a chance to adventure that you cannot turn down!*
 
 *You reach the ocean in the midst of a raging thunderstorm. With wind and rain screaming in your face you stand where the moor meets the sea along a high, rocky coast ...*
