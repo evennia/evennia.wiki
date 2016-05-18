@@ -22,12 +22,12 @@ To solve this you need to be aware of how to [write and add new commands](Adding
     from evennia import default_cmds
     
     class CmdExitError(default_cmds.MuxCommand):
-        "Parent class for all exit-errors."
+        "Parent class for all exit-errors."        
         locks = "cmd:all()"
         auto_help = False
         def func(self):
             "returns the error"
-            self.caller.msg("You cannot move in that direction.")   
+            self.caller.msg("You cannot move %s." % self.key")   
     
     class CmdExitErrorNorth(CmdExitError):
         key = "north"
