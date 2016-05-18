@@ -27,7 +27,7 @@ To solve this you need to be aware of how to [write and add new commands](Adding
         auto_help = False
         def func(self):
             "returns the error"
-            self.caller.msg("You cannot move %s." % self.key")   
+            self.caller.msg("You cannot move %s." % self.key)   
     
     class CmdExitErrorNorth(CmdExitError):
         key = "north"
