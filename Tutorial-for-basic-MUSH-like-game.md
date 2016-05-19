@@ -165,6 +165,8 @@ Note how new rooms created with this typeclass will always start with `ChargenCm
 
 ### Testing chargen
 
+First, make sure you have `@reload`ed the server (or use `evennia reload` from the terminal) to have your new python code added to the game. Check your terminal and fix any errors you see - the error traceback lists exactly where the error is found - look line numbers in files you have changed.
+
 We can't test things unless we have some chargen areas to test. Log into the game (you should at this point be using the new, custom Character class). Let's dig a chargen area to test. 
 
      @dig chargen:rooms.ChargenRoom = chargen,finish
