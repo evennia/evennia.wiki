@@ -42,7 +42,9 @@ class Character(DefaultCharacter):
         self.db.combat_score = 1
 ```
 
-We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it).  To update yourself, run 
+We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Make sure to `@reload` the server if you had it already running (you need to reload every time you update your python code, don't worry, no players will be disconnected by the reload). 
+
+Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it).  To update yourself, run 
 
      @typeclass/force self
 
@@ -50,7 +52,7 @@ This resets your own typeclass (the `/force` switch is a safety measure to not d
 
      examine self
 
-Under the "Persistent attributes" heading you should now find the new Attributes set on yourself by `at_object_creation`. 
+Under the "Persistent attributes" heading you should now find the new Attributes `power` and `score` set on yourself by `at_object_creation`. If you don't, first make sure you `@reload`ed into the new code, next look at your server log (in the terminal/console) to see if there were any syntax errors in your code that may have stopped your new code from loading correctly. 
 
 ## Character Generation
 
