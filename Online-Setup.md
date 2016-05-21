@@ -29,7 +29,7 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 # (outgoing_port, server_to_portal_internal_port).
 # set outgoing port to 80 if you want to run Evennia
 # as the only web server on your machine (if available).
-WEBSERVER_PORTS = [(8888, 5001)]
+WEBSERVER_PORTS = [(8000, 5001)]
 # Required for security. Change this to the IP your 
 # server can be reached at (normally the same 
 # as TELNET_INTERFACES)
@@ -40,8 +40,8 @@ WEBSERVER_INTERFACES = ['0.0.0.0']
 ALLOWED_HOSTS = ['*']
 ```
 
-The web server is always configured with two ports at a time. The outgoing port (`8888` by default) is the port external connections can use. If you don't want users to have to specify the port when they connect, you should set this to `80` - this however only works if you are not running any other web server on the machine. 
-The internal port (`5001` by default) is used internally by Evennia to communicate between the Server and the Portal. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
+The web server is always configured with two ports at a time. The *outgoing* port (`8000` by default) is the port external connections can use. If you don't want users to have to specify the port when they connect, you should set this to `80` - this however only works if you are not running any other web server on the machine. 
+The *internal* port (`5001` by default) is used internally by Evennia to communicate between the Server and the Portal. It should not be available to the outside world. You usually only need to change the outgoing port unless the default internal port is clashing with some other program. 
 
 ### Web client
 
