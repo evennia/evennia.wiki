@@ -42,7 +42,8 @@ Note that you have to also supply `interval` to identify which subscription to r
 The full definition of the `tickerhandler.add` method is
 
 ```python
-    tickerhandler.add(interval, callback, idstring="", persistent=True, *args, **kwargs)
+    tickerhandler.add(interval, callback, 
+                      idstring="", persistent=True, *args, **kwargs)
 ```
 
 Here `*args` and `**kwargs` will be passed to `callback` every `interval` seconds. If `persistent` is `False`, this subscription will not survive a server reload. 
