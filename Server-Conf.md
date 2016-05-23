@@ -28,7 +28,7 @@ In code, the settings is accessed through
 
 Each setting appears as a property on the imported `settings` object.  You can also explore all possible options with `evennia.settings_full` (this also includes advanced Django defaults that are not touched in default Evennia). 
 
-It should be pointed out that when importing `settings` into your code like this, it will be *read only*. You cannot edit your settings in code. The only way to change an Evennia setting is to edit `mygame/server/conf/settings.py` directly. You most often need to restart the server (possibly also the Portal) before a changed setting becomes available. 
+> It should be pointed out that when importing `settings` into your code like this, it will be *read only*. You *cannot* edit your settings from your code! The only way to change an Evennia setting is to edit `mygame/server/conf/settings.py` directly. You also generally need to restart the server (possibly also the Portal) before a changed setting becomes available. 
 
 ## Other files in the `server/conf` directory
 
@@ -38,6 +38,7 @@ Apart from the main `settings.py` file,
 - `at_server_startstop.py` - this module contains two functions that Evennia will call every time the Server starts and stops respectively - this includes stopping due to reloading and resetting as well as shutting down completely. It's a useful place to put custom startup code for handlers and other things that must run in your game but which has no database persistence.
 - `connection_screens.py` - all global string variables in this module are interpreted by Evennia as a greeting screen to show when a Player first connects. If more than one string variable is present in the module a random one will be picked.
 - `inlinefuncs.py` - this is where you can define custom [Inline functions](TextTags#inlinefuncs).
+- `inputfuncs.py` - this is where you define custom [Input functions](InputFuncs) to handle data from the client.
 - `lockfuncs.py` - this is one of many possible modules to hold your own "safe" *lock functions* to make available to Evennia's [Locks](lock system).
 - `mssp.py` - this holds meta information about your game. It is used by MUD search engines (which you often have to register with) in order to display what kind of game you are running along with
     statistics such as number of online players and online status.
@@ -47,9 +48,8 @@ Apart from the main `settings.py` file,
 
 Some other Evennia systems can be customized by plugin modules but has no explicit template in `conf/`:
 
-- *command parser* - a custom module can be used to totally replace Evennia's default command parser. All this does is to split the incoming string into "command name" and "the rest". It also handles things like error messages for no-matches and multiple-matches among other things that makes this more complex than it sounds. The default parser is *very* generic, so you are most often best served by modifying things further down the line (on the command parse level) than here.
-- *search-return handler* - this can be used to replace how Evennia handles search results from most of Evennia's in-game searches (most importantly `self.caller.search` in commands). It handles the echoing of errors.
-- *multimatch handler* - this plugin replaces the handling of multiple match errors in searching. By default it allows for separating between same-named matches by use of numbers. Like understanding that "2-ball" should match the second "ball" object if there are two of them.
+- *commandparser.py* - a custom module can be used to totally replace Evennia's default command parser. All this does is to split the incoming string into "command name" and "the rest". It also handles things like error messages for no-matches and multiple-matches among other things that makes this more complex than it sounds. The default parser is *very* generic, so you are most often best served by modifying things further down the line (on the command parse level) than here.
+- *at_search.py* - this allows for replacing the way Evennia handles search results. It allows to change how errors are echoed and how multi-matches are resolved and reported (like how the default understands that "2-ball" should match the second "ball" object if there are two of them in the room).
 
 ## ServerConf
 
