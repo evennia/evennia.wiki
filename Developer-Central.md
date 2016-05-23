@@ -52,6 +52,7 @@ This page serves as a central nexus for information on using Evennia as well as 
   - [[Channels|Communications#channels]]
 - [[Scripts]]
   - [[TickerHandler]]
+  - [[MonitorHandler]]
 - [[Attributes]]
 - [[Nicks]]
 - [[Tags]]
