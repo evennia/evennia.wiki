@@ -29,7 +29,6 @@ This page serves as a central nexus for information on using Evennia as well as 
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server Conf)
   - [Inputfuncs](Inputfuncs)
-- [Out-of-band communication](OOB)
 - [Adding new database models](New Models)
 - [Running and writing unit tests](Unit Testing)
 - [Running profiling](Profiling) 
