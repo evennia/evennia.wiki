@@ -206,6 +206,7 @@ def crop(*args, **kwargs):
 ```
 Another example, making use of the Session:
 
+```python
 def charactername(*args, **kwargs):
     """
     Inserts the character name of whomever sees the string
@@ -221,3 +222,4 @@ def charactername(*args, **kwargs):
         return kwargs["session"].puppet.key
     else:
         return session.player.key
+```
