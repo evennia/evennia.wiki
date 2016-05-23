@@ -24,7 +24,7 @@ You create new messages in code using `evennia.create_message` (or `evennia.util
 
 ## TempMsg
 
-`evennia.comms.models` contains a class called `TempMsg` which mimics the API of `Msg` but is not connected to the database. TempMsgs are used by Evennia for channel messages by default. They can be used for any system expecting a `Msg`. 
+`evennia.comms.models` also has `TempMsg` which mimics the API of `Msg` but is not connected to the database. TempMsgs are used by Evennia for channel messages by default. They can be used for any system expecting a `Msg` but when you don't actually want to save anything. 
 
 ## Channels
 
