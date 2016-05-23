@@ -27,7 +27,15 @@ Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` 
 EvMenu(caller, menu_data,
        startnode="start",
        cmdset_mergetype="Replace", cmdset_priority=1,
-       allow_quit=True, cmd_on_quit="look")
+       cmdset_mergetype="Replace", cmdset_priority=1,
+       auto_quit=True, auto_look=True, auto_help=True,
+       cmd_on_exit="look",
+       nodetext_formatter=dedent_strip_nodetext_formatter,
+       options_formatter=evtable_options_formatter,
+       node_formatter=underline_node_formatter,
+       input_parser=evtable_parse_input,
+       persistent=False): 
+
 ```
 
  - `caller` (Object or Player): is a reference to the object using the menu. This object will get a new [CmdSet](CmdSet) assigned to it, for handling the menu. 
@@ -35,8 +43,13 @@ EvMenu(caller, menu_data,
  - `startnode` (str): is the name of the menu-node to start the menu at. Changing this means that you can jump into a menu tree at different positions depending on circumstance and thus possibly re-use menu entries.
  - `cmdset_mergetype` (str): This is usually one of "Replace" or "Union" (see [CmdSets](CmdSets). The first means that the menu us exclusive - the user has no access to any other commands while in the menu. The Union mergetype means the menu co-exists with previous commands (and may overload them, so be careful as to what to name your menu entries in this case). 
  - `cmdset_priority` (int): The priority with which to merge in the menu cmdset. This allows for advanced usage. 
- - `allow_quit` (bool): If `True`, the menu automatically make a `quit` command available to the user, so they can exit the menu at any time. If `False`, the menu *must* itself supply an "exit node" (a node without any options), or the user will be stuck in the menu until the server reloads!
- - `cmd_on_quit` (str): This command will be executed right *after* the menu has closed down. From experience, it's useful to trigger a "look" command to make sure the user is aware of the change of state; but any command can be used. If set to `None`, no command will be triggered after exiting the menu. 
+ - `auto_quit`, `auto_look`, `auto_help` (bool): If either of these are `True`, the menu automatically makes a `quit`, `look` or `help` command available to the user. The main reason why you'd want to turn this off is if  you want to use the aliases "q", "l" or "h" for something in your menu. Nevertheless, at least `quit` is highly recommend - if `False`, the menu *must* itself supply an "exit node" (a node without any options), or the user will be stuck in the menu until the server reloads (or eternally if the menu is `persistent`)!
+ - `cmd_on_exit` (str): This command string will be executed right *after* the menu has closed down. From experience, it's useful to trigger a "look" command to make sure the user is aware of the change of state; but any command can be used. If set to `None`, no command will be triggered after exiting the menu. 
+ - `nodetext_formatter` (callable) - this is used to format the main text (only) of each node. 
+ - `options_formatter` (callable) - this is used to format how node options are displayed
+ - `node_formatter` (callable) - this formats the entire node, possibly after first being processed by the other formatters. Commonly used to put a frame around the node and similar. 
+ - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. It's not usually needed to modify. 
+ - `persistent` (bool) - if `True`, the menu will survive a reload (so the user will not be kicked out by the reload - make sure they can exit on their own!) 
 
 You don't need to store the EvMenu instance anywhere - the very act of initializing it will store it as `caller.ndb._menutree` on the `caller`. This object will be deleted automatically when the menu is exited and you can also use it to store your own temporary variables for access throughout the menu. 
 
