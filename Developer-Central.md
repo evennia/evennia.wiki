@@ -42,21 +42,21 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 #### Typeclasses and related concepts
 
-- [[General about Typeclasses|Typeclasses]]
-- [[Objects]]
-  - [[Characters|Objects#characters]]
-  - [[Rooms|Objects#rooms]]
-  - [[Exits|Objects#exits]]
-- [[Players]]
-- [[Communications]]
-  - [[Channels|Communications#channels]]
-- [[Scripts]]
-  - [[TickerHandler]]
-  - [[MonitorHandler]]
-- [[Attributes]]
-- [[Nicks]]
-- [[Tags]]
-  - [[Tags for Aliases and Permissions|Tags#using-aliases-and-permissions]]
+- [General about Typeclasses](Typeclasses)
+- [Objects](Objects)
+  - [Characters](Objects#characters)
+  - [Rooms](Objects#rooms)
+  - [Exits](Objects#exits)
+- [Players](Players)
+- [Communications](Communications)
+  - [Channels](Communications#channels)
+- [Scripts](Scripts)
+  - [TickerHandler](TickerHandler)
+  - [MonitorHandler](MonitorHandler)
+- [Attributes](Attributes)
+- [Nicks](Nicks)
+- [Tags](Tags)
+  - [Tags for Aliases and Permissions](Tags#using-aliases-and-permissions)
 
 #### Other systems
 
