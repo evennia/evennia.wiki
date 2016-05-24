@@ -35,7 +35,7 @@ This is the most common of inputcommands, and the only one supported by every tr
 ### echo
 
  - Input: `("echo", (args), {})`
- ` Output: `("text", ("Echo returns: %s" % args), {})`
+ - Output: `("text", ("Echo returns: %s" % args), {})`
 
 This is a test input, which just echoes the argument back to the session as text. Can be used for testing custom client input. 
 
