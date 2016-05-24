@@ -602,23 +602,7 @@ Evennia comes with [Channels](Channels) in-built and they are described fully in
 * `delcom alias or channel` - remove an alias from a channel or, if the real channel name is given, unsubscribe completely. 
 * `@channels` lists all available channels, including your subscriptions and any aliases you have set up for them.
 
-### Making Channels log everything
-
-By default Channels don't log messages sent to them to the database. They can be switched to do that though. To turn this on by default, modify `mygame/typeclasses/channels.py`:
-
-```python
-# in mygame/typeclasses/channels.py
-
-# [...]
-class Channel(DefaultChannel):
-    # [...]
-    def msg(msgobj, **kwargs):
-        super(Channel, self).msg(msgobj, persistent=True, **kwargs)
-```
-
-This simply overloads the `msg` method (which the engine calls to send text to a channel) to always send with the `persistent` flag set, meaning database entries will be created. 
-
-> TODO: Add a history command to view past channel entries. 
+You can read channel history: if you for example are chatting on the `public` channel you can do `public/history` to see the 20 last posts to that channel or `public/history 32` to view twenty posts backwards, starting with the 32nd from the end. 
 
 ## PMs 
 
