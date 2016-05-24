@@ -36,7 +36,7 @@ Evennia has the following [permission hierarchy](https://github.com/evennia/even
 4. `Wizards` is the permission level the GM should have. Wizards can do everything builders can (create/describe rooms etc) but also kick players, rename them and things like that. 
 5. `Immortals`-level permission are the server administrators, the ones with the ability to restart/shutdown the server as well as changing the permission levels. 
 
-> The [superuser](https://github.com/evennia/evennia/wiki/Building%20Permissions#the-super-user) is not part of the hierarchy and completely bypass it. We won't go into the superuser further here, assuming server admin(s) will "just" be Immortals. 
+> The [superuser](https://github.com/evennia/evennia/wiki/Building%20Permissions#the-super-user) is not part of the hierarchy and actually completely bypasses it. We'll assume server admin(s) will "just" be Immortals. 
 
 ### How to grant permissions
 
