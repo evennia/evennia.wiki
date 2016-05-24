@@ -35,7 +35,9 @@ Now, when running this you will find that the program will not wait around for `
 
 A complication with using asynchronous calls is what to do with the result from that call. What if `long_running_function` returns a value that you need? It makes no real sense to put any lines of code after the call to try to deal with the result from `long_running_function` above - as we saw the `"after call ..."` got printed long before `long_running_function` was finished, making that line quite pointless for processing any data from the function. Instead one has to use *callbacks*. 
 
-`utils.run_async` takes reserved arguments.  - `at_return(r)` (the *callback*) is called when the asynchronous function (`long_running_function` above) finishes successfully. The argument `r` will then be the return value of that function (or `None`).  
+`utils.run_async` takes reserved arguments.  
+
+- `at_return(r)` (the *callback*) is called when the asynchronous function (`long_running_function` above) finishes successfully. The argument `r` will then be the return value of that function (or `None`).  
 
 Example:
 
