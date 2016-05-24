@@ -20,10 +20,16 @@ Evennia, via Twisted, is a single-process multi-user server. In simple terms thi
 
 Now, it should be said that on a modern computer system this is rarely an issue. Very few commands run so long that other users notice it.  And as mentioned, most of the time you *want* to enforce all commands to occur in strict sequence. 
 
-When delays do become noticeable and you don't care in which order the command actually completes, you can run it *asynchronously*. This makes use of the `run_async()` function in `src/utils/utils.py`.
+When delays do become noticeable and you don't care in which order the command actually completes, you can run it *asynchronously*. This makes use of the `run_async()` function in `src/utils/utils.py`:
 
 ```python
-    from ev import utils
+    run_async(function, *args, **kwargs)
+```
+
+Where `function` will be called asynchronously with `*args` and `**kwargs`. Example: 
+
+```python
+    from evevnnia import utils
     print "before call ..."
     utils.run_async(long_running_function)
     print "after call ..."
@@ -35,16 +41,14 @@ Now, when running this you will find that the program will not wait around for `
 
 A complication with using asynchronous calls is what to do with the result from that call. What if `long_running_function` returns a value that you need? It makes no real sense to put any lines of code after the call to try to deal with the result from `long_running_function` above - as we saw the `"after call ..."` got printed long before `long_running_function` was finished, making that line quite pointless for processing any data from the function. Instead one has to use *callbacks*. 
 
-`utils.run_async` takes reserved arguments.  
+`utils.run_async` takes reserved kwargs that won't be passed into the long-running function: 
 
 - `at_return(r)` (the *callback*) is called when the asynchronous function (`long_running_function` above) finishes successfully. The argument `r` will then be the return value of that function (or `None`).  
 
-Example:
-
-```python
+    ```python
         def at_return(r):
             print r    
-```
+    ```
 
 - `at_return_kwargs` - an optional dictionary that will be fed as keyword arguments to the `at_return` callback.
 - `at_err(e)` (the *errback*) is called if the asynchronous function fails and raises an exception. This exception is passed to the errback wrapped in a *Failure* object `e`. If you do not supply an errback of your own, Evennia will automatically add one that silently writes errors to the evennia log. An example of an errback is found below:
@@ -86,7 +90,7 @@ That's it - from here on we can forget about `long_running_function` and go on w
 
 ## Process Pool
 
-*Note: The Process pool is currently not available in latest Evennia.*
+> Note: The Process pool is currently not available nor supported, so the following section should be ignored. An old and incompatible version of the procpool can be found in the [evennia/procpool](https://github.com/evennia/procpool) repository if you are interested. 
 
 The `ProcPool` is an Evennia subsystem that launches a pool of processes based on the [ampoule](https://launchpad.net/ampoule) package (included with Evennia). When active, `run_async` will use this pool to offload its commands. `ProcPool` is deactivated by default, it can be turned on with `settings.PROCPOOL_ENABLED`. *It should be noted that the default SQLite3 database is not suitable for for multiprocess operation. So if you use `ProcPool` you should consider switching to another database such as MySQL or PostgreSQL.* 
 
