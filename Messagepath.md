@@ -6,7 +6,12 @@ The main functionality of Evennia is to communicate with clients connected to it
 
 We'll start by tracing data from the client to the server. Here it is in short: 
 
-client -> PortalSession -> PortalSessionhandler -> (AMP) -> ServerSessionHandler -> Inputfunc 
+    Client -> 
+     PortalSession -> 
+      PortalSessionhandler -> 
+       (AMP) -> 
+        ServerSessionHandler -> 
+         Inputfunc 
 
 ### Client
 
@@ -40,7 +45,7 @@ All inputcommands must have a name, but they may or may not have arguments and k
 
 This inputcommand-structure is pickled together with the unique session-id of the Session to which it belongs. This is then sent over the AMP connection.
 
-### ServerSessionHandler.data_in
+### ServerSessionHandler
 
 On the Server side, the AMP unpickles the data and associates the session id with the server-side [Session](Session). Data and Session are passed to the server-side `SessionHandler.input_in`. Here, the inputcommand's name is compared against the names of all the *inputfuncs* registered with the server. 
 
@@ -65,7 +70,13 @@ This is where the message's path diverges, since just what happens next depends 
 
 Next let's trace the passage from server to client. 
 
-msg -> Session -> ServerSessionHandler -> (AMP) -> PortalSessionHandler -> PortalSession -> Client
+    msg -> 
+     Session -> 
+      ServerSessionHandler -> 
+       (AMP) -> 
+        PortalSessionHandler -> 
+         PortalSession -> 
+          Client
 
 ### msg
 
