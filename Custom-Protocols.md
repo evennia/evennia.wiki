@@ -82,7 +82,8 @@ The Session class must implement the following method hooks (which must be named
  
 - `disconnect()` - called when manually disconnecting. Must call the protocol-specific disconnect method (e.g. `connectionLost` above)
 - `data_in(text=None **kwargs)` - data from player to Evennia. This is usually just a wrapper for whatever input method the protocol actually uses but keeps the protocol consistent. It usually sends its data on to `self.sessionhandler.data_in`.
-- `data_out(text=None, **kwargs)` - data from Evennia to player. This method should handle any protocol-specific processing before relaying data on to a send-method like `self.sendLine()` mentioned above. The optional keyword arguments can be used to relay options etc to the protocol. In the example of telnet the keywords are flags for how the text should be parsed for ANSI sequences. From inside Evennia, `data_out` is often called with the alias `msg` instead.
+- `send_<outcommandname>(*args, **kwargs)` - these function represent the last server-side part of the [outgoing message path](Messagepath#the-outgoing-message-path). The sessionhandler will match the outputcommand to a method named `send_<outcommandname>` and pass in its arguments and keywords. A special keyword is `options` which is reserved for passing along special instructions to this method, like "raw" or "noparse". The methods are expected to convert this command into something that makes sense for the connected client. To take the example of the telnet session, its `send_text` method will parse the single string argument for ANSI codes etc, then use `self.sendLine` to pass the text to the client. 
+- `send_default(cmdname, *args, **kwargs)` - this function will be called when no specific send_*` method was found for a given outcommand. It can often be used to pass on instructions the client is expected to handle without the server needing to know or pre-parse the details.
 
 ## Assorted notes
 
