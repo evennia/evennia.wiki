@@ -25,7 +25,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 #### Core components and protocols
 
 - [Server and Portal](Portal and Server)
-  - [Adding new Portal/Server protocols](Custom-Protocols)
+  - [Adding new protocols and services](Custom-Protocols)
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server Conf)
   - [The message path](Messagepath)
