@@ -64,6 +64,8 @@ This is a direct command for setting protocol options. These are settable with t
  - screenheight (int): Screen height in lines
  - screenwidth (int): Screen width in characters
  - inputdebug (bool): Debug input functions
+ - nomarkup (bool): Strip all text tags
+ - raw (bool): Leave text tags unparsed 
 
 > Note that there are two GMCP aliases to this inputfunc - `hello` and `supports_set`, which means it will be accessed via the GMCP `Hello` and `Supports.Set` instructions assumed by some clients. 
 
