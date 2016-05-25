@@ -4,13 +4,13 @@ This grid tries to gather Evennia-specific knowledge about the various clients a
 
  - Name: The name of the client.
  - Protocol: Which of Evennia's supported protocols are used: Telnet, Telnet+SSL, Websockets, AJAX/COMET or SSH
- - Versions: Which version or range of versions were tested
+ - Versios: Which version or range of versions were tested
  - Support: A subjective *OK*/*BAD*, or *UNTESTED*. Any help with testing is appreciated!
  - Comments: Any comments or quirks on using this client with Evennia should also be added here. If it was tested with an much older version of Evennia, it should be noted here too. 
 
 ### Client Grid
 
-Name                   | Protocol| Versions   | Support |  Comments
+Name                   | Protocol| Version  | Support |  Comments
 -----------------------|:----------------:|:----------:|:-------:|-------------
 [Evennia webclient][1] | WS/AJAX | 0.6  | *OK*. | [any client issues][2]
 [tintin++][3]          | Telnet  | 2.0+ | *OK*. | No MXP support
