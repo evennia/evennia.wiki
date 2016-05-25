@@ -2,7 +2,7 @@ This grid tries to gather Evennia-specific knowledge about the various clients a
 
 ##### Legend: 
 
- - Name: The name of the client.
+ - Name: The name of the client. If it's only available for a specific OS, it can be noted here too.
  - Protocol: Which of Evennia's supported protocols are used: Telnet (including Telnet+SSL), WS (Websockets), AJAX (AJAX/COMET) or SSH
  - Versios: Which version or range of versions were tested
  - Support: A subjective *OK*/*BAD*, or *UNTESTED*. Any help with testing is appreciated!
@@ -15,18 +15,18 @@ Name                   | Protocol| Version  | Support |  Comments
 [Evennia webclient][1] | WS/AJAX | 0.6  | *OK* | [current client issues][2]
 [tintin++][3]          | Telnet  | 2.0+ | *OK* | No MXP support
 [tinyfugue][4]         | Telnet  | 5.0+ | *OK* | No UTF-8 support
-[MUSHclient][5]        | Telnet  | 4.94 | *OK* | NAWS reports full text area
-[Zmud][6]              | Telnet  | 7.21 | *UNTESTED* |             
-[Cmud][7]              | Telnet  | 3    | *UNTESTED* |  
+[MUSHclient][5](Win)   | Telnet  | 4.94 | *OK* | NAWS reports full text area
+[Zmud][6](Win)         | Telnet  | 7.21 | *UNTESTED* |             
+[Cmud][7](Win)         | Telnet  | 3    | *UNTESTED* |  
 [Potato][8]            | Telnet  | 2.0  | *UNTESTED* |
 [Mudlet][9]            | Telnet  | 3.0+ | *UNTESTED* |
-[SimpleMU][10]         | Telnet  | ?    | *UNTESTED* | Discontinued. NAWS reports pixel size.
-[Atlantis][11]         | Telnet  | 0.9.9.4 | *UNTESTED* |
+[SimpleMU][10](Win)    | Telnet  | ?    | *UNTESTED* | Discontinued. NAWS reports pixel size.
+[Atlantis][11](Mac)    | Telnet  | 0.9.9.4 | *UNTESTED* |
 [GMUD][12]             | Telnet  | 0.0.1 | *BAD* | Can't handle any telnet handshakes
-[BeipMU][13]           | Telnet  | 3.0.250 | *OK* | No MXP support, No UTF-8 support
-[MudRammer][14]        | Telnet  | 1.8.7 | *UNTESTED* |
-[MUDMaster][15]        | Telnet  | 1.3.1 | *UNTESTED* |
-[BlowTorch][16]        | Telnet  | 1.1.3 | *UNTESTED* |
+[BeipMU][13](Win)      | Telnet  | 3.0.250 | *OK* | No MXP support, No UTF-8 support
+[MudRammer][14](IOS)   | Telnet  | 1.8.7 | *UNTESTED* |
+[MUDMaster][15](IOS)   | Telnet  | 1.3.1 | *UNTESTED* |
+[BlowTorch][16](Andr)  | Telnet  | 1.1.3 | *UNTESTED* |
 
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
