@@ -5,18 +5,26 @@ This grid tries to gather Evennia-specific knowledge about the various clients a
  - Name: The name of the client. 
  - Protocol: Which of Evennia's supported protocols are used: Telnet, Telnet+SSL, Websockets, AJAX/COMET or SSH
  - Versions: Which version or range of versions were tested
- - Comments: Any comments or quirks on using this client with Evennia. If it was tested with an much older version of Evennia, it should be noted here too.
+ - Support / Comments: The support is one of the subjective *OK*, *BAD* or *UNTESTED*. Any comments or quirks on using this client with Evennia should also be added here. If it was tested with an much older version of Evennia, it should be noted here too. 
 
 ### Client Grid
 
-Name                   |    Protocol      | Versions | Comments
------------------------|:----------------:|:----------:|--------------------
-[Evennia webclient][1] | Websockets/AJAX  | 0.6  | [any client issues][2]
-[tintin++][3]          | Telnet           | 2.0+ | No MXP support
-[tinyfugue][4]         | Telnet           | 5.0+ | No UTF-8 support
-[MUSHclient][5]        | Telnet           | 4.94 | NAWS reports full text area
-[Zmud][6]              | Telnet           | 7.21 | ?            
-[Cmud][7]              | Telnet           | 3    | ?    
+Name                   |    Protocol      | Versions   | Support |  Comments
+-----------------------|:----------------:|:----------:|:-------:|-------------
+[Evennia webclient][1] | Websockets/AJAX  | 0.6  | *OK*. | [any client issues][2]
+[tintin++][3]          | Telnet           | 2.0+ | *OK*. | No MXP support
+[tinyfugue][4]         | Telnet           | 5.0+ | *OK*. | No UTF-8 support
+[MUSHclient][5]        | Telnet           | 4.94 | *OK*. | NAWS reports full text area
+[Zmud][6]              | Telnet           | 7.21 | *UNTESTED* |             
+[Cmud][7]              | Telnet           | 3    | *UNTESTED* |  
+[Potato][8]            | Telnet           | 2.0  | *UNTESTED* |
+[Mudlet][9]            | Telnet           | 3.0+ | *UNTESTED* |
+[SimpleMU][10]         | Telnet           | ?    | *UNTESTED* | Discontinued. NAWS reports pixel size.
+[Atlantis][11]         | Telnet           | 0.9.9.4 | *UNTESTED* |
+[GMUD][12]             | Telnet           | 0.0.1pre-alpha(2002) | *BAD* | Can't handle any telnet handshakes
+[BeipMU][13]           | Telnet           | 3.0 | *UNTESTED* | 
+[MudRammer][14]        | Telnet           | 1.8.7 | *UNTESTED*
+
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
@@ -25,3 +33,10 @@ Name                   |    Protocol      | Versions | Comments
 [5]: http://mushclient.com/
 [6]: http://forums.zuggsoft.com/index.php?page=4&action=file&file_id=65
 [7]: http://forums.zuggsoft.com/index.php?page=4&action=category&cat_id=11
+[8]: http://www.potatomushclient.com/
+[9]: http://www.mudlet.org/
+[10]: http://download.cnet.com/SimpleMU/3000-2381_4-10009782.html
+[11]: http://www.riverdark.net/atlantis/
+[12]: https://sourceforge.net/projects/g-mud/
+[13]: http://www.beipmu.com/
+[14]: https://itunes.apple.com/us/app/mudrammer-a-modern-mud-client/id597157072?mt=8
