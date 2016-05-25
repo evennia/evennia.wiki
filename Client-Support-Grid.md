@@ -1,0 +1,19 @@
+This grid tries to gather Evennia-specific knowledge about the various clients and protocols used with Evennia. For now it's just a semi-empty template. Everyone's welcome to report their findings.
+
+##### Legend: 
+
+ - Name: The name of the client. 
+ - Protocol: Which of Evennia's supported protocols are used: Telnet, Telnet+SSL, Websockets, AJAX/COMET or SSH
+ - Versions: Which version or range of versions were tested
+ - Comments: Any comments or quirks on using this client with Evennia. If it was tested with an much older version of Evennia, it should be noted here too.
+
+### Client Grid
+
+Name                   |    Protocol     | Versions | Comments
+-----------------------|-----------------|----------|--------------------
+[Evennia webclient][1] | Websockets/AJAX | 0.6      | [any client issues][2]
+[tintin++][3]          | Telnet          | 2.0+     | OK
+
+[1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
+[2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
+[3]: http://tintin.sourceforge.net/
