@@ -20,7 +20,7 @@ Name                   | Protocol| Version  | Support |  Comments
 [Cmud][7](Win)         | Telnet  | 3    | *UNTESTED* |  
 [Potato][8]            | Telnet  | 2.0  | *UNTESTED* |
 [Mudlet][9]            | Telnet  | 3.0+ | *UNTESTED* |
-[SimpleMU][10](Win)    | Telnet  | ?    | *UNTESTED* | Discontinued. NAWS reports pixel size.
+[SimpleMU][10](Win)    | Telnet  | full | *UNTESTED* | Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | Telnet  | 0.9.9.4 | *UNTESTED* |
 [GMUD][12]             | Telnet  | 0.0.1 | *BAD* | Can't handle any telnet handshakes
 [BeipMU][13](Win)      | Telnet  | 3.0.250 | *OK* | No MXP support, No UTF-8 support
@@ -38,7 +38,7 @@ Name                   | Protocol| Version  | Support |  Comments
 [7]: http://forums.zuggsoft.com/index.php?page=4&action=category&cat_id=11
 [8]: http://www.potatomushclient.com/
 [9]: http://www.mudlet.org/
-[10]: http://download.cnet.com/SimpleMU/3000-2381_4-10009782.html
+[10]: https://archive.org/details/tucows_196173_SimpleMU_MU_Client
 [11]: http://www.riverdark.net/atlantis/
 [12]: https://sourceforge.net/projects/g-mud/
 [13]: http://www.beipmu.com/
