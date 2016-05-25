@@ -12,7 +12,7 @@ This grid tries to gather Evennia-specific knowledge about the various clients a
 Name                   |    Protocol     | Versions | Comments
 -----------------------|-----------------|----------|--------------------
 [Evennia webclient][1] | Websockets/AJAX | 0.6      | [any client issues][2]
-[tintin++][3]          | Telnet          | 2.0+     | OK
+[tintin++][3]          | Telnet          | 2.0+     | No MXP support
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
