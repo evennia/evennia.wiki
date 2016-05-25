@@ -21,7 +21,7 @@ Name                   | Protocol| Versions   | Support |  Comments
 [Mudlet][9]            | Telnet  | 3.0+ | *UNTESTED* |
 [SimpleMU][10]         | Telnet  | ?    | *UNTESTED* | Discontinued. NAWS reports pixel size.
 [Atlantis][11]         | Telnet  | 0.9.9.4 | *UNTESTED* |
-[GMUD][12]             | Telnet  | 0.0.1pre-alpha(2002) | *BAD* | Can't handle any telnet handshakes
+[GMUD][12]             | Telnet  | 0.0.1 | *BAD* | Can't handle any telnet handshakes
 [BeipMU][13]           | Telnet  | 3.0 | *UNTESTED* | 
 [MudRammer][14]        | Telnet  | 1.8.7 | *UNTESTED* |
 [MUDMaster][15]        | Telnet  | 1.3.1 | *UNTESTED* |
