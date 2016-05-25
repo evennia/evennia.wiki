@@ -12,7 +12,7 @@ This grid tries to gather Evennia-specific knowledge about the various clients a
 
 Name                   | Protocol| Version  | Support |  Comments
 -----------------------|:----------------:|:----------:|:-------:|-------------
-[Evennia webclient][1] | WS/AJAX | 0.6  | *OK* | [any client issues][2]
+[Evennia webclient][1] | WS/AJAX | 0.6  | *OK* | [current client issues][2]
 [tintin++][3]          | Telnet  | 2.0+ | *OK* | No MXP support
 [tinyfugue][4]         | Telnet  | 5.0+ | *OK* | No UTF-8 support
 [MUSHclient][5]        | Telnet  | 4.94 | *OK* | NAWS reports full text area
