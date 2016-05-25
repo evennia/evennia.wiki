@@ -27,6 +27,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ### Administrating the running game
 
+- [Supported clients](Client Support Grid) (grid of known client issues)
 - [Changing Permissions](Building Permissions) of users
 - [Banning](Banning) and deleting users
 
