@@ -112,7 +112,7 @@ In the *ServerSessionhandler*, the keywords from the `msg` method are collated i
     (commandname, (args), {kwargs})
 ```
 
-This is pickled together with the Session id then sent over the AMP bridge. 
+This is also the point where [Inlinefuncs](https://github.com/evennia/evennia/wiki/TextTags#inline-functions) are parsed, depending on the session to receive the data. Said data is pickled together with the Session id then sent over the AMP bridge. 
 
 ### PortalSessionHandler
 
