@@ -26,6 +26,7 @@ from evennia import default_cmds
 class CmdExitError(default_cmds.MuxCommand):
     "Parent class for all exit-errors."        
     locks = "cmd:all()"
+    arg_regex = r"\s|$"
     auto_help = False
     def func(self):
         "returns the error"
