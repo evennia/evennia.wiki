@@ -19,33 +19,33 @@ Since we for our particular game *know* that west is an exit direction, it would
 To solve this you need to be aware of how to [write and add new commands](Adding Command Tutorial). What you need to do is to create new commands for all directions you want to support in your game. In this example all we'll do is echo an error message, but you could certainly consider more advanced uses. You add these commands to the default command set. Here is an example of such a set of commands: 
 
 ```python
-    # for example in a file mygame/commands/movecommands.py
+# for example in a file mygame/commands/movecommands.py
 
-    from evennia import default_cmds
-    
-    class CmdExitError(default_cmds.MuxCommand):
-        "Parent class for all exit-errors."        
-        locks = "cmd:all()"
-        auto_help = False
-        def func(self):
-            "returns the error"
-            self.caller.msg("You cannot move %s." % self.key)   
-    
-    class CmdExitErrorNorth(CmdExitError):
-        key = "north"
-        aliases = ["n"]
-    
-    class CmdExitErrorEast(CmdExitError):
-        key = "east"
-        aliases = ["e"]
-    
-    class CmdExitErrorSouth(CmdExitError):
-        key = "south"
-        aliases = ["s"]
-    
-    class CmdExitErrorWest(CmdExitError):
-        key = "west"
-        aliases = ["w"]
+from evennia import default_cmds
+
+class CmdExitError(default_cmds.MuxCommand):
+    "Parent class for all exit-errors."        
+    locks = "cmd:all()"
+    auto_help = False
+    def func(self):
+        "returns the error"
+        self.caller.msg("You cannot move %s." % self.key)   
+
+class CmdExitErrorNorth(CmdExitError):
+    key = "north"
+    aliases = ["n"]
+
+class CmdExitErrorEast(CmdExitError):
+    key = "east"
+    aliases = ["e"]
+
+class CmdExitErrorSouth(CmdExitError):
+    key = "south"
+    aliases = ["s"]
+
+class CmdExitErrorWest(CmdExitError):
+    key = "west"
+    aliases = ["w"]
 ```
 
 Make sure to add the directional commands (not their parent) to the `CharacterCmdSet` class in `mygame/commands/default_cmdsets.py`:
