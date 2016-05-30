@@ -6,7 +6,7 @@ This tutorial explains how you can create vehicles that can move around in your 
 
 Objects in Evennia have an interesting property: you can put any object inside another object. This is most obvious in rooms: a room in Evennia is just like any other game object (except rooms tend to not themselves be inside anything else).
 
-Our train will be similar: it will be an object that other objects can get inside. We then simply move the Train and and everyone inside it. 
+Our train will be similar: it will be an object that other objects can get inside. We then simply move the Train, which brings along everyone inside it.
 
 ## Creating our train object
 
