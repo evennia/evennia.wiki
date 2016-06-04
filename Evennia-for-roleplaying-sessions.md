@@ -1,4 +1,4 @@
-> NOTE: Most of this tutorial is currently untested. Keep this in mind and edit as needed (or create issues if you can't figure out the problem yourself). Also, while the overall concepts are sound there are still some extensions that are not yet ready. 
+> NOTE: Most of this tutorial is currently untested. Keep this in mind and edit as needed (or create issues if you can't figure out the problem yourself). 
 
 This tutorial will explain how to set up a play-by-post tabletop style game using a fresh Evennia server. 
 
