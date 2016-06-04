@@ -408,7 +408,7 @@ def callback(caller, prompt, user_input):
           True, stay in the prompt, which means this callback
           will be called again with the next user input.
     """
-    caller.msg("Asked '%s', you answered '%s'." % (prompt, user_input)
+    caller.msg("Asked '%s', you answered '%s'." % (prompt, user_input))
 
 get_input(caller, "Write something! ", callback)
 ```
