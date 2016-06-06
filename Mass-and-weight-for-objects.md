@@ -68,8 +68,10 @@ class CmdInventory(MuxCommand):
             table.header = False
             table.border = False
             for item in items:
-                second = item.get_mass() if 'weight' in self.switches else item.db.desc_brief
-                table.add_row(["%s" % item.get_display_name(self.caller.sessions), second and second or ""])
+                second = item.get_mass() \
+                        if 'weight' in self.switches else item.db.desc_brief
+                table.add_row(["%s" % item.get_display_name(self.caller.sessions), 
+                               second and second or ""])
             string = "|wYou are carrying:\n%s" % table
         self.caller.msg(string)
 ```
