@@ -1,9 +1,6 @@
-An easy addition to add dynamic variety to your world objects is to give them some mass.  Why mass and not weight? Weight varies in setting; for example things on the Moon weigh 1/6 as much.  On Earth's surface and in most environments, the mass to weight factor is just 1.
+An easy addition to add dynamic variety to your world objects is to give them some mass.  Why mass and not weight? Weight varies in setting; for example things on the Moon weigh 1/6 as much.  On Earth's surface and in most environments, no relative weight factor is needed.
 
-So to get weight from mass in non-typical environments, multiply the mass by the G factor (assuming non-relativity).
-That factor could be an attribute on the room or a zone if you're in space or on other planets, or gravity varies in your world.
-
-In a gravity environment, mass can be used to calculate weight to spring a pressure plate trap or a floor giving way, determine a character's burden weight for travel speed...   Not considering gravity, mass will give a weapon swing, or a speeding meteor an inertia factor proportional to its potential striking force.
+In most settings, mass can be used as weight to spring a pressure plate trap or a floor giving way, determine a character's burden weight for travel speed...   The total mass of an object can contribute to the force of a weapon swing, or a speeding meteor to give it a potential striking force.
 
 #### Objects
 
@@ -18,6 +15,8 @@ class Object(DefaultObject):
         mass = self.attributes.get('mass') or 1  # Default objects have 1 unit mass.
         return reduce(lambda x, y: x+y.get_mass(),[mass] + self.contents)
 ```
+
+Adding the `get_mass` definition to the objects you want to sum up the masses for is done with Python's "reduce" function which operates on all the contents, in this case by summing them to return a total mass value.
 
 If you only wanted specific object types to have mass or have the new object type in a different module, see [[Adding-Object-Typeclass-Tutorial]] with its Heavy class object. You could set the default for Heavy types to something much larger than 1 gram or whatever unit you want to use.  Any non-default mass would be stored on the `mass` [[Attributes]] of the objects.
 
@@ -40,7 +39,6 @@ if self.get_mass() < 3000000:
 
 #### Inventory
 Example of listing mass of items in your inventory:
-(Assumes use of desc_brief instead of desc attribute - alter as you see fit, perhaps even displaying a clipped version of desc if desc_brief does not exist.)
 
 ```python
 class CmdInventory(MuxCommand):
@@ -64,12 +62,12 @@ class CmdInventory(MuxCommand):
         if not items:
             string = "You are not carrying anything."
         else:
-            table = prettytable.PrettyTable(["name", "desc_brief"])
+            table = prettytable.PrettyTable(["name", "desc"])
             table.header = False
             table.border = False
             for item in items:
                 second = item.get_mass() \
-                        if 'weight' in self.switches else item.db.desc_brief
+                        if 'weight' in self.switches else item.db.desc
                 table.add_row(["%s" % item.get_display_name(self.caller.sessions), 
                                second and second or ""])
             string = "|wYou are carrying:\n%s" % table
