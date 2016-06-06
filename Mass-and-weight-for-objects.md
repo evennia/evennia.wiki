@@ -35,6 +35,8 @@ Are we safe?  Maybe not if you consider dynamic loading. But at rest:
 # Elevator object knows when it checks itself:
 if self.get_mass() < 3000000:
     pass  # Elevator functions as normal.
+else:
+    pass  # Danger! Alarm sounds, cable snaps, elevator stops...
 ```
 
 #### Inventory
