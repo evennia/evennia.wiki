@@ -15,7 +15,7 @@ Now that we have reasons for keeping track of object mass, let's look at the def
 class Object(DefaultObject):
 # [...]
     def get_mass(self):
-        mass = self.attributes.get('mass') or 1  # Default all objects to have 1 unit mass.
+        mass = self.attributes.get('mass') or 1  # Default objects have 1 unit mass.
         return reduce(lambda x, y: x+y.get_mass(),[mass] + self.contents)
 ```
 
