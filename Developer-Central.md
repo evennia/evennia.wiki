@@ -62,7 +62,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 #### Other systems
 
 - [Locks](Locks)
-   - [Permissions](Locks#Permissions)
+   - [Permissions](Locks#permissions)
 - [Help System](Help System)
 - [Web](Web features)
    - [Web tutorials](Web tutorial)
