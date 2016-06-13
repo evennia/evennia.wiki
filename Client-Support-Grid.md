@@ -25,6 +25,7 @@ Name                   | Version  | Comments
 [MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
 [MUDMaster][15](IOS)   | 1.3.1 | *UNTESTED* 
 [BlowTorch][16](Andr)  | 1.1.3 | *UNTESTED*
+[Mukluk][17](Andr)     | 2015.11.20| Telnet NOP displays as spurious character. Has UTF-8/Emoji support.
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
@@ -39,6 +40,7 @@ Name                   | Version  | Comments
 [11]: http://www.riverdark.net/atlantis/
 [12]: https://sourceforge.net/projects/g-mud/
 [13]: http://www.beipmu.com/
-[14]: https://itunes.apple.com/us/app/mudrammer-a-modern-mud-client/id597157072?mt=8
-[15]: https://itunes.apple.com/us/app/mudmaster/id341160033?mt=8
+[14]: https://itunes.apple.com/us/app/mudrammer-a-modern-mud-client/id597157072
+[15]: https://itunes.apple.com/us/app/mudmaster/id341160033
 [16]: http://bt.happygoatstudios.com/
+[17]: https://play.google.com/store/apps/details?id=com.crap.mukluk
