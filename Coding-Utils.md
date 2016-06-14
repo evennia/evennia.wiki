@@ -43,7 +43,7 @@ Each of these create-functions have a host of arguments to further customize the
 
 ## Logging
 
-Normally you can use Python `print` statements to see output to the terminal (if you started Evennia in *interactive mode* with the `-i` switch). This should only be used for debugging though, for real output, use the logger - it will log to the terminal in interactive mode, to the log file otherwise. 
+Normally you can use Python `print` statements to see output to the terminal/log. The `print` statement should only be used for debugging though. For producion output, use the `logger` which will create proper logs either to terminal or to file. 
 
 ```python
      from evennia import logger
@@ -60,16 +60,16 @@ There is a special log-message type, `log_trace()` that is intended to be called
      try: 
        # [some code that may fail...]
      except Exception:
-       logger.log_trace("This text will be appended to the traceback info")
+       logger.log_trace("This text will show beneath the traceback itself.")
 ```
 
-The `log_file` logger,  finally, is a very useful logger for outputting arbitrary log messages. This is a heavily optimized asynchronous log mechanism using thread to avoid overhead. So you should be able to use it for very heavy custom logging without fearing disk-write delays.
+The `log_file` logger,  finally, is a very useful logger for outputting arbitrary log messages. This is a heavily optimized asynchronous log mechanism using [threads](https://en.wikipedia.org/wiki/Thread_%28computing%29) to avoid overhead. You should be able to use it for very heavy custom logging without fearing disk-write delays.
 
 ```python
  logger.log_file(message, filename="mylog.log") 
 ```
 
-The log will appear in the `mygame/server/logs` directory. If the file already exists, it will be appended to. Timestamps on the same format as the normal Evennia logs will be automatically added to each entry.  If a filename is not specified, output will be written to a file `game/logs/game.log`.
+If not an absolute path is given, the log file will appear in the `mygame/server/logs/` directory. If the file already exists, it will be appended to. Timestamps on the same format as the normal Evennia logs will be automatically added to each entry.  If a filename is not specified, output will be written to a file `game/logs/game.log`.
 
 ## Game time
 
