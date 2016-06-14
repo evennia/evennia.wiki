@@ -48,38 +48,38 @@ Except for the unloggedin cmdset, cmdsets stored on these various levels are mer
 A CmdSet is, as most things in Evennia, defined as a Python class inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [merge rules](#merge-rules) section). 
 
 ```python
-    # file mygame/commands/mycmdset.py
+# file mygame/commands/mycmdset.py
 
-    from evennia import CmdSet
+from evennia import CmdSet
 
-    # this is a theoretical custom module with commands we 
-    # created previously: mygame/commands/mycommands.py
-    from commands import mycommands
+# this is a theoretical custom module with commands we 
+# created previously: mygame/commands/mycommands.py
+from commands import mycommands
 
-    class MyCmdSet(CmdSet):    
-        def at_cmdset_creation(self):
-            """
-            The only thing this method should need
-            to do is to add commands to the set.
-            """ 
-            self.add(mycommands.MyCommand1())
-            self.add(mycommands.MyCommand2())
-            self.add(mycommands.MyCommand3())
+class MyCmdSet(CmdSet):    
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.
+        """ 
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())
 ```
 
 The CmdSet's `add()` method can also take another CmdSet as input. In this case all the commands from that CmdSet will be appended to this one as if you added them line by line:
 
 ```python
-       def at_cmdset_creation(): 
-           ...
-           self.add(AdditionalCmdSet) # adds all command from this set
-           ...
+   def at_cmdset_creation(): 
+       ...
+       self.add(AdditionalCmdSet) # adds all command from this set
+       ...
 ```
 
 If you added your command to an existing cmdset (like to the default cmdset), that set is already loaded into memory. You need to make the server aware of the code changes: 
 
 ```
-    @reload 
+@reload 
 ```
 
 You should now be able to use the command. 
@@ -87,13 +87,13 @@ You should now be able to use the command.
 If you created a new, fresh cmdset, this must be added to an object in order to make the commands within available. A simple way to temporarily test a cmdset on yourself is use the `@py` command to execute a python snippet:
 
 ```python
-    @py self.cmdset.add('commands.mycmdset.MyCmdSet')
+@py self.cmdset.add('commands.mycmdset.MyCmdSet')
 ```
 
 This will stay with you until you `@reset` or `@shutdown` the server, or you run
 
 ```python
-    @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
+@py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 ```
 
 Above a specific Cmdset class is removed. Calling `delete` without arguments will remove the latest added cmdset. 
@@ -198,23 +198,23 @@ Besides `priority` and `mergetype`, a command-set also takes a few other variabl
 More advanced cmdset example: 
 
 ```python
-    from commands import mycommands
+from commands import mycommands
 
-    class MyCmdSet(CmdSet):
+class MyCmdSet(CmdSet):
     
-        key = "MyCmdSet"
-        priority = 4
-        mergetype = "Replace"
-        key_mergetypes = {'MyOtherCmdSet':'Union'}  
+    key = "MyCmdSet"
+    priority = 4
+    mergetype = "Replace"
+    key_mergetypes = {'MyOtherCmdSet':'Union'}  
     
-        def at_cmdset_creation(self):
-            """
-            The only thing this method should need
-            to do is to add commands to the set.
-            """     
-            self.add(mycommands.MyCommand1())
-            self.add(mycommands.MyCommand2())
-            self.add(mycommands.MyCommand3())
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.
+        """     
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())
 ```
 
 ### Assorted notes
