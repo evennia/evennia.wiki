@@ -70,10 +70,10 @@ class MyCmdSet(CmdSet):
 The CmdSet's `add()` method can also take another CmdSet as input. In this case all the commands from that CmdSet will be appended to this one as if you added them line by line:
 
 ```python
-   def at_cmdset_creation(): 
-       ...
-       self.add(AdditionalCmdSet) # adds all command from this set
-       ...
+    def at_cmdset_creation(): 
+        ...
+        self.add(AdditionalCmdSet) # adds all command from this set
+        ...
 ```
 
 If you added your command to an existing cmdset (like to the default cmdset), that set is already loaded into memory. You need to make the server aware of the code changes: 
