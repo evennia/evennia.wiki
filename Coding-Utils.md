@@ -28,12 +28,15 @@ Apart from the in-game build commands (`@create` etc), you can also build all of
 ```python
      import evennia
      # 
-     myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",  key="MyObj")
-     myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript", obj=myobj)
-     help = evennia.create_help_entry("Emoting", "Emoting means that ...")
+     myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",
+                                    key="MyObj")
+     myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript", 
+                                   obj=myobj)
+     helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
      msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
-     chan = evennia.create_channel("news")
+     channel = evennia.create_channel("news")
      player = evennia.create_player("Henry", "henry@test.com", "H@passwd")
+
 ```
 
 Each of these create-functions have a host of arguments to further customize the created entity. See `evennia/utils/create.py` for more information. 
