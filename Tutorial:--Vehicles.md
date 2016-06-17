@@ -6,7 +6,7 @@ This tutorial explains how you can create vehicles that can move around in your 
 
 Objects in Evennia have an interesting property: you can put any object inside another object. This is most obvious in rooms: a room in Evennia is just like any other game object (except rooms tend to not themselves be inside anything else).
 
-Our train will be similar: it will be an object that other objects can get inside. We then simply move the Train and and everyone inside it. 
+Our train will be similar: it will be an object that other objects can get inside. We then simply move the Train, which brings along everyone inside it.
 
 ## Creating our train object
 
@@ -138,7 +138,7 @@ First of all we need to create a new lock function. Evennia comes with many lock
 
 ```python
 
-# file myconf/server/conf/lockfuncs.py
+# file mygame/server/conf/lockfuncs.py
 
 def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
     """
@@ -206,7 +206,7 @@ Put the train onto the tracks:
 Next we will tell the train how to move and which route to take.
 
 ```python
-# file objects/train.py
+# file typeclasses/train.py
 
 from evennia import DefaultObject, search_object
 
@@ -290,7 +290,7 @@ class TrainStoppedScript(DefaultScript):
         self.obj.scripts.add(TrainDrivingScript)
 
 
-class TrainDrivingScript(Script):
+class TrainDrivingScript(DefaultScript):
 
     def at_script_creation(self):
         self.key = "traindriving"
@@ -315,11 +315,11 @@ Those scripts work as a state system: when the train is stopped, it waits for 30
 As a last step we need to link the stopped-state script to our train, reload the game and reset our train again., and we're ready to ride it around!
 
 ```python
-# file objects/train.py
+# file typeclasses/train.py
 
 from trainscript import TrainStoppedScript
 
-class TrainObject(Object):
+class TrainObject(DefaultObject):
 
     def at_object_creation(self):
         # ...

@@ -31,13 +31,13 @@ First stop a running server with
 
     evennia stop
 
-Then flush the database
+If you run the default `SQlite3` database (to change this you need to edit your `settings.py` file), the database is actually just a normal file in `mygame/server/` called `evennia.db3`. *Simply delete that file* - that's it. Now run `evennia migrate` to recreate a new, fresh one. 
+
+If you run some other database system you can instead flush the database:
 
     evennia flush
 
-This will flush the database. However, it will not reset the internal counters of the database, so you will start with higher dbref values. If this is okay, this is all you need. 
-
-If you run the default `SQlite3` database (to change this you need to edit your `settings.py` file), the database is actually just a normal file in `game/` called `evennia.db3`. Simply delete that file - that's it.
+This will empty the database. However, it will not reset the internal counters of the database, so you will start with higher dbref values. If this is okay, this is all you need. 
 
 Django also offers an easy way to start the database's own management should we want more direct control:
 

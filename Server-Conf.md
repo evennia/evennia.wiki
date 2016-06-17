@@ -4,7 +4,7 @@ Evennia runs out of the box without any changes to its settings. But there are s
 
 ## Settings file
 
-The "Settings" file referenced throughout the documentation is the file `mygame/server/conf/settings.py`. This is automatically created on the first run of `manage.py syncdb` (see the [Getting Started](Getting-Started) page). 
+The "Settings" file referenced throughout the documentation is the file `mygame/server/conf/settings.py`. This is automatically created on the first run of `evennia --init` (see the [Getting Started](Getting-Started) page). 
 
 Your new `settings.py` is relatively bare out of the box. Evennia's core settings file is actually [evennia/settings_default.py](https://github.com/evennia/evennia/blob/master/evennia/settings_default.py) and is considerably more extensive (it is also heavily documented so you should refer to this file directly for the available settings). 
 
@@ -28,7 +28,7 @@ In code, the settings is accessed through
 
 Each setting appears as a property on the imported `settings` object.  You can also explore all possible options with `evennia.settings_full` (this also includes advanced Django defaults that are not touched in default Evennia). 
 
-It should be pointed out that when importing `settings` into your code like this, it will be *read only*. You cannot edit your settings in code. The only way to change an Evennia setting is to edit `mygame/server/conf/settings.py` directly. You most often need to restart the server (possibly also the Portal) before a changed setting becomes available. 
+> It should be pointed out that when importing `settings` into your code like this, it will be *read only*. You *cannot* edit your settings from your code! The only way to change an Evennia setting is to edit `mygame/server/conf/settings.py` directly. You also generally need to restart the server (possibly also the Portal) before a changed setting becomes available. 
 
 ## Other files in the `server/conf` directory
 
@@ -38,18 +38,18 @@ Apart from the main `settings.py` file,
 - `at_server_startstop.py` - this module contains two functions that Evennia will call every time the Server starts and stops respectively - this includes stopping due to reloading and resetting as well as shutting down completely. It's a useful place to put custom startup code for handlers and other things that must run in your game but which has no database persistence.
 - `connection_screens.py` - all global string variables in this module are interpreted by Evennia as a greeting screen to show when a Player first connects. If more than one string variable is present in the module a random one will be picked.
 - `inlinefuncs.py` - this is where you can define custom [Inline functions](TextTags#inlinefuncs).
+- `inputfuncs.py` - this is where you define custom [Input functions](InputFuncs) to handle data from the client.
 - `lockfuncs.py` - this is one of many possible modules to hold your own "safe" *lock functions* to make available to Evennia's [Locks](lock system).
 - `mssp.py` - this holds meta information about your game. It is used by MUD search engines (which you often have to register with) in order to display what kind of game you are running along with
     statistics such as number of online players and online status.
 - `oobfuncs.py` - in here you can define custom [OOB functions](OOB).
-- `portal_services_plugin.py` - this allows for adding your own custom servies/protocols to the Portal. It must define one particular function that will be called by Evennia at startup. There can be any number of service plugin modules, all will be imported and used if defined. More info can be found [here](http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols).
+- `portal_services_plugin.py` - this allows for adding your own custom services/protocols to the Portal. It must define one particular function that will be called by Evennia at startup. There can be any number of service plugin modules, all will be imported and used if defined. More info can be found [here](http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols).
 - `server_services_plugin.py` - this is equivalent to the previous one, but used for adding new services to the Server instead. More info can be found [here](http://code.google.com/p/evennia/wiki/SessionProtocols#Adding_custom_Protocols).
 
 Some other Evennia systems can be customized by plugin modules but has no explicit template in `conf/`:
 
-- *command parser* - a custom module can be used to totally replace Evennia's default command parser. All this does is to split the incoming string into "command name" and "the rest". It also handles things like error messages for no-matches and multiple-matches among other things that makes this more complex than it sounds. The default parser is *very* generic, so you are most often best served by modifying things further down the line (on the command parse level) than here.
-- *search-return handler* - this can be used to replace how Evennia handles search results from most of Evennia's in-game searches (most importantly `self.caller.search` in commands). It handles the echoing of errors.
-- *multimatch handler* - this plugin replaces the handling of multiple match errors in searching. By default it allows for separating between same-named matches by use of numbers. Like understanding that "2-ball" should match the second "ball" object if there are two of them.
+- *commandparser.py* - a custom module can be used to totally replace Evennia's default command parser. All this does is to split the incoming string into "command name" and "the rest". It also handles things like error messages for no-matches and multiple-matches among other things that makes this more complex than it sounds. The default parser is *very* generic, so you are most often best served by modifying things further down the line (on the command parse level) than here.
+- *at_search.py* - this allows for replacing the way Evennia handles search results. It allows to change how errors are echoed and how multi-matches are resolved and reported (like how the default understands that "2-ball" should match the second "ball" object if there are two of them in the room).
 
 ## ServerConf
 

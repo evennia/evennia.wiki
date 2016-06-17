@@ -42,7 +42,9 @@ class Character(DefaultCharacter):
         self.db.combat_score = 1
 ```
 
-We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it).  To update yourself, run 
+We defined two new [Attributes](Attributes) `power` and `combat_score` and set them to default values. Make sure to `@reload` the server if you had it already running (you need to reload every time you update your python code, don't worry, no players will be disconnected by the reload). 
+
+Note that only *new* characters will see your new Attributes (since the `at_object_creation` hook is called when the object is first created, existing Characters won't have it).  To update yourself, run 
 
      @typeclass/force self
 
@@ -50,7 +52,7 @@ This resets your own typeclass (the `/force` switch is a safety measure to not d
 
      examine self
 
-Under the "Persistent attributes" heading you should now find the new Attributes set on yourself by `at_object_creation`. 
+Under the "Persistent attributes" heading you should now find the new Attributes `power` and `score` set on yourself by `at_object_creation`. If you don't, first make sure you `@reload`ed into the new code, next look at your server log (in the terminal/console) to see if there were any syntax errors in your code that may have stopped your new code from loading correctly. 
 
 ## Character Generation
 
@@ -136,7 +138,7 @@ class ChargenCmdset(CmdSet):
     key = "Chargen"
     def at_cmdset_creation(self):
         "This is called at initialization"
-        self.add(commands.CmdSetPower()) 
+        self.add(command.CmdSetPower()) 
 ```
 
 In the future you can add any number of commands to this cmdset, to expand your character generation system as you desire. Now we need to actually put that cmdset on something so it's made available to users.  We could put it directly on the Character, but that would make it available all the time. It's cleaner to put it on a room, so it's only available when players are in that room. 
@@ -162,6 +164,8 @@ class ChargenRoom(Room):
 Note how new rooms created with this typeclass will always start with `ChargenCmdset` on themselves. Don't forget the `permanent=True` keyword or you will loose the cmdset after a server reload. For more information about [Command Sets](Command Sets) and [Commands](Commands), see the respective links. 
 
 ### Testing chargen
+
+First, make sure you have `@reload`ed the server (or use `evennia reload` from the terminal) to have your new python code added to the game. Check your terminal and fix any errors you see - the error traceback lists exactly where the error is found - look line numbers in files you have changed.
 
 We can't test things unless we have some chargen areas to test. Log into the game (you should at this point be using the new, custom Character class). Let's dig a chargen area to test. 
 
@@ -245,9 +249,9 @@ Players should be able to view all current combat scores in the room.  We could 
     Tom (combat score: 3)
     This is a great warrior.
 
-We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `evennia/commands/default/general.py` (or browse it online [here](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L43)).  You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns.  So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
+We don't actually have to modify the `look` command itself however. To understand why, take a look at how the default `look` is actually defined. It sits in `evennia/commands/default/general.py` (or browse it online [here](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L41)).  You will find that the actual return text is done by the `look` command calling a *hook method* named `return_appearance` on the object looked at. All the `look` does is to echo whatever this hook returns.  So what we need to do is to edit our custom Character typeclass and overload its `return_appearance` to return what we want (this is where the advantage of having a custom typeclass comes into play for real).
 
-Go back to your custom Character typeclass in `mygame/typeclasses/characters.py`. The default implementation of `return appearance` is found in  `evennia.DefaultCharacter` (or online [here](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823)).  If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
+Go back to your custom Character typeclass in `mygame/typeclasses/characters.py`. The default implementation of `return appearance` is found in  `evennia.DefaultCharacter` (or online [here](https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1276)).  If you want to make bigger changes you could copy & paste the whole default thing into our overloading method. In our case the change is small though: 
 
 ```python
 class Character(DefaultCharacter):
@@ -305,7 +309,7 @@ class CmdCreateNPC(Command):
     create a new npc
 
     Usage:
-    +createNPC <name>
+        +createNPC <name>
 
     Creates a new, named NPC. The NPC will start with a Power of 1.
     """ 
@@ -330,7 +334,7 @@ class CmdCreateNPC(Command):
         npc = create_object("characters.Character", 
                       key=name, 
                       location=caller.location,
-                      locks="edit:id(%i) and perm(Builders)" % caller.id)
+                      locks="edit:id(%i) and perm(Builders);call:false()" % caller.id)
         # announce 
         message = "%s created the NPC '%s'."
         caller.msg(message % ("You", name)) 
@@ -432,7 +436,7 @@ class CmdEditNPC(Command):
             # propname set, but not propval - show current value
             caller.msg("%s has property %s = %s" % 
                          (npc.key, self.propname, 
-                          npc.attributes.get(propname, default="N/A")))
+                          npc.attributes.get(self.propname, default="N/A")))
 ```
 
 This command example shows off the use of more advanced parsing but otherwise it's mostly error checking. It searches for the given npc in the same room, and checks so the caller actually has permission to "edit" it before continuing. A player without the proper permission won't even be able to view the properties on the given NPC. It's up to each game if this is the way it should be.

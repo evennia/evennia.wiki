@@ -39,7 +39,8 @@ Here is how you add a new database table:
 
 1. In Django lingo, we will create a new "application" - a subsystem under the main Evennia program. For this example we'll call it "myapp". Run the following (you need to have a working Evennia running before you do this, so make sure you have run the steps in [Getting Started](Getting Started) first): 
 
-        cd mygame/world evennia startapp myapp
+        cd mygame/world 
+        evennia startapp myapp
 
 1. A new folder `myapp` is created. 
 1. The `myapp` folder contains a few empty default files. What we are
@@ -74,6 +75,8 @@ class MyDataStore(models.Model):
 ```
 
 We create three fields: two character fields of limited length and one text field which has no maximum length. You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
+
+Similar to using [django-admin](https://docs.djangoproject.com/en/1.8/howto/legacy-databases/) you are able to `evennia inspectdb` to get an automated listing of model information for an existing database.  As is the case with any model generating tool you should only use this as a starting point for your models. 
 
 ## Creating a new model instance
 

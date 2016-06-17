@@ -16,7 +16,7 @@ We strongly recommend that you code your rule system as stand-alone as possible.
 
 - Put everything you would need to look up in a rule book into a module in `mygame/world`. Hide away as much as you can.  Think of it as a black box (or maybe the code representation of an all-knowing game master). The rest of your game will ask this black box questions and get answers back. Exactly how it arrives at those results should not need to be known outside the box.  Doing it this way makes it easier to change and update things in one place later.
 - Store only the minimum stuff you need with each game object. That is, if your Characters need values for Health, a list of skills etc, store those things on the Character - don't store how to roll or change them. 
-- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Finally you could even go with a custom django model. Which is the better depends on your game and the complexity of your system. 
+- Next is to determine just how you want to store things on your Objects and Characters. You can choose to either store things as individual [Attributes](Attributes), like `character.db.STR=34` and `character.db.Hunting_skill=20`. But you could also use some custom storage method, like a dictionary `character.db.skills = {"Hunting:34, "Fishing":20, ...}`. Finally you could even go with a [custom django model](New Models). Which is the better depends on your game and the complexity of your system. 
 - Make a clear [API](http://en.wikipedia.org/wiki/Application_programming_interface) into your rules. That is, make methods/functions that you feed with, say, your Character and which skill you want to check. That is, you want something similar to this: 
         
     ```python
@@ -29,7 +29,7 @@ You might need to make these functions more or less complex depending on your ga
 
 ## Coded systems
 
-Inspired by tabletop role playing games, most game systems mimic some sort of die mechanic. To this end Evennia offers a full [dice roller](https://github.com/evennia/evennia/blob/master/contrib/dice.py) in its `contrib` folder. For custom implementations, Python offers many ways to randomize a result using its in-built `random` module. No matter how it's implemented, we will in this text refer to the action of determining an outcome as a "roll". 
+Inspired by tabletop role playing games, most game systems mimic some sort of die mechanic. To this end Evennia offers a full [dice roller](https://github.com/evennia/evennia/blob/master/evennia/contrib/dice.py) in its `contrib` folder. For custom implementations, Python offers many ways to randomize a result using its in-built `random` module. No matter how it's implemented, we will in this text refer to the action of determining an outcome as a "roll". 
 
 In a freeform system, the result of the roll is just compared with values and people (or the game master) just agree on what it means. In a coded system the result now needs to be processed somehow. There are many things that may happen as a result of rule enforcement: 
 
@@ -55,7 +55,7 @@ Here is a simple example of a rule module. This is what we assume about our simp
 
 ### Character
 
-The Character typeclass is simple. 
+The Character typeclass is simple. It goes in `mygame/typeclasses/characters.py`. There is already an empty `Character` class there that Evennia will look to and use.  
 
 ```python
 from random import randint
@@ -74,6 +74,14 @@ class Character(DefaultCharacter):
         self.db.STR = randint(1, 10)
         self.db.combat = randint(5, 10)
 ```
+
+`@reload` the server to load up the new code. Doing `examine self` will however *not* show the new Attributes on yourself. This is because the `at_object_creation` hook is only called on *new* Characters. Your Character was already created and will thus not have them. To force a reload, use the following command: 
+
+```
+@typeclass/force/reset self
+```
+
+The `examine self` command will now show the new Attributes. 
 
 ### Rule module
 
@@ -174,15 +182,14 @@ class CmdAttack(Command):
     def func(self):
         "Implementing combat"
 
+        caller = self.caller
         if not self.args:
-            caller = self.caller
             caller.msg("You need to pick a target to attack.")
             return
 
-        character1 = self.caller
-        character2 = self.caller.search(self.args)
-
-        rules.roll_challenge(character1, character2, "combat")
+        target = caller.search(self.args)
+        if target:
+            rules.roll_challenge(caller, target, "combat")
 ```
 
-Note how simple the command becomes and how generic you can make it.  It becomes simple to offer any number of Combat commands by just extending this functionality. And if you ever decided to, say, roll some other dice to determine hit chance, you don't have to change anything in your commands, but only inside your rules module. 
+Note how simple the command becomes and how generic you can make it.  It becomes simple to offer any number of Combat commands by just extending this functionality - you can easily roll challenges and pick different skills to check. And if you ever decided to, say, change how to determine hit chance, you don't have to change every command, but need only change the single `roll_hit` function inside your `rules` module. 

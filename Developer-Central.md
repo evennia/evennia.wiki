@@ -25,13 +25,14 @@ This page serves as a central nexus for information on using Evennia as well as 
 #### Core components and protocols
 
 - [Server and Portal](Portal and Server)
-  - [Adding new Portal/Server protocols](Custom-Protocols)
+  - [Adding new protocols and services](Custom-Protocols)
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server Conf)
-- [Out-of-band communication](OOB)
+  - [The message path](Messagepath)
+  - [Inputfuncs](Inputfuncs)
 - [Adding new database models](New Models)
 - [Running and writing unit tests](Unit Testing)
-- [Profiler](Profiling) 
+- [Running profiling](Profiling) 
 
 #### In-game Commands
 
@@ -42,29 +43,31 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 #### Typeclasses and related concepts
 
-- [[General about Typeclasses|Typeclasses]]
-- [[Objects]]
-  - [[Characters|Objects#characters]]
-  - [[Rooms|Objects#rooms]]
-  - [[Exits|Objects#exits]]
-- [[Players]]
-- [[Communications]]
-  - [[Channels|Communications#channels]]
-- [[Scripts]]
-  - [[TickerHandler]]
-- [[Attributes]]
-- [[Nicks]]
-- [[Tags]]
-  - [[Tags for Aliases and Permissions|Tags#using-aliases-and-permissions]]
+- [General about Typeclasses](Typeclasses)
+- [Objects](Objects)
+  - [Characters](Objects#characters)
+  - [Rooms](Objects#rooms)
+  - [Exits](Objects#exits)
+- [Players](Players)
+- [Communications](Communications)
+  - [Channels](Communications#channels)
+- [Scripts](Scripts)
+  - [TickerHandler](TickerHandler)
+  - [MonitorHandler](MonitorHandler)
+- [Attributes](Attributes)
+- [Nicks](Nicks)
+- [Tags](Tags)
+  - [Tags for Aliases and Permissions](Tags#using-aliases-and-permissions)
 
 #### Other systems
 
 - [Locks](Locks)
-   - [Permissions](Locks#Permissions)
+   - [Permissions](Locks#permissions)
 - [Help System](Help System)
 - [Web](Web features)
+   - [Web tutorials](Web tutorial)
 - [General coding utilities](Coding Utils)
-  - [Utils in evennia.utils.utils](evennia.utils.utils)
+   - [Utils in evennia.utils.utils](evennia.utils.utils)
 - [Game time](Coding-Utils#game-time)
 - [Game Menus](EvMenu) (EvMenu)
 - [Text paging/scrolling](EvMore) (EvMore)

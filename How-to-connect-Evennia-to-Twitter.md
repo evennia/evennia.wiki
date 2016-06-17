@@ -22,7 +22,7 @@ pip install python-twitter
 
 Evennia doesn't have a `tweet` command out of the box so you need to write your own little [Command](Commands) in order to tweet. If you are unsure about how commands work and how to add them, it can be an idea to go through the [Adding a Command Tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial) before continuing.
 
-You can create the command in a separate command module (something like `game/gamesrc/commands/tweet.py`) or together with your other custom commands, as you prefer.  
+You can create the command in a separate command module (something like `mygame/commands/tweet.py`) or together with your other custom commands, as you prefer.  
 
 This is how it can look: 
 
@@ -49,7 +49,7 @@ class CmdTweet(Command):
     """
 
     key = "tweet"
-    locks = "cmd:perm(Immortals)"
+    locks = "cmd:pperm(tweet) or pperm(Immortals)"
     help_category = "Comms"
 
     def func(self):
@@ -73,9 +73,11 @@ class CmdTweet(Command):
         caller.msg("You tweeted:\n%s" % tweet)
 ```
 
-Be sure to substitute your own actual API/Access keys and secrets in the appropriate places. We default to limiting tweet access to players with `Immortals`-level access , you may change the [lock](Locks) as you feel is appropriate (changing it to `Players` if you want everyone to be able to tweet, for example). 
+Be sure to substitute your own actual API/Access keys and secrets in the appropriate places. 
 
-Now add this command to your default command set (e.g in `mygame/commands/defalt_cmdsets.py`") and reload the server.  From now on those with access can simply use `tweet <message>` to see the tweet posted using the preset Twitter account.
+We default to limiting tweet access to players with `Immortals`-level access *or* to those players that have the permission "tweet" (allow individual characters to tweet with `@perm/player playername = tweet`). You may change the [lock](Locks) as you feel is appropriate. Change the overall permission to `Players` if you want everyone to be able to tweet. 
+
+Now add this command to your default command set (e.g in `mygame/commands/defalt_cmdsets.py`") and reload the server. From now on those with access can simply use `tweet <message>` to see the tweet posted from the game's Twitter account.
 
 ## Next Steps
 

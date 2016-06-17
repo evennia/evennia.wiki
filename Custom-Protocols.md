@@ -13,21 +13,21 @@ Evennia has a plugin-system that add the protocol as a new "service" to the appl
 
 Take a look at `evennia/server/portal/portal.py`, notably the sections towards the end of that file. These are where the various in-built services like telnet, ssh, webclient etc are added to the Portal (there is an equivalent but shorter list in `evennia/server/server.py`). 
 
-To add a new service of your own (for example your own custom client protocol) to the Portal or Server, create a new module in `mygame/server/conf/`. Let's call it `myproc_plugin.py`. We need to tell the Server or Portal that they need to import this module. In `mygame/server/conf/settings.py`, add one of the following: 
+To add a new service of your own (for example your own custom client protocol) to the Portal or Server, look at  `mygame/server/conf/server_services_plugins` and `portal_services_plugins`. By default Evennia will look into these modules to find plugins. If you wanted to have it look for more modules, you could do the following: 
 
 ```python
     # add to the Server
-    SERVER_SERVICES_PLUGIN_MODULES.append('server.conf.myproc_plugin')
+    SERVER_SERVICES_PLUGIN_MODULES.append('server.conf.my_server_plugins')
     # or, if you want to add to the Portal
-    PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.myproc_plugin') 
+    PORTAL_SERVICES_PLUGIN_MODULES.append('server.conf.my_portal_plugins') 
 ```
 
 This module can contain whatever you need to define your protocol, but it *must* contain a function `start_plugin_services(app)`. This is called by the Portal as part of its upstart. The function `start_plugin_services` must contain all startup code the server need.  The `app` argument is a reference to the Portal/Server application itself so the custom service can be added to it. The function should not return anything. 
 
-This is how it can look: 
+This is how it looks: 
 
 ```python
-    # mygame/server/conf/myproc_plugin.py
+    # mygame/server/conf/portal_services_plugins.py
     
     # here the new Portal Twisted protocol is defined
     class MyOwnFactory( ... ):
@@ -82,7 +82,8 @@ The Session class must implement the following method hooks (which must be named
  
 - `disconnect()` - called when manually disconnecting. Must call the protocol-specific disconnect method (e.g. `connectionLost` above)
 - `data_in(text=None **kwargs)` - data from player to Evennia. This is usually just a wrapper for whatever input method the protocol actually uses but keeps the protocol consistent. It usually sends its data on to `self.sessionhandler.data_in`.
-- `data_out(text=None, **kwargs)` - data from Evennia to player. This method should handle any protocol-specific processing before relaying data on to a send-method like `self.sendLine()` mentioned above. The optional keyword arguments can be used to relay options etc to the protocol. In the example of telnet the keywords are flags for how the text should be parsed for ANSI sequences. From inside Evennia, `data_out` is often called with the alias `msg` instead.
+- `send_<outcommandname>(*args, **kwargs)` - these function represent the last server-side part of the [outgoing message path](Messagepath#the-outgoing-message-path). The sessionhandler will match the outputcommand to a method named `send_<outcommandname>` and pass in its arguments and keywords. A special keyword is `options` which is reserved for passing along special instructions to this method, like "raw" or "noparse". The methods are expected to convert this command into something that makes sense for the connected client. To take the example of the telnet session, its `send_text` method will parse the single string argument for ANSI codes etc, then use `self.sendLine` to pass the text to the client. 
+- `send_default(cmdname, *args, **kwargs)` - this function will be called when no specific send_*` method was found for a given outcommand. It can often be used to pass on instructions the client is expected to handle without the server needing to know or pre-parse the details.
 
 ## Assorted notes
 

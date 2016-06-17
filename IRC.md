@@ -13,7 +13,7 @@ To configure IRC, you'll need to activate it in your settings file.
     IRC_ENABLED = True
 ```
 
-Start Evennia and log in as a privileged user. You should now have a new command availabele: `@irc2chan`. This command is called like this:
+Start Evennia and log in as a privileged user. You should now have a new command available: `@irc2chan`. This command is called like this:
 
      @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
 

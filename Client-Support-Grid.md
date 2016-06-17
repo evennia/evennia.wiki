@@ -1,0 +1,46 @@
+This grid tries to gather Evennia-specific knowledge about the various clients and protocols used with Evennia. For now it's just a semi-empty template. Everyone's welcome to report their findings.
+
+##### Legend: 
+
+ - **Name**: The name of the client. If it's only available for a specific OS, it can be noted here too.
+ - **Version**: Which version or range of client versions were tested.
+ - **Comments**: Any comments or quirks on using this client with Evennia should be added here. Also note if some other protocol than Telnet is used (like Websockets, SSH etc). 
+
+### Client Grid
+
+Name                   | Version  | Comments
+-----------------------|:----------:|-------------
+[Evennia webclient][1] | 0.6  | Uses WS/AJAX. [Current client issues][2]
+[tintin++][3]          | 2.0+ | No MXP support
+[tinyfugue][4]         | 5.0+ | No UTF-8 support
+[MUSHclient][5](Win)   | 4.94 | NAWS reports full text area
+[Zmud][6](Win)         | 7.21 | *UNTESTED*              
+[Cmud][7](Win)         | v3   | *UNTESTED*   
+[Potato][8]            | 2.0  | *UNTESTED* 
+[Mudlet][9]            | 3.0+ | *UNTESTED* 
+[SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
+[Atlantis][11](Mac)    | 0.9.9.4 | *UNTESTED* 
+[GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes
+[BeipMU][13](Win)      | 3.0.250 | No MXP/UTF-8 support
+[MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
+[MUDMaster][15](IOS)   | 1.3.1 | *UNTESTED* 
+[BlowTorch][16](Andr)  | 1.1.3 | *UNTESTED*
+[Mukluk][17](Andr)     | 2015.11.20| Telnet NOP displays as spurious character. Has UTF-8/Emoji support.
+
+[1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
+[2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
+[3]: http://tintin.sourceforge.net/
+[4]: http://tinyfugue.sourceforge.net/
+[5]: http://mushclient.com/
+[6]: http://forums.zuggsoft.com/index.php?page=4&action=file&file_id=65
+[7]: http://forums.zuggsoft.com/index.php?page=4&action=category&cat_id=11
+[8]: http://www.potatomushclient.com/
+[9]: http://www.mudlet.org/
+[10]: https://archive.org/details/tucows_196173_SimpleMU_MU_Client
+[11]: http://www.riverdark.net/atlantis/
+[12]: https://sourceforge.net/projects/g-mud/
+[13]: http://www.beipmu.com/
+[14]: https://itunes.apple.com/us/app/mudrammer-a-modern-mud-client/id597157072
+[15]: https://itunes.apple.com/us/app/mudmaster/id341160033
+[16]: http://bt.happygoatstudios.com/
+[17]: https://play.google.com/store/apps/details?id=com.crap.mukluk

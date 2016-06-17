@@ -7,7 +7,9 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Getting Started - Installing Evennia](Getting Started)
 - [Starting, stopping, reloading and resetting Evennia](Start Stop Reload)
 - [Keeping your game up to date](Updating Your Game)
+ - [Resetting your database](https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database)
 - [Making your game available online](Online Setup)
+- [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md) at the online [Evennia game index](http://games.evennia.com)
 
 ### Customizing the server
 
@@ -25,6 +27,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 ### Administrating the running game
 
+- [Supported clients](Client Support Grid) (grid of known client issues)
 - [Changing Permissions](Building Permissions) of users
 - [Banning](Banning) and deleting users
 

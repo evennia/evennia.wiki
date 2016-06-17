@@ -24,7 +24,7 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
        
         def at_object_creation(self):
             "called only when the object is first created"
-            TICKER_HANDLER.add(self, 60 * 60, hook_key="at_weather_update")
+            TICKER_HANDLER.add(60 * 60, self.at_weather_update)
 
         def at_weather_update(self, *args, **kwargs):
             "ticked at regular intervals"
@@ -34,6 +34,6 @@ We will assume you know how to make your own Typeclasses. If not see one of the 
 
 In the `at_object_creation` method, we simply added ourselves to the TickerHandler and tell it to call `at_weather_update` every hour (`60*60` seconds). During testing you might want to play with a shorter time duration.
 
-For this to work we also create a custom hook `at_weather_update(*args, **kwargs)`, which is the call sign required by TickerHandler hooks. Note that if we didn't want to come up with our own hook-name we could just have called it `at_tick`, which is what TickerHandler calls by default. 
+For this to work we also create a custom hook `at_weather_update(*args, **kwargs)`, which is the call sign required by TickerHandler hooks.
 
 Henceforth the room will inform everyone inside it when the weather changes. This particular example is of course very simplistic - the weather echoes are just randomly chosen and don't care what weather came before it. Expanding it to be more realistic is a useful exercise. 

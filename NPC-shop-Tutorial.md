@@ -1,5 +1,3 @@
-*Note: This tutorial is under development and is not tested yet. Feedback is welcome.*
-
 This tutorial will describe how to make an NPC-run shop. We will make use of the [EvMenu](EvMenu) system to present shoppers with a menu where they can buy things from the store's stock.  
 
 Our shop extends over two rooms - a "front" room open to the shop's customers and a locked "store room" holding the wares the shop should be able to sell. We aim for the following features: 
@@ -65,6 +63,12 @@ def menunode_shopfront(caller):
 
     shopname = caller.location.key     
     wares = caller.location.db.storeroom.contents  
+
+    #Wares includes all items inside the storeroom, including the 
+    #door! Let's remove that from our for sale list.
+    for ware in wares:
+        if ware.key=="door":
+            wares.remove(ware)
 
     text = "*** Welcome to %s! ***\n" % shopname    
     if wares:
@@ -159,7 +163,7 @@ class CmdBuy(Command):
                       allow_quit=True)
 ```
 
-This will launch the menu. EvMenu instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
+This will launch the menu. The `EvMenu` instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
 
 ```python
 from evennia import CmdSet
@@ -181,16 +185,18 @@ For testing we could easily add these features manually to a room using `@py` or
 ```python
 # bottom of mygame/typeclasses/npcshop.py
 
-from evennia import DefaultRoom, DefaultExit
+from evennia import DefaultRoom, DefaultExit, DefaultObject
 from evennia.utils.create import create_object
 
 # class for our front shop room
 class NPCShop(DefaultRoom):
     def at_object_creation(self):
-        self.cmdset.add(ShopCmdSet)
+        # we could also use add(ShopCmdSet, permanent=True)
+        self.cmdset.add_default(ShopCmdSet)
         self.db.storerroom = None
 
-# command to build a complete shop
+# command to build a complete shop (the Command base class 
+# should already have been imported earlier in this file)
 class CmdBuildShop(Command):
     """
     Build a new shop
@@ -214,35 +220,38 @@ class CmdBuildShop(Command):
         if not self.args:
             self.msg("Usage: @buildshop <storename>")
             return 
-         # create the shop and storeroom
-         shopname = self.args.strip()
-         shop = create_object(NPCShop, 
-                              key=shopname,
-                              location=None)
-         storeroom = create_object(DefaultRoom,
-                              key="%s-storage" % shopname,
-                              location=None)
-         shop.db.storeroom = storeroom
-         # create a door between the two
-         shop_exit = create_object(DefaultExit, 
-                                   key="back door",
-                                   aliases=["storage", "store room"],
-                                   location=shop,
-                                   destination=storeroom)
-         storeroom_exit = create_object(DefaultExit,
-                                   key="door",
-                                   location=storeroom,
-                                   destination=shop)
-         # make a key for accessing the store room
-         storeroom_key_name = "%s-storekey" % shopname
-         storeroom_key = create_object(DefaultObject,
-                                        key=storeroom_key_name,
-                                        location=shop)
-         # only allow chars with this key to enter the store room
-         shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
+        # create the shop and storeroom
+        shopname = self.args.strip()
+        shop = create_object(NPCShop, 
+                             key=shopname,
+                             location=None)
+        storeroom = create_object(DefaultRoom,
+                             key="%s-storage" % shopname,
+                             location=None)
+        shop.db.storeroom = storeroom
+        # create a door between the two
+        shop_exit = create_object(DefaultExit, 
+                                  key="back door",
+                                  aliases=["storage", "store room"],
+                                  location=shop,
+                                  destination=storeroom)
+        storeroom_exit = create_object(DefaultExit,
+                                  key="door",
+                                  location=storeroom,
+                                  destination=shop)
+        # make a key for accessing the store room
+        storeroom_key_name = "%s-storekey" % shopname
+        storeroom_key = create_object(DefaultObject,
+                                       key=storeroom_key_name,
+                                       location=shop)
+        # only allow chars with this key to enter the store room
+        shop_exit.locks.add("traverse:holds(%s)" % storeroom_key_name)
+
+        # inform the builder about progress
+        self.caller.msg("The shop %s was created!" % shop)
 ```
 
-Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. 
+Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@telelport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
 
 To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object named `<shopname>-storekey`. We even create such a key object and drop it in the shop for the new shop keeper to pick up.
 
@@ -252,6 +261,12 @@ To avoid customers walking in and stealing everything, we create a [Lock](Locks)
 
 ### The shop is open for business!
 
-We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves - we leave this as an exercise. 
+We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. Our shop does have some shortcomings: 
+
+- For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves.
+- We manually remove the "door" exit from our items for sale. But what if there are other unsellable items in the store room? What is the shop owner walks in there - anyone in the store could then buy them for 1 gold.
+- What if someone else were to buy the item we're looking at just before we decide to buy it? It would then be gone and the counter be wrong - the shop would pass us the next item in the list.
+
+Fixing these issues are left as an exercise. 
 
 If you want to keep the shop fully NPC-run you could add a [Script](Scripts) to restock the shop's store room regularly. This shop example could also easily be owned by a human Player (run for them by a hired NPC) - the shop owner would get the key to the store room and be responsible for keeping it well stocked.

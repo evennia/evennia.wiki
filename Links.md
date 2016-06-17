@@ -8,11 +8,16 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia forums/mailing list](http://groups.google.com/group/evennia) - Web interface to our google group.
 - [Evennia development blog](http://evennia.blogspot.se/) - Musings from the lead developer.
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) - Read and download offline in html, PDF or epub formats.
+- [Evennia game directory](http://evennia-game-directory.appspot.com/) - An experimental automated listing of Evennia games.
 
 ### Evennia game projects
 
 *Let us know if you don't find your project here!*
 
+- [The world of Cool battles](http://wcb.battlestudio.com/) - Open to try out! A fun combat-arena oriented Evennia game, code also available on github.
+- [ArxMUSH](http://play.arxmush.org/) - A comprehensive MUSH done in Evennia, in beta-testing
+- [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
+- [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
 - [mu2chan](http://mu2ch.epac.to:8000/webclient/) ([repo](https://github.com/op-hui/mu2ch)) - Russian-only community built around the "mythology" of Russian message boards, using Evennia.
 - [Project Redshift](http://optionalrealities.com/forums/index.php?board=1.0) - Sci-fi RPI-mud under development, using Evennia.
 - [Eidy](http://www.eidy.org/) - Educational game project aiming to use Evennia in combination with a minecraft-like client. 
@@ -24,6 +29,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Arise and Wreak](https://anwmud.wordpress.com/) - MUD under development, using Evennia.
 - [Ellorias](https://sites.google.com/site/elloriasgame/) - MUD under development, using Evennia.
 - [Deep Shadows](https://www.deepshadowsmush.com/) - Shadowrun MUSH under development, using Evennia.
+- *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
 - [Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
 
 ### Third-party Evennia utilities and resources

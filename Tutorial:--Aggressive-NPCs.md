@@ -82,10 +82,13 @@ You'll also see that we have added a 'look' into this code, this is because by d
 ```
 
 Now that's done, let's create an NPC and make it aggressive.
+
 ```
 @reload
-@create/drop Orc:game.gamesrc.objects.npc.Npc
+@create/drop Orc:npc.Npc
 ```
+
+(you could also give the path as `typeclasses.npc.Npc`, but Evennia will look into the `typeclasses` folder automatically so this is a little shorter). 
 
 When you enter the aggressive NPC's location, it will default to using its peaceful action.
 

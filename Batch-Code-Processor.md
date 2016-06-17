@@ -10,7 +10,7 @@ The batch-command processor is a superuser-only function, invoked by
 
 Where `path.to.batchcodefile` is the path to a *batch-code file*. Such a file should have a name ending in "`.py`" (but you shouldn't include that when you batch-run the file from the game below). The path is given like a python path relative to a folder you define to hold your batch files, set by `BATCH_IMPORT_PATH` in your settings. Default folder is (assuming your game is called "mygame") `mygame/world/`. So if you want to run the example batch file in `mygame/world/batch_code.py`, you could simply use
 
-     > @batchcommand batch_code
+     > @batchcode batch_code
 
 This will try to run through the entire batch file in one go. For more gradual, *interactive* control you can use the `/interactive` switch.  The switch `/debug` will put the processor in *debug* mode. Read below for more info. 
 
@@ -42,7 +42,7 @@ Below is a version of the example file found in `evennia/contrib/tutorial_exampl
     
     from evennia.utils import create, search
     from evennia.contrib.tutorial_examples import red_button
-    from typeclasses.objects Object
+    from typeclasses.objects import Object
     
     limbo = search.objects(caller, 'Limbo', global_search=True)[0]
     
@@ -63,7 +63,8 @@ Below is a version of the example file found in `evennia/contrib/tutorial_exampl
     table = create.create_object(Object, key="Blue Table", location=limbo)
     chair = create.create_object(Object, key="Blue Chair", location=limbo)
     
-    string = "A %s and %s were created. If debug was active, they were deleted again." 
+    string = "A %s and %s were created. If debug was active, " \
+             "they were deleted again." 
     caller.msg(string % (table, chair))
 ```
 
@@ -75,7 +76,7 @@ Try to run the example script with
 
      > @batchcode/debug tutorial_examples.batch_code
 
-The batch script will run to the end and tell you it completed. You will also get messages that the button and the two pieces of furniture where created.  Look around and you should see the button there. But you won't see any chair nor a table! This is because we ran this with the `/debug` switch. The debug mode of the processor is intended to be used when you test out a script. Maybe you are looking for bugs in your code or try to see if things behave as they should. Running the script over and over would then create an ever-growing stack of buttons, chairs and tables, all with the same name. You would have to go back and painstakingly delete them later. The debug mode simply tries to automatically delete the objects that where created so as to not crowd the room with unwanted objects. 
+The batch script will run to the end and tell you it completed. You will also get messages that the button and the two pieces of furniture were created.  Look around and you should see the button there. But you won't see any chair nor a table! This is because we ran this with the `/debug` switch. The debug mode of the processor is intended to be used when you test out a script. Maybe you are looking for bugs in your code or try to see if things behave as they should. Running the script over and over would then create an ever-growing stack of buttons, chairs and tables, all with the same name. You would have to go back and painstakingly delete them later. The debug mode simply tries to automatically delete the objects that were created so as to not crowd the room with unwanted objects. 
 
 The second `#CODE` block supplies the variable names `table` and `chair`, which match the actual variables we later assign our new objects to. In debug mode the batch-code processor will look for these references and simply run `delete()` on them. Since the button-creating block does not define any such variables the processor can't help us there - meaning the button stays also in debug mode. 
 

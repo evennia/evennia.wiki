@@ -10,7 +10,7 @@ This concerns development of the Evennia web presence.
  
 1. ~~[#553](https://github.com/evennia/evennia/issues/553) Resolve web customization issues~~
 1. [#533](https://github.com/evennia/evennia/issues/533) Make a more convenient Player/Character creation web interface
-1. [#613](https://github.com/evennia/evennia/issues/613) Expand the webclient UI and featureset. Allow the UI to be customizable.
+1. ~~[#613](https://github.com/evennia/evennia/issues/613) Expand the webclient UI and featureset. Allow the UI to be customizable.~~
 
 ## `contrib/` cleanup milestone
 
@@ -28,7 +28,7 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. ~~[#604](https://github.com/evennia/evennia/issues/604) **Game initializer script**~~ - this will probably merge with a general restructuring of the entire package (see next section).
  1. ~~**Merge manage.py into evennia.py**~~ for succinctness 
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for the main sub-packages in `evennia/`
- 1. [#846](https://github.com/evennia/evennia/issues/846) **Establish third-party-client support grid** - this will likely lead to updates in handhshake protocol and OOB extensions. 
+ 1. ~~[#846](https://github.com/evennia/evennia/issues/846) **Establish third-party-client support grid** - this will likely lead to updates in handhshake protocol and OOB extensions.~~
  1. Finish [Web expansion milestone](https://github.com/evennia/evennia/wiki/Roadmap#Web_expansion_milestone) in order to present a coherent web presence.
  1. **Move to a master/stable cycle** with formal releases (probably in a "stable" branch). Versioning scheme is not yet determined at this point.
  1. An evennia **Pypi release package** for "stable" releases. 

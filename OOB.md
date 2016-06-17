@@ -1,5 +1,7 @@
 [](Out-of-band communication.)
 
+*Note: This page is deprecated and will be removed*
+
 *Out-of-band data* (OOB) is data sent between Evennia and the user's client without this data appearing in the client's text window. The OOB data is not (in its raw form) intended for the user's eyes, but is used to control the client (and for the client to request various services from the server). A classical example of OOB is to have a healthbar in the client that updates whenever the character's health changes. This updating happens also if the player inputs no commands to the mud (for example when healing or being affected by a poison).  Other examples might be to provide information for an automapper or to control a completely custom web client.  
 
 Evennia allows you to completely customize what kind of controls your game will offer to clients.

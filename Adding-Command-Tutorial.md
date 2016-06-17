@@ -38,7 +38,7 @@ Let's assume you have just downloaded Evennia, installed it and created your gam
 
 ## Step 2: Adding the Command to a default Cmdset
 
-The command is not available to use until it is part of a Command Set. In this example we will go the easiest route and add it to the default Character command set we already prepared. 
+The command is not available to use until it is part of a [Command Set](Command Sets). In this example we will go the easiest route and add it to the default Character command set we already prepared. 
 
 1. Edit `mygame/commands/default_cmdsets.py`
 1. Import your new command with  `from commands.command import CmdEcho`.
@@ -72,14 +72,15 @@ See [Commands](Commands) for many more details and possibilities when defining C
 
 ## Adding the command to specific object types
 
-You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example. The cmdset system is very generic. You can create your own cmdsets (let's say in a module `mycmdsets.py`) and add them to objects as you please (how to control how they merge is described in detail in the [Command Set documentation](Commands#Command_Sets)).
+You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example. The cmdset system is very generic. You can create your own cmdsets (let's say in a module `mycmdsets.py`) and add them to objects as you please (how to control how they merge is described in detail in the [Command Set documentation](Command Sets)).
 
 ```python
     # file mygame/commands/mycmdsets.py
     #[...]
     from commands.command import CmdEcho
+    from evennia import CmdSet
     #[...]
-    class MyCmdSet(default_cmds.CmdSet):
+    class MyCmdSet(CmdSet):
         
         key = MyCmdSet
     
@@ -88,7 +89,7 @@ You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example
 ```
 Now you just need to add this to an object. To test things (as superuser) you can do
 
-     @py self.cmdset.add("cmdset.MyCmdSet")
+     @py self.cmdset.add("mycmdsets.MyCmdSet")
 
 This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
 
@@ -102,14 +103,14 @@ To make sure all new created objects get your new merged set, put the `cmdset.ad
         
         def at_object_creation(self):
             "called when the object is first created"
-            self.cmdset.add("cmdset.MyCmdSet")
+            self.cmdset.add("mycmdset.MyCmdSet")
 ```           
 
 All new objects of this typeclass will now start with this cmdset. 
 
 *Note:* An important caveat with this is that `at_object_creation` is only called *once*, when the object is first created. This means that if you already have existing objects in your databases using that typeclass, they will not have been initiated the same way. There are many ways to update them; since it's a one-time update you can usually just simply loop through them. As superuser, try the following: 
 
-     @py from typeclasses.objects import MyObject; [o.cmdset.add("cmdset.MyCmdSet") for o in MyObject.objects.all()]
+     @py from typeclasses.objects import MyObject; [o.cmdset.add("mycmdset.MyCmdSet") for o in MyObject.objects.all()]
 
 This goes through all objects in your database having the right typeclass, adding the new cmdset to each. The good news is that you only have to do this if you want to post-add *cmdsets*. If you just want to add a new *command*, you can simply add that command to the cmdset's `at_cmdset_creation` and `@reload`.
 

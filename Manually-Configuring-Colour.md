@@ -37,25 +37,25 @@ Let's make sure that new characters are created of this type. Edit your `mygame/
 
 ## Overload the `msg()` method
 
-Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function.  The `msg` method call is found in `evennia/objects/objects.py` and is called like this: 
+Next we need to overload the `msg()` method. What we want is to check the configuration value before calling the main function.  The original `msg` method call is seen in `evennia/objects/objects.py` and is called like this: 
 
 ```python
-    msg(self, text=None, from_obj=None, sessid=0, **kwargs):
+    msg(self, text=None, from_obj=None, session=None, **kwargs):
 ```
 
 As long as we define a method on our custom object with the same name and keep the same number of arguments/keywords we will overload the original. Here's how it could look:
 
 ```python    
-    msg(self, text=None, from_obj=None, sessid=0, **kwargs):
-        "our custom msg()"        
-        if self.db.config_colour is not None: # this would mean it was not set
-            kwargs["ansi"] = self.db.config_colour
-        self.dbobj.msg(message, from_obj=from_obj, sessid=sessid, **kwargs)
+    class ColourableCharacter(Character):
+        # [...]
+        msg(self, text=None, from_obj=None, session=None, **kwargs):
+            "our custom msg()"        
+            if self.db.config_colour is not None: # this would mean it was not set
+                kwargs["ansi"] = self.db.config_colour
+            super(MyCharacter, self).msg(text=text, from_obj=from_obj, session=session, **kwargs)
 ``` 
 
-Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument into the main `msg()` method. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). 
-
-Since we put this custom `msg()` in our typeclass `ColourableCharacter`, it will be searched for and called rather than the default method on `ObjectDB` (which we now instead call manually).
+Above we create a custom version of the `msg()` method. If the configuration Attribute is set, it adds the "ansi" keyword argument and calls the parent's `msg()` as usual. This keyword will override whatever Evennia has determined the client to support (so even if your client supports colours, you can turn it off). You need to `@reload` before your changes become visible.
 
 There we go! Just flip the attribute `config_colour` to False and your users will not see any colour. As superuser (assuming you use the Typeclass `ColourableCharacter`) you can test this with the `@py` command: 
 
@@ -70,7 +70,7 @@ In `mygame/commands`, create a new file, call it for example `configcmds.py` (it
 ```python
     from evennia import default_cmds
 
-    class ConfigColourCmd(default_cmds.MuxCommand):
+    class CmdConfigColour(default_cmds.MuxCommand):
         """
         Configures your colour
     
@@ -96,7 +96,7 @@ In `mygame/commands`, create a new file, call it for example `configcmds.py` (it
             self.caller.msg("Colour was turned %s." % self.args)
 ```
 
-Lastly, we make this command available to the user by adding it to the default `CharacterCmdSet` in in `mygame/commands/default_cmdsets.py` and reloading the server.
+Lastly, we make this command available to the user by adding it to the default `CharacterCmdSet` in `mygame/commands/default_cmdsets.py` and reloading the server.
 
 ## More colours
 
@@ -104,5 +104,5 @@ Apart from ANSI colours, Evennia also supports **Xterm256** colours (See [Colour
 
 To get a better understanding of how `msg()` works with keywords, you can try this as superuser: 
 
-    @py self.msg("123Dark blue with xterm256, bright blue with ANSI", xterm256=True)
-    @py self.msg("{gThis should be uncoloured", nomarkup=True)
+    @py self.msg("|123Dark blue with xterm256, bright blue with ANSI", xterm256=True)
+    @py self.msg("|gThis should be uncoloured", nomarkup=True)

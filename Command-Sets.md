@@ -48,38 +48,38 @@ Except for the unloggedin cmdset, cmdsets stored on these various levels are mer
 A CmdSet is, as most things in Evennia, defined as a Python class inheriting from the correct parent (`evennia.CmdSet`, which is a shortcut to `evennia.commands.cmdset.CmdSet`). The CmdSet class only needs to define one method, called `at_cmdset_creation()`. All other class parameters are optional, but are used for more advanced set manipulation and coding (see the [merge rules](#merge-rules) section). 
 
 ```python
-    # file mygame/commands/mycmdset.py
+# file mygame/commands/mycmdset.py
 
-    from evennia import CmdSet
+from evennia import CmdSet
 
-    # this is a theoretical custom module with commands we 
-    # created previously: mygame/commands/mycommands.py
-    from commands import mycommands
+# this is a theoretical custom module with commands we 
+# created previously: mygame/commands/mycommands.py
+from commands import mycommands
 
-    class MyCmdSet(CmdSet):    
-        def at_cmdset_creation(self):
-            """
-            The only thing this method should need
-            to do is to add commands to the set.
-            """ 
-            self.add(mycommands.MyCommand1())
-            self.add(mycommands.MyCommand2())
-            self.add(mycommands.MyCommand3())
+class MyCmdSet(CmdSet):    
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.
+        """ 
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())
 ```
 
 The CmdSet's `add()` method can also take another CmdSet as input. In this case all the commands from that CmdSet will be appended to this one as if you added them line by line:
 
 ```python
-       def at_cmdset_creation(): 
-           ...
-           self.add(AdditionalCmdSet) # adds all command from this set
-           ...
+    def at_cmdset_creation(): 
+        ...
+        self.add(AdditionalCmdSet) # adds all command from this set
+        ...
 ```
 
 If you added your command to an existing cmdset (like to the default cmdset), that set is already loaded into memory. You need to make the server aware of the code changes: 
 
 ```
-    @reload 
+@reload 
 ```
 
 You should now be able to use the command. 
@@ -87,22 +87,41 @@ You should now be able to use the command.
 If you created a new, fresh cmdset, this must be added to an object in order to make the commands within available. A simple way to temporarily test a cmdset on yourself is use the `@py` command to execute a python snippet:
 
 ```python
-    @py self.cmdset.add('commands.mycmdset.MyCmdSet')
+@py self.cmdset.add('commands.mycmdset.MyCmdSet')
 ```
 
 This will stay with you until you `@reset` or `@shutdown` the server, or you run
 
 ```python
-    @py self.cmdset.delete('commands.mycmdset.MyCmdSet')
+@py self.cmdset.delete('commands.mycmdset.MyCmdSet')
 ```
 
-For a quick tutorial on setting up things more permanently  read the [Step by step tutorial](Adding Command Tutorial) for a different way of approaching it. Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
+Above a specific Cmdset class is removed. Calling `delete` without arguments will remove the latest added cmdset. 
+
+> Note: Command sets added using `cmdset.add` are by default *not* persistent in the database. 
+
+If you want the cmdset to survive a reload, you can do 
+
+```
+@py self.cmdset.add(commands.mycmdset.MyCmdSet, permanent=True)
+```
+
+or you could add the cmdset as the *default* cmdset: 
+
+```
+@py self.cmdset.add_default(commands.mycmdset.MyCmdSet)
+```
+
+An object can only have one "default" cmdset (but can also have none). This is meant as a safe fall-back even if all other cmdsets fail or are removed. It is always persistent and will not be affected by `cmdset.delete()`. To remove a default cmdset you must explicitly call `cmdset.remove_default()`.
+
+Command sets are often added to an object in its `at_object_creation` method. For more examples of adding commands, read the [Step by step tutorial](Adding Command Tutorial). Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
 ### Properties on command sets
 
 There are a few extra flags one can set on CmdSets in order to modify how they work. All are optional and will be set to defaults otherwise.  Since many of these relate to *merging* cmdsets you might want to read up on [next section](Command-Sets#Adding_and_merging_command_sets) for some of these to make sense.
 
-- `key` (string) - an identifier for the cmdset. This is optional but should be unique; it is used for display in lists but also to identify special merging behaviours using the `key_mergetype` dictionary below.  - `mergetype` (string) - one of "*Union*", "*Intersect*", "*Replace*" or "*Remove*".  - `priority` (int) - This defines the merge order and higher priority sets will take priority during merging. This value must be greater or equal to `-100`. Most in-game sets should have priorities between `0` and `100`. Evennia default sets have priorities as follows (these can be changed if you want a different distribution): 
+- `key` (string) - an identifier for the cmdset. This is optional but should be unique; it is used for display in lists but also to identify special merging behaviours using the `key_mergetype` dictionary below.  - `mergetype` (string) - one of "*Union*", "*Intersect*", "*Replace*" or "*Remove*".  
+- `priority` (int) - This defines the merge order and higher priority sets will take priority during merging. This value must be greater or equal to `-100`. Most in-game sets should have priorities between `0` and `100`. Evennia default sets have priorities as follows (these can be changed if you want a different distribution): 
     - EmptySet: `-101` (should be lower than all other sets)
     - SessionCmdSet: `-20`
     - PlayerCmdSet: `-10`
@@ -141,11 +160,11 @@ CmdSet merging is an advanced feature useful for implementing powerful game effe
 
 Basic rule is that command sets are merged in *reverse priority order*. That is, lower-prio sets are merged first and higher prio sets are merged "on top" of them. Think of it like a layered cake with the highest priority on top. 
 
-To further understand how sets merge, we need to define a little lingo. Let's call the first command set **A** and the second **B**. We will merge **A** onto **B**, so in code terms the command would be `object.cdmset.add(A)`, where we assume **B** was already the active cmdset on `object` since earlier.
+To further understand how sets merge, we need to define some examples. Let's call the first command set **A** and the second **B**. We assume **B** is the command set already active on our object and we will merge **A** onto **B**. In code terms this would be done by `object.cdmset.add(A)`. Remember, B is already active on `object` from before. 
 
-We let the **A** set have higher priority than **B**. A priority is simply an integer number. Default is 0, Evennia's in-built high-prio commands (intended to overrule others) have values of 9 or 10.
+We let the **A** set have higher priority than **B**. A priority is simply an integer number. As seen in the list above, Evennia's default cmdsets have priorities in the range `-101` to `120`. You are usually safe to use a priority of `0` or `1` for most game effects. 
 
-Both sets contain a number of commands identified by numbers, like `A1, A2` for set **A** and `B1, B2, B3, B4` for **B**. So for that example both sets contain commands with the same keys (or aliases) 1 and 2, whereas commands 3 and 4 are unique to **B**. To describe a merge between these sets, we would write {{{A1,A2 + B1,B2,B3,B4 = ?}}} where `?` is a list of commands that depend on which merge type **A** has, and which relative priorities the two sets have. By convention, we read this statement as "New command set **A** is merged onto the old command set **B** to form **?**".
+In our examples, both sets contain a number of commands which we'll identify by numbers, like `A1, A2` for set **A** and `B1, B2, B3, B4` for **B**. So for that example both sets contain commands with the same keys (or aliases) "1" and "2" (this could for example be "look" and "get" in the real game), whereas commands 3 and 4 are unique to **B**. To describe a merge between these sets, we would write `A1,A2 + B1,B2,B3,B4 = ?` where `?` is a list of commands that depend on which merge type **A** has, and which relative priorities the two sets have. By convention, we read this statement as "New command set **A** is merged onto the old command set **B** to form **?**".
 
 Below are the available merge types and how they work. Names are partly borrowed from [Set theory](http://en.wikipedia.org/wiki/Set_theory).
 
@@ -154,7 +173,7 @@ Below are the available merge types and how they work. Names are partly borrowed
          # Union
          A1,A2 + B1,B2,B3,B4 = A1,A2,B3,B4 
 
-- **Intersect** - Only commands found in *both* cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one's commands.  
+- **Intersect** - Only commands found in *both* cmdsets (i.e. which have the same keys) end up in the merged cmdset, with the higher-priority cmdset replacing the lower one's commands.
 
          # Intersect 
          A1,A3,A5 + B1,B2,B4,B5 = A1,A5
@@ -169,31 +188,42 @@ Below are the available merge types and how they work. Names are partly borrowed
          # Remove
          A1,A3 + B1,B2,B3,B4,B5 = B2,B4,B5
 
-Besides `priority` and `mergetype`, a command set also takes a few other variables to control how they merge:
+Besides `priority` and `mergetype`, a command-set also takes a few other variables to control how they merge:
 
-- `duplicates` (bool) - determines what happens when two sets of equal priority merge. Default is that the new set in the merger  (i.e.  **A** above) automatically takes precedence. But if *duplicates* is true, the result will be a merger with more than one of each name match.  This will usually lead to the player receiving a multiple-match error higher up the road, but can be good for things like cmdsets on non-player objects in a room, to allow the system to warn that more than one 'ball' in the room has the same 'kick' command defined on it, so it may offer a chance to  select which ball to kick ...  Allowing duplicates only makes sense for *Union* and *Intersect*, the setting is ignored for the other mergetypes.
-- `key_mergetypes` (dict) - allows the cmdset to define a unique mergetype for particular cmdsets, identified by their cmdset-key.  Format is `{CmdSetkey:mergetype}`. Example: `{'Myevilcmdset','Replace'}` which would make sure for this set to always use 'Replace' on the cmdset with the key `Myevilcmdset` only, no matter what the main `mergetype` is set to. The `key_mergetypes` dictionary *can only work on the cmdset we merge onto*. When using `key_mergetypes` it is thus important to consider the merge priorities - you must make sure that you pick a priority *between* the cmdset you want to detect and the next higher one, if any. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set when it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"}`. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B.  Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately.
+- `duplicates` (bool) - determines what happens when two sets of equal priority merge. Default is that the new set in the merger  (i.e.  **A** above) automatically takes precedence. But if *duplicates* is true, the result will be a merger with more than one of each name match.  This will usually lead to the player receiving a multiple-match error higher up the road, but can be good for things like cmdsets on non-player objects in a room, to allow the system to warn that more than one 'ball' in the room has the same 'kick' command defined on it and offer a chance to  select which ball to kick ...  Allowing duplicates only makes sense for *Union* and *Intersect*, the setting is ignored for the other mergetypes.
+- `key_mergetypes` (dict) - allows the cmdset to define a unique mergetype for particular cmdsets, identified by their cmdset `key`.  Format is `{CmdSetkey:mergetype}`. Example: `{'Myevilcmdset','Replace'}` which would make sure for this set to always use 'Replace' on the cmdset with the key `Myevilcmdset` only, no matter what the main `mergetype` is set to. 
+
+> Warning: The `key_mergetypes` dictionary *can only work on the cmdset we merge onto*. When using `key_mergetypes` it is thus important to consider the merge priorities - you must make sure that you pick a priority *between* the cmdset you want to detect and the next higher one, if any. That is, if we define a cmdset with a high priority and set it to affect a cmdset that is far down in the merge stack, we would not "see" that set when it's time for us to merge. Example: Merge stack is `A(prio=-10), B(prio=-5), C(prio=0), D(prio=5)`. We now merge a cmdset `E(prio=10)` onto this stack, with a `key_mergetype={"B":"Replace"}`. But priorities dictate that we won't be merged onto B, we will be merged onto E (which is a merger of the lower-prio sets at this point). Since we are merging onto E and not B, our `key_mergetype` directive won't trigger. To make sure it works we must make sure we merge onto B.  Setting E's priority to, say, -4 will make sure to merge it onto B and affect it appropriately.
 
 More advanced cmdset example: 
 
 ```python
-    class MyCmdSet(CmdSet):
+from commands import mycommands
+
+class MyCmdSet(CmdSet):
     
-        key = "MyCmdSet"
-        priority = 4
-        mergetype = "Replace"
-        key_mergetypes = {'MyOtherCmdSet':'Union'}  
+    key = "MyCmdSet"
+    priority = 4
+    mergetype = "Replace"
+    key_mergetypes = {'MyOtherCmdSet':'Union'}  
     
-        def at_cmdset_creation(self):
-            """
-            The only thing this method should need
-            to do is to add commands to the set.
-            """     
-            self.add(mycommands.MyCommand1())
-            self.add(mycommands.MyCommand2())
-            self.add(mycommands.MyCommand3())
+    def at_cmdset_creation(self):
+        """
+        The only thing this method should need
+        to do is to add commands to the set.
+        """     
+        self.add(mycommands.MyCommand1())
+        self.add(mycommands.MyCommand2())
+        self.add(mycommands.MyCommand3())
 ```
 
 ### Assorted notes
 
-It is very important to remember that two commands are compared *both* by their `key` properties *and* by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the same.
+It is very important to remember that two commands are compared *both* by their `key` properties *and* by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the *same*. So consider these two Commands:
+
+ - A Command with key "kick" and alias "fight"
+ - A Command with key "punch" and alias "fight"
+
+During the cmdset merging (which happens all the time since also things like channel commands and exits are merged in), these two commands will be considered *identical* since they share alias. It means only one of them will remain after the merger. Each will also be compared with all other commands having any combination of the keys and/or aliases "kick", "punch" or "fight".
+
+... So avoid duplicate aliases, it will only cause confusion. 

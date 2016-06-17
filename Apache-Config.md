@@ -1,6 +1,6 @@
 [](Optional info for using Apache as a webserver instead of Evennia's own.)
 
-**Warning**: This information is presented as a convenience, using another webserver than Evennia's own is not directly supported and you are on your own if you want to do so.  Evennia's webserver works out of the box without any extra configuration and also runs in-process making sure to avoid caching race conditions. The browser web client will most likely not work to work (at least not without tweaking) on a third-party web server.
+**Warning**: This information is presented as a convenience, using another webserver than Evennia's own is not directly supported and you are on your own if you want to do so.  Evennia's webserver works out of the box without any extra configuration and also runs in-process making sure to avoid caching race conditions. The browser web client will most likely not work (at least not without tweaking) on a third-party web server.
 
 You can run Evennia's web front end with [apache2](http://httpd.apache.org/) and [mod_wsgi](http://code.google.com/p/modwsgi/). However, there seems to be no reason why the codebase should not also work with other modern web servers like nginx/lighttpd + gunicorn, Tornado, uwsgi, etc.
 

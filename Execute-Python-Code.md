@@ -82,4 +82,4 @@ It's recommended that you get a more fully featured Python interpreter like [iPy
     In [2]: evennia.managers.objects.all()
     Out[3]: [<ObjectDB: Harry>, <ObjectDB: Limbo>, ...]
 
-See the page about the [ev API](ev API) for more things to explore. 
+See the page about the [Evennia-API](Evennia-API) for more things to explore. 
