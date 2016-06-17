@@ -50,7 +50,7 @@ is also an Player/OOC version that makes sure caller is a Player object.
 
 
 ### MuxCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -87,7 +87,7 @@ at_pre_cmd(self)
  > This hook is called before self.parse() on all commands
 
 ### MuxCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L145)]
 
 ```python
 func(self)
@@ -172,7 +172,7 @@ parse(self)
 -------------------
 
 ## MuxPlayerCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L180)]
 
 
  > This is an on-Player version of the MuxCommand. Since these commands sit
@@ -190,7 +190,7 @@ parse(self)
 
 
 ### MuxPlayerCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -227,7 +227,7 @@ at_pre_cmd(self)
  > This hook is called before self.parse() on all commands
 
 ### MuxPlayerCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L145)]
 
 ```python
 func(self)
@@ -252,7 +252,7 @@ has_perm(self, srcobj)
  > are satisfied using the default check in Command.
 
 ### MuxPlayerCommand.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L179)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L194)]
 
 ```python
 parse(self)

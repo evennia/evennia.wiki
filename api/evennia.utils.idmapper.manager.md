@@ -51,7 +51,7 @@ IDmapper extension to the default manager.
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/idmapper/manager.py#L15)]
 
 ```python
-get(self, **kwargs)
+get(self, *args, **kwargs)
 ```
 
 

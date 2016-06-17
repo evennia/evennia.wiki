@@ -28,16 +28,17 @@ game world, policy info, rules and similar.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - newobject
+    - [LockHandler](evennia.locks.lockhandler#lockhandler)
+    - [TagHandler](evennia.typeclasses.tags#taghandler)
+    - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - _**[HelpEntry](evennia.help.models#helpentry)**_
 - Manager
   - [HelpEntryManager](evennia.help.manager#helpentrymanager)
-- newobject
-  - [LockHandler](evennia.locks.lockhandler#lockhandler)
-  - [TagHandler](evennia.typeclasses.tags#taghandler)
-  - [lazy_property](evennia.utils.utils#lazy_property)
 
 -------------------
 
@@ -46,7 +47,7 @@ game world, policy info, rules and similar.
 -------------------
 
 ## HelpEntry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L29)]
 
 
  > A generic help entry.
@@ -95,7 +96,7 @@ game world, policy info, rules and similar.
  *Handler*
 
 ### HelpEntry.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L97)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L99)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False)

@@ -34,6 +34,8 @@ account info and OOC account configuration variables etc.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - newobject
 - AbstractBaseUser
   - AbstractUser
     - _**[PlayerDB](evennia.players.models#playerdb)**_
@@ -55,7 +57,7 @@ account info and OOC account configuration variables etc.
 -------------------
 
 ## PlayerDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L48)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/models.py#L49)]
 
 
  > This is a special model using Django's 'profile' functionality

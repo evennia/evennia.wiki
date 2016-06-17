@@ -18,6 +18,7 @@ functionality.
   - [evennia.utils.prettytable](evennia.utils.prettytable)
   - [evennia.utils.picklefield](evennia.utils.picklefield)
   - [evennia.utils.logger](evennia.utils.logger)
+  - [evennia.utils.inlinefuncs](evennia.utils.inlinefuncs)
   - [evennia.utils.idmapper](evennia.utils.idmapper)
     - [evennia.utils.idmapper.models](evennia.utils.idmapper.models)
     - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)

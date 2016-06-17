@@ -73,7 +73,7 @@ WeaponRack
 -------------------
 
 ## Climbable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L183)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L184)]
 
 
  > A climbable object. All that is special about it is that it has
@@ -149,7 +149,7 @@ Also available as the `contents` property.
 
 #### Climbable.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### Climbable.location
  
@@ -178,9 +178,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### Climbable.sessions
+#### Climbable.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### Climbable.typeclass_path
  
@@ -228,7 +228,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Climbable.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L189)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L190)]
 
 ```python
 at_object_creation(self)
@@ -238,7 +238,7 @@ at_object_creation(self)
  > Called at initial creation only
 
 ### Climbable.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L57)]
 
 ```python
 reset(self)
@@ -252,7 +252,7 @@ reset(self)
 -------------------
 
 ## CmdAttack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L741)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L742)]
 
 
  > Attack the enemy. Commands:
@@ -269,7 +269,7 @@ reset(self)
 
 
 ### CmdAttack.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -285,7 +285,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAttack.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L765)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L766)]
 
 ```python
 func(self)
@@ -299,7 +299,7 @@ func(self)
 -------------------
 
 ## CmdClimb
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L143)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L144)]
 
 
  > Climb an object
@@ -312,7 +312,7 @@ func(self)
 
 
 ### CmdClimb.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -328,7 +328,7 @@ __init__(self, **kwargs)
 
 
 ### CmdClimb.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L156)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L157)]
 
 ```python
 func(self)
@@ -342,7 +342,7 @@ func(self)
 -------------------
 
 ## CmdGetWeapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L989)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L990)]
 
 
  > Usage:
@@ -353,7 +353,7 @@ func(self)
 
 
 ### CmdGetWeapon.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -369,7 +369,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGetWeapon.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1001)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1002)]
 
 ```python
 func(self)
@@ -384,7 +384,7 @@ func(self)
 -------------------
 
 ## CmdLight
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L267)]
 
 
  > Creates light where there was none. Something to burn.
@@ -392,7 +392,7 @@ func(self)
 
 
 ### CmdLight.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -408,7 +408,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLight.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L276)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L277)]
 
 ```python
 func(self)
@@ -423,7 +423,7 @@ func(self)
 -------------------
 
 ## CmdPressButton
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L532)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L533)]
 
 
  > Presses a button.
@@ -431,7 +431,7 @@ func(self)
 
 
 ### CmdPressButton.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -447,7 +447,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPressButton.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L545)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L546)]
 
 ```python
 func(self)
@@ -461,7 +461,7 @@ func(self)
 -------------------
 
 ## CmdRead
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L71)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L72)]
 
 
  > Usage:
@@ -472,7 +472,7 @@ func(self)
 
 
 ### CmdRead.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -488,7 +488,7 @@ __init__(self, **kwargs)
 
 
 ### CmdRead.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L83)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L84)]
 
 ```python
 func(self)
@@ -503,7 +503,7 @@ func(self)
 -------------------
 
 ## CmdSetClimbable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L176)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L177)]
 
 
  > Climbing cmdset
@@ -533,7 +533,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetClimbable.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L178)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L179)]
 
 ```python
 at_cmdset_creation(self)
@@ -547,7 +547,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetCrumblingWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L565)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L566)]
 
 
  > Group the commands for crumblingWall
@@ -577,7 +577,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetCrumblingWall.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L570)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L571)]
 
 ```python
 at_cmdset_creation(self)
@@ -591,7 +591,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetLight
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L290)]
 
 
  > CmdSet for the lightsource commands
@@ -621,7 +621,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetLight.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L295)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L296)]
 
 ```python
 at_cmdset_creation(self)
@@ -635,7 +635,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetReadable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L105)]
 
 
  > A CmdSet for readables.
@@ -665,7 +665,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetReadable.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L108)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L109)]
 
 ```python
 at_cmdset_creation(self)
@@ -679,7 +679,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetWeapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L839)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L840)]
 
 
  > Holds the attack command.
@@ -709,7 +709,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetWeapon.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L841)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L842)]
 
 ```python
 at_cmdset_creation(self)
@@ -723,7 +723,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdSetWeaponRack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1008)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1009)]
 
 
  > The cmdset for the rack.
@@ -753,7 +753,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CmdSetWeaponRack.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1014)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1015)]
 
 ```python
 at_cmdset_creation(self)
@@ -767,7 +767,7 @@ at_cmdset_creation(self)
 -------------------
 
 ## CmdShiftRoot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L402)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L403)]
 
 
  > Shifts roots around.
@@ -781,7 +781,7 @@ at_cmdset_creation(self)
 
 
 ### CmdShiftRoot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -797,7 +797,7 @@ __init__(self, **kwargs)
 
 
 ### CmdShiftRoot.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L427)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L428)]
 
 ```python
 func(self)
@@ -809,7 +809,7 @@ func(self)
   yellow/green - horizontal roots
 
 ### CmdShiftRoot.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L421)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L422)]
 
 ```python
 parse(self)
@@ -823,7 +823,7 @@ parse(self)
 -------------------
 
 ## CrumblingWall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L576)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L577)]
 
 
  > This is a custom Exit.
@@ -908,7 +908,7 @@ Also available as the `contents` property.
 
 #### CrumblingWall.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### CrumblingWall.location
  
@@ -937,9 +937,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### CrumblingWall.sessions
+#### CrumblingWall.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### CrumblingWall.typeclass_path
  
@@ -987,7 +987,7 @@ __init__(self, *args, **kwargs)
 
 
 ### CrumblingWall.at_after_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L691)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L692)]
 
 ```python
 at_after_traverse(self, traverser, source_location)
@@ -998,7 +998,7 @@ at_after_traverse(self, traverser, source_location)
  > the puzzle.
 
 ### CrumblingWall.at_failed_traverse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L700)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L701)]
 
 ```python
 at_failed_traverse(self, traverser)
@@ -1008,7 +1008,7 @@ at_failed_traverse(self, traverser)
  > This is called if the player fails to pass the Exit.
 
 ### CrumblingWall.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L590)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L591)]
 
 ```python
 at_init(self)
@@ -1018,7 +1018,7 @@ at_init(self)
  > Called when object is recalled from cache.
 
 ### CrumblingWall.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L596)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L597)]
 
 ```python
 at_object_creation(self)
@@ -1028,7 +1028,7 @@ at_object_creation(self)
  > called when the object is first created.
 
 ### CrumblingWall.open_wall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L626)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L627)]
 
 ```python
 open_wall(self)
@@ -1040,7 +1040,7 @@ open_wall(self)
  > itself.
 
 ### CrumblingWall.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L704)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L705)]
 
 ```python
 reset(self)
@@ -1051,7 +1051,7 @@ reset(self)
  > traversed the Exit.
 
 ### CrumblingWall.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L661)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L662)]
 
 ```python
 return_appearance(self, caller)
@@ -1066,7 +1066,7 @@ return_appearance(self, caller)
 -------------------
 
 ## LightSource
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L300)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L301)]
 
 
  > This implements a light source object.
@@ -1143,7 +1143,7 @@ Also available as the `contents` property.
 
 #### LightSource.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### LightSource.location
  
@@ -1172,9 +1172,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### LightSource.sessions
+#### LightSource.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### LightSource.typeclass_path
  
@@ -1222,7 +1222,7 @@ __init__(self, *args, **kwargs)
 
 
 ### LightSource.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L306)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L307)]
 
 ```python
 at_init(self)
@@ -1236,7 +1236,7 @@ at_init(self)
  > non-persistent delay() method.
 
 ### LightSource.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L317)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L318)]
 
 ```python
 at_object_creation(self)
@@ -1246,7 +1246,7 @@ at_object_creation(self)
  > Called when object is first created.
 
 ### LightSource.light
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L350)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L351)]
 
 ```python
 light(self)
@@ -1256,7 +1256,7 @@ light(self)
  > Light this object - this is called by Light command.
 
 ### LightSource.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L57)]
 
 ```python
 reset(self)
@@ -1270,7 +1270,7 @@ reset(self)
 -------------------
 
 ## Obelisk
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L207)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L208)]
 
 
  > This object changes its description randomly, and which is shown
@@ -1352,7 +1352,7 @@ Also available as the `contents` property.
 
 #### Obelisk.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### Obelisk.location
  
@@ -1381,9 +1381,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### Obelisk.sessions
+#### Obelisk.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### Obelisk.typeclass_path
  
@@ -1431,7 +1431,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Obelisk.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L221)]
 
 ```python
 at_object_creation(self)
@@ -1441,7 +1441,7 @@ at_object_creation(self)
  > Called when object is created.
 
 ### Obelisk.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L57)]
 
 ```python
 reset(self)
@@ -1451,7 +1451,7 @@ reset(self)
  > Resets the object, whatever that may mean.
 
 ### Obelisk.return_appearance
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L229)]
 
 ```python
 return_appearance(self, caller)
@@ -1466,7 +1466,7 @@ return_appearance(self, caller)
 -------------------
 
 ## Readable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L116)]
 
 
  > This simple object defines some attributes and
@@ -1541,7 +1541,7 @@ Also available as the `contents` property.
 
 #### Readable.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### Readable.location
  
@@ -1570,9 +1570,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### Readable.sessions
+#### Readable.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### Readable.typeclass_path
  
@@ -1620,7 +1620,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Readable.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L120)]
 
 ```python
 at_object_creation(self)
@@ -1631,7 +1631,7 @@ at_object_creation(self)
  > Attribute and add the readable cmdset.
 
 ### Readable.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L57)]
 
 ```python
 reset(self)
@@ -1645,7 +1645,7 @@ reset(self)
 -------------------
 
 ## TutorialObject
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L47)]
 
 
  > This is the baseclass for all objects in the tutorial.
@@ -1720,7 +1720,7 @@ Also available as the `contents` property.
 
 #### TutorialObject.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### TutorialObject.location
  
@@ -1749,9 +1749,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### TutorialObject.sessions
+#### TutorialObject.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### TutorialObject.typeclass_path
  
@@ -1799,7 +1799,7 @@ __init__(self, *args, **kwargs)
 
 
 ### TutorialObject.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L51)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L52)]
 
 ```python
 at_object_creation(self)
@@ -1809,7 +1809,7 @@ at_object_creation(self)
  > Called when the object is first created.
 
 ### TutorialObject.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L57)]
 
 ```python
 reset(self)
@@ -1823,7 +1823,7 @@ reset(self)
 -------------------
 
 ## Weapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L846)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L847)]
 
 
  > This defines a bladed weapon.
@@ -1904,7 +1904,7 @@ Also available as the `contents` property.
 
 #### Weapon.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### Weapon.location
  
@@ -1933,9 +1933,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### Weapon.sessions
+#### Weapon.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### Weapon.typeclass_path
  
@@ -1983,7 +1983,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Weapon.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L857)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L858)]
 
 ```python
 at_object_creation(self)
@@ -1993,7 +1993,7 @@ at_object_creation(self)
  > Called at first creation of the object
 
 ### Weapon.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L866)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L867)]
 
 ```python
 reset(self)
@@ -2008,7 +2008,7 @@ reset(self)
 -------------------
 
 ## WeaponRack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1019)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1020)]
 
 
  > This object represents a weapon store. When people use the
@@ -2094,7 +2094,7 @@ Also available as the `contents` property.
 
 #### WeaponRack.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### WeaponRack.location
  
@@ -2123,9 +2123,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### WeaponRack.sessions
+#### WeaponRack.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### WeaponRack.typeclass_path
  
@@ -2173,7 +2173,7 @@ __init__(self, *args, **kwargs)
 
 
 ### WeaponRack.at_object_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1035)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1036)]
 
 ```python
 at_object_creation(self)
@@ -2183,7 +2183,7 @@ at_object_creation(self)
  > called at creation
 
 ### WeaponRack.produce_weapon
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1048)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L1049)]
 
 ```python
 produce_weapon(self, caller)
@@ -2197,7 +2197,7 @@ produce_weapon(self, caller)
  > pulling weapons from it indefinitely.
 
 ### WeaponRack.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L56)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/objects.py#L57)]
 
 ```python
 reset(self)

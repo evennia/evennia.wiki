@@ -30,7 +30,7 @@ Modified for Evennia by Griatch.
     - _**[_ObjectWrapper](evennia.utils.picklefield#_objectwrapper)**_
 - str (_builtin_)
   - _**[PickledObject](evennia.utils.picklefield#pickledobject)**_
-- NewBase
+- Field
   - _**[PickledObjectField](evennia.utils.picklefield#pickledobjectfield)**_
 - Field
   - CharField
@@ -80,7 +80,7 @@ wrap_conflictual_object(obj)
 -------------------
 
 ## PickledFormField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L147)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L134)]
 
 
 
@@ -88,7 +88,7 @@ wrap_conflictual_object(obj)
 
 
 ### PickledFormField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L157)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L144)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -102,7 +102,7 @@ __init__(self, *args, **kwargs)
 
 
 ### PickledFormField.clean
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L162)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L149)]
 
 ```python
 clean(self, value)
@@ -140,7 +140,7 @@ clean(self, value)
 -------------------
 
 ## PickledObjectField
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L172)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L159)]
 
 
  > A field that will accept *any* python object and store it in the
@@ -152,10 +152,6 @@ clean(self, value)
  > use the ``isnull`` lookup type correctly.
 
 
-#### PickledObjectField.choices
- 
-
-
 #### PickledObjectField.description
  
 
@@ -164,13 +160,17 @@ clean(self, value)
  
  > Flattened version of choices tuple.
 
+#### PickledObjectField.rel
+ 
+
+
 #### PickledObjectField.unique
  
 
 
 
 ### PickledObjectField.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L183)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L170)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -184,7 +184,7 @@ __init__(self, *args, **kwargs)
 
 
 ### PickledObjectField.formfield
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L218)]
 
 ```python
 formfield(self, **kwargs)
@@ -193,8 +193,23 @@ formfield(self, **kwargs)
 
 
 
+### PickledObjectField.from_db_value
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L195)]
+
+```python
+from_db_value(self, value, *args)
+```
+
+
+ > B64decode and unpickle the object, optionally decompressing it.
+
+ > If an error is raised in de-pickling and we're sure the value is
+ > a definite pickle, the error is allowed to propagate. If we
+ > aren't sure if the value is a pickle or not, then we catch the
+ > error and return the original value instead.
+
 ### PickledObjectField.get_db_prep_lookup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L265)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L253)]
 
 ```python
 get_db_prep_lookup(self, lookup_type, value, connection=None, \
@@ -205,7 +220,7 @@ get_db_prep_lookup(self, lookup_type, value, connection=None, \
 
 
 ### PickledObjectField.get_db_prep_value
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L225)]
 
 ```python
 get_db_prep_value(self, value, connection=None, prepared=False)
@@ -221,7 +236,7 @@ get_db_prep_value(self, value, connection=None, prepared=False)
  > a different string.
 
 ### PickledObjectField.get_default
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L175)]
 
 ```python
 get_default(self)
@@ -238,7 +253,7 @@ get_default(self)
  > *not* try to pickle and encode it.
 
 ### PickledObjectField.get_internal_type
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L250)]
 
 ```python
 get_internal_type(self)
@@ -248,7 +263,7 @@ get_internal_type(self)
 
 
 ### PickledObjectField.pre_save
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L233)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L221)]
 
 ```python
 pre_save(self, model_instance, add)
@@ -257,23 +272,8 @@ pre_save(self, model_instance, add)
 
 
 
-### PickledObjectField.to_python
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L207)]
-
-```python
-to_python(self, value)
-```
-
-
- > B64decode and unpickle the object, optionally decompressing it.
-
- > If an error is raised in de-pickling and we're sure the value is
- > a definite pickle, the error is allowed to propagate. If we
- > aren't sure if the value is a pickle or not, then we catch the
- > error and return the original value instead.
-
 ### PickledObjectField.value_to_string
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L258)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L246)]
 
 ```python
 value_to_string(self, obj)
@@ -287,7 +287,7 @@ value_to_string(self, obj)
 -------------------
 
 ## PickledWidget
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L133)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L120)]
 
 
 
@@ -307,7 +307,7 @@ value_to_string(self, obj)
 
 
 ### PickledWidget.render
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/picklefield.py#L121)]
 
 ```python
 render(self, name, value, attrs=None)

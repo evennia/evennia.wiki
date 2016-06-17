@@ -35,7 +35,7 @@ Player cmdset. Player commands remain available also to Characters.
 -------------------
 
 ## CharacterCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L13)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L12)]
 
 
  > Implements the default command set.
@@ -65,7 +65,7 @@ __init__(self, cmdsetobj=None, key=None)
 
 
 ### CharacterCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L20)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/cmdset_character.py#L19)]
 
 ```python
 at_cmdset_creation(self)

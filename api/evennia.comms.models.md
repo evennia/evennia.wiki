@@ -99,7 +99,7 @@ necessary to easily be able to delete connections on the fly).
 
 #### ChannelDB.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### ChannelDB.lock_storage
  

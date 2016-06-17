@@ -44,10 +44,6 @@
  > Inline attribute tags.
 
 
-#### ScriptAttributeInline.declared_fieldsets
- 
-
-
 #### ScriptAttributeInline.media
  
 
@@ -66,10 +62,6 @@
 
 
  > Displaying the main Script page.
-
-
-#### ScriptDBAdmin.declared_fieldsets
- 
 
 
 #### ScriptDBAdmin.media
@@ -94,10 +86,6 @@
 
 
  > Inline script tags.
-
-
-#### ScriptTagInline.declared_fieldsets
- 
 
 
 #### ScriptTagInline.media

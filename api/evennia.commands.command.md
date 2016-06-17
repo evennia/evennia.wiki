@@ -84,7 +84,7 @@ All commands in Evennia inherit from the 'Command' class in this module.
 
 
 ### Command.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -102,7 +102,7 @@ __init__(self, **kwargs)
  *Handler*
 
 ### Command.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L283)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L282)]
 
 ```python
 access(self, srcobj, access_type="cmd", default=False)
@@ -121,7 +121,7 @@ access(self, srcobj, access_type="cmd", default=False)
   of matching `access_type` is found on this Command.
 
 ### Command.at_post_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L356)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L338)]
 
 ```python
 at_post_cmd(self)
@@ -132,7 +132,7 @@ at_post_cmd(self)
  > (after self.func()).
 
 ### Command.at_pre_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L347)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L329)]
 
 ```python
 at_pre_cmd(self)
@@ -144,7 +144,7 @@ at_pre_cmd(self)
  > sequence is aborted.
 
 ### Command.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L377)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L359)]
 
 ```python
 func(self)
@@ -157,7 +157,7 @@ func(self)
  > set in self.parse())
 
 ### Command.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L401)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L383)]
 
 ```python
 get_extra_info(self, caller, **kwargs)
@@ -180,7 +180,7 @@ A string with identifying information to disambiguate the
 object, conventionally with a preceding space.
 
 ### Command.match
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L267)]
 
 ```python
 match(self, cmdname)
@@ -198,35 +198,31 @@ match(self, cmdname)
  - **result** (bool):  Match result.
 
 ### Command.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L298)]
 
 ```python
-msg(self, msg="", to_obj=None, from_obj=None, sessid=None, \
-    all_sessions=False, **kwargs)
+msg(self, text=None, to_obj=None, from_obj=None, session=None, **kwargs)
 ```
 
 
  > This is a shortcut instad of calling msg() directly on an
  > object - it will detect if caller is an Object or a Player and
- > also appends self.sessid automatically.
+ > also appends self.session automatically.
 
 #### Args:
- - **msg** (str, optional):  Text string of message to send.
+ - **text** (str, optional):  Text string of message to send.
  - **to_obj** (Object, optional):  Target object of message. Defaults to self.caller.
  - **from_obj** (Object, optional):  Source of message. Defaults to to_obj.
- - **sessid** (int, optional):  Supply data only to a unique
-  session id (normally not used - this is only potentially
-  useful if to_obj is a Player object different from
-  self.caller or self.caller.player).
- - **all_sessions** (bool):  Default is to send only to the session
-  connected to the target object
+ - **session** (Session, optional):  Supply data only to a unique
+  session.
 
 #### Kwargs:
- - **kwargs** (any):  These are all passed on to the message mechanism. Common
-  keywords are `oob` and `raw`.
+ - **options** (dict):  Options to the protocol.
+ - **any** (any):  All other keywords are interpreted as th
+  name of send-instructions.
 
 ### Command.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L364)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L346)]
 
 ```python
 parse(self)
@@ -242,24 +238,26 @@ parse(self)
  > self.args).
 
 ### Command.set_aliases
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L245)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L247)]
 
 ```python
 set_aliases(self, new_aliases)
 ```
 
 
- > Update aliases.
+ > Replace aliases with new ones.
 
 #### Args:
- - **new_aliases** (list): 
+ - **new_aliases** (str or list):  Either a ;-separated string
+  or a list of aliases. These aliases will replace the
+  existing ones, if any.
 
 #### Notes:
 This is necessary to use to make sure the optimization
 caches are properly updated as well.
 
 ### Command.set_key
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L230)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L232)]
 
 ```python
 set_key(self, new_key)

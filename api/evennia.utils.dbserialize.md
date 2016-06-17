@@ -37,8 +37,10 @@ be out of sync with the database.
 - [do_unpickle](evennia.utils.dbserialize#do_unpickle)
 - [from_pickle](evennia.utils.dbserialize#from_pickle)
 - [pack_dbobj](evennia.utils.dbserialize#pack_dbobj)
+- [pack_session](evennia.utils.dbserialize#pack_session)
 - [to_pickle](evennia.utils.dbserialize#to_pickle)
 - [unpack_dbobj](evennia.utils.dbserialize#unpack_dbobj)
+- [unpack_session](evennia.utils.dbserialize#unpack_session)
 
 -------------------
 
@@ -65,15 +67,13 @@ be out of sync with the database.
     - _**[_SaverSet](evennia.utils.dbserialize#_saverset)**_
 - Model
   - ContentType
-- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
-  - [ServerConfig](evennia.server.models#serverconfig)
 - Exception
   - ObjectDoesNotExist
 
 -------------------
 
 ### dbserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L413)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L480)]
 
 ```python
 dbserialize(data)
@@ -84,7 +84,7 @@ dbserialize(data)
 
 
 ### dbunserialize
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L485)]
 
 ```python
 dbunserialize(data, db_obj=None)
@@ -95,7 +95,7 @@ dbunserialize(data, db_obj=None)
 
 
 ### do_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L403)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L470)]
 
 ```python
 do_pickle(data)
@@ -106,7 +106,7 @@ do_pickle(data)
 
 
 ### do_unpickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L408)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L475)]
 
 ```python
 do_unpickle(data)
@@ -117,7 +117,7 @@ do_unpickle(data)
 
 
 ### from_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L305)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L370)]
 
 ```python
 from_pickle(data, db_obj=None)
@@ -144,7 +144,7 @@ from_pickle(data, db_obj=None)
 
 
 ### pack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L216)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L235)]
 
 ```python
 pack_dbobj(item)
@@ -161,8 +161,30 @@ pack_dbobj(item)
   or the packing tuple `("__packed_dbobj__", key, creation_time, id)`.
 
 
+### pack_session
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L282)]
+
+```python
+pack_session(item)
+```
+
+
+ > Handle the safe serializion of Sessions objects (these contain
+ > hidden references to database objects (players, puppets) so they
+ > can't be safely serialized).
+
+#### Args:
+ - **item** (packed_session):  The fact that item is a packed Session
+  should be checked before this call.
+
+#### Returns:
+ - **unpacked** (any):  Either the original input or converts the
+  internal store back to a Session. If the Session no longer
+  exists, None is returned.
+
+
 ### to_pickle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L266)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L329)]
 
 ```python
 to_pickle(data)
@@ -183,7 +205,7 @@ to_pickle(data)
 
 
 ### unpack_dbobj
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L238)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L257)]
 
 ```python
 unpack_dbobj(item)
@@ -201,6 +223,26 @@ unpack_dbobj(item)
  - **unpacked** (any):  Either the original input or converts the
   internal store back to a database representation (its
   typeclass is returned if applicable).
+
+
+### unpack_session
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/dbserialize.py#L303)]
+
+```python
+unpack_session(item)
+```
+
+
+ > Check and convert internal representations back to Sessions.
+
+#### Args:
+ - **item** (packed_session):  The fact that item is a packed session
+  should be checked before this call.
+
+#### Returns:
+ - **unpacked** (any):  Either the original input or converts the
+  internal store back to a Session. If Session no longer
+  exists, None will be returned.
 
 
 

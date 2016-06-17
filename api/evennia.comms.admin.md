@@ -45,10 +45,6 @@ This defines how Comm models are displayed in the web admin interface.
  > Defines display for Channel objects
 
 
-#### ChannelAdmin.declared_fieldsets
- 
-
-
 #### ChannelAdmin.media
  
 
@@ -86,10 +82,6 @@ subscriptions(self, obj)
  > Inline display of Channel Attribute - experimental
 
 
-#### ChannelAttributeInline.declared_fieldsets
- 
-
-
 #### ChannelAttributeInline.media
  
 
@@ -110,10 +102,6 @@ subscriptions(self, obj)
  > Inline display of Channel Tags - experimental
 
 
-#### ChannelTagInline.declared_fieldsets
- 
-
-
 #### ChannelTagInline.media
  
 
@@ -132,10 +120,6 @@ subscriptions(self, obj)
 
 
  > Defines display for Msg objects
-
-
-#### MsgAdmin.declared_fieldsets
- 
 
 
 #### MsgAdmin.media

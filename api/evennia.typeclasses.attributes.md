@@ -36,7 +36,7 @@ which is a non-db version of Attributes.
 - Model
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - _**[Attribute](evennia.typeclasses.attributes#attribute)**_
-- NewBase
+- Field
   - [PickledObjectField](evennia.utils.picklefield#pickledobjectfield)
 
 -------------------
@@ -363,7 +363,7 @@ remove(self, key, raise_exception=False, category=None, \
 -------------------
 
 ## NAttributeHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L639)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L638)]
 
 
  > This stand-alone handler manages non-database saving.
@@ -374,7 +374,7 @@ remove(self, key, raise_exception=False, category=None, \
 
 
 ### NAttributeHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L646)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L645)]
 
 ```python
 __init__(self, obj)
@@ -388,7 +388,7 @@ __init__(self, obj)
 
 
 ### NAttributeHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L679)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L678)]
 
 ```python
 add(self, key, value)
@@ -402,7 +402,7 @@ add(self, key, value)
  - **value** (any):  The value to store.
 
 ### NAttributeHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L710)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L709)]
 
 ```python
 all(self, return_tuples=False)
@@ -421,7 +421,7 @@ all(self, return_tuples=False)
   setting of `return_tuples`.
 
 ### NAttributeHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L703)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L702)]
 
 ```python
 clear(self)
@@ -431,7 +431,7 @@ clear(self)
  > Remove all NAttributes from handler.
 
 ### NAttributeHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L666)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L665)]
 
 ```python
 get(self, key)
@@ -447,7 +447,7 @@ get(self, key)
 the value of the Nattribute.
 
 ### NAttributeHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L653)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L652)]
 
 ```python
 has(self, key)
@@ -463,7 +463,7 @@ has(self, key)
  - **has_nattribute** (bool):  If Nattribute is set or not.
 
 ### NAttributeHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L691)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L690)]
 
 ```python
 remove(self, key)

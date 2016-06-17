@@ -77,7 +77,7 @@ returns_typeclass_list(method)
 
 
 ### TypeclassManager.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L547)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L550)]
 
 ```python
 all(self)
@@ -90,7 +90,7 @@ all(self)
  - **objects** (queryset):  The objects found.
 
 ### TypeclassManager.all_family
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L611)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L614)]
 
 ```python
 all_family(self)
@@ -172,7 +172,7 @@ dbref_search(self, dbref)
  - **object** (TypedObject):  The matched object.
 
 ### TypeclassManager.filter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L529)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L532)]
 
 ```python
 filter(self, *args, **kwargs)
@@ -192,7 +192,7 @@ filter(self, *args, **kwargs)
  - **objects** (queryset):  The objects found.
 
 ### TypeclassManager.filter_family
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L590)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L593)]
 
 ```python
 filter_family(self, *args, **kwargs)
@@ -215,13 +215,16 @@ filter_family(self, *args, **kwargs)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L510)]
 
 ```python
-get(self, **kwargs)
+get(self, *args, **kwargs)
 ```
 
 
  > Overload the standard get. This will limit itself to only
  > return the current typeclass.
 
+#### Args:
+ - **args** (any):  These are passed on as arguments to the default
+  django get method.
 #### Kwargs:
  - **kwargs** (any):  These are passed on as normal arguments
   to the default django get method
@@ -406,7 +409,7 @@ get_dbref_range(self, *args, **kwargs)
   the given dbref ranges.
 
 ### TypeclassManager.get_family
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L569)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L572)]
 
 ```python
 get_family(self, **kwargs)

@@ -1,0 +1,215 @@
+
+**Source:** [evennia/contrib/egi_client/client.py#L0](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L0) | **[^up](evennia.contrib.egi_client)**
+
+-------------------
+
+*No documentation found for this module.*
+
+-------------------
+
+**Module global variables**
+
+*No variables found.*
+
+-------------------
+
+**Module functions**
+
+*No functions in this module.*
+
+-------------------
+
+ **Module classes** (classes defined in this module are _**bold**_)
+
+- object (_builtin_)
+  - _**[EvenniaGameIndexClient](evennia.contrib.egi_client.client#evenniagameindexclient)**_
+  - _**[StringProducer](evennia.contrib.egi_client.client#stringproducer)**_
+  - HTTPConnectionPool
+  - Headers
+- AbstractUser
+  - [PlayerDB](evennia.players.models#playerdb)
+- [TypedObject](evennia.typeclasses.models#typedobject)
+  - [PlayerDB](evennia.players.models#playerdb)
+- Factory
+  - _HTTP11ClientFactory
+    - _**[QuietHTTP11ClientFactory](evennia.contrib.egi_client.client#quiethttp11clientfactory)**_
+- Protocol
+  - _**[SimpleResponseReceiver](evennia.contrib.egi_client.client#simpleresponsereceiver)**_
+- _AgentBase
+  - Agent
+
+-------------------
+
+*No functions found.*
+
+-------------------
+
+## EvenniaGameIndexClient
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L21)]
+
+
+ > This client class is used for gathering and sending game details to the
+ > Evennia Game Index. Since EGI is in the early goings, this isn't
+ > incredibly configurable as far as what is being sent.
+
+
+
+### EvenniaGameIndexClient.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L27)]
+
+```python
+__init__(self, on_bad_request=None)
+```
+
+
+ > :param on_bad_request: Optional callable to trigger when a bad request
+  was sent. This is almost always going to be due to bad config.
+
+
+
+
+
+### EvenniaGameIndexClient.handle_egd_response
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L119)]
+
+```python
+handle_egd_response(self, response)
+```
+
+
+
+
+### EvenniaGameIndexClient.send_game_details
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client/send_game_details#L1262)]
+
+```python
+send_game_details(*args, **kwargs)
+```
+
+
+ > This is where the magic happens. Send details about the game to the
+ > Evennia Game Index.
+
+
+
+-------------------
+
+## QuietHTTP11ClientFactory
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L167)]
+
+
+ > Silences the obnoxious factory start/stop messages in the default client.
+
+
+
+
+
+
+
+
+
+-------------------
+
+## SimpleResponseReceiver
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L130)]
+
+
+ > Used for pulling the response body out of an HTTP response.
+
+
+
+### SimpleResponseReceiver.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L134)]
+
+```python
+__init__(self, status_code, d)
+```
+
+
+
+
+
+
+
+
+### SimpleResponseReceiver.connectionLost
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L142)]
+
+```python
+connectionLost(self, reason=[Failure instance: Traceback (failure with no frames): <class 'twisted.internet.error.ConnectionDone'>: Connection was closed cleanly.
+])
+```
+
+
+
+
+### SimpleResponseReceiver.dataReceived
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L139)]
+
+```python
+dataReceived(self, data)
+```
+
+
+
+
+
+
+-------------------
+
+## StringProducer
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L146)]
+
+
+ > Used for feeding a request body to the tx HTTP client.
+
+
+
+### StringProducer.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L152)]
+
+```python
+__init__(self, body)
+```
+
+
+
+
+
+
+
+
+### StringProducer.pauseProducing
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L160)]
+
+```python
+pauseProducing(self)
+```
+
+
+
+
+### StringProducer.startProducing
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L156)]
+
+```python
+startProducing(self, consumer)
+```
+
+
+
+
+### StringProducer.stopProducing
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client.py#L163)]
+
+```python
+stopProducing(self)
+```
+
+
+
+
+
+
+
+

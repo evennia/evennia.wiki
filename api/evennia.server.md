@@ -15,12 +15,10 @@ to connect to the game.
 - [evennia.server](evennia.server)
   - [evennia.server.sessionhandler](evennia.server.sessionhandler)
   - [evennia.server.profiling](evennia.server.profiling)
-    - [evennia.server.profiling.settings_mixin](evennia.server.profiling.settings_mixin)
   - [evennia.server.portal](evennia.server.portal)
-  - [evennia.server.oobhandler](evennia.server.oobhandler)
-  - [evennia.server.oob_cmds](evennia.server.oob_cmds)
   - [evennia.server.models](evennia.server.models)
   - [evennia.server.manager](evennia.server.manager)
+  - [evennia.server.inputfuncs](evennia.server.inputfuncs)
   - [evennia.server.evennia_launcher](evennia.server.evennia_launcher)
   - [evennia.server.admin](evennia.server.admin)
 

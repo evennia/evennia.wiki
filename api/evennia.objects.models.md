@@ -81,7 +81,7 @@ __init__(self, obj)
 
 
 ### ContentsHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L79)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L85)]
 
 ```python
 add(self, obj)
@@ -94,7 +94,7 @@ add(self, obj)
  - **obj** (Object):  object to add
 
 ### ContentsHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L99)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L105)]
 
 ```python
 clear(self)
@@ -130,7 +130,7 @@ init(self)
  > Re-initialize the content cache
 
 ### ContentsHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L89)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L95)]
 
 ```python
 remove(self, obj)
@@ -147,7 +147,7 @@ remove(self, obj)
 -------------------
 
 ## ObjectDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L113)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L119)]
 
 
  > All objects in the game use the ObjectDB model to store
@@ -225,7 +225,7 @@ remove(self, obj)
 
 #### ObjectDB.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### ObjectDB.location
  
@@ -306,7 +306,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L282)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L286)]
 
 ```python
 at_db_location_postsave(self, new)

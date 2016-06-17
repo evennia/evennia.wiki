@@ -16,6 +16,7 @@ timed effects.
   - [evennia.scripts.tickerhandler](evennia.scripts.tickerhandler)
   - [evennia.scripts.scripts](evennia.scripts.scripts)
   - [evennia.scripts.scripthandler](evennia.scripts.scripthandler)
+  - [evennia.scripts.monitorhandler](evennia.scripts.monitorhandler)
   - [evennia.scripts.models](evennia.scripts.models)
   - [evennia.scripts.manager](evennia.scripts.manager)
   - [evennia.scripts.admin](evennia.scripts.admin)

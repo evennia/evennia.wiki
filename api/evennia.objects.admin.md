@@ -21,6 +21,8 @@
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - newobject
 - ModelAdmin
   - _**[ObjectDBAdmin](evennia.objects.admin#objectdbadmin)**_
 - TabularInline
@@ -41,14 +43,10 @@
 -------------------
 
 ## ObjectAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L14)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L15)]
 
 
  > Defines inline descriptions of Attributes (experimental)
-
-
-#### ObjectAttributeInline.declared_fieldsets
- 
 
 
 #### ObjectAttributeInline.media
@@ -65,14 +63,10 @@
 -------------------
 
 ## ObjectCreateForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L30)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L31)]
 
 
  > This form details the look of the fields.
-
-
-#### ObjectCreateForm.changed_data
- 
 
 
 #### ObjectCreateForm.errors
@@ -93,14 +87,10 @@
 -------------------
 
 ## ObjectDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L67)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L68)]
 
 
  > Describes the admin page for Objects.
-
-
-#### ObjectDBAdmin.declared_fieldsets
- 
 
 
 #### ObjectDBAdmin.media
@@ -117,7 +107,7 @@
 
 
 ### ObjectDBAdmin.get_fieldsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L104)]
 
 ```python
 get_fieldsets(self, request, obj=None)
@@ -131,7 +121,7 @@ get_fieldsets(self, request, obj=None)
  - **obj** (ObjectDB, optional):  Database object.
 
 ### ObjectDBAdmin.get_form
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L116)]
 
 ```python
 get_form(self, request, obj=None, **kwargs)
@@ -145,7 +135,7 @@ get_form(self, request, obj=None, **kwargs)
  - **obj** (Object, optional):  Database object.
 
 ### ObjectDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L133)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L134)]
 
 ```python
 save_model(self, request, obj, form, change)
@@ -165,14 +155,10 @@ save_model(self, request, obj, form, change)
 -------------------
 
 ## ObjectEditForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L53)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L54)]
 
 
  > Form used for editing. Extends the create one with more fields
-
-
-#### ObjectEditForm.changed_data
- 
 
 
 #### ObjectEditForm.errors
@@ -193,14 +179,10 @@ save_model(self, request, obj, form, change)
 -------------------
 
 ## ObjectTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L22)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L23)]
 
 
  > Defines inline descriptions of Tags (experimental)
-
-
-#### ObjectTagInline.declared_fieldsets
- 
 
 
 #### ObjectTagInline.media

@@ -9,7 +9,7 @@ the same base model.
 
 This patch is implemented as per
 https://code.djangoproject.com/ticket/11560 and will hopefully be
-possibe to remove as it gets adde to django's main branch.
+possible to remove as it gets added to django's main branch.
 
 -------------------
 
@@ -33,8 +33,6 @@ possibe to remove as it gets adde to django's main branch.
   - ModelBase
 - ForeignKey
   - OneToOneField
-- DeprecationWarning
-  - RemovedInDjango19Warning
 - Exception
   - FieldError
   - MultipleObjectsReturned
@@ -43,7 +41,7 @@ possibe to remove as it gets adde to django's main branch.
 -------------------
 
 ### patched_new
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L25)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/django_new_patch.py#L24)]
 
 ```python
 patched_new(cls, name, bases, attrs)

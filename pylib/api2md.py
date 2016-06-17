@@ -555,7 +555,7 @@ def api2md():
     evennia._init()
     from evennia.web import utils as webutils
     from evennia.server import portal, profiling
-    from evennia.contrib import tutorial_examples, tutorial_world
+    from evennia.contrib import tutorial_examples, tutorial_world, egi_client
 
     packages = (evennia.objects,
                 evennia.players,
@@ -572,11 +572,13 @@ def api2md():
                 profiling,
                 evennia.web,
                 evennia.web.webclient,
+                evennia.web.website,
                 webutils,
                 evennia.typeclasses,
                 evennia.contrib,
                 tutorial_examples,
-                tutorial_world)
+                tutorial_world,
+                egi_client)
 
     tree = []
     for package in packages:

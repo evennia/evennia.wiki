@@ -13,7 +13,7 @@ found under the `server` package).
 **Modules**
 
 - [evennia.web](evennia.web)
+  - [evennia.web.website](evennia.web.website)
   - [evennia.web.webclient](evennia.web.webclient)
-    - [evennia.web.webclient.models](evennia.web.webclient.models)
   - [evennia.web.utils](evennia.web.utils)
 

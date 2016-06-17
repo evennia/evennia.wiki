@@ -26,6 +26,8 @@ manager's conf() method.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - newobject
 - Manager
   - [ServerConfigManager](evennia.server.manager#serverconfigmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -39,7 +41,7 @@ manager's conf() method.
 -------------------
 
 ## ServerConfig
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L28)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L30)]
 
 
  > On-the fly storage of global settings.
@@ -68,7 +70,7 @@ manager's conf() method.
 
 
 ### ServerConfig.store
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L114)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/server/models.py#L116)]
 
 ```python
 store(self, key, value)

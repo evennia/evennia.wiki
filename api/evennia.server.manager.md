@@ -74,21 +74,6 @@ conf(self, key=None, value=None, delete=False, default=None)
  - **value** (str):  If `key` was given, this is the stored value, or
   `default` if no matching `key` was found.
 
-### ServerConfigManager.get_mysql_db_version
-[[src](https://github.com/evennia/evennia/blob/master/evennia/server/manager.py#L53)]
-
-```python
-get_mysql_db_version(self)
-```
-
-
- > This is a helper method for specifically getting the version
- > string of a MySQL database.
-
-#### Returns:
- - **mysql_version** (str):  The currently used mysql database
-  version.
-
 
 
 

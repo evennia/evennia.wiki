@@ -144,14 +144,6 @@ Player that are  controlled by the server.
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
 
-#### Bot.sessions
- 
- > Get all sessions connected to this player.
-
-##### Returns:
- - **sessions** (list):  All Sessions currently connected to this
-  player.
-
 #### Bot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
@@ -226,7 +218,7 @@ basetype_setup(self)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L145)]
 
 ```python
-execute_cmd(self, raw_string, sessid=None)
+execute_cmd(self, raw_string, session=None)
 ```
 
 
@@ -236,7 +228,7 @@ execute_cmd(self, raw_string, sessid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L138)]
 
 ```python
-msg(self, text=None, from_obj=None, sessid=None, **kwargs)
+msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
@@ -348,7 +340,7 @@ at_cmdset_creation(self)
 
 #### BotStarter.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### BotStarter.lock_storage
  
@@ -512,7 +504,7 @@ at_start(self)
 
 
 ### CmdBotListen.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -542,7 +534,7 @@ func(self)
 -------------------
 
 ## IMC2Bot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L312)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L318)]
 
 
  > IMC2 Bot
@@ -640,14 +632,6 @@ func(self)
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
 
-#### IMC2Bot.sessions
- 
- > Get all sessions connected to this player.
-
-##### Returns:
- - **sessions** (list):  All Sessions currently connected to this
-  player.
-
 #### IMC2Bot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
@@ -719,10 +703,10 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### IMC2Bot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L389)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L396)]
 
 ```python
-execute_cmd(self, text=None, sessid=None)
+execute_cmd(self, text=None, session=None)
 ```
 
 
@@ -730,11 +714,11 @@ execute_cmd(self, text=None, sessid=None)
 
 #### Args:
  - **text** (str, optional):   Command string.
- - **sessid** (int, optional):  Session id responsible for this
+ - **session** (Session, optional):  Session responsible for this
   command.
 
 ### IMC2Bot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L369)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L375)]
 
 ```python
 msg(self, text=None, **kwargs)
@@ -747,11 +731,12 @@ msg(self, text=None, **kwargs)
  - **text** (str):  Message from channel.
 
 #### Kwargs:
- - **from_channel** (str):  dbid of a channel this text originated from.
- - **from_obj** (str):  dbid of an object sending this text.
+ - **options** (dict):  Option dict with these allowed keys:
+  - from_channel (str): dbid of a channel this text originated from.
+  - from_obj (str): dbid of an object sending this text.
 
 ### IMC2Bot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L317)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L323)]
 
 ```python
 start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
@@ -875,14 +860,6 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
 
-#### IRCBot.sessions
- 
- > Get all sessions connected to this player.
-
-##### Returns:
- - **sessions** (list):  All Sessions currently connected to this
-  player.
-
 #### IRCBot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
@@ -954,10 +931,10 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### IRCBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L239)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L245)]
 
 ```python
-execute_cmd(self, text=None, sessid=None)
+execute_cmd(self, text=None, session=None)
 ```
 
 
@@ -966,11 +943,11 @@ execute_cmd(self, text=None, sessid=None)
 
 #### Args:
  - **text** (str, optional):   Command string.
- - **sessid** (int, optional):  Session id responsible for this
+ - **session** (Session, optional):  Session responsible for this
   command.
 
 ### IRCBot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L219)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L223)]
 
 ```python
 msg(self, text=None, **kwargs)
@@ -983,15 +960,16 @@ msg(self, text=None, **kwargs)
  - **text** (str, optional):  Incoming text from channel.
 
 #### Kwargs:
- - **from_channel** (str):  dbid of a channel this text originated from.
- - **from_obj** (str):  dbid of an object sending this text.
+ - **options** (dict):  Options dict with the following allowed keys:
+  - from_channel (str): dbid of a channel this text originated from.
+  - from_obj (str): dbid of an object sending this text.
 
 ### IRCBot.start
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L171)]
 
 ```python
 start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
-    irc_network=None, irc_port=None)
+    irc_network=None, irc_port=None, irc_ssl=None)
 ```
 
 
@@ -1004,13 +982,14 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
  - **irc_channel** (str):  Name of channel on the form `#channelname`.
  - **irc_network** (str):  URL of the IRC network, like `irc.freenode.net`.
  - **irc_port** (str):  Port number of the irc network, like `6667`.
+ - **irc_ssl** (bool):  Indicates whether to use SSL connection.
 
 
 
 -------------------
 
 ## RSSBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L258)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L264)]
 
 
  > An RSS relayer. The RSS protocol itself runs a ticker to update
@@ -1109,14 +1088,6 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
 
-#### RSSBot.sessions
- 
- > Get all sessions connected to this player.
-
-##### Returns:
- - **sessions** (list):  All Sessions currently connected to this
-  player.
-
 #### RSSBot.typeclass_path
  
  > A wrapper for getting database field `db_typeclass_path`.
@@ -1188,10 +1159,10 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### RSSBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L305)]
 
 ```python
-execute_cmd(self, text=None, sessid=None)
+execute_cmd(self, text=None, session=None)
 ```
 
 
@@ -1201,14 +1172,14 @@ execute_cmd(self, text=None, sessid=None)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L138)]
 
 ```python
-msg(self, text=None, from_obj=None, sessid=None, **kwargs)
+msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
 
  > Evennia -> outgoing protocol
 
 ### RSSBot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L270)]
 
 ```python
 start(self, ev_channel=None, rss_url=None, rss_rate=None)

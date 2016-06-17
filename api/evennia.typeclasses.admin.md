@@ -46,10 +46,6 @@
  > Defines how to display the attributes.
 
 
-#### AttributeAdmin.declared_fieldsets
- 
-
-
 #### AttributeAdmin.media
  
 
@@ -82,10 +78,6 @@ get_readonly_fields(self, request, obj=None)
 
 
  > Inline creation of player attributes.j
-
-
-#### AttributeInline.declared_fieldsets
- 
 
 
 #### AttributeInline.media
@@ -138,10 +130,6 @@ value(self, instance)
  > A django Admin wrapper for Tags.
 
 
-#### TagAdmin.declared_fieldsets
- 
-
-
 #### TagAdmin.media
  
 
@@ -164,10 +152,6 @@ value(self, instance)
 
 
  > A handler for inline Tags.
-
-
-#### TagInline.declared_fieldsets
- 
 
 
 #### TagInline.media

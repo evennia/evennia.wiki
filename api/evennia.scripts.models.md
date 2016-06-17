@@ -43,6 +43,8 @@ Common examples of uses of Scripts:
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - newobject
 - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [ScriptDBManager](evennia.scripts.manager#scriptdbmanager)
 - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
@@ -58,7 +60,7 @@ Common examples of uses of Scripts:
 -------------------
 
 ## ScriptDB
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L45)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/models.py#L47)]
 
 
  > The Script database representation.
@@ -124,7 +126,7 @@ Common examples of uses of Scripts:
 
 #### ScriptDB.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### ScriptDB.lock_storage
  

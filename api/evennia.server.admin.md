@@ -39,10 +39,6 @@
  > Custom admin for server configs
 
 
-#### ServerConfigAdmin.declared_fieldsets
- 
-
-
 #### ServerConfigAdmin.media
  
 

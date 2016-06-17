@@ -55,7 +55,7 @@ object based on that mobile class.
 
 
 ### CmdMobOnOff.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L153)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
 
 ```python
 __init__(self, **kwargs)
@@ -193,7 +193,7 @@ Also available as the `contents` property.
 
 #### Mob.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### Mob.location
  
@@ -222,9 +222,9 @@ Also available as the `contents` property.
  
  > A wrapper for getting database field `db_player`.
 
-#### Mob.sessions
+#### Mob.sessid
  
- > Retrieve sessions connected to this object.
+ > A wrapper for getting database field `db_sessid`.
 
 #### Mob.typeclass_path
  
@@ -272,7 +272,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Mob.at_hit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L381)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L385)]
 
 ```python
 at_hit(self, weapon, attacker, damage)
@@ -294,7 +294,7 @@ at_init(self)
  > the AI state.
 
 ### Mob.at_new_arrival
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L405)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L414)]
 
 ```python
 at_new_arrival(self, new_character)
@@ -319,7 +319,7 @@ at_object_creation(self)
  > We set up the base properties and flags here.
 
 ### Mob.do_attack
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L345)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L349)]
 
 ```python
 do_attack(self, *args, **kwargs)
@@ -331,7 +331,7 @@ do_attack(self, *args, **kwargs)
  > in the room.
 
 ### Mob.do_hunting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L317)]
 
 ```python
 do_hunting(self, *args, **kwargs)
@@ -343,7 +343,7 @@ do_hunting(self, *args, **kwargs)
  > attack if possible.
 
 ### Mob.do_patrol
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L285)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L289)]
 
 ```python
 do_patrol(self, *args, **kwargs)
@@ -357,7 +357,7 @@ do_patrol(self, *args, **kwargs)
  > allowing player-controlled characters to move normally.
 
 ### Mob.set_alive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L208)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L212)]
 
 ```python
 set_alive(self, *args, **kwargs)
@@ -368,7 +368,7 @@ set_alive(self, *args, **kwargs)
  > resurrects it from the dead state.
 
 ### Mob.set_dead
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L223)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L227)]
 
 ```python
 set_dead(self)
@@ -380,7 +380,7 @@ set_dead(self)
  > It also starts a ticker for when it will return.
 
 ### Mob.start_attacking
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L277)]
 
 ```python
 start_attacking(self)
@@ -390,7 +390,7 @@ start_attacking(self)
  > Start the attacking state
 
 ### Mob.start_hunting
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L261)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L265)]
 
 ```python
 start_hunting(self)
@@ -400,7 +400,7 @@ start_hunting(self)
  > Start the hunting state
 
 ### Mob.start_idle
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L238)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L242)]
 
 ```python
 start_idle(self)
@@ -411,7 +411,7 @@ start_idle(self)
  > the ticker and do nothing more.
 
 ### Mob.start_patrolling
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L245)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/tutorial_world/mob.py#L249)]
 
 ```python
 start_patrolling(self)

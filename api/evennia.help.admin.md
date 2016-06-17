@@ -21,6 +21,8 @@ This defines how to edit help entries in Admin.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - newobject
 - ModelAdmin
   - _**[HelpEntryAdmin](evennia.help.admin#helpentryadmin)**_
 - ModelForm
@@ -35,14 +37,10 @@ This defines how to edit help entries in Admin.
 -------------------
 
 ## HelpEntryAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L21)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L23)]
 
 
  > Sets up the admin manaager for help entries
-
-
-#### HelpEntryAdmin.declared_fieldsets
- 
 
 
 #### HelpEntryAdmin.media
@@ -63,14 +61,10 @@ This defines how to edit help entries in Admin.
 -------------------
 
 ## HelpEntryForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L10)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/admin.py#L12)]
 
 
  > Defines how to display the help entry
-
-
-#### HelpEntryForm.changed_data
- 
 
 
 #### HelpEntryForm.errors

@@ -94,7 +94,7 @@ cmdhandler(*args, **kwargs)
   cmdset and the Objects and so on. Merge order is the same
   order, so that Object cmdsets are merged in last, giving them
   precendence for same-name and same-prio commands.
- - **sessid** (int, optional):  Relevant if callertype is "player" - the session id will help
+ - **session** (Session, optional):  Relevant if callertype is "player" - the session will help
   retrieve the correct cmdsets from puppeted objects.
 
 #### Kwargs:
@@ -130,7 +130,6 @@ get_and_merge_cmdsets(*args, **kwargs)
  - **obj** (Object or None):  The Object associated with caller, if any.
  - **callertype** (str):  This identifies caller as either "player", "object" or "session"
   to avoid having to do this check internally.
- - **sessid** (int, optional):  Session ID. This is not used at the moment.
 
 #### Returns:
  - **cmdset** (Deferred):  This deferred fires with the merged cmdset
@@ -146,7 +145,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ErrorReported
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L130)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L166)]
 
 
  > Re-raised when a subsructure already reported the error
@@ -162,7 +161,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ExecSystemCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L123)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L159)]
 
 
  > Run a system command
@@ -170,7 +169,7 @@ over same-named and same-prio commands on Player and Session).
 
 
 ### ExecSystemCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L125)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L161)]
 
 ```python
 __init__(self, syscmd, sysarg)
@@ -188,7 +187,7 @@ __init__(self, syscmd, sysarg)
 -------------------
 
 ## NoCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L119)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L155)]
 
 
  > No cmdsets found. Critical error.

@@ -188,7 +188,7 @@ get_all(self)
 
 #### TypedObject.key
  
- > A wrapper for getting database field `db_key`.
+
 
 #### TypedObject.lock_storage
  
@@ -267,7 +267,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L470)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L482)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -290,8 +290,22 @@ access(self, accessing_obj, access_type="read", default=False, \
   consistent with the object-typeclass method access, which
   use it to feed to its hook methods.
 
+### TypedObject.at_rename
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L690)]
+
+```python
+at_rename(self, oldname, newname)
+```
+
+
+ > This Hook is called by @name on a successful rename.
+
+#### Args:
+ - **oldname** (str):  The instance's original name.
+ - **newname** (str):  The new name for the instance.
+
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L491)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L503)]
 
 ```python
 check_permstring(self, permstring)
@@ -308,7 +322,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L534)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L546)]
 
 ```python
 delete(self)
@@ -318,7 +332,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L632)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L641)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -344,7 +358,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L657)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L666)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
@@ -368,7 +382,7 @@ get_extra_info(self, looker, **kwargs)
   conventionally with a leading space.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L364)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L376)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -393,7 +407,7 @@ is_typeclass(self, typeclass, exact=True)
   typeclass.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L397)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L409)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
