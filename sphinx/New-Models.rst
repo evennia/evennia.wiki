@@ -68,7 +68,8 @@ Here is how you add a new database table:
 
    ::
 
-       cd mygame/world evennia startapp myapp
+       cd mygame/world 
+       evennia startapp myapp
 
 #. A new folder ``myapp`` is created.
 #. The ``myapp`` folder contains a few empty default files. What we are
@@ -130,6 +131,11 @@ down the line. The ``db_index`` argument creates a *database index* for
 this field, which allows quicker lookups. The ``null=True`` and
 ``blank=True`` keywords means that these fields may be left empty
 without the database complaining (see django docs for more info).
+
+Similar to using `django-admin`_ you are able to ``evennia inspectdb``
+to get an automated listing of model information for an existing
+database. As is the case with any model generating tool you should only
+use this as a starting point for your models.
 
 Creating a new model instance
 -----------------------------
@@ -280,5 +286,6 @@ use the actual *field names* in the query, not the wrapper name (so
 .. _Getting Started: Getting-Started.html
 .. _you should: Version-Control.html
 .. _Django documentation: https://docs.djangoproject.com/en/1.7/topics/db/models/
+.. _django-admin: https://docs.djangoproject.com/en/1.8/howto/legacy-databases/
 .. _Metaclass: http://en.wikibooks.org/wiki/Python_Programming/Metaclasses
 .. _Django query documentation: https://docs.djangoproject.com/en/1.5/topics/db/queries/

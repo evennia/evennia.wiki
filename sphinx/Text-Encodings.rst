@@ -45,11 +45,12 @@ with the server. Basically the encoding used by your client must be the
 same encoding used by the server. This can be customized in two
 complementary ways.
 
-#. Point users to the default ``@encoding`` command. This allows them to
-   themselves set which encoding they (and their client of choice) uses.
-   Whereas data will remain stored as unicode internally in Evennia, all
-   data received from and sent to this particular player will be
-   converted to the given format before transmitting.
+#. Point users to the default ``@encoding`` command or the ``@options``
+   command. This allows them to themselves set which encoding they (and
+   their client of choice) uses. Whereas data will remain stored as
+   unicode internally in Evennia, all data received from and sent to
+   this particular player will be converted to the given format before
+   transmitting.
 #. As a back-up, in case the user-set encoding translation is erroneous
    or fails in some other way, Evennia will fall back to trying with the
    names defined in the settings variable ``ENCODINGS``. This is a list

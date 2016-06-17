@@ -87,15 +87,6 @@ overload one of them depending on priority. Whereas this is logical once
 you know how command objects are handled, it may be confusing if you are
 just looking at the command strings thinking they are parsed as-is.
 
-General shakiness of the web admin
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Since focus has been on getting the underlying python core to work
-efficiently, the web admin is not quite as stable nor easy to use as
-we’d like at this point. Also, the web-based html code is, while
-working, not very pretty or clean. These are areas where we’d much
-appreciate getting more input and help.
-
 Known upstream bugs
 ~~~~~~~~~~~~~~~~~~~
 

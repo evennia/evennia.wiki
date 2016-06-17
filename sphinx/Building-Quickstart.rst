@@ -354,7 +354,7 @@ Read `the batch file`_ to see exactly how it’s built, step by step. See
 also more info about the tutorial world `here`_.
 
 .. _default command: Default-Command-Help.html
-.. _similar: UsingMUXAsAStandard
+.. _similar: Using-MUX-as-a-Standard.html
 .. _big topic: Locks.html
 .. _Attribute: Attributes.html
 .. _Scripts: Scripts.html

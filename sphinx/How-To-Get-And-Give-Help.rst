@@ -47,7 +47,7 @@ to get going:
 
 -  Look through our `online documentation wiki`_ and see if you can help
    improve or expand the documentation (even small things like fixing
-   typos!).
+   typos!). You don’t need any particular permissions to edit the wiki.
 -  Send a message to our `discussion group`_ and/or our `IRC chat`_
    asking about what needs doing, along with what your interests and
    skills are.
@@ -57,11 +57,10 @@ to get going:
    with code using github.
 
 … And finally, if you want to help motivate and support development you
-*can* also drop some coins in the developer’s cup:
-
-You can make a donation here |`tip`_| or, even better, become a
-|`Patreon`_| of Evennia! This is a great way to tip your hat and show
-that you appreciate the work done with the server!
+*can* also drop some coins in the developer’s cup. You can `make a
+donation via PayPal`_ or, even better, `become an Evennia patron on
+Patreon`_! This is a great way to tip your hat and show that you
+appreciate the work done with the server!
 
 .. _online documentation: Home.html
 .. _online form: https://docs.google.com/spreadsheet/viewform?hl=en_US&formkey=dGN0VlJXMWpCT3VHaHpscDEzY1RoZGc6MQ#gid=0
@@ -73,8 +72,5 @@ that you appreciate the work done with the server!
 .. _discussion group: http://groups.google.com/group/evennia/
 .. _IRC chat: http://webchat.freenode.net/?channels=evennia
 .. _Contributing: Contributing.html
-.. _tip: https://www.paypal.com/en/cgi-bin/webscr?cmd=_flow&SESSION=31d4WP3pUrdFgnow6icRN6C6hqmIg2yFpNa0PAh5b4fPRoGIx-4S_RpmDOu&dispatch=5885d80a13c0db1f8e263663d3faee8de62a88b92df045c56447d40d60b23a7c
-.. _Patreon: https://www.patreon.com/griatch
-
-.. |`tip`_| image:: http://images-focus-opensocial.googleusercontent.com/gadgets/proxy?url=https://www.paypalobjects.com/en%255fUS/SE/i/btn/btn%255fdonateCC%255fLG.gif&container=focus&gadget=a&rewriteMime=image/*
-.. |`Patreon`_| image:: http://www.evennia.com/_/rsrc/1424724909023/home/evennia_patreon_100x100.png
+.. _make a donation via PayPal: https://www.paypal.com/se/cgi-bin/webscr?cmd=_flow&SESSION=Z-VlOvfGjYq2qvCDOUGpb6C8Due7skT0qOklQEy5EbaD1f0eyEQaYlmCc8O&dispatch=5885d80a13c0db1f8e263663d3faee8d64ad11bbf4d2a5a1a0d303a50933f9b2
+.. _become an Evennia patron on Patreon: https://www.patreon.com/griatch

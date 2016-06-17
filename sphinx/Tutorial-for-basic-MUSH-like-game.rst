@@ -71,10 +71,13 @@ Make your changes in the ``mygame/typeclasses/characters.py`` file:
             self.db.combat_score = 1
 
 We defined two new `Attributes`_ ``power`` and ``combat_score`` and set
-them to default values. Note that only *new* characters will see your
-new Attributes (since the ``at_object_creation`` hook is called when the
-object is first created, existing Characters won’t have it). To update
-yourself, run
+them to default values. Make sure to ``@reload`` the server if you had
+it already running (you need to reload every time you update your python
+code, don’t worry, no players will be disconnected by the reload).
+
+Note that only *new* characters will see your new Attributes (since the
+``at_object_creation`` hook is called when the object is first created,
+existing Characters won’t have it). To update yourself, run
 
 ::
 
@@ -89,7 +92,11 @@ measure to not do this accidentally), this means that
      examine self
 
 Under the “Persistent attributes” heading you should now find the new
-Attributes set on yourself by ``at_object_creation``.
+Attributes ``power`` and ``score`` set on yourself by
+``at_object_creation``. If you don’t, first make sure you
+``@reload``\ ed into the new code, next look at your server log (in the
+terminal/console) to see if there were any syntax errors in your code
+that may have stopped your new code from loading correctly.
 
 Character Generation
 --------------------
@@ -209,7 +216,7 @@ our chargen-specific command(s):
         key = "Chargen"
         def at_cmdset_creation(self):
             "This is called at initialization"
-            self.add(commands.CmdSetPower()) 
+            self.add(command.CmdSetPower()) 
 
 In the future you can add any number of commands to this cmdset, to
 expand your character generation system as you desire. Now we need to
@@ -247,6 +254,12 @@ links.
 
 Testing chargen
 ~~~~~~~~~~~~~~~
+
+First, make sure you have ``@reload``\ ed the server (or use
+``evennia reload`` from the terminal) to have your new python code added
+to the game. Check your terminal and fix any errors you see - the error
+traceback lists exactly where the error is found - look line numbers in
+files you have changed.
 
 We can’t test things unless we have some chargen areas to test. Log into
 the game (you should at this point be using the new, custom Character
@@ -392,7 +405,7 @@ Go back to your custom Character typeclass in
 ``mygame/typeclasses/characters.py``. The default implementation of
 ``return appearance`` is found in ``evennia.DefaultCharacter`` (or
 online
-`here <https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L823>`__).
+`here <https://github.com/evennia/evennia/blob/master/evennia/objects/objects.py#L1276>`__).
 If you want to make bigger changes you could copy & paste the whole
 default thing into our overloading method. In our case the change is
 small though:
@@ -474,7 +487,7 @@ At the end of ``command.py``, create our new command:
         create a new npc
 
         Usage:
-        +createNPC <name>
+            +createNPC <name>
 
         Creates a new, named NPC. The NPC will start with a Power of 1.
         """ 
@@ -499,7 +512,7 @@ At the end of ``command.py``, create our new command:
             npc = create_object("characters.Character", 
                           key=name, 
                           location=caller.location,
-                          locks="edit:id(%i) and perm(Builders)" % caller.id)
+                          locks="edit:id(%i) and perm(Builders);call:false()" % caller.id)
             # announce 
             message = "%s created the NPC '%s'."
             caller.msg(message % ("You", name)) 
@@ -628,7 +641,7 @@ This is a slightly more complex command. It goes at the end of your
                 # propname set, but not propval - show current value
                 caller.msg("%s has property %s = %s" % 
                              (npc.key, self.propname, 
-                              npc.attributes.get(propname, default="N/A")))
+                              npc.attributes.get(self.propname, default="N/A")))
 
 This command example shows off the use of more advanced parsing but
 otherwise it’s mostly error checking. It searches for the given npc in
@@ -753,7 +766,7 @@ For more specific ideas, see the `other tutorials and hints`_ as well
 .. _Command Sets: Command-Sets.html
 .. _Commands: Commands.html
 .. _Attribute: Attributes.html
-.. _here: https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L43
+.. _here: https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L41
 .. _Permissions and Locks: Locks#Permissions
 .. _permission: Locks#Permissions
 .. _Locks: Locks.html

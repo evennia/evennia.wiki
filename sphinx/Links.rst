@@ -14,12 +14,20 @@ Evennia links
 -  `Evennia development blog`_ - Musings from the lead developer.
 -  `Evennia’s manual on ReadTheDocs`_ - Read and download offline in
    html, PDF or epub formats.
+-  `Evennia game directory`_ - An experimental automated listing of
+   Evennia games.
 
 Evennia game projects
 ~~~~~~~~~~~~~~~~~~~~~
 
 *Let us know if you don’t find your project here!*
 
+-  `The world of Cool battles`_ - Open to try out! A fun combat-arena
+   oriented Evennia game, code also available on github.
+-  `ArxMUSH`_ - A comprehensive MUSH done in Evennia, in beta-testing
+-  `Nalvia`_ - Open to try out! Telnet to ``game.nalvia.net``, port
+   ``8000`` (no webclient at this time)
+-  `Ainneve`_ - The Evennia example game (under development) (`forum`_).
 -  `mu2chan`_ (`repo`_) - Russian-only community built around the
    “mythology” of Russian message boards, using Evennia.
 -  `Project Redshift`_ - Sci-fi RPI-mud under development, using
@@ -36,6 +44,8 @@ Evennia game projects
 -  `Arise and Wreak`_ - MUD under development, using Evennia.
 -  `Ellorias`_ - MUD under development, using Evennia.
 -  `Deep Shadows`_ - Shadowrun MUSH under development, using Evennia.
+-  *`Language Understanding for Text games using Deep reinforcement
+   learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
 -  `Evennia-related repos on github`_
 
 Third-party Evennia utilities and resources
@@ -160,6 +170,12 @@ Credits
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
+.. _Evennia game directory: http://evennia-game-directory.appspot.com/
+.. _The world of Cool battles: http://wcb.battlestudio.com/
+.. _ArxMUSH: http://play.arxmush.org/
+.. _Nalvia: http://nalvia.net
+.. _Ainneve: https://github.com/evennia/ainneve
+.. _forum: https://groups.google.com/forum/#!categories/evennia/ainneve
 .. _mu2chan: http://mu2ch.epac.to:8000/webclient/
 .. _repo: https://github.com/op-hui/mu2ch
 .. _Project Redshift: http://optionalrealities.com/forums/index.php?board=1.0
@@ -171,6 +187,8 @@ Credits
 .. _Arise and Wreak: https://anwmud.wordpress.com/
 .. _Ellorias: https://sites.google.com/site/elloriasgame/
 .. _Deep Shadows: https://www.deepshadowsmush.com/
+.. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
+.. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
 .. _EvCast video series: https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl
 .. _Evennia-docker: https://github.com/gtaylor/evennia-docker

@@ -1,19 +1,43 @@
 Directory Overview
 ==================
 
-This is an overview of the top-level packages making up the Evennia
-library. If you cloned the GIT repo following the instructions, you will
-find it as a folder named ``evennia``, containing two more folders
-``bin/`` and ``evennia/`` (again).
+This is an overview of the directories relevant to Evennia coding.
+
+The Game directory
+------------------
+
+The game directory is created with ``evennia --init <name>``. In the
+Evennia documentation we always assume it’s called ``mygame``. Apart
+from the ``server/`` subfolder within, you could reorganize this folder
+if you preferred a different code structure for your game.
+
+-  ``mygame/``
+-  ``commands/`` - Overload default `Commands`_ or add your own
+   Commands/\ `Command sets`_ here.
+-  ``server/  - The structure of this folder should not change since Evennia expects it.   - [``\ conf/\ ``]( https://github.com/evennia/evennia/tree/master/evennia/game_template/server) - All server configuration files sits here. The most important file is``\ server.conf\ ``.  -``\ logs/\`
+   - Portal log files are stored here (Server is logging to the terminal
+   by default)
+-  ``typeclasses/`` - this folder contains empty templates for
+   overloading default game entities of Evennia. Evennia will
+   automatically use the changes in those templates for the game
+   entities it creates.
+-  ``web/`` - This holds the `Web features`_ of your game.
+-  ``world/`` - this is a “miscellaneous” folder holding everything
+   related to the world you are building, such as build scripts and
+   rules modules that don’t fit with one of the other folders.
 
 Evennia library layout:
 -----------------------
 
-The ``bin/`` directory holds OS-specific binaries that not relevant once
-you have installed Evennia with ``pip`` as per the `Getting started`_
-instructions. The library itself is always accessed from the ``evennia``
-folder and from your code you can always reach this simply by
-``import evennia``.
+If you cloned the GIT repo following the instructions, you will have a
+folder named ``evennia``. The top level of it contains Python package
+specific stuff such as a readme file, ``setup.py`` etc. It also has two
+subfolders\ ``bin/`` and ``evennia/`` (again).
+
+The ``bin/`` directory holds OS-specific binaries that will be used when
+installing Evennia with ``pip`` as per the `Getting started`_
+instructions. The library itself is in the ``evennia`` subfolder. From
+your code you will access this subfolder simply by ``import evennia``.
 
 -  evennia
 -  ```__init__.py```_ - The “flat API” of Evennia resides here.
@@ -62,6 +86,9 @@ it allows you to just import ``evennia`` and access things from that
 rather than having to import from their actual locations inside the
 source tree.
 
+.. _Commands: Commands.html
+.. _Command sets: Command-Sets.html
+.. _Web features: Web%20features
 .. _Getting started: Getting-Started.html
 .. _``__init__.py``: Evennia-API.html
 .. _``commands/``: Commands.html

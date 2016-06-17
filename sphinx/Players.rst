@@ -39,17 +39,20 @@ player’s typeclass dynamically).
 An Evennia Player is, per definition, a Python class that includes
 ``evennia.DefaultPlayer`` among its parents. In
 ``mygame/typeclasses/players.py`` there is an empty class ready for you
-to modify.
+to modify. Evennia defaults to using this (it inherits directly from
+``DefaultPlayer``).
 
-Here’s how to define a new Player typeclass in code:
+Here’s an example of modifying the default Player class in code:
 
 .. code:: python
 
+        # in mygame/typeclasses/players.py
+
         from evennia import DefaultPlayer
-        class ConfigPlayer(DefaultPlayer):
-            """
-            This creates a Player with some configuration options
-            """        
+
+        class Player(DefaultPlayer):
+            # [...]
+
             at_player_creation(self):
                 "this is called only once, when player is first created"
                 self.db.real_name = None      # this is set later
@@ -57,7 +60,31 @@ Here’s how to define a new Player typeclass in code:
                 self.db.config_1 = True       # default config
                 self.db.config_2 = False      #       "
                 self.db.config_3 = 1          #       "
+
                 # ... whatever else our game needs to know
+
+Reload the server with ``@reload``.
+
+… However, if you use ``examine *self`` (the asterisk makes you examine
+your Player object rather than your Character), you won’t see your new
+Attributes yet. This is because ``at_player_creation`` is only called
+the very *first* time the Player is called and your Player object
+already exists (any new Players that connect will see them though). To
+update yourself you need to make sure to re-fire the hook on all the
+Players you have already created. Here is an example of how to do this
+using ``@py``:
+
+::
+
+    @py [player.at_player_creation() for player in evennia.managers.players.all()]
+
+You should now see the Attributes on yourself.
+
+    If you wanted Evennia to default to a completely *different* Player
+    class located elsewhere, you must point Evennia to it. Add
+    ``BASE_PLAYER_TYPECLASS`` to your settings file, and give the python
+    path to your custom class as its value. By default this points to
+    ``typeclasses.players.Player``, the empty template we used above.
 
 Properties on Players
 ---------------------

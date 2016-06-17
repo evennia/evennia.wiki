@@ -1,14 +1,22 @@
 Tutorials
 =========
 
-Before continuing reading these tutorials (and especially before you
-start to code or build) it’s strongly recommended that you read the
-`Evennia coding introduction`_ as well as the `Planning your own game`_
-pages.
+Before continuing to read these tutorials (and especially before you
+start to code or build your game in earnest) it’s strongly recommended
+that you read the `Evennia coding introduction`_ as well as the
+`Planning your own game`_ pages first.
 
-The main resource for builders are the `Builder Docs`_. Coders should
-refer to the `Developer Central`_ if a tutorial mentions a feature you
-are not familiar with.
+Please note that it’s not within the scope of our tutorials to teach you
+basic Python. If you are new to the language, expect to have to look up
+concepts you are unfamiliar with. Usually a quick internet search will
+give you all info you need. Furthermore, our tutorials tend to focus on
+implementation and concepts. As such they give only brief explanations
+to used Evennia features while providing ample links to the relevant
+detailed documentation.
+
+The main information resource for builders is the `Builder
+Documentation`_. Coders should refer to the `Developer Central`_ for
+further information.
 
 Building
 ~~~~~~~~
@@ -28,10 +36,16 @@ General Development tutorials
 
 *General code practices for newbie game developers.*
 
--  `Tutorial: Version Control`_ - use GIT to organize your code both for
-   your own game project and for contributing to Evennia.
+To use Evennia, you need basic understanding of Python `modules`_,
+`variables`_, `conditional statements`_, `loops`_, `functions`_, `lists,
+dictionaries, list comprehensions`_ and `string formatting`_. You should
+also have a basic understanding of `object-oriented programming`_ and
+what Python `Classes`_ are.
+
 -  `Python tutorials for beginners`_ - external link with tutorials for
    those not familiar with coding in general or Python in particular.
+-  `Tutorial: Version Control`_ - use GIT to organize your code both for
+   your own game project and for contributing to Evennia.
 
 Coding - First Step tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -59,6 +73,8 @@ Custom objects and typeclasses
 -  `Tutorial: Building a Giant Mech`_ (published in Imaginary Realities,
    note that this tutorial doesn’t work directly with the latest
    Evennia, but the principles are the same)
+-  `Tutorial: Implementing an Overhead In Game Map`_ (also `Batch Code`_
+   usage)
 
 Game mechanics tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -67,18 +83,22 @@ Game mechanics tutorials
 
 -  `Hints: Implementing a game rule system`_
 -  `Tutorial: Implementing a Combat system`_
+-  `Tutorial: Evennia for running tabletop rpgs`_
 
 Miscellaneous system tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 *Design various game systems and achieve particular effects.*
 
+-  `FAQ`_: A place for users to enter their own hints on achieving
+   various goals in Evennia.
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
 -  `Tutorial: Letting players manually configure colour settings`_
 -  `Hints: Asking the user a question and deal with the result`_
 -  `Hints: Designing commands that take time to finish`_
 -  `Hints: Adding cooldowns to commands`_
+-  `Tutorial: Mass and weight for objects`_
 -  `Hints: Show a different message when trying a non-existent exit`_
 -  `Tutorial: Make automatic tweets of game statistics`_
 
@@ -96,13 +116,22 @@ Web tutorials
 
 .. _Evennia coding introduction: Coding-Introduction.html
 .. _Planning your own game: Game-Planning.html
-.. _Builder Docs: Builder-Docs.html
+.. _Builder Documentation: Builder-Docs.html
 .. _Developer Central: Developer-Central.html
 .. _`Tutorial: Building Quick-start`: Building-Quickstart.html
 .. _`Tutorial: Understanding Color Tags`: Understanding-Color-Tags.html
 .. _`Introduction: The Tutorial World`: Tutorial-World-Introduction.html
-.. _`Tutorial: Version Control`: Version-Control.html
+.. _modules: http://docs.python.org/2/tutorial/modules.html
+.. _variables: http://www.tutorialspoint.com/python/python_variable_types.htm
+.. _conditional statements: http://docs.python.org/tutorial/controlflow.html#if-statements
+.. _loops: http://docs.python.org/tutorial/controlflow.html#for-statements
+.. _functions: http://docs.python.org/tutorial/controlflow.html#defining-functions
+.. _lists, dictionaries, list comprehensions: http://docs.python.org/tutorial/datastructures.html
+.. _string formatting: http://docs.python.org/tutorial/introduction.html#strings
+.. _object-oriented programming: http://www.tutorialspoint.com/python/python_classes_objects.htm
+.. _Classes: http://docs.python.org/tutorial/classes.html
 .. _Python tutorials for beginners: https://wiki.python.org/moin/BeginnersGuide/NonProgrammers
+.. _`Tutorial: Version Control`: Version-Control.html
 .. _`Tutorial: First Steps Coding`: First-Steps-Coding.html
 .. _`Tutorial: A small first game`: Tutorial-for-basic-MUSH-like-game.html
 .. _`Tutorial: Adding new commands`: Adding-Command-Tutorial.html
@@ -113,14 +142,19 @@ Web tutorials
 .. _`Tutorial: Making an NPC shop`: NPC-shop-Tutorial.html
 .. _EvMenu: EvMenu.html
 .. _`Tutorial: Building a Giant Mech`: http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html
+.. _`Tutorial: Implementing an Overhead In Game Map`: https://github.com/evennia/evennia/wiki/Implementing-an-Overhead-In-Game-Map
+.. _Batch Code: https://github.com/evennia/evennia/wiki/Batch%20code%20processor
 .. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Tutorial: Implementing a Combat system`: Turn-based-Combat-System.html
+.. _`Tutorial: Evennia for running tabletop rpgs`: Evennia-for-roleplaying-sessions.html
+.. _FAQ: Coding-FAQ.html
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
 .. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
 .. _`Hints: Asking the user a question and deal with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
+.. _`Tutorial: Mass and weight for objects`: Objects%20with%20mass%20and%20weight
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Website customization`: Web-Tutorial.html

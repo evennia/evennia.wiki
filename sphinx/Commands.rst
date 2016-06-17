@@ -3,7 +3,7 @@ Commands
 
 Commands are intimately linked to `Command Sets`_ and you need to read
 that page too to be familiar with how the command system works. The two
-pages where split in two for easy reading.
+pages were split for easy reading.
 
 The basic way for users to communicate with the game is through
 *Commands*. These can be commands directly related to the game world
@@ -132,8 +132,13 @@ properties:
 -  ``cmdstring`` - the matched key for the command. This would be *look*
    in our example.
 -  ``args`` - this is the rest of the string, except the command name.
-   So if the string entered was *look at sword*, ``args`` would be “*at
-   sword*”.
+   So if the string entered was *look at sword*, ``args`` would be " *at
+   sword*\ “. Note the space kept - Evennia would correctly interpret
+   ``lookat sword`` too. This is useful for things like ``/switches``
+   that should not use space. In the ``MuxCommand`` class used for
+   default commands, this space is stripped. Also see the ``arg_regex``
+   property if you want to enforce a space to make ``lookat sword`` give
+   a command-not-found error.
 -  ``obj`` - the game `Object`_ on which this command is defined. This
    need not be the caller, but since ``look`` is a common (default)
    command, this is probably defined directly on *BigGuy* - so ``obj``

@@ -36,9 +36,10 @@ database tables and fields (this is technically a `Django model`_).
 **Level 2** is where we find Evennia’s default implementations of the
 various game entities, on top of the database. These classes define all
 the hook methods that Evennia calls in various situations.
-``DefaultObject`` is a little special since it’s the parent for all the
-other specific game entities even though they all appear on the same
-“level”.
+``DefaultObject`` is a little special since it’s the parent for
+``DefaultCharacter``, ``DefaultRoom`` and ``DefaultExit``. They are all
+grouped under level 2 because they all represents defaults to build
+from.
 
 **Level 3**, finally, holds empty template classes created in your game
 directory. This is the level you are meant to modify and tweak as you
@@ -46,19 +47,22 @@ please, overloading the defaults as befits your game. The templates
 inherit directly from their defaults, so ``Object`` inherits from
 ``DefaultObject`` and ``Room`` inherits from ``DefaultRoom``.
 
-All classes inheriting from the table above share one important feature
-and two important limitations (which is why we don’t simply call them
-“classes” but “typeclasses”):
+Difference between typeclasses and classes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All Evennia classes inheriting from class in the table above share one
+important feature and two important limitations. This is why we don’t
+simply call them “classes” but “typeclasses”.
 
 #. A typeclass can save itself to the database. This means that some
    properties (actually not that many) on the class actually represents
    database fields and can only hold very specific data types. This is
    detailed `below`_.
-#. The typeclass’ name must be *unique* across the *entire* server
-   namespace. That is, there must never be two same-named classes
-   defined anywhere. So the below code would give an error (since
-   ``DefaultObject`` is now globally found both in this module and in
-   the default library):
+#. Due to its connection to the database, the typeclass’ name must be
+   *unique* across the *entire* server namespace. That is, there must
+   never be two same-named classes defined anywhere. So the below code
+   would give an error (since ``DefaultObject`` is now globally found
+   both in this module and in the default library):
 
    .. code:: python
 
@@ -183,6 +187,14 @@ given):
 -  ``typeclass_path`` (str): A python path pointing to the location of
    this (type)class
 
+There is one special field that doesn’t use the ``db_`` prefix (it’s
+defined by Django):
+
+-  ``id`` (int): the database id (database ref) of the object. This is
+   an ever-increasing, unique integer. It can also be accessed as
+   ``dbid`` (database ID) or ``pk`` (primary key). The ``dbref``
+   property returns the string form “#id”.
+
 The typeclassed entity has several common handlers:
 
 -  ``tags`` - the `TagHandler`_ that handles tagging. Use ``tags.add()``
@@ -190,15 +202,14 @@ The typeclassed entity has several common handlers:
 -  ``locks`` - the `LockHandler`_ that manages access restrictions. Use
    ``locks.add()``, ``locks.get()`` etc.
 -  ``attributes`` - the `AttributeHandler`_ that manages Attributes on
-   the object. Use ``attributes.add()`` etc.
+   the object. Use ``attributes.add()``
+   etc.
 -  ``db`` (DataBase) - a shortcut property to the AttributeHandler;
    allowing ``obj.db.attrname = value``
 -  ``nattributes`` - the `Non-persistent AttributeHandler`_ for
    attributes not saved in the database.
 -  ``ndb`` (NotDataBase) - a shortcut property to the Non-peristent
    AttributeHandler. Allows ``obj.ndb.attrname = value``
--  ``dbref`` - the database id (database ref) of the object. This is a
-   unique integer. You can usually also use ``id``.
 
 Each of the typeclassed entities then extend this list with their own
 properties. Go to the respective pages for `Objects`_, `Scripts`_,
@@ -252,10 +263,10 @@ you need to query from the database model itself. So for Objects, this
 would be ``ObjectDB`` in the diagram above. Here’s an example for
 Scripts:
 
-::
+.. code:: python
 
     from evennia import ScriptDB
-    matches = ScriptDB.objects.filter(db_key__contains("Combat")
+    matches = ScriptDB.objects.filter(db_key__contains="Combat")
 
 When querying from the database model parent you don’t need to use
 ``filter_family`` or ``get_family`` - you will always query all children

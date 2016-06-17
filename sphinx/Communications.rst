@@ -22,9 +22,8 @@ send the message to both Channels and Players if you like.
 
 Once created, a ``Msg`` is normally not changed. It is peristently saved
 in the database. This allows for comprehensive logging of
-communications, both in channels, but also for allowing
-senders/receivers to have ‘mailboxes’ with the messages they want to
-keep.
+communications. This could be useful for allowing senders/receivers to
+have ‘mailboxes’ with the messages they want to keep.
 
 Properties defined on ``Msg``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -58,10 +57,10 @@ You create new messages in code using ``evennia.create_message`` (or
 TempMsg
 -------
 
-``evennia.comms.models`` contains a class called ``TempMsg`` which
-mimics the API of ``Msg`` but is not connected to the database. TempMsgs
-are used by Evennia for channel messages by default. They can be used
-for any system expecting a ``Msg``.
+``evennia.comms.models`` also has ``TempMsg`` which mimics the API of
+``Msg`` but is not connected to the database. TempMsgs are used by
+Evennia for channel messages by default. They can be used for any system
+expecting a ``Msg`` but when you don’t actually want to save anything.
 
 Channels
 --------
@@ -71,10 +70,39 @@ extended and their functionality modified. To change which channel
 typeclass Evennia uses, change settings.BASE\_CHANNEL\_TYPECLASS.
 
 Channels act as generic distributors of messages. Think of them as
-“switch boards” redistributing ``Msg`` objects. Internally they hold a
-list of “listening” objects and any ``Msg`` (or ``TempMsg``) sent to the
-channel will be distributed out to all channel listeners. Channels have
-`Locks`_ to limit who may listen and/or send messages through them.
+“switch boards” redistributing ``Msg`` or ``TempMsg`` objects.
+Internally they hold a list of “listening” objects and any ``Msg`` (or
+``TempMsg``) sent to the channel will be distributed out to all channel
+listeners. Channels have `Locks`_ to limit who may listen and/or send
+messages through them.
+
+The *sending* of text to a channel is handled by a dynamically created
+`Command`_ that always have the same name as the channel. This is
+created for each channel by the global ``ChannelHandler``. The Channel
+command is added to the Player’s cmdset and normal command locks are
+used to determine which channels are possible to write to. When
+subscribing to a channel, you can then just write the channel name and
+the text to send.
+
+The default ChannelCommand (which can be customized by pointing
+``settings.CHANNEL_COMMAND_CLASS`` to your own command), implements a
+few convenient features:
+
+-  It only sends ``TempMsg`` objects. Instead of storing individual
+   entries in the database it instead dumps channel output a file log in
+   ``server/logs/channel_<channelname>.log``. This is mainly for
+   practical reasons - we find one rarely need to query individual Msg
+   objects at a later date. Just stupidly dumping the log to a file also
+   means a lot less database overhead.
+-  It adds a ``/history`` switch to view the 20 last messages in the
+   channel. These are read from the end of the log file. One can also
+   supply a line number to start further back in the file (but always 20
+   entries at a time). It’s used like this:
+
+   ::
+
+       > public/history 
+       > public/history 35
 
 There are two default channels created in stock Evennia - ``MudInfo``
 and ``Public``. ``MudInfo`` receives server-related messages meant for
@@ -99,34 +127,16 @@ The argument ``msgobj`` can be either a string, a previously constructed
 keywords are ignored since the message objects already contains all this
 information. If ``msgobj`` is a string, the other keywords are used for
 creating a new ``Msg`` or ``TempMsg`` on the fly, depending on if
-``persistent`` is set or not. Default is to use ``TempMsg`` for channel
-communication (i.e. not save everything to the database).
+``persistent`` is set or not. By default, a ``TempMsg`` is emitted for
+channel communication (since the default ChannelCommand instead logs to
+a file).
 
 .. code:: python
 
         # assume we have a 'sender' object and a channel named 'mychan'
-        
-        # send and store Msg in database 
-        from evennia.utils import create
-        mymsg = create.create_message(sender, "Hello!", channels=[mychan])
-        # use the Msg object directly, no other keywords are needed
-        mychan.msg(mymsg)
-        
-        # Send a non-persistent message to a channel
+
+        # manually sending a message to a channel
         mychan.msg("Hello!", senders=[sender])
-        
-        # send a message to list, save it to the database 
-        # (note how the senders keyword can also be used 
-        # without a list if there is only one sender)
-        mychan.msg("Hello!", senders=sender, persistent=True)
-
-Channel calls are Commands
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-When a player enters something like ``public Hello!`` the ``public``
-text is treated as a `System Command`_ by Evennia. You may completely
-customize how channels are called works by defining a system command
-with your own code. See `Commands`_ for more details.
 
 Properties defined on ``Channel``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -144,5 +154,4 @@ Properties defined on ``Channel``
 .. _lock definition: Locks.html
 .. _Typeclassed: Typeclasses.html
 .. _Locks: Locks.html
-.. _System Command: Commands.html
-.. _Commands: Commands.html
+.. _Command: Commands.html

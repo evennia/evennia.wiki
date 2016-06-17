@@ -40,7 +40,7 @@ about how commands work and how to add them, it can be an idea to go
 through the `Adding a Command Tutorial`_ before continuing.
 
 You can create the command in a separate command module (something like
-``game/gamesrc/commands/tweet.py``) or together with your other custom
+``mygame/commands/tweet.py``) or together with your other custom
 commands, as you prefer.
 
 This is how it can look:
@@ -69,7 +69,7 @@ This is how it can look:
         """
 
         key = "tweet"
-        locks = "cmd:perm(Immortals)"
+        locks = "cmd:pperm(tweet) or pperm(Immortals)"
         help_category = "Comms"
 
         def func(self):
@@ -93,15 +93,19 @@ This is how it can look:
             caller.msg("You tweeted:\n%s" % tweet)
 
 Be sure to substitute your own actual API/Access keys and secrets in the
-appropriate places. We default to limiting tweet access to players with
-``Immortals``-level access , you may change the `lock`_ as you feel is
-appropriate (changing it to ``Players`` if you want everyone to be able
-to tweet, for example).
+appropriate places.
+
+We default to limiting tweet access to players with ``Immortals``-level
+access *or* to those players that have the permission “tweet” (allow
+individual characters to tweet with
+``@perm/player playername = tweet``). You may change the `lock`_ as you
+feel is appropriate. Change the overall permission to ``Players`` if you
+want everyone to be able to tweet.
 
 Now add this command to your default command set (e.g in
 ``mygame/commands/defalt_cmdsets.py``\ “) and reload the server. From
 now on those with access can simply use ``tweet <message>`` to see the
-tweet posted using the preset Twitter account.
+tweet posted from the game’s Twitter account.
 
 Next Steps
 ----------

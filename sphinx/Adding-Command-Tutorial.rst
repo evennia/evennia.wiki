@@ -52,9 +52,9 @@ Step 1: Creating a custom command
 Step 2: Adding the Command to a default Cmdset
 ----------------------------------------------
 
-The command is not available to use until it is part of a Command Set.
-In this example we will go the easiest route and add it to the default
-Character command set we already prepared.
+The command is not available to use until it is part of a `Command
+Set`_. In this example we will go the easiest route and add it to the
+default Character command set we already prepared.
 
 #. Edit ``mygame/commands/default_cmdsets.py``
 #. Import your new command with
@@ -111,8 +111,9 @@ detail in the `Command Set documentation`_).
         # file mygame/commands/mycmdsets.py
         #[...]
         from commands.command import CmdEcho
+        from evennia import CmdSet
         #[...]
-        class MyCmdSet(default_cmds.CmdSet):
+        class MyCmdSet(CmdSet):
             
             key = MyCmdSet
         
@@ -124,7 +125,7 @@ superuser) you can do
 
 ::
 
-     @py self.cmdset.add("cmdset.MyCmdSet")
+     @py self.cmdset.add("mycmdsets.MyCmdSet")
 
 This will add the cmdset (and the echo command) to yourself so you can
 test it. This is not permanent though, if you do a ``@reload`` the
@@ -146,7 +147,7 @@ To make sure all new created objects get your new merged set, put the
             
             def at_object_creation(self):
                 "called when the object is first created"
-                self.cmdset.add("cmdset.MyCmdSet")
+                self.cmdset.add("mycmdset.MyCmdSet")
 
 All new objects of this typeclass will now start with this cmdset.
 
@@ -159,7 +160,7 @@ just simply loop through them. As superuser, try the following:
 
 ::
 
-     @py from typeclasses.objects import MyObject; [o.cmdset.add("cmdset.MyCmdSet") for o in MyObject.objects.all()]
+     @py from typeclasses.objects import MyObject; [o.cmdset.add("mycmdset.MyCmdSet") for o in MyObject.objects.all()]
 
 This goes through all objects in your database having the right
 typeclass, adding the new cmdset to each. The good news is that you only
@@ -184,5 +185,6 @@ See ``evennia/settings_default`` for the other settings.
 .. _Commands: Commands.html
 .. _lockstring: Locks#Defining_locks
 .. _Command Auto-help: Help-System#command-auto-help-system
-.. _Command Set documentation: Commands#Command_Sets
+.. _Command Set: Command-Sets.html
+.. _Command Set documentation: Command-Sets.html
 .. _Typeclasses: Typeclasses.html

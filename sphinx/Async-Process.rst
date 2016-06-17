@@ -40,11 +40,18 @@ occur in strict sequence.
 
 When delays do become noticeable and you don’t care in which order the
 command actually completes, you can run it *asynchronously*. This makes
-use of the ``run_async()`` function in ``src/utils/utils.py``.
+use of the ``run_async()`` function in ``src/utils/utils.py``:
 
 .. code:: python
 
-        from ev import utils
+        run_async(function, *args, **kwargs)
+
+Where ``function`` will be called asynchronously with ``*args`` and
+``**kwargs``. Example:
+
+.. code:: python
+
+        from evevnnia import utils
         print "before call ..."
         utils.run_async(long_running_function)
         print "after call ..."
@@ -67,17 +74,18 @@ call to try to deal with the result from ``long_running_function`` above
 for processing any data from the function. Instead one has to use
 *callbacks*.
 
-``utils.run_async`` takes reserved arguments. - ``at_return(r)`` (the
-*callback*) is called when the asynchronous function
-(``long_running_function`` above) finishes successfully. The argument
-``r`` will then be the return value of that function (or ``None``).
+``utils.run_async`` takes reserved kwargs that won’t be passed into the
+long-running function:
 
-Example:
+-  ``at_return(r)`` (the *callback*) is called when the asynchronous
+   function (``long_running_function`` above) finishes successfully. The
+   argument ``r`` will then be the return value of that function (or
+   ``None``).
 
-.. code:: python
+   .. code:: python
 
-            def at_return(r):
-                print r    
+           def at_return(r):
+               print r    
 
 -  ``at_return_kwargs`` - an optional dictionary that will be fed as
    keyword arguments to the ``at_return`` callback.
@@ -131,7 +139,10 @@ for us to see. If not we will see an error message.
 Process Pool
 ------------
 
-*Note: The Process pool is currently not available in latest Evennia.*
+    Note: The Process pool is currently not available nor supported, so
+    the following section should be ignored. An old and incompatible
+    version of the procpool can be found in the `evennia/procpool`_
+    repository if you are interested.
 
 The ``ProcPool`` is an Evennia subsystem that launches a pool of
 processes based on the `ampoule`_ package (included with Evennia). When
@@ -260,6 +271,7 @@ utility function, building a more sophisticated callback chain after
 your own liking.
 
 .. _Command: Commands.html
+.. _evennia/procpool: https://github.com/evennia/procpool
 .. _ampoule: https://launchpad.net/ampoule
 .. _Command Duration Tutorial: Command-Duration.html
 .. _Twisted Deferred: http://twistedmatrix.com/documents/9.0.0/core/howto/defer.html

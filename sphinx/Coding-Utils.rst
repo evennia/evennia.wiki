@@ -44,11 +44,13 @@ defining new create commands).
 
          import evennia
          # 
-         myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",  key="MyObj")
-         myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript", obj=myobj)
-         help = evennia.create_help_entry("Emoting", "Emoting means that ...")
+         myobj = evennia.create_objects("game.gamesrc.objects.myobj.MyObj",
+                                        key="MyObj")
+         myscr = evennia.create_script("game.gamesrc.scripts.myscripts.MyScript", 
+                                       obj=myobj)
+         helpentry = evennia.create_help_entry("Emoting", "Emoting means that ...")
          msg = evennia.create_message(senderobj, [receiverobj], "Hello ...")
-         chan = evennia.create_channel("news")
+         channel = evennia.create_channel("news")
          player = evennia.create_player("Henry", "henry@test.com", "H@passwd")
 
 Each of these create-functions have a host of arguments to further
@@ -59,10 +61,9 @@ Logging
 -------
 
 Normally you can use Python ``print`` statements to see output to the
-terminal (if you started Evennia in *interactive mode* with the ``-i``
-switch). This should only be used for debugging though, for real output,
-use the logger - it will log to the terminal in interactive mode, to the
-log file otherwise.
+terminal/log. The ``print`` statement should only be used for debugging
+though. For producion output, use the ``logger`` which will create
+proper logs either to terminal or to file.
 
 .. code:: python
 
@@ -82,22 +83,22 @@ the traceback message back to log without having it kill the server.
          try: 
            # [some code that may fail...]
          except Exception:
-           logger.log_trace("This text will be appended to the traceback info")
+           logger.log_trace("This text will show beneath the traceback itself.")
 
 The ``log_file`` logger, finally, is a very useful logger for outputting
 arbitrary log messages. This is a heavily optimized asynchronous log
-mechanism using thread to avoid overhead. So you should be able to use
+mechanism using `threads`_ to avoid overhead. You should be able to use
 it for very heavy custom logging without fearing disk-write delays.
 
 .. code:: python
 
      logger.log_file(message, filename="mylog.log") 
 
-The log will appear in the ``mygame/server/logs`` directory. If the file
-already exists, it will be appended to. Timestamps on the same format as
-the normal Evennia logs will be automatically added to each entry. If a
-filename is not specified, output will be written to a file
-``game/logs/game.log``.
+If not an absolute path is given, the log file will appear in the
+``mygame/server/logs/`` directory. If the file already exists, it will
+be appended to. Timestamps on the same format as the normal Evennia logs
+will be automatically added to each entry. If a filename is not
+specified, output will be written to a file ``game/logs/game.log``.
 
 Game time
 ---------
@@ -135,7 +136,7 @@ Note that Python code should usually work with `duck typing`_. But in
 Evennia’s case it can sometimes be useful to check if an object inherits
 from a given `Typeclass`_ as a way of identification. Say for example
 that we have a typeclass *Animal*. This has a subclass *Felines* which
-in turns is a parent to *!HouseCat*. Maybe there are a bunch of other
+in turn has a subclass *HouseCat*. Maybe there are a bunch of other
 animal types too, like horses and dogs. Using ``inherits_from`` will
 allow you to check for all animals in one go:
 
@@ -253,6 +254,7 @@ PrettyTable is considered deprecated in favor of EvTable since
 PrettyTable cannot handle ANSI colour. PrettyTable can be found in
 ``evennia/utils/prettytable/``. See its homepage above for instructions.
 
+.. _threads: https://en.wikipedia.org/wiki/Thread_%28computing%29
 .. _duck typing: http://en.wikipedia.org/wiki/Duck_typing
 .. _Typeclass: Typeclasses.html
 .. _Scripts: Script

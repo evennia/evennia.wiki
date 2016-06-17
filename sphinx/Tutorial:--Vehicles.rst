@@ -15,7 +15,8 @@ is just like any other game object (except rooms tend to not themselves
 be inside anything else).
 
 Our train will be similar: it will be an object that other objects can
-get inside. We then simply move the Train and and everyone inside it.
+get inside. We then simply move the Train, which brings along everyone
+inside it.
 
 Creating our train object
 -------------------------
@@ -192,7 +193,7 @@ locking a command in this particular case. Create a new entry in
 .. code:: python
 
 
-    # file myconf/server/conf/lockfuncs.py
+    # file mygame/server/conf/lockfuncs.py
 
     def cmdinside(accessing_obj, accessed_obj, *args, **kwargs):
         """
@@ -286,7 +287,7 @@ Next we will tell the train how to move and which route to take.
 
 .. code:: python
 
-    # file objects/train.py
+    # file typeclasses/train.py
 
     from evennia import DefaultObject, search_object
 
@@ -382,7 +383,7 @@ Let’s make a new file in ``mygame/typeclasses/trainscript.py``
             self.obj.scripts.add(TrainDrivingScript)
 
 
-    class TrainDrivingScript(Script):
+    class TrainDrivingScript(DefaultScript):
 
         def at_script_creation(self):
             self.key = "traindriving"
@@ -413,11 +414,11 @@ around!
 
 .. code:: python
 
-    # file objects/train.py
+    # file typeclasses/train.py
 
     from trainscript import TrainStoppedScript
 
-    class TrainObject(Object):
+    class TrainObject(DefaultObject):
 
         def at_object_creation(self):
             # ...

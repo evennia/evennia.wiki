@@ -372,11 +372,12 @@ your code, as well as being able to easily backtrack these changes,
 share your development efforts and more. Even if you are not
 contributing to Evennia itself, and only wish to develop your own MU\*
 using Evennia, having a version control system in place is a good idea
-(and standard coding practice). For an introduction to the concept start
-with the Wikipedia article `here`_. Note that this page deals with
-commands for Linux operating systems, and the steps below may vary for
-other systems, however where possible links will be provided for
-alternative instructions.
+(and standard coding practice). For an introduction to the concept,
+start with the Wikipedia article `here`_. Evennia uses the version
+control system `Git`_ and this is what will be covered henceforth. Note
+that this page also deals with commands for Linux operating systems, and
+the steps below may vary for other systems, however where possible links
+will be provided for alternative instructions.
 
 For more help on using Git, please refer to the `Official GitHub
 documentation`_.
@@ -417,6 +418,11 @@ To avoid a common issue later, you will need to set a couple of
 settings; first you will need to tell Git your username, followed by
 your e-mail address, so that when you commit code later you will be
 properly credited.
+
+    Note that your commit information will be visible to everyone if you
+    ever contribute to Evennia or use an online service like github to
+    host your code. So if you are not comfortable with using your real,
+    full name online, put a nickname here.
 
 #. Set the default name for git to use when you commit:
 
@@ -716,20 +722,30 @@ is deemed suitable to include as a core feature in the engine. When it
 comes to bug-fixes, other developers may also have good input on how to
 go about resolving the issue.
 
-You want to make your changes to the “clean” Evennia, unaffected by
-whatever code you have changed for your own game. This makes it easier
-for Evennia developers to later pull in only the changes that are
-relevant.
+To contribute you need to have `forked Evennia`_ first.
 
-First commit any changes you may have made elsewhere and then update the
-master branch to the latest Evennia version:
+For your own sanity you should *never* commit any changes to your local
+copy of Evennia’s master branch. When you do, your master is suddenly
+different from our master which will cause problems for you later. A
+good rule of thumb is that the only event that should modify master is
+when you do ``git pull`` from us.
+
+So what you do instead is that you create a new local *branch* off
+Evennia’s master and do your changes in that branch. This branch is what
+you then present to us (as a *Push request*, see below). We can then
+merge your change into the upstream master and you then do ``git pull``
+to update as usual. Now that the master is updated with your fixes, you
+can safely delete your local work branch. Below we describe this work
+flow.
+
+First update the Evennia master branch to the latest Evennia version:
 
 ::
 
     git checkout master
     git pull upstream
 
-Now you create a new branch to hold your contribution. Let’s call it the
+Next, reate a new branch to hold your contribution. Let’s call it the
 “fixing\_strange\_bug” branch:
 
 ::
@@ -738,27 +754,39 @@ Now you create a new branch to hold your contribution. Let’s call it the
 
 It is wise to make separate branches for every fix or series of fixes
 you want to contribute. You are now in your new ``fixing_strange_bug``
-branch. Now you code and test things in here, committing as you go:
+branch. You can list all branches with ``git branches`` and jump between
+branches with ``git checkout <branchname>``. Code and test things in
+here, committing as you go:
 
 ::
 
     git commit --all -m "Fixed strange bug in look command. Resolves #123."
 
-Make sure to always make clear and descriptive commit messages so it’s
-easy to see what you intended. To refer to issue number 123, write
-``#123``, it will turn to a link on GitHub. If you include the text
-“Resolves #123”, that issue will be auto-closed on GitHub if your commit
-gets merged into main Evennia. Also please put commands starting with
-``@`` within backticks \`, for example \`@examine\`. The reason for this
-is because GitHub uses ``@username`` to refer to GitHub users, so if you
-forget the ticks, any user happening to be named ``examine`` will get a
-notification.
+You can make multiple commits if you want, depending on your work flow
+and progress. Make sure to always make clear and descriptive commit
+messages so it’s easy to see what you intended. To refer to, say, issue
+number 123, write ``#123``, it will turn to a link on GitHub. If you
+include the text “Resolves #123”, that issue will be auto-closed on
+GitHub if your commit gets merged into main Evennia.
+
+    If you refer to in-game commands that start with ``@``\ (such as
+    ``@examine``), please put them in backticks \`, for example
+    \`@examine\`. The reason for this is because GitHub uses
+    ``@username`` to refer to GitHub users, so if you forget the ticks,
+    any user happening to be named ``examine`` will get a notification
+    ….
 
 If you implement multiple separate features/bug-fixes, split them into
-separate commits. You can do any number of commits as you work. Once you
-are at a stage where you want to show the world what you did, push all
-the so-far committed changes to your online clone, in a new remote
-branch:
+different branches if they are very different and should be handled as
+separate PRs. You can do any number of commits to your branch as you
+work. Once you are at a stage where you want to show the world what you
+did you might want to consider making it clean for merging into
+Evennia’s master branch by using `git rebase`_ (this is not always
+necessary, and if it sounds too hard, say so and we’ll handle it on our
+end).
+
+Once you are ready, push your work to your online Evennia fork on
+github, in a new remote branch:
 
 ::
 
@@ -768,12 +796,12 @@ The ``-u`` flag is only needed the first time - this tells GIT to create
 a remote branch. If you already created the remote branch earlier, just
 stand in your ``fixing_strange_bug`` branch and do ``git push``.
 
-You next need to tell the Evennia developers that they should merge your
-brilliant changes into Evennia proper. `Create a pull request`_ and
-follow the instructions. Make sure to specifically select your
-``fixing_strange_bug`` branch to be the source of the merge. Evennia
-developers will then be able to examine your request and merge it if it
-is deemed suitable.
+Now you should tell the Evennia developers that they should consider
+merging your brilliant changes into Evennia proper. `Create a pull
+request`_ and follow the instructions. Make sure to specifically select
+your ``fixing_strange_bug`` branch to be the source of the merge.
+Evennia developers will then be able to examine your request and merge
+it if it’s deemed suitable.
 
 Once your changes have been merged into Evennia your local
 ``fixing_strange_bug`` can be deleted (since your changes are now
@@ -783,8 +811,9 @@ available in the “clean” Evennia repository). Do
 
     git branch -D fixing_strange_bug
 
-To delete your work branch. Create a new branch next time you want to
-contribute something.
+to delete your work branch. Update your master branch (’checkout
+master\ ``and then``\ git pull\`) and you should get your fix back, now
+as a part of official Evennia!
 
 GIT tips and tricks
 -------------------
@@ -868,9 +897,12 @@ ideas behind GIT
 .. _BitBucket: https://bitbucket.org/
 .. _not too big: https://bitbucket.org/plans
 .. _: A%20tutorial%20on%20using%20version%20control%20for%20your%20own%20sanity%20and%20safety.
+.. _Git: https://git-scm.com/
 .. _Official GitHub documentation: https://help.github.com/articles/set-up-git#platform-all
 .. _GitHub.com: https://github.com/
 .. _Issue Tracker: https://github.com/evennia/evennia/issues
+.. _forked Evennia: #forking-evennia
+.. _git rebase: https://www.git-scm.com/book/en/v2/Git-Branching-Rebasing
 .. _a good youtube talk about it: https://www.youtube.com/watch?v=1ffBJ4sVUb4#t=1m58s
 
 .. |image0| image:: https://github-images.s3.amazonaws.com/help/bootcamp/Bootcamp-Fork.png

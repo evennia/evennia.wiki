@@ -40,7 +40,7 @@ that is aware of the day-night cycle.
            
             def at_object_creation(self):
                 "called only when the object is first created"
-                TICKER_HANDLER.add(self, 60 * 60, hook_key="at_weather_update")
+                TICKER_HANDLER.add(60 * 60, self.at_weather_update)
 
             def at_weather_update(self, *args, **kwargs):
                 "ticked at regular intervals"
@@ -54,9 +54,7 @@ shorter time duration.
 
 For this to work we also create a custom hook
 ``at_weather_update(*args, **kwargs)``, which is the call sign required
-by TickerHandler hooks. Note that if we didn’t want to come up with our
-own hook-name we could just have called it ``at_tick``, which is what
-TickerHandler calls by default.
+by TickerHandler hooks.
 
 Henceforth the room will inform everyone inside it when the weather
 changes. This particular example is of course very simplistic - the

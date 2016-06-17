@@ -38,4 +38,4 @@ released under the same license as Evennia itself, unless the individual
 contributor has specifically defined otherwise.
 
 .. _BSD: http://en.wikipedia.org/wiki/BSD_license
-.. _LICENSE.txt: http://code.google.com/p/evennia/source/browse/LICENSE.txt
+.. _LICENSE.txt: https://github.com/evennia/evennia/blob/master/LICENSE.txt

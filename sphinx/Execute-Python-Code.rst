@@ -141,10 +141,10 @@ tab-completion and ``__doc__``-string reading.
     In [2]: evennia.managers.objects.all()
     Out[3]: [<ObjectDB: Harry>, <ObjectDB: Limbo>, ...]
 
-See the page about the `ev API`_ for more things to explore.
+See the page about the `Evennia-API`_ for more things to explore.
 
 .. _Object: Objects.html
 .. _flat API: evennia-API
 .. _below: https://github.com/evennia/evennia/wiki/Execute%20Python%20Code#finding-objects
 .. _iPython: http://ipython.scipy.org/moin/
-.. _ev API: ev%20API
+.. _Evennia-API: Evennia-API.html

@@ -56,14 +56,14 @@ design.
 Can I test it somewhere?
 ------------------------
 
-There are multiple Evennia-based muds under development but they are
-still not publicly available. If you do try to install Evennia (it’s not
-hard), it comes with its own tutorial though - this shows off some of
-the possibilities *and* gives you a small single-player quest to play.
-The tutorial takes only one single in-game command to install as
-explained `here`_.
+Evennia’s demo server can be found at `http://horizondark.com:8000`_. If
+you prefer to connect via your own telnet client you can do so at
+``horizondark.com``, port ``4444``. Here is a `screenshot`_.
 
-Here is a `screenshot`_ of Evennia.
+Once you installed Evennia yourself it comes with its own tutorial -
+this shows off some of the possibilities *and* gives you a small
+single-player quest to play. The tutorial takes only one single in-game
+command to install as explained `here`_.
 
 Brief summary of features
 -------------------------
@@ -223,8 +223,9 @@ Some more hints:
 .. _Wikipedia: http://en.wikipedia.org/wiki/MUD
 .. _MUD/MUX/MUSH: http://tinyurl.com/c5sc4bm
 .. _this: Soft-Code.html
-.. _here: Tutorial-World-Introduction.html
+.. _`http://horizondark.com:8000`: http://horizondark.com:8000
 .. _screenshot: Screenshot.html
+.. _here: Tutorial-World-Introduction.html
 .. _MCCP: http://tintin.sourceforge.net/mccp/
 .. _MSSP: http://tintin.sourceforge.net/mssp/
 .. _TTYPE: http://tintin.sourceforge.net/mtts/

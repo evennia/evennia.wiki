@@ -67,6 +67,8 @@ want.
 Gameplay
 --------
 
+|the castle off the moor|
+
 *To get into the mood of this miniature quest, imagine you are an
 adventurer out to find fame and fortune. You have heard rumours of an
 old castle ruin by the coast. In its depth a warrior princess was buried
@@ -132,3 +134,5 @@ length to use only temporary solutions and to clean up after
 .. _rooms and objects: Objects.html
 .. _Commands: Commands.html
 .. _batch script: Batch-Processors.html
+
+.. |the castle off the moor| image:: http://img05.deviantart.net/6490/i/2016/136/e/8/the_castle_off_the_moor_by_griatch_art-da2pmzu.jpg?1

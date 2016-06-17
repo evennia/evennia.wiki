@@ -16,8 +16,8 @@ This concerns development of the Evennia web presence.
 #. [STRIKEOUT:`#553`_ Resolve web customization issues]
 #. `#533`_ Make a more convenient Player/Character creation web
    interface
-#. `#613`_ Expand the webclient UI and featureset. Allow the UI to be
-   customizable.
+#. [STRIKEOUT:`#613`_ Expand the webclient UI and featureset. Allow the
+   UI to be customizable.]
 
 ``contrib/`` cleanup milestone
 ------------------------------
@@ -57,8 +57,9 @@ This concerns development towards an Evennia Pypi package, to allow for
 #. [STRIKEOUT:**Merge manage.py into evennia.py**] for succinctness
 #. `#120`_ **Add more unittests** - this involves unittests for the main
    sub-packages in ``evennia/``
-#. `#846`_ **Establish third-party-client support grid** - this will
-   likely lead to updates in handhshake protocol and OOB extensions.
+#. [STRIKEOUT:`#846`_ **Establish third-party-client support grid** -
+   this will likely lead to updates in handhshake protocol and OOB
+   extensions.]
 #. Finish `Web expansion milestone`_ in order to present a coherent web
    presence.
 #. **Move to a master/stable cycle** with formal releases (probably in a

@@ -31,13 +31,14 @@ Core components and protocols
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 -  `Server and Portal`_
--  `Adding new Portal/Server protocols`_
+-  `Adding new protocols and services`_
 -  `Sessions`_
 -  `Configuration and module plugins`_
--  `Out-of-band communication`_
+-  `The message path`_
+-  `Inputfuncs`_
 -  `Adding new database models`_
 -  `Running and writing unit tests`_
--  `Profiler`_
+-  `Running profiling`_
 
 In-game Commands
 ^^^^^^^^^^^^^^^^
@@ -50,21 +51,21 @@ In-game Commands
 Typeclasses and related concepts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
--  [[General about Typeclasses\|Typeclasses]]
--  [[Objects]]
--  [[Characters\|Objects#characters]]
--  [[Rooms\|Objects#rooms]]
--  [[Exits\|Objects#exits]]
--  [[Players]]
--  [[Communications]]
--  [[Channels\|Communications#channels]]
--  [[Scripts]]
--  [[TickerHandler]]
--  [[Attributes]]
--  [[Nicks]]
--  [[Tags]]
--  [[Tags for Aliases and
-   Permissions\|Tags#using-aliases-and-permissions]]
+-  `General about Typeclasses`_
+-  `Objects`_
+-  `Characters`_
+-  `Rooms`_
+-  `Exits`_
+-  `Players`_
+-  `Communications`_
+-  `Channels`_
+-  `Scripts`_
+-  `TickerHandler`_
+-  `MonitorHandler`_
+-  `Attributes`_
+-  `Nicks`_
+-  `Tags`_
+-  `Tags for Aliases and Permissions`_
 
 Other systems
 ^^^^^^^^^^^^^
@@ -73,6 +74,7 @@ Other systems
 -  `Permissions`_
 -  `Help System`_
 -  `Web`_
+-  `Web tutorials`_
 -  `General coding utilities`_
 -  `Utils in evennia.utils.utils`_
 -  `Game time`_
@@ -106,21 +108,38 @@ Developer brainstorms and whitepages
 .. _evennia - the flat API: Evennia-API.html
 .. _Running and Testing Python code: Execute-Python-Code.html
 .. _Server and Portal: Portal%20and%20Server
-.. _Adding new Portal/Server protocols: Custom-Protocols.html
+.. _Adding new protocols and services: Custom-Protocols.html
 .. _Sessions: Sessions.html
 .. _Configuration and module plugins: Server-Conf.html
-.. _Out-of-band communication: OOB.html
+.. _The message path: Messagepath.html
+.. _Inputfuncs: Inputfuncs.html
 .. _Adding new database models: New-Models.html
 .. _Running and writing unit tests: Unit-Testing.html
-.. _Profiler: Profiling.html
+.. _Running profiling: Profiling.html
 .. _Command System overview: Command-System.html
 .. _Commands: Commands.html
 .. _Command Sets: Command-Sets.html
 .. _Command Auto-help: Help-System#command-auto-help-system
+.. _General about Typeclasses: Typeclasses.html
+.. _Objects: Objects.html
+.. _Characters: Objects#characters
+.. _Rooms: Objects#rooms
+.. _Exits: Objects#exits
+.. _Players: Players.html
+.. _Communications: Communications.html
+.. _Channels: Communications#channels
+.. _Scripts: Scripts.html
+.. _TickerHandler: TickerHandler.html
+.. _MonitorHandler: MonitorHandler.html
+.. _Attributes: Attributes.html
+.. _Nicks: Nicks.html
+.. _Tags: Tags.html
+.. _Tags for Aliases and Permissions: Tags#using-aliases-and-permissions
 .. _Locks: Locks.html
-.. _Permissions: Locks#Permissions
+.. _Permissions: Locks#permissions
 .. _Help System: Help-System.html
 .. _Web: Web%20features
+.. _Web tutorials: Web%20tutorial
 .. _General coding utilities: Coding-Utils.html
 .. _Utils in evennia.utils.utils: evennia.utils.utils
 .. _Game time: Coding-Utils#game-time

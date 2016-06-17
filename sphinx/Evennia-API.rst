@@ -1,13 +1,18 @@
 Evennia API
 ===========
 
-Evennia makes much of its programming tools available already from the
-top-level evennia library. This is referred to as the Evennia “flat”
-`API`_.
+Evennia makes much of its programming tools available directly from the
+top-level ``evennia`` package. This is often referred to as Evennia’s
+“flat” `API`_. The flat API tries to collect and bring the most commonly
+used resources to the front, making it a good place to start to learn
+Evennia.
 
-A good way to explore the API is to use `IPython`_, a more flexible
-version of the default Python shell. Inside your virtual environment you
-can install IPython simply by
+    Evennia’s full API can be perused through the auto-generated `API
+    Library refence`_.
+
+A good, interactive way to explore the flat API is to use `IPython`_, a
+more flexible version of the default Python shell. Inside your virtual
+environment you can install IPython simply by
 
 ::
 
@@ -38,26 +43,28 @@ Followed by
 
     evennia.<TAB>
 
-That is, write ``evennia.`` and press the TAB key. You will get a list
-of all the contents of the Evennia API.
+That is, write ``evennia.`` and press the TAB key. What pops up is the
+contents of the ``evennia`` top-level package - in other words the
+“flat” API.
 
 ::
 
     evennia.DefaultObject?
 
-will for example give you the help info about the ``DefaultObject``. Use
-``??`` to see its source code. This way you can quickly get a feel for
-Evennia.
+Starting to write the name of an API entity and pressing ``<TAB>`` will
+auto-complete the name. Adding a question mark (``?``) to its name will
+show you its documentation. Append ``??`` to get the actual source code.
+This way you can quickly explore Evennia and see what is available.
 
 To remember when importing from ``evennia``
 -------------------------------------------
 
 Properties on the root of the ``evennia`` package are *not* modules in
 their own right. They are just shortcut properties stored in the
-``__init__.py`` module. That means that you cannot use dot-notation to
-``import`` nested module-names over ``evennia``. The rule of thumb is
-that you cannot use ``import`` for more than one level down. Hence you
-can do
+``evennia/__init__.py`` module. That means that you cannot use
+dot-notation to ``import`` nested module-names over ``evennia``. The
+rule of thumb is that you cannot use ``import`` for more than one level
+down. Hence you can do
 
 .. code:: python
 
@@ -69,7 +76,7 @@ or import one level down
 .. code:: python
 
         from evennia import default_cmds
-        print default_cmds.CmdLook
+        print default_cmds.CmdLook 
 
 but you *cannot* import two levels down
 
@@ -79,14 +86,16 @@ but you *cannot* import two levels down
 
 This will give you an ``ImportError`` telling you that the module
 ``default_cmds`` cannot be found - this is becasue ``default_cmds`` is
-just a variable stored in ``evennia.__init__.py``; this cannot be
+just a *variable* stored in ``evennia.__init__.py``; this cannot be
 imported from. If you really want full control over which level of
 package you import you can always bypass the root package and import
 directly from from the real location. For example
 ``evennia.DefaultObject`` is a shortcut to
-``evennia.objects.objects.DefaultObject``. See ``evennia/__init__.py``
-to see where the package imports from.
+``evennia.objects.objects.DefaultObject``. Using this full path will
+have the import mechanism work normally. See ``evennia/__init__.py`` to
+see where the package imports from.
 
 .. _API: https://en.wikipedia.org/wiki/Application_programming_interface
+.. _API Library refence: https://github.com/evennia/evennia/wiki/evennia
 .. _IPython: http://ipython.org/
 .. _PyReadline: http://ipython.org/pyreadline.html

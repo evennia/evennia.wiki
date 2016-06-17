@@ -52,7 +52,7 @@ Henceforth you can then easily retrieve only objects with a given tag:
 .. code:: python
 
          import evennia
-         rooms = evennia.search_object_tag("magicalforest", category="zone")
+         rooms = evennia.search_tag("magicalforest", category="zone")
 
 Using typeclasses and inheritance for zoning
 --------------------------------------------

@@ -57,14 +57,23 @@ staff with the command
 
 ::
 
-    @perm/add/player Tommy = Immortals
+    @perm/player Tommy = Immortals
 
-We use a switch to make sure to put the permission on the *Player* and
-not on any eventual *Character* that may also be named “Tommy”. This is
-usually what you want since the Player will then remain an Immortal
-regardless of which Character they are currently controlling. To limit
-permission to a per-Character level you should instead use *quelling*
-(see below).
+or
+
+::
+
+    @perm *Tommy = Immortals
+
+We use a switch or the ``*name`` format to make sure to put the
+permission on the *Player* and not on any eventual *Character* that may
+also be named “Tommy”. This is usually what you want since the Player
+will then remain an Immortal regardless of which Character they are
+currently controlling. To limit permission to a per-Character level you
+should instead use *quelling* (see below). Also remember that the access
+group you add is by default in plural (“Immortals”, not “Immortal”) -
+since permissions can have any name, the system will not complain if you
+assign the wrong one.
 
 Quelling your permissions
 -------------------------

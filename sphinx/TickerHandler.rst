@@ -24,85 +24,88 @@ unsubscribing when the updating is no longer desired.
 
 Evennia offers an optimized implementation of the subscription model -
 the *TickerHandler*. This is a singleton global handler reachable from
-``evennia.TICKER_HANDLER``. Typeclassed objects add themselves
-(“subscribe”) to this handler. It will then call a hook method on them
-(called ``at_tick`` by default) at regular intervals, using the
-arguments you specify. This continues until the object un-subscribes
-from the ticker. The handler survives a reboot and is highly optimized
-in resource usage.
+``evennia.TICKER_HANDLER``. You can assign any *callable* (a function
+or, more commonly, a method on a database object) to this handler. The
+TickerHandler will then call this callable at an interval you specify,
+and with the arguments you supply when adding it. This continues until
+the callable un-subscribes from the ticker. The handler survives a
+reboot and is highly optimized in resource usage.
 
 Here is an example of importing ``TICKER_HANDLER`` and using it:
 
 .. code:: python
 
-        # we assume that obj already has a hook "at_tick" defined on itself
-        from evennia import TICKER_HANDLER as tickerhandler
-     
-        tickerhandler.add(obj, 20)
+        # we assume that obj has a hook "at_tick" defined on itself
+        from evennia import TICKER_HANDLER as tickerhandler    
+
+        tickerhandler.add(20, obj.at_tick)
 
 That’s it - from now on, ``obj.at_tick()`` will be called every 20
 seconds.
 
+You can also import function and tick that:
+
 .. code:: python
 
-        tickerhandler.remove(obj, 20)
+        from evennia import TICKER_HANDLER as tickerhandler
+        from mymodule import myfunc
+
+        tickerhandler.add(30, myfunc)
+
+Removing (stopping) the ticker works as expected:
+
+.. code:: python
+
+        tickerhandler.remove(20, obj.at_tick)
+        tickerhandler.remove(30, myfunc) 
 
 Note that you have to also supply ``interval`` to identify which
 subscription to remove. This is because the TickerHandler maintains a
-pool of tickers and a given object can subscribe to be ticked at any
+pool of tickers and a given callable can subscribe to be ticked at any
 number of different intervals.
 
 The full definition of the ``tickerhandler.add`` method is
 
 .. code:: python
 
-        tickerhandler.add(obj, interval, idstring="", 
-                          hook_key="at_tick", *args, **kwargs)
+        tickerhandler.add(interval, callback, 
+                          idstring="", persistent=True, *args, **kwargs)
 
-You can customize your tickers further, for example to call an object
-method with another name:
+Here ``*args`` and ``**kwargs`` will be passed to ``callback`` every
+``interval`` seconds. If ``persistent`` is ``False``, this subscription
+will not survive a server reload.
 
-.. code:: python
+Tickers are identified and stored by making a key of the callable
+itself, the ticker-interval and the ``idstring`` (the latter being an
+empty string when not given explicitly).
 
-        tickerhandler.add(obj, 10, hook_key="at_ten_seconds")
-
-And finally, you can identify different tickers for the same interval,
-using the ``idstring`` keyword:
-
-.. code:: python
-
-        tickerhandler.add(obj, 10, idstring="ticker1")
-        tickerhandler.add(obj, 10, idstring="ticker2")
-
-Tickers are identified and stored as a combination of the ``obj``, their
-interval and their ``idstring`` (the latter being an empty string when
-not given explicitly). Note that the ``hook_key`` is not part of this
-identification, so if you add two tickers with the same interval and
-want them to call different hooks, you must use ``idstring`` to separate
-them, otherwise the second ticker you add will overwrite the first one.
-So to remove an object from a specific ticker later you must specify it
-completely:
+Since the arguments are not included in the ticker’s identification, the
+``idstring`` must be used to have a specific callback triggered multiple
+times on the same interval but with different arguments:
 
 .. code:: python
 
-        tickerhandler.remove(obj, 10, idstring="ticker1")
-        tickerhandler.remove(obj, 10, idstring="ticker2")
+        tickerhandler.add(10, obj.update, 1, 2, 3, idstring="ticker1")
+        tickerhandler.add(10, obj.update, 4, 5, idstring="ticker2")
 
-The hook method, which you have to manually pre-define on your
-`Typeclass`_, is by default expected to have the name ``at_tick`` and
-the form
+If you add a ticker with exactly the same combination of callback,
+interval and idstring, it will overload the existing ticker. This
+identification is also crucial for later removing (stopping) the
+subscription:
 
 .. code:: python
 
-        at_tick(*args, **kwargs)`
+        tickerhandler.remove(10, obj.update, idstring="ticker1")
+        tickerhandler.remove(10, obj.update, idstring="ticker2")
 
-where arguments are optional and can be skipped. The arguments and
-keywords are any extra arguments or keywards given to the
-``tickerhandler.add()`` call.
+The ``callable`` can be on any form as long as it accepts the arguments
+you give to send to it in ``TickerHandler.add``.
 
-    Note that these arguments are stored in *text* form in order for the
-    system to survive a reboot, so you may *not* use database objects as
-    arguments or keywords; this will lead to unexpected results!
+    Note that everything you supply to the TickerHandler will need to be
+    pickled at some point to be saved into the database. Most of the
+    time the handler will correctly store things like database objects,
+    but the same restrictions as for `Attributes`_ apply to what the
+    TickerHandler may store.
 
 When testing, you can stop all tickers in the entire game with
 ``tickerhandler.clear()``. You can also view the currently subscribed
@@ -145,48 +148,6 @@ pointless waste of computing time.
 The main reason for needing a ticker is when you want things to happen
 to multiple objects at the same time without input from something else.
 
-Extending TickerHandler
-~~~~~~~~~~~~~~~~~~~~~~~
-
-*This is considered an advanced topic.*
-
-The TickerHandler is meant for efficiently updating large swathes of
-objects at the same time. Everything you do with the TickerHandler you
-could also implement using `Scripts`_, which are considerably more
-flexible.
-
-You might however decide to make a child of TickerHandler for some
-reason, so here is how that is done.
-
-The main ``TickerHandler`` class sits in
-``src/scripts/tickerhandler.py``. It doesn’t actually use Scripts, but
-Twisted primitives directly. It consists of three parts. The upper level
-is the ``TickerHandler`` class itself, which offers the API towards the
-user. This makes use of a ``TickerPool``. The pool dynamically grows and
-shrinks with ``Tickers`` running at the requested intervals. When a user
-adds a new subscription and update interval, the Pool makes sure that
-the subscribing object is either added to the subscription of an
-existing ticker or a new one is created for the requested time interval.
-When a ticker has no more subscriptions is it quietly killed.
-
-If one wanted to implement some other functionality of TickerHandler
-(such as not calling hook methods on objects in the database but on some
-other entity), some or all of the three components can be overloaded to
-use custom versions of the underlying parts.
-
-By default your custom Tickerhandler will not survive a server reboot.
-For it to do so, you must also do the following:
-
--  Specify a unique save-name for the handler’s data. This is the lone
-   argument to instantiating the handler:
-   ``myhandler = MyTickerHandler("mytickerhandler_storage")`` When this
-   is set, the handler will save its data as it is updated (there is no
-   need to call ``myhandler.save()`` explicitly).
--  Make sure that ``myhandler.restore()`` is called when the server
-   starts. For this you need to set up the `at\_server\_startstop.py`_
-   plugin module to make the call.
-
 .. _Scripts: Scripts.html
-.. _Typeclass: Typeclasses.html
+.. _Attributes: Attributes.html
 .. _Weather Tutorial: Weather-Tutorial.html
-.. _at\_server\_startstop.py: https://github.com/evennia/evennia/wiki/Server%20Conf

@@ -62,7 +62,7 @@ calculation, die modifiers or what have you all over your game.
    ``character.db.Hunting_skill=20``. But you could also use some custom
    storage method, like a dictionary
    ``character.db.skills = {"Hunting:34, "Fishing":20, ...}``. Finally
-   you could even go with a custom django model. Which is the better
+   you could even go with a `custom django model`_. Which is the better
    depends on your game and the complexity of your system.
 -  Make a clear `API`_ into your rules. That is, make methods/functions
    that you feed with, say, your Character and which skill you want to
@@ -138,7 +138,9 @@ our simple example game:
 Character
 ~~~~~~~~~
 
-The Character typeclass is simple.
+The Character typeclass is simple. It goes in
+``mygame/typeclasses/characters.py``. There is already an empty
+``Character`` class there that Evennia will look to and use.
 
 .. code:: python
 
@@ -157,6 +159,18 @@ The Character typeclass is simple.
             self.db.XP = 0
             self.db.STR = randint(1, 10)
             self.db.combat = randint(5, 10)
+
+``@reload`` the server to load up the new code. Doing ``examine self``
+will however *not* show the new Attributes on yourself. This is because
+the ``at_object_creation`` hook is only called on *new* Characters. Your
+Character was already created and will thus not have them. To force a
+reload, use the following command:
+
+::
+
+    @typeclass/force/reset self
+
+The ``examine self`` command will now show the new Attributes.
 
 Rule module
 ~~~~~~~~~~~
@@ -267,22 +281,24 @@ Here is an example of usage in a game command:
         def func(self):
             "Implementing combat"
 
+            caller = self.caller
             if not self.args:
-                caller = self.caller
                 caller.msg("You need to pick a target to attack.")
                 return
 
-            character1 = self.caller
-            character2 = self.caller.search(self.args)
-
-            rules.roll_challenge(character1, character2, "combat")
+            target = caller.search(self.args)
+            if target:
+                rules.roll_challenge(caller, target, "combat")
 
 Note how simple the command becomes and how generic you can make it. It
 becomes simple to offer any number of Combat commands by just extending
-this functionality. And if you ever decided to, say, roll some other
-dice to determine hit chance, you don’t have to change anything in your
-commands, but only inside your rules module.
+this functionality - you can easily roll challenges and pick different
+skills to check. And if you ever decided to, say, change how to
+determine hit chance, you don’t have to change every command, but need
+only change the single ``roll_hit`` function inside your ``rules``
+module.
 
 .. _Attributes: Attributes.html
+.. _custom django model: New-Models.html
 .. _API: http://en.wikipedia.org/wiki/Application_programming_interface
-.. _dice roller: https://github.com/evennia/evennia/blob/master/contrib/dice.py
+.. _dice roller: https://github.com/evennia/evennia/blob/master/evennia/contrib/dice.py

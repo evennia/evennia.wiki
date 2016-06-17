@@ -76,6 +76,17 @@ identify the URL pattern itself. You should always name your URL
 patterns, this makes them easy to refer to in html templates using the
 ``{% url %}`` tag (but we won’t get more into that in this tutorial).
 
+    Security Note: Normally, users do not have the ability to see object
+    IDs within the game (it’s restricted to superusers only). Exposing
+    the game’s object IDs to the public like this enables griefers to
+    perform what is known as an `account enumeration attack`_ in the
+    efforts of hijacking your superuser account. Consider this: in every
+    Evennia installation, there are two objects that we can *always*
+    expect to exist and have the same object IDs– Limbo (#2) and the
+    superuser you create in the beginning (#1). Thus, the griefer can
+    get 50% of the information they need to hijack the admin account
+    (the admin’s username) just by navigating to ``sheet/1``!
+
 Next we create ``views.py``, the view file that ``urls.py`` refers to.
 
 .. code:: python
@@ -227,4 +238,5 @@ read the full Django tutorial to get a better idea of what it can do.
 
 .. _Basic Web tutorial: Web-Tutorial.html
 .. _here: https://docs.python.org/2/howto/regex.html
+.. _account enumeration attack: http://www.sans.edu/research/security-laboratory/article/attacks-browsing
 .. _You can find Django’s tutorial here: https://docs.djangoproject.com/en/1.8/intro/tutorial01/

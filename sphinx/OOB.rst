@@ -1,6 +1,8 @@
 OOB
 ===
 
+*Note: This page is deprecated and will be removed*
+
 *Out-of-band data* (OOB) is data sent between Evennia and the user’s
 client without this data appearing in the client’s text window. The OOB
 data is not (in its raw form) intended for the user’s eyes, but is used

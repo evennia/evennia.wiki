@@ -6,8 +6,8 @@ another webserver than Evennia’s own is not directly supported and you
 are on your own if you want to do so. Evennia’s webserver works out of
 the box without any extra configuration and also runs in-process making
 sure to avoid caching race conditions. The browser web client will most
-likely not work to work (at least not without tweaking) on a third-party
-web server.
+likely not work (at least not without tweaking) on a third-party web
+server.
 
 You can run Evennia’s web front end with `apache2`_ and `mod\_wsgi`_.
 However, there seems to be no reason why the codebase should not also
