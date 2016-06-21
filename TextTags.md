@@ -64,7 +64,7 @@ A few additional ANSI codes are supported:
 - `|_` This is a space. You can usually use the normal space character, but if the space is *at the end of the line*, Evennia will likely crop it. This tag will not be cropped but always result in a space.
 - `|*` This will invert the current text/background colours. Can be useful to mark things (but see below).
 
-##### Caveats of `{*`
+##### Caveats of `|*`
 
 The `|*` tag (inverse video) is an old ANSI standard and should usually not be used for more than to mark short snippets of text. If combined with other tags it comes with a series of potentially confusing behaviors: 
 
