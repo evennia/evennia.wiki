@@ -150,11 +150,7 @@ Any number of comma-separated arguments can be given of which some may be omitte
 
 A special case happens if wanting to use an inlinefunc argument that itself includes a comma - this would be parsed as an argument separator. To escape commas you can either escape each comma manually with a backslash `\,`, or you can embed the entire string in python triple-quotes `"""` or `'''` - this will escape the entire argument, including commas and any nested inlinefunc calls within. 
 
-Only certain functions are available to use as inlinefuncs and the game developer may add their own functions as needed. Evennia itself offers the following default inline functions (mostly as examples):
-
-* `pad(text, width, align, fillchar)` - this pads the text given `width (default 78), alignment ("c", "l" or "r", defaulting to "c") and fill-in character (defaults to space). Example: `{pad(40,l,-)`
-* `crop(text, width=78, suffix='[...]')` - crops the text to given width (default 78). If the text is too wide, the end of the string will show the suffix (default `[...]`). 
-* `clr(startclr, text, endclr)` - A programmatic way to enter colored text for those who don't want to use the normal `|c` type color markers for some reason. The color arguments will surround the given text and are the same as the color markers except without the actual pre-marker, so `|r` would be just 'r`. If `endclr` is not given, it defaults to resetting the color (`n`).
+Only certain functions are available to use as inlinefuncs and the game developer may add their own functions as needed. 
 
 ### New inlinefuncs 
 
@@ -223,3 +219,9 @@ def charactername(*args, **kwargs):
     else:
         return session.player.key
 ```
+
+Evennia itself offers the following default inline functions (mostly as examples):
+
+* `crop(text, width, suffix)` - See above. 
+* `pad(text, width, align, fillchar)` - this pads the text to `width` (default 78), alignment ("c", "l" or "r", defaulting to "c") and fill-in character (defaults to space). Example: `$pad(40,l,-)`
+* `clr(startclr, text, endclr)` - A programmatic way to enter colored text for those who don't want to use the normal `|c` type color markers for some reason. The `color` argument is the same as the color markers except without the actual pre-marker, so `|r` would be just `r`. If `endclr` is not given, it defaults to resetting the color (`n`). Example: `$clr(b, A blue text)`
