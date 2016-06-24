@@ -32,11 +32,11 @@ Here's an example:
 # mygame/web/urls.py
 
 from django.conf.urls import url, include
-
-from web.myviews import myview
-
 # default patterns
 from evennia.web.urls import urlpatterns
+
+# our own view to use as a replacement
+from web.myviews import myview
 
 # custom patterns to add
 patterns = [
