@@ -228,7 +228,7 @@ After all of this, our `views.py` file should look like something like this:
     from web.chargen.forms import AppForm
     from django.http import HttpResponseRedirect
     from datetime import datetime
-    from evennia import create_object
+    from evennia.objects.models import ObjectDB
     from django.conf import settings
     from evennia.utils import create
 
