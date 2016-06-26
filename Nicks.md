@@ -44,7 +44,7 @@ This will catch space separated arguments and store them in the the tags `$1` an
 
 > If you want to catch "the rest" of a command argument, make sure to put a `$` tag *with no spaces to the right of it* - it will then receive everything up until the end of the line.
 
-You can also use shell-type wildcards:
+You can also use [shell-type wildcards](http://www.linfo.org/wildcard.html):
 
 - \* - matches everything.
 - ? - matches a single character.
@@ -90,6 +90,7 @@ Internally, nicks are [Attributes](Attributes) saved with the `db_attrype` set t
 The nick stores the replacement data in the Attribute.db_value field as a tuple with four fields `(regex_nick, template_string, raw_nick, raw_template)`. Here `regex_nick` is the converted regex representation of the `raw_nick` and the `template-string` is a version of the `raw_template` prepared for efficient replacement of any `$`- type markers. The `raw_nick` and `raw_template` are basically the unchanged strings you enter to the `nick` command (with unparsed `$` etc). 
 
 If you need to access the tuple for some reason, here's how: 
+
 ```python
 tuple = obj.nicks.get("nickname", return_tuple=True)
 # or, alternatively
