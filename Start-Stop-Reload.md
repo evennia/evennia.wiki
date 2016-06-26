@@ -107,13 +107,15 @@ If there is a problem Evennia will tell you it cannot signal the system to close
 
 ## Optional: Start script
 If you want to build a simple script that activates the virtualenv and then starts Evennia and you keep getting the error "evennia: command not found" please try to insert inside the script a line which rebuilds python Virtualenv. This is a sample start script:
-`#!/bin/sh
+```bash
+#!/bin/sh
 cd /home/user/mud
 virtualenv pyenc
 cd /home/user/mud
 source pyenv/bin/activate
 cd /home/user/mud/mygame
-evennia start`
+evennia start
+```
 
 ## Optional: init.d script
 
