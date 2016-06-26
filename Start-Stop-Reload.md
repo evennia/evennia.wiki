@@ -105,6 +105,16 @@ You notice this by Evennia telling you that the Server/Portal is "already runnin
 
 If there is a problem Evennia will tell you it cannot signal the system to close and that the pid files are "stale". Fixing this is simple - just delete `portal.pid` and/or `server.pid` and start anew.
 
+## Optional: Start script
+If you want to build a simple script that activates the virtualenv and then starts Evennia and you keep getting the error "evennia: command not found" please try to insert inside the script a line which rebuilds python Virtualenv. This is a sample start script:
+`#!/bin/sh
+cd /home/user/mud
+virtualenv pyenc
+cd /home/user/mud
+source pyenv/bin/activate
+cd /home/user/mud/mygame
+evennia start`
+
 ## Optional: init.d script
 
 _This is considered an advanced section._ 
