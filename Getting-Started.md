@@ -61,31 +61,34 @@ Generally, you only need to "manually" download and install Python and GIT, the 
 
 #### Linux
 
-Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python. If your Python version is lower than 2.7.9 you need to install pip separately. In Debian-derived systems (like Ubuntu, Mint etc) this will work: 
+Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python, otherwise you may need to install it separately. You may also need the Python-dev environment depending on your setup. In Debian-derived systems (Ubuntu, Mint etc) this should work: 
 
 ```
-sudo apt-get install python git python-pip 
+sudo apt-get install python python-dev git python-pip python-virtualenv
 ```
 
-If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you later get errors with a missing `Python.h` when installing `Pillow`, you should `apt-get install python-dev` as well. If you plan on using mysql as your database, you should `apt-get install python-mysqldb` as well.
+If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you plan on using mysql as your database, you should install `python-mysqldb` as well.
 
-We will henceforth use `pip` to install the remaining python packages we need. Go to a directory where you want to do your python development. This folder can really be wherever you want to, but let's say we put all Evennia stuff in one single folder: 
+> Note: You should *not* be root after this step, running as root is a security risk. 
 
 ```
 cd /path/to/my/evenniafolder/
-sudo pip install virtualenv 
 virtualenv pyenv
 ```
 
 > Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p /usr/bin/python2.7 pyenv`.
 
-This will first download and install the [virtualenv](https://virtualenv.pypa.io/en/latest/) program and then use it to create a new folder we choose to call `pyenv` for this example. This folder will contain a self-contained setup of Python packages without interfering with default Python packages on your system. This will also sidestep the problem of many Linux distributions often lagging behind on Python package versions. Activate the virtual environment:
+Using a [virtualenv](https://virtualenv.pypa.io/en/latest/) is a standard Python practice. A new folder `pyenv` will appear. This folder will hold a self-contained setup of Python packages without interfering with default Python packages on your system. This will also sidestep the problem of many Linux distributions often lagging behind on Python package versions. Activate the virtual environment:
 
 ```
 source pyenv/bin/activate
 ```
 
-The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). We need to activate the virtual environment like this every time we start a new terminal if we want to have access to the Evennia-related environment. We don't have to be "inside" the `pyenv` folder though, as long as the environment is active we can do everything else without caring about the `pyenv` folder at all. So you could install Evennia at any location you prefer, but here we'll put it in the same folder as the virtualenv folder: 
+The text `(pyenv)` should appear next to your prompt to show the virtual environment is active (use `deactivate` to turn it off). 
+
+> We need to activate the virtual environment like this *every time we start a new terminal* in order to have access to the Evennia-related environment. 
+
+We don't have to remain "inside" the `pyenv` folder. As long as the environment is active we don't need to care about the `pyenv` folder at all. So you could install Evennia at any location you prefer, but here we'll put it in the same folder as the virtualenv folder: 
 
 ```
 git clone https://github.com/evennia/evennia.git     
@@ -97,7 +100,7 @@ If you have ssh keys set up in github you might want to use this instead:
 git clone git@github.com:evennia/evennia.git
 ```
 
-A new folder `evennia` will have appeared (next to the `pyenv` one). We will point to this folder to install Evennia itself inside our active virtual environment:
+A new folder `evennia` will appear next to the `pyenv` one. We will point to this folder to install Evennia itself inside our active virtual environment:
 
 ```
 pip install -e evennia
@@ -107,7 +110,7 @@ pip install -e evennia
 
 Evennia and all its dependencies are now installed.
 
-> Note: If you get an error at this step when compiling Twisted (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools python-dev`. Once installed, run `pip install -e evennia` again.
+> Note: If you get an error at this step when compiling Twisted (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
 
 > Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
 
@@ -176,17 +179,17 @@ Evennia and all its dependencies are now installed. If you don't have a compiler
 
 ### Step 2: Setting up your game
 
-You have now installed the Evennia library. As long as we have activated the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Now we'll initialize your own game project. You could, again, create thiut this wherever you wanted, but here we'll create it alongside our `pyenv` and `evennia` folders (it's recommended you don't put it inside the `evennia` folder to keep your work separate). You can name your game whatever you want, for now we will call it "mygame".
+You have now installed the Evennia library. As long as we have activated the virtual environment where Evennia is installed, you will now have access to the `evennia` command in the terminal. Next we'll initialize your own game project. You could, again, create this wherever you wanted, but here we'll create it alongside our `pyenv` and `evennia` folders (don't put it inside the `evennia` folder you cloned from us - best to keep your work separate). You can name your game whatever you want, in the Evennia documentation assume it's called  "mygame".
 
 ```
 evennia --init mygame
 ```
 
-A new folder `mygame` will appear and you will get a informative text echoed to you. The `mygame` folder (or whatever you chose to name it) is where you will create everything unique to your game. 
+A new folder `mygame` will appear and informative text is echoed to you. The `mygame` folder (or whatever you chose to name it) is where you will create everything unique to your game. 
 
 > Note that `mygame` is not under any form of [version control](http://en.wikipedia.org/wiki/Revision_control) at this point. If you want this (highly recommended once you start development in earnest), you can check out [our guide](https://github.com/evennia/evennia/wiki/Version%20Control#putting-your-game-folder-under-version-control).
 
-The server settings file is created for you as `mygame/server/conf/settings.py`. If you want to customize Evennia's database settings you can do this now. If you are not sure you don't need to change anything, Evennia will start with sane defaults. 
+The server settings file is created for you as `mygame/server/conf/settings.py`. If you want to customize Evennia's database settings you can do this now. If you are not sure you don't need to change anything; Evennia will start with sane defaults. 
 
 ```
 cd mygame
@@ -206,7 +209,7 @@ To start the server, make sure you're in your `mygame` directory and run
      evennia start
 ```
 
-You should be asked to create a superuser, make sure to do so. The superuser you register becomes your superuser (owner) account in the game. You will be asked for email address and password. The email address does not have to exist (evennia does not check it by default).
+You will be asked to create a superuser, make sure to do so. The superuser you register becomes your superuser (owner) account in the game. You will be asked for email address and password. The email address does not have to exist (evennia does not check it by default).
 
 After entering the superuser information, the server and portal will start for the first time. Evennia will quickly run some first-time configurations (notably pre-create an in-game Character with the same name as your superuser), restart once and then be running.
 
