@@ -13,6 +13,12 @@ The spawner can be used from inside the game by use of the Builder-only `@spawn`
 
 (The command is all on one line, it's split here for readability). The dictionary should be a valid Python dictionary. We refer to this as a "prototype" containing named "slots". Each slot is parsed and used to create the object, much like a blueprint. 
 
+One can also put this dictionary in a module included in the `settings.PROTOTYPE_MODULES` list and reference the variable name from that module. So if the above dicttionary is stored as `ORC_SHAMAN`, one can call that with
+
+    @spawn ORC_SHAMAN
+
+## Defining the prototype dictionary
+
 The prototype dictionary allows the following (optional) keys and corresponding values:
 
  - `key` - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
@@ -27,6 +33,8 @@ The prototype dictionary allows the following (optional) keys and corresponding 
  - `prototype` - points to the name of a parent prototype dictionary.  The parent slots are used if not overloaded in this prototype.  Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
  - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name).
  - any other keywords are interpreted as [Attributes](Attributes) and their values.
+
+## Prototypes from modules
 
 You can add new prototypes by adding a new prototype to the `world/prototypes.py` files in your game directory. You can also add more prototype modules by appending it to the list `PROTOTYPE_MODULES` in your settings file.
 
