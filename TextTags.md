@@ -32,14 +32,14 @@ Here is an example of the tags in action:
      |b|[yThis is bright blue text on yellow background.|n This is normal text.
 
 - `|n` - this tag will turn off all color formatting, including background colors.
-- `|#`- markup marks the start of foreground color. The case defines if the text is "bright" or "normal". So `{g` is a bright green and `{G` is "normal" (darker) green.
-- `|[#` is used to add a background colour to the text. The case again specifies if it is "bright" or "normal", so `|[c` starts a bright cyan background and `{[C` a darker cyan background.
+- `|#`- markup marks the start of foreground color. The case defines if the text is "bright" or "normal". So `|g` is a bright green and `|G` is "normal" (darker) green.
+- `|[#` is used to add a background colour to the text. The case again specifies if it is "bright" or "normal", so `|[c` starts a bright cyan background and `|[C` a darker cyan background.
 - `|!#` is used to add foreground color without any enforced brightness/normal information. 
     These are normal-intensity and are thus always given as uppercase, such as 
-    `|!R` for red. The difference between e.g. `{!R` and `{R` is that 
+    `|!R` for red. The difference between e.g. `|!R` and `|R` is that 
     `|!R` will "inherit" the brightness setting from previously set color tags, whereas `|R` will always reset to the normal-intensity red. The `|#` format contains an implicit `|h`/`|H` tag in it: disabling highlighting when switching to a normal color, and enabling it for bright ones. So `|btest |!Rtest2` will result in a bright red `test2` since the brightness setting from `|b` "bleeds over". You could use this to for example quickly switch the intensity of a multitude of color tags.  There is  no background-color equivalent to `|!` style tags.
 - `|h` is used to make any following foreground ANSI colors bright (it has no effect on Xterm colors). This is only relevant  to use with `|!` type tags and will be valid until the next `|n`, `|H` or normal (upper-case) `|#` tag. This tag will never affect background colors, those have to be set bright/normal explicitly.  Technically, `|h|!G` is identical to `|g`. 
-- `|H` negates the effects `{h` and returns all ANSI foreground colors (`|!` and `|` types) to 'normal' intensity. It has no effect on background and Xterm colors. 
+- `|H` negates the effects `|h` and returns all ANSI foreground colors (`|!` and `|` types) to 'normal' intensity. It has no effect on background and Xterm colors. 
 
 > Note: The ANSI standard does not actually support bright backgrounds like `|[r` - the standard only supports "normal" intensity backgrounds.  To get around this Evennia instead implements these as [Xterm256 colours](https://github.com/evennia/evennia/wiki/TextTags#xterm256-colours) behind the scenes. If the client does not support Xterm256 the ANSI colors will be used instead and there will be no visible difference between using upper- and lower-case background tags.
 
@@ -74,7 +74,7 @@ The `|*` tag (inverse video) is an old ANSI standard and should usually not be u
     Normal text, |*reversed text|*, still reversed text.
     ```
 
-  that is, it will not reverse to normal at the second `{*`. You need to reset it manually: 
+  that is, it will not reverse to normal at the second `|*`. You need to reset it manually: 
 
     ```
     Normal text, |*reversed text|n, normal again.
