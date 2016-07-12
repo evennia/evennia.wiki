@@ -97,13 +97,12 @@ There are two ways to create a new Script type:
     from evennia import DefaultScript
 
     class Weather(DefaultScript): 
-        "Displays weather info. Meant to be attached to a room."
-        def at_script_creation(self):
-            "Called once, during initial creation"
-            self.key = "weather_script"
-            self.desc = "Gives random weather messages."
-            self.interval = 60 * 5 # every 5 minutes
-            self.persistent = True
+        """Displays weather info. Meant to be attached to a room."""
+        key = "weather_script"
+        desc = "Gives random weather messages."
+        interval = 60 * 5 # every 5 minutes
+        persistent = True
+
         def at_repeat(self):
             "called every self.interval seconds."        
             rand = random.random()
