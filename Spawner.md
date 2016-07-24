@@ -91,7 +91,7 @@ With the above prototypes loaded you could then use `@spawn` to easily add troll
 
 You could also customize the prototype directly on the command line: 
 
-    @spawn {"prototype":"TROLL_SHAMAN", key:"Gorat the wise", tags=["evil", "quest-giver"]}
+    @spawn {"prototype":"TROLL_SHAMAN", "key":"Gorat the wise", "tags"=["evil", "quest-giver"]}
 
 This would spawn a new troll in the same location. It would get the custom key but otherwise be initialized with all the properties associated with a `TROLL_SHAMAN` (and, by inheritance, that of a `TROLL` as well). 
 
