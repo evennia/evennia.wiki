@@ -62,7 +62,7 @@ _Design various game systems and achieve particular effects._
 - [Hints: Asking the user a question and deal with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command Duration)
 - [Hints: Adding cooldowns to commands](Command Cooldown)
-- [Tutorial: Mass and weight for objects](Objects with mass and weight)
+- [Tutorial: Mass and weight for objects](Mass and weight for objects)
 - [Hints: Show a different message when trying a non-existent exit](Default Exit Errors)
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 
