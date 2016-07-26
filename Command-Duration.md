@@ -243,4 +243,4 @@ The above code creates a delayed crafting command that will gradually create the
 
 ## Assorted Notes
 
-In these examples we only used `utils.delay()`, which is a very simple wrapper around Twisted's `reactor.callLater()`. If you know your Twisted one might imagine using more advanced features such as callback/errback chains to more efficiently handle various command states and conditions.
+In these examples we only used `utils.delay()`, which is a very simple wrapper around Twisted's `reactor.callLater()`. If you know your Twisted, one might imagine using more advanced features such as callback/errback chains to more efficiently handle various command states and conditions.
