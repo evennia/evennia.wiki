@@ -44,8 +44,10 @@ A script does not have to be connected to an in-game object. If not it is called
      # adding a global script
      from evennia import create_script
      create_script("typeclasses.globals.MyGlobalEconomy", 
-                    key="economy", obj=None)
+                    key="economy", persistent=True, obj=None)
 ```
+
+You can create a global script manually using `@py` or by putting the above for example in `mygame/server/conf/at_initial_startup.py`, which means the script will be created only once, when the server is started for the very first time (there are other files in the `mygame/server/conf/` folder that triggers at other times). 
 
 ## Properties and functions defined on Scripts
 
