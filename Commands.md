@@ -73,7 +73,7 @@ Beyond the properties Evennia always assigns to the command at run-time (listed 
 
 - `key` (string) - the identifier for the command, like `look`.  This should (ideally) be unique. A key can consist of more than one word, like "press button" or "pull left lever". Note that *both* `key` and `aliases` below determine the identity of a command. So two commands are considered if either matches. This is important for merging cmdsets described below.
 - `aliases` (optional list) - a list of alternate names for the command (`["glance", "see", "l"]`). Same name rules as for `key` applies.
-- `locks` (string) - a [lock definition](Locks), usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't put a lock string, this will be assigned for you).
+- `locks` (string) - a [lock definition](Locks), usually on the form `cmd:<lockfuncs>`. Locks is a rather big topic, so until you learn more about locks, stick to giving the lockstring `"cmd:all()"` to make the command available to everyone (if you don't provide a lock string, this will be assigned for you).
 - `help_category` (optional string) - setting this helps to structure the auto-help into categories. If none is set, this will be set to *General*.
 - `save_for_next` (optional boolean). This defaults to `False`. If `True`, a copy of this command object (along with any changes you have done to it) will be stored by the system and can be accessed by the next command by retrieving `self.caller.ndb.last_cmd`. The next run command will either clear or replace the storage.
 - `arg_regex` (optional raw string): This should be given as a [raw regular expression string](http://docs.python.org/library/re.html). The regex will be compiled by the system at runtime. This allows you to customize how the part *immediately following* the command name (or alias) must look in order for the parser to match for this command.  Normally the parser is highly efficient in picking out the command name, also as the beginning of a longer word (as long as the longer word is not a command name in it self). So `"lookme"` will be parsed as the command `"look"` followed by the argument `"me"`.  By using `arg_regex` you could for example force the parser to require the command name to be followed by a space and then some other argument  (regex `r"\s.+"`). Or you could allow both that and a stand-alone command (regex `r"\s.+|$"`). In this case, `look` and `"look me"` will work whereas `"lookme"` will lead to a "command not found" error.
@@ -161,7 +161,7 @@ Here are the exceptional situations that triggers system commands. You can find 
 - Channel (`syscmdkeys.CMD_CHANNEL`) - This is a [Channel](Communications) name of a channel you are subscribing to - Default is to relay the command's argument to that channel. Such commands are created by the Comm system on the fly depending on your subscriptions.
 - New session connection (`syscmdkeys.CMD_LOGINSTART`). This command name should be put in the `settings.CMDSET_UNLOGGEDIN`. Whenever a new connection is established, this command is always called on the server (default is to show the login screen).
 
-Below is an example of redefining what happens when the player don't give any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
+Below is an example of redefining what happens when the player doesn't provide any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
 
 ```python
     from ev import syscmdkeys, Command
@@ -225,7 +225,7 @@ Any time the user sends text to Evennia, the server tries to figure out if the t
 1. The *cmd parser* next rates the matches by how many characters they have and how many percent matches the respective known command. Only if candidates cannot be separated will it return multiple matches.
  - If multiple matches were returned, resend as `CMD_MULTIMATCH`. If no such command is found in cmdset, return hard-coded list of matches.
  - If no match was found, resend as `CMD_NOMATCH`. If no such command is found in cmdset, give hard-coded error message.
-1. If a single command was found by the parser, the correct command object is plucked out of storage. This usually don't mean a re-initialization. 
+1. If a single command was found by the parser, the correct command object is plucked out of storage. This usually doesn't mean a re-initialization. 
 1. It is checked that the caller actually has access to the command by validating the *lockstring* of the command. If not, it is not considered as a suitable match and `CMD_NOMATCH` is triggered.
 1. If the new command is tagged as a channel-command, resend as `CMD_CHANNEL`. If no such command is found in cmdset, use hard-coded implementation.
 1. Assign several useful variables to the command instance (see previous sections).
