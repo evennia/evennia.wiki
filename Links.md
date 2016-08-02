@@ -28,7 +28,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) - RPMud under development, using Evennia.
 - [Arise and Wreak](https://anwmud.wordpress.com/) - MUD under development, using Evennia.
 - [Ellorias](https://sites.google.com/site/elloriasgame/) - MUD under development, using Evennia.
-- [Deep Shadows](https://www.deepshadowsmush.com/) - Shadowrun MUSH under development, using Evennia.
 - *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
 - [Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
 
