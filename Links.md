@@ -56,7 +56,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [MudConnector](http://www.mudconnect.com/) - Mud listing and forums
 - [MudBytes](http://www.mudbytes.net/) - Mud listing and forums
 - [Top Mud Sites](http://www.topmudsites.com/) - Mud listing and forums
-- [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) - An attempt at gathering protocol standards for MUD servers (no longer active).
 - [Planet Mud-Dev](http://planet-muddev.disinterest.org/) - A blog aggregator following blogs of current MUD development (including Evennia) around the 'net. Worth to put among your RSS subscriptions. 
 - Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
 - [Mud-dev wiki](http://mud-dev.wikidot.com/) - A (very) slowly growing resource on MUD creation.
