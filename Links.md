@@ -22,7 +22,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
 [](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
 [](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
-- [ZetaCron Omega](http://zetacron-omega.webs.com/) - MUD under development, using Evennia.
 - [The Last Republic](http://lastrepublicmud.blogspot.se/) - RPMud under development, using Evennia.
 - [Arise and Wreak](https://anwmud.wordpress.com/) - MUD under development, using Evennia.
 - [Ellorias](https://sites.google.com/site/elloriasgame/) - MUD under development, using Evennia.
