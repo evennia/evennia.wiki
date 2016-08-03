@@ -22,7 +22,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
 [](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
 [](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
-- [The Last Republic](http://lastrepublicmud.blogspot.se/) - RPMud under development, using Evennia.
 - [Arise and Wreak](https://anwmud.wordpress.com/) - MUD under development, using Evennia.
 - [Ellorias](https://sites.google.com/site/elloriasgame/) - MUD under development, using Evennia.
 - *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
