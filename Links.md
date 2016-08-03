@@ -18,7 +18,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [ArxMUSH](http://play.arxmush.org/) - A comprehensive MUSH done in Evennia, in beta-testing
 - [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
 - [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
-- [mu2chan](http://mu2ch.epac.to:8000/webclient/) ([repo](https://github.com/op-hui/mu2ch)) - Russian-only community built around the "mythology" of Russian message boards, using Evennia.
 - [Eidy](http://www.eidy.org/) - Educational game project aiming to use Evennia in combination with a minecraft-like client. 
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
 [](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
