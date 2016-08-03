@@ -41,7 +41,6 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Evennia on PyPi](https://pypi.python.org/pypi/Evennia-MUD-Server/)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 - [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
-- [Hosting Evennia on Webfaction](http://lotek.heavy.ch/evennia#Hosting) - Outdated instructions for setting up an older version of Evennia on Webfaction.
 
 ### General mud/game development ideas and discussions
 
