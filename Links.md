@@ -37,7 +37,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
 - [vim-evennia](https://github.com/amfl/vim-evennia) - A mode for editing batch-build files (`.ev`) files in the [vim](http://www.vim.org/) text editor (Emacs users can use [evennia-mode.el](https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el)). 
 - [Evennia on Open Hub](https://www.openhub.net/p/6906)
-- [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
+- [Evennia on OpenHatch](https://openhatch.org/projects/Evennia)
 - [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 - [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
