@@ -184,6 +184,22 @@ for obj in Furniture.objects.all():
     obj.db.worth = 100
 ```
 
+A common use case is putting all Attributes in the `at_*_creation` hook of the entity, such as `at_object_creation` for `Objects`. This is called every time an object is created - and only then. This is usually what you want but it does mean already existing objects won't get updated if you change the contents of `at_object_creation` later. You can fix this in a similar way as above (manually setting each Attribute) or with something like this: 
+
+```python
+# Re-run at_object_creation only on those objects not having the new Attribute
+for obj in Furniture.objects.all():
+    if not obj.db.worth:
+        obj.at_object_creation()
+```
+
+The above examples can be run in the command prompt created by `evennia shell`. You could also run it all in-game using `@py`. That however requires you to put the code (including imports) as one single line using `;` and [list comprehensions](http://www.secnetix.de/olli/Python/list_comprehensions.hawk), like this (ignore the line break, that's only for readability in the wiki): 
+
+```
+@py from typeclasses.furniture import Furniture;
+[obj.at_object_creation() for obj in Furniture.objects.all() if not obj.db.worth]
+```
+
 It is recommended that you plan your game properly before starting to build, to avoid having to retroactively update objects more than necessary. 
 
 ## Swap typeclass 
