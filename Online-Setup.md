@@ -79,17 +79,9 @@ SSL_INTERFACES = ['0.0.0.0']
 
 The `AMP_PORT` is required to work, since this is the internal port linking Evennia's [Server and Portal](Portal and Server) components together. The other ports are encrypted ports that may be useful for custom protocols but are otherwise not used. 
 
-### Offline mode
+### Lockdown mode
 
-If you later want to temporarily take your game offline (for example for maintenance) you can do the following (you can keep these lines commented out when not needed): 
-
-```python
-TELNET_INTERFACES = '127.0.0.1'
-WEBCLIENT_ENABLED = False
-WEBSERVER_ENABLED = False
-```
-
-Remember that you need to hard-stop the server and portal to make these changes active. After starting again the server (including its website) is now closed from outside traffic and you can only access it via local telnet. 
+When you test things out and check configurations you may not want players to drop in on you. Similarly, if you are doing maintenance on a live game you may want to take it offline for a while to fix eventual problems without risking people connecting. To do this, stop the server with `evennia stop` and add `LOCKDOWN_MODE = True` to your settings file. When you start the server again, your game will only be accessible from localhost.
 
 ## Example
 
