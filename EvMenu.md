@@ -34,7 +34,7 @@ EvMenu(caller, menu_data,
        options_formatter=evtable_options_formatter,
        node_formatter=underline_node_formatter,
        input_parser=evtable_parse_input,
-       persistent=False): 
+       persistent=False)
 
 ```
 
