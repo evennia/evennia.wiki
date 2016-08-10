@@ -41,8 +41,8 @@ In this template, you'll be outlining the steps necessary to build your specific
 For each step we'll being use the "Command Line Runner" (a fancy name for a shell script executor).
 
 * Create a build step with the name: Transform Configuration
-* For the script add:
-    
+* For the script add:    
+    ````bash
     \#!/bin/bash
     \# Replaces the game configuration with one 
     \# appropriate for this deployment.
@@ -75,4 +75,4 @@ For each step we'll being use the "Command Line Runner" (a fancy name for a shel
     echo "user = %mysql.user%" >> "$MYCONF"
     echo "password = %mysql.pass%" >> "$MYCONF"
     echo "default-character-set = utf8" >> "$MYCONF"
-    
+    ````
