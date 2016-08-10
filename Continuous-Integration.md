@@ -134,6 +134,7 @@ Our next build step is where we actually publish our build. Up until now, all wo
     
     # Copy all the files.
     cp -ruv %teamcity.build.checkoutDir%/* "$DIRECTORY"
+    chmod -R 775 "$DIRECTORY"
     ````
 
 Finally the last script will reload our game for us.
