@@ -164,7 +164,7 @@ Finally the last script will reload our game for us.
 
 Now the template is ready for use! It would be useful this time to revisit the parameters page and set the pyenv parameter to the directory where your pyenv exists: IE "/srv/mush/pyenv".
 
-=== Creating the Project
+### Creating the Project
 Now it's time for the last few steps to set up a CI environment.
 
 * Return to the Evennia Project overview/administration page. 
