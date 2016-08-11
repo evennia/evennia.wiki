@@ -152,7 +152,7 @@ There are several command-situations that are exceptional in the eyes of the ser
 
 Such 'special cases' are handled by what's called  *system commands*.  A system command is defined in the same way as other commands, except that their name (key) must be set to one reserved by the engine (the names are defined at the top of `evennia/commands/cmdhandler.py`). You can find (unused) implementations of the system commands in `evennia/commands/default/system_commands.py`. Since these are not (by default) included in any `CmdSet` they are not actually used, they are just there for show. When the special situation occurs, Evennia will look through all valid `CmdSet`s for your custom system command. Only after that will it resort to its own, hard-coded implementation. 
 
-Here are the exceptional situations that triggers system commands. You can find the command keys they use as properties on `evennia.syscmdkeys`
+Here are the exceptional situations that triggers system commands. You can find the command keys they use as properties on `evennia.syscmdkeys`:
 
 - No input (`syscmdkeys.CMD_NOINPUT`) - the player just pressed return without any input. Default is to do nothing, but it can be useful to do something here for certain implementations such as line editors that interpret non-commands as text input (an empty line in the editing buffer).
 - Command not found (`syscmdkeys.CMD_NOMATCH`) - No matching command was found. Default is to display the "Huh?" error message.
@@ -164,7 +164,7 @@ Here are the exceptional situations that triggers system commands. You can find 
 Below is an example of redefining what happens when the player doesn't provide any input (e.g. just presses return). Of course the new system command must be added to a cmdset as well before it will work. 
 
 ```python
-    from ev import syscmdkeys, Command
+    from evennia import syscmdkeys, Command
     
     class MyNoInputCommand(Command):
         "Usage: Just press return, I dare you"
