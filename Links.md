@@ -19,6 +19,7 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
 - [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
 - [Eidy](http://www.eidy.org/) - Educational game project aiming to use Evennia in combination with a minecraft-like client. 
+- [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
 [](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
 [](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
