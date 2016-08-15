@@ -35,7 +35,7 @@ As far as operating systems go, any system with Python support should work.
 - Mac OSX (>=10.5 recommended)
 
 #### Need to be installed manually (details below):
-- [Python](http://www.python.org) (v2.7+, not supporting v3.x).
+- [Python](http://www.python.org) (v2.7+, not supporting v3.x). 
  - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
  - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with pip. 
 - [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
@@ -60,7 +60,7 @@ Generally, you only need to "manually" download and install Python and GIT, the 
 
 #### Linux
 
-Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python, otherwise you may need to install it separately. You may also need the Python-dev environment depending on your setup. In Debian-derived systems (Ubuntu, Mint etc) this should work: 
+Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python, otherwise you may need to install it separately. You may also need the *Python-dev* environment depending on your setup. In Debian-derived systems (Ubuntu, Mint etc) this should work: 
 
 ```
 sudo apt-get install python python-dev git python-pip python-virtualenv
@@ -109,11 +109,15 @@ pip install -e evennia
 
 Evennia and all its dependencies are now installed.
 
-> Note: If you get an error at this step when compiling Twisted (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
+##### Linux troubleshooting
 
-> Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
+If you get an error at this step when compiling Twisted (especially with lines mentioning failing to include `Python.h`) then try `sudo apt-get install python-setuptools`. Once installed, run `pip install -e evennia` again.
 
-> Some versions of Ubuntu 16 features an issue where you can't start the server but get an error saying "*Twisted requires zope.interface 3.6.0 or later: no module named zope.interface.*. This even though a much later version of `zope.interface` is clearly installed in the virtualenv (as verified with `pip list`). This appears to be due to a bug in the zope installer; it fails to install an empty `__init__.py` file. To fix this, issue the following command: `touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py`. That creates the file and things should then work correctly.
+Under some not-updated Linux distributions you may run into errors with a too-old `setuptools` or missing `functools`. If so, update your environment with `pip install --upgrade pip wheel setuptools`. Then try `pip install evennia` again. 
+
+Some versions of Ubuntu 16 features an issue where you can't start the server but get an error saying "*Twisted requires zope.interface 3.6.0 or later: no module named zope.interface.*". This even though a much later version of `zope.interface` is clearly installed in the virtualenv (as verified with `pip list`). This appears to be due to a bug in the zope installer; it fails to install an empty `__init__.py` file. To fix this, issue the following command: `touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py`. That creates the file and things should then work correctly.
+
+Users of Fedora (notably Fedora 24) has reported an install issue when running `pip install -e evennia`. This is an `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing. [The confirmed work around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 
 
 #### MacOSX
@@ -172,9 +176,13 @@ pip install -e evennia
 
 > The `-e` flag installs Evennia via linking so that it immediately updates when you update the git repository. In the future, just `cd` to the `evennia` folder and do `git pull` to get the latest updates.
 
-> Note: Some Windows users get an error installing the Twisted 'wheel' at this point. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. If that doesn't work either, you could also try to get a 64-bit version of Python. If so, you should `deactivate` the virtualenv, delete the `pyenv` folder and recreate it anew as above. 
+Evennia and all its dependencies are now installed. 
 
-Evennia and all its dependencies are now installed. If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
+##### Windows troubleshooting
+
+If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
+
+Some Windows users get an error installing the Twisted 'wheel' at this point. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. If that doesn't work either, you could also try to get a 64-bit version of Python. If so, you should `deactivate` the virtualenv, delete the `pyenv` folder and recreate it anew as above. 
 
 
 
