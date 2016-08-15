@@ -60,10 +60,10 @@ Generally, you only need to "manually" download and install Python and GIT, the 
 
 #### Linux
 
-Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python, otherwise you may need to install it separately. You may also need the *Python-dev* environment depending on your setup. In Debian-derived systems (Ubuntu, Mint etc) this should work: 
+Most Linux systems already have Python installed out of the box. Starting with Python 2.7.9 and later, `pip`, the python install manager, is packaged with Python, otherwise you may need to install it separately. You may also need the *Python-dev* environment depending on your setup. Most Linux users have the *gcc* compiler out of the box, but it can be missing sometimes, especially on server installs. In Debian-derived systems (Ubuntu, Mint etc) this should cover all the bases: 
 
 ```
-sudo apt-get install python python-dev git python-pip python-virtualenv
+sudo apt-get install python python-dev git python-pip python-virtualenv gcc
 ```
 
 If you don't have root access, these are standard packages you should easily be able to request your sysadmin to install for you. If you plan on using mysql as your database, you should install `python-mysqldb` as well.
@@ -117,7 +117,7 @@ Under some not-updated Linux distributions you may run into errors with a too-ol
 
 Some versions of Ubuntu 16 features an issue where you can't start the server but get an error saying "*Twisted requires zope.interface 3.6.0 or later: no module named zope.interface.*". This even though a much later version of `zope.interface` is clearly installed in the virtualenv (as verified with `pip list`). This appears to be due to a bug in the zope installer; it fails to install an empty `__init__.py` file. To fix this, issue the following command: `touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py`. That creates the file and things should then work correctly.
 
-Users of Fedora (notably Fedora 24) has reported an install issue when running `pip install -e evennia`. This is an `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing. [The confirmed work around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
+Users of Fedora (notably Fedora 24) has reported `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 
 
 #### MacOSX
