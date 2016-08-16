@@ -31,8 +31,8 @@ The prototype dictionary allows the following (optional) keys and corresponding 
  - `aliases` - string or list of strings for use as aliases
  - `tags` - string or list of strings for use as [Tags](Tags). These will have no set tag category.
  - `prototype` - points to the name of a parent prototype dictionary.  The parent slots are used if not overloaded in this prototype.  Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
- - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name).
- - any other keywords are interpreted as [Attributes](Attributes) and their values.
+ - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name). Note that if this is a *callable*, this callable will be called (without arguments) *every time* a new instance is created with this prototype. This is ideal for randomizing the result of a value, for example.
+ - any other keywords are interpreted as [Attributes](Attributes) and their values. Same as for `ndb_` attributes above, you can also give a *callable* which will then be called anew every time the prototype is used.
 
 ## Prototypes from modules
 
@@ -83,9 +83,11 @@ TROLL_SHAMAN_SMASHER = {"prototype": ("TROLL_SMASHER", "SHAMAN_BOSS"),
 
 See `mygame/world/prototypes.py` for an example involving goblins. 
 
-(Note how in this example `ELITE_TROLL` has no `prototype` of its own.  This still makes `ELITE_TROLL` useful in order to decorate other prototypes (like we do for the shaman boss). But if you wanted to create an `ELITE_TROLL` on its own you would get a normal Object and not a Troll since `prototype` is not set to point back to a prototype where the `Troll` typeclass is defined.)
+> **Note:** how in this example `ELITE_TROLL` has no `prototype` of its own.  This still makes `ELITE_TROLL` useful in order to decorate other prototypes (like we do for the shaman boss). But if you wanted to create an `ELITE_TROLL` on its own you would get a normal Object and not a Troll since `prototype` is not set to point back to a prototype where the `Troll` typeclass is defined.
 
-With the above prototypes loaded you could then use `@spawn` to easily add troll shaman from the prototype:
+> **Second Note:** In the above example we define the base "health" of the TROLL to be randomly assigned. Since this is a callable function, it will be called *every* time a new instance of this prototype (or its children) is created, giving each a random health value.
+
+With the above prototypes loaded you could then use `@spawn` to easily add a troll shaman from the prototype:
 
     @spawn TROLL_SHAMAN
 
