@@ -1,9 +1,9 @@
-[](A long list of Evennia, MUD and other game-related resources.)
-This is a list of resources that may be useful for Evennia users and developers.
+[](A long list of Evennia, MU* and other game-related resources.)
+*A list of resources that may be useful for Evennia users and developers.*
 
 ### Evennia links
 
-- [Evennia's main portal page](http://www.evennia.com) - Main page that also groups RSS feeds to all updates.
+- [evennia.com](http://www.evennia.com) - Main Evennia portal page. Links to all corners of Evennia.
 - [Evennia github page](https://github.com/evennia/evennia) - Download code and read documentation.
 - [Evennia forums/mailing list](http://groups.google.com/group/evennia) - Web interface to our google group.
 - [Evennia development blog](http://evennia.blogspot.se/) - Musings from the lead developer.
@@ -65,9 +65,9 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 ### Literature
 
-- Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Covers everything you need to know and then some.
-- Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and is very easy to follow for a modern reader. Required reading if you think of implementing a sane game economic system.
+- Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Published in 2003 but it's still as relevant now as when it came out. Covers everything you need to know and then some.
 - David M. Beazley *Python Essential Reference (4th ed)* ([amazon page](http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/)) - Our recommended book on Python; it not only efficiently summarizes the language but is also an excellent reference to the standard library for more experienced Python coders.
+- Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and the essay is actually very easy to follow also for a modern reader. Required reading if you think of implementing a sane game economic system.
 
 ### Frameworks
 
