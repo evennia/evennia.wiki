@@ -20,8 +20,9 @@ One can also put this dictionary in a module included in the `settings.PROTOTYPE
 ## Defining the prototype dictionary
 
 The prototype dictionary allows the following (optional) keys and corresponding values:
+> Note: All keywords below can also be asssigned a *callable* rather than a fixed value. If so, that callable will be called without arguments for *every time* a new object of this prototype is created. This is for example ideal for assigning random values. 
 
- - `key` - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer.
+ - `key` - the main object identifier. Defaults to "Spawned Object *X*", where *X* is a random integer. 
  - `typeclass` - python-path to the typeclass to use, if not set, will use `settings.BASE_OBJECT_TYPECLASS`.
  - `location` - this should be a `#dbref`. If not specified, the object will be created in the same location as the one calling `@spawn`. Can be None if created OOC. Note that if you use the spawner functionality in code (see below), no `location` will be set by default.
  - `home` - a valid `#dbref`. Defaults to `location` or `settings.DEFAULT_HOME` if location does not exist. 
@@ -31,8 +32,10 @@ The prototype dictionary allows the following (optional) keys and corresponding 
  - `aliases` - string or list of strings for use as aliases
  - `tags` - string or list of strings for use as [Tags](Tags). These will have no set tag category.
  - `prototype` - points to the name of a parent prototype dictionary.  The parent slots are used if not overloaded in this prototype.  Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
- - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name). Note that if this is a *callable*, this callable will be called (without arguments) *every time* a new instance is created with this prototype. This is ideal for randomizing the result of a value, for example.
- - any other keywords are interpreted as [Attributes](Attributes) and their values. Same as for `ndb_` attributes above, you can also give a *callable* which will then be called anew every time the prototype is used.
+ - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name). 
+ -`exec` - This accepts a code snippet or a list of code snippets. They will all be called *after* the object has
+been created in the database and are intended to be used e.g. to call custom methods or handlers on the object. The execution environment has access to `evennia` for the main library and `obj` to access the just created object. 
+ - any other keywords are interpreted as [Attributes](Attributes) and their values.
 
 ## Prototypes from modules
 
@@ -71,7 +74,8 @@ TROLL_SHAMAN = {"prototype": "TROLL",
 # Boss creature
 ELITE_TROLL = {"health": randint(40, 50),
                "attacks": ["fists", "charge"],
-               "regeneration_speed": 2}
+               "regeneration_speed": 2,
+               "exec": "obj.growl_menacingly()"}
 # Magical boss
 SHAMAN_BOSS = {"prototype": ("TROLL_SHAMAN", "ELITE_TROLL"),
                "key": "Master shaman"}
