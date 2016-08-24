@@ -27,7 +27,7 @@ Here are the rules of syntax of the batch-command `*.py` file.
 
 - `#CODE` as the first on a line marks the start of a *code* block. It will last until the beginning of another marker or the end of the file. Code blocks contain functional python code. Each `#CODE` block will be run in complete isolation from other parts of the file, so make sure it's self-contained.
 - `#HEADER` as the first on a line marks the start of a *header* block. It lasts until the next marker or the end of the file. This is intended to hold imports and variables you will need for all other blocks .All python code defined in a header block will always be inserted at the top of every `#CODE` blocks in the file. You may have more than one `#HEADER` block, but that is equivalent to having one big one. Note that you can't exchange data between code blocks, so editing a header-variable in one code block won't affect that variable in any other code block!
-- ´#INSERT path.to.file` will insert another batchcode (Python) file at that position.
+- `#INSERT path.to.file` will insert another batchcode (Python) file at that position.
 - A `#` that is not starting a `#HEADER`, `#CODE` or `#INSERT` instruction is considered a comment.
 - Inside a block, normal Python syntax rules apply. For the sake of indentation, each block acts as a separate python module.
 
@@ -60,7 +60,7 @@ Below is a version of the example file found in `evennia/contrib/tutorial_exampl
     # importing more code from another batch-code file
     #INSERT batch_code_insert
     
-    #CODE (create table and chair) table, chair
+    #CODE
     
     table = create.create_object(Object, key="Blue Table", location=limbo)
     chair = create.create_object(Object, key="Blue Chair", location=limbo)
