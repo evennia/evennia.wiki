@@ -73,3 +73,6 @@ _Expanding Evennia's web presence._
 - [Tutorial: Website customization](Web Tutorial) - learn how to start customizing your game's web presence. 
 - [Tutorial: Build a web page displaying a game character](Web Character View Tutorial) - make a way to view your character on the web page.
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
+
+### Evennia for *** Users
+[Evennia for Diku Users](https://github.com/evennia/evennia/wiki/Evennis-for-Diku-Users)
