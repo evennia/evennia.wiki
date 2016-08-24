@@ -1,6 +1,6 @@
-# Introduction to Evennia for Diku Users
+[](Introduction of Evennia for users of the Diku codebase)
 
-Evennia will be a learning curve for those who have coded on Diku type muds. Mainly because you will have to get rid of all those nasty C habits. Once you have hurdled the transition you will be welcomed by a game engine that allows you to spend more time programming the features of your game, than trying to fix the bugs that got created by fixing other bugs. All the experienced Diku Coders will occasionally have flashback of memory leaks and random crashes that can be easily avoided in Evennia because of Pythons wonderful error catching system.
+Evennia represents a learning curve for those who used to coding on [Diku](https://en.wikipedia.org/wiki/DikuMUD) type MUDs. The main reason for this learning curve is because you will have to get rid of C programming habits. Once you have hurdled the transition you will be welcomed by a game engine that allows you to spend more time programming the features of your game than trying to fix the bugs that got created by fixing other bugs. All the experienced Diku Coders will occasionally have flashback of memory leaks and random crashes that can be easily avoided in Evennia because of Pythons wonderful error catching system.
 
 ### Core Differences
 
