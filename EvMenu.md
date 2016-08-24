@@ -55,7 +55,7 @@ You don't need to store the EvMenu instance anywhere - the very act of initializ
 
 ## The Menu nodes
 
-The menu consists of a set of functions, either stored in a module or in a dictionary. These are are loaded into `EvMenu` as said above. A menu node must have one of the following possible signatures:
+The menu consists of a set of functions, either stored in a module or in a dictionary. These are loaded into `EvMenu` as said above. A menu node must have one of the following possible signatures:
 
 ```python
 def menunodename(caller):
@@ -473,3 +473,7 @@ The keys of the dictionary become the node identifiers. You can use any callable
 Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
 
 Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
+
+## Assorted notes
+
+The EvMenu is implemented using [Commands](Commands). When you start a new EvMenu, the user of the menu will be assigned a [CmdSet](Command Sets) with the commands they need to navigate the menu. This means that if you were to, from inside the menu, assign a new command set to the caller, *you may override the Menu Cmdset and kill the menu*. If you want to assign cmdsets to the caller as part of the menu, you should store the cmdset on `caller.ndb._menutree` and wait to actually assign it until the exit node.
