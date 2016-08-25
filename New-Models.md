@@ -121,7 +121,7 @@ To explain the first point, consider the following example using the default Dja
 And then later:
 
 ```python
-    shield = MyDataStore.objects.filter(db_key="SmallShield")
+    shield = MyDataStore.objects.get(db_key="SmallShield")
     print shield.cracked
 ```
  
