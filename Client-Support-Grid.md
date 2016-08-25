@@ -17,7 +17,7 @@ Name                   | Version  | Comments
 [Zmud][6](Win)         | 7.21 | *UNTESTED*              
 [Cmud][7](Win)         | v3   | *UNTESTED*   
 [Potato][8]            | 2.0  | *UNTESTED* 
-[Mudlet][9]            | 3.0+ | *UNTESTED* 
+[Mudlet][9]            | 3.0+ | MXP on by default, but does not render HTML entity codes.
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | 0.9.9.4 | *UNTESTED* 
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes
