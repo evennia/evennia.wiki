@@ -123,6 +123,7 @@ Now we can start to fill our Map object with some methods. We are still missing 
 * `self.median(self, number) # a simple utility method that finds the median from 0, n`
 * `self.update_pos(self, room, exit_name) # updates the worms physical position by reassigning self.curX/Y accordingly`
 * `self.start_loc_on_grid(self) # the very first initial draw on the grid representing your location in the middle of the grid`
+* 'self.show_map` # after everything is done convert the map into a readable string
 
 and the main method that brings it all together
 
@@ -165,6 +166,11 @@ def draw_room_on_map(self, room, max_distance):
 
     for exit in self.get_all_room_exits(room):
         if self.has_drawn(exit.destination): continue
+
+        # this setup doesn't support exits that are 'up' or 'down' it makes the map all funky
+        # it would be a great project if someone else want to implement it! 
+        # so if it encounters an exit named that.. simply skip it
+        if exit.name.lower == 'up' or exit.name.lower() == 'down': continue
         self.update_pos(room, exit.name.lower())
         self.draw_room_on_map(exit.destination, max_distance - 1)
 ```
@@ -235,5 +241,41 @@ def update_pos(self, room, exit_name):
    self.curX, self.curY = self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
 
     # now we have to actually move the pointer variables depending on which 'exit' it found
+    if exit_name == 'east':
+        self.curY += 1
+    elif exit_name == 'west':
+        self.curY -= 1
+    elif exit_name == 'north':
+        self.curX -= 1
+    elif exit_name == 'south':
+        self.curX += 1
+```
 
+Once it updates the position of the worm and pointers it feeds the new room back into the original draw_room_on_map() and starts the process all over again..
+
+That is essentially the entire thing. The final method is to bring it all together and make a nice presentational string out of it using the `self.show_map()`
+
+```
+def show_map(self):
+    map_string = ""
+    for row in self.grid:
+        map_string += " ".join(row)
+        map_string += "\n"
+
+    return map_string
+```
+Now to call it the map and generate it, it is as simple as:
+
+
+```
+#mygame/typeclasses/rooms.py
+
+from evennia import DefaultRoom
+from world.map import Map
+
+class Room(DefaultRoom):
+    
+    def return_appearance(self, looker):
+        ...
+        looker.msg("%s" % Map(looker).show_map)
 ```
