@@ -216,7 +216,7 @@ Next, reate a new branch to hold your contribution. Let's call it the "fixing_st
 git checkout -b fixing_strange_bug
 ```
 
-It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. You can list all branches with `git branches` and jump between branches with `git checkout <branchname>`. Code and test things in here, committing as you go:
+It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. You can list all branches with `git branch` and jump between branches with `git checkout <branchname>`. Code and test things in here, committing as you go:
 
 ```
 git commit --all -m "Fixed strange bug in look command. Resolves #123."
