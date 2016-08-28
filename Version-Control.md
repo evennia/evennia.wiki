@@ -201,7 +201,7 @@ To contribute you need to have [forked Evennia](#forking-evennia) first.
 
 For your own sanity you should *never* commit any changes to your local copy of Evennia's master branch. When you do, your master is suddenly different from our master which will cause problems for you later. A good rule of thumb is that the only event that should modify master is when you do `git pull` from us. 
 
-So what you do instead is that you create a new local *branch* off Evennia's master and do your changes in that branch. This branch is what you then present to us (as a *Push request*, see below). We can then merge your change into the upstream master and you then do `git pull` to update as usual. Now that the master is updated with your fixes, you can safely delete your local work branch. Below we describe this work flow.
+So what you do instead is that you create a new local *branch* off Evennia's master and do your changes in that branch. This branch is what you then present to us (as a *Pull request*, PR, see below). We can then merge your change into the upstream master and you then do `git pull` to update as usual. Now that the master is updated with your fixes, you can safely delete your local work branch. Below we describe this work flow.
 
 First update the Evennia master branch to the latest Evennia version:
 
