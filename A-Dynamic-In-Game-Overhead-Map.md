@@ -118,16 +118,16 @@ If you want a more dynamic approach to change your max_distance as your width/le
 Now we can start to fill our Map object with some methods. We are still missing a few methods that are very important:
 
 * `self.draw(self, room) # responsible for actually drawing room to grid`
-* `self.get_all_room_exits(self, room) # returns a list of all the exits found in a room.
-* `self.has_drawn(self, room) # checks to see if the room is worm is in has been mapped`
+* `self.get_all_room_exits(self, room) # returns a list of all the exits found in a room.`
+* `self.has_drawn(self, room) # checks to see if the room has been mapped and worm has already been here.`
 * `self.median(self, number) # a simple utility method that finds the median from 0, n`
 * `self.update_pos(self, room, exit_name) # updates the worms physical position by reassigning self.curX/Y accordingly`
 * `self.start_loc_on_grid(self) # the very first initial draw on the grid representing your location in the middle of the grid`
-* 'self.show_map` # after everything is done convert the map into a readable string
+* 'self.show_map # after everything is done convert the map into a readable string`
 
 and the main method that brings it all together
 
-* `self.draw_room_on_map(self, room, max_distance) # does the hard work of our code.
+* `self.draw_room_on_map(self, room, max_distance) # does the hard work of our code.`
 
 
 Now that we have acknowledged all the methods that will be used in our map generation let's refine our inital __init__(self) to pass some conditional statements then lead on in to our initial map generation.
@@ -279,3 +279,12 @@ class Room(DefaultRoom):
         ...
         looker.msg("%s" % Map(looker).show_map)
 ```
+
+
+Instead of flooding the entire wiki page to show to whole module, you can click [here](https://github.com/duanuys/PyScrolls/blob/master/world/map.py) to see the full completed version.
+
+Obviously this method of generating maps doesn't take into account of any doors or exits that are hidden.. etc.. but hopefully it serves as a good base to start with. Like previously mentioned, it is very important to have a solid foundation on rooms before implementing this. You can try this on vanilla evennia by using @tunnel and essentially you can just create a long straight/edgy non-looping rooms that will show on your in-game map. 
+
+Some other things you can do is implement this into a physical command.. that displays with a larger radius, and you can even make a legend for it.
+
+Hope this served you well.
