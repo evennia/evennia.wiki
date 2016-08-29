@@ -78,8 +78,10 @@ class Map(object):
         return board
 
     def check_grid(self):
-        # this method simply checks the grid to make sure the both max_l and max_w are odd numbers
-        return True if self.max_length % 2 != 0 or self.max_width % 2 != 0 else False
+    # this method simply checks the grid to make sure the both max_l and max_w
+    #  are odd numbers.
+    return True if self.max_length % 2 != 0 or self.max_width % 2 != 0\
+        else False
 ```
 
 Now that we have created an empty grid for the Worm to draw on, we can now focus on replacing the relevant grid positions with appropriate stuff.
@@ -190,8 +192,9 @@ def draw(self, room):
     # map all other rooms
     self.worm_has_mapped[room] = [self.curX, self.curY]
     
-    self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type] # here if you defined an attribute on a room that exists in your SYMBOLS dictionary is will update accordingly
-        
+    self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
+    # here if you defined an attribute on a room that exists in
+    # your SYMBOLS dictionary is will update accordingly.   
 ```
 
 In `self.start_loc_on_grid()`:
@@ -349,7 +352,9 @@ class Map(object):
         # map all other rooms
         self.worm_has_mapped[room] = [self.curX, self.curY]
     
-        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type] # here if you defined an attribute on a room that exists in your SYMBOLS dictionary is will update accordingly
+        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
+        # here if you defined an attribute on a room that exists in
+        # your SYMBOLS dictionary is will update accordingly.
 
 
     def median(self, num):
