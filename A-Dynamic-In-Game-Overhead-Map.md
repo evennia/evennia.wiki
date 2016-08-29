@@ -384,4 +384,26 @@ class Map(object):
     def check_grid(self):
         # this method simply checks the grid to make sure the both max_l and max_w are odd numbers
         return True if self.max_length % 2 != 0 or self.max_width % 2 != 0 else False
+
+
+    def self.get_all_room_exits(self, room):
+        # this method you have to be careful depending on your mud set up and what objects contain the
+        # stuff.destination.. say for example you have an object laying in room that is a portal and has
+        # a destination to it.. this method will pick it up and add it to the list where eventually the worm
+        # will try to map it and cause all sorts of fun things.
+
+        room_exits = []
+        for stuff in room.contents:
+            if stuff.destination:
+                room_exits.append(stuff)
+        return room_exits
+
+
+    def show_map(self):
+        map_string = ""
+        for row in self.grid:
+            map_string += " ".join(row)
+            map_string += "\n"
+
+        return map_string
 ```
