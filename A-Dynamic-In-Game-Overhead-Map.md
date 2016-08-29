@@ -20,7 +20,7 @@ To begin we are going to create something that looks like this as shown when you
 
 Your current location is defined by the '@' while the '[.]'s are simply other rooms that the worm has seen since departing from your location.
 
-To begin we have to create an empty grid and define some symbols. The dimensions of this grid is very important because we always want a prime number for the width x length. The reason for this is that a 'middle' or 'median' is exactly a single spot as opposed to an even number where the median lays between two spots We also assuming 'mygame' is your main game folder.
+To begin we have to create an empty grid and define some symbols. The dimensions of this grid is very important because we always want a odd number for the width x length. The reason for this is that a 'middle' or 'median' is exactly a single spot as opposed to an even number where the median lays between two spots We also assuming 'mygame' is your main game folder.
 
 Let's begin by defining the symbols that will be representing locations on the map...
 ```
@@ -78,7 +78,7 @@ class Map(object):
         return board
 
     def check_grid(self):
-        # this method simply checks the grid to make sure the both max_l and max_w are prime numbers
+        # this method simply checks the grid to make sure the both max_l and max_w are odd numbers
         return True if self.max_length % 2 != 0 or self.max_width % 2 != 0 else False
 ```
 
