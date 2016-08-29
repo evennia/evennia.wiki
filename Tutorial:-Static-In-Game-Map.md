@@ -1,4 +1,8 @@
-## Tutorial Overview
+[](Tutorial for creating static map view)
+
+## Introduction
+
+This tutorial describes the creation of an in-game map display based on a pre-drawn map. It also details how to use the [Batch code processor](Batch code processor) for advanced building. There is also the [Dynamic in-game map tutorial](Tutorial: Dynamic In Game Map) that works in the opposite direction, by generating a map from an existing grid of rooms. 
 
 Evennia does not require its rooms to be positioned in a "logical" way. Your exits could be named anything. You could make an exit "west" that leads to a room described to be in the far north. You could have rooms inside one another, exits leading back to the same room or describing spatial geometries impossible in the real world. 
 
