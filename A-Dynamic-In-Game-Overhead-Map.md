@@ -286,11 +286,102 @@ class Room(DefaultRoom):
         looker.msg("%s" % Map(looker).show_map)
 ```
 
-
-Instead of flooding the entire wiki page to show to whole module, you can click [here](https://github.com/duanuys/PyScrolls/blob/master/world/map.py) to see the full completed version.
-
 Obviously this method of generating maps doesn't take into account of any doors or exits that are hidden.. etc.. but hopefully it serves as a good base to start with. Like previously mentioned, it is very important to have a solid foundation on rooms before implementing this. You can try this on vanilla evennia by using @tunnel and essentially you can just create a long straight/edgy non-looping rooms that will show on your in-game map. 
 
 Some other things you can do is implement this into a physical command.. that displays with a larger radius, and you can even make a legend for it.
 
-Hope this served you well.
+Below is the whole map.py for your reference:
+
+```
+#mygame/world/map.py
+
+class Map(object):
+
+    def __init__(self, ch, max_width=9, max_length=9):
+        self.ch = ch
+        self.max_width = max_width
+        self.max_length = max_length
+        self.worm_has_mapped = {}
+        self.curX = None
+        self.curY = None
+
+        if self.check_grid():
+            # we actually have to store the grid into variable
+            self.grid = self.create_grid()
+            self.draw_room_on_map(ch.location, ((min(max_width, max_length) -1 ) / 2)
+    
+    def update_pos(self, room, exit_name):
+        # this ensures the pointer variables always stays up to date to where the worm is currently at.
+        self.curX, self.curY = self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
+
+        # now we have to actually move the pointer variables depending on which 'exit' it found
+        if exit_name == 'east':
+            self.curY += 1
+        elif exit_name == 'west':
+            self.curY -= 1
+        elif exit_name == 'north':
+            self.curX -= 1
+        elif exit_name == 'south':
+            self.curX += 1
+
+    def draw_room_on_map(self, room, max_distance):
+        self.draw(room)
+
+        if max_distance == 0:
+            return
+
+        for exit in self.get_all_room_exits(room):
+            if self.has_drawn(exit.destination): continue
+
+            # this setup doesn't support exits that are 'up' or 'down' it makes the map all funky
+            # it would be a great project if someone else want to implement it! 
+            # so if it encounters an exit named that.. simply skip it
+            if exit.name.lower == 'up' or exit.name.lower() == 'down': continue
+            self.update_pos(room, exit.name.lower())
+            self.draw_room_on_map(exit.destination, max_distance - 1)
+
+    def draw(self, room):
+        # draw initial ch location on map first!
+        if room == self.ch.location:
+            self.start_loc_on_grid()
+            self.worm_has_mapped[room] = [self.curX, self.curY]
+   
+        # map all other rooms
+        self.worm_has_mapped[room] = [self.curX, self.curY]
+    
+        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type] # here if you defined an attribute on a room that exists in your SYMBOLS dictionary is will update accordingly
+
+
+    def median(self, num):
+        lst = sorted(range(0, num))
+        n = len(lst)
+        m = n -1
+        return (lst[n/2] + lst[m/2]) / 2.0
+   
+    def start_loc_on_grid(self):
+        x = self.median(self.max_width)
+        y = self.median(self.max_length)
+        x, y = int(x), int(y) # they are floats by default, can't index lists with float types
+
+        self.grid[x][y] = SYMBOLS['you']
+        self.curX, self.curY = x, y # updating worms current location
+     
+
+    def has_drawn(self, room):
+        return True if room in self.worm_has_mapped.keys() else False
+
+
+    def create_grid(self):
+        # This method simply creates an empty grid 
+        # with the specified variables from __init__(self):
+        board = []
+        for row in range(self.max_width):
+            board.append([])
+            for column in range(self.max_length):
+                board[row].append('   ')
+        return board
+
+    def check_grid(self):
+        # this method simply checks the grid to make sure the both max_l and max_w are odd numbers
+        return True if self.max_length % 2 != 0 or self.max_width % 2 != 0 else False
+```
