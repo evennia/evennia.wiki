@@ -1,10 +1,23 @@
-One of the most sought after features in a MUD is normally having a dynamic over head in-game map. There is a great tutorial of how to create a [Static In-Game](https://github.com/evennia/evennia/wiki/Implementing-an-Overhead-In-Game-Map) map. However this tutorial allows a map to be dynamically generated as rooms are built.
+[](Tutorial for making a dynamically updating map)
 
-There are at least two requirements needed before this tutorial to work. The structure of your mud has to follow a logical layout. Evennia does support game layouts to be as creative and 'logically' impossible by having rooms lead within rooms and all other sorts of possible ways for a character to traverse through your mud. However this tutorial only focuses, for simplicity, on the original cardinal directions [N, S, E, W, ]. The second requirement is rooms must be connected and linked together for the map to generated correctly. Vanilla Evennia comes with a admin command [@tunnel](https://github.com/evennia/evennia/wiki/Default-Command-Help#tunnel-cmdtunnel) that allows a user to create rooms (cardinally), however additional work must be done so that rooms that already exist are linked up to other existing rooms. Once you have a framework of rooms that easily resemble a grid then a map can be generated dynamically and effortlessly. 
+## Introduction 
 
-Before getting into the code of how to implement this into your mud, it is beneficial to understand and conceptualize the idea of how this is going to work. The idea can be analogous to a worm that simply starts at your current position and 'walks' outward mapping. Making note of where this 'worm' has been and where it is going to go. After the Worm has seen a new room it maps it to a grid and simply repeats the process up to a specified radius where then the worm stops looking. A last important note is that our goal is to be able to create a system where its easily callable and not complicated. Therefore we will wrap this entire code into a custom class - not typeclass- as this doesn't use any core objects from evennia itself.
+An often desired feature in a MUD is to show an in-game map to help navigation. The [Implementing an Overhead map](Implementing an Overhead In Game Map) tutorial solves this by creating a *static* map, meaning the map is pre-drawn once and for all - the rooms are then created to match that map. When walking around, parts of the map is then cut out and displayed next to the room description.
 
-To begin we are going to create something that looks like this as shown when you type 'look':
+In this tutorial we'll instead do it the other way around; We will dynamically draw the map based on the relationships we find between already existing rooms. 
+
+## The grid of rooms
+
+There are at least two requirements needed for this tutorial to work. 
+
+1. The structure of your mud has to follow a logical layout. Evennia supports the layout of your world to be 'logically' impossible with rooms looping to themselves or exits leading to the other side of the map. Exits can also be named anything, from "jumping out the window" to "into the fifth dimension". For simplicity, this tutorial assumes you can only move in the cardinal directions [N, E, S, W]. 
+2. Rooms must be connected and linked together for the map to generated correctly. Vanilla Evennia comes with a admin command [@tunnel](https://github.com/evennia/evennia/wiki/Default-Command-Help#tunnel-cmdtunnel) that allows a user to create rooms in the cardinal directions, but additional work is needed to assure that rooms are connected. For example, if you `@tunnel` east and then immediately back west you'll find that you have created two completely stand-alone rooms, so care is needed if you want to create a "logical" layout. In this tutorial we assume you have such a grid of rooms that we can generate the map from. 
+
+## Concept
+
+Before getting into the code, it is beneficial to understand and conceptualize how this is going to work. The idea is analogous to a worm that starts at your current position and 'walks' outward from it, mapping its route as it goes. Once it has traveled a pre-set distance it stops and starts over in another direction. An important note is that we want system which is easily callable and not too complicated. Therefore we will wrap this entire code into a custom Python class - not a typeclass- as this doesn't use any core objects from evennia itself.
+
+We are going to create something that displays like this when you type 'look':
 
 
     Hallway
@@ -18,24 +31,24 @@ To begin we are going to create something that looks like this as shown when you
 
     Exits: North, East, South
 
-Your current location is defined by the '@' while the '[.]'s are simply other rooms that the worm has seen since departing from your location.
+Your current location is defined by the '@' while the '[.]'s are simply other rooms that the "worm" has seen since departing from your location.
 
-To begin we have to create an empty grid and define some symbols. The dimensions of this grid is very important because we always want a odd number for the width x length. The reason for this is that a 'middle' or 'median' is exactly a single spot as opposed to an even number where the median lays between two spots We also assuming 'mygame' is your main game folder.
+## Setting up the map display 
 
-Let's begin by defining the symbols that will be representing locations on the map...
-```
+First we must defined the components we will use to display the map. First we define the two symbols we will use for the map. Assuming your game folder is named `mygame`, we store create this code in `mygame/world/map.py.` 
+
+```python
 #mygame/world/map.py
 
 SYMBOLS = {
     	'you' : '[@]',
-	    'SECT_INSIDE': '[.]'
+	'SECT_INSIDE': '[.]'
 }
 ```
 
+The next step we start building the custom class `Map`. It will hold all methods we'll need.
 
-The next step it to start building the custom class Map that will act as a storage for all appropriate methods.
-
-```
+```python
 #mygame/world/map.py
 
 class Map(object):
@@ -49,17 +62,13 @@ class Map(object):
         self.curY = None
 ```
 
-We begin by creating the custom map object that, when initialized, it contains some important variables.
+- `self.ch` is inspired by Diku and is the same as evennias `self.caller`, normally your Character object.
+- `self.max_width/length` determine the max width and length of the map that will be generated. Note that it's important that these variables are set to *odd* numbers to make sure the display area has a center point. 
+- ` self.worm_has_mapped` is building off the worm analogy above. This dictionary will store all rooms the "worm" has mapped as well as its relative position within the grid. This is the most important variable as it acts as a 'checker' and 'address book' that is able to tell us where the worm has been and what it has mapped so far.
+- `self.curX/Y` are coordinates representing the worm's current location on the grid.
 
-`self.ch` is simply my habits from Diku days this is the same as evennias `self.caller` this is, normally, your character object.
 
-`self.max_*` are the two variables that determine the max width x length of the map that will be generated.
-
-` self.worm_has_mapped` building off the analogy above this dictionary will store all rooms the Worm has mapped as well as its relative position within the grid. This is the most important variable as it acts as a 'checker' and 'address book' that is able to tell us where the worm has been and what it has mapped so far.
-
-`self.curX/Y` these points will work together and act like a 'pointer' on the grid (don't confuse the term pointer with C pointers). These pointers will essentially represent the worms current location on the grid itself.
-
-Before any sort of mapping can actually be done we need to create an empty grid first and do some sanity checks on it by using the following methods.
+Before any sort of mapping can actually be done we need to create an empty display area and do some sanity checks on it by using the following methods.
 
 ```
 #mygame/world/map.py
@@ -68,7 +77,7 @@ class Map(object):
     ...
 
     def create_grid(self):
-        # This method simply creates an empty grid 
+        # This method simply creates an empty grid/display area
         # with the specified variables from __init__(self):
         board = []
         for row in range(self.max_width):
@@ -84,9 +93,7 @@ class Map(object):
         else False
 ```
 
-Now that we have created an empty grid for the Worm to draw on, we can now focus on replacing the relevant grid positions with appropriate stuff.
-
-Before getting into that there is actually a science behind all this called 'Graph Traversing'. Which is essentially exactly the same analogy as the Worm.. In Pseudo code what we are trying to accomplish is this:
+Before we can set our worm on its way, there is actually a science behind all this called 'Graph Traversing'. In Pseudo code what we are trying to accomplish is this:
 
 ```
 def draw_room_on_map(room, max_distance):
@@ -102,40 +109,39 @@ def draw_room_on_map(room, max_distance):
 
 The beauty of Python is that our actual code of doing this doesn't differ much if at all from this Pseudo code example.
 
-`max_distance` is a variable indicating to our Worm how many rooms AWAY from your current location will it map. Obviously the larger the number the more time it will take if your current location has many many rooms around you.
+- `max_distance` is a variable indicating to our Worm how many rooms AWAY from your current location will it map. Obviously the larger the number the more time it will take if your current location has many many rooms around you.
 
-The first major hurdle here is what value do we use for 'max_distance'. Well here you can go two ways. If you want to develop a system where the map is fixed throughout then simple remember that if your max_length and max_width is 9 that means you can only go 4 spaces away if you are situated right in the middle. For our current example if you mean to stick with max_l/w at 9 that means your max_distance must be 4. If you don't follow this eventually you will get an IndexError because the worm is trying to map a room that doesn't exist on your grid.
+The first hurdle here is what value to use for 'max_distance'. 
 
-To visually prove this:
+If you want to develop a system where the map is fixed throughout then simple remember that if you are placed in the center and `max_length` and `max_width` are `9`, then the worm can only go `4` spaces in either direction. 
 
 ```
 [.][.][.][.][@][.][.][.][.]
  4  3  2  1  0  1  2  3  4   
 ```
 
-If you want a more dynamic approach to change your max_distance as your width/length changes it becomes a simple algebraic linear relationship which I will not bore you with, but its simply:
+In this tutorial we've used `9` for the width and height of the display grid, so `max_distance` must be `4`. If you set a larger value you'll end up with an `IndexError` because the worm is trying to map a room outside your display area.
 
-`max_distance = (min(max_width, max_length) -1) / 2`
+> Alternatively, the max_distance can be set dynamically based on the size of the display area. As your width/length changes it becomes a simple algebraic linear relationship which is simply `max_distance = (min(max_width, max_length) -1) / 2`. 
+
+## Building the mapper 
 
 Now we can start to fill our Map object with some methods. We are still missing a few methods that are very important:
 
-* `self.draw(self, room) # responsible for actually drawing room to grid`
-* `self.get_all_room_exits(self, room) # returns a list of all the exits found in a room.`
-* `self.has_drawn(self, room) # checks to see if the room has been mapped and worm has already been here.`
-* `self.median(self, number) # a simple utility method that finds the median from 0, n`
-* `self.update_pos(self, room, exit_name) # updates the worms physical position by reassigning self.curX/Y accordingly`
-* `self.start_loc_on_grid(self) # the very first initial draw on the grid representing your location in the middle of the grid`
-* 'self.show_map # after everything is done convert the map into a readable string`
-
-and the main method that brings it all together
-
-* `self.draw_room_on_map(self, room, max_distance) # does the hard work of our code.`
+* `self.draw(self, room)` - responsible for actually drawing room to grid.
+* `self.get_all_room_exits(self, room)` - eturns a list of all the exits found in a room.
+* `self.has_drawn(self, room)` - checks to see if the room has been mapped and worm has already been here.
+* `self.median(self, number)` - a simple utility method that finds the median (middle point) from 0, n
+* `self.update_pos(self, room, exit_name)` - updates the worm's physical position by reassigning self.curX/Y. .accordingly
+* `self.start_loc_on_grid(self)` - the very first initial draw on the grid representing your location in the middle of the grid
+* 'self.show_map` - after everything is done convert the map into a readable string`
+* `self.draw_room_on_map(self, room, max_distance)` - the main method that ties it all together.`
 
 
-Now that we have acknowledged all the methods that will be used in our map generation let's refine our inital __init__(self) to pass some conditional statements then lead on in to our initial map generation.
+Now that we know which methods we need, let's refine our initial `__init__(self)` to pass some conditional statements and set it up to start building the display. 
 
 
-```
+```python
 #mygame/world/map.py
 
 class Map(object):
@@ -149,17 +155,17 @@ class Map(object):
         self.curY = None
 
         if self.check_grid():
-            # we actually have to store the grid into variable
+            # we have to store the grid into a variable
             self.grid = self.create_grid()
             self.draw_room_on_map(ch.location, ((min(max_width, max_length) -1 ) / 2)
 
 ```
 
-Here we check to see if the parameters for the grid is okay then we create an empty canvas of the grid then we start the mapping with our initial location as the first room!
+Here we check to see if the parameters for the grid are okay, then we create an empty canvas and map our initial location as the first room!
 
 As mentioned above, the code for the `self.draw_room_on_map()` is not much different than the Pseudo code. The method is shown below:
 
-```
+```python
 def draw_room_on_map(self, room, max_distance):
     self.draw(room)
 
@@ -170,17 +176,16 @@ def draw_room_on_map(self, room, max_distance):
         if self.has_drawn(exit.destination): continue
 
         # this setup doesn't support exits that are 'up' or 'down' it makes the map all funky
-        # it would be a great project if someone else want to implement it! 
-        # so if it encounters an exit named that.. simply skip it
+        # so if it encounters an exit named up/down it simply skips it
+        # it would be a great project if someone else want to implement it!         
         if exit.name.lower == 'up' or exit.name.lower() == 'down': continue
         self.update_pos(room, exit.name.lower())
         self.draw_room_on_map(exit.destination, max_distance - 1)
 ```
 
-The first thing the Worm does is draw your current location in self.draw. Lets define that...
+The first thing the Worm does is draw your current location in `self.draw`. Lets define that...
 
-
-```
+```python
 #mygame/word/map.py
 
 def draw(self, room):
@@ -199,7 +204,7 @@ def draw(self, room):
 
 In `self.start_loc_on_grid()`:
 
-```
+```python
 def median(self, num):
     lst = sorted(range(0, num))
     n = len(lst)
@@ -216,13 +221,13 @@ def start_loc_on_grid(self):
 ```
 
 
-After it has drawn the current map it checks to see if the max_distance is 0 which since this is the inital start phase it is not.
+After the system has drawn the current map it checks to see if the max_distance is 0 which since this is the inital start phase it is not.
 
-It moves on to check for all exits in the room. Lets define `self.get_all_room_exits()`
+Next it moves on to check for all exits in the room. Lets define `self.get_all_room_exits()`.
 
-```
+```python
 def self.get_all_room_exits(self, room):
-    # this method you have to be careful depending on your mud set up and what objects contain the
+    # this method you have to be careful with depending on your mud set up and what objects contain the
     # stuff.destination.. say for example you have an object laying in room that is a portal and has
     # a destination to it.. this method will pick it up and add it to the list where eventually the worm
     # will try to map it and cause all sorts of fun things.
@@ -237,17 +242,17 @@ def self.get_all_room_exits(self, room):
 Now for inside the iteration once we have each individual exit in the room. The first thing it does is check if the room the Worm is in has been mapped already.. lets define that...
 
 
-```
+```python
 def has_drawn(self, room):
     return True if room in self.worm_has_mapped.keys() else False
 ```
 
-Next comes the important part. if has_drawn returns a False that means the worm has found a room that hasn't been mapped and essentially 'moves there', the self.curX/Y sort of lags behind, so we have to make sure to keep that update to date and how the pointers should move depending on the worms course of action defined in `self.update_pos()`
+If `has_drawn` returns `False` that means the worm has found a room that hasn't been mapped yet. It will then 'move' there. The self.curX/Y sort of lags behind, so we have to make sure to track the position of the worm; we do this in `self.update_pos()` below. 
 
 ```
 def update_pos(self, room, exit_name):
-    # this ensures the pointer variables always stays up to date to where the worm is currently at.
-   self.curX, self.curY = self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
+    # this ensures the coordinates staysup to date to where the worm is currently at.
+    self.curX, self.curY = self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
 
     # now we have to actually move the pointer variables depending on which 'exit' it found
     if exit_name == 'east':
@@ -260,9 +265,9 @@ def update_pos(self, room, exit_name):
         self.curX += 1
 ```
 
-Once it updates the position of the worm and pointers it feeds the new room back into the original draw_room_on_map() and starts the process all over again..
+Once the system updates the position of the worm it feeds the new room back into the original `draw_room_on_map()` and starts the process all over again..
 
-That is essentially the entire thing. The final method is to bring it all together and make a nice presentational string out of it using the `self.show_map()`
+That is essentially the entire thing. The final method is to bring it all together and make a nice presentational string out of it using the `self.show_map()` method.
 
 ```
 def show_map(self):
@@ -273,10 +278,12 @@ def show_map(self):
 
     return map_string
 ```
-Now to call it the map and generate it, it is as simple as:
 
+## Using the map
 
-```
+In order for the map to get triggered we store it on the Room typeclass. If we put it in `return_appearance` we will get the map back every time we look at the room.  
+
+```python
 #mygame/typeclasses/rooms.py
 
 from evennia import DefaultRoom
@@ -285,13 +292,13 @@ from world.map import Map
 class Room(DefaultRoom):
     
     def return_appearance(self, looker):
-        ...
+        # [...]
         looker.msg("%s" % Map(looker).show_map)
 ```
 
 Obviously this method of generating maps doesn't take into account of any doors or exits that are hidden.. etc.. but hopefully it serves as a good base to start with. Like previously mentioned, it is very important to have a solid foundation on rooms before implementing this. You can try this on vanilla evennia by using @tunnel and essentially you can just create a long straight/edgy non-looping rooms that will show on your in-game map. 
 
-Some other things you can do is implement this into a physical command.. that displays with a larger radius, and you can even make a legend for it.
+Some other things you can do is implement this into a [Command](Commands) that displays with a larger radius, maybe with a legend and other features. 
 
 Below is the whole map.py for your reference:
 
