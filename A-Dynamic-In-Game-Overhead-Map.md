@@ -197,6 +197,12 @@ def draw(self, room):
 In `self.start_loc_on_grid()`:
 
 ```
+def median(self, num):
+    lst = sorted(range(0, num))
+    n = len(lst)
+    m = n -1
+    return (lst[n/2] + lst[m/2]) / 2.0
+
 def start_loc_on_grid(self):
     x = self.median(self.max_width)
     y = self.median(self.max_length)
