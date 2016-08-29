@@ -2,7 +2,7 @@
 
 ## Introduction 
 
-An often desired feature in a MUD is to show an in-game map to help navigation. The [Implementing an Overhead map](Tutorial: Static In Game Map) tutorial solves this by creating a *static* map, meaning the map is pre-drawn once and for all - the rooms are then created to match that map. When walking around, parts of the map is then cut out and displayed next to the room description.
+An often desired feature in a MUD is to show an in-game map to help navigation. The [Implementing an Overhead map](Static In Game Map) tutorial solves this by creating a *static* map, meaning the map is pre-drawn once and for all - the rooms are then created to match that map. When walking around, parts of the map is then cut out and displayed next to the room description.
 
 In this tutorial we'll instead do it the other way around; We will dynamically draw the map based on the relationships we find between already existing rooms. 
 
