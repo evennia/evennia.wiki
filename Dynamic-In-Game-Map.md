@@ -410,7 +410,8 @@ class Map(object):
     def check_grid(self):
         # this method simply checks the grid to make sure 
         # both max_l and max_w are odd numbers
-        return True if self.max_length % 2 != 0 or self.max_width % 2 != 0 else False
+        return True if self.max_length % 2 != 0 or \
+                    self.max_width % 2 != 0 else False
 
 
     def self.get_all_room_exits(self, room):
