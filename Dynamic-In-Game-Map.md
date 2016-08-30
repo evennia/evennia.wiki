@@ -70,7 +70,7 @@ class Map(object):
 
 Before any sort of mapping can actually be done we need to create an empty display area and do some sanity checks on it by using the following methods.
 
-```
+```python
 #mygame/world/map.py
 
 class Map(object):
@@ -87,15 +87,15 @@ class Map(object):
         return board
 
     def check_grid(self):
-    # this method simply checks the grid to make sure the both max_l and max_w
-    #  are odd numbers.
-    return True if self.max_length % 2 != 0 or self.max_width % 2 != 0\
-        else False
+        # this method simply checks the grid to make sure 
+        # that both max_l and max_w are odd numbers.
+        return True if self.max_length % 2 != 0 or self.max_width % 2 != 0\
+            else False
 ```
 
 Before we can set our worm on its way, there is actually a science behind all this called 'Graph Traversing'. In Pseudo code what we are trying to accomplish is this:
 
-```
+```python
 def draw_room_on_map(room, max_distance):
     self.draw(room)
 
@@ -157,7 +157,9 @@ class Map(object):
         if self.check_grid():
             # we have to store the grid into a variable
             self.grid = self.create_grid()
-            self.draw_room_on_map(ch.location, ((min(max_width, max_length) -1 ) / 2)
+            # we use the algebraic relationship
+            self.draw_room_on_map(ch.location, 
+                                  ((min(max_width, max_length) -1 ) / 2)
 
 ```
 
@@ -175,15 +177,16 @@ def draw_room_on_map(self, room, max_distance):
     for exit in self.get_all_room_exits(room):
         if self.has_drawn(exit.destination): continue
 
-        # this setup doesn't support exits that are 'up' or 'down' it makes the map all funky
-        # so if it encounters an exit named up/down it simply skips it
-        # it would be a great project if someone else want to implement it!         
+        # this setup doesn't support exits that are 'up' or 'down' it 
+        # makes the map all funky. So if it encounters an exit named up/down 
+        # it simply skips it. It would be a great project if someone want 
+        # to implement it!         
         if exit.name.lower == 'up' or exit.name.lower() == 'down': continue
         self.update_pos(room, exit.name.lower())
         self.draw_room_on_map(exit.destination, max_distance - 1)
 ```
 
-The first thing the Worm does is draw your current location in `self.draw`. Lets define that...
+The first thing the "worm" does is to draw your current location in `self.draw`. Lets define that...
 
 ```python
 #mygame/word/map.py
@@ -214,7 +217,8 @@ def median(self, num):
 def start_loc_on_grid(self):
     x = self.median(self.max_width)
     y = self.median(self.max_length)
-    x, y = int(x), int(y) # they are floats by default, can't index lists with float types
+    # x and y are floats by default, can't index lists with float types
+    x, y = int(x), int(y) 
 
     self.grid[x][y] = SYMBOLS['you']
     self.curX, self.curY = x, y # updating worms current location
@@ -227,10 +231,12 @@ Next it moves on to check for all exits in the room. Lets define `self.get_all_r
 
 ```python
 def self.get_all_room_exits(self, room):
-    # this method you have to be careful with depending on your mud set up and what objects contain the
-    # stuff.destination.. say for example you have an object laying in room that is a portal and has
-    # a destination to it.. this method will pick it up and add it to the list where eventually the worm
-    # will try to map it and cause all sorts of fun things.
+    # this method you have to be careful with, depending on your 
+    # mud set up and what objects have 'destination' defined.
+    # Say for example you have a magical mirror object lying in a 
+    # room, with a destination set - this method will pick it up 
+    # and add it to the list of places the worm will try to map.
+    # It can cause all sorts of strange behaviors.
 
     room_exits = []
     for stuff in room.contents:
@@ -249,12 +255,15 @@ def has_drawn(self, room):
 
 If `has_drawn` returns `False` that means the worm has found a room that hasn't been mapped yet. It will then 'move' there. The self.curX/Y sort of lags behind, so we have to make sure to track the position of the worm; we do this in `self.update_pos()` below. 
 
-```
+```python
 def update_pos(self, room, exit_name):
-    # this ensures the coordinates staysup to date to where the worm is currently at.
-    self.curX, self.curY = self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
+    # this ensures the coordinates stays up to date 
+    # to where the worm is currently at.
+    self.curX, self.curY = \
+      self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
 
-    # now we have to actually move the pointer variables depending on which 'exit' it found
+    # now we have to actually move the pointer 
+    # variables depending on which 'exit' it found
     if exit_name == 'east':
         self.curY += 1
     elif exit_name == 'west':
@@ -269,7 +278,7 @@ Once the system updates the position of the worm it feeds the new room back into
 
 That is essentially the entire thing. The final method is to bring it all together and make a nice presentational string out of it using the `self.show_map()` method.
 
-```
+```python
 def show_map(self):
     map_string = ""
     for row in self.grid:
@@ -302,7 +311,7 @@ Some other things you can do is implement this into a [Command](Commands) that d
 
 Below is the whole map.py for your reference:
 
-```
+```python
 #mygame/world/map.py
 
 class Map(object):
@@ -318,13 +327,16 @@ class Map(object):
         if self.check_grid():
             # we actually have to store the grid into variable
             self.grid = self.create_grid()
-            self.draw_room_on_map(ch.location, ((min(max_width, max_length) -1 ) / 2)
+            self.draw_room_on_map(ch.location, 
+                                 ((min(max_width, max_length) -1 ) / 2)
     
     def update_pos(self, room, exit_name):
         # this ensures the pointer variables always stays up to date to where the worm is currently at.
-        self.curX, self.curY = self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
+        self.curX, self.curY = \
+           self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
 
-        # now we have to actually move the pointer variables depending on which 'exit' it found
+        # now we have to actually move the pointer 
+        # variables depending on which 'exit' it found
         if exit_name == 'east':
             self.curY += 1
         elif exit_name == 'west':
@@ -342,10 +354,11 @@ class Map(object):
 
         for exit in self.get_all_room_exits(room):
             if self.has_drawn(exit.destination): continue
-
-            # this setup doesn't support exits that are 'up' or 'down' it makes the map all funky
-            # it would be a great project if someone else want to implement it! 
-            # so if it encounters an exit named that.. simply skip it
+        
+            # this setup doesn't support exits that are 'up' or 'down' it 
+            # makes the map all funky. So if it encounters an exit named up/down 
+            # it simply skips it. It would be a great project if someone want 
+            # to implement it! 
             if exit.name.lower == 'up' or exit.name.lower() == 'down': continue
             self.update_pos(room, exit.name.lower())
             self.draw_room_on_map(exit.destination, max_distance - 1)
@@ -373,7 +386,8 @@ class Map(object):
     def start_loc_on_grid(self):
         x = self.median(self.max_width)
         y = self.median(self.max_length)
-        x, y = int(x), int(y) # they are floats by default, can't index lists with float types
+        # x and y are floats by default, can't index lists with float types
+        x, y = int(x), int(y) 
 
         self.grid[x][y] = SYMBOLS['you']
         self.curX, self.curY = x, y # updating worms current location
@@ -394,15 +408,18 @@ class Map(object):
         return board
 
     def check_grid(self):
-        # this method simply checks the grid to make sure the both max_l and max_w are odd numbers
+        # this method simply checks the grid to make sure 
+        # both max_l and max_w are odd numbers
         return True if self.max_length % 2 != 0 or self.max_width % 2 != 0 else False
 
 
     def self.get_all_room_exits(self, room):
-        # this method you have to be careful depending on your mud set up and what objects contain the
-        # stuff.destination.. say for example you have an object laying in room that is a portal and has
-        # a destination to it.. this method will pick it up and add it to the list where eventually the worm
-        # will try to map it and cause all sorts of fun things.
+        # this method you have to be careful with, depending on your 
+        # mud set up and what objects have 'destination' defined.
+        # Say for example you have a magical mirror object lying in a 
+        # room, with a destination set - this method will pick it up 
+        # and add it to the list of places the worm will try to map.
+        # It can cause all sorts of strange behaviors.
 
         room_exits = []
         for stuff in room.contents:
