@@ -331,7 +331,8 @@ class Map(object):
                                  ((min(max_width, max_length) -1 ) / 2)
     
     def update_pos(self, room, exit_name):
-        # this ensures the pointer variables always stays up to date to where the worm is currently at.
+        # this ensures the pointer variables always 
+        # stays up to date to where the worm is currently at.
         self.curX, self.curY = \
            self.worm_has_mapped[room][0], self.worm_has_mapped[room][1]
 
