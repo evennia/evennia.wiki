@@ -66,7 +66,7 @@ def at_init(self):
 
 If you already have some `Heavy` objects created and you add a new `Attribute` in `at_object_creation`, you will find that those existing objects will not have this Attribute. This is not so strange, since `at_object_creation` is only called once, it will not be called again just because you update it. You need to update existing objects manually. 
 
-If the number of objects is limited, you can use `@typeclass/force objectname` to force a re-initialization of the object. If there are multiple objects you can use `@py` to loop over the objects you need: 
+If the number of objects is limited, you can use `@typeclass/force/reload objectname` to force a re-load of the `at_object_creation` method (only) on the object. This case is common enough that there is an alias `@update objectname` you can use to get the same effect. If there are multiple objects you can use `@py` to loop over the objects you need: 
 
 ```
 @py from typeclasses.objects import Heavy; [obj.at_object_creation() for obj in Heavy.objects.all()]
