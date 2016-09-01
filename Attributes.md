@@ -88,57 +88,72 @@ So *persistent* data means that your data will survive a server reboot, whereas 
 
 ## What types of data can I save in an Attribute?
 
-Attributes use the `pickle` module to serialize Attribute data into the database (the only exception is if you use the `strattr` keyword to the AttributeHandler and save to the `strvalue` field. In that case you can only save strings). If you store a single object (that is, not an iterable list of objects), you can practically store any Python object that can be [pickled](http://docs.python.org/library/pickle.html). 
+The database doesn't know anything about Python objects, so Evennia must *serialize* Attribute values into a string representation in order to store it to the database. This is done using the `pickle` module of Python (the only exception is if you use the `strattr` keyword of the AttributeHandler to save to the `strvalue` field of the Attribute. In that case you can only save *strings* which will not be pickled). 
 
-If you store many objects however, you can only store them using normal Python structures (i.e. in either a *tuple*, *list*, *dictionary* or *set*). All other iterables (such as custom containers) are likely to be converted to *lists* by the Attribute (see next section for the reason for this). Since you can nest dictionaries, sets, lists and tuples together in any combination, this is usually not much of a limitation.
+### Storing single objects
 
-There is one notable type of object that cannot be pickled - and that is a Django database object. These will instead be stored as a wrapper object containing the ID and its database model. It will be read back to a new instantiated [typeclass](Typeclasses) when the Attribute is accessed. Since erroneously trying to save database objects in an Attribute will lead to errors, Evennia will try to detect database objects by analyzing the data being stored. This means that Evennia must recursively traverse all iterables to make sure all database objects in them are stored safely. So for efficiency, it can be a good idea to avoid deeply nested lists with objects if you can. 
+With a single object, we mean anything that is *not iterable*, like numbers, strings or custom class instances without the `__iter__` method.
 
-Note that you could fool the safety check if you for example created custom, non-iterable classes and stored database objects in them. So to make this clear - saving such an object is **not** supported and will probably make your game unstable. Store your database objects using lists, tuples, dictionaries, sets or a combination of the four and you should be fine.
+* You can generally store any non-iterable Python entity that can be [pickled](http://docs.python.org/library/pickle.html).
+* Single database objects/typeclasses can be stored as any other in the Attribute. These can normally *not* be pickled, but Evennia will behind the scenes convert them to an internal representation using their classname, database-id and creation-date with a microsecond precision, guaranteeing you get the same object back when you access the Attribute later. 
+* If you *hide* a database object inside a non-iterable custom class (like stored as a variable inside it), Evennia will not know it's there and won't convert it safely. Storing classes with such hidden database objects is *not* supported and will lead to errors! 
 
 ```python
-     # Examples of valid attribute data:
-     # a single value
-     obj.db.test1 = 23
-     obj.db.test1 = False 
-     # a database object (will be stored as dbref)
-     obj.db.test2 = myobj
-     # a list of objects
-     obj.db.test3 = [obj1, 45, obj2, 67]
-     # a dictionary
-     obj.db.test4 = {'str':34, 'dex':56, 'agi':22, 'int':77}
-     # a mixed dictionary/list
-     obj.db.test5 = {'members': [obj1,obj2,obj3], 'enemies':[obj4,obj5]}
-     # a tuple with a list in it
-     obj.db.test6 = (1,3,4,8, ["test", "test2"], 9)
-     # a set will still be stored and returned as a list [1,2,3,4,5]!
-     obj.db.test7 = set([1,2,3,4,5])
-     # in-situ manipulation
-     obj.db.test8 = [1,2,{"test":1}]
-     obj.db.test8[0] = 4
-     obj.db.test8[2]["test"] = 5
-     # test8 is now [4,2,{"test":5}]
+# Examples of valid single-value  attribute data:
+obj.db.test1 = 23
+obj.db.test1 = False 
+# a database object (will be stored as an internal representation)
+obj.db.test2 = myobj
+
+# example of an invalid, "hidden" dbobject
+class Invalid(object):
+    def __init__(self, dbobj):
+        # no way for Evennia to know this is a dbobj    
+        self.dbobj = dbobj 
+invalid = Invalid(myobj)
+obj.db.invalid = invalid # will cause error!
 ```
 
-Example of non-supported save:
- 
+### Storing multiple objects 
+
+This means storing objects in a collection of some kind and are examples of *iterables*, pickle-able entities you can loop over in a for-loop. Attribute-saving supports the following iterables: 
+
+* [Tuples](https://docs.python.org/2/library/functions.html#tuple), like `(1,2,"test", <dbobj>)`. 
+* [Lists](https://docs.python.org/2/tutorial/datastructures.html#more-on-lists), like `[1,2,"test", <dbobj>]`.
+* [Dicts](https://docs.python.org/2/tutorial/datastructures.html#dictionaries), like `{1:2, "test":<dbobj>]`.
+* [Sets](https://docs.python.org/2/tutorial/datastructures.html#sets), like `{1,2,"test",<dbobj>}`.
+* [collections.OrdereredDict](https://docs.python.org/2/library/collections.html#collections.OrderedDict), like `OrderendDict((1,2), ("test", <dbobj>))`.
+* [collections.Deque](https://docs.python.org/2/library/collections.html#collections.deque), like `deque((1,2,"test",<dbobj>))`.
+* *Nestings* of any combinations of the above, like lists in dicts or an OrderedDict of tuples, each containing dicts, etc. 
+* All other iterables (i.e. entities with the `__iter__` method) will be converted to a *list*. Since you can use any combination of the above iterables, this is generally not much of a limitation.
+
+Any entity listed in the [Single object](Attributes#Storing-Single-Objects) section above can be stored in the iterable. 
+
+Note that, as mentioned in the previous section, database entities (aka typeclasses) are not possible to pickle. So when assigning an iterable, Evennia must recursively traverse the iterable *and all its nested sub-iterables* in order to find eventual database objects to convert. This is a very fast process but for efficiency you may want to avoid too deeply nested structures if you can.
+
 ```python
-    # this will fool the dbobj-check since myobj (a database object) is "hidden"
-    # inside a custom object. This is unsupported and will lead to unexpected
-    # results! 
-    class BadStorage(object):
-        pass
-    bad = BadStorage()
-    bad.dbobj = myobj
-    obj.db.test8 = bad # this will likely lead to a traceback
+# examples of valid iterables to store 
+obj.db.test3 = [obj1, 45, obj2, 67]
+# a dictionary
+obj.db.test4 = {'str':34, 'dex':56, 'agi':22, 'int':77}
+# a mixed dictionary/list
+obj.db.test5 = {'members': [obj1,obj2,obj3], 'enemies':[obj4,obj5]}
+# a tuple with a list in it
+obj.db.test6 = (1,3,4,8, ["test", "test2"], 9)
+# a set will still be stored and returned as a list [1,2,3,4,5]!
+obj.db.test7 = set([1,2,3,4,5])
+# in-situ manipulation
+obj.db.test8 = [1,2,{"test":1}]
+obj.db.test8[0] = 4
+obj.db.test8[2]["test"] = 5
+# test8 is now [4,2,{"test":5}]
 ```
 
+### Retrieving Mutable objects
 
-## Retrieving Mutable objects
+A side effect of the way Evennia stores Attributes is that *mutable* iterables (iterables that can be modified in-place after they were created, which is everything except tuples) are handled by custom objects called `_SaverList`, `_SaverDict` etc. These `_Saver...` classes behave just like the normal variant except that they are aware of the database and saves to it whenever new data gets assigned to them. This is what allows you to do things like `self.db.mylist[7] = val` and be sure that the new version of list is saved. Without this you would have to load the list into a temporary variable, change it and then re-assign it to the Attribute in order for it to save. 
 
-A side effect of the way Evennia stores Attributes is that Python Lists, Dictionaries and Sets are handled by custom objects called PackedLists, PackedDicts and PackedSets. These behave just like normal lists and dicts except they have the special property that they save to the database whenever new data gets assigned to them. This allows you to do things like `self.db.mylist[7] = val` without having to extract the mylist Attribute into a temporary variable first.
-
-There is however an important thing to remember. If you retrieve this data into another variable, e.g. `mylist2 = obj.db.mylist`, your new variable (`mylist2`) will _still_ be a PackedList! This means it will continue to save itself to the database whenever it is updated! This is important to keep in mind so you are not confused by the results.
+There is however an important thing to remember. If you retrieve your mutable iterable into another variable, e.g. `mylist2 = obj.db.mylist`, your new variable (`mylist2`) will *still* be a `_SaverList`. This means it will continue to save itself to the database whenever it is updated! While this can be convenient in some cases, it is important to keep in mind so you are not confused by the results.
 
 ```python
      obj.db.mylist = [1,2,3,4]
@@ -148,7 +163,7 @@ There is however an important thing to remember. If you retrieve this data into 
      print obj.db.mylist # this is also [1,2,3,5]
 ```
 
-To "disconnect" your extracted mutable variable from the database you simply need to convert the PackedList or PackedDict to a normal Python list or dictionary. This is done with the builtin `list()` and `dict()` functions. In the case of "nested" lists and dicts, you only have to convert the "outermost"  list/dict in order to cut the entire structure's connection to the database. 
+To "disconnect" your extracted mutable variable from the database you simply need to convert the `_Saver...` iterable to a normal Python structure. So to convert a `_SaverList`, you use the `list()` function, for a `_SaverDict` you use `dict()` and so on. In the case of "nested" structure, you only have to convert the "outermost" `_Saver..` entity in order to cut the *entire* structure's connection to the database. 
 
 ```python
      obj.db.mylist = [1,2,3,4]
@@ -158,7 +173,7 @@ To "disconnect" your extracted mutable variable from the database you simply nee
      print obj.db.mylist # this is still [1,2,3,4]
 ```
 
-Remember, this is only valid for mutable iterables - lists and dicts and combinations of the two.  [Immutable](http://en.wikipedia.org/wiki/Immutable) objects (strings, numbers, tuples etc) are already disconnected from the database from the onset. So making the outermost iterable into a tuple is also a way to stop any changes to the structure from updating the database.
+Remember, this is only valid for *mutable* iterables. [Immutable](http://en.wikipedia.org/wiki/Immutable) objects (strings, numbers, tuples etc) are already disconnected from the database from the onset. So making the outermost iterable into a *tuple* is another way to stop any changes to the structure from updating the database.
 
 ```python
      obj.db.mytup = (1,2,[3,4])
