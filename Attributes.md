@@ -88,7 +88,10 @@ So *persistent* data means that your data will survive a server reboot, whereas 
 
 ## What types of data can I save in an Attribute?
 
+> None of the following affects NAttributes, which does not invoke the database at all. There are no restrictions to what can be stored in a NAttribute. 
+
 The database doesn't know anything about Python objects, so Evennia must *serialize* Attribute values into a string representation in order to store it to the database. This is done using the `pickle` module of Python (the only exception is if you use the `strattr` keyword of the AttributeHandler to save to the `strvalue` field of the Attribute. In that case you can only save *strings* which will not be pickled). 
+
 
 ### Storing single objects
 
@@ -129,7 +132,7 @@ This means storing objects in a collection of some kind and are examples of *ite
 
 Any entity listed in the [Single object](Attributes#Storing-Single-Objects) section above can be stored in the iterable. 
 
-Note that, as mentioned in the previous section, database entities (aka typeclasses) are not possible to pickle. So when assigning an iterable, Evennia must recursively traverse the iterable *and all its nested sub-iterables* in order to find eventual database objects to convert. This is a very fast process but for efficiency you may want to avoid too deeply nested structures if you can.
+> As mentioned in the previous section, database entities (aka typeclasses) are not possible to pickle. So when storing an iterable, Evennia must recursively traverse the iterable *and all its nested sub-iterables* in order to find eventual database objects to convert. This is a very fast process but for efficiency you may want to avoid too deeply nested structures if you can.
 
 ```python
 # examples of valid iterables to store 
@@ -176,14 +179,15 @@ To "disconnect" your extracted mutable variable from the database you simply nee
 Remember, this is only valid for *mutable* iterables. [Immutable](http://en.wikipedia.org/wiki/Immutable) objects (strings, numbers, tuples etc) are already disconnected from the database from the onset. So making the outermost iterable into a *tuple* is another way to stop any changes to the structure from updating the database.
 
 ```python
-     obj.db.mytup = (1,2,[3,4])
-     obj.db.mytup[0] = 5 # this fails since tuples are immutable      
-     obj.db.mytup[2][1] = 5 # this works but will NOT update database since outermost iterable is a tuple
-     print obj.db.mytup[2][1] # this still returns 4, not 5
-     mytup1 = obj.db.mytup
-      # mytup1 is already disconnected from database since outermost 
-      # iterable is a tuple, so we can edit the internal list as we want 
-      # without affecting the database. 
+obj.db.mytup = (1,2,[3,4])
+obj.db.mytup[0] = 5 # this fails since tuples are immutable      
+# this works but will NOT update database since outermost is a tuple
+obj.db.mytup[2][1] = 5 
+print obj.db.mytup[2][1] # this still returns 4, not 5
+mytup1 = obj.db.mytup
+# mytup1 is already disconnected from database since outermost 
+# iterable is a tuple, so we can edit the internal list as we want 
+# without affecting the database. 
 ```
 
 ## Locking and checking Attributes
