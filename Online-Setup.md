@@ -83,6 +83,12 @@ The `AMP_PORT` is required to work, since this is the internal port linking Even
 
 When you test things out and check configurations you may not want players to drop in on you. Similarly, if you are doing maintenance on a live game you may want to take it offline for a while to fix eventual problems without risking people connecting. To do this, stop the server with `evennia stop` and add `LOCKDOWN_MODE = True` to your settings file. When you start the server again, your game will only be accessible from localhost.
 
+### The Evennia game directory
+
+Once your game is online you should create an entry in the [Evennia Game Index](http://games.evennia.com/). Registering with the index will make your game concept more visible and on people's radar. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet) and may help trump up some interest in it. 
+
+You don't need to have a fully-fledged game to go on the game index. Hust set the development status to "pre-alpha" if it's still very rough and error-prone. Read the instructions on the index page for how to register the game with it. 
+
 ## Example
 
 Below are the settings for a normal Evennia server. It has both telnet and webclient/websockets and webserver. The server's out-facing IP address is `198.51.100.0`. The ports we chose to use is somewhat arbitrary but must not be reserved or used by other programs (so numbers in the thousands is the most common). 
