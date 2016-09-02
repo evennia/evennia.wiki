@@ -48,7 +48,7 @@ class CmdMyCmd(Command):
 
 ```
 
-As metioned above, care must be taken what specific object you are working with. If focused on a room object and you need to access the player object:
+As mentioned above, care must be taken what specific object you are working with. If focused on a room object and you need to access the player object:
 
 ```
 #mygame/typeclasses/room.py
@@ -66,7 +66,7 @@ class MyRoom(DefaultRoom):
         #self.caller would not make any sense, since self refers to the
         # object of 'DefaultRoom', you must find the character obj first:
         for ch in self.contents:
-            if ch = self.is_player_object():
+            if ch == self.is_player_object():
                 # now you can access the player object with ch:
                 player_name = ch.name
                 race = ch.db.race
@@ -119,8 +119,8 @@ First, let's create a global script that does absolutely nothing and isn't attac
 ```
 from evennia import create_script
 
-mob_db = create_script("typeclasses.scripts.DefaultScript", key="mobdb", persistent=True,obj=None)
-mob_db.db.vnums = {}
+mob_db = create_script("typeclasses.scripts.DefaultScript", key="mobdb",
+                       persistent=True, obj=None)
 ```
 Just by creating a simple script object and assigning it a 'vnums' attribute as a type dictionary. Next we have to create the mob layout..
 
