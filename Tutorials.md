@@ -76,5 +76,5 @@ _Expanding Evennia's web presence._
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
 
 ### Evennia for *** Users
-[Evennia for Diku Users](Evennia for Diku Users) - read up on the differences between Diku style muds and Evennia.
-[Evennia for MUSH Users](Evennia for MUSH Users) - an introduction to Evennia for those accustomed to MUSH-style servers.
+- [Evennia for Diku Users](Evennia for Diku Users) - read up on the differences between Diku style muds and Evennia.
+- [Evennia for MUSH Users](Evennia for MUSH Users) - an introduction to Evennia for those accustomed to MUSH-style servers.
