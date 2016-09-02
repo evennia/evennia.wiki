@@ -35,11 +35,11 @@ if you are new to object oriented design it's important to note that all object 
 
 There are other differences for sure, but that should give some feel for things. Enough with the theory. Let's get down to more practical  matters next. To install, see the [Getting Started instructions](Getting Started).
 
-# A first step making things more familiar
+## A first step making things more familiar
 
 We will here give two examples of customizing Evennia to be more familiar to a MUSH *Player*.
 
-## Activating a multi-descer
+### Activating a multi-descer
 
 By default Evennia’s `desc` command updates your description and that’s it. There is a more feature-rich optional “multi-descer” in `evennia/contrib/multidesc.py` though. This alternative allows for managing and combining a multitude of keyed descriptions. 
 
@@ -90,7 +90,7 @@ A big guy. His eyes are blue.
 
 If there are errors,  a *traceback* will show in the server log - several lines of text showing where the error occurred. Find where the error is by locating the line number related to the `default_cmdsets.py` file (it's the only one you've changed so far). Most likely you mis-spelled something or missed the indentation. Fix it and either `@reload` again or run `evennia start` as needed. 
 
-## Customizing the multidescer syntax 
+### Customizing the multidescer syntax 
 
 As seen above the multidescer uses syntax like this  (where `|/` are Evennia's tags for line breaks) : 
 
@@ -116,7 +116,7 @@ The same description as before can now be set as
 
 With the `nick` functionality players can mitigate a lot of syntax dislikes even without the developer changing the underlying Python code.
 
-# Next steps
+## Next steps
 
 If you are a *Developer* and are interested in making a more MUSH-like Evennia game, a good start is to look into the Evennia [Tutorial for a first MUSH-like game](https://github.com/evennia/evennia/wiki/Tutorial%20for%20basic%20MUSH%20like%20game). That steps through building a simple little game from scratch and helps to acquaint you with the various corners of Evennia. There is also the [Tutorial for running roleplaying sessions](https://github.com/evennia/evennia/wiki/Evennia%20for%20roleplaying%20sessions) that can be of interest. 
 
