@@ -63,8 +63,8 @@ class MyRoom(DefaultRoom):
         [...]
 
     def myMethod(self):
-        #self.caller would not make any sense, since self refers to the object of 'DefaultRoom'
-        # you must find the character obj first:
+        #self.caller would not make any sense, since self refers to the
+        # object of 'DefaultRoom', you must find the character obj first:
         for ch in self.contents:
             if ch = self.is_player_object():
                 # now you can access the player object with ch:
