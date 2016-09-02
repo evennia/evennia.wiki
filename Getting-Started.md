@@ -39,7 +39,7 @@ As far as operating systems go, any system with Python support should work.
  - [Pip](https://pypi.python.org/pypi/pip). Python installer, included with Python 2.7.9+ but can also be installed separately.
  - [virtualenv](http://pypi.python.org/pypi/virtualenv) for making isolated Python environments. Installed with pip. 
 - [GIT](http://git-scm.com/) - version control software for getting and updating Evennia itself
- - Windows users are recommended to use [GIT for Windows](http://msysgit.github.io/)
+ - Linux/Mac users will need the `python-dev` package or equivalent. Windows users need [MS Visual C++](http://aka.ms/vcpython27) for compiling Twisted.
  - Mac users can use the [git-osx-installer](http://code.google.com/p/git-osx-installer/) or the [MacPorts version](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac).
 
 #### Installed automatically: 
@@ -136,9 +136,9 @@ From there on, use `pip` to get virtualenv and set things up the same way as des
 
 Windows users should first and foremost recognize that the Evennia server is run from the command line, something which some might not be familiar with (based on the questions we have received). In the Windows launch menu, just start *All Programs -> Accessories -> command prompt* and you will get the Windows command line interface. There are plenty of online tutorials on using the Windows command line, one example is found [here](http://www.bleepingcomputer.com/tutorials/windows-command-prompt-introduction/). 
 
-Install Python from the Python homepage [here](https://www.python.org/downloads/windows/). You will need to be a Windows Administrator to install packages. You want Python version 2.7+ (Evennia does not support Python3), ideally 2.7.9 or later. When installing, make sure to checkmark all install options, especially the one about making Python available on the path (this allows you to just write `python` in any console without first finding where the `python` program actually sits on your hard drive). 
-
-You need to also get [GIT](http://git-scm.com/downloads) and install it. You can use the default install options but when you get asked to "Adjust your PATH environment", you should select the second option "Use Git from the Windows Command Prompt", which gives you more freedom as to where you can use the program. 
+* Install Python from the Python homepage [here](https://www.python.org/downloads/windows/). You will need to be a Windows Administrator to install packages. You want Python version 2.7+ (Evennia does not support Python3), ideally 2.7.9 or later. When installing, make sure to checkmark all install options, especially the one about making Python available on the path (this allows you to just write `python` in any console without first finding where the `python` program actually sits on your hard drive). 
+* You need to also get [GIT](http://git-scm.com/downloads) and install it. You can use the default install options but when you get asked to "Adjust your PATH environment", you should select the second option "Use Git from the Windows Command Prompt", which gives you more freedom as to where you can use the program. 
+* Finally you should install the [Microsoft Visual C++ compiler for Python](http:aka.ms/vcpython27) in order to compile the Twisted module we'll install below.
 
 Next `cd` to a place where you want to set up your mud development, for example in a new directory `mud-dev` in your personal user folder. If you installed Python 2.7.9 or later, the `pip` program will be available to you (otherwise it can be downloaded separately with `easy_install pip` as Administrator in a Console). We will here install it all in a separate folder. 
 
