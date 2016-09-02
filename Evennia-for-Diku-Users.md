@@ -121,6 +121,7 @@ from evennia import create_script
 
 mob_db = create_script("typeclasses.scripts.DefaultScript", key="mobdb",
                        persistent=True, obj=None)
+mob_db.db.vnums = {}
 ```
 Just by creating a simple script object and assigning it a 'vnums' attribute as a type dictionary. Next we have to create the mob layout..
 
