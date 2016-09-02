@@ -11,7 +11,7 @@ The biggest and main difference between Evennia and any other major mud codebase
 
 Diku expresses the character object referenced normally by:
 
-`struct char ch*` then all character-related fields can be accessed by `ch->`. In Evennia, one must pay attention what object you are using and when your accessing another through back-handling, that you are accessing the right object. In Diku C accessing character object is normally done by:
+`struct char ch*` then all character-related fields can be accessed by `ch->`. In Evennia, one must pay attention to what object you are using, and when you are accessing another through back-handling, that you are accessing the right object. In Diku C, accessing character object is normally done by:
 
 ```
 /* creating pointer of both character and room struct */
