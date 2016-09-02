@@ -63,8 +63,8 @@ class MyRoom(DefaultRoom):
         [...]
 
     def myMethod(self):
-        #self.caller would not make any sense, since self refers to the
-        # object of 'DefaultRoom', you must find the character obj first:
+        #self.caller would not make any sense, since self refers to the object of 'DefaultRoom'
+        # you must find the character obj first:
         for ch in self.contents:
             if ch = self.is_player_object():
                 # now you can access the player object with ch:
@@ -125,8 +125,23 @@ mob_db.db.vnums = {}
 Just by creating a simple script object and assigning it a 'vnums' attribute as a type dictionary. Next we have to create the mob layout..
 
 ```
-# 
+# vnum : mob_data
+
+mob_vnum_1 = {
+            {'key' : 'puff'},
+            {'sdesc' : 'puff the magic dragon'},
+            {'ldesc' : 'puff the magic dragon is lounging here.'},
+            {'ddesc' : 'puff the magic dragon is large purple lizard.},
+            [...]
+        }
+
+# Then saving it to the data, assuming you have the script obj stored in a variable.
+mob_db.db.vnums[1] = mob_vnum_1
 ```
+
+This is a very 'caveman' example, but it gets the idea across. You can use the keys in the `mob_db.vnums` to act as the mob vnum while the rest contains the data..
+
+Much simpler to read and edit.
 
 
 
