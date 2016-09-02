@@ -58,7 +58,7 @@ from evennia import DefaultRoom
 class MyRoom(DefaultRoom):
     [...]
 
-    def is_player_object(self):
+    def is_player_object(self, object):
         # a test to see if object is a player
         [...]
 
@@ -66,7 +66,7 @@ class MyRoom(DefaultRoom):
         #self.caller would not make any sense, since self refers to the
         # object of 'DefaultRoom', you must find the character obj first:
         for ch in self.contents:
-            if ch == self.is_player_object():
+            if self.is_player_object(ch):
                 # now you can access the player object with ch:
                 player_name = ch.name
                 race = ch.db.race
