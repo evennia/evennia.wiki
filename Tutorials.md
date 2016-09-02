@@ -77,3 +77,4 @@ _Expanding Evennia's web presence._
 
 ### Evennia for *** Users
 [Evennia for Diku Users](Evennia for Diku Users) - read up on the differences between Diku style muds and Evennia.
+[Evennia for MUSH Users](Evennia for MUSH Users) - an introduction to Evennia for those accustomed to MUSH-style servers.
