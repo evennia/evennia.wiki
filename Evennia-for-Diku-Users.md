@@ -13,7 +13,7 @@ Diku expresses the character object referenced normally by:
 
 `struct char ch*` then all character-related fields can be accessed by `ch->`. In Evennia, one must pay attention to what object you are using, and when you are accessing another through back-handling, that you are accessing the right object. In Diku C, accessing character object is normally done by:
 
-```
+```c
 /* creating pointer of both character and room struct */
 
 void(struct char ch*, struct room room*){
@@ -27,7 +27,7 @@ void(struct char ch*, struct room room*){
 
 As an example for creating Commands in Evennia via the `from evennia import Command` the character object that calls the command is denoted by a class property as `self.caller`. In this example `self.caller` is essentially the 'object' that has called the Command, but most of the time it is a Player object. For a more familiar Diku feel, create a variable that becomes the player object as:
 
-```
+```python
 #mygame/commands/command.py
 
 from evennia import Command
@@ -50,7 +50,7 @@ class CmdMyCmd(Command):
 
 As mentioned above, care must be taken what specific object you are working with. If focused on a room object and you need to access the player object:
 
-```
+```python
 #mygame/typeclasses/room.py
 
 from evennia import DefaultRoom
@@ -83,7 +83,7 @@ Because of their wonderful structure all mob, room, zone, triggers, etc.. data c
 
 Here is a sample mob file from a Diku Derived flat file.
 
-```
+```text
 #0
 mob0~
 mob0~
@@ -116,7 +116,7 @@ Each line represents something that the MUD reads in and does something with it.
 
 First, let's create a global script that does absolutely nothing and isn't attached to anything. You can either create this directly in-game with the @py command or create it in another file to do some checks and balances if for whatever reason the script needs to be created again. Progmatically it can be done like so:
 
-```
+```python
 from evennia import create_script
 
 mob_db = create_script("typeclasses.scripts.DefaultScript", key="mobdb",
@@ -125,15 +125,17 @@ mob_db.db.vnums = {}
 ```
 Just by creating a simple script object and assigning it a 'vnums' attribute as a type dictionary. Next we have to create the mob layout..
 
-```
+```python
 # vnum : mob_data
 
 mob_vnum_1 = {
             'key' : 'puff',
             'sdesc' : 'puff the fractal dragon',
-            'ldesc' : 'Puff the Fractal Dragon is here, contemplating a higher reality.',
-            'ddesc' : ' Is that some type of differential curve involving some strange, and unknown
-calculus that she seems to be made out of?",
+            'ldesc' : 'Puff the Fractal Dragon is here, ' \
+                      'contemplating a higher reality.',
+            'ddesc' : ' Is that some type of differential curve ' \
+                      'involving some strange, and unknown calculus ' \
+                      'that she seems to be made out of?",
             [...]
         }
 
