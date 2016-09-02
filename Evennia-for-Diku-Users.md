@@ -129,9 +129,10 @@ Just by creating a simple script object and assigning it a 'vnums' attribute as 
 
 mob_vnum_1 = {
             'key' : 'puff',
-            'sdesc' : 'puff the magic dragon',
-            'ldesc' : 'puff the magic dragon is lounging here.',
-            'ddesc' : 'puff the magic dragon is large purple lizard.,
+            'sdesc' : 'puff the fractal dragon',
+            'ldesc' : 'Puff the Fractal Dragon is here, contemplating a higher reality.',
+            'ddesc' : ' Is that some type of differential curve involving some strange, and unknown
+calculus that she seems to be made out of?",
             [...]
         }
 
