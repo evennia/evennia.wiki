@@ -11,7 +11,7 @@ The biggest and main difference between Evennia and any other major mud codebase
 
 Diku expresses the character object referenced normally by:
 
-`struct char ch*` then all character-related fields can be accessed by `ch->`. In Evennia, one must pay attention to what object you are using, and when you are accessing another through back-handling, that you are accessing the right object. In Diku C, accessing character object is normally done by:
+`struct char ch*` then all character-related fields can be accessed by `ch->`. In Evennia, one must pay attention what object you are using and when your accessing another through back-handling, that you are accessing the right object. In Diku C accessing character object is normally done by:
 
 ```
 /* creating pointer of both character and room struct */
@@ -48,7 +48,7 @@ class CmdMyCmd(Command):
 
 ```
 
-As mentioned above, care must be taken what specific object you are working with. If focused on a room object and you need to access the player object:
+As metioned above, care must be taken what specific object you are working with. If focused on a room object and you need to access the player object:
 
 ```
 #mygame/typeclasses/room.py
@@ -119,8 +119,7 @@ First, let's create a global script that does absolutely nothing and isn't attac
 ```
 from evennia import create_script
 
-mob_db = create_script("typeclasses.scripts.DefaultScript", key="mobdb",
-                       persistent=True,obj=None)
+mob_db = create_script("typeclasses.scripts.DefaultScript", key="mobdb", persistent=True,obj=None)
 mob_db.db.vnums = {}
 ```
 Just by creating a simple script object and assigning it a 'vnums' attribute as a type dictionary. Next we have to create the mob layout..
@@ -129,10 +128,10 @@ Just by creating a simple script object and assigning it a 'vnums' attribute as 
 # vnum : mob_data
 
 mob_vnum_1 = {
-            {'key' : 'puff'},
-            {'sdesc' : 'puff the magic dragon'},
-            {'ldesc' : 'puff the magic dragon is lounging here.'},
-            {'ddesc' : 'puff the magic dragon is large purple lizard.},
+            'key' : 'puff',
+            'sdesc' : 'puff the magic dragon',
+            'ldesc' : 'puff the magic dragon is lounging here.',
+            'ddesc' : 'puff the magic dragon is large purple lizard.,
             [...]
         }
 
@@ -142,7 +141,7 @@ mob_db.db.vnums[1] = mob_vnum_1
 
 This is a very 'caveman' example, but it gets the idea across. You can use the keys in the `mob_db.vnums` to act as the mob vnum while the rest contains the data..
 
-Much simpler to read and edit.
+Much simpler to read and edit. If you plan on taking this route, you must keep in mind that by default evennia 'looks' at different properties when using the `look` command for instance. If you create an instance of this mob and make its `self.key = 1`
 
 
 
