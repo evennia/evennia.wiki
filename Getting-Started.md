@@ -180,6 +180,8 @@ Evennia and all its dependencies are now installed.
 
 ##### Windows troubleshooting
 
+If you are using an older version of Twisted than 16.x or if you are using an older version of Evennia with the latest version of Twisted you may get an error at startup. The error is due to the Twisted executable changing names on Windows from `twistd.py` to `twistd.exe`. If you don't want to reinstall evennia anew you can instead edit `evennia\evennia\server\twistd.bat`. This is a file containing a single line of text. Change the single occurrence of `twistd.py` to instead read `twistd.exe`. Save. Evennia should now start correctly. 
+
 Some Windows users get an error installing the Twisted 'wheel' at this point. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. If that doesn't work either, you could also try to get a 64-bit version of Python. If so, you should `deactivate` the virtualenv, delete the `pyenv` folder and recreate it anew as above. 
 
 
