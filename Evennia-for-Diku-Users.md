@@ -135,7 +135,7 @@ mob_vnum_1 = {
                       'contemplating a higher reality.',
             'ddesc' : ' Is that some type of differential curve ' \
                       'involving some strange, and unknown calculus ' \
-                      'that she seems to be made out of?",
+                      'that she seems to be made out of?',
             [...]
         }
 
