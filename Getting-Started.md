@@ -180,8 +180,6 @@ Evennia and all its dependencies are now installed.
 
 ##### Windows troubleshooting
 
-If you don't have a compiler installed (most Windows users don't) you might get a warning about "unoptimized" modules with links to installing the Visual C++ compiler. This is optional, it is currently unknown if these "unoptimized" modules have any bearing on performance.
-
 Some Windows users get an error installing the Twisted 'wheel' at this point. A wheel is a pre-compiled binary package for Python. A common reason for this error is that you are using a 32-bit version of Python, but Twisted has not yet uploaded the latest 32-bit wheel. Easiest way to fix this is to install a slightly older Twisted version. So if, say, version `16.1` failed, install `16.0` manually with `pip install twisted==16.0`. If that doesn't work either, you could also try to get a 64-bit version of Python. If so, you should `deactivate` the virtualenv, delete the `pyenv` folder and recreate it anew as above. 
 
 
