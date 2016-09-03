@@ -117,6 +117,19 @@ eventual colour outside the table will not transfer "across" a table,
 you need to re-set the color to have it appear on both sides of the
 table string.
 
+**Tips and Tricks**
+* EvTable does not come with dynamically sized or weighted columns,
+rows or tables. To achieve this effect you can set table attributes
+with reference to the items which will fill your table. Whilst a 
+basic example is below, you will need to make fine adjustments and 
+account for padding according to taste:
+```python
+  table_width = 80
+  table.reformat(width=table_width)
+  table.reformat_column(0, width= len(column_text))
+  table.reformat_column(1, width= table_width - len(column_text))
+```
+
 -------------------
 
 **Module global variables**
