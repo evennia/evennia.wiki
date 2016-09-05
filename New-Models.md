@@ -72,9 +72,17 @@ class MyDataStore(models.Model):
     db_key = models.CharField(max_length=80, db_index=True)
     db_category = models.CharField(max_length=80, null=True, blank=True)
     db_text = models.TextField(null=True, blank=True)
+    # we need this one if we want to be 
+    # able to store this in an Evennia Attribute!
+    db_date_created = models.DateTimeField('date created', editable=False,
+                                            auto_now_add=True, db_index=True)
 ```
 
-We create three fields: two character fields of limited length and one text field which has no maximum length. You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
+We create four fields: two character fields of limited length and one text field which has no maximum length. Finally we create a field containing the current time of us creating this object. 
+
+> The `db_date_created` field, with exactly this name, is *required* if you want to be able to store instances of your custom model in an Evennia [Attribute](Attributes). It will automatically be set upon creation and can after that not be changed. Having this field will allow you to do e.g. obj.db.myinstance = mydatastore`. If you know you'll never store your model instances in Attributes the `db_date_created` field is optional.
+
+You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
 
 Similar to using [django-admin](https://docs.djangoproject.com/en/1.8/howto/legacy-databases/) you are able to `evennia inspectdb` to get an automated listing of model information for an existing database.  As is the case with any model generating tool you should only use this as a starting point for your models. 
 
@@ -93,7 +101,7 @@ To create a new row in your table, you instantiate the model and then call its `
 
 ```
 
-(Note that Typeclassed Evennia database models - Players, Scripts, Channels and Objects - cannot be instantiated like this but _must_ be created via `evennia.create_object()` etc in order to properly set up the Typeclass system behind the scenes.) 
+Note that the `db_date_created` field of the model is not specified. Its flag `at_now_add=True` makes sure to set it to the current date when the object is created (it can also not be changed further after creation). 
 
 When you update an existing object with some new field value, remember that you have to save the object afterwards, otherwise the database will not update:
 
