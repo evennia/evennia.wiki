@@ -19,7 +19,7 @@ If you have gotten Evennia installed, you will have Git already and can skip to 
         apt-get install git    
 
 - **Windows**: It is recommended to use [Git for Windows](http://msysgit.github.io/). 
-- **Mac**:  Mac platforms offer two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](http://code.google.com/p/git-osx-installer).
+- **Mac**:  Mac platforms offer two methods for installation, one via MacPorts, which you can find out about [here](http://git-scm.com/book/en/Getting-Started-Installing-Git#Installing-on-Mac), or you can use the [Git OSX Installer](https://sourceforge.net/projects/git-osx-installer/).
  
 ### Step 2: Define user/e-mail Settings for Git
 
