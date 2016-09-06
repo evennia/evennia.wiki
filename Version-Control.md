@@ -137,17 +137,17 @@ git remote add upstream https://github.com/evennia/evennia.git
 
 ## Working with your fork
 
-### Making a work branch
-
 > A _branch_ is a separate instance of your code. Changes you do to code in a branch does not affect that in other branches (so if you for example add/commit a file to one branch and then switches to another branch, that file will be gone until you switch back to the first branch again). One can switch between branches at will and create as many branches as one needs for a given project. The content of branches can also be merged together or deleted without affecting other branches. This is not only a common way to organize development but also to test features without messing with existing code.
 
-The default _branch_ of git is called the "master" branch. We will let our master branch be our "clean" Evennia install - this is a good debugging practice since it allows us to know if a bug you find is due to your changes or also visible in the core server. 
+The default _branch_ of git is called the "master" branch. As a rule of thumb, you should *never* make modifications directly to your local copy of the master branch. Rather keep the master clean and only update it by pulling our latest changes to it. Any work you do should instead happen in a local, other branches.
+
+### Making a work branch
 
 ```
 git checkout -b myfixes
 ``` 
 
-This command will checkout and automatically create the new branch `myfixes` on your machine. You can see which branch you are on with `git branch` and change between different branches with `git checkout <branchname>`.
+This command will checkout and automatically create the new branch `myfixes` on your machine. If you stared out in the master branch, *myfixes* will be a perfect copy of the master branch. You can see which branch you are on with `git branch` and change between different branches with `git checkout <branchname>`.
 
 Branches are fast and cheap to create and manage. It is common practice to create a new branch for every bug you want to work on or feature you want to create, then create a *pull request* for that branch to be merged upstream (see below). Not only will this organize your work, it will also make sure that *your* master branch version of Evennia is always exactly in sync with the upstream version's master branch. 
 
@@ -177,13 +177,13 @@ If everything went well, your `myfixes` branch will now have the latest version 
 
 ## Sharing your Code Publicly
 
-Up to this point your `myfix` branches only exist on your local computer. No one else can see them. If you want a copy of those branches to also appear in your online fork on GitHub, make sure to have checked out your "mygame" branch and then run the following:
+Up to this point your `myfix` branch only exists on your local computer. No one else can see it. If you want a copy of this branch to also appear in your online fork on GitHub, make sure to have checked out your "myfix" branch and then run the following:
 
 ```
-git push -u origin mygame
+git push -u origin myfix
 ```
 
-This will create a new _remote branch_ named "mygame" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your mygame branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at GitHub everyone will be able to browse and download your code (same way as you can with Evennia itself). 
+This will create a new _remote branch_ named "myfix" in your online repository (which is refered to as "origin" by default); the `-u` flag makes sure to set this to the default push location. Henceforth you can just use `git push` from your myfix branch to push your changes online. This is a great way to keep your source backed-up and accessible. Remember though that unless you have paid for a "private" repository at GitHub everyone will be able to browse and download your code (same way as you can with Evennia itself). 
 
 *Note: If you hadn't setup a public key on GitHub or aren't asked for a username/password, you might get an error `403: Forbidden Access` at this stage. In that case, some users have reported that the workaround is to create a file `.netrc` under your home directory and add your credentials there:*
 
@@ -197,11 +197,7 @@ password <my_github_password>
 
 _Contributing_ can mean both bug-fixes or adding new features to Evennia.  Please note that if your change is not already listed and accepted in the [Issue Tracker](https://github.com/evennia/evennia/issues), it is recommended that you first hit the developer mailing list or IRC chat to see beforehand if your feature is deemed suitable to include as a core feature in the engine. When it comes to bug-fixes, other developers may also have good input on how to go about resolving the issue.
 
-To contribute you need to have [forked Evennia](#forking-evennia) first.
-
-For your own sanity you should *never* commit any changes to your local copy of Evennia's master branch. When you do, your master is suddenly different from our master which will cause problems for you later. A good rule of thumb is that the only event that should modify master is when you do `git pull` from us. 
-
-So what you do instead is that you create a new local *branch* off Evennia's master and do your changes in that branch. This branch is what you then present to us (as a *Pull request*, PR, see below). We can then merge your change into the upstream master and you then do `git pull` to update as usual. Now that the master is updated with your fixes, you can safely delete your local work branch. Below we describe this work flow.
+To contribute you need to have [forked Evennia](#forking-evennia) first. As described above you should do your modification in a separate local branch (not in the master branch). This branch is what you then present to us (as a *Pull request*, PR, see below). We can then merge your change into the upstream master and you then do `git pull` to update master usual. Now that the master is updated with your fixes, you can safely delete your local work branch. Below we describe this work flow.
 
 First update the Evennia master branch to the latest Evennia version:
 
@@ -210,7 +206,7 @@ git checkout master
 git pull upstream
 ```
 
-Next, reate a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
+Next, create a new branch to hold your contribution. Let's call it the "fixing_strange_bug" branch:
 
 ```
 git checkout -b fixing_strange_bug
@@ -219,12 +215,12 @@ git checkout -b fixing_strange_bug
 It is wise to make separate branches for every fix or series of fixes you want to contribute. You are now in your new `fixing_strange_bug` branch. You can list all branches with `git branch` and jump between branches with `git checkout <branchname>`. Code and test things in here, committing as you go:
 
 ```
-git commit --all -m "Fixed strange bug in look command. Resolves #123."
+git commit --all -m "Fix strange bug in look command. Resolves #123."
 ```
 
 You can make multiple commits if you want, depending on your work flow and progress. Make sure to always make clear and descriptive commit messages so it's easy to see what you intended. To refer to, say, issue number 123, write `#123`, it will turn to a link on GitHub. If you include the text "Resolves #123", that issue will be auto-closed on GitHub if your commit gets merged into main Evennia. 
 
->If you refer to in-game commands that start with `@`(such as `@examine`), please put them in backticks \`, for example \`@examine\`. The reason for this is because GitHub uses `@username` to refer to GitHub users, so if you forget the ticks, any user happening to be named `examine` will get a notification .... 
+>If you refer to in-game commands that start with `@`(such as `@examine`), please put them in backticks \`, for example \`@examine\`. The reason for this is that GitHub uses `@username` to refer to GitHub users, so if you forget the ticks, any user happening to be named `examine` will get a notification .... 
 
 If you implement multiple separate features/bug-fixes, split them into different branches if they are very different and should be handled as separate PRs. You can do any number of commits to your branch as you work. Once you are at a stage where you want to show the world what you did you might want to consider making it clean for merging into Evennia's master branch by using [git rebase](https://www.git-scm.com/book/en/v2/Git-Branching-Rebasing) (this is not always necessary, and if it sounds too hard, say so and we'll handle it on our end). 
 
@@ -253,12 +249,14 @@ Some of the GIT commands can feel a little long and clunky if you need to do the
 
 
 ```
-# git st - view brief status info
+# git st 
+# - view brief status info
 git config --global alias.st 'status -s'
 ```
 
 ```
-# git cl - clone
+# git cl 
+# - clone a repository
 git config --global alias.cl clone
 ```
 
