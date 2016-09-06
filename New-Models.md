@@ -83,9 +83,11 @@ We create four fields: two character fields of limited length and one text field
 
 > The `db_date_created` field, with exactly this name, is *required* if you want to be able to store instances of your custom model in an Evennia [Attribute](Attributes). It will automatically be set upon creation and can after that not be changed. Having this field will allow you to do e.g. `obj.db.myinstance = mydatastore`. If you know you'll never store your model instances in Attributes the `db_date_created` field is optional.
 
-You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. The `db_index` argument creates a *database index* for this field, which allows quicker lookups. The `null=True` and `blank=True` keywords means that these fields may be left empty without the database complaining (see django docs for more info). 
+You don't *have* to start field names with `db_`, this is an Evennia convention. It's nevertheless recommended that you do use `db_`, partly for clarity and consistency with Evennia (if you ever want to share your code) and partly for the case of you later deciding to use Evennia's `SharedMemoryModel` parent down the line. 
 
-Similar to using [django-admin](https://docs.djangoproject.com/en/1.8/howto/legacy-databases/) you are able to `evennia inspectdb` to get an automated listing of model information for an existing database.  As is the case with any model generating tool you should only use this as a starting point for your models. 
+The field keyword `db_index` creates a *database index* for this field, which allows quicker lookups, so it's recommended to put it on fields you know you'll often use in queries. The `null=True` and `blank=True` keywords means that these fields may be left empty or set to the empty string without the database complaining. There are many other field types and keywords to define them, see django docs for more info. 
+
+Similar to using [django-admin](https://docs.djangoproject.com/en/1.8/howto/legacy-databases/) you are able to do `evennia inspectdb` to get an automated listing of model information for an existing database.  As is the case with any model generating tool you should only use this as a starting point for your models. 
 
 ## Creating a new model instance
 
@@ -115,7 +117,7 @@ Evennia's normal models don't need to explicitly save, since they are based on `
 
 ## Using the `SharedMemoryModel` parent
 
-Evennia doesn't base most of its models on the raw `django.db.models` but on a custom model `evennia.utils.idmapper.models.SharedMemoryModel`.  There are two main reasons for this: 
+Evennia doesn't base most of its models on the raw `django.db.models` but on the Evennia base model `evennia.utils.idmapper.models.SharedMemoryModel`.  There are two main reasons for this: 
 
 - on-object memory persistence
 - ease of updating fields without having to explicitly call `save()`
@@ -131,12 +133,12 @@ And then later:
 
 ```python
     shield = MyDataStore.objects.get(db_key="SmallShield")
-    print shield.cracked
+    print shield.cracked  # error! 
 ```
  
-The outcome of that last print statement is *undefined*! It could randomly work but most often you will get an `AttributeError` for not finding the `cracked` property. The reason is that `cracked` doesn't represent an actual field in the database. It was just added at run-time and thus Django don't care about it. When you retrieve your shield-match later there is no guarantee you will get back the *same Python instance* of the model where you defined `cracked`, even if you search for the same database object. 
+The outcome of that last print statement is *undefined*! It could *maybe* randomly work but most likely you will get an `AttributeError` for not finding the `cracked` property. The reason is that `cracked` doesn't represent an actual field in the database. It was just added at run-time and thus Django don't care about it. When you retrieve your shield-match later there is *no* guarantee you will get back the *same Python instance* of the model where you defined `cracked`, even if you search for the same database object. 
 
-Evennia depends heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models, Evennia uses `SharedMemoryModel`, which levies something called `idmapper`. This caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
+Evennia relies heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models, Evennia uses `SharedMemoryModel`, which levies something called `idmapper`. The idmapper caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
 
 Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or know that you will create new objects all the time yet rarely access them again (like for a log system), the `SharedMemoryModel` and its idmapper should not be used. 
 
