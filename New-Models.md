@@ -1,5 +1,4 @@
 [](Expanding the database with new models (advanced). )
-
 *Note: This is considered an advanced topic.*
 
 Evennia offers many convenient ways to store object data, such as via Attributes or Scripts. This is sufficient for most use cases. But if you aim to build a large stand-alone system, trying to squeeze your storage requirements into those may be more complex than you bargain for. Examples may be to store guild data for guild members to be able to change, tracking the flow of money across a game-wide economic system or implement other custom game systems that requires the storage of custom data in a quickly accessible way. Whereas [Tags](Tags) or [Scripts](Scripts) can handle many situations, sometimes things may be easier to handle by adding your own database model. 
@@ -44,7 +43,7 @@ Here is how you add your own database table/models:
         cd mygame/world 
         evennia startapp myapp
 
-1. A new folder `myapp` is created. 
+1. A new folder `myapp` is created. "myapp" will also be the name (the "app label") from now on. We chose to put it in the `world/` subfolder here, but you could put it in the root of your `mygame` if that makes more sense.
 1. The `myapp` folder contains a few empty default files. What we are
 interested in for now is `models.py`. In `models.py` you define your model(s). Each model will be a table in the database. See the next section and don't continue until you have added the models you want.
 1. You now need to tell Evennia that the models of your app should be a part of your database scheme. Add this line to your `mygame/server/conf/settings.py`file (make sure to use the path where you put `myapp` and don't forget the comma at the end of the tuple):
@@ -55,7 +54,7 @@ interested in for now is `models.py`. In `models.py` you define your model(s). E
 
 1. From `mygame/`, run
   
-        evennia makemigrations world/myapp
+        evennia makemigrations myapp
         evennia migrate
  
 This will add your new database table to the database. If you have put your game under version control (and [you should](Version-Control)), don't forget to `git add myapp/*` to add all items to version control.
