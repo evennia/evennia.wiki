@@ -117,12 +117,20 @@ Evennia's normal models don't need to explicitly save, since they are based on `
 
 ## Using the `SharedMemoryModel` parent
 
-Evennia doesn't base most of its models on the raw `django.db.models` but on the Evennia base model `evennia.utils.idmapper.models.SharedMemoryModel`.  There are two main reasons for this: 
+Evennia doesn't base most of its models on the raw `django.db.models` but on the Evennia base model `evennia.utils.idmapper.models.SharedMemoryModel`. There are two main reasons for this: 
 
-- on-object memory persistence
-- ease of updating fields without having to explicitly call `save()`
+1. Ease of updating fields without having to explicitly call `save()`
+2. On-object memory persistence and database caching
 
-To explain the first point, consider the following example using the default Django model parent: 
+The first (and least important) point means that as long as you named your fields `db_*`, Evennia will automatically create field wrappers for them. This happens in the model's [Metaclass](http://en.wikibooks.org/wiki/Python_Programming/Metaclasses) so there is no speed penalty for this. The name of the wrapper will be the same name as the field, minus the `db_` prefix. So the `db_key` field will have a wrapper property named `key`. You can then do:
+
+```python
+    my_datastore.key = "Larger Sword"
+```
+
+and don't have to explicitly call `save()` afterwards. The saving also happens in a more efficient way under the hood, updating only the field rather than the entire model using django optimizations. Note that if you were to manually add the property or method `key` to your model, this will be used instead of the automatic wrapper and allows you to fully customize access as needed.
+
+To explain the second and more important point, consider the following example using the default Django model parent: 
 
 ```python 
     shield = MyDataStore.objects.get(db_key="SmallShield")
@@ -138,33 +146,28 @@ And then later:
  
 The outcome of that last print statement is *undefined*! It could *maybe* randomly work but most likely you will get an `AttributeError` for not finding the `cracked` property. The reason is that `cracked` doesn't represent an actual field in the database. It was just added at run-time and thus Django don't care about it. When you retrieve your shield-match later there is *no* guarantee you will get back the *same Python instance* of the model where you defined `cracked`, even if you search for the same database object. 
 
-Evennia relies heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models, Evennia uses `SharedMemoryModel`, which levies something called `idmapper`. The idmapper caches model instances so that we will always get the same instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
+Evennia relies heavily on on-model handlers and other dynamically created properties. So rather than using the vanilla Django models, Evennia uses `SharedMemoryModel`, which levies something called *idmapper*. The idmapper caches model instances so that we will always get the *same* instance back after the first lookup of a given object. Using idmapper, the above example would work fine and you could retrieve your `cracked` property at any time until you rebooted. 
 
-Using `idmapper` is both more intuitive and more memory efficient *per object*. The drawback is that this system tend to be more memory hungry *overall*. Django can happily throw away old memory references since it knows it can recreate them on-demand. We can't do that but must keep the reference in memory. So if you know that you *never* want to add new properties to running instances, or know that you will create new objects all the time yet rarely access them again (like for a log system), the `SharedMemoryModel` and its idmapper should not be used. 
+Using the idmapper is both more intuitive and more efficient *per object*; it leads to a lot less reading from disk. The drawback is that this system tends to be more memory hungry *overall*. So if you know that you'll *never* need to add new properties to running instances, or know that you will create new objects all the time yet rarely access them again (like for a log system), the `SharedMemoryModel` you are probably better off making "plain" models rather than using `SharedMemoryModel` and its idmapper.
 
-Another advantage of inheriting from `SharedMemoryModel` is that as long as you named your fields `db_*`, Evennia will automatically create field wrappers for them. This happens in the model's [Metaclass](http://en.wikibooks.org/wiki/Python_Programming/Metaclasses) so there is no speed penalty for this. The name of the wrapper will be the same name as the field, minus the `db_` prefix. So the `db_key` field will have a wrapper property named `key`. You can then do:
-
-```python
-    my_datastore.key = "Larger Sword"
-```
-
-and don't have to explicitly call `save()` afterwards. If you were to manually add the property or method `key` to your model, this will be used instead of the automatic wrapper.
-
-If you feel you need it, it is easy for you to make your models support `idmapper` and field-wrap functionality. You just have to have your model classes inherit from `evennia.utils.idmapper.models.SharedMemoryModel` instead of from the default `django.db.models.Model`:
+To use the idmapper and the field-wrapper functionality you just have to have your model classes inherit from `evennia.utils.idmapper.models.SharedMemoryModel` instead of from the default `django.db.models.Model`:
 
 ```python
 from evennia.utils.idmapper.models import SharedMemoryModel
     
 class MyDataStore(SharedMemoryModel):
-    # the rest is the same as before, but db_* is important  ...
+    # the rest is the same as before, but db_* is important; these will
+    # later be settable as .key, .category, .text ...
     db_key = models.CharField(max_length=80, db_index=True)
     db_category = models.CharField(max_length=80, null=True, blank=True)
-    db_text = models.TextField(null=True, blank=True)         
+    db_text = models.TextField(null=True, blank=True)
+    db_date_created = models.DateTimeField('date created', editable=False,
+                                            auto_now_add=True, db_index=True)       
 ```
 
 ## Searching for your models
 
-To search your new custom database table you need to use its database *manager* to build a *query*. This is how you would do it in code: 
+To search your new custom database table you need to use its database *manager* to build a *query*.  Note that even if you use `SharedMemoryModel` as described in the previous section, you have to use the actual *field names* in the query, not the wrapper name (so `db_key` and not just `key`).
 
 ```python
      from world.myapp import MyDataStore
@@ -180,4 +183,4 @@ To search your new custom database table you need to use its database *manager* 
         self.caller.msg(match.db_text)
 ```
 
-See the [Django query documentation](https://docs.djangoproject.com/en/1.5/topics/db/queries/) for a lot more information about querying the database. Also note that even if you use `SharedMemoryModel` as described in the previous section, you have to use the actual *field names* in the query, not the wrapper name (so `db_key` and not just `key`).
+See the [Django query documentation](https://docs.djangoproject.com/en/1.5/topics/db/queries/) for a lot more information about querying the database.
