@@ -34,7 +34,7 @@ The prototype dictionary allows the following (optional) keys and corresponding 
  - `prototype` - points to the name of a parent prototype dictionary.  The parent slots are used if not overloaded in this prototype.  Inheritance will recursively follow the tree until it comes to a prototype without the "prototype" property. Be careful to avoid inheritance loops! The prototype can also be a list for multiple inheritance. Multiple inheritance goes from left to right, with rightmost overloading leftmost parent. The parent prototypes are pre-defined as global variables in a module set by `settings.PROTOTYPE_MODULES` (see below).
  - `ndb_<name>` - sets the value of a non-persistent attribute ("ndb_" is stripped from the name). 
  - `exec` - This accepts a code snippet or a list of code snippets. They will all be called *after* the object has
-been created in the database and are intended to be used e.g. to call custom methods or handlers on the object. The execution environment has access to `evennia` for the main library and `obj` to access the just created object. 
+been created in the database and are intended to be used e.g. to call custom methods or handlers on the object. The execution environment has access to `evennia` for the main library and `obj` to access the just created object. Note that `exec` is only available to users of `@spawn` with the permission *Immortals* - the execution of arbitrary python code would be a severe security issue to allow for regular users.
  - any other keywords are interpreted as [Attributes](Attributes) and their values.
 
 ## Prototypes from modules
