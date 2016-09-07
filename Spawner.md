@@ -1,6 +1,6 @@
 [](Describing how to create objects with the spawner.)
 
-The *spawner* is a system for defining and creating individual objects from a base template. It is only designed for use with in-game [Objects](Objects), not any other type of entity.
+The *spawner* is a system for defining and creating individual objects from a base template called a *prototype*. It is only designed for use with in-game [Objects](Objects), not any other type of entity.
 
 ## Using @spawn
 
@@ -118,7 +118,7 @@ By default the spawner looks to `settings.PROTOTYPE_MODULES` to determine which 
 
 ## Spawning versus Typeclasses - a discussion
 
-The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Goblin" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Troll` class inheriting from `Mobile`. The `Goblin` class expands on the Mobile with special stuff like group AI, the ability to patrol, digging or whatever functionality goblins need.
+The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Goblin" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Goblin` class inheriting from `Mobile`. The `Goblin` class expands on the Mobile with special stuff like group AI, the ability to patrol, digging or whatever functionality goblins need.
 
 But what if all we wanted were small variations to be base Goblin? Say we want grey-skinned and green-skinned goblins or goblins that can cast spells? Or maybe we just want individual goblins to have different weapons? We *could* make subclasses of `Goblin`, like `GreySkinnedGoblin` and `GoblinWieldingClub` but that seems a bit excessive (and a lot of code for every little thing). Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear? 
 
