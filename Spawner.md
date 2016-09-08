@@ -2,20 +2,50 @@
 
 The *spawner* is a system for defining and creating individual objects from a base template called a *prototype*. It is only designed for use with in-game [Objects](Objects), not any other type of entity.
 
+The normal way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Goblin" enemy. A common way to do this would be to first create a `Mobile` typeclass that holds everything common to mobiles in the game, like generic AI, combat code and various movement methods. A  `Goblin` subclass is then made to inherit from `Mobile`. The `Goblin` class adds stuff unique to goblins, like group-based AI (because goblins are smarter in a group), the ability to panic, dig for gold etc.
+
+But now it's time to actually start to create some goblins and put them in the world. What if wanted those goblins to not all look the same? Maybe we want grey-skinned and green-skinned goblins or some goblins that can cast spells or which wield different weapons? We *could* make subclasses of `Goblin`, like `GreySkinnedGoblin` and `GoblinWieldingClub`. But that seems a bit excessive (and a lot of Python code for every little thing). Using classes can also become impractical when wanting to combine them - what if we want a grey-skinned troll shaman wielding a spear - setting up a web of classes inheriting each other with multiple inheritance can be tricky.
+
+This is what the spawner is meant for - it offers a simple way to customize instances of a typeclass to make them unique and different without needing to modify the typeclass. 
+
 ## Using @spawn
 
-The spawner can be used from inside the game by use of the Builder-only `@spawn` command:
+The spawner can be used from inside the game through the Builder-only `@spawn` command:
 
     @spawn {"key":"Orc shaman", \
             "typeclass": "typeclasses.monsters.Orc", \
             "weapon": "wooden staff", \
             "health": 20}
 
-(The command is all on one line, it's split here for readability). The dictionary should be a valid Python dictionary. We refer to this as a "prototype" containing named "slots". Each slot is parsed and used to create the object, much like a blueprint. 
+(The command is all on one line, it's split here for readability). The dictionary should be a valid Python dictionary, including quotes for strings etc. We refer to this dictionary as the *prototype*. Each key of the prototype is parsed and used to customize the creation of the object, much like a blueprint. 
 
-One can also put this dictionary in a module included in the `settings.PROTOTYPE_MODULES` list and reference the variable name from that module. So if the above dicttionary is stored as `ORC_SHAMAN`, one can call that with
+One can also put the prototype dictionary in a module. This must be a module included in the `settings.PROTOTYPE_MODULES` list. The default place to put prototypes is in `mygame/server/conf/prototypes.py`.  Here is an example of the Orc shaman prototype stored in the module: 
+
+```python
+# in a module Evennia looks at for prototypes,
+# (like mygame/server/conf/prototypes.py)
+
+ORC_SHAMAN = {"key":"Orc shaman",
+              "typeclass": "typeclasses.monsters.Orc",
+              "weapon": "wooden staff",
+              "health": 20}
+```
+
+With this prototype in place you can henceforth build an orc shaman in-game with 
 
     @spawn ORC_SHAMAN
+
+or the equivalent but longer
+
+    @spawn {"prototype":ORC_SHAMAN}
+
+This second form actually creates a new prototype that starts out identical to its parent. This form is useful since prototypes supports inheritance; One can replace any of the keys of the parent prototype on the fly:
+
+    @spawn {"prototype":"ORC_SHAMAN", \
+            "key":"Orguth the terrible", \
+            "health":40}
+
+(again, the command is one line, we split it for readability in the wiki).
 
 ## Defining the prototype dictionary
 
@@ -116,10 +146,4 @@ matching list of created objects. Note that no `location` will be set automatica
 
 By default the spawner looks to `settings.PROTOTYPE_MODULES` to determine which parents are available to use. If you want you can instead use the `prototype_modules` keyword to give a list of modules to use instead. Finally, calling `spawn(return_prototypes=True)` will only return a dictionary of all the available prototypes from all modules (no objects will be created, this is useful for information purposes).
 
-## Spawning versus Typeclasses - a discussion
 
-The main way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Goblin" enemy. You could then first create a `Mobile` typeclass (this would hold the mob AI and various movement methods all mobile enemies need). You can then make a `Goblin` class inheriting from `Mobile`. The `Goblin` class expands on the Mobile with special stuff like group AI, the ability to patrol, digging or whatever functionality goblins need.
-
-But what if all we wanted were small variations to be base Goblin? Say we want grey-skinned and green-skinned goblins or goblins that can cast spells? Or maybe we just want individual goblins to have different weapons? We *could* make subclasses of `Goblin`, like `GreySkinnedGoblin` and `GoblinWieldingClub` but that seems a bit excessive (and a lot of code for every little thing). Using classes can also be unpractical when it comes to inheritance - what if we want a grey-skinned troll shaman wielding a spear? 
-
-This is what the spawner is meant for - customizing and easily make individualized objects that are of the same rough type yet are still not identical. You could easily set up prototype modules for creating a wide range of different object instances. We have only used creatures and monsters as examples here, you could of course also spawn a varied selection of flowers, cutlery or armor pieces instead. 
