@@ -328,7 +328,7 @@ class Map(object):
             # we actually have to store the grid into variable
             self.grid = self.create_grid()
             self.draw_room_on_map(ch.location, 
-                                 ((min(max_width, max_length) -1 ) / 2)
+                                 ((min(max_width, max_length) -1 ) / 2))
     
     def update_pos(self, room, exit_name):
         # this ensures the pointer variables always 
@@ -415,7 +415,7 @@ class Map(object):
                     self.max_width % 2 != 0 else False
 
 
-    def self.get_all_room_exits(self, room):
+    def get_all_room_exits(self, room):
         # this method you have to be careful with, depending on your 
         # mud set up and what objects have 'destination' defined.
         # Say for example you have a magical mirror object lying in a 
