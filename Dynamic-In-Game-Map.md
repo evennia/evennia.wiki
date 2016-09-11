@@ -314,6 +314,11 @@ Below is the whole map.py for your reference:
 ```python
 #mygame/world/map.py
 
+SYMBOLS = {
+        'you' : '[@]',
+    'SECT_INSIDE': '[.]'
+}
+
 class Map(object):
 
     def __init__(self, ch, max_width=9, max_length=9):
