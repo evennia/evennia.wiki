@@ -64,11 +64,9 @@ def menunode_shopfront(caller):
     shopname = caller.location.key     
     wares = caller.location.db.storeroom.contents  
 
-    #Wares includes all items inside the storeroom, including the 
-    #door! Let's remove that from our for sale list.
-    for ware in wares:
-        if ware.key=="door":
-            wares.remove(ware)
+    # Wares includes all items inside the storeroom, including the 
+    # door! Let's remove that from our for sale list.
+    wares = [ware for ware in wares if ware.key.lower() != "door"]
 
     text = "*** Welcome to %s! ***\n" % shopname    
     if wares:
