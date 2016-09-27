@@ -198,4 +198,4 @@ There is a simple way to return tracebacks involving your script-- import Evenni
     
 ```
 
-For another great example of Scripts in use, check out the [Turn Based Combat System tutorial](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System)
+For another example of a Script in use, check out the [Turn Based Combat System tutorial](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System).
