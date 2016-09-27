@@ -153,49 +153,26 @@ You can conveniently view and kill running Scripts by using the `@scripts` comma
 
 ## Dealing with Errors
 
-Unfortunately tracebacks that occur within your scripts are likely to yield very terse and unhelpful error messages.
-
-    Script DeathScript(#31) of type 'DeathScript': at_repeat() error ''tuple' object has no attribute 'msg''.
-
-Or even better:
-
-    TypeError: Model instances without primary key value are unhashable
-
-If it does show you a traceback it will likely take you deep into Django or Evennia's bowels, even though it's already been implied that the problem is with your script.
-
-There is a simple way to return tracebacks involving your script-- import Evennia's native logger, then wrap your functions in a try/catch block. Evennia's logger can show you where the traceback occurred in your script.
+Errors inside an executing script can sometimes be rather terse or point to parts of the execution mechanism that is hard to interpret. One way to make it easier to debug scripts is to import Evennia's native logger and wrap your functions in a try/catch block. Evennia's logger can show you where the traceback occurred in your script.
 
 ```python
-    import random
-    from evennia import DefaultScript
-    # + NEW +
-    from evennia.utils import logger
 
-    class Weather(DefaultScript): 
-        """Displays weather info. Meant to be attached to a room."""
-        key = "weather_script"
-        desc = "Gives random weather messages."
-        interval = 60 * 5 # every 5 minutes
-        persistent = True
+from evennia.utils import logger
 
-        def at_repeat(self):
-		    "called every self.interval seconds."
-            # + NEW +
-		    try:
-			    rand = random.random()
-			    if rand < 0.5:
-			        weather = "A faint breeze is felt."
-			    elif rand < 0.7:
-			        weather = "Clouds sweep across the sky." 
-			    else:
-			        weather = "There is a light drizzle of rain."
-			    # send this message to everyone inside the object this
-			    # script is attached to (likely a room)
-			    self.obj.msg_contents(weather)
-	        # + NEW +
-            except:
-				logger.log_trace()
+class Weather(DefaultScript): 
+
+    # [...]
+
+    def at_repeat(self):
+        
+        try:  
+            # [...] code as above
+        except Exception:
+            # logs the error 
+            logger.log_trace()
     
 ```
+
+## More on Scripts
 
 For another example of a Script in use, check out the [Turn Based Combat System tutorial](https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System).
