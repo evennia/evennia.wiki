@@ -75,7 +75,7 @@ _Expanding Evennia's web presence._
 - [Tutorial: Build a web page displaying a game character](Web Character View Tutorial) - make a way to view your character on the web page.
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
 
-### Evennia for *** Users
+### Evennia for [Engine]-Users
 
 _Hints for new users more familiar with other game engines._
 
