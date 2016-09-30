@@ -136,8 +136,8 @@ Here is an example where we will use `utils.delay` to tell the player when the c
             # set the off-balance flag
             self.caller.ndb.off_balance = True
             
-            # wait 8 seconds before we can recover. During this time we won't be able
-            # to swing again due to the check at the top.        
+            # wait 8 seconds before we can recover. During this time 
+            # we won't be able to swing again due to the check at the top.        
             utils.delay(8, callback=self.recover)
     
         def recover(self):
