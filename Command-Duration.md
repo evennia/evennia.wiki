@@ -23,16 +23,14 @@ Below is a simple command example for adding a duration for a command to finish.
     
         def func(self):
             """
-             This is called at the initial shout
-             If we return a deferred from this the execution of the command
-             handler process will not happen until the deferred has fired.
+             This is called at the initial shout.            
             """
             self.caller.msg("You shout '%s' and wait for an echo ..." % self.args)
-            # this waits non-blocking for 10 seconds
+            # this waits non-blocking for 10 seconds, then calls self.echo
             utils.delay(10, callback=self.echo) # call echo after 10 seconds
     
         def echo(self):
-            "Called after 10 seconds"
+            "Called after 10 seconds."
             shout = self.args
             string = "You hear an echo: %s ... %s ... %s"
             string = string % (shout.upper(), shout.capitalize(), shout.lower())
@@ -43,20 +41,20 @@ Import this new echo command into the default command set and reload the server.
 
 ## About utils.delay()
 
-`utils.delay(delay, callback=None, retval=None)` is a useful function.  It will wait `delay` seconds, then call a function you give it, `callback()` or `callback(retval)` 
+`utils.delay(delay, callback=None, *args, **kwargs)` is a useful function.  It will wait `delay` seconds, then call a function you give it as `callback(*args, **kwargs)`. 
 
-*(setting `retval` and not `callback` is only of limited use; you need then to put the delay inside a Twisted [inlineCallbacks](http://twistedmatrix.com/documents/13.2.0/api/twisted.internet.defer.html#inlineCallbacks) `yield` call. See Twisted manuals if you want to go down that rabbit hole).*
+> If you are not familiar with the syntax`*args` and `**kwargs`, [see the Python documentation here](https://docs.python.org/2/tutorial/controlflow.html#arbitrary-argument-lists).
 
-Looking at it you might think that `utils.delay(10)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is *not* the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).
+Looking at it you might think that `utils.delay(10, callback)` in the code above is just an alternative to some more familiar thing like `time.sleep(10)`. This is *not* the case. If you do `time.sleep(10)` you will in fact freeze the *entire server* for ten seconds! The `utils.delay()`is a thin wrapper around a Twisted [Deferred](http://twistedmatrix.com/documents/11.0.0/core/howto/defer.html) that will delay execution until 10 seconds have passed, but will do so asynchronously, without bothering anyone else (not even you - you can continue to do stuff normally while it waits to continue).
 
-The point to remember here is that the `delay()` call will not "pause" at that point when it is called. The lines after the `delay()` call will actually execute right away. What you must do is to tell it which function to call after the time has passed (its "callback"). This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
+The point to remember here is that the `delay()` call will not "pause" at that point when it is called. The lines after the `delay()` call will actually execute right away. What you must do is to tell it which function to call *after the time has passed* (its "callback"). This may sound strange at first, but it is normal practice in asynchronous systems. You can also link such calls together as seen below:
 
 ```python
     from evennia import default_cmds, utils
     
     class CmdEcho(default_cmds.MuxCommand):
         """
-        wait for an echo
+        waits for an echo
     
         Usage: 
           echo <string>
@@ -67,11 +65,11 @@ The point to remember here is that the `delay()` call will not "pause" at that p
         locks = "cmd:all()"
     
         def func(self):
-            "This sets off the chain of delayed calls"
+            "This sets off a chain of delayed calls"
                
             self.caller.msg("You shout '%s', waiting for an echo ..." % self.args)            
 
-            # wait 2 seconds before first return
+            # wait 2 seconds before calling self.echo1
             utils.delay(2, callback=self.echo1)
     
         # callback chain, started above
@@ -80,17 +78,19 @@ The point to remember here is that the `delay()` call will not "pause" at that p
             self.caller.msg("... %s" % self.args.upper())
             # wait 2 seconds for the next one
             utils.delay(2, callback=self.echo2)
+
         def echo2(self):
             "Second echo"
             self.caller.msg("... %s" % self.args.capitalize())
             # wait another 2 seconds
             utils.delay(2, callback=self.echo3)
+
         def echo3(self):
             "Last echo"
             self.caller.msg("... %s ..." % self.args.lower())
 ```
 
-The above version will have the echoes arrive one after another, each separated by a few seconds delay. 
+The above version will have the echoes arrive one after another, each separated by a two second delay. 
 
     > echo Hello!
     ... HELLO!
@@ -99,11 +99,11 @@ The above version will have the echoes arrive one after another, each separated 
 
 ## Blocking commands
 
-A great thing about the delay introduced by `utils.delay()` is that it does not block. It just goes on in the background and you are free to play normally in the interim. In some cases this is not what you want however. Some commands should simply "block" other commands while they are running - if you are in the process of crafting a helmet you shouldn't be able to also start crafting a shield at the same time, or if you just completed a wide swing with your weapon you should not be able to do it again immediately. 
+As mentioned, a great thing about the delay introduced by `utils.delay()` is that it does not block. It just goes on in the background and you are free to play normally in the interim. In some cases this is not what you want however. Some commands should simply "block" other commands while they are running. If you are in the process of crafting a helmet you shouldn't be able to also start crafting a shield at the same time, or if you just did a huge power-swing with your weapon you should not be able to do it again immediately. 
 
-The simplest way of implementing blocking is to use a technique similar to that covered on the [Command Cooldown](Command Cooldown) page, most of those techniques work here too. 
+The simplest way of implementing blocking is to use the technique covered in the [Command Cooldown](Command Cooldown) tutorial. In that tutorial we implemented cooldowns by having the Command store the current time. Next time the Command was called, we compared the current time to the stored time to determine if enough time had passed for a renewed use. This is a *very* efficient, reliable and passive solution. The drawback is that there is nothing to tell the Player when enough time has passed unless they keep trying.
 
-Here is an example using an attribute on the calling character: 
+Here is an example where we will use `utils.delay` to tell the player when the cooldown has passed:
 
 ```python
     from evennia import utils, default_cmds
@@ -126,11 +126,13 @@ Here is an example using an attribute on the calling character:
                
             if self.caller.ndb.off_balance:
                 # we are still off-balance.
-                self.caller.msg("You are off balance and cannot swing again yet!")
-                return
-         
-            self.caller.msg("You swing big! You are off balance now.")   
+                self.caller.msg("You are off balance and need time to recover!")
+                return      
+      
+            # [attack/hit code goes here ...]
             
+            self.caller.msg("You swing big! You are off balance now.")   
+
             # set the off-balance flag
             self.caller.ndb.off_balance = True
             
@@ -140,14 +142,17 @@ Here is an example using an attribute on the calling character:
     
         def recover(self):
             "This will be called after 8 secs"
-            del self.caller.ndb.off_balance
+            del self.caller.ndb.off_balance            
             self.caller.msg("You regain your balance.")
 ```    
-If you want a given command to block all other commands you need to tweak your command classes to look for flags set by such a command.  Easiest is to just make your own commmand class, add the checks in the right hooks and just have all your other commands inherit from this in the future. 
+
+Note how, after the cooldown, the user will get a message telling them they are now ready for another swing. 
+
+By storing the `off_balance` flag on the character (rather than on, say, the Command instance itself) it can be accessed by other Commands too. Other attacks may also not work when you are off balance. You could also have an enemy Command check your `off_balance` status to gain bonuses, to take another example.
 
 ## Abortable commands
 
-One can imagine that you will want to abort a long-running command before it has a time to finish. If you are in the middle of crafting your armour you will probably want to stop doing that when a monster enters your smithy. 
+One can imagine that you will want to abort a long-running command before it has a time to finish. If you are in the middle of crafting your armor you will probably want to stop doing that when a monster enters your smithy. 
 
 You can implement this in the same way as you do the "blocking" command above, just in reverse. Below is an example of a crafting command that can be aborted by starting a fight: 
 
@@ -172,44 +177,47 @@ You can implement this in the same way as you do the "blocking" command above, j
         def func(self):
             "starts crafting"
     
-            if self.caller.ndb.is_already_crafting:
+            if self.caller.ndb.is_crafting:
                 self.caller.msg("You are already crafting!")
                 return 
+            if self._is_fighting():
+                self.caller.msg("You can't start to craft "
+                                "in the middle of a fight!")
+                return
             
-            # [Crafting code, checking of components, skills etc]
-    
-            # set up the steps
-            if self.check_abort(): return True
-    
-            self.caller.ndb.is_already_crafting = True
+            # [Crafting code, checking of components, skills etc]          
+
+            # Start crafting
+            self.caller.ndb.is_crafting = True
             self.caller.msg("You start crafting ...")
             utils.delay(60, callback=self.step1)
     
-        def check_abort(self):
-            "checks abort condition and returns True if aborting."
-            if self.caller.ndb.crafting_aborted:
-                del self.caller.ndb.crafting_aborted
-                if self.caller.ndb.is_already_crafting:
-                    del self.caller.ndb.is_already_crafting 
+        def _is_fighting(self):
+            "checks if we are in a fight."
+            if self.caller.ndb.is_fighting:                
+                del self.caller.ndb.is_crafting 
                 return True
       
         def step1(self):
             "first step of armour construction"
-            if self.check_abort(): return True
+            if self._is_fighting(): 
+                return
             self.msg("You create the first part of the armour.")
             utils.delay(60, callback=self.step2)
         def step2(self):
             "second step of armour construction"
-            if self.check_abort(): return True
+            if self._is_fighting(): 
+                return
             self.msg("You create the second part of the armour.")            
             utils.delay(60, callback=step3)
         def step3(self):
             "last step of armour construction"
-            if self.check_abort(): return True          
+            if self._is_fighting():
+                return          
     
             # [code for creating the armour object etc]
             
-            del self.caller.ndb.is_already_crafting
+            del self.caller.ndb.is_crafting
             self.msg("You finalize your armour.")
     
     
@@ -232,14 +240,12 @@ You can implement this in the same way as you do the "blocking" command above, j
         def func(self):
             "Implements the command"
     
-            if self.caller.ndb.is_already_crafting:
-                self.caller.ndb.crafting_aborted = True
-                del self.caller.ndb.is_already_crafting
+            self.caller.ndb.is_fighting = True
     
             # [...]
 ```
 
-The above code creates a delayed crafting command that will gradually create the armour. If the `attack` command is issued, a flag will be set on the caller and whenever it's time for the crafting command to update next it will instead quietly abort.
+The above code creates a delayed crafting command that will gradually create the armour. If the `attack` command is issued during this process it will set a flag that causes the crafting to be quietly canceled next time it tries to update.
 
 ## Assorted Notes
 
