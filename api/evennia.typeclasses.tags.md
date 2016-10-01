@@ -1,0 +1,475 @@
+
+**Source:** [evennia/typeclasses/tags.py#L0](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L0) | **[^up](evennia.typeclasses)**
+
+-------------------
+
+Tags are entities that are attached to objects in the same way as
+Attributes. But contrary to Attributes, which are unique to an
+individual object, a single Tag can be attached to any number of
+objects at the same time.
+
+Tags are used for tagging, obviously, but the data structure is also
+used for storing Aliases and Permissions. This module contains the
+respective handlers.
+
+-------------------
+
+**Module global variables**
+
+*No variables found.*
+
+-------------------
+
+**Module functions**
+
+*No functions in this module.*
+
+-------------------
+
+ **Module classes** (classes defined in this module are _**bold**_)
+
+- object (_builtin_)
+  - newobject
+    - _**[TagHandler](evennia.typeclasses.tags#taghandler)**_
+      - _**[AliasHandler](evennia.typeclasses.tags#aliashandler)**_
+      - _**[PermissionHandler](evennia.typeclasses.tags#permissionhandler)**_
+- Model
+  - _**[Tag](evennia.typeclasses.tags#tag)**_
+
+-------------------
+
+*No functions found.*
+
+-------------------
+
+## AliasHandler
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L351)]
+
+
+ > A handler for the Alias Tag type.
+
+
+
+### AliasHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L86)]
+
+```python
+__init__(self, obj)
+```
+
+
+ > Tags are stored internally in the TypedObject.db_tags m2m
+ > field with an tag.db_model based on the obj the taghandler is
+ > stored on and with a tagtype given by self.handlertype
+
+#### Args:
+ - **obj** (object):  The object on which the handler is set.
+
+
+
+
+
+### AliasHandler.add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L216)]
+
+```python
+add(self, tag=None, category=None, data=None)
+```
+
+
+ > Add a new tag to the handler.
+
+#### Args:
+ - **tag** (str or list):  The name of the tag to add. If a list,
+  add several Tags.
+ - **category** (str, optional):  Category of Tag. `None` is the default category.
+ - **data** (str, optional):  Info text about the tag(s) added.
+  This can not be used to store object-unique info but only
+  eventual info about the text itself.
+
+#### Notes:
+If the tag + category combination matches an already
+existing Tag object, this will be re-used and no new Tag
+will be created.
+
+### AliasHandler.all
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L317)]
+
+```python
+all(self, category=None, return_key_and_category=False)
+```
+
+
+ > Get all tags in this handler.
+
+#### Args:
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+ - **return_key_and_category** (bool, optional):  Return a list of
+  tuples `[(key, category), ...]`.
+
+#### Returns:
+ - **tags** (list):  A list of tag keys `[tagkey, tagkey, ...]` or
+  a list of tuples `[(key, category), ...]` if
+  `return_key_and_category` is set.
+
+### AliasHandler.clear
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L299)]
+
+```python
+clear(self, category=None)
+```
+
+
+ > Remove all tags from the handler.
+
+#### Args:
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+
+### AliasHandler.get
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L250)]
+
+```python
+get(self, key=None, default=None, category=None, return_tagobj=False)
+```
+
+
+ > Get the tag for the given key or list of tags.
+
+#### Args:
+ - **key** (str or list):  The tag or tags to retrieve.
+ - **default** (any, optional):  The value to return in case of no match.
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+ - **return_tagobj** (bool, optional):  Return the Tag object itself
+  instead of a string representation of the Tag.
+
+#### Returns:
+ - **tags** (str, TagObject or list):  The matches, either string
+  representations of the tags or the Tag objects themselves
+  depending on `return_tagobj`.
+
+### AliasHandler.remove
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L275)]
+
+```python
+remove(self, key, category=None)
+```
+
+
+ > Remove a tag from the handler based ond key and category.
+
+#### Args:
+ - **key** (str or list):  The tag or tags to retrieve.
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+
+
+
+-------------------
+
+## PermissionHandler
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L359)]
+
+
+ > A handler for the Permission Tag type.
+
+
+
+### PermissionHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L86)]
+
+```python
+__init__(self, obj)
+```
+
+
+ > Tags are stored internally in the TypedObject.db_tags m2m
+ > field with an tag.db_model based on the obj the taghandler is
+ > stored on and with a tagtype given by self.handlertype
+
+#### Args:
+ - **obj** (object):  The object on which the handler is set.
+
+
+
+
+
+### PermissionHandler.add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L216)]
+
+```python
+add(self, tag=None, category=None, data=None)
+```
+
+
+ > Add a new tag to the handler.
+
+#### Args:
+ - **tag** (str or list):  The name of the tag to add. If a list,
+  add several Tags.
+ - **category** (str, optional):  Category of Tag. `None` is the default category.
+ - **data** (str, optional):  Info text about the tag(s) added.
+  This can not be used to store object-unique info but only
+  eventual info about the text itself.
+
+#### Notes:
+If the tag + category combination matches an already
+existing Tag object, this will be re-used and no new Tag
+will be created.
+
+### PermissionHandler.all
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L317)]
+
+```python
+all(self, category=None, return_key_and_category=False)
+```
+
+
+ > Get all tags in this handler.
+
+#### Args:
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+ - **return_key_and_category** (bool, optional):  Return a list of
+  tuples `[(key, category), ...]`.
+
+#### Returns:
+ - **tags** (list):  A list of tag keys `[tagkey, tagkey, ...]` or
+  a list of tuples `[(key, category), ...]` if
+  `return_key_and_category` is set.
+
+### PermissionHandler.clear
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L299)]
+
+```python
+clear(self, category=None)
+```
+
+
+ > Remove all tags from the handler.
+
+#### Args:
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+
+### PermissionHandler.get
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L250)]
+
+```python
+get(self, key=None, default=None, category=None, return_tagobj=False)
+```
+
+
+ > Get the tag for the given key or list of tags.
+
+#### Args:
+ - **key** (str or list):  The tag or tags to retrieve.
+ - **default** (any, optional):  The value to return in case of no match.
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+ - **return_tagobj** (bool, optional):  Return the Tag object itself
+  instead of a string representation of the Tag.
+
+#### Returns:
+ - **tags** (str, TagObject or list):  The matches, either string
+  representations of the tags or the Tag objects themselves
+  depending on `return_tagobj`.
+
+### PermissionHandler.remove
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L275)]
+
+```python
+remove(self, key, category=None)
+```
+
+
+ > Remove a tag from the handler based ond key and category.
+
+#### Args:
+ - **key** (str or list):  The tag or tags to retrieve.
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+
+
+
+-------------------
+
+## Tag
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L27)]
+
+
+ > Tags are quick markers for objects in-game. An typeobject can have
+ > any number of tags, stored via its db_tags property.  Tagging
+ > similar objects will make it easier to quickly locate the group
+ > later (such as when implementing zones). The main advantage of
+ > tagging as opposed to using tags is speed; a tag is very
+ > limited in what data it can hold, and the tag key+category is
+ > indexed for efficient lookup in the database. Tags are shared
+ > between objects - a new tag is only created if the key+category
+ > combination did not previously exist, making them unsuitable for
+ > storing object-related data (for this a full tag should be
+ > used).
+
+ > The 'db_data' field is intended as a documentation field for the
+ > tag itself, such as to document what this tag+category stands for
+ > and display that in a web interface or similar.
+
+ > The main default use for Tags is to implement Aliases for objects.
+ > this uses the 'aliases' tag category, which is also checked by the
+ > default search functions of Evennia to allow quick searches by alias.
+
+
+#### Tag.pk
+ 
+
+
+
+
+
+
+
+
+
+-------------------
+
+## TagHandler
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L78)]
+
+
+ > Generic tag-handler. Accessed via TypedObject.tags.
+
+
+
+### TagHandler.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L86)]
+
+```python
+__init__(self, obj)
+```
+
+
+ > Tags are stored internally in the TypedObject.db_tags m2m
+ > field with an tag.db_model based on the obj the taghandler is
+ > stored on and with a tagtype given by self.handlertype
+
+#### Args:
+ - **obj** (object):  The object on which the handler is set.
+
+
+
+
+
+### TagHandler.add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L216)]
+
+```python
+add(self, tag=None, category=None, data=None)
+```
+
+
+ > Add a new tag to the handler.
+
+#### Args:
+ - **tag** (str or list):  The name of the tag to add. If a list,
+  add several Tags.
+ - **category** (str, optional):  Category of Tag. `None` is the default category.
+ - **data** (str, optional):  Info text about the tag(s) added.
+  This can not be used to store object-unique info but only
+  eventual info about the text itself.
+
+#### Notes:
+If the tag + category combination matches an already
+existing Tag object, this will be re-used and no new Tag
+will be created.
+
+### TagHandler.all
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L317)]
+
+```python
+all(self, category=None, return_key_and_category=False)
+```
+
+
+ > Get all tags in this handler.
+
+#### Args:
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+ - **return_key_and_category** (bool, optional):  Return a list of
+  tuples `[(key, category), ...]`.
+
+#### Returns:
+ - **tags** (list):  A list of tag keys `[tagkey, tagkey, ...]` or
+  a list of tuples `[(key, category), ...]` if
+  `return_key_and_category` is set.
+
+### TagHandler.clear
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L299)]
+
+```python
+clear(self, category=None)
+```
+
+
+ > Remove all tags from the handler.
+
+#### Args:
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+
+### TagHandler.get
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L250)]
+
+```python
+get(self, key=None, default=None, category=None, return_tagobj=False)
+```
+
+
+ > Get the tag for the given key or list of tags.
+
+#### Args:
+ - **key** (str or list):  The tag or tags to retrieve.
+ - **default** (any, optional):  The value to return in case of no match.
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+ - **return_tagobj** (bool, optional):  Return the Tag object itself
+  instead of a string representation of the Tag.
+
+#### Returns:
+ - **tags** (str, TagObject or list):  The matches, either string
+  representations of the tags or the Tag objects themselves
+  depending on `return_tagobj`.
+
+### TagHandler.remove
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/tags.py#L275)]
+
+```python
+remove(self, key, category=None)
+```
+
+
+ > Remove a tag from the handler based ond key and category.
+
+#### Args:
+ - **key** (str or list):  The tag or tags to retrieve.
+ - **category** (str, optional):  The Tag category to limit the
+  request to. Note that `None` is the valid, default
+  category.
+
+
+
+
+

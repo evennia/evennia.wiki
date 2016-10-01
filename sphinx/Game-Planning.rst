@@ -253,7 +253,10 @@ your game in ways that you never could have imagined. In Alpha you might
 be best off to focus on inviting friends and maybe other MUD developers,
 people who you can pester to give proper feedback and bug reports (there
 *will* be bugs, there is no way around it). Follow the quick
-instructions for `Online Setup`_ to make your game visible online.
+instructions for `Online Setup`_ to make your game visible online. If
+you hadn’t already, make sure to put up your game on the `Evennia game
+index`_ so people know it’s in the works (actually, even pre-alpha games
+are allowed in the index so don’t be shy)!
 
 Beta Release/Perpetual Beta
 ---------------------------
@@ -281,4 +284,5 @@ small, exclusive crowd who have made their dream game a reality!
 .. _building a game from scratch: Tutorial-for-basic-MUSH-like-game.html
 .. _Here: Version-Control.html
 .. _Online Setup: Online-Setup.html
+.. _Evennia game index: http://games.evennia.com/
 .. _perpetual beta: http://en.wikipedia.org/wiki/Perpetual_beta

@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 107 entries in the wiki.
+There are 112 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
@@ -32,15 +32,19 @@ There are 107 entries in the wiki.
 - [Commands](Commands) - Main technical description of commands and how they work.
 - [Communications](Communications) - How to code with Channels, Messages and other systems for sending info to others.
 - [Connection screen](Connection-Screen) - Describes how to change the connection screen you see when first logging on.
+- [Continuous integration](Continuous-Integration) - A page about Continuous integration.
 - [Contributing](Contributing) - How to help out in the development of Evennia.
 - [Custom protocols](Custom-Protocols) - Implementing new server protocols (advanced).
 - [Default command help](Default-Command-Help) - Auto-generated list of default Evennia commands
 - [Default exit errors](Default-Exit-Errors) - A tutorial for changing what error you get when walking in a non-existing direction.
 - [Developer central](Developer-Central) - Main hub for all technical developer and coding information.
 - [Directory overview](Directory-Overview) - Shows where everything is in the codebase.
+- [Dynamic in game map](Dynamic-In-Game-Map) - Tutorial for making a dynamically updating map
 - [Eveditor](EvEditor) - Describes the use of the Line editor
 - [Evennia api](Evennia-API) - The top level evennia API module.
 - [Evennia devel](Evennia-Devel) - Changelog over Evennia development over the years.
+- [Evennia for diku users](Evennia-for-Diku-Users) - Introduction of Evennia for users of the Diku codebase
+- [Evennia for mush users](Evennia-for-MUSH-Users) - Soft introduction of Evennia for MUSH users
 - [Evennia for roleplaying sessions](Evennia-for-roleplaying-sessions) - A page about Evennia for roleplaying sessions.
 - [Evennia introduction](Evennia-Introduction) - The first introduction to what Evennia is. You should have read this already.
 - [Evmenu](EvMenu) - Describes the in-build menu creation tool
@@ -56,17 +60,17 @@ There are 107 entries in the wiki.
 - [How to get and give help](How-To-Get-And-Give-Help) - Summing up how to best get help or give it.
 - [Imc2](IMC2) - Connecting your game to an external InterMud channel.
 - [Implementing a game rule system](Implementing-a-game-rule-system) - Tutorial giving ideas about creating a game rule system
-- [Implementing an overhead in game map](Implementing-an-Overhead-In-Game-Map) - A page about Implementing an overhead in game map.
 - [Inputfuncs](Inputfuncs) - These handle incoming requests from the client
 - [Internationalization](Internationalization) - How to modify Evennia's core strings to use another language than English.
 - [Irc](IRC) - Connecting your game to an external IRC channel.
 - [Licensing](Licensing) - Tells you how free you are to use Evennia to your personal whims - yes really.
-- [Links](Links) - A long list of Evennia, MUD and other game-related resources.
+- [Links](Links) - A long list of Evennia, MU* and other game-related resources.
 - [Locks](Locks) - How to check for access and define what gives access or not.
 - [Manually configuring colour](Manually-Configuring-Colour) - A tutorial on how to make it so players can turn on and off colour in your game.
 - [Mass and weight for objects](Mass-and-weight-for-objects) - A page about Mass and weight for objects.
 - [Messagepath](Messagepath) - Describes the path messages take through the server
 - [Monitorhandler](MonitorHandler) - A page about Monitorhandler.
+- [Mysql setup](MySQL-Setup) - A page about Mysql setup.
 - [New models](New-Models) - Expanding the database with new models (advanced). 
 - [Nicks](Nicks) - Re-naming how to access and find other entities, without modifying them.
 - [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.
@@ -88,6 +92,7 @@ There are 107 entries in the wiki.
 - [Soft code](Soft-Code) - Details Evennia's position on using Softcode along with some history.
 - [Spawner](Spawner) - Describing how to create objects with the spawner.
 - [Start stop reload](Start-Stop-Reload) - How to control the Server and Portal process from the terminal and inside the game.
+- [Static in game map](Static-In-Game-Map) - Tutorial for creating static map view
 - [Tags](Tags) - These are used to quickly group and later retrieve game entities.
 - [Text encodings](Text-Encodings) - Technical discussion about how to deal with text using different character sets.
 - [Texttags](TextTags) - Describes the markup for adding colours and other tags to text.

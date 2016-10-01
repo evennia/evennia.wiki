@@ -79,16 +79,16 @@ Here is an example of the tags in action:
 -  ``|n`` - this tag will turn off all color formatting, including
    background colors.
 -  ``|#``- markup marks the start of foreground color. The case defines
-   if the text is “bright” or “normal”. So ``{g`` is a bright green and
-   ``{G`` is “normal” (darker) green.
+   if the text is “bright” or “normal”. So ``|g`` is a bright green and
+   ``|G`` is “normal” (darker) green.
 -  ``|[#`` is used to add a background colour to the text. The case
    again specifies if it is “bright” or “normal”, so ``|[c`` starts a
-   bright cyan background and ``{[C`` a darker cyan background.
+   bright cyan background and ``|[C`` a darker cyan background.
 -  ``|!#`` is used to add foreground color without any enforced
    brightness/normal information.
     These are normal-intensity and are thus always given as uppercase,
    such as
-    ``|!R`` for red. The difference between e.g. ``{!R`` and ``{R`` is
+    ``|!R`` for red. The difference between e.g. ``|!R`` and ``|R`` is
    that
     ``|!R`` will “inherit” the brightness setting from previously set
    color tags, whereas ``|R`` will always reset to the normal-intensity
@@ -105,7 +105,7 @@ Here is an example of the tags in action:
    normal (upper-case) ``|#`` tag. This tag will never affect background
    colors, those have to be set bright/normal explicitly. Technically,
    ``|h|!G`` is identical to ``|g``.
--  ``|H`` negates the effects ``{h`` and returns all ANSI foreground
+-  ``|H`` negates the effects ``|h`` and returns all ANSI foreground
    colors (``|!`` and ``|`` types) to ‘normal’ intensity. It has no
    effect on background and Xterm colors.
 
@@ -154,7 +154,7 @@ A few additional ANSI codes are supported:
 -  ``|*`` This will invert the current text/background colours. Can be
    useful to mark things (but see below).
 
-Caveats of ``{*``
+Caveats of ``|*``
 '''''''''''''''''
 
 The ``|*`` tag (inverse video) is an old ANSI standard and should
@@ -170,7 +170,7 @@ behaviors:
 
        Normal text, |*reversed text|*, still reversed text.
 
-that is, it will not reverse to normal at the second ``{*``. You need to
+that is, it will not reverse to normal at the second ``|*``. You need to
 reset it manually:
 
 ::
@@ -310,20 +310,7 @@ triple-quotes ``"""`` or ``'''`` - this will escape the entire argument,
 including commas and any nested inlinefunc calls within.
 
 Only certain functions are available to use as inlinefuncs and the game
-developer may add their own functions as needed. Evennia itself offers
-the following default inline functions (mostly as examples):
-
--  ``pad(text, width, align, fillchar)`` - this pads the text given
-   ``width (default 78), alignment ("c", "l" or "r", defaulting to "c") and fill-in character (defaults to space). Example:``\ {pad(40,l,-)\`
--  ``crop(text, width=78, suffix='[...]')`` - crops the text to given
-   width (default 78). If the text is too wide, the end of the string
-   will show the suffix (default ``[...]``).
--  ``clr(startclr, text, endclr)`` - A programmatic way to enter colored
-   text for those who don’t want to use the normal ``|c`` type color
-   markers for some reason. The color arguments will surround the given
-   text and are the same as the color markers except without the actual
-   pre-marker, so ``|r`` would be just
-   ’r\ ``. If``\ endclr\ ``is not given, it defaults to resetting the color (``\ n\`).
+developer may add their own functions as needed.
 
 New inlinefuncs
 ~~~~~~~~~~~~~~~
@@ -414,6 +401,21 @@ Another example, making use of the Session:
             return kwargs["session"].puppet.key
         else:
             return session.player.key
+
+Evennia itself offers the following default inline functions (mostly as
+examples):
+
+-  ``crop(text, width, suffix)`` - See above.
+-  ``pad(text, width, align, fillchar)`` - this pads the text to
+   ``width`` (default 78), alignment (“c”, “l” or “r”, defaulting to
+   “c”) and fill-in character (defaults to space). Example:
+   ``$pad(40,l,-)``
+-  ``clr(startclr, text, endclr)`` - A programmatic way to enter colored
+   text for those who don’t want to use the normal ``|c`` type color
+   markers for some reason. The ``color`` argument is the same as the
+   color markers except without the actual pre-marker, so ``|r`` would
+   be just ``r``. If ``endclr`` is not given, it defaults to resetting
+   the color (``n``). Example: ``$clr(b, A blue text)``
 
 .. _Understanding Color Tags: Understanding-Color-Tags.html
 .. _here: Manually-Configuring-Colour.html

@@ -14,6 +14,13 @@ moment, how long the server has been up and any other database
 information you may want. During development you can access the website
 by pointing your browser to ``http://localhost:8000``.
 
+    You may also want to set ``DEBUG = True`` in your settings file for
+    debugging the website. You will then see proper tracebacks in the
+    browser rather than just error codes. Note however that this will
+    *leak memory a lot* (it stores everything all the time) and is *not
+    to be used in production*. It’s recommended to only use ``DEBUG``
+    for active web development and to turn it off otherwise.
+
 A Django (and thus Evennia) website basically consists of three parts, a
 `view`_ an associated `template`_ and an ``urls.py`` file. Think of the
 view as the Python back-end and the template as the HTML files you are
@@ -48,6 +55,64 @@ add/modify ``mygame/web/template_overrides/website/index.html``.
 The detailed description on how to customize the website is best
 described in tutorial form. See the `Web Tutorial`_ for more
 information.
+
+Overloading Django views
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Python backend for every HTML page is called a `Django view`_. A
+view can do all sorts of functions, but the main one is to update
+variables data that the page can display, like how your out-of-the-box
+website will display statistics about number of users and database
+objects.
+
+To re-point a given page to a ``view.py`` of your own, you need to
+modify ``mygame/web/urls.py``. An `URL pattern`_ is a `regular
+expression`_ that you need to enter in the address field of your web
+browser to get to the page in question. If you put your own URL pattern
+*before* the default ones, your own view will be used instead. The file
+``urls.py`` even marks where you should put your change.
+
+Here’s an example:
+
+.. code:: python
+
+    # mygame/web/urls.py
+
+    from django.conf.urls import url, include
+    # default patterns
+    from evennia.web.urls import urlpatterns
+
+    # our own view to use as a replacement
+    from web.myviews import myview
+
+    # custom patterns to add
+    patterns = [
+        # overload the main page view
+        url(r'^', myview, name='mycustomview'),
+    ]
+
+    urlpatterns = patterns + urlpatterns
+
+Django will always look for a list named ``urlpatterns`` which consists
+of the results of ``url()`` calls. It will use the *first* match it
+finds in this list. Above, we add a new URL redirect from the root of
+the website. It will now our own function ``myview`` from a new module
+``mygame/web/myviews.py``.
+
+    If our game is found on ``http://mygame.com``, the regular
+    expression ``"^"`` means we just entered ``mygame.com`` in the
+    address bar. If we had wanted to add a view for
+    ``http://mygame.com/awesome``, the regular expression would have
+    been ``^/awesome``.
+
+Look at `evennia/web/website/views.py`_ to see the inputs and outputs
+you must have to define a view. Easiest may be to copy the default file
+to ``mygame/web`` to have something to modify and expand on.
+
+Restart the server and reload the page in the browser - the website will
+now use your custom view. If there are errors, consider turning on
+``settings.DEBUG`` to see the full tracebacks - in debug mode you will
+also log all requests in ``mygame/server/logs/http_requests.log``.
 
 Web client
 ----------
@@ -110,6 +175,10 @@ Evennia are ``web/website`` or ``web/webclient``.
 .. _template: https://docs.djangoproject.com/en/1.9/topics/templates/
 .. _evennia/web/website: https://github.com/evennia/evennia/tree/master/evennia/web/website
 .. _Web Tutorial: Web-Tutorial.html
+.. _Django view: https://docs.djangoproject.com/en/1.9/topics/http/views/
+.. _URL pattern: https://docs.djangoproject.com/en/1.9/topics/http/urls/
+.. _regular expression: https://en.wikipedia.org/wiki/Regular_expression
+.. _evennia/web/website/views.py: https://github.com/evennia/evennia/blob/master/evennia/web/website/views.py#L82
 .. _evennia/web/webclient/: https://github.com/evennia/evennia/blob/master/evennia/web/webclient/
 .. _Django documentation: https://docs.djangoproject.com/en
 .. _Django Book: http://www.djangobook.com/en/2.0/index.html

@@ -71,7 +71,7 @@ default Character command set we already prepared.
                #[...]
                class CharacterCmdSet(default_cmds.CharacterCmdSet):
 
-               key = DefaultCharacter
+               key = "DefaultCharacter"
 
                def at_cmdset_creation(self):
 

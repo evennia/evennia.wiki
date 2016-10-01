@@ -1,21 +1,20 @@
 Links
 =====
 
-This is a list of resources that may be useful for Evennia users and
-developers.
+*A list of resources that may be useful for Evennia users and
+developers.*
 
 Evennia links
 ~~~~~~~~~~~~~
 
--  `Evennia’s main portal page`_ - Main page that also groups RSS feeds
-   to all updates.
+-  `evennia.com`_ - Main Evennia portal page. Links to all corners of
+   Evennia.
 -  `Evennia github page`_ - Download code and read documentation.
 -  `Evennia forums/mailing list`_ - Web interface to our google group.
 -  `Evennia development blog`_ - Musings from the lead developer.
 -  `Evennia’s manual on ReadTheDocs`_ - Read and download offline in
    html, PDF or epub formats.
--  `Evennia game directory`_ - An experimental automated listing of
-   Evennia games.
+-  `Evennia Game Index`_ - An automated listing of Evennia games.
 
 Evennia game projects
 ~~~~~~~~~~~~~~~~~~~~~
@@ -28,22 +27,16 @@ Evennia game projects
 -  `Nalvia`_ - Open to try out! Telnet to ``game.nalvia.net``, port
    ``8000`` (no webclient at this time)
 -  `Ainneve`_ - The Evennia example game (under development) (`forum`_).
--  `mu2chan`_ (`repo`_) - Russian-only community built around the
-   “mythology” of Russian message boards, using Evennia.
--  `Project Redshift`_ - Sci-fi RPI-mud under development, using
-   Evennia.
 -  `Eidy`_ - Educational game project aiming to use Evennia in
    combination with a minecraft-like client.
+-  `nextRPI`_ - A github project for making a toolbox for people to make
+   `RPI`_-style Evennia games.
 -  `Muddery`_ - A mud framework under development, based on Evennia. It
    has some specific design goals for building and extending the game
    based on input files.
    ``_
    ` <-%20[Latitude](https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
--  `ZetaCron Omega`_ - MUD under development, using Evennia.
--  `The Last Republic`_ - RPMud under development, using Evennia.
--  `Arise and Wreak`_ - MUD under development, using Evennia.
 -  `Ellorias`_ - MUD under development, using Evennia.
--  `Deep Shadows`_ - Shadowrun MUSH under development, using Evennia.
 -  *`Language Understanding for Text games using Deep reinforcement
    learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
 -  `Evennia-related repos on github`_
@@ -60,19 +53,19 @@ Third-party Evennia utilities and resources
 -  `EvenniaWinPE`_ - An independently maintained ‘portable’ version of
    Evennia. It is created semi-regularly from the latest sources and
    ships with all dependencies pre-installed in a zip file (Windows
-   only).
+   only). *Note that this is currently over a year out-of-date*.
 -  `Evennia’s docs in Chinese`_ - A translated mirror of a slightly
    older Evennia version. Announcement [here]
    (https://groups.google.com/forum/\ #!topic/evennia/3AXS8ZTzJaA).
+-  `Evennia for MUSHers`_ - An article describing Evennia for those used
+   to the MUSH way of doing things.
 -  `vim-evennia`_ - A mode for editing batch-build files (``.ev``) files
    in the `vim`_ text editor (Emacs users can use `evennia-mode.el`_).
--  `Evennia on Ohloh`_
+-  `Evennia on Open Hub`_
 -  `Evennia on OpenHatch`_
 -  `Evennia on PyPi`_
 -  `notimetoplay post`_ about Evennia
 -  `Evennia subreddit`_ (not much there yet though)
--  `Hosting Evennia on Webfaction`_ - Outdated instructions for setting
-   up an older version of Evennia on Webfaction.
 
 General mud/game development ideas and discussions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -87,14 +80,11 @@ General mud/game development ideas and discussions
 -  `MudConnector`_ - Mud listing and forums
 -  `MudBytes`_ - Mud listing and forums
 -  `Top Mud Sites`_ - Mud listing and forums
--  `MudStandards wiki`_ - An attempt at gathering protocol standards for
-   MUD servers (no longer active).
 -  `Planet Mud-Dev`_ - A blog aggregator following blogs of current MUD
    development (including Evennia) around the ’net. Worth to put among
    your RSS subscriptions.
--  Mud Dev mailing list archive (`mirror1`_),(\ `mirror2`_) -
-   Influential mailing list active 1996-2004. Advanced game design
-   discussions.
+-  Mud Dev mailing list archive (`mirror`_) - Influential mailing list
+   active 1996-2004. Advanced game design discussions.
 -  `Mud-dev wiki`_ - A (very) slowly growing resource on MUD creation.
 -  `Mud Client/Server Interaction`_ - A page on classic MUD telnet
    protocols.
@@ -117,19 +107,20 @@ Literature
 
 -  Richard Bartle *Designing Virtual Worlds* (`amazon page`_) -
    Essential reading for the design of any persistent game world,
-   written by the co-creator of the original game *MUD*. Covers
+   written by the co-creator of the original game *MUD*. Published in
+   2003 but it’s still as relevant now as when it came out. Covers
    everything you need to know and then some.
--  Richard Cantillon *An Essay on Economic Theory* (`free pdf`_) - A
-   very good English translation of *Essai sur la Nature du Commerce en
-   Général*, one of the foundations of modern economic theory. Written
-   in 1730 but the translation is annotated and is very easy to follow
-   for a modern reader. Required reading if you think of implementing a
-   sane game economic system.
 -  David M. Beazley *Python Essential Reference (4th ed)* (`amazon
    page <http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/>`__)
    - Our recommended book on Python; it not only efficiently summarizes
    the language but is also an excellent reference to the standard
    library for more experienced Python coders.
+-  Richard Cantillon *An Essay on Economic Theory* (`free pdf`_) - A
+   very good English translation of *Essai sur la Nature du Commerce en
+   Général*, one of the foundations of modern economic theory. Written
+   in 1730 but the translation is annotated and the essay is actually
+   very easy to follow also for a modern reader. Required reading if you
+   think of implementing a sane game economic system.
 
 Frameworks
 ~~~~~~~~~~
@@ -165,28 +156,23 @@ Credits
    title=“Freepik”>Freepik) from `flaticon.com`_, licensed under
    `Creative Commons BY 3.0`_.
 
-.. _Evennia’s main portal page: http://www.evennia.com
+.. _evennia.com: http://www.evennia.com
 .. _Evennia github page: https://github.com/evennia/evennia
 .. _Evennia forums/mailing list: http://groups.google.com/group/evennia
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
-.. _Evennia game directory: http://evennia-game-directory.appspot.com/
+.. _Evennia Game Index: http://evennia-game-index.appspot.com/
 .. _The world of Cool battles: http://wcb.battlestudio.com/
 .. _ArxMUSH: http://play.arxmush.org/
 .. _Nalvia: http://nalvia.net
 .. _Ainneve: https://github.com/evennia/ainneve
 .. _forum: https://groups.google.com/forum/#!categories/evennia/ainneve
-.. _mu2chan: http://mu2ch.epac.to:8000/webclient/
-.. _repo: https://github.com/op-hui/mu2ch
-.. _Project Redshift: http://optionalrealities.com/forums/index.php?board=1.0
 .. _Eidy: http://www.eidy.org/
+.. _nextRPI: https://github.com/cluebyte/nextrpi
+.. _RPI: http://www.topmudsites.com/forums/showthread.php?t=4804
 .. _Muddery: https://github.com/muddery/muddery
 .. _: -%20[Avaloria](http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
-.. _ZetaCron Omega: http://zetacron-omega.webs.com/
-.. _The Last Republic: http://lastrepublicmud.blogspot.se/
-.. _Arise and Wreak: https://anwmud.wordpress.com/
 .. _Ellorias: https://sites.google.com/site/elloriasgame/
-.. _Deep Shadows: https://www.deepshadowsmush.com/
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
@@ -195,15 +181,15 @@ Credits
 .. _Docker container: https://www.docker.com/
 .. _EvenniaWinPE: https://github.com/tajmone/EvenniaWinPE
 .. _Evennia’s docs in Chinese: http://www.evenniacn.com/
+.. _Evennia for MUSHers: http://musoapbox.net/topic/1150/evennia-for-mushers
 .. _vim-evennia: https://github.com/amfl/vim-evennia
 .. _vim: http://www.vim.org/
 .. _evennia-mode.el: https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el
-.. _Evennia on Ohloh: http://www.ohloh.net/projects/6906
-.. _Evennia on OpenHatch: http://openhatch.org/+projects/Evennia
-.. _Evennia on PyPi: http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha
+.. _Evennia on Open Hub: https://www.openhub.net/p/6906
+.. _Evennia on OpenHatch: https://openhatch.org/projects/Evennia
+.. _Evennia on PyPi: https://pypi.python.org/pypi/Evennia-MUD-Server/
 .. _notimetoplay post: http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/
 .. _Evennia subreddit: http://www.reddit.com/r/Evennia/
-.. _Hosting Evennia on Webfaction: http://lotek.heavy.ch/evennia#Hosting
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _archive of older issues: http://disinterest.org/resource/imaginary-realities/
 .. _Optional Realities: http://optionalrealities.com/
@@ -211,10 +197,8 @@ Credits
 .. _MudConnector: http://www.mudconnect.com/
 .. _MudBytes: http://www.mudbytes.net/
 .. _Top Mud Sites: http://www.topmudsites.com/
-.. _MudStandards wiki: http://www.mudstandards.org/MudStandards_Wiki
 .. _Planet Mud-Dev: http://planet-muddev.disinterest.org/
-.. _mirror1: http://nilgiri.net/MUD-Dev-archive/
-.. _mirror2: http://www.disinterest.org/resource/MUD-Dev/
+.. _mirror: http://www.disinterest.org/resource/MUD-Dev/
 .. _Mud-dev wiki: http://mud-dev.wikidot.com/
 .. _Mud Client/Server Interaction: http://cryosphere.net/mud-protocol.html
 .. _Mud Tech’s fun/cool but …: http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/

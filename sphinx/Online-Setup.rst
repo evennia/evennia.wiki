@@ -112,23 +112,30 @@ linking Evennia’s `Server and Portal`_ components together. The other
 ports are encrypted ports that may be useful for custom protocols but
 are otherwise not used.
 
-Offline mode
-~~~~~~~~~~~~
+Lockdown mode
+~~~~~~~~~~~~~
 
-If you later want to temporarily take your game offline (for example for
-maintenance) you can do the following (you can keep these lines
-commented out when not needed):
+When you test things out and check configurations you may not want
+players to drop in on you. Similarly, if you are doing maintenance on a
+live game you may want to take it offline for a while to fix eventual
+problems without risking people connecting. To do this, stop the server
+with ``evennia stop`` and add ``LOCKDOWN_MODE = True`` to your settings
+file. When you start the server again, your game will only be accessible
+from localhost.
 
-.. code:: python
+The Evennia game directory
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    TELNET_INTERFACES = '127.0.0.1'
-    WEBCLIENT_ENABLED = False
-    WEBSERVER_ENABLED = False
+Once your game is online you should create an entry in the `Evennia Game
+Index`_. Registering with the index will make your game concept more
+visible and on people’s radar. It’s a convenient place to reference your
+game from (if you don’t have a fancy URL set up yet) and may help trump
+up some interest in it.
 
-Remember that you need to hard-stop the server and portal to make these
-changes active. After starting again the server (including its website)
-is now closed from outside traffic and you can only access it via local
-telnet.
+You don’t need to have a fully-fledged game to go on the game index.
+Hust set the development status to “pre-alpha” if it’s still very rough
+and error-prone. Read the instructions on the index page for how to
+register the game with it.
 
 Example
 -------
@@ -162,7 +169,7 @@ Using your own computer as a server
 
 By far the simplest and probably cheapest option. Evennia will run on
 your own home computer. Moreover, since Evennia is its own web server,
-you don’t need to install anything extra to also run its website.
+you don’t need to install anything extra to have a website.
 
 **Advantages**
 
@@ -204,11 +211,8 @@ of the client. We assume the defaults below.
 #. In your web browser, go to ``http://230.450.0.222:8000``, where the
    last ``:8000`` is the webclient port Evennia uses. If you see
    Evennia’s website and can connect to the webclient - -congrats, you
-   are almost there! Click on the webclient link. If it connects and
-   says at the top that it is connecting via websockets, then the
-   websocket port is open (if it just says that it has connected you are
-   using the fallback client). Next try to connect with a traditional
-   MUD-client to the telnet port.
+   are almost there! Click on the webclient link. Next try to connect
+   with a traditional MUD-client to the telnet port.
 #. Most likely your ports won’t work straight off though. This is
    probably because you have a firewall blocking the ports we need. How
    to open the right ports in your software firewall is something you
@@ -219,7 +223,7 @@ of the client. We assume the defaults below.
    router has ports of its own that need to be opened.
 
 -  If your computer’s software firewall is blocking Evennia’s outgoing
-   ports you need to open those ports in your firewall software. Please
+   ports, you need to open those ports in your firewall software. Please
    refer to the manual/helpfile for your firewall on how to do this.
 -  If you are (maybe in addition to a software firewall) using a
    hardware router/firewall, this has its own internet-facing IP and
@@ -337,9 +341,11 @@ Assuming you know how to connect to your account over ssh/PuTTy you
 should be able to follow the `Getting Started`_ instructions normally.
 You only need Python and GIT pre-installed; these are both pretty much
 standard for servers (you should at least easily be able to get them
-installed). Using ``virtualenv`` should allow you to install everything
-without actually needing to have ``root`` access. Ports might be an
-issue, so make sure you know which ports are available to use.
+installed). If ``virtualenv`` is not available and you can’t get it, you
+can get it (it’s just a signle file) from `the virtualenv pypi`_. Using
+``virtualenv`` should allow you to install everything without actually
+needing to have ``root`` access. Ports might be an issue, so make sure
+you know which ports are available to use.
 
 To find commercial solutions, just scour the web for shell access/VPS in
 your region. There are all sorts of services available. Also cloud
@@ -347,7 +353,9 @@ services may be an option to look into.
 
 .. _settings file: https://github.com/evennia/evennia/wiki/Server-Conf#settings-file
 .. _Server and Portal: Portal%20and%20Server
+.. _Evennia Game Index: http://games.evennia.com/
 .. _FreeDNS: http://freedns.afraid.org/
 .. _inadyn: http://www.inatech.eu/inadyn/
 .. _Dynamic: http://freedns.afraid.org/dynamic/
 .. _Getting Started: Getting-Started.html
+.. _the virtualenv pypi: https://pypi.python.org/pypi/virtualenv

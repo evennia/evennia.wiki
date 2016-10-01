@@ -61,7 +61,7 @@ calculation, die modifiers or what have you all over your game.
    individual `Attributes`_, like ``character.db.STR=34`` and
    ``character.db.Hunting_skill=20``. But you could also use some custom
    storage method, like a dictionary
-   ``character.db.skills = {"Hunting:34, "Fishing":20, ...}``. Finally
+   ``character.db.skills = {"Hunting":34, "Fishing":20, ...}``. Finally
    you could even go with a `custom django model`_. Which is the better
    depends on your game and the complexity of your system.
 -  Make a clear `API`_ into your rules. That is, make methods/functions

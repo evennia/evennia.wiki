@@ -95,9 +95,9 @@ A-Z
    - view help or a list of topics
 -  `home`_ - move to your character’s home location
 -  `inventory`_ - view inventory
--  `look`_ - look while out-of-character
--  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook>`__
-   - look at location or object
+-  `look`_ - look at location or object
+-  `look <https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook>`__
+   - look while out-of-character
 -  `nick`_ - define a personal alias/nick
 -  `page`_ - send a private message to another player
 -  `pose`_ - strike a pose
@@ -583,17 +583,10 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Usage:
           @desc [<obj> =] <description>
-    <<<<<<< HEAD
 
         Switches:
           edit - Open up a line editor for more advanced editing.
 
-    =======
-
-        Switches:
-          edit - Open up a line editor for more advanced editing.
-
-    >>>>>>> master
         Sets the "desc" attribute on an object. If an object is not given,
         describe the current room.
 
@@ -686,6 +679,7 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
         Switch:
           player - examine a Player (same as adding *)
+          object - examine an Object (useful when OOC)
 
         The examine command shows detailed game info about an
         object and optionally a specific attribute on it.
@@ -974,8 +968,8 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         numbers. You can however also set Python primities such as lists,
         dictionaries and tuples on objects (this might be important for
         the functionality of certain custom objects).  This is indicated
-        by you starting your value with one of {c'{n, {c"{n, {c({n, {c[{n
-        or {c{ {n.
+        by you starting your value with one of |c'|n, |c"|n, |c(|n, |c[|n
+        or |c{ |n.
         Note that you should leave a space after starting a dictionary ('{ ')
         so as to not confuse the dictionary start with a colour code like \{g.
         Remember that if you use Python primitives like this, you must
@@ -1013,17 +1007,17 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @spawn {"key":"goblin", "typeclass":"monster.Monster", "location":"#2"}
 
         Dictionary keys:
-          {wprototype  {n - name of parent prototype to use. Can be a list for
+          |wprototype  |n - name of parent prototype to use. Can be a list for
                             multiple inheritance (inherits left to right)
-          {wkey        {n - string, the main object identifier
-          {wtypeclass  {n - string, if not set, will use settings.BASE_OBJECT_TYPECLASS
-          {wlocation   {n - this should be a valid object or #dbref
-          {whome       {n - valid object or #dbref
-          {wdestination{n - only valid for exits (object or dbref)
-          {wpermissions{n - string or list of permission strings
-          {wlocks      {n - a lock-string
-          {waliases    {n - string or list of strings
-          {wndb_{n<name>  - value of a nattribute (ndb_ is stripped)
+          |wkey        |n - string, the main object identifier
+          |wtypeclass  |n - string, if not set, will use settings.BASE_OBJECT_TYPECLASS
+          |wlocation   |n - this should be a valid object or #dbref
+          |whome       |n - valid object or #dbref
+          |wdestination|n - only valid for exits (object or dbref)
+          |wpermissions|n - string or list of permission strings
+          |wlocks      |n - a lock-string
+          |waliases    |n - string or list of strings
+          |wndb_|n<name>  - value of a nattribute (ndb_ is stripped)
           any other keywords are interpreted as Attributes and their values.
 
         The available prototypes are defined globally in modules set in
@@ -1132,9 +1126,9 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @tunnel n = house;mike's place;green building
 
         This is a simple way to build using pre-defined directions:
-         {wn,ne,e,se,s,sw,w,nw{n (north, northeast etc)
-         {wu,d{n (up and down)
-         {wi,o{n (in and out)
+         |wn,ne,e,se,s,sw,w,nw|n (north, northeast etc)
+         |wu,d|n (up and down)
+         |wi,o|n (in and out)
         The full names (north, in, southwest, etc) will always be put as
         main name for the exit, using the abbreviation as an alias (so an
         exit will always be able to be used with both "north" as well as
@@ -1150,7 +1144,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@typeclass`_"
--  aliases = ['@swap', '@type', '@parent']
+-  aliases = ['@update', '@swap', '@type', '@parent']
 -  `locks`_ = “cmd:perm(typeclass) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
@@ -1164,11 +1158,14 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           @type                     ''
           @parent                   ''
           @swap - this is a shorthand for using /force/reset flags.
+          @update - this is a shorthand for using the /force/reload flag.
 
         Switch:
-          show - display the current typeclass of object
-          reset - clean out *all* the attributes on the object -
-                  basically making this a new clean object.
+          show - display the current typeclass of object (default)
+          update - *only* re-run at_object_creation on this object
+                  meaning locks or other properties set later may remain.
+          reset - clean out *all* the attributes and properties on the
+                  object - basically making this a new clean object.
           force - change to the typeclass also if the object
                   already has a typeclass of the same name.
         Example:
@@ -1181,7 +1178,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         of the new typeclass will be run on the object. If you have
         clashing properties on the old class, use /reset. By default you
         are protected from changing to a typeclass of the same name as the
-        one you already have, use /force to override this protection.
+        one you already have - use /force to override this protection.
 
         The given typeclass must be identified by its location using
         python dot-notation pointing to the correct module and class. If
@@ -1825,7 +1822,7 @@ nick (CmdNick)
 Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = “nick”
--  aliases = ['@nick', ‘nicks’, ‘nickname’, ‘alias’]
+-  aliases = ['@nick', ‘nicks’, '@nicks', ‘nickname’, ‘alias’]
 -  `locks`_ = “cmd:all()”
 -  `help\_category`_ = “General”
 -  ``__doc__`` string (`auto-help`_):
@@ -1835,33 +1832,38 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         define a personal alias/nick
 
         Usage:
-          nick[/switches] <nickname> [= [<string>]]
-          alias             ''
+          nick[/switches] <string> [= [replacement_string]]
+          nick[/switches] <template> = <replacement_template>
+          nick/delete <string> or number
+          nick/test <test string>
 
         Switches:
-          object   - alias an object
-          player   - alias a player
-          clearall - clear all your aliases
-          list     - show all defined aliases (also "nicks" works)
+          inputline - replace on the inputline (default)
+          object    - replace on object-lookup
+          player    - replace on player-lookup
+          delete    - remove nick by number of by index given by /list
+          clearall  - clear all nicks
+          list      - show all defined aliases (also "nicks" works)
+          test      - test input to see what it matches with
 
         Examples:
           nick hi = say Hello, I'm Sarah!
           nick/object tom = the tall man
-          nick hi              (shows the nick substitution)
-          nick hi =            (removes nick 'hi')
+          nick build $1 $2 = @create/drop $1;$2     - (template)
+          nick tell $1 $2=@page $1=$2               - (template)
 
-        A 'nick' is a personal shortcut you create for your own use. When
-        you enter the nick, the alternative string will be sent instead.
-        The switches control in which situations the substitution will
-        happen. The default is that it will happen when you enter a
-        command. The 'object' and 'player' nick-types kick in only when
-        you use commands that requires an object or player as a target -
-        you can then use the nick to refer to them.
+        A 'nick' is a personal string replacement. Use $1, $2, ... to catch arguments.
+        Put the last $-marker without an ending space to catch all remaining text. You
+        can also use unix-glob matching:
 
-        Note that no objects are actually renamed or changed by this
-        command - the nick is only available to you. If you want to
-        permanently add keywords to an object for everyone to use, you
-        need build privileges and to use the @alias command.
+            * - matches everything
+            ? - matches a single character
+            [seq] - matches all chars in sequence
+            [!seq] - matches everything not in sequence
+
+        Note that no objects are actually renamed or changed by this command - your nicks
+        are only available to you. If you want to permanently add keywords to an object
+        for everyone to use, you need build privileges and the @alias command.
 
 `open source (general.py)`_
 
@@ -2789,7 +2791,7 @@ Belongs to the `cmdset`_ DefaultUnloggedin (`UnloggedinCmdSet`_).
 .. _help: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp
 .. _home: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome
 .. _inventory: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory
-.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook
+.. _look: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook
 .. _nick: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick
 .. _page: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage
 .. _pose: https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose

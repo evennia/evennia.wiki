@@ -206,11 +206,13 @@ bottom:
 
     # in mygame/commands/command.py
 
+    from evennia import default_cmds
+
     # [...]
 
     import evennia
 
-    class CmdMakeGM(MuxCommand): 
+    class CmdMakeGM(default_cmds.MuxCommand): 
         """
         Change a player's GM status
 
@@ -252,7 +254,7 @@ bottom:
                     player.msg("You are now a GM (changed by %s)." % caller)
                     player.character.db.is_gm = True
             else:
-                # revoke GM status from someone
+                # @ungm was entered - revoke GM status from someone
                 if not player.permissions.get("Wizards"):
                     caller.msg("Player %s is not a GM." % player)             
                 else:
@@ -263,7 +265,7 @@ bottom:
 
 All the command does is to locate the player target and assign it the
 ``Wizards`` permission if we used ``@gm`` or revoke it if using the
-``@ungm`` command. We also set/unset the ``is_gm`` Attribute that is
+``@ungm`` alias. We also set/unset the ``is_gm`` Attribute that is
 expected by our new ``Character.get_display_name`` method from earlier.
 
     We could have made this into two separate commands or opted for a

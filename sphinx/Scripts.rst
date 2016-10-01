@@ -74,7 +74,13 @@ supplying an object to store it on:
          # adding a global script
          from evennia import create_script
          create_script("typeclasses.globals.MyGlobalEconomy", 
-                        key="economy", obj=None)
+                        key="economy", persistent=True, obj=None)
+
+You can create a global script manually using ``@py`` or by putting the
+above for example in ``mygame/server/conf/at_initial_startup.py``, which
+means the script will be created only once, when the server is started
+for the very first time (there are other files in the
+``mygame/server/conf/`` folder that triggers at other times).
 
 Properties and functions defined on Scripts
 -------------------------------------------
@@ -197,13 +203,12 @@ There are two ways to create a new Script type:
         from evennia import DefaultScript
 
         class Weather(DefaultScript): 
-            "Displays weather info. Meant to be attached to a room."
-            def at_script_creation(self):
-                "Called once, during initial creation"
-                self.key = "weather_script"
-                self.desc = "Gives random weather messages."
-                self.interval = 60 * 5 # every 5 minutes
-                self.persistent = True
+            """Displays weather info. Meant to be attached to a room."""
+            key = "weather_script"
+            desc = "Gives random weather messages."
+            interval = 60 * 5 # every 5 minutes
+            persistent = True
+
             def at_repeat(self):
                 "called every self.interval seconds."        
                 rand = random.random()
@@ -257,9 +262,43 @@ Typeclass:
 You can conveniently view and kill running Scripts by using the
 ``@scripts`` command in-game.
 
+Dealing with Errors
+-------------------
+
+Errors inside an executing script can sometimes be rather terse or point
+to parts of the execution mechanism that is hard to interpret. One way
+to make it easier to debug scripts is to import Evennia’s native logger
+and wrap your functions in a try/catch block. Evennia’s logger can show
+you where the traceback occurred in your script.
+
+.. code:: python
+
+
+    from evennia.utils import logger
+
+    class Weather(DefaultScript): 
+
+        # [...]
+
+        def at_repeat(self):
+            
+            try:  
+                # [...] code as above
+            except Exception:
+                # logs the error 
+                logger.log_trace()
+        
+
+More on Scripts
+---------------
+
+For another example of a Script in use, check out the `Turn Based Combat
+System tutorial`_.
+
 .. _Objects: Objects.html
 .. _TickerHandler: TickerHandler.html
 .. _Typeclasses: Typeclasses.html
 .. _Object: Objects.html
 .. _Typeclass: Typeclasses.html
 .. _Room: Objects.html
+.. _Turn Based Combat System tutorial: https://github.com/evennia/evennia/wiki/Turn%20based%20Combat%20System

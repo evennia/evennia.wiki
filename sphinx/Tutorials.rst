@@ -73,8 +73,9 @@ Custom objects and typeclasses
 -  `Tutorial: Building a Giant Mech`_ (published in Imaginary Realities,
    note that this tutorial doesn’t work directly with the latest
    Evennia, but the principles are the same)
--  `Tutorial: Implementing an Overhead In Game Map`_ (also `Batch Code`_
+-  `Tutorial: Implementing a Static In Game Map`_ (also `Batch Code`_
    usage)
+-  [Tutorial: Implementing a Dynamic In Game Map] (Dynamic In Game Map)
 
 Game mechanics tutorials
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -114,6 +115,16 @@ Web tutorials
 -  `Tutorial: Web Character Generation`_ - make a web-based character
    application form.
 
+Evennia for [Engine]-Users
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+*Hints for new users more familiar with other game engines.*
+
+-  `Evennia for Diku Users`_ - read up on the differences between Diku
+   style muds and Evennia.
+-  `Evennia for MUSH Users`_ - an introduction to Evennia for those
+   accustomed to MUSH-style servers.
+
 .. _Evennia coding introduction: Coding-Introduction.html
 .. _Planning your own game: Game-Planning.html
 .. _Builder Documentation: Builder-Docs.html
@@ -142,8 +153,8 @@ Web tutorials
 .. _`Tutorial: Making an NPC shop`: NPC-shop-Tutorial.html
 .. _EvMenu: EvMenu.html
 .. _`Tutorial: Building a Giant Mech`: http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html
-.. _`Tutorial: Implementing an Overhead In Game Map`: https://github.com/evennia/evennia/wiki/Implementing-an-Overhead-In-Game-Map
-.. _Batch Code: https://github.com/evennia/evennia/wiki/Batch%20code%20processor
+.. _`Tutorial: Implementing a Static In Game Map`: Static-In-Game-Map.html
+.. _Batch Code: Batch%20code%20processor
 .. _`Hints: Implementing a game rule system`: Implementing-a-game-rule-system.html
 .. _`Tutorial: Implementing a Combat system`: Turn-based-Combat-System.html
 .. _`Tutorial: Evennia for running tabletop rpgs`: Evennia-for-roleplaying-sessions.html
@@ -154,9 +165,11 @@ Web tutorials
 .. _`Hints: Asking the user a question and deal with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
-.. _`Tutorial: Mass and weight for objects`: Objects%20with%20mass%20and%20weight
+.. _`Tutorial: Mass and weight for objects`: Mass-and-weight-for-objects.html
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
 .. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
 .. _`Tutorial: Web Character Generation`: https://github.com/evennia/evennia/wiki/Web-Character-Generation/
+.. _Evennia for Diku Users: Evennia-for-Diku-Users.html
+.. _Evennia for MUSH Users: Evennia-for-MUSH-Users.html

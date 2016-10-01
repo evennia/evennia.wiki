@@ -35,7 +35,7 @@ Client Grid
 +------------------------+--------------+-----------------------------------------------------------------------+
 | `Potato`_              | 2.0          | *UNTESTED*                                                            |
 +------------------------+--------------+-----------------------------------------------------------------------+
-| `Mudlet`_              | 3.0+         | *UNTESTED*                                                            |
+| `Mudlet`_              | 3.0+         | MXP on by default, but does not render HTML entity codes.             |
 +------------------------+--------------+-----------------------------------------------------------------------+
 | `SimpleMU`_\ (Win)     | full         | *UNTESTED*. Discontinued. NAWS reports pixel size.                    |
 +------------------------+--------------+-----------------------------------------------------------------------+
@@ -52,6 +52,8 @@ Client Grid
 | `BlowTorch`_\ (Andr)   | 1.1.3        | *UNTESTED*                                                            |
 +------------------------+--------------+-----------------------------------------------------------------------+
 | `Mukluk`_\ (Andr)      | 2015.11.20   | Telnet NOP displays as spurious character. Has UTF-8/Emoji support.   |
++------------------------+--------------+-----------------------------------------------------------------------+
+| `Gnome-MUD`_\ (Unix)   | 0.11.2       | Telnet handshake errors. First (only) attempt at logging in fails.    |
 +------------------------+--------------+-----------------------------------------------------------------------+
 
 .. _Evennia webclient: https://github.com/evennia/evennia/wiki/Web%20features#web-client
@@ -71,3 +73,4 @@ Client Grid
 .. _MUDMaster: https://itunes.apple.com/us/app/mudmaster/id341160033
 .. _BlowTorch: http://bt.happygoatstudios.com/
 .. _Mukluk: https://play.google.com/store/apps/details?id=com.crap.mukluk
+.. _Gnome-MUD: https://github.com/GNOME/gnome-mud

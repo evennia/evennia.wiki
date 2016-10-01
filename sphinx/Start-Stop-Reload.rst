@@ -296,6 +296,25 @@ up and among the first to shut down when the computer reboots (see
 `update-rc.d`_ for more explanations). For a final test, reboot your
 computer. When it comes back up, Evennia should start on its own.
 
+Optional: Start script with rebuilt virtualenv
+----------------------------------------------
+
+If you have trouble with errors about not finding Evennia in your start
+script, some users have found that it helps to rebuld the virtualenv
+inside the script. Here is a stand-alone start script that also
+recreates the virtualenv:
+
+.. code:: bash
+
+    #!/bin/sh
+
+    cd /home/user/mud
+    virtualenv pyenv
+    cd /home/user/mud
+    source pyenv/bin/activate
+    cd /home/user/mud/mygame
+    evennia start
+
 .. _Getting Started: Getting-Started.html
 .. _Server and Portal: Portal-And-Server.html
 .. _the django-admin docs: https://docs.djangoproject.com/en/1.7/ref/django-admin/#usage

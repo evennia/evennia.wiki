@@ -170,7 +170,7 @@ for testing), but will look into the ‘commands’ package defined in your
 game directory (in mygame/commands, in this example) to find tests. A
 test is a module that can be imported from the root of your project (all
 python names, contained in sub-directories with the ``'__init__.py'``
-file). The module’s name should begin by ‘test\_’ and contain one or
+file). The module’s name should begin with ‘test’ and contain one or
 more TestCase. A full example can be found below.
 
 A simple example
@@ -180,7 +180,7 @@ For this short introduction, we will place our unittests in the same
 folder created in the ‘mygame’ directory. We will call it ‘unit’. It’s
 not an obligation and might actually not be a great idea, depending on
 your way to organize things around. You can place your unittest right
-with your other files (the ‘test\_’ prefix is enough to differentiate
+with your other files (the ‘test’ prefix is enough to differentiate
 them). Keeping them separated can be a good practice, however.
 
 So to follow this simple example, you should:

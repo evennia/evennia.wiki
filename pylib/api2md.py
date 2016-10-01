@@ -246,14 +246,18 @@ def getsourcepath(obj):
     using in a markdown link
     """
     path = getsourcefile(obj)
-    if not "evennia" in path:
-        # this can happen with e.g.
-        # inlinefunc-wrapped functions
-        if hasattr(obj, "__module__"):
-            path = "%s.%s" % (obj.__module__, obj.__name__)
-        else:
-            path = obj.__name__
-        path = path.replace(".", "/")
+    try:
+        if not "evennia" in path:
+            # this can happen with e.g.
+            # inlinefunc-wrapped functions
+            if hasattr(obj, "__module__"):
+                path = "%s.%s" % (obj.__module__, obj.__name__)
+            else:
+                path = obj.__name__
+            path = path.replace(".", "/")
+    except TypeError,err:
+        print "Error getsourcepath(%s): %s" % (obj, err)
+        raise
     pre, post = path.rsplit("evennia/", 1)
     try:
         lineno = "#L%s" % getsourcelines(obj)[1]

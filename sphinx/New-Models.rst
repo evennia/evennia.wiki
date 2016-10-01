@@ -14,7 +14,7 @@ data in a quickly accessible way. Whereas `Tags`_ or `Scripts`_ can
 handle many situations, sometimes things may be easier to handle by
 adding your own database model.
 
-Adding a new database model
+Overview of database tables
 ---------------------------
 
 SQL-type databases (which is what Evennia supports) are basically highly
@@ -54,11 +54,16 @@ You will drop into the database shell. While there, try:
      sqlite> .exit         
 
 Evennia uses `Django`_, which abstracts away the database SQL
-manipulation and allows you to search and manipulate your database in
-Python. Evennia hides much of this for you but you can also use it
-directly.
+manipulation and allows you to search and manipulate your database
+entirely in Python. Each database table is in Django represented by a
+class commonly called a *model* since it describes the look of the
+table. In Evennia, Objects, Scripts, Channels etc are examples of Django
+models that we then extend and build on.
 
-Here is how you add a new database table:
+Adding a new database table
+---------------------------
+
+Here is how you add your own database table/models:
 
 #. In Django lingo, we will create a new “application” - a subsystem
    under the main Evennia program. For this example we’ll call it
@@ -71,7 +76,10 @@ Here is how you add a new database table:
        cd mygame/world 
        evennia startapp myapp
 
-#. A new folder ``myapp`` is created.
+#. A new folder ``myapp`` is created. “myapp” will also be the name (the
+   “app label”) from now on. We chose to put it in the ``world/``
+   subfolder here, but you could put it in the root of your ``mygame``
+   if that makes more sense.
 #. The ``myapp`` folder contains a few empty default files. What we are
    interested in for now is ``models.py``. In ``models.py`` you define
    your model(s). Each model will be a table in the database. See the
@@ -91,7 +99,7 @@ Here is how you add a new database table:
 
    ::
 
-       evennia makemigrations
+       evennia makemigrations myapp
        evennia migrate
 
 This will add your new database table to the database. If you have put
@@ -120,22 +128,41 @@ brief example:
         db_key = models.CharField(max_length=80, db_index=True)
         db_category = models.CharField(max_length=80, null=True, blank=True)
         db_text = models.TextField(null=True, blank=True)
+        # we need this one if we want to be 
+        # able to store this in an Evennia Attribute!
+        db_date_created = models.DateTimeField('date created', editable=False,
+                                                auto_now_add=True, db_index=True)
 
-We create three fields: two character fields of limited length and one
-text field which has no maximum length. You don’t *have* to start field
-names with ``db_``, this is an Evennia convention. It’s nevertheless
-recommended that you do use ``db_``, partly for clarity and consistency
-with Evennia (if you ever want to share your code) and partly for the
-case of you later deciding to use Evennia’s ``SharedMemoryModel`` parent
-down the line. The ``db_index`` argument creates a *database index* for
-this field, which allows quicker lookups. The ``null=True`` and
-``blank=True`` keywords means that these fields may be left empty
-without the database complaining (see django docs for more info).
+We create four fields: two character fields of limited length and one
+text field which has no maximum length. Finally we create a field
+containing the current time of us creating this object.
 
-Similar to using `django-admin`_ you are able to ``evennia inspectdb``
-to get an automated listing of model information for an existing
-database. As is the case with any model generating tool you should only
-use this as a starting point for your models.
+    The ``db_date_created`` field, with exactly this name, is *required*
+    if you want to be able to store instances of your custom model in an
+    Evennia `Attribute`_. It will automatically be set upon creation and
+    can after that not be changed. Having this field will allow you to
+    do e.g. ``obj.db.myinstance = mydatastore``. If you know you’ll
+    never store your model instances in Attributes the
+    ``db_date_created`` field is optional.
+
+You don’t *have* to start field names with ``db_``, this is an Evennia
+convention. It’s nevertheless recommended that you do use ``db_``,
+partly for clarity and consistency with Evennia (if you ever want to
+share your code) and partly for the case of you later deciding to use
+Evennia’s ``SharedMemoryModel`` parent down the line.
+
+The field keyword ``db_index`` creates a *database index* for this
+field, which allows quicker lookups, so it’s recommended to put it on
+fields you know you’ll often use in queries. The ``null=True`` and
+``blank=True`` keywords means that these fields may be left empty or set
+to the empty string without the database complaining. There are many
+other field types and keywords to define them, see django docs for more
+info.
+
+Similar to using `django-admin`_ you are able to do
+``evennia inspectdb`` to get an automated listing of model information
+for an existing database. As is the case with any model generating tool
+you should only use this as a starting point for your models.
 
 Creating a new model instance
 -----------------------------
@@ -153,10 +180,10 @@ call its ``save()`` method:
          # this is required to actually create the row in the database!
          new_datastore.save()
 
-(Note that Typeclassed Evennia database models - Players, Scripts,
-Channels and Objects - cannot be instantiated like this but *must* be
-created via ``evennia.create_object()`` etc in order to properly set up
-the Typeclass system behind the scenes.)
+Note that the ``db_date_created`` field of the model is not specified.
+Its flag ``at_now_add=True`` makes sure to set it to the current date
+when the object is created (it can also not be changed further after
+creation).
 
 When you update an existing object with some new field value, remember
 that you have to save the object afterwards, otherwise the database will
@@ -175,15 +202,33 @@ Using the ``SharedMemoryModel`` parent
 --------------------------------------
 
 Evennia doesn’t base most of its models on the raw ``django.db.models``
-but on a custom model
+but on the Evennia base model
 ``evennia.utils.idmapper.models.SharedMemoryModel``. There are two main
 reasons for this:
 
--  on-object memory persistence
--  ease of updating fields without having to explicitly call ``save()``
+#. Ease of updating fields without having to explicitly call ``save()``
+#. On-object memory persistence and database caching
 
-To explain the first point, consider the following example using the
-default Django model parent:
+The first (and least important) point means that as long as you named
+your fields ``db_*``, Evennia will automatically create field wrappers
+for them. This happens in the model’s `Metaclass`_ so there is no speed
+penalty for this. The name of the wrapper will be the same name as the
+field, minus the ``db_`` prefix. So the ``db_key`` field will have a
+wrapper property named ``key``. You can then do:
+
+.. code:: python
+
+        my_datastore.key = "Larger Sword"
+
+and don’t have to explicitly call ``save()`` afterwards. The saving also
+happens in a more efficient way under the hood, updating only the field
+rather than the entire model using django optimizations. Note that if
+you were to manually add the property or method ``key`` to your model,
+this will be used instead of the automatic wrapper and allows you to
+fully customize access as needed.
+
+To explain the second and more important point, consider the following
+example using the default Django model parent:
 
 .. code:: python
 
@@ -194,53 +239,37 @@ And then later:
 
 .. code:: python
 
-        shield = MyDataStore.objects.filter(db_key="SmallShield")
-        print shield.cracked
+        shield = MyDataStore.objects.get(db_key="SmallShield")
+        print shield.cracked  # error! 
 
 The outcome of that last print statement is *undefined*! It could
-randomly work but most often you will get an ``AttributeError`` for not
-finding the ``cracked`` property. The reason is that ``cracked`` doesn’t
-represent an actual field in the database. It was just added at run-time
-and thus Django don’t care about it. When you retrieve your shield-match
-later there is no guarantee you will get back the *same Python instance*
-of the model where you defined ``cracked``, even if you search for the
-same database object.
+*maybe* randomly work but most likely you will get an ``AttributeError``
+for not finding the ``cracked`` property. The reason is that ``cracked``
+doesn’t represent an actual field in the database. It was just added at
+run-time and thus Django don’t care about it. When you retrieve your
+shield-match later there is *no* guarantee you will get back the *same
+Python instance* of the model where you defined ``cracked``, even if you
+search for the same database object.
 
-Evennia depends heavily on on-model handlers and other dynamically
+Evennia relies heavily on on-model handlers and other dynamically
 created properties. So rather than using the vanilla Django models,
 Evennia uses ``SharedMemoryModel``, which levies something called
-``idmapper``. This caches model instances so that we will always get the
-same instance back after the first lookup of a given object. Using
-idmapper, the above example would work fine and you could retrieve your
-``cracked`` property at any time until you rebooted.
+*idmapper*. The idmapper caches model instances so that we will always
+get the *same* instance back after the first lookup of a given object.
+Using idmapper, the above example would work fine and you could retrieve
+your ``cracked`` property at any time until you rebooted.
 
-Using ``idmapper`` is both more intuitive and more memory efficient *per
-object*. The drawback is that this system tend to be more memory hungry
-*overall*. Django can happily throw away old memory references since it
-knows it can recreate them on-demand. We can’t do that but must keep the
-reference in memory. So if you know that you *never* want to add new
-properties to running instances, or know that you will create new
-objects all the time yet rarely access them again (like for a log
-system), the ``SharedMemoryModel`` and its idmapper should not be used.
+Using the idmapper is both more intuitive and more efficient *per
+object*; it leads to a lot less reading from disk. The drawback is that
+this system tends to be more memory hungry *overall*. So if you know
+that you’ll *never* need to add new properties to running instances, or
+know that you will create new objects all the time yet rarely access
+them again (like for a log system), the ``SharedMemoryModel`` you are
+probably better off making “plain” models rather than using
+``SharedMemoryModel`` and its idmapper.
 
-Another advantage of inheriting from ``SharedMemoryModel`` is that as
-long as you named your fields ``db_*``, Evennia will automatically
-create field wrappers for them. This happens in the model’s `Metaclass`_
-so there is no speed penalty for this. The name of the wrapper will be
-the same name as the field, minus the ``db_`` prefix. So the ``db_key``
-field will have a wrapper property named ``key``. You can then do:
-
-.. code:: python
-
-        my_datastore.key = "Larger Sword"
-
-and don’t have to explicitly call ``save()`` afterwards. If you were to
-manually add the property or method ``key`` to your model, this will be
-used instead of the automatic wrapper.
-
-If you feel you need it, it is easy for you to make your models support
-``idmapper`` and field-wrap functionality. You just have to have your
-model classes inherit from
+To use the idmapper and the field-wrapper functionality you just have to
+have your model classes inherit from
 ``evennia.utils.idmapper.models.SharedMemoryModel`` instead of from the
 default ``django.db.models.Model``:
 
@@ -249,16 +278,22 @@ default ``django.db.models.Model``:
     from evennia.utils.idmapper.models import SharedMemoryModel
         
     class MyDataStore(SharedMemoryModel):
-        # the rest is the same as before, but db_* is important  ...
+        # the rest is the same as before, but db_* is important; these will
+        # later be settable as .key, .category, .text ...
         db_key = models.CharField(max_length=80, db_index=True)
         db_category = models.CharField(max_length=80, null=True, blank=True)
-        db_text = models.TextField(null=True, blank=True)         
+        db_text = models.TextField(null=True, blank=True)
+        db_date_created = models.DateTimeField('date created', editable=False,
+                                                auto_now_add=True, db_index=True)       
 
 Searching for your models
 -------------------------
 
 To search your new custom database table you need to use its database
-*manager* to build a *query*. This is how you would do it in code:
+*manager* to build a *query*. Note that even if you use
+``SharedMemoryModel`` as described in the previous section, you have to
+use the actual *field names* in the query, not the wrapper name (so
+``db_key`` and not just ``key``).
 
 .. code:: python
 
@@ -275,10 +310,7 @@ To search your new custom database table you need to use its database
             self.caller.msg(match.db_text)
 
 See the `Django query documentation`_ for a lot more information about
-querying the database. Also note that even if you use
-``SharedMemoryModel`` as described in the previous section, you have to
-use the actual *field names* in the query, not the wrapper name (so
-``db_key`` and not just ``key``).
+querying the database.
 
 .. _Tags: Tags.html
 .. _Scripts: Scripts.html
@@ -286,6 +318,7 @@ use the actual *field names* in the query, not the wrapper name (so
 .. _Getting Started: Getting-Started.html
 .. _you should: Version-Control.html
 .. _Django documentation: https://docs.djangoproject.com/en/1.7/topics/db/models/
+.. _Attribute: Attributes.html
 .. _django-admin: https://docs.djangoproject.com/en/1.8/howto/legacy-databases/
 .. _Metaclass: http://en.wikibooks.org/wiki/Python_Programming/Metaclasses
-.. _Django query documentation: https://docs.djangoproject.com/en/1.5/topics/db/queries/
+.. _Django query documentation: https://docs.djangoproject.com/en/1.9/topics/db/queries/

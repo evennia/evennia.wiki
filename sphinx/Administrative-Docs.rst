@@ -8,6 +8,7 @@ Installation and Early Life
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  `Choosing an SQL Server`_
+-  `Setting up a MySQL Server`_
 -  `Getting Started - Installing Evennia`_
 -  `Starting, stopping, reloading and resetting Evennia`_
 -  `Keeping your game up to date`_
@@ -44,8 +45,10 @@ Working with Evennia
 
 -  `Setting up your work environment with version control`_
 -  `First steps coding with Evennia`_
+-  `Setting up a continuous integration build environment`_
 
 .. _Choosing an SQL Server: Choosing-An-SQL-Server.html
+.. _Setting up a MySQL Server: MySQL-Setup.html
 .. _Getting Started - Installing Evennia: Getting-Started.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
 .. _Keeping your game up to date: Updating-Your-Game.html
@@ -69,3 +72,4 @@ Working with Evennia
 .. _Banning: Banning.html
 .. _Setting up your work environment with version control: Version-Control.html
 .. _First steps coding with Evennia: First-Steps-Coding.html
+.. _Setting up a continuous integration build environment: Continuous-Integration.html

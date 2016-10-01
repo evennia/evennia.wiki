@@ -243,7 +243,10 @@ up on `next section`_ for some of these to make sense.
    -  PlayerCmdSet: ``-10``
    -  CharacterCmdSet: ``0``
    -  ExitCmdSet: ``101`` (generally should always be available)
-   -  ChannelCmdSet: ``120`` (should usually always be available)
+   -  ChannelCmdSet: ``101`` (should usually always be available) -
+      since exits never accept arguments, there is no collision between
+      exits named the same as a channel even though the commands
+      “collide”.
 
 -  ``key_mergetype`` (dict) - a dict of ``key:mergetype`` pairs. This
    allows this cmdset to merge differently with certain named cmdsets.

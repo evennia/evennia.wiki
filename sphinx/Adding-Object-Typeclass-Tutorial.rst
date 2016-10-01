@@ -123,9 +123,11 @@ again just because you update it. You need to update existing objects
 manually.
 
 If the number of objects is limited, you can use
-``@typeclass/force objectname`` to force a re-initialization of the
-object. If there are multiple objects you can use ``@py`` to loop over
-the objects you need:
+``@typeclass/force/reload objectname`` to force a re-load of the
+``at_object_creation`` method (only) on the object. This case is common
+enough that there is an alias ``@update objectname`` you can use to get
+the same effect. If there are multiple objects you can use ``@py`` to
+loop over the objects you need:
 
 ::
 

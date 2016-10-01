@@ -267,7 +267,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L482)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L497)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -291,7 +291,7 @@ access(self, accessing_obj, access_type="read", default=False, \
   use it to feed to its hook methods.
 
 ### TypedObject.at_rename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L690)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L705)]
 
 ```python
 at_rename(self, oldname, newname)
@@ -305,7 +305,7 @@ at_rename(self, oldname, newname)
  - **newname** (str):  The new name for the instance.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L503)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L518)]
 
 ```python
 check_permstring(self, permstring)
@@ -322,7 +322,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L546)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L561)]
 
 ```python
 delete(self)
@@ -332,7 +332,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L641)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L656)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -358,7 +358,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L666)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L681)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
@@ -382,7 +382,7 @@ get_extra_info(self, looker, **kwargs)
   conventionally with a leading space.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L376)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L383)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -407,11 +407,11 @@ is_typeclass(self, typeclass, exact=True)
   typeclass.
 
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L409)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L416)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \
-    run_start_hooks=True, no_default=True)
+    run_start_hooks="all", no_default=True, clean_cmdsets=False)
 ```
 
 
@@ -437,15 +437,16 @@ swap_typeclass(self, new_typeclass, clean_attributes=False, \
   sure nothing in the new typeclass clashes with the old
   one. If you supply a list, only those named attributes
   will be cleared.
- - **run_start_hooks** (bool, optional):  Trigger the start hooks
-  of the object, as if it was created for the first time.
+ - **run_start_hooks** (str or None, optional):  This is either None,
+  to not run any hooks, "all" to run all hooks defined by
+  at_first_start, or a string giving the name of the hook
+  to run (for example 'at_object_creation'). This will
+  always be called without arguments.
  - **no_default** (bool, optiona):  If set, the swapper will not
   allow for swapping to a default typeclass in case the
   given one fails for some reason. Instead the old one will
   be preserved.
-#### Returns:
- - **result** (bool):  True/False depending on if the swap worked
-  or not.
+ - **clean_cmdsets** (bool, optional):  Delete all cmdsets on the object.
 
 
 

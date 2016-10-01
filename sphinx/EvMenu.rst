@@ -47,7 +47,7 @@ Initializing the menu is done using a call to the
            options_formatter=evtable_options_formatter,
            node_formatter=underline_node_formatter,
            input_parser=evtable_parse_input,
-           persistent=False): 
+           persistent=False)
 
 -  ``caller`` (Object or Player): is a reference to the object using the
    menu. This object will get a new `CmdSet`_ assigned to it, for
@@ -107,7 +107,7 @@ The Menu nodes
 --------------
 
 The menu consists of a set of functions, either stored in a module or in
-a dictionary. These are are loaded into ``EvMenu`` as said above. A menu
+a dictionary. These are loaded into ``EvMenu`` as said above. A menu
 node must have one of the following possible signatures:
 
 .. code:: python
@@ -135,11 +135,12 @@ Each function must return two variables,
    tuple will be considered the displayed text and the second the
    help-text to display when the user enters the ``help`` command on
    this node.
--  ``options`` (tuple or dict): This is a tuple of dictionaries, one
-   dictionary for each option made available at this node. If only one
-   option is available, the tuple can be skipped. If no option is
-   returned, the Menu is exited immediately after the node has been
-   executed. The ``option`` dictionary has the following possible keys:
+-  ``options`` (tuple, dict or ``None``): This is a tuple of
+   dictionaries, one dictionary for each option made available at this
+   node. If only one option is available, the tuple can be skipped. If
+   the returned ``options`` is ``None`` (or the empty dict), the whole
+   Menu is exited immediately after the node has been executed. The
+   ``option`` dictionary has the following possible keys:
 -  ``key`` (str or tuple, optional): This text will be shown as the the
    option’s “name” and the user can enter this key to select that
    option. If this is given as a tuple, the first entry in the tuple
@@ -631,6 +632,18 @@ menus with lambda’s is probably more work than it’s worth: You can
 create dynamic menus by instead making each node function more clever.
 See the `NPC shop tutorial`_ for an example of this.
 
+Assorted notes
+--------------
+
+The EvMenu is implemented using `Commands`_. When you start a new
+EvMenu, the user of the menu will be assigned a
+`CmdSet <Command-Sets.html>`__ with the commands they need to navigate
+the menu. This means that if you were to, from inside the menu, assign a
+new command set to the caller, *you may override the Menu Cmdset and
+kill the menu*. If you want to assign cmdsets to the caller as part of
+the menu, you should store the cmdset on ``caller.ndb._menutree`` and
+wait to actually assign it until the exit node.
+
 .. _evennia/utils/evmenu.py: https://github.com/evennia/evennia/blob/master/evennia/utils/evmenu.py
 .. _CmdSet: CmdSet
 .. _CmdSets: CmdSets
@@ -639,3 +652,4 @@ See the `NPC shop tutorial`_ for an example of this.
 .. _this extension suggested on the mailing list: https://groups.google.com/forum/#!category-topic/evennia/evennia-questions/16pi0SfMO5U
 .. _is much more limited: https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions
 .. _NPC shop tutorial: NPC-shop-Tutorial.html
+.. _Commands: Commands.html

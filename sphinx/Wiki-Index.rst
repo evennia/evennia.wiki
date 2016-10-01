@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 107 entries in the wiki.
+There are 112 entries in the wiki.
 
 -  `Adding command tutorial`_ - First steps for changing commands.
 -  `Adding object typeclass tutorial`_ - Describes adding a simple
@@ -55,6 +55,7 @@ There are 107 entries in the wiki.
    systems for sending info to others.
 -  `Connection screen`_ - Describes how to change the connection screen
    you see when first logging on.
+-  `Continuous integration`_ - A page about Continuous integration.
 -  `Contributing`_ - How to help out in the development of Evennia.
 -  `Custom protocols`_ - Implementing new server protocols (advanced).
 -  `Default command help`_ - Auto-generated list of default Evennia
@@ -64,9 +65,15 @@ There are 107 entries in the wiki.
 -  `Developer central`_ - Main hub for all technical developer and
    coding information.
 -  `Directory overview`_ - Shows where everything is in the codebase.
+-  `Dynamic in game map`_ - Tutorial for making a dynamically updating
+   map
 -  `Eveditor`_ - Describes the use of the Line editor
 -  `Evennia api`_ - The top level evennia API module.
 -  `Evennia devel`_ - Changelog over Evennia development over the years.
+-  `Evennia for diku users`_ - Introduction of Evennia for users of the
+   Diku codebase
+-  `Evennia for mush users`_ - Soft introduction of Evennia for MUSH
+   users
 -  `Evennia for roleplaying sessions`_ - A page about Evennia for
    roleplaying sessions.
 -  `Evennia introduction`_ - The first introduction to what Evennia is.
@@ -91,15 +98,13 @@ There are 107 entries in the wiki.
 -  `Imc2`_ - Connecting your game to an external InterMud channel.
 -  `Implementing a game rule system`_ - Tutorial giving ideas about
    creating a game rule system
--  `Implementing an overhead in game map`_ - A page about Implementing
-   an overhead in game map.
 -  `Inputfuncs`_ - These handle incoming requests from the client
 -  `Internationalization`_ - How to modify Evennia’s core strings to use
    another language than English.
 -  `Irc`_ - Connecting your game to an external IRC channel.
 -  `Licensing`_ - Tells you how free you are to use Evennia to your
    personal whims - yes really.
--  `Links`_ - A long list of Evennia, MUD and other game-related
+-  `Links`_ - A long list of Evennia, MU\* and other game-related
    resources.
 -  `Locks`_ - How to check for access and define what gives access or
    not.
@@ -109,6 +114,7 @@ There are 107 entries in the wiki.
    objects.
 -  `Messagepath`_ - Describes the path messages take through the server
 -  `Monitorhandler`_ - A page about Monitorhandler.
+-  `Mysql setup`_ - A page about Mysql setup.
 -  `New models`_ - Expanding the database with new models (advanced).
 -  `Nicks`_ - Re-naming how to access and find other entities, without
    modifying them.
@@ -140,6 +146,7 @@ There are 107 entries in the wiki.
 -  `Spawner`_ - Describing how to create objects with the spawner.
 -  `Start stop reload`_ - How to control the Server and Portal process
    from the terminal and inside the game.
+-  `Static in game map`_ - Tutorial for creating static map view
 -  `Tags`_ - These are used to quickly group and later retrieve game
    entities.
 -  `Text encodings`_ - Technical discussion about how to deal with text
@@ -209,15 +216,19 @@ There are 107 entries in the wiki.
 .. _Commands: Commands.html
 .. _Communications: Communications.html
 .. _Connection screen: Connection-Screen.html
+.. _Continuous integration: Continuous-Integration.html
 .. _Contributing: Contributing.html
 .. _Custom protocols: Custom-Protocols.html
 .. _Default command help: Default-Command-Help.html
 .. _Default exit errors: Default-Exit-Errors.html
 .. _Developer central: Developer-Central.html
 .. _Directory overview: Directory-Overview.html
+.. _Dynamic in game map: Dynamic-In-Game-Map.html
 .. _Eveditor: EvEditor.html
 .. _Evennia api: Evennia-API.html
 .. _Evennia devel: Evennia-Devel.html
+.. _Evennia for diku users: Evennia-for-Diku-Users.html
+.. _Evennia for mush users: Evennia-for-MUSH-Users.html
 .. _Evennia for roleplaying sessions: Evennia-for-roleplaying-sessions.html
 .. _Evennia introduction: Evennia-Introduction.html
 .. _Evmenu: EvMenu.html
@@ -233,7 +244,6 @@ There are 107 entries in the wiki.
 .. _How to get and give help: How-To-Get-And-Give-Help.html
 .. _Imc2: IMC2.html
 .. _Implementing a game rule system: Implementing-a-game-rule-system.html
-.. _Implementing an overhead in game map: Implementing-an-Overhead-In-Game-Map.html
 .. _Inputfuncs: Inputfuncs.html
 .. _Internationalization: Internationalization.html
 .. _Irc: IRC.html
@@ -244,6 +254,7 @@ There are 107 entries in the wiki.
 .. _Mass and weight for objects: Mass-and-weight-for-objects.html
 .. _Messagepath: Messagepath.html
 .. _Monitorhandler: MonitorHandler.html
+.. _Mysql setup: MySQL-Setup.html
 .. _New models: New-Models.html
 .. _Nicks: Nicks.html
 .. _Npc shop tutorial: NPC-shop-Tutorial.html
@@ -265,6 +276,7 @@ There are 107 entries in the wiki.
 .. _Soft code: Soft-Code.html
 .. _Spawner: Spawner.html
 .. _Start stop reload: Start-Stop-Reload.html
+.. _Static in game map: Static-In-Game-Map.html
 .. _Tags: Tags.html
 .. _Text encodings: Text-Encodings.html
 .. _Texttags: TextTags.html

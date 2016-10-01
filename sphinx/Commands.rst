@@ -173,7 +173,7 @@ Beyond the properties Evennia always assigns to the command at run-time
 -  ``locks`` (string) - a `lock definition`_, usually on the form
    ``cmd:<lockfuncs>``. Locks is a rather big topic, so until you learn
    more about locks, stick to giving the lockstring ``"cmd:all()"`` to
-   make the command available to everyone (if you don’t put a lock
+   make the command available to everyone (if you don’t provide a lock
    string, this will be assigned for you).
 -  ``help_category`` (optional string) - setting this helps to structure
    the auto-help into categories. If none is set, this will be set to
@@ -331,7 +331,7 @@ Only after that will it resort to its own, hard-coded implementation.
 
 Here are the exceptional situations that triggers system commands. You
 can find the command keys they use as properties on
-``evennia.syscmdkeys``
+``evennia.syscmdkeys``:
 
 -  No input (``syscmdkeys.CMD_NOINPUT``) - the player just pressed
    return without any input. Default is to do nothing, but it can be
@@ -354,13 +354,13 @@ can find the command keys they use as properties on
    new connection is established, this command is always called on the
    server (default is to show the login screen).
 
-Below is an example of redefining what happens when the player don’t
-give any input (e.g. just presses return). Of course the new system
+Below is an example of redefining what happens when the player doesn’t
+provide any input (e.g. just presses return). Of course the new system
 command must be added to a cmdset as well before it will work.
 
 .. code:: python
 
-        from ev import syscmdkeys, Command
+        from evennia import syscmdkeys, Command
         
         class MyNoInputCommand(Command):
             "Usage: Just press return, I dare you"
@@ -474,7 +474,7 @@ command handler sequence looks for a logged-in user:
    is found in cmdset, give hard-coded error message.
 
 #. If a single command was found by the parser, the correct command
-   object is plucked out of storage. This usually don’t mean a
+   object is plucked out of storage. This usually doesn’t mean a
    re-initialization.
 #. It is checked that the caller actually has access to the command by
    validating the *lockstring* of the command. If not, it is not

@@ -41,7 +41,7 @@ To begin with, we need to create an NPC typeclass.
             if self.db.is_aggressive:
                 self.execute_cmd("say Graaah, die %s!" % character)
             else:
-                self.execute_cmd("say Greetings, %s!"% character)
+                self.execute_cmd("say Greetings, %s!" % character)
 
 We will define our custom ``Character`` typeclass below. As for the new
 ``at_char_entered`` method we’ve just defined, we’ll ensure that it will
@@ -79,10 +79,10 @@ Take particular note of the inherits at the top of this section, you’ll
 need to ensure that they correctly point to your default ``Character``
 class as well as the newly created ``Npc`` class.
 
-    Note: ``at_object_receive`` is a default hook of the
+    Note: `at\_object\_receive`_ is a default hook of the
     ``DefaultObject`` typeclass (and its children). Here we are
     overriding this hook in our customized room typeclass to suit our
-    needs. `More info`_
+    needs.
 
 This room checks the typeclass of objects entering it (using
 ``utils.inherits_from`` and responds to ``Characters``, ignoring other
@@ -122,11 +122,11 @@ will look into the ``typeclasses`` folder automatically so this is a
 little shorter).
 
 When you enter the aggressive NPC’s location, it will default to using
-its peaceful action.
+its peaceful action (say your name is Anna):
 
 ::
 
-    Orc says, "Greetings, <your name>!"
+    Orc says, "Greetings, Anna!"
 
 Now we turn on the aggressive mode (we do it manually but it could also
 be triggered by some sort of AI code).
@@ -135,13 +135,13 @@ be triggered by some sort of AI code).
 
     @set orc/is_aggressive = True
 
-Now it will perform it’s aggressive action whenever a character enters.
+Now it will perform its aggressive action whenever a character enters.
 
 ::
 
-    Orc says, "Graaah, die, <your name>!"
+    Orc says, "Graaah, die, Anna!"
 
 .. _Script: Scripts.html
 .. _Basic Game tutorial: https://github.com/evennia/evennia/wiki/Tutorial%20for%20basic%20MUSH%20like%20game
 .. _Room: Objects.html
-.. _More info: https://github.com/evennia/evennia/wiki/evennia.objects.objects#defaultroomat_object_receive
+.. _at\_object\_receive: https://github.com/evennia/evennia/wiki/evennia.objects.objects#defaultroomat_object_receive

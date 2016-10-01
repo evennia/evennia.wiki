@@ -292,6 +292,32 @@ for all relevant objects and updating or adding the data:
         # this will loop over all Furniture instances
         obj.db.worth = 100
 
+A common use case is putting all Attributes in the ``at_*_creation``
+hook of the entity, such as ``at_object_creation`` for ``Objects``. This
+is called every time an object is created - and only then. This is
+usually what you want but it does mean already existing objects won’t
+get updated if you change the contents of ``at_object_creation`` later.
+You can fix this in a similar way as above (manually setting each
+Attribute) or with something like this:
+
+.. code:: python
+
+    # Re-run at_object_creation only on those objects not having the new Attribute
+    for obj in Furniture.objects.all():
+        if not obj.db.worth:
+            obj.at_object_creation()
+
+The above examples can be run in the command prompt created by
+``evennia shell``. You could also run it all in-game using ``@py``. That
+however requires you to put the code (including imports) as one single
+line using ``;`` and `list comprehensions`_, like this (ignore the line
+break, that’s only for readability in the wiki):
+
+::
+
+    @py from typeclasses.furniture import Furniture;
+    [obj.at_object_creation() for obj in Furniture.objects.all() if not obj.db.worth]
+
 It is recommended that you plan your game properly before starting to
 build, to avoid having to retroactively update objects more than
 necessary.
@@ -363,5 +389,6 @@ the same base class.
 .. _Evennia’s flat API: Evennia-API.html
 .. _Commands: Commands.html
 .. _Django’s query language: https://docs.djangoproject.com/en/1.7/topics/db/queries/
+.. _list comprehensions: http://www.secnetix.de/olli/Python/list_comprehensions.hawk
 .. _in the API docs here: https://github.com/evennia/evennia/wiki/evennia.typeclasses.models#typedobjectswap_typeclass
 .. _Django proxy models: https://docs.djangoproject.com/en/1.7/topics/db/models/#proxy-models

@@ -34,6 +34,8 @@ General Character commands usually availabe to all characters
     - _**[CmdNick](evennia.commands.default.general#cmdnick)**_
     - _**[CmdPose](evennia.commands.default.general#cmdpose)**_
     - _**[CmdSay](evennia.commands.default.general#cmdsay)**_
+- ValueError
+  - [NickTemplateInvalid](evennia.typeclasses.attributes#nicktemplateinvalid)
 
 -------------------
 
@@ -42,7 +44,7 @@ General Character commands usually availabe to all characters
 -------------------
 
 ## CmdAccess
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L434)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L462)]
 
 
  > show your current game access
@@ -72,7 +74,7 @@ __init__(self, **kwargs)
 
 
 ### CmdAccess.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L449)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L477)]
 
 ```python
 func(self)
@@ -86,7 +88,7 @@ func(self)
 -------------------
 
 ## CmdDesc
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L356)]
 
 
  > describe yourself
@@ -117,7 +119,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDesc.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L343)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L371)]
 
 ```python
 func(self)
@@ -131,7 +133,7 @@ func(self)
 -------------------
 
 ## CmdDrop
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L249)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L277)]
 
 
  > drop something
@@ -161,7 +163,7 @@ __init__(self, **kwargs)
 
 
 ### CmdDrop.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L292)]
 
 ```python
 func(self)
@@ -175,7 +177,7 @@ func(self)
 -------------------
 
 ## CmdGet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L203)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L231)]
 
 
  > pick up something
@@ -205,7 +207,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGet.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L218)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L246)]
 
 ```python
 func(self)
@@ -219,7 +221,7 @@ func(self)
 -------------------
 
 ## CmdGive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L289)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L317)]
 
 
  > give away something to someone
@@ -249,7 +251,7 @@ __init__(self, **kwargs)
 
 
 ### CmdGive.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L303)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L331)]
 
 ```python
 func(self)
@@ -263,7 +265,7 @@ func(self)
 -------------------
 
 ## CmdHome
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L15)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L16)]
 
 
  > move to your character's home location
@@ -292,7 +294,7 @@ __init__(self, **kwargs)
 
 
 ### CmdHome.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L30)]
 
 ```python
 func(self)
@@ -306,7 +308,7 @@ func(self)
 -------------------
 
 ## CmdInventory
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L173)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L203)]
 
 
  > view inventory
@@ -336,7 +338,7 @@ __init__(self, **kwargs)
 
 
 ### CmdInventory.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L218)]
 
 ```python
 func(self)
@@ -350,7 +352,7 @@ func(self)
 -------------------
 
 ## CmdLook
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L41)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L42)]
 
 
  > look at location or object
@@ -381,7 +383,7 @@ __init__(self, **kwargs)
 
 
 ### CmdLook.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L57)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L58)]
 
 ```python
 func(self)
@@ -395,39 +397,44 @@ func(self)
 -------------------
 
 ## CmdNick
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L73)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L74)]
 
 
  > define a personal alias/nick
 
  > Usage:
-  nick[/switches] <nickname> [= [<string>]]
-  alias             ''
+  nick[/switches] <string> [= [replacement_string]]
+  nick[/switches] <template> = <replacement_template>
+  nick/delete <string> or number
+  nick/test <test string>
 
  > Switches:
-  object   - alias an object
-  player   - alias a player
-  clearall - clear all your aliases
-  list     - show all defined aliases (also "nicks" works)
+  inputline - replace on the inputline (default)
+  object    - replace on object-lookup
+  player    - replace on player-lookup
+  delete    - remove nick by number of by index given by /list
+  clearall  - clear all nicks
+  list      - show all defined aliases (also "nicks" works)
+  test      - test input to see what it matches with
 
 #### Examples:
   nick hi = say Hello, I'm Sarah!
   nick/object tom = the tall man
-  nick hi              (shows the nick substitution)
-  nick hi =            (removes nick 'hi')
+  nick build $1 $2 = @create/drop $1;$2     - (template)
+  nick tell $1 $2=@page $1=$2               - (template)
 
- > A 'nick' is a personal shortcut you create for your own use. When
- > you enter the nick, the alternative string will be sent instead.
- > The switches control in which situations the substitution will
- > happen. The default is that it will happen when you enter a
- > command. The 'object' and 'player' nick-types kick in only when
- > you use commands that requires an object or player as a target -
- > you can then use the nick to refer to them.
+ > A 'nick' is a personal string replacement. Use $1, $2, ... to catch arguments.
+ > Put the last $-marker without an ending space to catch all remaining text. You
+ > can also use unix-glob matching:
 
- > Note that no objects are actually renamed or changed by this
- > command - the nick is only available to you. If you want to
- > permanently add keywords to an object for everyone to use, you
- > need build privileges and to use the @alias command.
+  * - matches everything
+  ? - matches a single character
+  [seq] - matches all chars in sequence
+  [!seq] - matches everything not in sequence
+
+ > Note that no objects are actually renamed or changed by this command - your nicks
+ > are only available to you. If you want to permanently add keywords to an object
+ > for everyone to use, you need build privileges and the @alias command.
 
 
 
@@ -448,7 +455,7 @@ __init__(self, **kwargs)
 
 
 ### CmdNick.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L110)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L117)]
 
 ```python
 func(self)
@@ -462,7 +469,7 @@ func(self)
 -------------------
 
 ## CmdPose
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L391)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L419)]
 
 
  > strike a pose
@@ -498,7 +505,7 @@ __init__(self, **kwargs)
 
 
 ### CmdPose.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L424)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L452)]
 
 ```python
 func(self)
@@ -508,7 +515,7 @@ func(self)
  > Hook function
 
 ### CmdPose.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L411)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L439)]
 
 ```python
 parse(self)
@@ -526,7 +533,7 @@ parse(self)
 -------------------
 
 ## CmdSay
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L353)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L381)]
 
 
  > speak as your character
@@ -555,7 +562,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSay.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L367)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L395)]
 
 ```python
 func(self)

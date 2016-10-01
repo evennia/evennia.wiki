@@ -104,11 +104,9 @@ compactness we will put everything needed for our shop in one module,
         shopname = caller.location.key     
         wares = caller.location.db.storeroom.contents  
 
-        #Wares includes all items inside the storeroom, including the 
-        #door! Let's remove that from our for sale list.
-        for ware in wares:
-            if ware.key=="door":
-                wares.remove(ware)
+        # Wares includes all items inside the storeroom, including the 
+        # door! Let's remove that from our for sale list.
+        wares = [ware for ware in wares if ware.key.lower() != "door"]
 
         text = "*** Welcome to %s! ***\n" % shopname    
         if wares:
@@ -225,14 +223,13 @@ wanting to shop around.
             "Starts the shop EvMenu instance"        
             evmenu.EvMenu(self.caller, 
                           "typeclasses.npcshop",
-                          startnode="menunode_shopfront",
-                          allow_quit=True)
+                          startnode="menunode_shopfront")
 
 This will launch the menu. The ``EvMenu`` instance is initialized with
 the path to this very module - since the only global functions available
-in this module are our menu nodes, this will work fine. We now just need
-to put this command in a `CmdSet`_ so we can add it correctly to the
-game:
+in this module are our menu nodes, this will work fine (you could also
+have put those in a separate module). We now just need to put this
+command in a `CmdSet`_ so we can add it correctly to the game:
 
 .. code:: python
 
@@ -333,7 +330,7 @@ Our typeclass is simple and so is our ``buildshop`` command. The command
 the front room and a store room to go with it (always named
 ``"<shopname>-storage"``. It connects the rooms with a two-way exit. You
 need to add ``CmdBuildShop`` `to the default cmdset`_ before you can use
-it. Once having created the shop you can now ``@telelport`` to it or
+it. Once having created the shop you can now ``@teleport`` to it or
 ``@open`` a new exit to it. You could also easily expand the above
 command to automatically create exits to and from the new shop from your
 current location.
@@ -364,9 +361,9 @@ shop does have some shortcomings:
 -  For Characters to be able to buy stuff they need to also have the
    ``gold`` Attribute set on themselves.
 -  We manually remove the “door” exit from our items for sale. But what
-   if there are other unsellable items in the store room? What is the
-   shop owner walks in there - anyone in the store could then buy them
-   for 1 gold.
+   if there are other unsellable items in the store room? What if the
+   shop owner walks in there for example - anyone in the store could
+   then buy them for 1 gold.
 -  What if someone else were to buy the item we’re looking at just
    before we decide to buy it? It would then be gone and the counter be
    wrong - the shop would pass us the next item in the list.

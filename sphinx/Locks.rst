@@ -161,11 +161,11 @@ Lock functions
 ~~~~~~~~~~~~~~
 
 You are not allowed to use just any function in your lock definition;
-you are infact only allowed to use those functions defined in one of the
-modules given in ``settings.LOCK_FUNC_MODULES``. All functions in any of
-those modules will automatically be considered a valid lock function.
-The default ones are found in ``evennia/locks/lockfuncs.py`` or as
-properties on ``evennia.lockfuncs``.
+you are in fact only allowed to use those functions defined in one of
+the modules given in ``settings.LOCK_FUNC_MODULES``. All functions in
+any of those modules will automatically be considered a valid lock
+function. The default ones are found in ``evennia/locks/lockfuncs.py``
+or as properties on ``evennia.lockfuncs``.
 
 A lock function must always accept at least two arguments - the
 *accessing object* (this is the object wanting to get access) and the
@@ -191,7 +191,7 @@ dictionary ``kwargs`` respectively. If you are unfamiliar with how
 default lockfuncs (see ``src/locks/lockfuncs.py`` for more):
 
 -  ``true()/all()`` - give access to everyone
--  ``false()/none()/superuser()`` - give access to noone. Superusers
+-  ``false()/none()/superuser()`` - give access to none. Superusers
    bypass the check entirely and are thus the only ones who will pass
    this check.
 -  ``perm(perm)`` - this tries to match a given ``permission`` property,

@@ -16,7 +16,7 @@ This concerns development of the Evennia web presence.
 #. [STRIKEOUT:`#553`_ Resolve web customization issues]
 #. `#533`_ Make a more convenient Player/Character creation web
    interface
-#. [STRIKEOUT:`#613`_ Expand the webclient UI and featureset. Allow the
+#. `#613`_ Expand the webclient UI and featureset. [STRIKEOUT:Allow the
    UI to be customizable.]
 
 ``contrib/`` cleanup milestone

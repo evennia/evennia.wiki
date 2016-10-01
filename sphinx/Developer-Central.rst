@@ -83,7 +83,7 @@ Other systems
 -  `Text Line Editor`_ (EvEditor)
 -  `Text Tables`_ (EvTable)
 -  `Text Form generation`_ (EvForm)
--  `Spawner`_
+-  `Spawner`_ (and prototypes)
 -  `Inlinefuncs`_
 -  `Asynchronous execution`_
 
