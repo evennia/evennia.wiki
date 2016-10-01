@@ -74,8 +74,10 @@ Error handling:
 
 - [clr](evennia.utils.inlinefuncs#clr)
 - [crop](evennia.utils.inlinefuncs#crop)
+- [initialize_nick_templates](evennia.utils.inlinefuncs#initialize_nick_templates)
 - [pad](evennia.utils.inlinefuncs#pad)
 - [parse_inlinefunc](evennia.utils.inlinefuncs#parse_inlinefunc)
+- [parse_nick_template](evennia.utils.inlinefuncs#parse_nick_template)
 
 -------------------
 
@@ -85,6 +87,8 @@ Error handling:
   - _**[ParseStack](evennia.utils.inlinefuncs#parsestack)**_
 - RuntimeError
   - _**[InlinefuncError](evennia.utils.inlinefuncs#inlinefuncerror)**_
+- ValueError
+  - _**[NickTemplateInvalid](evennia.utils.inlinefuncs#nicktemplateinvalid)**_
 
 -------------------
 
@@ -134,6 +138,31 @@ crop(*args, **kwargs)
 `$crop(text, width=78, suffix='[...]')`
 
 
+### initialize_nick_templates
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L399)]
+
+```python
+initialize_nick_templates(in_template, out_template)
+```
+
+
+ > Initialize the nick templates for matching and remapping a string.
+
+#### Args:
+ - **in_template** (str):  The template to be used for nick recognition.
+ - **out_template** (str):  The template to be used to replace the string
+  matched by the in_template.
+
+#### Returns:
+ - **regex** (regex):  Regex to match against strings
+ - **template** (str):  Template with markers {arg1}, {arg2}, etc for
+  replacement using the standard .format method.
+
+#### Raises:
+ - **NickTemplateInvalid**:  If the in/out template does not have a matching
+  number of $args.
+
+
 ### pad
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L70)]
 
@@ -178,11 +207,46 @@ parse_inlinefunc(string, strip=False, **kwargs)
  - **kwargs** (any):  All other kwargs are also passed on to the inlinefunc.
 
 
+### parse_nick_template
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L436)]
+
+```python
+parse_nick_template(string, template_regex, outtemplate)
+```
+
+
+ > Parse a text using a template and map it to another template
+
+#### Args:
+ - **string** (str):  The input string to processj
+ - **template_regex** (regex):  A template regex created with
+  initialize_nick_template.
+ - **outtemplate** (str):  The template to which to map the matches
+  produced by the template_regex. This should have $1, $2,
+  etc to match the regex.
+
+
 
 -------------------
 
 ## InlinefuncError
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L247)]
+
+
+
+
+
+
+
+
+
+
+
+
+-------------------
+
+## NickTemplateInvalid
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L395)]
 
 
 

@@ -37,6 +37,10 @@ Possible keywords are:
     aliases - string or list of strings
     tags - string or list of strings
     ndb_<name> - value of a nattribute (ndb_ is stripped)
+    exec - this is a string of python code to execute or a list of such codes.
+        This can be used e.g. to trigger custom handlers on the object. The
+        execution environment contains 'evennia' for the library and 'obj'
+        for accessing the just created object.
     any other keywords are interpreted as Attributes and their values.
 
 Each value can also be a callable that takes no arguments. It should
@@ -100,7 +104,7 @@ many traits with a normal *goblin*.
 -------------------
 
 ### spawn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L172)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/spawner.py#L181)]
 
 ```python
 spawn(*prototypes, **kwargs)

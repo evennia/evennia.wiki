@@ -200,13 +200,15 @@ player_search(self, *args, **kwargs)
   `True`, requires exact (non-case-sensitive) match,
   otherwise also match also keys containing the `ostring`
   (non-case-sensitive fuzzy match).
+ - **typeclass** (str or Typeclass, optional):  Limit the search only to
+  players of this typeclass.
 
 
 
 -------------------
 
 ## PlayerManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L177)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L187)]
 
 
 
@@ -347,6 +349,8 @@ player_search(self, *args, **kwargs)
   `True`, requires exact (non-case-sensitive) match,
   otherwise also match also keys containing the `ostring`
   (non-case-sensitive fuzzy match).
+ - **typeclass** (str or Typeclass, optional):  Limit the search only to
+  players of this typeclass.
 
 
 

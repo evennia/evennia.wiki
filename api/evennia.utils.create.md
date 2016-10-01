@@ -58,7 +58,7 @@ Models covered:
 -------------------
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L311)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -89,7 +89,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L309)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L311)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -120,7 +120,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L215)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L217)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None)
@@ -144,7 +144,7 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L261)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L263)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -213,7 +213,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L362)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L364)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -253,7 +253,7 @@ operations and is thus not suitable for play-testing the game.
 ```python
 create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
     interval=None, start_delay=None, repeats=None, persistent=None, \
-    autostart=True, report_to=None)
+    autostart=True, report_to=None, desc=None)
 ```
 
 
@@ -284,6 +284,7 @@ create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
  - **autostart** (bool):  If this Script will start immediately when
   created or if the `start` method must be called explicitly.
  - **report_to** (Object):  The object to return error messages to.
+ - **desc** (str):  Optional description of script
 
 
  > See evennia.scripts.manager for methods to manipulate existing
@@ -291,7 +292,7 @@ create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
 
 
 ### create_help_entry
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L215)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L217)]
 
 ```python
 create_help_entry(key, entrytext, category="General", locks=None)
@@ -315,7 +316,7 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L261)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L263)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -384,7 +385,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L362)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L364)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -424,7 +425,7 @@ operations and is thus not suitable for play-testing the game.
 ```python
 create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
     interval=None, start_delay=None, repeats=None, persistent=None, \
-    autostart=True, report_to=None)
+    autostart=True, report_to=None, desc=None)
 ```
 
 
@@ -455,6 +456,7 @@ create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
  - **autostart** (bool):  If this Script will start immediately when
   created or if the `start` method must be called explicitly.
  - **report_to** (Object):  The object to return error messages to.
+ - **desc** (str):  Optional description of script
 
 
  > See evennia.scripts.manager for methods to manipulate existing

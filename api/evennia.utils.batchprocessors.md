@@ -106,43 +106,43 @@ An example batch file is `contrib/examples/batch_example.ev`.
 Batch-code processor file syntax
 
 The Batch-code processor accepts full python modules (e.g. `batch.py`)
-that looks identical to normal Python files with a few exceptions that
-allows them to the executed in blocks. This way of working assures a
-sequential execution of the file and allows for features like stepping
-from block to block (without executing those coming before), as well
-as automatic deletion of created objects etc. You can however also run
-a batch-code Python file directly using Python.
+that looks identical to normal Python files. The difference from
+importing and running any Python module is that the batch-code module
+is loaded as a file and executed directly, so changes to the file will
+apply immediately without a server @reload.
 
-Code blocks are separated by python comments starting with special
-code words:
+Optionally, one can add some special commented tokens to split the
+execution of the code for the benefit of the batchprocessor's
+interactive- and debug-modes. This allows to conveniently step through
+the code and re-run sections of it easily during development.
 
-HEADER - this denotes commands global to the entire file, such as
-          import statements and global variables. They will
-          automatically be pasted at the top of all code
-          blocks. Observe that changes to these variables made in one
-          block is not preserved between blocks!
-CODE
-CODE (info)
-CODE (info) objname1, objname1, ... -
-           This designates a code block that will be executed like a
-           stand-alone piece of code together with any #HEADER
-           defined. (info) text is used by the interactive mode to
-           display info about the node to run.  <objname>s mark the
-           (variable-)names of objects created in the code, and which
-           may be auto-deleted by the processor if desired (such as
-           when debugging the script). E.g., if the code contains the
-           command myobj = create.create_object(...), you could put
-           'myobj' in the #CODE header regardless of what the created
-           object is actually called in-game.
-INSERT path.filename - This imports another batch_code.py file and
-          runs it in the given position.  paths are given as python
-          path. The inserted file will retain its own HEADERs which
-          will not be mixed with the HEADERs of the file importing
-          this file.
+Code blocks are marked by commented tokens alone on a line:
 
-The following variables are automatically made available for the script:
+#HEADER - This denotes code that should be pasted at the top of all
+         other code. Multiple HEADER statements - regardless of where
+         it exists in the file - is the same as one big block.
+         Observe that changes to variables made in one block is not
+         preserved between blocks!
+#CODE - This designates a code block that will be executed like a
+       stand-alone piece of code together with any HEADER(s)
+       defined. It is mainly used as a way to mark stop points for
+       the interactive mode of the batchprocessor. If no CODE block
+       is defined in the module, the entire module (including HEADERS)
+       is assumed to be a CODE block.
+#INSERT path.filename - This imports another batch_code.py file and
+      runs it in the given position. The inserted file will retain
+      its own HEADERs which will not be mixed with the headers of
+      this file.
 
-caller - the object executing the script
+Importing works as normal. The following variables are automatically
+made available in the script namespace.
+
+- `caller` -  The object executing the batchscript
+- `DEBUG` - This is a boolean marking if the batchprocessor is running
+            in debug mode. It can be checked to e.g. delete created objects
+            when running a CODE block multiple times during testing.
+            (avoids creating a slew of same-named db objects)
+
 
 Example batch.py file
 -----------------------------------
@@ -156,13 +156,17 @@ from types import basetypes
 
 GOLD = 10
 
-#CODE obj, obj2
+#CODE
 
 obj = create.create_object(basetypes.Object)
 obj2 = create.create_object(basetypes.Object)
 obj.location = caller.location
 obj.db.gold = GOLD
 caller.msg("The object was created!")
+
+if DEBUG:
+    obj.delete()
+    obj2.delete()
 
 #INSERT another_batch_file
 
@@ -175,14 +179,8 @@ script = create.create_script()
 
 **Module global variables**
 
-- **RE_CLEANBLOCK**
-- **CODE_INFO_HEADER**
-- **RE_CMD_SPLIT**
-- **ENCODINGS**
-- **RE_INSERT**
 - **BATCHCODE**
 - **BATCHCMD**
-- **RE_CODE_SPLIT**
 
 -------------------
 
@@ -204,7 +202,7 @@ script = create.create_script()
 -------------------
 
 ### read_batchfile
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L191)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L193)]
 
 ```python
 read_batchfile(pythonpath, file_ending=".py")
@@ -230,7 +228,7 @@ read_batchfile(pythonpath, file_ending=".py")
 
 
 ### tb_filename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L298)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L296)]
 
 ```python
 tb_filename(tb)
@@ -241,7 +239,7 @@ tb_filename(tb)
 
 
 ### tb_iter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L303)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L301)]
 
 ```python
 tb_iter(tb)
@@ -255,7 +253,7 @@ tb_iter(tb)
 -------------------
 
 ## BatchCodeProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L310)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L308)]
 
 
  > This implements a batch-code processor
@@ -267,7 +265,7 @@ tb_iter(tb)
 
 
 ### BatchCodeProcessor.code_exec
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L392)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L369)]
 
 ```python
 code_exec(self, code, extra_environ=None, debug=False)
@@ -280,16 +278,17 @@ code_exec(self, code, extra_environ=None, debug=False)
 #### Args:
  - **code** (str):  Code to run.
  - **extra_environ** (dict):  Environment variables to run with code.
- - **debug** (bool, optional):  Insert delete statements for objects.
+ - **debug** (bool, optional):  Set the DEBUG variable in the execution
+  namespace.
 
 #### Returns:
  - **err** (str or None):  An error code or None (ok).
 
 ### BatchCodeProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L316)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L314)]
 
 ```python
-parse_file(self, pythonpath, debug=False)
+parse_file(self, pythonpath)
 ```
 
 
@@ -298,27 +297,30 @@ parse_file(self, pythonpath, debug=False)
 
 #### Args:
  - **pythonpath** (str):  The dot-python path to the file.
- - **debug** (bool, optional):  Insert delete-commands for
-  deleting created objects.
 
 #### Returns:
- - **codeblocks** (list):  A list of all #CODE blocks.
+ - **codeblocks** (list):  A list of all #CODE blocks, each with
+  prepended #HEADER data. If no #CODE blocks were found,
+  this will be a list of one element.
 
 #### Notes:
-1. Lines starting with #HEADER starts a header block (ends other blocks)
-2. Lines starting with #CODE begins a code block (ends other blocks)
-3. #CODE headers may be of the following form:
-  #CODE (info) objname, objname2, ...
-4. Lines starting with #INSERT are on form #INSERT filename.
-5. All lines outside blocks are stripped.
-6. All excess whitespace beginning/ending a block is stripped.
+1. Code before a #CODE/HEADER block are considered part of
+  the first code/header block or is the ONLY block if no
+  #CODE/HEADER blocks are defined.
+2. Lines starting with #HEADER starts a header block (ends other blocks)
+3. Lines starting with #CODE begins a code block (ends other blocks)
+4. Lines starting with #INSERT are on form #INSERT filename. Code from
+  this file are processed with their headers *separately* before
+  being inserted at the point of the #INSERT.
+5. Code after the last block is considered part of the last header/code
+  block
 
 
 
 -------------------
 
 ## BatchCommandProcessor
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L246)]
 
 
  > This class implements a batch-command processor.
@@ -330,7 +332,7 @@ parse_file(self, pythonpath, debug=False)
 
 
 ### BatchCommandProcessor.parse_file
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L253)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L251)]
 
 ```python
 parse_file(self, pythonpath)
