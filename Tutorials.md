@@ -41,7 +41,8 @@ _Examples of designing new objects for your game world_
 - [Tutorial: Creating a vehicle](https://github.com/evennia/evennia/wiki/Tutorial:--Vehicles)
 - [Tutorial: Making an NPC shop](NPC shop Tutorial) (also advanced [EvMenu](EvMenu) usage)
 - [Tutorial: Building a Giant Mech](http://journal.imaginary-realities.com/volume-06/issue-01/building-a-mech-in-evennia/index.html) (published in Imaginary Realities, note that this tutorial doesn't work directly with the latest Evennia, but the principles are the same)
-- [Tutorial: Implementing an Overhead In Game Map](https://github.com/evennia/evennia/wiki/Implementing-an-Overhead-In-Game-Map) (also [Batch Code](https://github.com/evennia/evennia/wiki/Batch%20code%20processor) usage)
+- [Tutorial: Implementing a Static In Game Map](Static In Game Map) (also [Batch Code](Batch code processor) usage)
+- [Tutorial: Implementing a Dynamic In Game Map] (Dynamic In Game Map)
 
 ### Game mechanics tutorials
 
@@ -62,7 +63,7 @@ _Design various game systems and achieve particular effects._
 - [Hints: Asking the user a question and deal with the result](https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input)
 - [Hints: Designing commands that take time to finish](Command Duration)
 - [Hints: Adding cooldowns to commands](Command Cooldown)
-- [Tutorial: Mass and weight for objects](Objects with mass and weight)
+- [Tutorial: Mass and weight for objects](Mass and weight for objects)
 - [Hints: Show a different message when trying a non-existent exit](Default Exit Errors)
 - [Tutorial: Make automatic tweets of game statistics](https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats)
 
@@ -73,3 +74,10 @@ _Expanding Evennia's web presence._
 - [Tutorial: Website customization](Web Tutorial) - learn how to start customizing your game's web presence. 
 - [Tutorial: Build a web page displaying a game character](Web Character View Tutorial) - make a way to view your character on the web page.
 - [Tutorial: Web Character Generation](https://github.com/evennia/evennia/wiki/Web-Character-Generation/) - make a web-based character application form.
+
+### Evennia for [Engine]-Users
+
+_Hints for new users more familiar with other game engines._
+
+- [Evennia for Diku Users](Evennia for Diku Users) - read up on the differences between Diku style muds and Evennia.
+- [Evennia for MUSH Users](Evennia for MUSH Users) - an introduction to Evennia for those accustomed to MUSH-style servers.

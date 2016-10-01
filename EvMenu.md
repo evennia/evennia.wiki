@@ -34,7 +34,7 @@ EvMenu(caller, menu_data,
        options_formatter=evtable_options_formatter,
        node_formatter=underline_node_formatter,
        input_parser=evtable_parse_input,
-       persistent=False): 
+       persistent=False)
 
 ```
 
@@ -55,7 +55,7 @@ You don't need to store the EvMenu instance anywhere - the very act of initializ
 
 ## The Menu nodes
 
-The menu consists of a set of functions, either stored in a module or in a dictionary. These are are loaded into `EvMenu` as said above. A menu node must have one of the following possible signatures:
+The menu consists of a set of functions, either stored in a module or in a dictionary. These are loaded into `EvMenu` as said above. A menu node must have one of the following possible signatures:
 
 ```python
 def menunodename(caller):
@@ -73,7 +73,7 @@ def menunodename2(caller, raw_input):
 Each function must return two variables, 
 
  - `text` (str or tuple): This text will be displayed when the user reaches this node. If this is a tuple, then the first element of the tuple will be considered the displayed text and the second the help-text to display when the user enters the `help` command on this node. 
- - `options` (tuple or dict): This is a tuple of dictionaries, one dictionary for each option made available at this node. If only one option is available, the tuple can be skipped. If no option is returned, the Menu is exited immediately after the node has been executed. The `option` dictionary has the following possible keys: 
+ - `options` (tuple, dict or `None`): This is a tuple of dictionaries, one dictionary for each option made available at this node. If only one option is available, the tuple can be skipped. If the returned `options` is `None` (or the empty dict), the whole Menu is exited immediately after the node has been executed. The `option` dictionary has the following possible keys: 
   - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically be numbered `1..N` (in fact, the user will always be able to use the number, also if not given). If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. There should only be one `_default` per set of options.
   - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
   - `goto` (str): This is a node identifier (function name) to go to if this node is selected. 
@@ -473,3 +473,7 @@ The keys of the dictionary become the node identifiers. You can use any callable
 Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
 
 Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
+
+## Assorted notes
+
+The EvMenu is implemented using [Commands](Commands). When you start a new EvMenu, the user of the menu will be assigned a [CmdSet](Command Sets) with the commands they need to navigate the menu. This means that if you were to, from inside the menu, assign a new command set to the caller, *you may override the Menu Cmdset and kill the menu*. If you want to assign cmdsets to the caller as part of the menu, you should store the cmdset on `caller.ndb._menutree` and wait to actually assign it until the exit node.

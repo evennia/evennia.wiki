@@ -147,4 +147,15 @@ Now reload the server with `evennia reload` and visit the page in your browser. 
 
 Try updating the stats in-game and refresh the page in your browser. The results should show immediately.
 
+As an optional final step, you can also change your character typeclass to have a method called 'get_absolute_url'.
+```python
+# typeclasses/characters.py
+
+    # inside Character
+    def get_absolute_url(self):
+        from django.core.urlresolvers import reverse
+        return reverse('character:sheet', kwargs={'object_id':self.id})
+```
+Doing so will give you a 'view on site' button in the top right of the Django Admin Objects changepage that links to your new character sheet, and allow you to get the link to a character's page by using {{ object.get_absolute_url }} in any template where you have a given object.
+
 *Now that you've made a basic page and app with Django, you may want to read the full Django tutorial to get a better idea of what it can do. [You can find Django's tutorial here](https://docs.djangoproject.com/en/1.8/intro/tutorial01/).*

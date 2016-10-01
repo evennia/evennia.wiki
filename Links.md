@@ -1,14 +1,14 @@
-[](A long list of Evennia, MUD and other game-related resources.)
-This is a list of resources that may be useful for Evennia users and developers.
+[](A long list of Evennia, MU* and other game-related resources.)
+*A list of resources that may be useful for Evennia users and developers.*
 
 ### Evennia links
 
-- [Evennia's main portal page](http://www.evennia.com) - Main page that also groups RSS feeds to all updates.
+- [evennia.com](http://www.evennia.com) - Main Evennia portal page. Links to all corners of Evennia.
 - [Evennia github page](https://github.com/evennia/evennia) - Download code and read documentation.
 - [Evennia forums/mailing list](http://groups.google.com/group/evennia) - Web interface to our google group.
 - [Evennia development blog](http://evennia.blogspot.se/) - Musings from the lead developer.
 - [Evennia's manual on ReadTheDocs](http://readthedocs.org/projects/evennia/) - Read and download offline in html, PDF or epub formats.
-- [Evennia game directory](http://evennia-game-directory.appspot.com/) - An experimental automated listing of Evennia games.
+- [Evennia Game Index](http://evennia-game-index.appspot.com/) - An automated listing of Evennia games.
 
 ### Evennia game projects
 
@@ -18,17 +18,12 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [ArxMUSH](http://play.arxmush.org/) - A comprehensive MUSH done in Evennia, in beta-testing
 - [Nalvia](http://nalvia.net) - Open to try out! Telnet to `game.nalvia.net`, port `8000` (no webclient at this time)
 - [Ainneve](https://github.com/evennia/ainneve) - The Evennia example game (under development) ([forum](https://groups.google.com/forum/#!categories/evennia/ainneve)). 
-- [mu2chan](http://mu2ch.epac.to:8000/webclient/) ([repo](https://github.com/op-hui/mu2ch)) - Russian-only community built around the "mythology" of Russian message boards, using Evennia.
-- [Project Redshift](http://optionalrealities.com/forums/index.php?board=1.0) - Sci-fi RPI-mud under development, using Evennia.
 - [Eidy](http://www.eidy.org/) - Educational game project aiming to use Evennia in combination with a minecraft-like client. 
+- [nextRPI](https://github.com/cluebyte/nextrpi) - A github project for making a toolbox for people to make [RPI](http://www.topmudsites.com/forums/showthread.php?t=4804)-style Evennia games.
 - [Muddery](https://github.com/muddery/muddery) - A mud framework under development, based on Evennia. It has some specific design goals for building and extending the game based on input files. 
 [](- [Avaloria](http://code.google.com/p/avaloria/)(MUD under development, using Evennia))
 [](- [Latitude](https://github.com/dbenoy/latitude) (MUCK under development, using Evennia))
-- [ZetaCron Omega](http://zetacron-omega.webs.com/) - MUD under development, using Evennia.
-- [The Last Republic](http://lastrepublicmud.blogspot.se/) - RPMud under development, using Evennia.
-- [Arise and Wreak](https://anwmud.wordpress.com/) - MUD under development, using Evennia.
 - [Ellorias](https://sites.google.com/site/elloriasgame/) - MUD under development, using Evennia.
-- [Deep Shadows](https://www.deepshadowsmush.com/) - Shadowrun MUSH under development, using Evennia.
 - *[Language Understanding for Text games using Deep reinforcement learning](http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1)* ([PDF](http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf)) - MIT research paper using Evennia to train AIs. 
 - [Evennia-related repos on github](https://github.com/search?p=1&q=evennia)
 
@@ -38,16 +33,16 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 - [EvCast video series](https://www.youtube.com/playlist?list=PLyYMNttpc-SX1hvaqlUNmcxrhmM64pQXl) - Tutorial videos explaining installing Evennia, basic Python etc. 
 - [Evennia-docker](https://github.com/gtaylor/evennia-docker) - Evennia in a [Docker container](https://www.docker.com/) for quick install and deployment in just a few commands.
-- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only).
+- [EvenniaWinPE](https://github.com/tajmone/EvenniaWinPE) - An independently maintained 'portable' version of Evennia. It is created semi-regularly from the latest sources and ships with all dependencies pre-installed in a zip file (Windows only). _Note that this is currently over a year out-of-date_.
 - [Evennia's docs in Chinese](http://www.evenniacn.com/) - A translated mirror of a slightly older Evennia version. Announcement [here]
 (https://groups.google.com/forum/#!topic/evennia/3AXS8ZTzJaA).
+- [Evennia for MUSHers](http://musoapbox.net/topic/1150/evennia-for-mushers) - An article describing Evennia for those used to the MUSH way of doing things.
 - [vim-evennia](https://github.com/amfl/vim-evennia) - A mode for editing batch-build files (`.ev`) files in the [vim](http://www.vim.org/) text editor (Emacs users can use [evennia-mode.el](https://github.com/evennia/evennia/blob/master/evennia/utils/evennia-mode.el)). 
-- [Evennia on Ohloh](http://www.ohloh.net/projects/6906)
-- [Evennia on OpenHatch](http://openhatch.org/+projects/Evennia)
-- [Evennia on PyPi](http://pypi.python.org/pypi/Evennia%20MUD%20Server/Alpha)
+- [Evennia on Open Hub](https://www.openhub.net/p/6906)
+- [Evennia on OpenHatch](https://openhatch.org/projects/Evennia)
+- [Evennia on PyPi](https://pypi.python.org/pypi/Evennia-MUD-Server/)
 - [notimetoplay post](http://notimetoplay.org/2013/08/29/evennia-a-mud-building-toolkit/) about Evennia
 - [Evennia subreddit](http://www.reddit.com/r/Evennia/) (not much there yet though)
-- [Hosting Evennia on Webfaction](http://lotek.heavy.ch/evennia#Hosting) - Outdated instructions for setting up an older version of Evennia on Webfaction.
 
 ### General mud/game development ideas and discussions
 
@@ -57,9 +52,8 @@ This is a list of resources that may be useful for Evennia users and developers.
 - [MudConnector](http://www.mudconnect.com/) - Mud listing and forums
 - [MudBytes](http://www.mudbytes.net/) - Mud listing and forums
 - [Top Mud Sites](http://www.topmudsites.com/) - Mud listing and forums
-- [MudStandards wiki](http://www.mudstandards.org/MudStandards_Wiki) - An attempt at gathering protocol standards for MUD servers (no longer active).
 - [Planet Mud-Dev](http://planet-muddev.disinterest.org/) - A blog aggregator following blogs of current MUD development (including Evennia) around the 'net. Worth to put among your RSS subscriptions. 
-- Mud Dev mailing list archive ([mirror1](http://nilgiri.net/MUD-Dev-archive/)),([mirror2](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
+- Mud Dev mailing list archive ([mirror](http://www.disinterest.org/resource/MUD-Dev/)) - Influential mailing list active 1996-2004. Advanced game design discussions.
 - [Mud-dev wiki](http://mud-dev.wikidot.com/) - A (very) slowly growing resource on MUD creation.
 - [Mud Client/Server Interaction](http://cryosphere.net/mud-protocol.html) - A page on classic MUD telnet protocols.
 - [Mud Tech's fun/cool but ...](http://gc-taylor.com/blog/2013/01/08/mud-tech-funcool-dont-forget-ship-damned-thing/) - Greg Taylor gives good advice on mud design.
@@ -71,9 +65,9 @@ This is a list of resources that may be useful for Evennia users and developers.
 
 ### Literature
 
-- Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Covers everything you need to know and then some.
-- Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and is very easy to follow for a modern reader. Required reading if you think of implementing a sane game economic system.
+- Richard Bartle *Designing Virtual Worlds*  ([amazon page](http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167)) - Essential reading for the design of any persistent game world, written by the co-creator of the original game *MUD*. Published in 2003 but it's still as relevant now as when it came out. Covers everything you need to know and then some.
 - David M. Beazley *Python Essential Reference (4th ed)* ([amazon page](http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/)) - Our recommended book on Python; it not only efficiently summarizes the language but is also an excellent reference to the standard library for more experienced Python coders.
+- Richard Cantillon *An Essay on Economic Theory* ([free pdf](http://mises.org/books/essay_on_economic_theory_cantillon.pdf)) - A very good English translation of *Essai sur la Nature du Commerce en Général*, one of the foundations of modern economic theory. Written in 1730 but the translation is annotated and the essay is actually very easy to follow also for a modern reader. Required reading if you think of implementing a sane game economic system.
 
 ### Frameworks
 

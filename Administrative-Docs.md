@@ -4,6 +4,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 ### Installation and Early Life
 
 - [Choosing an SQL Server](Choosing An SQL Server)
+- [Setting up a MySQL Server](MySQL Setup)
 - [Getting Started - Installing Evennia](Getting Started)
 - [Starting, stopping, reloading and resetting Evennia](Start Stop Reload)
 - [Keeping your game up to date](Updating Your Game)
@@ -35,3 +36,5 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 
 - [Setting up your work environment with version control](Version Control)
 - [First steps coding with Evennia](First Steps Coding)
+- [Setting up a continuous integration build environment](Continuous Integration)
+

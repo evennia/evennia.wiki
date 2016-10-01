@@ -64,11 +64,9 @@ def menunode_shopfront(caller):
     shopname = caller.location.key     
     wares = caller.location.db.storeroom.contents  
 
-    #Wares includes all items inside the storeroom, including the 
-    #door! Let's remove that from our for sale list.
-    for ware in wares:
-        if ware.key=="door":
-            wares.remove(ware)
+    # Wares includes all items inside the storeroom, including the 
+    # door! Let's remove that from our for sale list.
+    wares = [ware for ware in wares if ware.key.lower() != "door"]
 
     text = "*** Welcome to %s! ***\n" % shopname    
     if wares:
@@ -159,11 +157,10 @@ class CmdBuy(Command):
         "Starts the shop EvMenu instance"        
         evmenu.EvMenu(self.caller, 
                       "typeclasses.npcshop",
-                      startnode="menunode_shopfront",
-                      allow_quit=True)
+                      startnode="menunode_shopfront")
 ```
 
-This will launch the menu. The `EvMenu` instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine. We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
+This will launch the menu. The `EvMenu` instance is initialized with the path to this very module - since the only global functions available in this module are our menu nodes, this will work fine (you could also have put those in a separate module). We now just need to put this command in a [CmdSet](Cmdsets) so we can add it correctly to the game: 
 
 ```python
 from evennia import CmdSet
@@ -251,7 +248,7 @@ class CmdBuildShop(Command):
         self.caller.msg("The shop %s was created!" % shop)
 ```
 
-Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@telelport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
+Our typeclass is simple and so is our `buildshop` command. The command (which is for Builders only) just takes the name of the shop and builds the front room and a store room to go with it (always named `"<shopname>-storage"`. It connects the rooms with a two-way exit. You need to add `CmdBuildShop` [to the default cmdset](Adding Command Tutorial#step-2-adding-the-command-to-a-default-cmdset) before you can use it. Once having created the shop you can now `@teleport` to it or `@open` a new exit to it. You could also easily expand the above command to automatically create exits to and from the new shop from your current location. 
 
 To avoid customers walking in and stealing everything, we create a [Lock](Locks) on the storage door. It's a simple lock that requires the one entering to carry an object named `<shopname>-storekey`. We even create such a key object and drop it in the shop for the new shop keeper to pick up.
 
@@ -264,7 +261,7 @@ To avoid customers walking in and stealing everything, we create a [Lock](Locks)
 We now have a functioning shop and an easy way for Builders to create it. All you need now is to `@open` a new exit from the rest of the game into the shop and put some sell-able items in the store room. Our shop does have some shortcomings: 
 
 - For Characters to be able to buy stuff they need to also have the `gold` Attribute set on themselves.
-- We manually remove the "door" exit from our items for sale. But what if there are other unsellable items in the store room? What is the shop owner walks in there - anyone in the store could then buy them for 1 gold.
+- We manually remove the "door" exit from our items for sale. But what if there are other unsellable items in the store room? What if the shop owner walks in there for example - anyone in the store could then buy them for 1 gold.
 - What if someone else were to buy the item we're looking at just before we decide to buy it? It would then be gone and the counter be wrong - the shop would pass us the next item in the list.
 
 Fixing these issues are left as an exercise. 

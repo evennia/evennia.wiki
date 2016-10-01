@@ -50,7 +50,7 @@ The command is not available to use until it is part of a [Command Set](Command 
         #[...]
         class CharacterCmdSet(default_cmds.CharacterCmdSet):
         
-            key = DefaultCharacter
+            key = "DefaultCharacter"
     
             def at_cmdset_creation(self):
     

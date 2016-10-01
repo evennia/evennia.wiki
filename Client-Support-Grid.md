@@ -17,7 +17,7 @@ Name                   | Version  | Comments
 [Zmud][6](Win)         | 7.21 | *UNTESTED*              
 [Cmud][7](Win)         | v3   | *UNTESTED*   
 [Potato][8]            | 2.0  | *UNTESTED* 
-[Mudlet][9]            | 3.0+ | *UNTESTED* 
+[Mudlet][9]            | 3.0+ | MXP on by default, but does not render HTML entity codes.
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | 0.9.9.4 | *UNTESTED* 
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes
@@ -26,6 +26,7 @@ Name                   | Version  | Comments
 [MUDMaster][15](IOS)   | 1.3.1 | *UNTESTED* 
 [BlowTorch][16](Andr)  | 1.1.3 | *UNTESTED*
 [Mukluk][17](Andr)     | 2015.11.20| Telnet NOP displays as spurious character. Has UTF-8/Emoji support.
+[Gnome-MUD][18](Unix)  | 0.11.2 | Telnet handshake errors. First (only) attempt at logging in fails.
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
@@ -44,3 +45,4 @@ Name                   | Version  | Comments
 [15]: https://itunes.apple.com/us/app/mudmaster/id341160033
 [16]: http://bt.happygoatstudios.com/
 [17]: https://play.google.com/store/apps/details?id=com.crap.mukluk
+[18]: https://github.com/GNOME/gnome-mud

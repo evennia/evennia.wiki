@@ -6,6 +6,8 @@ Evennia is its own webserver and hosts a default website and browser webclient.
 
 The Evennia website is a Django application that ties in with the MUD database. Since the website shares this database you could, for example, tell website visitors how many players are logged into the game at the moment, how long the server has been up and any other database information you may want. During development you can access the website by pointing your browser to `http://localhost:8000`. 
 
+> You may also want to set `DEBUG = True` in your settings file for debugging the website. You will then see proper tracebacks in the browser rather than just error codes. Note however that this will *leak memory a lot* (it stores everything all the time) and is *not to be used in production*. It's recommended to only use `DEBUG` for active web development and to turn it off otherwise.
+
 A Django (and thus Evennia) website basically consists of three parts, a [view](https://docs.djangoproject.com/en/1.9/topics/http/views/) an associated [template](https://docs.djangoproject.com/en/1.9/topics/templates/) and an `urls.py` file. Think of the view as the Python back-end and the template as the HTML files you are served, optionally filled with data from the back-end. The urls file is a sort of mapping that tells Django that if a specific URL is given in the browser, a particular view should be triggered. You are wise to review the Django documentation for details on how to use these components.
 
 Evennia's default website is located in [evennia/web/website](https://github.com/evennia/evennia/tree/master/evennia/web/website). In this folder you'll find the simple default view as well as subfolders `templates` and `static`. Static files are things like images, CSS files and Javascript. 
@@ -18,7 +20,44 @@ Example: To override or modify `evennia/web/website/template/website/index.html`
 
 The detailed description on how to customize the website is best described in tutorial form. See the [Web Tutorial](Web Tutorial) for more information.
 
+### Overloading Django views
+
+The Python backend for every HTML page is called a [Django view](https://docs.djangoproject.com/en/1.9/topics/http/views/). A view can do all sorts of functions, but the main one is to update variables data that the page can display, like how your out-of-the-box website will display statistics about number of users and database objects. 
+
+To re-point a given page to a `view.py` of your own, you need to modify `mygame/web/urls.py`. An [URL pattern](https://docs.djangoproject.com/en/1.9/topics/http/urls/) is a [regular expression](https://en.wikipedia.org/wiki/Regular_expression) that you need to enter in the address field of your web browser to get to the page in question. If you put your own URL pattern *before* the default ones, your own view will be used instead. The file `urls.py` even marks where you should put your change. 
+
+Here's an example: 
+
+```python
+# mygame/web/urls.py
+
+from django.conf.urls import url, include
+# default patterns
+from evennia.web.urls import urlpatterns
+
+# our own view to use as a replacement
+from web.myviews import myview
+
+# custom patterns to add
+patterns = [
+    # overload the main page view
+    url(r'^', myview, name='mycustomview'),
+]
+
+urlpatterns = patterns + urlpatterns
+
+```
+
+Django will always look for a list named `urlpatterns` which consists of the results of `url()` calls. It will use the *first* match it finds in this list. Above, we add a new URL redirect from the root of the website. It will now our own function `myview` from a new module `mygame/web/myviews.py`. 
+
+> If our game is found on `http://mygame.com`, the regular expression `"^"` means we just entered `mygame.com` in the address bar. If we had wanted to add a view for `http://mygame.com/awesome`, the regular expression would have been `^/awesome`. 
+
+Look at [evennia/web/website/views.py](https://github.com/evennia/evennia/blob/master/evennia/web/website/views.py#L82) to see the inputs and outputs you must have to define a view. Easiest may be to copy the default file to `mygame/web` to have something to modify and expand on. 
+
+Restart the server and reload the page in the browser - the website will now use your custom view. If there are errors, consider turning on `settings.DEBUG` to see the full tracebacks - in debug mode you will also log all requests in `mygame/server/logs/http_requests.log`. 
+
 ## Web client
+
 Evennia comes with a MUD client accessible from a normal web browser. During development you can try it at `http://localhost:8000/webclient`. The client consists of several parts, all under [evennia/web/webclient/](https://github.com/evennia/evennia/blob/master/evennia/web/webclient/):
 
  - `templates/webclient/webclient.html` and `templates/base.html` are the very simplistic django html templates describing the webclient layout. The `base.html` acts as a header that sets up all the basic stuff the client needs, so one only needs to modify the much cleaner `webclient.html`. 
