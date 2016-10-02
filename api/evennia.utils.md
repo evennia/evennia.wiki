@@ -13,6 +13,7 @@ functionality.
 
 - [evennia.utils](evennia.utils)
   - [evennia.utils.utils](evennia.utils.utils)
+  - [evennia.utils.text2html](evennia.utils.text2html)
   - [evennia.utils.spawner](evennia.utils.spawner)
   - [evennia.utils.search](evennia.utils.search)
   - [evennia.utils.prettytable](evennia.utils.prettytable)
@@ -24,6 +25,9 @@ functionality.
     - [evennia.utils.idmapper.manager](evennia.utils.idmapper.manager)
   - [evennia.utils.gametime](evennia.utils.gametime)
   - [evennia.utils.evtable](evennia.utils.evtable)
+  - [evennia.utils.evmore](evennia.utils.evmore)
+  - [evennia.utils.evmenu](evennia.utils.evmenu)
+  - [evennia.utils.evform](evennia.utils.evform)
   - [evennia.utils.eveditor](evennia.utils.eveditor)
   - [evennia.utils.dbserialize](evennia.utils.dbserialize)
   - [evennia.utils.create](evennia.utils.create)

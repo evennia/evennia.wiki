@@ -560,6 +560,7 @@ def api2md():
     from evennia.web import utils as webutils
     from evennia.server import portal, profiling
     from evennia.contrib import tutorial_examples, tutorial_world, egi_client
+    from evennia.utils import evmore, evmenu, evform,text2html
 
     packages = (evennia.objects,
                 evennia.players,
@@ -571,6 +572,9 @@ def api2md():
                 evennia.locks,
                 evennia.utils,
                 evennia.utils.idmapper,
+                evmore,
+                evmenu,
+                evform, text2html,
                 evennia.server,
                 portal,
                 profiling,

@@ -99,7 +99,7 @@ create_normal_player(session, name, password)
 
  > Use the create command to first create an account before logging in.
 
- > If you have spaces in your name, enclose it in quotes.
+ > If you have spaces in your name, enclose it in double quotes.
 
 
 
@@ -149,7 +149,7 @@ func(self)
 
  > This creates a new player account.
 
- > If you have spaces in your name, enclose it in quotes.
+ > If you have spaces in your name, enclose it in double quotes.
 
 
 

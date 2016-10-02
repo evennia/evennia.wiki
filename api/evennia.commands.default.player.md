@@ -157,7 +157,7 @@ func(self)
  > testing which colors your client support
 
  > Usage:
-  @color ansi|xterm256
+  @color ansi||xterm256
 
  > Prints a color map along with in-mud color codes to use to produce
  > them.  It also tests what is supported in your client. Choices are
