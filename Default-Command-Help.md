@@ -1950,7 +1950,7 @@ Belongs to the [cmdset](Command Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     testing which colors your client support
 
     Usage:
-      @color ansi|xterm256
+      @color ansi||xterm256
 
     Prints a color map along with in-mud color codes to use to produce
     them.  It also tests what is supported in your client. Choices are
@@ -2521,7 +2521,7 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 
     Use the create command to first create an account before logging in.
 
-    If you have spaces in your name, enclose it in quotes.
+    If you have spaces in your name, enclose it in double quotes.
 ```
 [open source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)
 
@@ -2545,7 +2545,7 @@ Belongs to the [cmdset](Command Sets) DefaultUnloggedin ([UnloggedinCmdSet](http
 
     This creates a new player account.
 
-    If you have spaces in your name, enclose it in quotes.
+    If you have spaces in your name, enclose it in double quotes.
 ```
 [open source (unloggedin.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/unloggedin.py)
 

@@ -261,18 +261,38 @@ remove_default(self)
 
  > This explicitly deletes only the default cmdset.
 
-### CmdSetHandler.has_cmdset
+### CmdSetHandler.has
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L540)]
 
 ```python
-has_cmdset(self, cmdset_key, must_be_default=False)
+has(self, cmdset, must_be_default=False)
 ```
 
 
- > checks so the cmdsethandler contains a cmdset with the given key.
+ > checks so the cmdsethandler contains a given cmdset
 
 #### Args:
- - **cmdset_key** (str):  Cmdset key to check
+ - **cmdset** (str or Cmdset):  Cmdset key, pythonpath or
+  Cmdset to check the existence for.
+ - **must_be_default** (bool, optional):  Only return True if
+  the checked cmdset is the default one.
+
+#### Returns:
+ - **has_cmdset** (bool):  Whether or not the cmdset is in the handler.
+
+### CmdSetHandler.has
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L540)]
+
+```python
+has(self, cmdset, must_be_default=False)
+```
+
+
+ > checks so the cmdsethandler contains a given cmdset
+
+#### Args:
+ - **cmdset** (str or Cmdset):  Cmdset key, pythonpath or
+  Cmdset to check the existence for.
  - **must_be_default** (bool, optional):  Only return True if
   the checked cmdset is the default one.
 
@@ -309,7 +329,7 @@ remove_default(self)
  > This explicitly deletes only the default cmdset.
 
 ### CmdSetHandler.reset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L558)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdsethandler.py#L576)]
 
 ```python
 reset(self)
