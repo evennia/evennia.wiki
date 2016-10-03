@@ -27,7 +27,6 @@ Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` 
 EvMenu(caller, menu_data,
        startnode="start",
        cmdset_mergetype="Replace", cmdset_priority=1,
-       cmdset_mergetype="Replace", cmdset_priority=1,
        auto_quit=True, auto_look=True, auto_help=True,
        cmd_on_exit="look",
        nodetext_formatter=dedent_strip_nodetext_formatter,
