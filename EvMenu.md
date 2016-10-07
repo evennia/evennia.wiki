@@ -376,6 +376,34 @@ To test this example menu, add `evennia.utils.evmenu.CmdTestMenu` to the default
 ```
 @py from evennia.utils.evmenu import EvMenu; EvMenu(self, 'evennia.utils.evmenu', startnode="test_start_node")
 ```
+## Defining nodes in a dictionary
+
+You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
+
+```python
+def mynode(caller):
+   # a normal menu node function
+   return text, options
+
+menutree = {"node1": mynode, 
+            "node2: lambda caller: (
+                      "This is the node text",
+                     ({"key": "lambda node 1",
+                       "desc": "go to node 1 (mynode)",
+                       "goto": "node1"},
+                      {"key": "lambda node 2",
+                       "desc": "go to thirdnode",
+                       "goto": "node3"})),
+             "node3": lambda caller, raw_input: (
+                       # ... etc ) }
+```
+
+The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
+
+Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
+
+Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
+
 
 ## Ask for simple input 
 
@@ -446,34 +474,6 @@ def yesno(caller, prompt, result):
 # ask the question
 get_input(caller, "Is Evennia great (Yes/No)?", yesno)
 ```
-
-## Defining nodes in a dictionary
-
-You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
-
-```python
-def mynode(caller):
-   # a normal menu node function
-   return text, options
-
-menutree = {"node1": mynode, 
-            "node2: lambda caller: (
-                      "This is the node text",
-                     ({"key": "lambda node 1",
-                       "desc": "go to node 1 (mynode)",
-                       "goto": "node1"},
-                      {"key": "lambda node 2",
-                       "desc": "go to thirdnode",
-                       "goto": "node3"})),
-             "node3": lambda caller, raw_input: (
-                       # ... etc ) }
-```
-
-The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
-
-Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
-
-Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
 
 ## Assorted notes
 
