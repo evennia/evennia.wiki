@@ -16,7 +16,7 @@ Name                   | Version  | Comments
 [MUSHclient][5](Win)   | 4.94 | NAWS reports full text area
 [Zmud][6](Win)         | 7.21 | *UNTESTED*              
 [Cmud][7](Win)         | v3   | *UNTESTED*   
-[Potato][8]            | 2.0  | *UNTESTED* 
+[Potato][8]            | 2.0  | Fails to connect to evennia servers with, 'Connection Refused' error.
 [Mudlet][9]            | 3.0+ | MXP on by default, but does not render HTML entity codes.
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
 [Atlantis][11](Mac)    | 0.9.9.4 | *UNTESTED* 
