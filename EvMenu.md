@@ -437,7 +437,7 @@ def callback(caller, prompt, user_input):
           True, stay in the prompt, which means this callback
           will be called again with the next user input.
     """
-    caller.msg("Asked '%s', you answered '%s'." % (prompt, user_input))
+    caller.msg("When asked '%s', you answered '%s'." % (prompt, user_input))
 
 get_input(caller, "Write something! ", callback)
 ```
@@ -447,7 +447,7 @@ This will show as
 ```
 Write something! 
 > Hello
-Asked 'Write something!', you answerered 'Hello'.
+When asked 'Write something!', you answered 'Hello'.
 ```
 
 Normally, the `get_input` function quits after any input, but as seen in the example docs, you could return True from the callback to repeat the prompt until you pass whatever check you want. 
