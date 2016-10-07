@@ -376,7 +376,7 @@ To test this example menu, add `evennia.utils.evmenu.CmdTestMenu` to the default
 ```
 @py from evennia.utils.evmenu import EvMenu; EvMenu(self, 'evennia.utils.evmenu', startnode="test_start_node")
 ```
-## Defining nodes in a dictionary
+### Defining nodes in a dictionary
 
 You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
 
