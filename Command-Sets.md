@@ -4,44 +4,13 @@ Command Sets are intimately linked with [Commands](Commands) and you should be f
 
 A *Command Set* (often referred to as a CmdSet or cmdset) is the basic unit for storing one or more *Commands*. A given Command can go into any number of different command sets. Storing Command classes in a command set is the *only* way to make the commands available to use in your game. 
 
-When storing a CmdSet on an object, will you make the commands in that command set available to the object or (with a flag set) to objects in the same room.
+When storing a CmdSet on an object, will you make the commands in that command set available to the object. An example is the default command set stored on new Characters. This command set contains all the useful commands, from `look` and `inventory` to `@dig` and `@reload` ([permissions](Locks#Permissions) then limit which players may use them, but that's a separate topic).
 
-An example is the default command set stored on new Characters. This command set contains all the useful commands, from `look` and `inventory` to `@dig` and `@reload` ([permissions](Locks#Permissions) then limit which players may use them, but that's a separate topic). 
+When a player enters a command, cmdsets from the Player, Character, its location and elsewhere are pulled together into a *merge stack*. This stack is merged together in a specific order to create a single "merged" cmdset, representing the pool of commands available at that very moment.
 
-> Important: Commands are identified uniquely by key *or* alias (see [Commands](Commands)). If any overlap exists, two commands are considered identical. Adding a Command to a command set that already has an identical command will *overload* the previous command. This is very important in order to easily overload default Evennia commands with your own, but you need be aware of this or you may accidentally "hide" your own command in your command set because you add a new one that happen to have a matching alias. 
-
-Another example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on.
-
-CmdSets can be stored either on game [Sessions](Sessions), [Objects](Objects) or on [Players](Players). There is also a special (Session-) command set used when Players are not yet logged into the game. 
+An example would be a `Window` object that has a cmdset with two commands in it: `look through window` and `open window`. The command set would be visible to players in the room with the window, allowing them to use those commands only there. You could imagine all sorts of clever uses of this, like a `Television` object which had multiple commands for looking at it, switching channels and so on. The tutorial world coming with Evennia showcases a dark room that replaces certain critical commands with its on versions because the Character cannot see. 
 
 If you want a quick start into defining your first commands and use them with command sets, you can head over to the [Adding Command Tutorial](Adding Command Tutorial) which steps through things without the explanations. 
-
-## Command Sets searched
-
-When a user issues a command, it is matched against the [merged](#adding-and-merging-command-sets) command sets available to the player at the moment. Which those are may change at any time (such as when the player walks into the room with the `Window` object described earlier). 
-
-The currently valid command sets are collected from the following sources:
-
-- The active cmdset on the Character object
-- The cmdsets of objects carried by the Character
-- The cmdset of the current location
-- The cmdset(s) of objects in the current location (this includes exits). Note that an object does not need to share its commands with its surroundings. This is controlled by its `call` [lock](Locks). For example, [Character objects](Objects) defaults to `call:false()` so that their command sets can only be accessed by themselves, not by other objects around them. Another example might be `call:inside()` to only make their commands available to objects inside them, or `cmd:holds()` to make their commands available only if they are held.
-- The cmdset defined on the [Player](Players) object controlling the character (we use the "Character" object as an example above, but since Characters are just normal Objects, this lookup is true for any object. An NPC or a Flower pot have commands made available to them in the same way). 
-- The [channel](Communications) commandset if any channels are available
-
-They are merged together according to their respective _priority order_ discussed further down.
-
-## Default command sets
-
-Evennia comes with four default cmdsets, used at different parts of the game or together. You can freely add more cmdsets and/or expand on these as you see fit. The "merge priority" below is important when joining cmdsets together: For merging a cmdset onto one set and not another, you need to let your new set have a priority between the two.  See further down for more explanations.
-
-- *DefaultSession*
-    (`mygame.commands.default_cmdsets.SessionCmdSet` - this is stored on the [Sessions](Sessions) once authenticated. This command set holds no commands by default. It is meant to hold session-specific OOC things, such as character-creation systems.  The default to use is set by `settings.CMDSET_SESSION`. This command set has a merge priority of `-20`. 
-- *DefaultPlayer* (`mygame.commands.default_cmdsets.PlayerCmdSet`) this is stored on the [Player](Players) and contains account-centric OOC commands, such as the commands for sending text to channels or admin commands for staff. It is set by `settings.CMDSET_PLAYER`.  Its merge priority is `-10`. 
-- *DefaultCharacter* (`mygame.commands.default_cmdsets.CharacterCmdSet`) - this is finally stored on Character objects and holds all IC commands available to that Character. This is the biggest cmdset. For it to be available to the player, the Character must be puppeted. The cmdset to use is set by `settings.CMDSET_CHARACTER`. Its merge priority is `0`.
-- *DefaultUnloggedin* (`mygame.commands.default_cmdsets.UnloggedinCmdSet`) - this cmdset holds the commands used before you have authenticated to the server, such as the login screen, connect, create character and so on. You can change the path to this set in `settings.CMDSET_UNLOGGEDIN`. This set is never merged together with the other sets so the merge priority (`0`) is not that relevant unless you want to expand the unlogged-in experience. 
-
-Except for the unloggedin cmdset, cmdsets stored on these various levels are merged "downward" in the connection hierarchy. So when merging (with the same priority), Session cmdsets are merged first, followed by Player and finally Character (so Character command overrule Player commands which overrule Session commands as it were).  See the next section for details about merge rules. 
 
 ## Defining Command Sets
 
@@ -116,12 +85,14 @@ An object can only have one "default" cmdset (but can also have none). This is m
 
 Command sets are often added to an object in its `at_object_creation` method. For more examples of adding commands, read the [Step by step tutorial](Adding Command Tutorial). Generally you can customize which command sets are added to your objects by using `self.cmdset.add()` or `self.cmdset.add_default()`. 
 
+> Important: Commands are identified uniquely by key *or* alias (see [Commands](Commands)). If any overlap exists, two commands are considered identical. Adding a Command to a command set that already has an identical command will *replace* the previous command. This is very important in order to easily overload default Evennia commands with your own, but you need be aware of this or you may accidentally "hide" your own command in your command set because you add a new one that happen to have a matching alias. 
+
 ### Properties on command sets
 
 There are a few extra flags one can set on CmdSets in order to modify how they work. All are optional and will be set to defaults otherwise.  Since many of these relate to *merging* cmdsets you might want to read up on [next section](Command-Sets#Adding_and_merging_command_sets) for some of these to make sense.
 
 - `key` (string) - an identifier for the cmdset. This is optional but should be unique; it is used for display in lists but also to identify special merging behaviours using the `key_mergetype` dictionary below.  - `mergetype` (string) - one of "*Union*", "*Intersect*", "*Replace*" or "*Remove*".  
-- `priority` (int) - This defines the merge order and higher priority sets will take priority during merging. This value must be greater or equal to `-100`. Most in-game sets should have priorities between `0` and `100`. Evennia default sets have priorities as follows (these can be changed if you want a different distribution): 
+- `priority` (int) - This defines the merge order of the merge stack - cmdsets will merge in rising order of priority with the highest priority set merging last. During a merger, the commands from the set with the higher priority will have precedence (just what happens depends on the [merge type](#adding-and-merging-command-sets)). If priority is identical, the order in the merge stack determines preference. The priority value must be greater or equal to `-100`. Most in-game sets should usually have priorities between `0` and `100`. Evennia default sets have priorities as follows (these can be changed if you want a different distribution): 
     - EmptySet: `-101` (should be lower than all other sets)
     - SessionCmdSet: `-20`
     - PlayerCmdSet: `-10`
@@ -129,27 +100,42 @@ There are a few extra flags one can set on CmdSets in order to modify how they w
     - ExitCmdSet: ` 101` (generally should always be available)
     - ChannelCmdSet: `101` (should usually always be available) - since exits never accept arguments, there is no collision between exits named the same as a channel even though the commands "collide".
 - `key_mergetype` (dict) - a dict of `key:mergetype` pairs. This allows this cmdset to merge differently with certain named cmdsets. If the cmdset to merge with has a `key` matching an entry in `key_mergetype`, it will not be merged according to the setting in `mergetype` but according to the mode in this dict. Please note that this is more complex than it may seem due to the [merge order](#adding-and-merging-command-sets) of command sets.  Please review that section before using `key_mergetype`.
-- `duplicates` (bool/None default `None`) - this determines what happens when merging same-priority cmdsets containing same-key commands together.
-    - `None` (default): No duplicates are allowed and the cmdset being merged "onto" the old one will take precedence. The result will be unique commands. *However*, the system will assume this value to be `True` for cmdsets on Objects, to avoid dangerous clashes. This is usually the safe bet. 
+- `duplicates` (bool/None default `None`) - this determines what happens when merging same-priority cmdsets containing same-key commands together. The`dupicate` option will *only* apply when merging the cmdset with this option onto one other cmdset with the same priority. The resulting cmdset will *not* retain this `duplicate` setting. 
+    - `None` (default): No duplicates are allowed and the cmdset being merged "onto" the old one will take precedence. The result will be unique commands. *However*, the system will assume this value to be `True` for cmdsets on Objects, to avoid dangerous clashes. This is usually the safe bet.
     - `False`: Like `None` except the system will not auto-assume any value for cmdsets defined on Objects.
-    - `True`: Same-named, same-prio commands will merge into the same cmdset.  This will lead to a multimatch error (the user will get a list of possibilities in order to specify which command they meant).  If this flag is set to `True`, the merged set can have multiple commands with the same key. This will usually lead to multi-match errors for the player. This is is useful e.g. for on-object cmdsets (example: There is a `red button` and a `green button` in the room. Both have a `press button` command, in cmdsets with the same priority. This flag makes sure that just writing `press button` will force the Player to define just which object's command was intended).
-- `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the player (nor from rooms) when building the merged set. Exit commands will still be included. This flag can have three values:
-    - `None` (default): Use the explicit `True/False` setting of some other cmdset (also lower-prio ones) merged with this one. If not set explicitly anywhere, this is the same as `False`.
-    - `True`/`False`: Explicitly turn on/off. If Multiple explicit settings are merged together, these take precendence in priority order. 
+    - `True`: Same-named, same-prio commands will merge into the same cmdset.  This will lead to a multimatch error (the user will get a list of possibilities in order to specify which command they meant). This is is useful e.g. for on-object cmdsets (example: There is a `red button` and a `green button` in the room. Both have a `press button` command, in cmdsets with the same priority. This flag makes sure that just writing `press button` will force the Player to define just which object's command was intended).
+- `no_objs` this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from objects around the player (nor from rooms or inventory) when building the merged set. Exit commands will still be included. This option can have three values:
+    - `None` (default): Passthrough of any value set explicitly earlier in the merge stack. If never set explicitly, this acts as `False`. 
+    - `True`/`False`: Explicitly turn on/off. If two sets with explicit `no_objs` are merged, priority determines what is used. 
 - `no_exits` - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from exits. This flag can have three values:
-    - `None` (default): Use the explicit `True/False` setting of some other cmdset (also lower-prio ones) merged with this one. If not set explicitly anywhere, this is the same as `False`.
-    - `True`/`False`: Explicitly turn on/off. If Multiple explicit settings are merged together, these take precendence in priority order. 
+    - `None` (default):  Passthrough of any value set explicitly earlier in the merge stack. If never set explicitly, this acts as `False`. 
+    - `True`/`False`: Explicitly turn on/off. If two sets with explicit `no_exits` are merged, priority determines what is used. 
 - `no_channels` (bool) - this is a flag for the cmdhandler that builds the set of commands available at every moment. It tells the handler not to include cmdsets from available in-game channels. This flag can have three values:
-    - `None` (default): Use the explicit `True/False` setting of some other cmdset (also lower-prio ones) merged with this one. If not set explicitly anywhere, this is the same as `False`.
-    - `True`/`False`: Explicitly turn on/off. If Multiple explicit settings are merged together, these take precendence in priority order. 
+    - `None` (default):  Passthrough of any value set explicitly earlier in the merge stack. If never set explicitly, this acts as `False`.
+    - `True`/`False`: Explicitly turn on/off. If two sets with explicit `no_channels` are merged, priority determines what is used. 
+
+## Command Sets searched
+
+When a user issues a command, it is matched against the [merged](#adding-and-merging-command-sets) command sets available to the player at the moment. Which those are may change at any time (such as when the player walks into the room with the `Window` object described earlier). 
+
+The currently valid command sets are collected from the following sources:
+
+- The cmdsets stored on the currently active [Session](Sessions). Default is the empty `SessionCmdSet` with merge priority `-20`.
+- The cmdsets defined on the [Player](Players). Default is the PlayerCmdSet with merge priority `-10`. 
+- All cmdsets on the Character/Object (assuming the Player is currently puppeting such a Character/Object). Merge priority `0`.
+- The cmdsets of all objects carried by the puppeted Character (checks the `call` lock). Will not be included if `no_objs` option is active in the merge stack.
+- The cmdsets of the Character's current location (checks the `call` lock). Will not be included if `no_objs` option is active in the merge stack. 
+- The cmdsets of objects in the current location (checks the `call` lock). Will not be included if `no_objs` option is active in the merge stack. 
+- The cmdsets of Exits in the location. Merge priority `+101`. Will not be included if `no_exits` *or* `no_objs` option is active in the merge stack.
+- The [channel](Communications) cmdset containing commands for posting to all channels the player or character is currently connected to. Merge priority `+101`. Will not be included if `no_channels` option is active in the merge stack.
+
+Note that an object does not *have* to share its commands with its surroundings. A Character's cmdsets should not be shared for example, or all other Characters would get multi-match errors just by being in the same room. The ability of an object to share its cmdsets is managed by its `call` [lock](Locks). For example, [Character objects](Objects) defaults to `call:false()` so that any cmdsets on them can only be accessed by themselves, not by other objects around them. Another example might be to lock an object with `call:inside()` to only make their commands available to objects inside them, or `cmd:holds()` to make their commands available only if they are held.
 
 ## Adding and merging command sets
 
 *Note: This is an advanced topic. It's very useful to know about, but you might want to skip it if this is your first time learning about commands.*
 
-CmdSets have the special ability that they can be *merged* together into new sets. This would happen if you, for example, did `object.cmdset.add(MyCmdSet)` on an object that already had a command set defined on it. The two sets will be evaluated and a temporary, *merged set* will be created out of the commands in both sets. Only the commands in this merged set is from that point available to use.
-
-Which of the ingoing commands end up in the merged set is defined by the *merge rule* and the relative *priorities* of the two sets.  Removing the latest added set will restore things back to the way it was before the addition.
+CmdSets have the special ability that they can be *merged* together into new sets. Which of the ingoing commands end up in the merged set is defined by the *merge rule* and the relative *priorities* of the two sets.  Removing the latest added set will restore things back to the way it was before the addition.
 
 CmdSets are non-destructively stored in a stack inside the cmdset handler on the object. This stack is parsed to create the "combined" cmdset active at the moment. CmdSets from other sources are also included in the merger such as those on objects in the same room (like buttons to press) or those introduced by state changes (such as when entering a menu). The cmdsets are all ordered after priority and then merged together in *reverse order*. That is, the higher priority will be merged "onto" lower-prio ones. By defining a cmdset with a merge-priority between that of two other sets, you will make sure it will be merged in between them. 
 The very first cmdset in this stack is called the *Default cmdset* and is protected from accidental deletion. Running `obj.cmdset.delete()` will never delete the default set. Instead one should add new cmdsets on top of the default to "hide" it, as described below.  Use the special `obj.cmdset.delete_default()` only if you really know what you are doing. 
@@ -222,7 +208,7 @@ class MyCmdSet(CmdSet):
 It is very important to remember that two commands are compared *both* by their `key` properties *and* by their `aliases` properties. If either keys or one of their aliases match, the two commands are considered the *same*. So consider these two Commands:
 
  - A Command with key "kick" and alias "fight"
- - A Command with key "punch" and alias "fight"
+ - A Command with key "punch" also with an alias "fight"
 
 During the cmdset merging (which happens all the time since also things like channel commands and exits are merged in), these two commands will be considered *identical* since they share alias. It means only one of them will remain after the merger. Each will also be compared with all other commands having any combination of the keys and/or aliases "kick", "punch" or "fight".
 
