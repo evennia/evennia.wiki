@@ -38,7 +38,7 @@ Example of a `TestCase` class:
     # the function we want to test
     from mypath import myfunc
     
-    TestObj(unittest.TestCase):
+    class TestObj(unittest.TestCase):
        "This tests a function myfunc."
     
        def test_return_value(self):
