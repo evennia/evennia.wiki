@@ -63,13 +63,13 @@ def menunodename(caller):
     # code
     return text, options
 
-def menunodename2(caller, raw_input):
+def menunodename2(caller, raw_string):
     # code
     return text, options  
 ```
 
  - `caller` (Object or Player): The object using the menu - usually a Character but could also be a Session or Player depending on where the menu is used. 
- - `raw_input` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
+ - `raw_string` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
 Each function must return two variables, 
 
@@ -78,7 +78,7 @@ Each function must return two variables,
   - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically be numbered `1..N` (in fact, the user will always be able to use the number, also if not given). If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. There should only be one `_default` per set of options.
   - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
   - `goto` (str): This is a node identifier (function name) to go to if this node is selected. 
-  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a *callable*, this should accept either one or two arguments (`caller` and optionally `raw_input`), same as a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`.
+  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a *callable*, this should accept either one or two arguments (`caller` and optionally `raw_string`), same as a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`.
 
 ### Example: Simple branching menu
 
@@ -394,7 +394,7 @@ menu_data = {"node1": mynode,
                       {"key": "lambda node 2",
                        "desc": "go to thirdnode",
                        "goto": "node3"})),
-             "node3": lambda caller, raw_input: (
+             "node3": lambda caller, raw_string: (
                        # ... etc ) }
 
 # start menu, assuming 'caller' is available from earlier
