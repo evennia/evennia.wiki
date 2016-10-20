@@ -385,7 +385,7 @@ def mynode(caller):
    # a normal menu node function
    return text, options
 
-menutree = {"node1": mynode, 
+menu_data = {"node1": mynode, 
             "node2: lambda caller: (
                       "This is the node text",
                      ({"key": "lambda node 1",
@@ -396,6 +396,10 @@ menutree = {"node1": mynode,
                        "goto": "node3"})),
              "node3": lambda caller, raw_input: (
                        # ... etc ) }
+
+# start menu, assuming 'caller' is available from earlier
+EvMenu(caller, menu_data, startnode="node1")
+
 ```
 
 The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
