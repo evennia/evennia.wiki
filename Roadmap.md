@@ -10,12 +10,19 @@ This concerns development of the Evennia web presence.
  
 1. ~~[#553](https://github.com/evennia/evennia/issues/553) Resolve web customization issues~~
 1. [#533](https://github.com/evennia/evennia/issues/533) Make a more convenient Player/Character creation web interface
-1. [#613](https://github.com/evennia/evennia/issues/613) Expand the webclient UI and featureset. ~~Allow the UI to be customizable.~~
+1. [#614](https://github.com/evennia/evennia/issues/614) Expand the webclient UI and featureset. ~~Allow the UI to be customizable.~~
 
 ## `contrib/` cleanup milestone
 
- * **Add unittests to all contribs** - this is maybe even more important than doing it for core, since contribs are not used regularly and may thus drift out of sync with core development. 
- * ~~[#588](https://github.com/evennia/evennia/issues/588) **Rework the Tutorial world**~~ into using the latest Evennia features. While a contrib, the TutorialWorld is recommended from the default Limbo desc and is something new users will commonly try out first.  Keeping it in good working condition and in sync with modern Evennia is important.
+ 1. [#1105](https://github.com/evennia/evennia/issues/1105) **Add unittests to all contribs** - this is maybe even more important than doing it for core, since contribs are not used regularly and may thus drift out of sync with core development. 
+ 1. ~~[#588](https://github.com/evennia/evennia/issues/588) **Rework the Tutorial world**~~ into using the latest Evennia features. While a contrib, the TutorialWorld is recommended from the default Limbo desc and is something new users will commonly try out first.  Keeping it in good working condition and in sync with modern Evennia is important.
+
+## API expansion milestone
+
+ 1. [#774](https://github.com/evennia/evennia/issues/774) **Expand settings used by unittests** - Make unittest framework possible to run with `gamedir/server/conf/settings.py` rather than only `evennia/settings_default.py`
+ 1. [#701](https://github.com/evennia/evennia/issues/701) **Enhanced idle connects** - Make idle connect mechanism not affect selected sessions like bots and (optionally) admins.
+ 1. [#1063](https://github.com/evennia/evennia/issues/701) **Rework webclient auto-logins** - make logout from webclient close connection rather than keep it. 
+
 
 ## PyPi package milestone
 
@@ -29,8 +36,10 @@ This concerns development towards an Evennia Pypi package, to allow for (eventua
  1. ~~**Merge manage.py into evennia.py**~~ for succinctness 
  1. [#120](https://github.com/evennia/evennia/issues/120) **Add more unittests** - this involves unittests for the main sub-packages in `evennia/`
  1. ~~[#846](https://github.com/evennia/evennia/issues/846) **Establish third-party-client support grid** - this will likely lead to updates in handhshake protocol and OOB extensions.~~
+ 1. [#905](https://github.com/evennia/evennia/issues/905) **Update i18n strings** - make the core of Evennia fully covered by internationalization strings.
  1. Finish [Web expansion milestone](https://github.com/evennia/evennia/wiki/Roadmap#Web_expansion_milestone) in order to present a coherent web presence.
- 1. **Move to a master/stable cycle** with formal releases (probably in a "stable" branch). Versioning scheme is not yet determined at this point.
+ 1. Finish [API expansion milestone](https://github.com/evennia/evennia/wiki/Roadmap#API_expansion_milestone)
+ 1. **Move to a master/stable cycle** with formal releases. Branch- and versioning scheme to be determined.
  1. An evennia **Pypi release package** for "stable" releases. 
 
 *To be continued ...*
