@@ -57,9 +57,26 @@ Example of a `TestCase` class:
 
 You might also want to read the [documentation for the unittest module](http://docs.python.org/library/unittest.html).
 
+## Using the EvenniaTest class
+
+Evennia offers a custom TestCase, the `evennia.utils.test_resources.EvenniaTest` class. This class initiates a range of useful properties on themselves for testing Evennia systems. Examples are `.player` and `.session` representing a mock connected Player and its Session and `.char1` and `char2` representing Characters complete with a location in the test database. These are all useful when testing Evennia system requiring any of the default Evennia typeclasses as inputs. See the full definition of the `EvenniaTest` class in [evennia/utils/test_resources.py](https://github.com/evennia/evennia/blob/master/evennia/utils/test_resources.py).
+
+```python
+# in a test module
+
+from evennia.utils.test_resources import EvenniaTest
+
+class TestObject(EvenniaTest):
+    def test_object_search(self):
+        # char1 and char2 are both created in room1
+        self.assertEqual(self.char1.search(self.char2.key), self.char2)
+        self.assertEqual(self.char1.search(self.char1.location.key), char1.location)
+        # ...
+```
+
 ## Testing in-game Commands
 
-In-game Commands are a special case. Tests for the default commands are put in `evennia/commands/default/tests.py`. This test suite is executed as part of running the `objects` test suite (since it lies outside Django's normal "app" structure). It also  supplies a few convenience functions for executing commands (notably creating a "fake" player session so as to mimic an actual command call). It also makes several test characters and objects available. For example `char1` is a "logged in" Character object that acts as the one calling the command. 
+In-game Commands are a special case. Tests for the default commands are put in `evennia/commands/default/tests.py`. This uses a custom `CommandTest` class that inherits from `evennia.utils.test_resources.EvenniaTest` described above. `CommandTest` supplies extra convenience functions for executing commands and check that their return values (calls of `msg()` returns expected values. It uses Characters and Sessions generated on the `EvenniaTest` class to call each class). 
 
 Each command tested should have its own `TestCase` class. Inherit this class from the `CommandTest` class in the same module to get access to the command-specific utilities mentioned.
 
@@ -177,3 +194,59 @@ Let's run our new test:
     Destroying test database for alias 'default'...
 
 Two tests were executed, since we have kept 'test_str' from last time.  In case of failure, you will get much more information to help you fix the bug.
+
+## Unit testing contribs with custom models
+
+A special case is if you were to create a contribution to go to the `evennia/contrib` folder that uses its [own database models](New Models). The problem with this is that Evennia (and Django) will only recognize models in `settings.INSTALLED_APPS`. If a user wants to use your contrib, they will be required to add your models to their settings file. But since contribs are optional you cannot add the model to Evennia's central `settings_default.py` file - this would always create your optional models regardless of if the user wants them. But at the same time a contribution is a part of the Evennia distribution and its unit tests should be run with all other Evennia tests using `evennia test evennia`.
+
+The way to do this is to only temporarily add your models to the `INSTALLED_APPS` directory when the test runs. here is an example of how to do it.
+
+> Note that this solution, derived from this [stackexchange answer](http://stackoverflow.com/questions/502916/django-how-to-create-a-model-dynamically-just-for-testing#503435) is currently untested! Please report your findings.
+
+```python
+# a file contrib/mycontrib/tests.py
+
+from django.conf import settings
+import django
+from evennia.utils.test_resources import EvenniaTest
+
+OLD_DEFAULT_SETTINGS = settings.INSTALLED_APPS
+DEFAULT_SETTINGS = dict(
+    INSTALLED_APPS=(
+        'contrib.mycontrib.tests',
+        ),
+    DATABASES={
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3"
+            }
+        },
+    SILENCED_SYSTEM_CHECKS=["1_7.W001"],
+    )
+
+class TestMyModel(EvenniaTest):
+    def setUp(self):
+
+        if not settings.configured:
+           settings.configure(**DEFAULT_SETTINGS)
+        django.setup()
+
+        from django.core.management import call_command
+        from django.db.models import loading
+        loading.cache.loaded = False
+        call_command('syncdb', verbosity=0)
+         
+    def tearDown(self):
+        settings.configure(**OLD_DEFAULT_SETTINGS)
+        django.setup()
+
+        from django.core.management import call_command
+        from django.db.models import loading
+        loading.cache.loaded = False
+        call_command('syncdb', verbosity=0)
+
+    # test cases below ...
+
+    def test_case(self):
+        # test case here
+```
+
