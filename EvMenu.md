@@ -335,7 +335,7 @@ def  test_displayinput_node(caller, raw_string):
     to the start node.
     """ % raw_string
     options = {"key": "_default",
-              "goto": "test_start_node"}
+               "goto": "test_start_node"}
     return text, options
 
 def test_end_node(caller):
@@ -386,7 +386,7 @@ def mynode(caller):
    return text, options
 
 menu_data = {"node1": mynode, 
-            "node2: lambda caller: (
+             "node2": lambda caller: (
                       "This is the node text",
                      ({"key": "lambda node 1",
                        "desc": "go to node 1 (mynode)",
