@@ -92,13 +92,15 @@ The call sign of the `msg` method looks like this:
     msg(text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
-For our purposes, what is important to know is that with the exception of `from_obj`, `session` and `options`, all keywords given to the `msg` method is the name of an *outputcommand* and its arguments. So `text` is such a command, taking a string as its argument. Here would be an example of a more complex command: 
+For our purposes, what is important to know is that with the exception of `from_obj`, `session` and `options`, all keywords given to the `msg` method is the name of an *outputcommand* and its arguments. So `text` is actually such a command, taking a string as its argument. The reason `text` sits as the first keyword argument is that it's so commonly used (`caller.msg("Text")` for example). Here are some examples
 
 ```python
+    msg("Hello!")   # using the 'text' outputfunc
+    msg(prompt="HP:%i, SP: %i, MP: %i" % (HP, SP, MP))
     msg(mycommand=((1,2,3,4), {"foo": "bar"}) 
+   
 ```
-
-This will launch the `mycommand` outputcommand, with the arguments and keyword arguments as specified. 
+Note the form of the `mycommand` outputfunction. This explicitly defines the arguments and keyword arguments for the function. In the case of the `text` and `prompt` calls we just specify a string - this works too: The system will convert this into a single argument for us later in the message path.
 
 ### Session 
 
@@ -112,6 +114,8 @@ In the *ServerSessionhandler*, the keywords from the `msg` method are collated i
     (commandname, (args), {kwargs})
 ```
 
+This will intelligently convert different input to the same form. So `msg("Hello")` will end up as an outputcommand `("text", ("Hello",), {})`. 
+
 This is also the point where [Inlinefuncs](https://github.com/evennia/evennia/wiki/TextTags#inline-functions) are parsed, depending on the session to receive the data. Said data is pickled together with the Session id then sent over the AMP bridge. 
 
 ### PortalSessionHandler
@@ -120,11 +124,11 @@ After the AMP connection has unpickled the data and paired the session id to the
 
 The situation is analogous to how inputfuncs work, except that protocols are fixed things that don't need a plugin infrastructure like the inputfuncs are handled. So instead of an "outputfunc", the handler looks for methods on the PortalSession with names of the form `send_<commandname>`. 
 
-For example, the common sending of text expects a PortalSession method `send_text`. This will be called as `send_text(*("You see ...",), **{})`. A special case is if no match was found, at which `send_default(cmdname, *args, **kwargs)` will be called.
+For example, the common sending of text expects a PortalSession method `send_text`. This will be called as `send_text(*("Hello",), **{})`. If the "prompt" outputfunction was used, send_prompt is called. In all other cases the `send_default(cmdname, *args, **kwargs)` will be called - this is the case for all client-custom outputcommands, like when wanting to tell the client to update a graphic or play a sound.
 
 ### PortalSession
 
-At this point it is up to the session to convert the command into a form understood by this particular protocol. For telnet, `send_text` will just send the argument as a string (since that is what telnet clients expect when "text" is coming) whearas the `send_text` of the webclient session will pack the command into a JSON structure before sending. 
+At this point it is up to the session to convert the command into a form understood by this particular protocol. For telnet, `send_text` will just send the argument as a string (since that is what telnet clients expect when "text" is coming). If `send_default` was called (basically everything that is not traditional text or a prompt), it will pack the data as an GMCP or MSDP command packet if the telnet client supports either (otherwise it won't send at all). If sending to the webclient, the data will get packed into a JSON structure at all times.
 
 ### Client
 
