@@ -20,7 +20,7 @@ from evennia import DefaultObject
 class TrainObject(DefaultObject):
 
     def at_object_creation(self):
-        #We'll add in code here later.
+        # We'll add in code here later.
         pass
 
 ```
