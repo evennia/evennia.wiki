@@ -50,7 +50,7 @@ Once you installed Evennia yourself it comes with its own tutorial - this shows 
 - SSL
 - TCP/websocket browser web client, with ajax/comet fallback for older browsers
 - HTTP - Website served by in-built webserver and connected to same database as game.
-- IRC/IMC2 - external IRC and/or IMC2 channels can be connected to in-game chat channels
+- IRC - external IRC channels can be connected to in-game chat channels
 - RSS feeds can be echoed to in-game channels (things like Twitter can easily be added)
 - Several different databases supported (SQLite3, MySQL, PostgreSQL, ...)
 
