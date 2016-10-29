@@ -59,7 +59,3 @@ Write `Hello!` in your IRC client window and it will appear in your normal chann
     [irc] Anna@#myevennia-test: Hello!
 
 Your Evennia gamers can now chat with users on external IRC channels!
-
-## Talking between IRC and IMC
-
-You can easily connect IRC and IMC by simply connecting them to the same Evennia channel. IMC connections are described on the [IMC2](IMC2) page.
