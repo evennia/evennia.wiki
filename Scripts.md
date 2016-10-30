@@ -18,9 +18,13 @@ A Script is very powerful and together with its ability to hold Attributes you c
 
 ## How to create and test your own Script types
 
-In-game you can try out scripts using the `@script` command. Try the following.
+In-game you can try out scripts using the `@script` command. Try the following to apply the script to your character.
 
     > @script self = bodyfunctions.BodyFunctions
+
+Or, if you want to inflict your flatulence script on another person, place or thing, try something like the following:
+
+    > @py self.location.search('matt').scripts.add('bodyfunctions.BodyFunctions')
 
 This should cause some random messages to appear at random intervals.  You can find this example in `evennia/contrib/tutorial_examples/bodyfunctions.py`.
 
