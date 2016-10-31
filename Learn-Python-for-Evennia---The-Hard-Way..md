@@ -8,6 +8,8 @@ Despite its name, LPTHW is not hard at all but instead teaches Python through a 
 #### [Learn Python the Hard Way](https://learnpythonthehardway.org/book/)
 
 ## Exercise 23
+If you haven't already, you should now have the knowledge necessary to install Evennia. Head over to the [Getting Started](https://github.com/evennia/evennia/wiki/Getting-Started) page for install instructions.
+
 Assuming you have completed exercises 1-22, you are beginning to learn how information is presented to the user, how a response is obtained, how that input is processed in some way by our code and a response returned. This basic interactivity loop serves as the fundamental foundation of all games. At its simplest, a text based game is just a long series of `print` `raw_input()` `print` loops and at its simplest Evennia is an engine for producing such loops, with one difference: So far your code has presented the user with a question with predicatble answers knowing how its response is to be processed.
 ```
 You see a Goblin.
@@ -87,4 +89,38 @@ CONNECTION_SCREEN = \
 {b=============================================================={n""" \
  % (settings.SERVERNAME, utils.get_evennia_version())
 ```
-With the exception of a few variable replacements and special colour tags, you'll see that we use just a string to populate our connection page. From that point there are a number of options which we helpfully communicate to the user through the help command. Let's review the `help` command:
+With the exception of a few variable replacements and special colour tags, you'll see that we use just a string to populate our connection page. From that point there are a number of options which we helpfully communicate to the user through the help command. Let's review the [`help` command](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py#L388):
+```Python
+class CmdUnconnectedHelp(COMMAND_DEFAULT_CLASS):
+    """
+    get help when in unconnected-in state
+    Usage:
+      help
+    This is an unconnected version of the help command,
+    for simplicity. It shows a pane of info.
+    """
+    key = "help"
+    aliases = ["h", "?"]
+    locks = "cmd:all()"
+
+    def func(self):
+        "Shows help"
+
+        string = \
+            """
+You are not yet logged into the game. Commands available at this point:
+  {wcreate{n - create a new account
+  {wconnect{n - connect with an existing account
+  {wlook{n - re-show the connection screen
+  {whelp{n - show this help
+  {wencoding{n - change the text encoding to match your client
+  {wscreenreader{n - make the server more suitable for use with screen readers
+  {wquit{n - abort the connection
+First create an account e.g. with {wcreate Anna c67jHL8p{n
+(If you have spaces in your name, use double quotes: {wcreate "Anna the Barbarian" c67jHL8p{n
+Next you can connect to the game: {wconnect Anna c67jHL8p{n
+You can use the {wlook{n command if you want to see the connect screen again.
+"""
+        self.caller.msg(string)
+```
+As you can see, the unloggedin help command is much like the unloggedin look command but instead of collecting a string from elsewhere it contains the string itself. These two are perhaps the simplest examples of commands in Evennia but commands can be as powerful and complicated as necessary with the whole power of Python at their disposal. The other [commands available at the connection screen](https://github.com/evennia/evennia/blob/master/evennia/commands/default/unloggedin.py) are significantly more complicated and whilst with experience and familiarity you will be able to understand these as well, it can be a relief that with Evennia these are already available and largely suitable for many game implementations. I'll return you now to LPTHW with Exercise 24 but as you progress through the lessons feel free to experiment with Evennia, try some tutorials and further familiarise yourself with it's codebase. A good place to start might reading some [in-game commands](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py) such as [`Look`](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L42), [`Inventory`](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L207), [`Get`](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L235), and [`Drop`](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L281).
