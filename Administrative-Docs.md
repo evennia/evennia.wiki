@@ -22,7 +22,6 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [The Connection Screen](Connection Screen)
 - [Guest Logins](Guest Logins)
 - [How to connect Evennia to IRC channels](IRC)
-- [How to connect Evennia to an IMC2 network](IMC2)
 - [How to connect Evennia to RSS feeds](RSS)
 - [How to connect Evennia to Twitter](https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter)
 
