@@ -12,7 +12,7 @@
 
 ### Evennia game projects
 
-*Let us know if you don't find your project here!*
+*If your game is online, please consider adding it to the [Evennia game index](http://games.evennia.com)!*
 
 - [The world of Cool battles](http://wcb.battlestudio.com/) - Open to try out! A fun combat-arena oriented Evennia game, code also available on github.
 - [ArxMUSH](http://play.arxmush.org/) - A comprehensive MUSH done in Evennia, in beta-testing
