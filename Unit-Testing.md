@@ -24,7 +24,9 @@ A temporary database will be instantiated to manage the tests. If everything wor
 
 Evennia's test suite makes use of Django unit test system, which in turn relies on Python's *unittest* module. 
 
-Evennia's tests are automatically detected in modules named `test*.py` anywhere in the library. 
+> If you want to help out writing unittests, take a look at Evennia's [coveralls.io page](https://coveralls.io/github/evennia/evennia). There you see which modules have any form of test coverage and which does not.
+
+Evennia's tests are automatically loaded from modules named `test*.py` anywhere in the library. 
 
 A `unittest.TestCase` class is used to test a single aspect or component in various ways. Each test case contains one ore more *test methods* - these define the actual tests to run. You can name the test methods anything you want as long as  the name starts with "`test_`".  Your `TestCase` class can also have a method `SetUp()`. This is run before each test, setting up and storing whatever preparations the test methods need. 
 
