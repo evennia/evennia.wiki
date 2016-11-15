@@ -76,7 +76,11 @@ See the [Web Tutorial](Web Tutorial) for more on how to customize the webclient.
 
 ## The Django 'Admin' Page
 
-Django comes with a built-in 'admin' website that you can access off of your own web page, by clicking the 'admin' section. It allows you to see information about different objects in your database, grouped by their corresponding model. It's possible to change how things appear in this webpage by customizing the 'admin' models, which appear in different `admin.py` files in evennia, as well as any new models you choose to add yourself (such as in the Web Character View Tutorial). Models are registered to the admin website by a call of `admin.site.register(model class, admin class)` inside an admin.py file, though it is an error to attempt to register any model that has already been registered. You can freely override any of the default evennia admin classes by, instead, doing `admin.site.unregister(model class)`, then following that with `admin.site.register` in one of your own admin.py files in a new app that you add.
+Django comes with a built-in [admin website](https://docs.djangoproject.com/en/1.10/ref/contrib/admin/). This is accessible by clicking the 'admin' button from your game website. The admin site allows you to see, edit and create objects in your database from a graphical interface.
+
+The behavior of default Evennia models are controlled by files `admin.py` in the Evennia package. New database models you choose to add yourself (such as in the Web Character View Tutorial) can/will also have `admin.py` files. New models are registered to the admin website by a call of `admin.site.register(model class, admin class)` inside an admin.py file. It is an error to attempt to register a model that has already been registered. 
+
+To overload Evennia's admin files you don't need to modify Evennia itself. To customize you can call `admin.site.unregister(model class)`, then follow that with `admin.site.register` in one of your own admin.py files in a new app that you add.
 
 ## More reading
 
