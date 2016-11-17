@@ -41,7 +41,7 @@ First we must defined the components we will use to display the map. First we de
 #mygame/world/map.py
 
 SYMBOLS = {
-        None : '.', # for rooms without sector_type Attribute 
+        None : ' . ', # for rooms without sector_type Attribute 
     	'you' : '[@]',
 	'SECT_INSIDE': '[.]'
 }
