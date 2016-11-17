@@ -239,7 +239,7 @@ Welcome to Evennia! Why not try [building something](Building Quickstart) next?
 
 ### Optional: Running under PyPy
 
-*Note: This is currently not tested with current Evennia*
+*Note: This is currently not working with current Evennia*
 
 Evennia can also be run under [PyPy](http://pypy.org), a fast alternative implementation of standard Python. Evennia under PyPy generally takes longer to start but may run faster once its up (just how much is currently untested so feel free to report your findings). 
 
@@ -251,11 +251,9 @@ Next you should create a new, separate virtual environment for your pypy-powered
 
 Replace `/usr/bin/pypy` with the full path to your PyPy binary on your system.
 
-Next you activate the virtual environment as normal. Make sure to install all dependencies within the virtual environment. If `pip` aborts with a message about "dependence is already satisfied", use the `--upgrade` option. This way PyPy-enhanced versions of the dependencies will be installed wherever applicable. 
+Next you activate the virtual environment as normal. Make sure to install all dependencies within the virtual environment. If `pip` aborts with a message about "dependence is already satisfied", use the `--upgrade` option. This way PyPy-enhanced versions of the dependencies will be installed wherever applicable. To install twisted you will need the `pypy-dev` package on Debian-derived linux distros.
 
-Download and configure Evennia as usual. Then just start it like this: 
-
-     pypy evennia.py start
+Download and install Evennia as usual. Then just start it with `evennia start` as usual.
 
 Inside the game you can do the following (as superuser) to test that PyPy is working: 
 
