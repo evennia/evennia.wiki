@@ -40,6 +40,8 @@ First we must defined the components we will use to display the map. First we de
 ```python
 #mygame/world/map.py
 
+# the symbol is identified with a key "sector_type" on the 
+# Room. Keys None and "you" must always exist. 
 SYMBOLS = {
         None : ' . ', # for rooms without sector_type Attribute 
     	'you' : '[@]',
@@ -197,13 +199,11 @@ def draw(self, room):
     if room == self.ch.location:
         self.start_loc_on_grid()
         self.worm_has_mapped[room] = [self.curX, self.curY]
-   
-    # map all other rooms
-    self.worm_has_mapped[room] = [self.curX, self.curY]
-    
-    self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
-    # here if you defined an attribute on a room that exists in
-    # your SYMBOLS dictionary is will update accordingly.   
+    else:
+        # map all other rooms
+        self.worm_has_mapped[room] = [self.curX, self.curY]
+        # this will use the sector_type Attribute or None if not set.
+        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
 ```
 
 In `self.start_loc_on_grid()`:
@@ -319,6 +319,8 @@ Below is the whole map.py for your reference:
 ```python
 #mygame/world/map.py
 
+# These are keys set with the Attribute sector_type on the room.
+# The keys None and "you" must always exist.
 SYMBOLS = {
     None : ' . ',  # for rooms without a sector_type attr
     'you' : '[@]',
@@ -380,14 +382,11 @@ class Map(object):
         if room == self.ch.location:
             self.start_loc_on_grid()
             self.worm_has_mapped[room] = [self.curX, self.curY]
-   
-        # map all other rooms
-        self.worm_has_mapped[room] = [self.curX, self.curY]
-    
-        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
-        # here if you defined an attribute on a room that exists in
-        # your SYMBOLS dictionary is will update accordingly.
-
+        else:
+            # map all other rooms
+            self.worm_has_mapped[room] = [self.curX, self.curY]
+            # this will use the sector_type Attribute or None if not set.
+            self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]      
 
     def median(self, num):
         lst = sorted(range(0, num))
