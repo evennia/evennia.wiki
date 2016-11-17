@@ -302,14 +302,17 @@ from world.map import Map
 class Room(DefaultRoom):
     
     def return_appearance(self, looker):
+        # [...]
         string = "%s\n" % Map(looker).show_map()
-        # [existing code that adds the room contents etc to the string] 
+        # Add the room description under the map     
+        string += "\n{c%s{n\n" % self.get_display_name(looker)
+        # [other existing code that adds the room contents etc to the string] 
         return string 
 ```
 
 Obviously this method of generating maps doesn't take into account of any doors or exits that are hidden.. etc.. but hopefully it serves as a good base to start with. Like previously mentioned, it is very important to have a solid foundation on rooms before implementing this. You can try this on vanilla evennia by using @tunnel and essentially you can just create a long straight/edgy non-looping rooms that will show on your in-game map. 
 
-Some other things you can do is implement this into a [Command](Commands) that displays with a larger radius, maybe with a legend and other features. 
+The above example will display the map above the room description. You could also use an [EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) to place description and map next to each other. Some other things you can do is to have a [Command](Commands) that displays with a larger radius, maybe with a legend and other features. 
 
 Below is the whole map.py for your reference:
 
