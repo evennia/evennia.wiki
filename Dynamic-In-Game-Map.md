@@ -35,10 +35,10 @@ Your current location is defined by the '@' while the '[.]'s are simply other ro
 
 ## Setting up the map display 
 
-First we must defined the components we will use to display the map. First we define the two symbols we will use for the map. Assuming your game folder is named `mygame`, we store create this code in `mygame/world/map.py.` 
+First we must define the components we will use to display the map. First we define the two symbols we will use for the map. These will correlate to an Attribute stored on the room. We also set up a symbol for when there is no such Attribute on the Room (like when you try out the map on an existing set of rooms). Assuming your game folder is named `mygame`, we create this code in `mygame/world/map.py.` 
 
 ```python
-#mygame/world/map.py
+# mygame/world/map.py
 
 # the symbol is identified with a key "sector_type" on the 
 # Room. Keys None and "you" must always exist. 
@@ -52,7 +52,7 @@ SYMBOLS = {
 The next step we start building the custom class `Map`. It will hold all methods we'll need.
 
 ```python
-#mygame/world/map.py
+# mygame/world/map.py
 
 class Map(object):
 
@@ -74,7 +74,7 @@ class Map(object):
 Before any sort of mapping can actually be done we need to create an empty display area and do some sanity checks on it by using the following methods.
 
 ```python
-#mygame/world/map.py
+# mygame/world/map.py
 
 class Map(object):
     ...
@@ -99,6 +99,8 @@ class Map(object):
 Before we can set our worm on its way, there is actually a science behind all this called 'Graph Traversing'. In Pseudo code what we are trying to accomplish is this:
 
 ```python
+# pseudo code
+
 def draw_room_on_map(room, max_distance):
     self.draw(room)
 
