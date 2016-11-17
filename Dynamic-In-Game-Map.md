@@ -316,7 +316,8 @@ Below is the whole map.py for your reference:
 #mygame/world/map.py
 
 SYMBOLS = {
-        'you' : '[@]',
+    None : ' . ',  # for rooms without a sector_type attr
+    'you' : '[@]',
     'SECT_INSIDE': '[.]'
 }
 
