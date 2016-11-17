@@ -65,14 +65,10 @@ Use as follows:
 
 ```python
     import evform
-
-    # create a new form from the template
+   
     form = evform.EvForm("path/to/testform.py")
 
-    (MudForm can also take a dictionary holding
-     the required keys FORMCHAR, TABLECHAR and FORM)
-
-    # add data to each tagged form cell
+    # add data to slots 1 - 9 on the form
     form.map(cells={1: "Tom the Bouncer",
                     2: "Griatch",
                     3: "A sturdy fellow",
@@ -82,15 +78,15 @@ Use as follows:
                     7: 18,
                     8: 10,
                     9:  3})
-    # create the EvTables
+    # create the EvTables for slots A and B 
     tableA = evform.EvTable("HP","MV","MP",
-                               table=[["**"], ["*****"], ["***"]],
-                               border="incols")
+                     table=[["**"], ["*****"], ["***"]],
+                     border="incols")
     tableB = evform.EvTable("Skill", "Value", "Exp",
-                               table=[["Shooting", "Herbalism", "Smithing"],
-                                      [12,14,9],["550/1200", "990/1400", "205/900"]],
-                               border="incols")
-    # add the tables to the proper ids in the form
+                     table=[["Shooting", "Herbalism", "Smithing"],
+                            [12,14,9],["550/1200", "990/1400", "205/900"]],
+                     border="incols")
+    # add the tables to the slots
     form.map(tables={"A": tableA,
                      "B": tableB}
 
