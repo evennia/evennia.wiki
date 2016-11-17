@@ -188,7 +188,8 @@ def start(caller):
     return text, options
 
 def check_username(caller, raw_text):
-    if not check_username(raw_text):
+    # we assume lookup_username() exists
+    if not lookup_username(raw_text): 
         text = "Username not found. Try again"
         options = ({"key": "_default",
                     "goto": "check_username"},
@@ -206,8 +207,9 @@ def check_password(caller, raw_text):
     nattempts = caller.ndb.password_attempts or 1
     if nattempts > 3:
         caller.msg("Too many failed attempts. Logging out"). 
-        # [disconnect caller here]       
-    elif not check_password(raw_text):
+        # [disconnect caller here]  
+    # we assume validate_password() exists     
+    elif not validate_password(raw_text):
         text = "Password error. Try again:"
         caller.ndb.password_attempts += 1
         options = {"key": "_default",
