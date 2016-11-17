@@ -302,8 +302,9 @@ from world.map import Map
 class Room(DefaultRoom):
     
     def return_appearance(self, looker):
-        # [...]
-        looker.msg("%s" % Map(looker).show_map)
+        string = "%s\n" % Map(looker).show_map()
+        # [existing code that adds the room contents etc to the string] 
+        return string 
 ```
 
 Obviously this method of generating maps doesn't take into account of any doors or exits that are hidden.. etc.. but hopefully it serves as a good base to start with. Like previously mentioned, it is very important to have a solid foundation on rooms before implementing this. You can try this on vanilla evennia by using @tunnel and essentially you can just create a long straight/edgy non-looping rooms that will show on your in-game map. 
