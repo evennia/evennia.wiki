@@ -239,21 +239,23 @@ Welcome to Evennia! Why not try [building something](Building Quickstart) next?
 
 ### Optional: Running under PyPy
 
-*Note: This is currently not working with current Evennia*
+*Note: This is currently not working with latest Evennia under Linux. More testing is needed.*
 
-Evennia can also be run under [PyPy](http://pypy.org), a fast alternative implementation of standard Python. Evennia under PyPy generally takes longer to start but may run faster once its up (just how much is currently untested so feel free to report your findings). 
+[PyPy](http://pypy.org) is a fast alternative implementation of standard Python. Evennia under PyPy generally takes longer to start but may run faster once its up (just how much is currently untested so feel free to report your findings). 
 
-You first need to download and install PyPy. See the [PyPy](http://pypy.org) homepage for instructions. This may be the most tricky step depending on your operating system. Read the instructions on the PyPy homepage carefully.
+You first need to download and install PyPy. If you are on a Debian-derived system you can install it like this: 
 
-Next you should create a new, separate virtual environment for your pypy-powered server:
+    sudo apt-get install pypy pypy-dev
+
+If PyPy is not available as a package for your system, see the [PyPy](http://pypy.org) homepage for instructions.
+
+Next you should create a new, separate virtual environment for your pypy-powered server and make sure it uses the pypy interpreter instead of the normal cPython one:
 
     virtualenv pypyenv --python=/usr/bin/pypy
 
-Replace `/usr/bin/pypy` with the full path to your PyPy binary on your system.
+Replace `/usr/bin/pypy` with the full path to the installed PyPy binary on your system.
 
-Next you activate the virtual environment as normal. Make sure to install all dependencies within the virtual environment. If `pip` aborts with a message about "dependence is already satisfied", use the `--upgrade` option. This way PyPy-enhanced versions of the dependencies will be installed wherever applicable. To install twisted you will need the `pypy-dev` package on Debian-derived linux distros.
-
-Download and install Evennia as usual. Then just start it with `evennia start` as usual.
+Next, activate the new virtual environment and install with `pip install -e evennia` as normal. PyPy-enhanced versions of the dependencies will be installed wherever applicable. Use an existing game folder or create a new one as needed. Start Evennia as normal with `evennia start`. 
 
 Inside the game you can do the following (as superuser) to test that PyPy is working: 
 
