@@ -19,7 +19,7 @@ Name                   | Version  | Comments
 [Potato][8]            | 2.0.0b16  | No MXP, MCCP support. Win 32bit does not understand "localhost", must use `127.0.0.1`.
 [Mudlet][9]            | 3.0+ | MXP on by default, but does not render HTML entity codes.
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
-[Atlantis][11](Mac)    | 0.9.9.4 | *UNTESTED* 
+[Atlantis][11](Mac)    | 0.9.9.4 | Autoconnect [issue](https://github.com/evennia/evennia/issues/1122). 
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes
 [BeipMU][13](Win)      | 3.0.250 | No MXP/UTF-8 support
 [MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
