@@ -28,7 +28,7 @@ Name                   | Version  | Comments
 [Mukluk][17](Andr)     | 2015.11.20| Telnet NOP displays as spurious character. Has UTF-8/Emoji support.
 [Gnome-MUD][18](Unix)  | 0.11.2 | Telnet handshake errors. First (only) attempt at logging in fails.
 [Spyrit][19](Mac, Win, Linux)| 0.4 | *UNTESTED*
-[JamochaMUD][20]       |4.7|*UNTESTED* 
+[JamochaMUD][20]       |4.7| Does not support ANSI within MXP text.
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
