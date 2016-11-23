@@ -42,6 +42,8 @@ You can also reload the server from outside the game:
 
 This is very useful if you are testing new functionality and introduce some critical error that makes it impossible for Evennia to load your module. If the module in question is, for example, describing your in-game Character, this may mean that you can't enter commands in-game anymore. A terminal-line `evennia reload` (or `evennia start` if the server itself couldn't recover from the error) will get everything going again once the bug in your code is fixed.
 
+> External reloading from the command line is not supported on the Windows platform. This is due to limitations in Windows signal handling. To reload the server on Windows, use `@reload` from in-game. You can also use `evennia stop && evennia start` for a cold restart. A cold restart will kick everyone but may be necessary if you introduced a syntax error causing the in-game `@reload` command to not be possible to load.  
+
 ## Resetting
 
 *Resetting* is the equivalent of a "cold reboot" of the Server component - it will restart but will behave as if it was fully shut down. You initiate a reset using the `@reset` command from inside the game. As opposed to a "real" shutdown, no players will be disconnected during a reset. A reset will however purge all non-persistent scripts and will call `at_server_shutdown()` hooks. It can be a good way to clean unsafe scripts during development, for example. 
