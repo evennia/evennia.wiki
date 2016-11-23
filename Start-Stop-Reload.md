@@ -61,6 +61,8 @@ From command line you do
 
 You will see messages of both Server and Portal closing down. All players will see the shutdown message and then be disconnected. The same effect happens if you press `Ctrl+C` while the server runs in interactive mode. 
 
+> If you run Windows you will be asked "Terminate batch job (Y/N)?" multiple times in a row. This is an annoying practice of Windows console that can't be turned off. Instead of entering `Y` over and over you can press `Ctrl+C` once to bypass the questions. There are supposedly third-party replacements for the Windows Console that allows to turn this off, report your findings!
+
 ## Django options
 
 The `evennia` program will also pass-through options used by the `django-admin`. These operate on the database in various ways. 
