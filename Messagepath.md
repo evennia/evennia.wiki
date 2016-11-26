@@ -47,7 +47,7 @@ This inputcommand-structure is pickled together with the unique session-id of th
 
 ### ServerSessionHandler
 
-On the Server side, the AMP unpickles the data and associates the session id with the server-side [Session](Session). Data and Session are passed to the server-side `SessionHandler.input_in`. Here, the inputcommand's name is compared against the names of all the *inputfuncs* registered with the server. 
+On the Server side, the AMP unpickles the data and associates the session id with the server-side [Session](Session). Data and Session are passed to the server-side `SessionHandler.data_in`. Here, the inputcommand's name is compared against the names of all the *inputfuncs* registered with the server. 
 
 The inputfuncs are named the same as the inputcommand they are supposed to handle, so the (default) inputfunc for handling our "look" command is called "text". These are just normal functions and one can plugin new ones by simply putting them in a module where Evennia looks for such functions. 
 
