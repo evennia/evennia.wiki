@@ -29,6 +29,7 @@ Name                   | Version  | Comments
 [Gnome-MUD][18](Unix)  | 0.11.2 | Telnet handshake errors. First (only) attempt at logging in fails.
 [Spyrit][19]           | 0.4 | No MXP, OOB support.
 [JamochaMUD][20]       | 5.2 | Does not support ANSI within MXP text.
+[DuckClient][21](Chrome)| 3.8 | *UNTESTED*
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
@@ -50,3 +51,4 @@ Name                   | Version  | Comments
 [18]: https://github.com/GNOME/gnome-mud
 [19]: https://spyrit.ierne.eu.org/
 [20]: http://jamochamud.org/
+[21]: http://duckclient.com/
