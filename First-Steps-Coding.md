@@ -20,7 +20,7 @@ We will add some simple rpg attributes to our default Character. In the next sec
 1. Edit `mygame/typeclasses/characters.py` and modify the `Character` class.  The `at_object_creation` method also exists on the `DefaultCharacter` parent and will overload it. The `get_abilities` method is unique to our version of `Character`.
  
     ```python
-    class Character(DefaultCharacter)
+    class Character(DefaultCharacter):
         # [...]
         def at_object_creation(self):
             """
@@ -70,6 +70,20 @@ This will re-run `at_object_creation` on yourself (in code you can use the `Char
 ```
 
 See the [Object Typeclass tutorial](Adding Object Typeclass tutorial) for more help and the [Typeclasses](Typeclasses) and [Attributes](Attributes) page for detailed documentation about Typeclasses and Attributes. 
+
+#### Trouble Shooting: Updating yourself
+
+One may experience errors for a number of reasons. Perhaps the most common is a spelling mistake or omission leading to a SyntaxError. The following example is what it looks like if you leave out a colon from the end of a class function: ```def at_object_creation(self)```
+
+The web client will reload without issue however the command prompt will raise the error, pointing out the offending file and location:
+```
+Traceback (most recent call last):
+File "C:\yourgame\typeclasses\characters.py", line 33
+     def at_object_creation(self)
+                                 ^
+SyntaxError: invalid syntax
+```
+If you fail to spot the error Evennia will attempt to continue running. Following the tutorial in the client the `@py self.get_abilities()` will return the right response `(None, None, None)`. However when attempting to `@typeclass/force self` you will get the response: `AttributeError: 'DefaultObject' object has no attribute 'get_abilities'`. Although your player should be a CharacterObject, when that code has an error Evennia will default to code that doesn't have an error which in this case is DefaultObject in order to keep your MUD running. If you see this response you might just have a SyntaxError.
 
 ### Add a new default command
 
