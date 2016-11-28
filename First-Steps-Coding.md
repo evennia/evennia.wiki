@@ -73,9 +73,9 @@ See the [Object Typeclass tutorial](Adding Object Typeclass tutorial) for more h
 
 #### Trouble Shooting: Updating yourself
 
-One may experience errors for a number of reasons. Perhaps the most common is a spelling mistake or omission leading to a SyntaxError. The following example is what it looks like if you leave out a colon from the end of a class function: ```def at_object_creation(self)```
+One may experience errors for a number of reasons. Perhaps the most common is a spelling mistake, wrong indentation or code omission leading to a `SyntaxError`. The following example is what it looks like if you leave out a colon from the end of a class function like so: ```def at_object_creation(self)```.
 
-The web client will reload without issue however the command prompt will raise the error, pointing out the offending file and location:
+The client will reload without issue. *However*, if you look at the terminal/console (i.e. not in-game), you will see Evennia complaining about the offending file and location:
 ```
 Traceback (most recent call last):
 File "C:\yourgame\typeclasses\characters.py", line 33
@@ -83,7 +83,13 @@ File "C:\yourgame\typeclasses\characters.py", line 33
                                  ^
 SyntaxError: invalid syntax
 ```
-If you fail to spot the error Evennia will attempt to continue running. Following the tutorial in the client the `@py self.get_abilities()` will return the right response `(None, None, None)`. However when attempting to `@typeclass/force self` you will get the response: `AttributeError: 'DefaultObject' object has no attribute 'get_abilities'`. Although your player should be a CharacterObject, when that code has an error Evennia will default to code that doesn't have an error which in this case is DefaultObject in order to keep your MUD running. If you see this response you might just have a SyntaxError.
+If you fail to spot the error Evennia will still continue running. Following the tutorial in the client the `@py self.get_abilities()` will return the right response `(None, None, None)`. However when attempting to `@typeclass/force self` you will get the response: 
+
+```python
+    AttributeError: 'DefaultObject' object has no attribute 'get_abilities'
+```
+
+The full error will show in the terminal/console but this is confusing since you did add `get_abilities` before. Note however what the error says - you (`self`) should be a `Character` but the error talks about `DefaultObject`. What has happened is that due to your unhandled `SyntaxError` earlier, Evennia could not load the `character.py` module at all (it's not valid Python). Rather than crashing Evennia handles this by temporarily falling back to a safe default -  `DefaultObject` - in order to keep your MUD running. Fix the original `SyntaxError` and reload the server. Evennia will then be able to use your modified `Character` class again and things should work.
 
 ### Add a new default command
 
