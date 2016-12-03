@@ -21,7 +21,7 @@ For you who are extremely impatient, here's the gist of getting a vanilla Evenni
 1. `cd mygame`
 1. `evennia migrate`
 1. `evennia start` (make sure to make a  superuser when asked)
-Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000`. 
+Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (or `128.0.0.1:4000` if your OS does not recognize `localhost`).
 
 There is also a [video tutorial on installing Evennia](https://youtu.be/tjiS2Bx5xb0) made by one of our devs, check it out!
 
@@ -230,7 +230,7 @@ Use `evennia -h` to get help on more launch options or see the [Running Evennia]
 
 ### Step 4: Connecting to the server
 
-The Evennia server is now up and running. You should be able to login with any traditional mud client or telnet client using the name and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. 
+The Evennia server is now up and running. You should be able to login with any traditional mud client or telnet client using the name and password you specified when syncing the database. If you are just testing the server out on your local machine, the server name will most likely be `localhost` whereas the port used by default is `4000`. If `localhost` is not recognized (can happen on Windows), use `127.0.0.1` instead.
 
 If the defaults are not changed, Evennia will also start its own Twisted-based web server on port 8000. Point  your web browser to `http://localhost:8000/`. The *admin interface* allows you to edit the game database online and you can connect directly to the game by use of our web client.
 
