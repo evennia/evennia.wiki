@@ -109,6 +109,77 @@ You notice this by Evennia telling you that the Server/Portal is "already runnin
 
 If there is a problem Evennia will tell you it cannot signal the system to close and that the pid files are "stale". Fixing this is simple - just delete `portal.pid` and/or `server.pid` and start anew.
 
+## Optional: GNU Screen script
+
+_This is considered an advanced section._
+
+When running Evennia on a remote server you may want to disconnect from the server while keeping Evennia running. The problem with disconnecting from the terminal you started Evennia in is that you may find that your `@reload` command no longer works - Evennia will shut down and won't come back up again. The reason for this is, briefly, that besides the Portal and Server, a third program starts, called the *runner*. All this does is to monitor the Server for if it shuts down - and if it does in a particular way it restarts it. This is why `@restart` (or `evennia reload`) works. If you kill the terminal though, you will kill the little runner program so it cannot catch the reload. 
+
+Enter [Gnu Screen](https://en.wikipedia.org/wiki/GNU_Screen). Screen is a standard Linux/Unix program for managing terminal sessions. If you control the server you can install it (on Debian derivatives) with `apt-get install screen`. Most remote server solutions will offer screen by default or you should easily be able to request it be installed. Screen allows you to disconnect from a terminal and instead of killing it, just keep it running in the background. You can later "attach" to it again and continue where you were. 
+
+First, make sure that you can start Evennia manually. Next copy the following code to a new text file named `start_evennia.sh`.
+
+```bash
+# /bin/bash 
+#------------------------------------------------------------
+#
+# GNU Screen startup script
+#
+# This script is meant for auto-starting Evennia on a Linux server
+# with the standard GNU Screen program installed. Evennia will be
+# launched inside a detached Screen session, you can then connect
+# to with screen -r <gamename>. This will make sure that the 
+# runner reload process is not killed when logging out of the server.
+#
+# Make sure Evennia can be started manually before using this,
+# then change the GAMENAME, VIRTUALENV and GAMEDIR vars below
+# to match your game.
+# 
+#------------------------------------------------------------
+
+# Change to fit your game
+
+GAMENAME="YourGameName"
+VIRTUALENV="/full/path/to/your/python/virtual/env"
+GAMEDIR="/full/path/to/your/game/dir"
+
+#------------------------------------------------------------
+
+# start GNU Screen then run it with this same script, making sure to
+# not start Screen on the second call (the stuff on the later lines
+# will then be fed to the Script session)
+if [ -z "$STY" ]; then exec screen -d -m -S $"GAMENAME" /bin/bash "$0"; fi
+
+# We start Evennia inside the GNU Screen session
+source $"VIRTUALENV"/bin/activate
+cd $"GAMEDIR"
+evennia start 
+
+# We have to do this final call to make sure Screen 
+# doesn't exit at the end of this script
+exec sh
+``` 
+
+Make sure to read it and change the strings for `GAMENAME`, `VIRTUALENV` and `GAMEDIR` to the ones relevant for your game. Note that you *cannot* add extra spaces around the `=` in a bash script. To use, make the script executable (you only need to do this once) with 
+
+    chmod u+x start_evennia.sh
+
+Then call the script with
+
+    ./start_evennia.sh
+
+Nothing will seem to be happening since Screen is started in the background. 
+
+    screen -ls
+ 
+You will get back something like `32615.gamename	(12/07/2016 10:57:26 PM)	(Detached)` where `gamename` is what you named your game. The session is currently "detached" which means it's running quietly in the background. To reconnect to it, do
+
+    screen -r gamename
+
+Boom - you have now connected to the Session and should see the server output from Evennia. Even if you close this terminal and logs off, this session will just become detached and keep running. You can reconnect in the same way next time you log on.
+
+Screen has a lot of other functionality, and you are wise to learn it if you are working on a remote server. There are plenty of tutorials and info online. Press `Ctrl-a ?` for a list of keyboard shortcut (all must start with `Ctrl-a` by default).
+
 ## Optional: init.d script
 
 _This is considered an advanced section._ 
