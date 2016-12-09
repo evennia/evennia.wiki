@@ -7,6 +7,7 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Setting up a MySQL Server](MySQL Setup)
 - [Getting Started - Installing Evennia](Getting Started)
 - [Starting, stopping, reloading and resetting Evennia](Start Stop Reload)
+ - [Startup scripts for remote servers](Start-Stop-Reload#optional-server-startup-script-linux-only)
 - [Keeping your game up to date](Updating Your Game)
  - [Resetting your database](https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database)
 - [Making your game available online](Online Setup)
