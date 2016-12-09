@@ -113,15 +113,15 @@ If there is a problem Evennia will tell you it cannot signal the system to close
 
 _This is considered an advanced section. First make sure Evennia starts normally._
 
-If you start Evennia on a remote server and then disconnect you will likely find that `@reload` (or `evennia reload` no longer works. The server will shut down and just not come back up again. The reason for this is that when you started Evennia, a silent little program called the *runner* also started in the background of the terminal. The job of the runner is to catch the Server shutdown and kick it back into gear if you wanted a reload. If you kill the terminal you will also kill this little runner program and thus the Server can't restart. 
+If you start Evennia on a remote server and then disconnect you will likely find that `@reload` (or `evennia reload`) no longer works. The server will shut down and just not come back up again. The reason for this is that when you started Evennia, a silent little program called the *runner* also started in the background. The runner's job is to catch the Server shutdown and kick it back into gear if you wanted a reload. If you kill the terminal you will also kill this little runner program and thus the Server can't restart. 
 
-Enter [Gnu Screen](https://en.wikipedia.org/wiki/GNU_Screen). Screen is a standard Linux/Unix program for managing terminal sessions. If you control the server you can install it (on Debian derivatives) with `apt-get install screen`. Most remote server solutions will offer screen by default or you should easily be able to request it be installed. When you are running under Screen, logging off will not kill the terminal but just *disconnect* from it - it will keep running happily without you. You can later "attach" to it again and continue where you were.
+Enter [Gnu Screen](https://en.wikipedia.org/wiki/GNU_Screen). Screen is a standard Linux/Unix program for managing terminal sessions. If you control the server you can install it (on Debian derivatives) with `apt-get install screen`. Most remote server solutions will offer screen by default or you should easily be able to request it to be installed. When you are running under Screen, logging off will not kill the terminal but just *disconnect* from it - it (and the runner) will keep running happily without you. You can later "attach" to it again and continue where you were.
 
-Evennia supplies a finished bash script for managing the server under Screen. It is found in the evennia repository's top level, as `bin/unix/evennia-screen.sh`. This is how you use it: 
+Evennia supplies a bash script for managing the server under Screen. It is found in the evennia repository's top level, as `bin/unix/evennia-screen.sh`. This is how you use it: 
 
 1. Copy `evennia-screen.sh` to some place in `mygame`, for example `mygame/server` (but it could really go anywhere). 
 2. Open the copied file in a text editor and change the variables `GAMENAME`, `VIRTUALENV` and `GAMEDIR` to fit your game setup. You should use absolute paths.
-3. Make it executable with `chmod u+x evennia-screen.sh`
+3. Make it executable by you with `chmod u+x evennia-screen.sh`
 
 Make sure your game is not running and then start Evennia using `./evennia-screen.sh start`. Apart from a short message nothing will appear to happen. But behind the scenes a new Screen session was started and Evennia launched inside it. To see the availabe Screen sessions, enter this in the terminal: 
 
