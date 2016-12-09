@@ -117,7 +117,7 @@ If you start Evennia on a remote server and then disconnect you will likely find
 
 Enter [Gnu Screen](https://en.wikipedia.org/wiki/GNU_Screen). Screen is a standard Linux/Unix program for managing terminal sessions. If you control the server you can install it (on Debian derivatives) with `apt-get install screen`. Most remote server solutions will offer screen by default or you should easily be able to request it to be installed. When you are running under Screen, logging off will not kill the terminal but just *disconnect* from it - it (and the runner) will keep running happily without you. You can later "attach" to it again and continue where you were.
 
-Evennia supplies a bash script for managing the server under Screen. It is found in the evennia repository's top level, as `bin/unix/evennia-screen.sh`. This is how you use it: 
+Evennia supplies a bash script for managing the server under Screen. It assumes you installed Evennia according to the [Getting Started](Getting Started) instructions and have it running already. The script is found in the evennia repository's top level, as `bin/unix/evennia-screen.sh`. This is how you use it: 
 
 1. Copy `evennia-screen.sh` to some place in `mygame`, for example `mygame/server` (but it could really go anywhere). 
 2. Open the copied file in a text editor and change the variables `GAMENAME`, `VIRTUALENV` and `GAMEDIR` to fit your game setup. You should use absolute paths.
