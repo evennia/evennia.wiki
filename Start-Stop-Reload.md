@@ -147,7 +147,7 @@ _This is considered an advanced section._
 
 When running on a remote server you may want Evennia to start automatically when the server starts. This could be important for unexpected power outages for example. You may also want to run the server as an isolated user for security reasons. 
 
-Evennia supplies a bash script for use with the `init.d` service management system (tested with Debian-derived distros). It is found at the root of the evennia repository, as `bin/unix/evennia-screen-initd.sh`. 
+Evennia supplies a bash script for use with the common System V init system (if you have `/etc/init.d` this is what you use. This was tested with Debian-derived distros). The script is found at the root of the evennia repository, as `bin/unix/evennia-screen-initd.sh`. 
 
 > The init.d script requires the `evennia-screen.sh` script described in the previous section, so make sure that works first! 
 
