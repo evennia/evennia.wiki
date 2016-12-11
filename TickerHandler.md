@@ -48,7 +48,7 @@ The full definition of the `tickerhandler.add` method is
 
 Here `*args` and `**kwargs` will be passed to `callback` every `interval` seconds. If `persistent` is `False`, this subscription will not survive a server reload. 
 
-Tickers are identified and stored by making a key of the callable itself, the ticker-interval, the persistent flag and the `idstring` (the latter being an empty string when not given explicitly).
+Tickers are identified and stored by making a key of the callable itself, the ticker-interval, the `persistent` flag and the `idstring` (the latter being an empty string when not given explicitly).
 
 Since the arguments are not included in the ticker's identification, the `idstring` must be used to have a specific callback triggered multiple times on the same interval but with different arguments:
 
