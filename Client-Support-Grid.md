@@ -1,8 +1,8 @@
-This grid tries to gather Evennia-specific knowledge about the various clients and protocols used with Evennia. For now it's just a semi-empty template. Everyone's welcome to report their findings.
+This grid tries to gather Evennia-specific knowledge about the various clients and protocols used. Everyone's welcome to report their findings.
 
 ##### Legend: 
 
- - **Name**: The name of the client. If it's only available for a specific OS, it can be noted here too.
+ - **Name**: The name of the client. If it's only available for a specific OS, it should be noted here too.
  - **Version**: Which version or range of client versions were tested.
  - **Comments**: Any comments or quirks on using this client with Evennia should be added here. Also note if some other protocol than Telnet is used (like Websockets, SSH etc). 
 
