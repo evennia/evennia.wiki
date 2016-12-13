@@ -16,10 +16,10 @@ Name                   | Version  | Comments
 [MUSHclient][5](Win)   | 4.94 | NAWS reports full text area
 [Zmud][6](Win)         | 7.21 | *UNTESTED*              
 [Cmud][7](Win)         | v3   | *UNTESTED*   
-[Potato][8]            | 2.0.0b16  | No MXP, MCCP support. Win 32bit does not understand "localhost", must use `127.0.0.1`.
-[Mudlet][9]            | 3.0+ | MXP on by default, but does not render HTML entity codes. MXP mode [issue](https://github.com/evennia/evennia/issues/1058).
+[Potato][8]            | 2.0.0b16  | No MXP, MCCP support. Win 32bit does not understand "localhost", must use `127.0.0.1`. [Newline issue](https://github.com/evennia/evennia/issues/1131).
+[Mudlet][9]            | 3.0+ | No known issues.
 [SimpleMU][10](Win)    | full | *UNTESTED*. Discontinued. NAWS reports pixel size.
-[Atlantis][11](Mac)    | 0.9.9.4 | Autoconnect [issue](https://github.com/evennia/evennia/issues/1122). 
+[Atlantis][11](Mac)    | 0.9.9.4 | No known issues.
 [GMUD][12]             | 0.0.1 | Can't handle any telnet handshakes
 [BeipMU][13](Win)      | 3.0.250 | No MXP/UTF-8 support
 [MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
@@ -30,7 +30,7 @@ Name                   | Version  | Comments
 [Spyrit][19]           | 0.4 | No MXP, OOB support.
 [JamochaMUD][20]       | 5.2 | Does not support ANSI within MXP text.
 [DuckClient][21](Chrome)| 3.8 | *UNTESTED*
-[KildClient][22]       | 2.11.1 | No known issues
+[KildClient][22]       | 2.11.1 | No known issues.
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
