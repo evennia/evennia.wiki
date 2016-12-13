@@ -158,7 +158,7 @@ To use the script, do the following:
 
 If you have root access on the server, you then do the following, otherwise you need to ask a server admin to them for you:
 
-3. Copy (as root/sudo) your edited copy to `/etc/init.d/` and rename it to just `evennia`: `sudo cp evennia-screen.sh /etc/init.d/evennia`
+3. Copy (as root/sudo) your edited copy to `/etc/init.d/` and rename it to just `evennia`: `sudo cp evennia-screen-initd.sh /etc/init.d/evennia`
 4. `cd /etc/init.d`
 5. Make the script owned by root: `sudo chown root:root evennia`
 6. Make the script executable: `sudo chmod 755 evennia`
