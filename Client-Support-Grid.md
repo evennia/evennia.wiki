@@ -30,6 +30,7 @@ Name                   | Version  | Comments
 [Spyrit][19]           | 0.4 | No MXP, OOB support.
 [JamochaMUD][20]       | 5.2 | Does not support ANSI within MXP text.
 [DuckClient][21](Chrome)| 3.8 | *UNTESTED*
+[KildClient][22]       | 2.11.1 | No known issues
 
 [1]: https://github.com/evennia/evennia/wiki/Web%20features#web-client
 [2]: https://github.com/evennia/evennia/issues?utf8=%E2%9C%93&q=client+status%3Dopen+]
@@ -52,3 +53,4 @@ Name                   | Version  | Comments
 [19]: https://spyrit.ierne.eu.org/
 [20]: http://jamochamud.org/
 [21]: http://duckclient.com/
+[22]: https://www.kildclient.org/
