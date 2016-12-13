@@ -143,7 +143,7 @@ Screen is a powerful program with a lot of very useful features. you are [wise t
 
 _This is considered an advanced section._ 
 
-> To do things in this section will need root access to your server, or be able to ask someone with root access to help you. 
+> For the final steps of this section will need root access to your server, or be able to ask someone with root access to help you. 
 
 When running on a remote server you may want Evennia to start automatically when the server starts. This could be important for unexpected power outages for example. You may also want to run the server as an isolated user for security reasons. 
 
@@ -164,4 +164,4 @@ If you have root access on the server, you then do the following, otherwise you 
 6. Make the script executable: `sudo chmod 755 evennia`
 7. [Make script run when the server starts](https://www.debuntu.org/how-to-managing-services-with-update-rc-d/) (late in the startup): `sudo update-rc.d evennia defaults 91`
 
-To test things work, reboot the server if you have the right to do so. When it comes back up, Evennia should be running in its (detached) Screen Session and you can connect to it as described in the previous section.
+To test things work, reboot the server if you have the right to do so. When it comes back up, Evennia should be running in its (detached) Screen Session and you can connect to it as described in the previous section. If you have root access you can now also operate Evennia as a global service with `sudo service evennia start|stop|reload`.
