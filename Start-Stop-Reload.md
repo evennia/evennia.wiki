@@ -1,6 +1,6 @@
 [](How to control the Server and Portal process from the terminal and inside the game.)
 
-You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting Started) page. Below are described the various management options. Run
+You control Evennia from your game folder (we refer to it as `mygame/` here), using the `evennia` program. If the `evennia` program is not available on the command line you must first install Evennia as described in the [Getting Started](Getting Started) page. A common reason for not seeing the `evennia` command is to forget to (re)start the virtual environment with `source pyenv/bin/activate` (Linux/Unix) or `pyenv/Scripts/activate` (Windows). Below are described the various management options. Run
 
     evennia -h 
 
