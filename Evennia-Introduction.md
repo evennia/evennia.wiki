@@ -13,7 +13,7 @@ The server ships with a default set of player commands that are similar to the M
 
 ## Can I test it somewhere?
 
-Evennia's demo server can be found at [http://horizondark.com:8000](http://horizondark.com:8000). If you prefer to connect via your own telnet client you can do so at `horizondark.com`, port `4444`. Here is a [screenshot](Screenshot).
+Evennia's demo server can be found at [demo.evennia.com](http://demo.evennia.com). If you prefer to connect to the demo via your own telnet client you can do so at `silvren.com`, port `4280`. Here is a [screenshot](Screenshot).
 
 Once you installed Evennia yourself it comes with its own tutorial - this shows off some of the possibilities _and_ gives you a small single-player quest to play. The tutorial takes only one single in-game command to install as explained [here](Tutorial World Introduction).
 
