@@ -159,7 +159,7 @@ The options you probably need to look for are *shell account services*, *VPS:es*
 - Usually offers a fixed domain name, so no need to mess with IP addresses.
 
 **Disadvantages**
-- Might be pretty expensive (more so than a web hotel)
+- Might be pretty expensive (more so than a web hotel). Note that Evennia will normally need at least 50MB RAM and likely much more for a large production game. 
 - Linux flavors might feel unfamiliar to users not used to ssh/PuTTy and the Linux command line.
 - You are probably sharing the server with many others, so you are not completely in charge. CPU usage might be limited. Also, if the server people decides to take the server down for maintenance, you have no choice but to sit it out (but you'll hopefully be warned ahead of time).
 
@@ -175,9 +175,10 @@ To find commercial solutions, browse the web for "shell access", "VPS" or "Cloud
 
 Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
-[silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider so don't expect backups or immediate support. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
+[silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider so don't assume backups or expect immediate support. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
 [Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
 [Amazon Web services][3] | Cloud | Free first 12month / on-demand | 
+[Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host. Note that Evennia needs at least the "Deluxe" package (50MB RAM) and probably higher for a production game.
 
 *Please help us expand this list.*
 
@@ -185,3 +186,4 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [1]: http:silvren.com
 [2]: https://www.digitalocean.com/pricing
 [3]: https://aws.amazon.com/pricing/
+[4]: http://www.genesismuds.com/
