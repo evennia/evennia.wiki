@@ -87,7 +87,7 @@ When you test things out and check configurations you may not want players to dr
 
 Once your game is online you should create an entry in the [Evennia Game Index](http://games.evennia.com/). Registering with the index will make your game concept more visible and on people's radar. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet) and may help trump up some interest in it. 
 
-You don't need to have a fully-fledged game to go on the game index. Hust set the development status to "pre-alpha" if it's still very rough and error-prone. Read the instructions on the index page for how to register the game with it. 
+You don't need to have a fully-fledged game to go on the game index. Just set the development status to "pre-alpha" if it's still very rough. Read the instructions on the index page for how to register your game with the index. 
 
 ## Example
 
