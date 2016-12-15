@@ -153,7 +153,7 @@ Your normal "web hotel" will probably not be enough to run Evennia. A web hotel 
 The options you probably need to look for are *shell account services*, *VPS:es* or *Cloud services*. A "Shell account" service means that you get a shell account on a server and can log in like any normal user. By contrast, a *VPS* (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine. There are also *Cloud*-type services which allows for starting up multiple virtual machines and pay for what resources you use.
 
 **Advantages**
-- Shell accounts/VPS offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
+- Shell accounts/VPS/clouds offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
 - Usually runs a Linux flavor, making it easy to install Evennia.
 - Support. You don't need to maintain the server hardware. If your house burns down, at least your game stays online. Many services guarantee a certain level of up-time and also do regular backups for you. Make sure to check, some offer lower rates in exchange for you yourself being fully responsible for your data/backups.
 - Usually offers a fixed domain name, so no need to mess with IP addresses.
@@ -175,7 +175,7 @@ To find commercial solutions, browse the web for "shell access", "VPS" or "Cloud
 
 Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
-[silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
+[silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider so don't expect backups or immediate support. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
 [Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
 [Amazon Web services][3] | Cloud | Free first 12month / on-demand | 
 
