@@ -150,7 +150,7 @@ A complication with using a specific IP address like this is that your home IP m
 
 Your normal "web hotel" will probably not be enough to run Evennia. A web hotel is normally aimed at a very specific usage - delivering web pages, at the most with some dynamic content. The "Python scripts" they refer to on their home pages are usually only intended to be CGI-like scripts launched by their webserver. Even if they allow you shell access (so you can install the Evennia dependencies in the first place), resource usage will likely be very restricted. Running a full-fledged game server like Evennia will probably be shunned upon or be outright impossible.  If you are unsure, contact your web hotel and ask about their policy on you running third-party servers that will want to open custom ports.
 
-The options you probably need to look for are *shell account services* or *VPS:es*. A "Shell account" service means that you get a shell account on a server and can log in like any normal user. By contrast, a *VPS* (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine.
+The options you probably need to look for are *shell account services*, *VPS:es* or *Cloud services*. A "Shell account" service means that you get a shell account on a server and can log in like any normal user. By contrast, a *VPS* (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine. There are also *Cloud*-type services which allows for starting up multiple virtual machines and pay for what resources you use.
 
 **Advantages**
 - Shell accounts/VPS offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
@@ -163,13 +163,15 @@ The options you probably need to look for are *shell account services* or *VPS:e
 - Linux flavors might feel unfamiliar to users not used to ssh/PuTTy and the Linux command line.
 - You are probably sharing the server with many others, so you are not completely in charge. CPU usage might be limited. Also, if the server people decides to take the server down for maintenance, you have no choice but to sit it out (but you'll hopefully be warned ahead of time).
 
-### Setting up Evennia on a remote shell account/VPS
+### Installing Evennia on a remote server
 
-Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these are both pretty much standard for servers (you should at least easily be able to get them installed). If `virtualenv` is not available and you can't get it, you can get it (it's just a signle file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv).  Using `virtualenv` should allow you to install everything without actually needing to have `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
+Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
+
+If `virtualenv` is not available and you can't get it, you can download it (it's just a single file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv). Using `virtualenv` you can install everything without actually needing to have further `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
 
 ### Hosting options
 
-To find commercial solutions, just scour the web for shell access/VPS in your region. There are all sorts of services available. Also cloud services may be an option to look into. Below are some suggestions offered by Evennia users: 
+To find commercial solutions, browse the web for "shell access", "VPS" or "Cloud services" in your region. There are all sorts of services available. Below are some international suggestions offered by Evennia users: 
 
 Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
