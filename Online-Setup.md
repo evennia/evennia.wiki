@@ -177,14 +177,21 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
 [silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider so don't assume backups or expect immediate support. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
 [Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
-[Amazon Web services][3] | Cloud | Free first 12month / on-demand | 
+[Amazon Web services][3] | Cloud | Free first 12month / ~$5/month / on-demand | Regions available around the globe.
+[Amazon Lightsail][9] | Cloud | $5/month | Free first month. AWS's new "fixed cost" offering. 
 [Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host. Note that Evennia needs at least the "Deluxe" package (50MB RAM) and probably higher for a production game.
 [Host1Plus][5] | VPS & Cloud | $2/month | May need at least the $5/month option to run Evennia.
+[Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2Gbyte RAM.
 *Please help us expand this list.*
 
+You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The associated [Low End Talk][8] forum can be useful for health checking the many small businesses that offer "value" hosting, and occasionally for technical advice.
 
 [1]: http:silvren.com
 [2]: https://www.digitalocean.com/pricing
 [3]: https://aws.amazon.com/pricing/
 [4]: http://www.genesismuds.com/
 [5]: https://www.host1plus.com/
+[6]: https://www.scaleway.com/
+[7]: https://lowendbox.com/
+[8]: https://www.lowendtalk.com
+[9]: https://amazonlightsail.com
