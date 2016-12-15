@@ -167,4 +167,19 @@ The options you probably need to look for are *shell account services* or *VPS:e
 
 Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these are both pretty much standard for servers (you should at least easily be able to get them installed). If `virtualenv` is not available and you can't get it, you can get it (it's just a signle file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv).  Using `virtualenv` should allow you to install everything without actually needing to have `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
 
-To find commercial solutions, just scour the web for shell access/VPS in your region. There are all sorts of services available. Also cloud services may be an option to look into.
+### Hosting options
+
+To find commercial solutions, just scour the web for shell access/VPS in your region. There are all sorts of services available. Also cloud services may be an option to look into. Below are some suggestions offered by Evennia users: 
+
+Hosting name       |  Type          |  Lowest price  |  Comments
+-------------------|:--------------:|:-------:|----------------
+[silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
+[Digital Ocean][2] | VPN | $5/month | 
+[Amazon Web services][3] | Cloud | Free first 12month / on-demand | 
+
+*Please help us expand this list.*
+
+
+[1]: http:silvren.com
+[2]: https://www.digitalocean.com/pricing
+[3]: https://aws.amazon.com/pricing/
