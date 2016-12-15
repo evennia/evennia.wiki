@@ -174,7 +174,7 @@ To find commercial solutions, just scour the web for shell access/VPS in your re
 Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
 [silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
-[Digital Ocean][2] | VPN | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
+[Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
 [Amazon Web services][3] | Cloud | Free first 12month / on-demand | 
 
 *Please help us expand this list.*
