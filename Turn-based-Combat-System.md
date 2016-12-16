@@ -112,7 +112,8 @@ class CombatHandler(DefaultScript):
         This is called every self.interval seconds (turn timeout) or 
         when force_repeat is called (because everyone has entered their 
         commands). We know this by checking the existence of the
-        `normal_turn_end` NAttribute, set just before calling force_repeat.
+        `normal_turn_end` NAttribute, set just before calling 
+        force_repeat.
         
         """
         if self.ndb.normal_turn_end:
@@ -141,7 +142,7 @@ class CombatHandler(DefaultScript):
         if character.id in self.db.characters:
             self._cleanup_character(character)
         if not self.db.characters:
-            # if we have no more characters in battle, kill this handler
+            # if no more characters in battle, kill this handler
             self.stop()
 
     def msg_all(self, message):
@@ -158,7 +159,7 @@ class CombatHandler(DefaultScript):
          target - the target character or None
 
         actions are stored in a dictionary keyed to each character, each
-        of which holds a list of max 2 actions. An action is stored as 
+        of which holds a list of max 2 actions. An action is stored as
         a tuple (character, action, target). 
         """
         dbref = character.id
@@ -179,7 +180,7 @@ class CombatHandler(DefaultScript):
         script to repeat immediately (which will call
         `self.at_repeat()` while resetting all timers). 
         """
-        if all(count > 1 for count in self.db.action_count.values()):            
+        if all(count > 1 for count in self.db.action_count.values()):
             self.ndb.normal_turn_end = True
             self.force_repeat() 
 
@@ -192,7 +193,7 @@ class CombatHandler(DefaultScript):
         resolve_combat(self, self.db.turn_actions)
 
         if len(self.db.characters) < 2:
-            # if we have less than 2 characters in battle, kill this handler
+            # less than 2 characters in battle, kill this handler
             self.msg_all("Combat has ended")
             self.stop()
         else:
@@ -201,7 +202,7 @@ class CombatHandler(DefaultScript):
                 self.db.characters[character.id] = character
                 self.db.action_count[character.id] = 0
                 self.db.turn_actions[character.id] = [("defend", character, None),
-                                                  ("defend", character, None)]            
+                                                  ("defend", character, None)]
             self.msg_all("Next turn begins ...")
 ```
 
