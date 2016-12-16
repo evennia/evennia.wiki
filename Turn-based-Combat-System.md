@@ -107,16 +107,20 @@ class CombatHandler(DefaultScript):
             # note: the list() call above disconnects list from database
             self._cleanup_character(character)
 
-    def at_repeat(self, *args):
+    def at_repeat(self):
         """
-        This is called every self.interval seconds or when force_repeat
-        is called (because everyone has entered their commands).       
-
-        We let this method take optional arguments (using *args) so we can separate
-        between the timeout (no argument) and the controlled turn-end
-        where we send an argument.
+        This is called every self.interval seconds (turn timeout) or 
+        when force_repeat is called (because everyone has entered their 
+        commands). We know this by checking the existence of the
+        `normal_turn_end` NAttribute, set just before calling force_repeat.
+        
         """
-        if not args:
+        if self.ndb.normal_turn_end:
+            # we get here because the turn ended normally
+            # (force_repeat was called) - no msg output
+            del self.ndb.normal_turn_end
+        else:        
+            # turn timeout
             self.msg_all("Turn timer timed out. Continuing.")
         self.end_turn()
 
@@ -174,8 +178,9 @@ class CombatHandler(DefaultScript):
         has added all their actions; if so we call self.end_turn()
         """
         if all(count > 1 for count in self.db.action_count.values()):
-            # this will both reset timer and trigger self.end_turn()
-            self.at_repeat("endturn") 
+            # this will both reset timer and trigger self.at_repeat()
+            self.ndb.normal_turn_end = True
+            self.force_repeat() 
 
     def end_turn(self):
         """
