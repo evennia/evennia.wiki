@@ -218,7 +218,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
 [silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider so don't assume backups or expect immediate support. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
 [Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
-[Amazon Web services][3] | Cloud | Free first 12month / ~$5/month / on-demand | Regions available around the globe.
+[Amazon Web services][3] | Cloud | ~$5/month / on-demand | Free Tier first 12 months. Regions available around the globe.
 [Amazon Lightsail][9] | Cloud | $5/month | Free first month. AWS's new "fixed cost" offering. 
 [Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host. Note that Evennia needs at least the "Deluxe" package (50MB RAM) and probably higher for a production game.
 [Host1Plus][5] | VPS & Cloud | $2/month | May need at least the $5/month option to run Evennia.
