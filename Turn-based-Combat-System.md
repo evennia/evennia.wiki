@@ -175,10 +175,11 @@ class CombatHandler(DefaultScript):
         """
         Called by the command to eventually trigger 
         the resolution of the turn. We check if everyone
-        has added all their actions; if so we call self.end_turn()
+        has added all their actions; if so we call force the
+        script to repeat immediately (which will call
+        `self.at_repeat()` while resetting all timers). 
         """
-        if all(count > 1 for count in self.db.action_count.values()):
-            # this will both reset timer and trigger self.at_repeat()
+        if all(count > 1 for count in self.db.action_count.values()):            
             self.ndb.normal_turn_end = True
             self.force_repeat() 
 
