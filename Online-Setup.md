@@ -6,18 +6,55 @@ Evennia development can be made also without any internet connection (except to 
 
 By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file). To have Evennia recognize changed port settings you have to do a full stop of the server (not just a reload), via `evennia stop` before starting again.
 
-Given are the default settings and what they mean: 
+Below is an example of a new section added to the settings. For a common setup, Evennia will require access to five computer ports, of which three (only) should be open to the outside world. 
+
+```python
+# in mygame/server/conf/settings.py
+
+SERVERNAME = "MyGame"
+
+# open to the internet: 4000, 4001, 4002
+# closed to the internet (internal use): 5000, 5001
+TELNET_PORTS = [4000]
+WEBSOCKET_CLIENT_PORT = 4001
+WEBSERVER_PORTS = [(4002, 5000)]
+AMP_PORT = 5001
+
+# security measures (optional)
+TELNET_INTERFACES = ['203.0.113.0']
+WEBSOCKET_CLIENT_INTERFACE = '203.0.113.0'
+ALLOWED_HOSTS = [".mymudgame.com"]
+
+# uncomment to take server offline
+# LOCKDOWN_MODE = True
+
+# Register with game index (see games.evennia.com for first setup)
+GAME_DIRECTORY_LISTING = {
+    'game_status': 'pre-alpha',
+    'game_website': 'http://mymudgame.com:4002',
+    'listing_contact': 'me@mymudgame.com',
+    'telnet_hostname': 'mymudgame.com',
+    'telnet_port': 4000,
+    'short_description': "The official Mygame.",
+    'long_description':'Mygame is ...'
+}
+```
+
+When running, an external user should be able to connect with a telnet client to host `198.51.100.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4002` (in this example `http:mymudgame.com:4002` also appears to be set up to point to that IP). If connecting does not work, try turning off the `_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
+
+Read on for a description of the settings.
 
 ### Telnet
 
 ```python
-# Required. Change to whichever Telnet port(s) 
+# Required. Change to whichever outgoing Telnet port(s) 
 # you are allowed to use on your host.
 TELNET_PORTS = [4000]
-# Required. This needs to be set to your 
-# outward-facing IP address(es) (default
-# is local-machine only). 
-TELNET_INTERFACES = ['127.168.0.1']
+# Optional for security. Restrict which telnet 
+# interfaces we should accept. Should be set to your 
+# outward-facing IP address(es). Default is ´0.0.0.0´
+# which accepts all interfaces.
+TELNET_INTERFACES = ['0.0.0.0']
 ```
 
 The `TELNET_*` settings are the most important ones for getting a traditional base game going. Which IP addresses you have available depends on your server hosting solution (see the next sections). Some hosts will restrict which ports you are allowed you use so make sure to check. 
@@ -26,17 +63,18 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 
 ```python
 # Required. This is a list of tuples 
-# (outgoing_port, server_to_portal_internal_port).
+# (outgoing_port, internal_port). Only the outgoing
+# port should be open to the world! 
 # set outgoing port to 80 if you want to run Evennia
 # as the only web server on your machine (if available).
 WEBSERVER_PORTS = [(8000, 5001)]
-# Required for security. Change this to the IP your 
+# Optional for security. Change this to the IP your 
 # server can be reached at (normally the same 
 # as TELNET_INTERFACES)
 WEBSERVER_INTERFACES = ['0.0.0.0']
-# Required for security, protecting against 
+# Optional for security. Protects against 
 # man-in-the-middle attacks. Change  it to your server's 
-# IP address as above when you run a production server. 
+# IP address or URL when you run a production server. 
 ALLOWED_HOSTS = ['*']
 ```
 
@@ -52,7 +90,7 @@ WEBSOCKET_CLIENT_INTERFACE = '0.0.0.0'
 # to the IP or address where the client can reach 
 # your server. The ws:// part is then required. If not given, the client
 # will use its host location.  
-WEBSOCKET_CLIENT_URL = "ws://localhost"
+WEBSOCKET_CLIENT_URL = ""
 # Required. Change to a free port for the websocket client to reach
 # the server on. This will be automatically appended 
 # to WEBSOCKET_CLIENT_URL by the web client.  
@@ -67,7 +105,8 @@ With these changes in place, the server should be ready to accept external conne
 
 ```python
 # Required. But you should only change this if there is a clash
-# with other services on your host.
+# with other services on your host. Should NOT be open to the 
+# outside world. 
 AMP_PORT = 5000
 # Optional, only if you allow SSH connections (off by default).
 SSH_PORTS = [8022]
@@ -83,28 +122,30 @@ The `AMP_PORT` is required to work, since this is the internal port linking Even
 
 When you test things out and check configurations you may not want players to drop in on you. Similarly, if you are doing maintenance on a live game you may want to take it offline for a while to fix eventual problems without risking people connecting. To do this, stop the server with `evennia stop` and add `LOCKDOWN_MODE = True` to your settings file. When you start the server again, your game will only be accessible from localhost.
 
-### The Evennia game directory
+### Registering whe Evennia game directory
 
-Once your game is online you should create an entry in the [Evennia Game Index](http://games.evennia.com/). Registering with the index will make your game concept more visible and on people's radar. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet) and may help trump up some interest in it. 
+Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
 
-You don't need to have a fully-fledged game to go on the game index. Just set the development status to "pre-alpha" if it's still very rough. Read the instructions on the index page for how to register your game with the index. 
-
-## Example
-
-Below are the settings for a normal Evennia server. It has both telnet and webclient/websockets and webserver. The server's out-facing IP address is `198.51.100.0`. The ports we chose to use is somewhat arbitrary but must not be reserved or used by other programs (so numbers in the thousands is the most common). 
-
-In this example the firewall is open on ports `4500` (telnet), `8500` (webserver proxy) and `8501` (websockets for the web client). The internal ports `4001` (AMP) and `5001` (webserver) should *not* be open in the firewall.
+In the example settings snippet above is an example registry entry you can modify for your game. To activate the directory client you also need to add three lines to `mygame/server/conf/server_services_plugins.py`:
 
 ```python
-TELNET_PORTS = [4500]  # external
-TELNET_INTERFACES = ['198.51.100.0']
-WEBSERVER_PORTS = [(8500, 5001)] # (external, internal)
-WEBSOCKET_CLIENT_PORT = 8501 # external
-WEBSOCKET_CLIENT_INTERFACE = '198.51.100.0'
-AMP_PORT = 4001 # internal
+# in mygame/server/conf/server_services_plugins.py`
+
+from evennia.contrib.egi_client import EvenniaGameIndexService  # ADD
+
+def start_plugin_services(server):
+    """
+    This hook is called by Evennia, last in the Server startup process.
+
+    server - a reference to the main server application.
+    """
+    egi_service = EvenniaGameIndexService()  # ADD
+    server.services.addService(egi_service)  # ADD
 ```
 
-When running, the external user should be able to connect with a telnet client to host `198.51.100.0` and port `4500` and use a web browser to connect to `http://198.51.100.0:8500`.
+Once that's in place, just restart your game. See the [EGI client documentation](https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client) for more info. 
+
+
 
 ## Using your own computer as a server
 
