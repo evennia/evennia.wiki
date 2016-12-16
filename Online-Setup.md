@@ -222,7 +222,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [Amazon Lightsail][9] | Cloud | $5/month | Free first month. AWS's new "fixed cost" offering. 
 [Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host. Note that Evennia needs at least the "Deluxe" package (50MB RAM) and probably higher for a production game.
 [Host1Plus][5] | VPS & Cloud | $4/month | $4-$8/month depending on length of sign-up period.
-[Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2Gbyte RAM.
+[Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
 *Please help us expand this list.*
 
 You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The associated [Low End Talk][8] forum can be useful for health checking the many small businesses that offer "value" hosting, and occasionally for technical advice.
