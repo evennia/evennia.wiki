@@ -24,7 +24,7 @@ Name                   | Version  | Comments
 [BeipMU][13](Win)      | 3.0.250 | No MXP/UTF-8 support
 [MudRammer][14](IOS)   | 1.8.7 | Bad Telnet Protocol compliance: displays spurious characters.
 [MUDMaster][15](IOS)   | 1.3.1 | *UNTESTED* 
-[BlowTorch][16](Andr)  | 1.1.3 | *UNTESTED*
+[BlowTorch][16](Andr)  | 1.1.3 | Heartbeat shows as � character when UTF-8 is enabled.
 [Mukluk][17](Andr)     | 2015.11.20| Telnet NOP displays as spurious character. Has UTF-8/Emoji support.
 [Gnome-MUD][18](Unix)  | 0.11.2 | Telnet handshake errors. First (only) attempt at logging in fails.
 [Spyrit][19]           | 0.4 | No MXP, OOB support.
