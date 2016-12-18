@@ -223,6 +223,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host with very limited memory offerings. Note that Evennia needs *at least* the "Deluxe" package (50MB RAM) and probably *a lot* higher for a production game, so be very careful about choosing this host for Evennia.
 [Host1Plus][5] | VPS & Cloud | $4/month | $4-$8/month depending on length of sign-up period.
 [Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
+[Prgmr][10] | VPS | $5/month | 1 month free with a year prepay. You likely want some experience with servers with this option as they don't have a lot of support.
 *Please help us expand this list.*
 
 You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The associated [Low End Talk][8] forum can be useful for health checking the many small businesses that offer "value" hosting, and occasionally for technical advice.
@@ -236,3 +237,4 @@ You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The a
 [7]: https://lowendbox.com/
 [8]: https://www.lowendtalk.com
 [9]: https://amazonlightsail.com
+[10]: https://prgmr.com/
