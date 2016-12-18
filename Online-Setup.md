@@ -220,7 +220,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
 [Amazon Web services][3] | Cloud | ~$5/month / on-demand | Free Tier first 12 months. Regions available around the globe.
 [Amazon Lightsail][9] | Cloud | $5/month | Free first month. AWS's new "fixed cost" offering. 
-[Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host. Note that Evennia needs at least the "Deluxe" package (50MB RAM) and probably higher for a production game.
+[Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host with very limited memory offerings. Note that Evennia needs *at least* the "Deluxe" package (50MB RAM) and probably *a lot* higher for a production game, so be very careful about choosing this host for Evennia.
 [Host1Plus][5] | VPS & Cloud | $4/month | $4-$8/month depending on length of sign-up period.
 [Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
 *Please help us expand this list.*
