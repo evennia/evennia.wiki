@@ -12,15 +12,15 @@ This will help you download, install and start Evennia for the first time.
 For you who already know what you are doing, here's the brief rundown of getting a vanilla Evennia install running. If you are a complete newcomer you should probably jump on to the more detailed instructions.
 
 1. Download and install Python, GIT and python-virtualenv. Start a Console/Terminal.
-1. `cd` to some place you want to do your development (like a folder `/home/devel/mud-devel/` on Linux or a folder in your personal user directory on Windows).
-1. `virtualenv pyenv`
-1. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
-1. `git clone https://github.com/evennia/evennia.git` or `git clone git@github.com:evennia/evennia.git`
-1. `pip install -e evennia`
-1. `evennia --init mygame`
-1. `cd mygame`
-1. `evennia migrate`
-1. `evennia start` (make sure to make a  superuser when asked)
+2. `cd` to some place you want to do your development (like a folder `/home/anna/mud-devel/` on Linux or a folder in your personal user directory on Windows).
+3. `virtualenv pyenv`
+4. `source pyenv/bin/activate` (Linux, Mac), `pyenv\Scripts\activate` (Windows)
+5. `git clone https://github.com/evennia/evennia.git`
+6. `pip install -e evennia`
+7. `evennia --init mygame`
+8. `cd mygame`
+9. `evennia migrate`
+10. `evennia start` (make sure to make a  superuser when asked)
 Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (or `128.0.0.1:4000` if your OS does not recognize `localhost`).
 
 There is also a [video tutorial on installing Evennia](https://youtu.be/tjiS2Bx5xb0) made by one of our devs, check it out!
@@ -93,12 +93,6 @@ We don't have to remain "inside" the `pyenv` folder. As long as the environment 
 git clone https://github.com/evennia/evennia.git     
 ```
 
-If you have ssh keys set up in github you might want to use this instead:
-
-```
-git clone git@github.com:evennia/evennia.git
-```
-
 A new folder `evennia` will appear next to the `pyenv` one. We will point to this folder to install Evennia itself inside our active virtual environment:
 
 ```
@@ -162,12 +156,6 @@ If the prompt changes to show `(pyenv)` then the virtual environment is active (
 
 ```
 git clone https://github.com/evennia/evennia.git     
-```
-
-If you have ssh keys set up in github you might want to use this instead:
-
-```
-git clone git@github.com:evennia/evennia.git
 ```
 
 A new folder `evennia` appeared (next to the `pyenv` one). We will point to this folder to install Evennia into our active virtual environment:
