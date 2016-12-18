@@ -9,7 +9,7 @@ This will help you download, install and start Evennia for the first time.
 
 ### Quick start
 
-For you who are extremely impatient, here's the gist of getting a vanilla Evennia install running.
+For you who already know what you are doing, here's the brief rundown of getting a vanilla Evennia install running. If you are a complete newcomer you should probably jump on to the more detailed instructions.
 
 1. Download and install Python, GIT and python-virtualenv. Start a Console/Terminal.
 1. `cd` to some place you want to do your development (like a folder `/home/devel/mud-devel/` on Linux or a folder in your personal user directory on Windows).
