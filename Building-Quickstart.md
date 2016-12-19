@@ -65,6 +65,8 @@ Think thís default error message looks dull? The `get` command looks for an [At
 
 Try to get it now and you should see a nicer error message echoed back to you.
 
+You create new Commands (or modify existing ones) in Python outside the game. See the [Adding Commands tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial) for help with creating your first own Command.
+
 ## Get a personality
 
 [Scripts](Scripts) are powerful things that allows time-dependent effects on objects. To try out a first script, let's put one on ourselves. There is an example script in `evennia/contrib/tutorial_examples/bodyfunctions.py` that is called `BodyFunctions`. To add this to us we will use the `@script` command:
@@ -80,6 +82,8 @@ This will show details about scripts on yourself (also `examine` works). You wil
 When you are tired of your character's "insights", kill the script with
 
     @script/stop self = tutorial_examples.bodyfunctions.BodyFunctions
+
+You create your own scripts in Python, outside the game; the path you give to `@script` is literally the Python path to your script file. The [Scripts](Scripts) page explains more details.
 
 ## Pushing your buttons
 
