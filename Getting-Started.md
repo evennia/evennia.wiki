@@ -202,9 +202,16 @@ You will see the game database being created.
 
 ### Step 3: Starting and Stopping the Server
 
-> Obs: whenever you start a new console/terminal session you must activate the virtualenv again with `source pyenv/bin/activate` (Unix/Mac) or `pyenv\Scripts\activate` (Windows). You should see `(pyenv)` on the command line. You know you are not in the virtualenv if the `evennia` command is not found. 
+Every time you start a new terminal/console session you must reactivate your virtualenv again with 
 
-To start the server, make sure you're in your `mygame` directory and run
+```
+    source pyenv/bin/activate` (Unix/Mac) 
+    pyenv\Scripts\activate` (Windows)
+```
+
+You should see `(pyenv)` on the command line. You know you are not in the virtualenv if the `evennia` command is not found. 
+
+Next, to start the server, make sure you're in your `mygame` directory and run
 
 ```
      evennia start
@@ -218,7 +225,7 @@ To stop Evennia later, do:
 
      evennia stop
 
-Use `evennia -h` to get help on more launch options or see the [Running Evennia](Start Stop Reload) wiki page. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
+See the [Start Stop Reload](Start Stop Reload) wiki page for more info. Use `evennia -h` to get help on more launch options. You can for example start the server in interactive mode using `evennia -i start` - it will then run as a foreground process you can stop with Ctrl-C. 
 
 ### Step 4: Connecting to the server
 
