@@ -202,6 +202,8 @@ You will see the game database being created.
 
 ### Step 3: Starting and Stopping the Server
 
+> Obs: whenever you start a new console/terminal session you must activate the virtualenv again with `source pyenv/bin/activate` (Unix/Mac) or `pyenv\Scripts\activate` (Windows). You should see `(pyenv)` on the command line. You know you are not in the virtualenv if the `evennia` command is not found. 
+
 To start the server, make sure you're in your `mygame` directory and run
 
 ```
