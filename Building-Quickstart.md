@@ -59,7 +59,7 @@ Locks represent a rather [big topic](Locks), but for now that will do what we wa
     > get box
     You can't get that
 
-Think thís default error message looks dull? The `get` command looks for an [Attribute](Attributes) named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the code for the `get` command to find out). You set attributes using the `@set` command:
+Think thís default error message looks dull? The `get` command looks for an [Attribute](Attributes) named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the [code](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L235) for the `get` command to find out.). You set attributes using the `@set` command:
 
     @set box/get_err_msg = It's way too heavy for you to lift. 
 
