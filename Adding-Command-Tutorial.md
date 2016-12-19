@@ -21,7 +21,7 @@ Below is an example how this all could look:
             Simple command example
     
             Usage: 
-              echo <text>
+              echo [text]
     
             This command simply echoes text back to the caller.
             """
