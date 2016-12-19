@@ -205,8 +205,8 @@ You will see the game database being created.
 Every time you start a new terminal/console session you must reactivate your virtualenv again with 
 
 ```
-    source pyenv/bin/activate` (Unix/Mac) 
-    pyenv\Scripts\activate` (Windows)
+    source pyenv/bin/activate (Unix/Mac) 
+    pyenv\Scripts\activate (Windows)
 ```
 
 You should see `(pyenv)` on the command line. You know you are not in the virtualenv if the `evennia` command is not found. 
