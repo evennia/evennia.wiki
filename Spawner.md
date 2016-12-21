@@ -31,7 +31,7 @@ ORC_SHAMAN = {"key":"Orc shaman",
               "health": 20}
 ```
 
-With this prototype in place you can henceforth build an orc shaman in-game with 
+With this prototype in place (and assuming you actually have the `Orc` typeclass in `mygame/typeclasses/monsters.py`), you can henceforth build an orc shaman in-game with 
 
     @spawn ORC_SHAMAN
 
