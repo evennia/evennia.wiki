@@ -19,7 +19,7 @@ The spawner can be used from inside the game through the Builder-only `@spawn` c
 
 (The command is all on one line, it's split here for readability). The dictionary should be a valid Python dictionary, including quotes for strings etc. We refer to this dictionary as the *prototype*. Each key of the prototype is parsed and used to customize the creation of the object, much like a blueprint. 
 
-One can also put the prototype dictionary in a module. This must be a module included in the `settings.PROTOTYPE_MODULES` list. The default place to put prototypes is in `mygame/server/conf/prototypes.py`.  Here is an example of the Orc shaman prototype stored in the module: 
+One can also put the prototype dictionary in a module. This must be a module included in the `settings.PROTOTYPE_MODULES` list. The default place to put prototypes is in `mygame/world/prototypes.py`.  Here is an example of the Orc shaman prototype stored in the module: 
 
 ```python
 # in a module Evennia looks at for prototypes,
@@ -69,14 +69,14 @@ been created in the database and are intended to be used e.g. to call custom met
 
 ## Prototypes from modules
 
-You can add new prototypes by adding a new prototype to the `world/prototypes.py` files in your game directory. You can also add more prototype modules by appending it to the list `PROTOTYPE_MODULES` in your settings file.
+You can add new prototypes by adding a new prototype to the `world/prototypes.py` file in your game directory. You can also add more prototype modules by appending it to the list `PROTOTYPE_MODULES` in your settings file.
 
 All *globally defined dictionaries* in these modules (that is, all dictionaries assigned to variables in the outermost scope of the module) will be read in and interpreted as prototypes. The spawner will import them into a global dictionary where the variable names are keys, and so they can be accessed by their variable name using the `prototype` slot. 
 
 In a module the prototype dictionary can be more advanced since you are not limited to input on the command line. Instead of just giving `#dbrefs` you could import and assign objects directly if you wanted to. Each value can also be a callable to allow for dynamic allocation and look-up. The callable takes no argument and should return the value to use for the slot. It will be called every time the prototype
 is used. 
 
-Below is an example of a prototype module (we assume a `Troll` typeclass already exists):
+Below is an example of a prototype module (we assume a `Troll` typeclass already exists in `typeclasses.monsters`):
 
 ```python
 # a file my_prototypes.py
