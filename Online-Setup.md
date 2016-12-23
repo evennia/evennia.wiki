@@ -212,7 +212,9 @@ If `virtualenv` is not available and you can't get it, you can download it (it's
 
 ### Hosting options
 
-To find commercial solutions, browse the web for "shell access", "VPS" or "Cloud services" in your region. There are all sorts of services available. Below are some international suggestions offered by Evennia users: 
+To find commercial solutions, browse the web for "shell access", "VPS" or "Cloud services" in your region. You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The associated [Low End Talk][8] forum can be useful for health checking the many small businesses that offer "value" hosting, and occasionally for technical suggestions.
+
+There are all sorts of services available. Below are some international suggestions offered by Evennia users: 
 
 Hosting name       |  Type          |  Lowest price  |  Comments
 -------------------|:--------------:|:-------:|----------------
@@ -225,8 +227,6 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
 [Prgmr][10] | VPS | $5/month | 1 month free with a year prepay. You likely want some experience with servers with this option as they don't have a lot of support.
 *Please help us expand this list.*
-
-You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The associated [Low End Talk][8] forum can be useful for health checking the many small businesses that offer "value" hosting, and occasionally for technical advice.
 
 [1]: http:silvren.com
 [2]: https://www.digitalocean.com/pricing
