@@ -137,7 +137,7 @@ The last file we need to edit is the master URLs file. This is needed in order t
 ```python
 # web/urls.py
 
-patterns = [
+custom_patterns = [
     url(r'^character/', include('web.character.urls',
                                 namespace='character', app_name='character')),
     ]
