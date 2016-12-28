@@ -21,7 +21,7 @@ For you who already know what you are doing, here's the brief rundown of getting
 8. `cd mygame`
 9. `evennia migrate`
 10. `evennia start` (make sure to make a  superuser when asked)
-Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (or `128.0.0.1:4000` if your OS does not recognize `localhost`).
+Evennia should now be running and you can connect to it by pointing a web browser to `http://localhost:8000` or a MUD telnet client to `localhost:4000` (or `127.0.0.1:4000` if your OS does not recognize `localhost`).
 
 There is also a [video tutorial on installing Evennia](https://youtu.be/tjiS2Bx5xb0) made by one of our devs, check it out!
 
