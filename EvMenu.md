@@ -162,7 +162,7 @@ def _set_name(caller, raw_string):
 
 def enter_name(caller):
     text = "Enter your character's name or <return> to abort."
-    options ={"key": "_default",             
+    options =({"key": "_default",             
               "exec": _set_name,
               "goto": "chargen_select"})
     return text, options
