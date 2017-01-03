@@ -6,7 +6,7 @@ This grid tries to gather Evennia-specific knowledge about the various clients a
  - **Version**: Which version or range of client versions were tested.
  - **Comments**: Any comments or quirks on using this client with Evennia should be added here. Also note if some other protocol than Telnet is used (like Websockets, SSH etc). 
 
-### Client Grid
+## Client Grid
 
 Name                   | Version  | Comments
 -----------------------|:----------:|-------------
@@ -55,11 +55,14 @@ Name                   | Version  | Comments
 [21]: http://duckclient.com/
 [22]: https://www.kildclient.org/
 
-### Workarounds for client issues:
-#### Issue: Telnet NOP displays as spurious character.
-##### Known Clients
+## Workarounds for client issues:
+
+### Issue: Telnet NOP displays as spurious character.
+
+#### Known Clients
 * [BlowTorch][16](Andr)
 * [Mukluk][17](Andr)
-##### Workarounds
-Set the command in game to `@option NOPKEEPALIVE=off` for the session, or use the `/save` parameter to disable it for that Evennia player permanently.
-Client-side: Set a gag-type trigger on the NOP character to make it invisible to the client.
+
+#### Workarounds
+* Set the command in game to `@option NOPKEEPALIVE=off` for the session, or use the `/save` parameter to disable it for that Evennia player permanently.
+* Client-side: Set a gag-type trigger on the NOP character to make it invisible to the client.
