@@ -248,7 +248,7 @@ SSL can be very useful for web clients. It will protect the credentials and game
 [Let's Encrypt](letsencrypt.org) is a certificate authority offering free certificates to secure a website with HTTPS. To get started issuing a certificate for your web server using Let's Encrypt, see these links:
 
  - [Let's Encrypt - Getting Started](https://letsencrypt.org/getting-started/)
- - The [CertBot Client](https://certbot.eff.org/) is a program for automatically obtain a certificate, use it and maintain it with your website.
+ - The [CertBot Client](https://certbot.eff.org/) is a program for automatically obtaining a certificate, use it and maintain it with your website.
 
 Also, on Freenode visit the #letsencrypt channel for assistance from the community. For an additional resource, Let's Encrypt has a very active [community forum](https://community.letsencrypt.org/).
 
