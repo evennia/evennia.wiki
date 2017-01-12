@@ -247,13 +247,13 @@ SSL can be very useful for web clients. It will protect the credentials and game
 
 To get started issuing a certificate for your web server using Let's Encrypt, see these links:
 
-[Let's Encrypt - Getting Started][https://letsencrypt.org/getting-started/]
-[CertBot Client][https://certbot.eff.org/]
+[Let's Encrypt - Getting Started](https://letsencrypt.org/getting-started/)
+[CertBot Client](https://certbot.eff.org/)
 
-Also, on Freenode visit the #letsencrypt channel for assistance from the community. For an additional resource, Let's Encrypt has a very active [community forum][https://community.letsencrypt.org/].
+Also, on Freenode visit the #letsencrypt channel for assistance from the community. For an additional resource, Let's Encrypt has a very active [community forum](https://community.letsencrypt.org/).
 
 
-[A blog where someone sets up Let's Encrypt][https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04]
+[A blog where someone sets up Let's Encrypt](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
 
 The only process missing from all of the above documentation is how to pass verification. This is how Let's Encrypt verifies that you have control over your domain (not necessarily ownership, it's Domain Validation (DV)). This can be done either with configuring a certain path on your web server or through a TXT record in your DNS. Which one you will want to do is a personal preference, but can also be based on your hosting choice. In a controlled/cPanel environment, you will most likely have to use DNS verification.
 
