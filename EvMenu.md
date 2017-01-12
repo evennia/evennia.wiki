@@ -75,7 +75,7 @@ Each function must return two variables,
 
  - `text` (str or tuple): This text will be displayed when the user reaches this node. If this is a tuple, then the first element of the tuple will be considered the displayed text and the second the help-text to display when the user enters the `help` command on this node. 
  - `options` (tuple, dict or `None`): This is a tuple of dictionaries, one dictionary for each option made available at this node. If only one option is available, the tuple can be skipped. If the returned `options` is `None` (or the empty dict), the whole Menu is exited immediately after the node has been executed. The `option` dictionary has the following possible keys: 
-  - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically be numbered `1..N` (in fact, the user will always be able to use the number, also if not given). If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. There should only be one `_default` per set of options.
+  - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically get keyed by its number in the option list `1..N`. If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. The `_default` key is excellent for catching free input that you then can get to via the `raw_string` argument to the next node! There can only be one `_default` per set of options.
   - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
   - `goto` (str): This is a node identifier (function name) to go to if this node is selected. 
   - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a *callable*, this should accept either one or two arguments (`caller` and optionally `raw_string`), same as a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`.
@@ -108,7 +108,7 @@ _________________________
 2: Change the description
 ```
 
-Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead (actually those numbers will always be quietly available also if `key` is set). 
+Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead.
 
 ### Example: Set caller properties
 
