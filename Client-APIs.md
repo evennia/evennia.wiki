@@ -16,7 +16,7 @@ That is, the name string of the command instruction to send, followed by an arra
 
 Below are the events sent and understood by default Evennia. To add new ones, just add new [input funcs](Inputfuncs) server-side and expand the events handled client-side.
 
-- `["text", ["command args"], {}]` - Sent by both server and client. All traditional telnet-command line text input/output is covered by the "text" input command, what was entered/received is a single argument.
+- `["text", ["command args"], {}]` - Sent by both server and client. All traditional telnet-command line text input/output is sent through this instruction.
 - `["logged_in", [], {}]` - Sent by server when the connected session has authenticated. It can be used by the client to, say, fetch server-side gui settings.
 - `["browser_sessid", ["sessidhash"], {}` - Sent by client, supplying the browser session hash. This will be used by Evennia to auto-login already authenticated sessions.
 - `["echo", ["text"], {}]` -  Sent by client, then returned by server identically. Meant for testing.
