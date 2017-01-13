@@ -55,9 +55,21 @@ The handlers have normal access methods that allow you to manage and retrieve `A
 - `remove(...)` - Remove the given Attribute. This can optionally be made to check for permission before performing the deletion.  - `clear(...)`  - removes all Attributes from object.
 - `all(...)` - returns all Attributes (of the given category) attached to this object.
 
-See [this section](Attributes#Locking_and_checking_Attributes) for more about locking down Attribute access and editing.
+See [this section](Attributes#Locking_and_checking_Attributes) for more about locking down Attribute access and editing. The `Nattribute` offers no concept of access control. 
 
-The `Nattribute`  also offers no concept of access control. 
+Some examples: 
+
+```python
+    import evennia
+    obj = evennia.search_object("MyObject")
+
+    obj.attributes.add("test", "testvalue")
+    print obj.db.test                 # prints "testvalue"
+    print obj.attributes.get("test")  #       " 
+    print obj.attributes.all()        # prints [<AttributeObject>]
+    obj.attributes.remove("test")
+```
+
 
 ## Properties of Attributes
 
