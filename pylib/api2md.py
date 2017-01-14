@@ -139,8 +139,8 @@ _FLAT_API = """
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
 - [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
 - [evennia.DefaultExit](evennia.objects.objects#defaultexit) - *base class for exits ([docs](Objects#exit))*
-- [evennia.DefaultScript](evennia.scripts.scripts#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts)*
-- [evennia.DefaultChannel](evennia.comms.comms#defaultchannel) - *base class for in-game channels ([docs](Channels)*j
+- [evennia.DefaultScript](evennia.scripts.scripts#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts))*
+- [evennia.DefaultChannel](evennia.comms.comms#defaultchannel) - *base class for in-game channels ([docs](Channels))*
 
 ### Commands
 
