@@ -11,7 +11,7 @@ flat structure. For a lot more help on usage, see the
 [Developer central](Developer Central) and the [Tutorials](Tutorials).
 
 
-### search functions
+### Search functions
 
 - [evennia.search_player](evennia.players.manager#playerdbmanagersearch_player)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
@@ -21,7 +21,7 @@ flat structure. For a lot more help on usage, see the
 - [evennia.search_message](evennia.comms.managers#msgmanagersearch_message)
 - [evennia.search_help](evennia.help.manager#helpentrymanagersearch_help)
 
-### create functions
+### Create functions
 
 - [evennia.create_player](evennia.utils.create#create_player)
 - [evennia.create_object](evennia.utils.create#create_object)

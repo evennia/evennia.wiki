@@ -112,7 +112,7 @@ _PACKAGE = \
 
 
 _FLAT_API = """
-### search functions
+### Search functions
 
 - [evennia.search_player](evennia.players.manager#playerdbmanagersearch_player)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
@@ -122,7 +122,7 @@ _FLAT_API = """
 - [evennia.search_message](evennia.comms.managers#msgmanagersearch_message)
 - [evennia.search_help](evennia.help.manager#helpentrymanagersearch_help)
 
-### create functions
+### Create functions
 
 - [evennia.create_player](evennia.utils.create#create_player)
 - [evennia.create_object](evennia.utils.create#create_object)
