@@ -76,7 +76,7 @@ This is where the message's path diverges, since just what happens next depends 
 Next let's trace the passage from server to client. 
 
     msg -> 
-     Session -> 
+     ServerSession -> 
       ServerSessionHandler -> 
        (AMP) -> 
         PortalSessionHandler -> 
