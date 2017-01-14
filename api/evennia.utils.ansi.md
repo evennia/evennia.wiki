@@ -97,7 +97,7 @@ group(lst, n)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L467)]
 
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f9e12b75510>, \
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f8fadf3d650>, \
     xterm256=False, mxp=False)
 ```
 
@@ -134,7 +134,7 @@ raw(string)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L485)]
 
 ```python
-strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f9e12b75510>)
+strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f8fadf3d650>)
 ```
 
 
@@ -152,7 +152,7 @@ strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f9e12b7551
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L499)]
 
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f9e12b75510>)
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f8fadf3d650>)
 ```
 
 

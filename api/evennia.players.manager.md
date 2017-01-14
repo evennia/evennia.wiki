@@ -183,11 +183,31 @@ num_total_players(self)
 #### Returns:
  - **count** (int):  The total number of registered players.
 
-### PlayerDBManager.player_search
+### PlayerDBManager.search_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-player_search(self, *args, **kwargs)
+search_player(self, *args, **kwargs)
+```
+
+
+ > Searches for a particular player by name or
+ > database id.
+
+#### Args:
+ - **ostring** (str or int):  A key string or database id.
+ - **exact** (bool, optional):  Only valid for string matches. If
+  `True`, requires exact (non-case-sensitive) match,
+  otherwise also match also keys containing the `ostring`
+  (non-case-sensitive fuzzy match).
+ - **typeclass** (str or Typeclass, optional):  Limit the search only to
+  players of this typeclass.
+
+### PlayerDBManager.search_player
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_player(self, *args, **kwargs)
 ```
 
 
@@ -332,11 +352,31 @@ num_total_players(self)
 #### Returns:
  - **count** (int):  The total number of registered players.
 
-### PlayerManager.player_search
+### PlayerManager.search_player
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-player_search(self, *args, **kwargs)
+search_player(self, *args, **kwargs)
+```
+
+
+ > Searches for a particular player by name or
+ > database id.
+
+#### Args:
+ - **ostring** (str or int):  A key string or database id.
+ - **exact** (bool, optional):  Only valid for string matches. If
+  `True`, requires exact (non-case-sensitive) match,
+  otherwise also match also keys containing the `ostring`
+  (non-case-sensitive fuzzy match).
+ - **typeclass** (str or Typeclass, optional):  Limit the search only to
+  players of this typeclass.
+
+### PlayerManager.search_player
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_player(self, *args, **kwargs)
 ```
 
 

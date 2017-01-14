@@ -71,7 +71,7 @@ The custom manager for Scripts.
 
 
 ### ScriptDBManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L251)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -160,11 +160,28 @@ remove_non_persistent(self, obj=None)
  - **obj** (Object, optional):  Only remove non-persistent scripts
   assigned to this object.
 
-### ScriptDBManager.script_search
+### ScriptDBManager.search_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-script_search(self, *args, **kwargs)
+search_script(self, *args, **kwargs)
+```
+
+
+ > Search for a particular script.
+
+#### Args:
+ - **ostring** (str):  Search criterion - a script dbef or key.
+ - **obj** (Object, optional):  Limit search to scripts defined on
+  this object
+ - **only_timed** (bool):  Limit search only to scripts that run
+  on a timer.
+
+### ScriptDBManager.search_script
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_script(self, *args, **kwargs)
 ```
 
 
@@ -237,7 +254,7 @@ the property 'is_running' set and will be skipped.
 
 
 ### ScriptManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L220)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L251)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -326,11 +343,28 @@ remove_non_persistent(self, obj=None)
  - **obj** (Object, optional):  Only remove non-persistent scripts
   assigned to this object.
 
-### ScriptManager.script_search
+### ScriptManager.search_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-script_search(self, *args, **kwargs)
+search_script(self, *args, **kwargs)
+```
+
+
+ > Search for a particular script.
+
+#### Args:
+ - **ostring** (str):  Search criterion - a script dbef or key.
+ - **obj** (Object, optional):  Limit search to scripts defined on
+  this object
+ - **only_timed** (bool):  Limit search only to scripts that run
+  on a timer.
+
+### ScriptManager.search_script
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_script(self, *args, **kwargs)
 ```
 
 
