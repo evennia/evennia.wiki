@@ -16,10 +16,10 @@ flat structure. For a lot more help on usage, see the
 - [evennia.search_player](evennia.players.manager#playerdbmanagersearch_player)
 - [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
 - [evennia.search_object_by_tag](evennia.utils.search#search_object_by_tag)
-- [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_player)
-- [evennia.search_channel](evennia.comms.manager#channeldbmanagersearch_channel)
-- [evennia.search_message](evennia.comms.manager#msgmanagersearch_message)
-- [evennia.search_help](evennia.comms.manager#helpentrymanagersearch_channel)
+- [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_script)
+- [evennia.search_channel](evennia.comms.managers#channeldbmanagersearch_channel)
+- [evennia.search_message](evennia.comms.managers#msgmanagersearch_message)
+- [evennia.search_help](evennia.comms.manager#helpentrymanagersearch_help)
 
 ### create functions
 
@@ -28,7 +28,7 @@ flat structure. For a lot more help on usage, see the
 - [evennia.create_script](evennia.utils.create#create_script)
 - [evennia.create_channel](evennia.utils.create#create_channel)
 - [evennia.create_help_entry](evennia.utils.create#create_help_entry)
-- [evennia.create_message](evennia.utils.create#create_help_entry)
+- [evennia.create_message](evennia.utils.create#create_message)
 
 ### Typeclasses
 
@@ -38,8 +38,8 @@ flat structure. For a lot more help on usage, see the
 - [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
 - [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
 - [evennia.DefaultExit](evennia.objects.objects#defaultexit) - *base class for exits ([docs](Objects#exit))*
-- [evennia.DefaultScript](evennia.objects.objects#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts)*
-- [evennia.DefaultChannel](evennia.objects.objects#defaultchannel) - *base class for in-game channels ([docs](Channels)*j
+- [evennia.DefaultScript](evennia.scripts.scripts#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts)*
+- [evennia.DefaultChannel](evennia.comms.comms#defaultchannel) - *base class for in-game channels ([docs](Channels)*j
 
 ### Commands
 
@@ -64,23 +64,23 @@ flat structure. For a lot more help on usage, see the
 
 ### Global singleton handlers
 
-- [evennia.TICKER_HANDLER](evennia.scripts.tickerhandler#tickerhandler) - *allow objects subscribe to tickers ([docs](TickerHandler))*
-- [evennia.MONITOR_HANDLER](evennia.scripts.monitorhandler#monitorhandler) - *monitor changes ([docs](MonitorHandler))*
-- [evennia.CHANNEL_HANDLER](evennia.comms.channelhandler#channelhandler) - *maintains channels*
-- [evennia.SESSION_HANDLER](evennia.server.serverhandler#serverhandler) - *manages all sessionsmain session handler*
+- [evennia.TICKER_HANDLER](evennia.scripts.tickerhandler) - *allow objects subscribe to tickers ([docs](TickerHandler))*
+- [evennia.MONITOR_HANDLER](evennia.scripts.monitorhandler) - *monitor changes ([docs](MonitorHandler))*
+- [evennia.CHANNEL_HANDLER](evennia.comms.channelhandler) - *maintains channels*
+- [evennia.SESSION_HANDLER](evennia.server.serverhandler) - *manages all sessionsmain session handler*
 
 ### Database core models (for more advanced lookups)
 
 - [evennia.ObjectDB](evennia.objects.models#objectdb)
 - [evennia.PlayerDB](evennia.players.models#playerdb)
-- [evennia.ScriptDB](evennia.scripts.models#scriptsdb)
+- [evennia.ScriptDB](evennia.scripts.models#scriptdb)
 - [evennia.ChannelDB](evennia.channels.models#channeldb)
 - [evennia.Msg](evennia.comms.models#msg)
 - managers - *contains shortcuts to all database managers*
 
 ### Contributions
 
-- [evennia.contrib](evennia.contrib) - *game-specific contributions and plugins*
+- [evennia.contrib](https://github.com/evennia/evennia/blob/master/evennia/contrib/) - *game-specific contributions and plugins* ([docs](https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md)
 
 
 ## Full API
