@@ -208,7 +208,7 @@ player_search(self, *args, **kwargs)
 -------------------
 
 ## PlayerManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L187)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/manager.py#L188)]
 
 
 

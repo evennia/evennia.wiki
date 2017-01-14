@@ -47,7 +47,7 @@ which is a non-db version of Attributes.
 -------------------
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L677)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L689)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -72,7 +72,7 @@ initialize_nick_templates(in_template, out_template)
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L717)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L729)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -214,7 +214,7 @@ __init__(self, obj)
 
 
 ### AttributeHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L420)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L432)]
 
 ```python
 add(self, key, value, category=None, lockstring="", strattr=False, \
@@ -242,7 +242,7 @@ add(self, key, value, category=None, lockstring="", strattr=False, \
   `attrcreate` is defined on the Attribute in question.
 
 ### AttributeHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L610)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L622)]
 
 ```python
 all(self, accessing_obj=None, default_access=True)
@@ -264,7 +264,7 @@ all(self, accessing_obj=None, default_access=True)
   their values!) in the handler.
 
 ### AttributeHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L478)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L490)]
 
 ```python
 batch_add(self, key, value, category=None, lockstring="", strattr=False, \
@@ -298,7 +298,7 @@ batch_add(self, key, value, category=None, lockstring="", strattr=False, \
   same lengths.
 
 ### AttributeHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L587)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L599)]
 
 ```python
 clear(self, category=None, accessing_obj=None, default_access=True)
@@ -317,7 +317,7 @@ clear(self, category=None, accessing_obj=None, default_access=True)
   type `attredit` on the Attribute in question.
 
 ### AttributeHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L350)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L362)]
 
 ```python
 get(self, key=None, default=None, category=None, return_obj=False, \
@@ -359,7 +359,7 @@ get(self, key=None, default=None, category=None, return_obj=False, \
   was found matching `key`.
 
 ### AttributeHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L328)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L340)]
 
 ```python
 has(self, key=None, category=None)
@@ -381,7 +381,7 @@ has(self, key=None, category=None)
   the return is a list of booleans.
 
 ### AttributeHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L548)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L560)]
 
 ```python
 remove(self, key, raise_exception=False, category=None, \
@@ -409,12 +409,22 @@ remove(self, key, raise_exception=False, category=None, \
  - **AttributeError**:  If `raise_exception` is set and no matching Attribute
   was found matching `key`.
 
+### AttributeHandler.reset_cache
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L332)]
+
+```python
+reset_cache(self)
+```
+
+
+ > Reset cache from the outside.
+
 
 
 -------------------
 
 ## NAttributeHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L863)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L875)]
 
 
  > This stand-alone handler manages non-database saving.
@@ -425,7 +435,7 @@ remove(self, key, raise_exception=False, category=None, \
 
 
 ### NAttributeHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L870)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L882)]
 
 ```python
 __init__(self, obj)
@@ -439,7 +449,7 @@ __init__(self, obj)
 
 
 ### NAttributeHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L903)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L915)]
 
 ```python
 add(self, key, value)
@@ -453,7 +463,7 @@ add(self, key, value)
  - **value** (any):  The value to store.
 
 ### NAttributeHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L934)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L944)]
 
 ```python
 all(self, return_tuples=False)
@@ -472,7 +482,7 @@ all(self, return_tuples=False)
   setting of `return_tuples`.
 
 ### NAttributeHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L927)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L937)]
 
 ```python
 clear(self)
@@ -482,7 +492,7 @@ clear(self)
  > Remove all NAttributes from handler.
 
 ### NAttributeHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L890)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L902)]
 
 ```python
 get(self, key)
@@ -498,7 +508,7 @@ get(self, key)
 the value of the Nattribute.
 
 ### NAttributeHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L877)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L889)]
 
 ```python
 has(self, key)
@@ -514,7 +524,7 @@ has(self, key)
  - **has_nattribute** (bool):  If Nattribute is set or not.
 
 ### NAttributeHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L915)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L926)]
 
 ```python
 remove(self, key)
@@ -531,7 +541,7 @@ remove(self, key)
 -------------------
 
 ## NickHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L736)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L748)]
 
 
  > Handles the addition and removal of Nicks. Nicks are special
@@ -541,7 +551,7 @@ remove(self, key)
 
 
 ### NickHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L745)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L757)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -555,7 +565,7 @@ __init__(self, *args, **kwargs)
 
 
 ### NickHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L789)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L801)]
 
 ```python
 add(self, key, replacement, category="inputline", **kwargs)
@@ -573,7 +583,7 @@ add(self, key, replacement, category="inputline", **kwargs)
  - **kwargs** (any, optional):  These are passed on to `AttributeHandler.get`.
 
 ### NickHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L610)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L622)]
 
 ```python
 all(self, accessing_obj=None, default_access=True)
@@ -595,7 +605,7 @@ all(self, accessing_obj=None, default_access=True)
   their values!) in the handler.
 
 ### NickHandler.batch_add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L478)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L490)]
 
 ```python
 batch_add(self, key, value, category=None, lockstring="", strattr=False, \
@@ -629,7 +639,7 @@ batch_add(self, key, value, category=None, lockstring="", strattr=False, \
   same lengths.
 
 ### NickHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L587)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L599)]
 
 ```python
 clear(self, category=None, accessing_obj=None, default_access=True)
@@ -648,7 +658,7 @@ clear(self, category=None, accessing_obj=None, default_access=True)
   type `attredit` on the Attribute in question.
 
 ### NickHandler.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L764)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L776)]
 
 ```python
 get(self, key=None, category="inputline", return_tuple=False, **kwargs)
@@ -670,7 +680,7 @@ get(self, key=None, category="inputline", return_tuple=False, **kwargs)
  - **kwargs** (any, optional):  These are passed on to `AttributeHandler.get`.
 
 ### NickHandler.has
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L749)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L761)]
 
 ```python
 has(self, key, category="inputline")
@@ -688,7 +698,7 @@ has(self, key, category="inputline")
   is a list of booleans.
 
 ### NickHandler.nickreplace
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L822)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L834)]
 
 ```python
 nickreplace(self, raw_string, categories=('inputline', 'channel'), \
@@ -713,7 +723,7 @@ nickreplace(self, raw_string, categories=('inputline', 'channel'), \
   their nick equivalents.
 
 ### NickHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L808)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L820)]
 
 ```python
 remove(self, key, category="inputline", **kwargs)
@@ -729,12 +739,22 @@ remove(self, key, category="inputline", **kwargs)
   sent by the user.
  - **kwargs** (any, optional):  These are passed on to `AttributeHandler.get`.
 
+### NickHandler.reset_cache
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L332)]
+
+```python
+reset_cache(self)
+```
+
+
+ > Reset cache from the outside.
+
 
 
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L673)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/attributes.py#L685)]
 
 
 

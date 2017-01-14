@@ -71,7 +71,7 @@ The custom manager for Scripts.
 
 
 ### ScriptDBManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L220)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -93,7 +93,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
   the original.
 
 ### ScriptDBManager.delete_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L95)]
 
 ```python
 delete_script(self, dbref)
@@ -146,7 +146,7 @@ get_all_scripts_on_obj(self, *args, **kwargs)
  - **matches** (list):  Matching scripts.
 
 ### ScriptDBManager.remove_non_persistent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L112)]
 
 ```python
 remove_non_persistent(self, obj=None)
@@ -178,7 +178,7 @@ script_search(self, *args, **kwargs)
   on a timer.
 
 ### ScriptDBManager.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L135)]
 
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, \
@@ -221,7 +221,7 @@ the property 'is_running' set and will be skipped.
 -------------------
 
 ## ScriptManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L276)]
 
 
 
@@ -237,7 +237,7 @@ the property 'is_running' set and will be skipped.
 
 
 ### ScriptManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L220)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -259,7 +259,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
   the original.
 
 ### ScriptManager.delete_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L95)]
 
 ```python
 delete_script(self, dbref)
@@ -312,7 +312,7 @@ get_all_scripts_on_obj(self, *args, **kwargs)
  - **matches** (list):  Matching scripts.
 
 ### ScriptManager.remove_non_persistent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L112)]
 
 ```python
 remove_non_persistent(self, obj=None)
@@ -344,7 +344,7 @@ script_search(self, *args, **kwargs)
   on a timer.
 
 ### ScriptManager.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L135)]
 
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, \

@@ -58,7 +58,7 @@ Models covered:
 -------------------
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L311)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L313)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -89,7 +89,7 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 
 
 ### create_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L311)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L313)]
 
 ```python
 create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
@@ -123,7 +123,8 @@ create_channel(key, aliases=None, desc=None, locks=None, keep_log=True, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L217)]
 
 ```python
-create_help_entry(key, entrytext, category="General", locks=None)
+create_help_entry(key, entrytext, category="General", locks=None, \
+    aliases=None)
 ```
 
 
@@ -144,7 +145,7 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L263)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L265)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -213,7 +214,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L364)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \
@@ -295,7 +296,8 @@ create_script(typeclass=None, key=None, obj=None, player=None, locks=None, \
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L217)]
 
 ```python
-create_help_entry(key, entrytext, category="General", locks=None)
+create_help_entry(key, entrytext, category="General", locks=None, \
+    aliases=None)
 ```
 
 
@@ -316,7 +318,7 @@ create_help_entry(key, entrytext, category="General", locks=None)
 
 
 ### create_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L263)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L265)]
 
 ```python
 create_message(senderobj, message, channels=None, receivers=None, \
@@ -385,7 +387,7 @@ ObjectDB.DoesNotExist: If trying to create an Object with
 
 
 ### create_player
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L364)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/create.py#L366)]
 
 ```python
 create_player(key, email, password, typeclass=None, is_superuser=False, \

@@ -24,14 +24,13 @@ Comm system components.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- Manager
-  - _**[MsgManager](evennia.comms.managers#msgmanager)**_
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
     - _**[ChannelDBManager](evennia.comms.managers#channeldbmanager)**_
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
+    - _**[MsgManager](evennia.comms.managers#msgmanager)**_
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
 - Exception
@@ -102,7 +101,7 @@ to_object(inp, objtype="player")
 -------------------
 
 ## ChannelDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L319)]
 
 
  > This ChannelManager implements methods for searching and
@@ -192,7 +191,7 @@ get_subscriptions(self, *args, **kwargs)
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L417)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L420)]
 
 
  > Wrapper to group the typeclass manager to a consistent name.

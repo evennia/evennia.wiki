@@ -110,16 +110,104 @@ _PACKAGE = \
 
 """
 
-_API = \
+
+_FLAT_API = """
+### search functions
+
+- [evennia.search_player](evennia.players.manager#playerdbmanagersearch_player)
+- [evennia.search_object](evennia.objects.manager#objectdbmanagersearch_object)
+- [evennia.search_object_by_tag](evennia.utils.search#search_object_by_tag)
+- [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_player)
+- [evennia.search_channel](evennia.comms.manager#channeldbmanagersearch_channel)
+- [evennia.search_message](evennia.comms.manager#msgmanagersearch_message)
+- [evennia.search_help](evennia.comms.manager#helpentrymanagersearch_channel)
+
+### create functions
+
+- [evennia.create_player](evennia.utils.create#create_player)
+- [evennia.create_object](evennia.utils.create#create_object)
+- [evennia.create_script](evennia.utils.create#create_script)
+- [evennia.create_channel](evennia.utils.create#create_channel)
+- [evennia.create_help_entry](evennia.utils.create#create_help_entry)
+- [evennia.create_message](evennia.utils.create#create_help_entry)
+
+### Typeclasses
+
+- [evennia.DefaultPlayer](evennia.players.players#defaultplayer) - *player account class ([docs](Players))*
+- [evennia.DefaultGuest](evennia.players.players#defaultguest) - *guest account class*
+- [evennia.DefaultObject](evennia.objects.objects#defaultobject) - *base class for all objects ([docs](Objects))*
+- [evennia.DefaultCharacter](evennia.objects.objects#defaultcharacter) - *base class for in-game characters ([docs](Objects#character))*
+- [evennia.DefaultRoom](evennia.objects.objects#defaultroom) - *base class for rooms ([docs](Objects#room))*
+- [evennia.DefaultExit](evennia.objects.objects#defaultexit) - *base class for exits ([docs](Objects#exit))*
+- [evennia.DefaultScript](evennia.objects.objects#defaultscript) - *base class for OOC-objects/timers ([docs](Scripts)*
+- [evennia.DefaultChannel](evennia.objects.objects#defaultchannel) - *base class for in-game channels ([docs](Channels)*j
+
+### Commands
+
+- [evennia.Command](evennia.commands.command#command) - *base [Command](Commands) class. See also `evennia.default_cmds.MuxCommand`*
+- [evennia.CmdSet](evennia.commands.cmdset#cmdset) - *base [Cmdset](CmdSet) class*
+- [evennia.default_cmds](Default Command Help) - *access all default command classes as properties*
+- [evennia.syscmdkeys](Commands#system-commands) - *access system command keys as properties*
+- [evennia.settings](https://github.com/evennia/evennia/blob/master/evennia/settings_default.py) - *all settings (read only, modify by adding to `mygame/server/settings.py`)*
+
+### Utilities
+
+- [evennia.utils.utils](evennia.utils.utils) - *mixed useful utilities*
+- [evennia.gametime](evennia.utils.gametime) - *server run- and game time ([docs](Coding-Utils#gametime))*
+- [evennia.logger](evennia.utils.logger) - *logging tools*
+- [evennia.ansi](evennia.utils.ansi) - *ansi coloring tools*
+- [evennia.spawn](evennia.utils.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
+- [evennia.lockfuncs](evennia.locks.lockfuncs) - *default lock functions for access control ([docs](Locks))*
+- [evennia.EvMenu](evennia.utils.evmenu#evmenu)) - *menu system ([docs](EvMenu))*
+- [evennia.EvTable](evennia.utils.evtable#evtable) - *text table creater*
+- [evennia.EvForm](evennia.utils.evform#evform) - *text form creator*
+- [evennia.EvEditor](evennia.utils.eveditor#eveditor) - *in game text line editor ([docs](EvEditor))*
+
+### Global singleton handlers
+
+- [evennia.TICKER_HANDLER](evennia.scripts.tickerhandler#tickerhandler) - *allow objects subscribe to tickers ([docs](TickerHandler))*
+- [evennia.MONITOR_HANDLER](evennia.scripts.monitorhandler#monitorhandler) - *monitor changes ([docs](MonitorHandler))*
+- [evennia.CHANNEL_HANDLER](evennia.comms.channelhandler#channelhandler) - *maintains channels*
+- [evennia.SESSION_HANDLER](evennia.server.serverhandler#serverhandler) - *manages all sessionsmain session handler*
+
+### Database core models (for more advanced lookups)
+
+- [evennia.ObjectDB](evennia.objects.models#objectdb)
+- [evennia.PlayerDB](evennia.players.models#playerdb)
+- [evennia.ScriptDB](evennia.scripts.models#scriptsdb)
+- [evennia.ChannelDB](evennia.channels.models#channeldb)
+- [evennia.Msg](evennia.comms.models#msg)
+- managers - *contains shortcuts to all database managers*
+
+### Contributions
+
+- [evennia.contrib](evennia.contrib) - *game-specific contributions and plugins*
+"""
+
+_API_FRONTPAGE = \
 """# Evennia Library API
 
 *These pages are automatically generated
 from sources. Manual changes will be lost.*
 
-{tree}
+## The 'flat' API
+
+The 'flat' API are shortcuts accessible directly from the `evennia`
+import. They allow easy access to the most commonly used parts of Evennia in one
+flat structure. For a lot more help on usage, see the
+[Developer central](Developer Central) and the [Tutorials](Tutorials).
+
+{flat_api_tree}
+
+## Full API
+
+This lists *everything* in the Evennia library, ordered by its
+location in the sources. This is good for advanced users and if you
+want to look up a specific thing.
+
+{full_api_tree}
 
 """
-
 
 #
 # Functions
@@ -130,7 +218,7 @@ def tomdfile(string, filename, outpath="."):
     Import a module path and create an api doc from it
 
     Args:
-        string (str): string with libe breaks to write to file.
+        string (str): string with line breaks to write to file.
         filename (str): filename without the .md
     """
     mdfile = "%s.md" % filename
@@ -558,7 +646,8 @@ def api2md():
     from evennia.contrib import tutorial_examples, tutorial_world, egi_client
     from evennia.utils import evmore, evmenu, evform,text2html
 
-    packages = (evennia.objects,
+    # create the full api - built from full packages
+    full_api_packages = (evennia.objects,
                 evennia.players,
                 evennia.scripts,
                 evennia.comms,
@@ -584,15 +673,18 @@ def api2md():
                 tutorial_world,
                 egi_client)
 
-    tree = []
-    for package in packages:
+    full_api_tree = []
+    for package in full_api_packages:
         print " <Package>: ", package
         package2md(package, dirname, depth=2)
     # create the tree
-    for package in packages:
+    for package in full_api_packages:
         if not package.__name__ in ("evennia.web.webclient", "evennia.utils.idmapper"):
-            tree.append(" - [%s](%s)" % (package.__name__, mdfilename(package)))
-            tree.append(modtree(package))
+            full_api_tree.append(" - [%s](%s)" % (package.__name__, mdfilename(package)))
+            full_api_tree.append(modtree(package))
+
+
     # write api top file
-    string = _API.format(tree="\n".join(tree))
+
+    string = _API_FRONTPAGE.format(flat_api_tree=_FLAT_API, full_api_tree="\n".join(full_api_tree))
     tomdfile(string, filename, dirname)

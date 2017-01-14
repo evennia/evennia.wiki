@@ -63,7 +63,7 @@
 -------------------
 
 ## ObjectCreateForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L31)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L33)]
 
 
  > This form details the look of the fields.
@@ -87,7 +87,7 @@
 -------------------
 
 ## ObjectDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L68)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L70)]
 
 
  > Describes the admin page for Objects.
@@ -107,7 +107,7 @@
 
 
 ### ObjectDBAdmin.get_fieldsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L104)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L106)]
 
 ```python
 get_fieldsets(self, request, obj=None)
@@ -121,7 +121,7 @@ get_fieldsets(self, request, obj=None)
  - **obj** (ObjectDB, optional):  Database object.
 
 ### ObjectDBAdmin.get_form
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L116)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L118)]
 
 ```python
 get_form(self, request, obj=None, **kwargs)
@@ -134,8 +134,18 @@ get_form(self, request, obj=None, **kwargs)
  - **request** (Request):  Incoming request.
  - **obj** (Object, optional):  Database object.
 
+### ObjectDBAdmin.response_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L157)]
+
+```python
+response_add(self, request, obj, post_url_continue=None)
+```
+
+
+
+
 ### ObjectDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L136)]
 
 ```python
 save_model(self, request, obj, form, change)
@@ -155,7 +165,7 @@ save_model(self, request, obj, form, change)
 -------------------
 
 ## ObjectEditForm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L54)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L56)]
 
 
  > Form used for editing. Extends the create one with more fields
@@ -179,7 +189,7 @@ save_model(self, request, obj, form, change)
 -------------------
 
 ## ObjectTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L23)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/admin.py#L24)]
 
 
  > Defines inline descriptions of Tags (experimental)

@@ -58,7 +58,7 @@ returns_typeclass_list(method)
 -------------------
 
 ## TypeclassManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L501)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L503)]
 
 
  > Manager for the typeclasses. The main purpose of this manager is
@@ -77,7 +77,7 @@ returns_typeclass_list(method)
 
 
 ### TypeclassManager.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L550)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L552)]
 
 ```python
 all(self)
@@ -90,7 +90,7 @@ all(self)
  - **objects** (queryset):  The objects found.
 
 ### TypeclassManager.all_family
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L614)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L654)]
 
 ```python
 all_family(self)
@@ -102,6 +102,19 @@ all_family(self)
 
 #### Returns:
  - **objects** (list):  The objects found.
+
+### TypeclassManager.count
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L590)]
+
+```python
+count(self)
+```
+
+
+ > Overload method to return number of matches, filtering for typeclass.
+
+#### Returns:
+  integer : Number of objects found.
 
 ### TypeclassManager.create_tag
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L304)]
@@ -134,7 +147,7 @@ information about the tag (like a help text), not to carry
 any information about the tagged objects themselves.
 
 ### TypeclassManager.dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L354)]
 
 ```python
 dbref(self, dbref, reqhash=True)
@@ -156,7 +169,7 @@ Valid forms of dbref (database reference number) are
 either a string '#N' or an integer N.
 
 ### TypeclassManager.dbref_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L401)]
 
 ```python
 dbref_search(self, dbref)
@@ -172,7 +185,7 @@ dbref_search(self, dbref)
  - **object** (TypedObject):  The matched object.
 
 ### TypeclassManager.filter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L532)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L534)]
 
 ```python
 filter(self, *args, **kwargs)
@@ -192,7 +205,7 @@ filter(self, *args, **kwargs)
  - **objects** (queryset):  The objects found.
 
 ### TypeclassManager.filter_family
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L593)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L633)]
 
 ```python
 filter_family(self, *args, **kwargs)
@@ -211,8 +224,25 @@ filter_family(self, *args, **kwargs)
 #### Returns:
  - **objects** (list):  The objects found.
 
+### TypeclassManager.first
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L562)]
+
+```python
+first(self)
+```
+
+
+ > Overload method to return first match, filtering for typeclass.
+
+#### Returns:
+ - **object** (object):  The object found.
+
+#### Raises:
+ - **ObjectNotFound**:  The exact name of this exception depends
+  on the model base used.
+
 ### TypeclassManager.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L510)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L512)]
 
 ```python
 get(self, *args, **kwargs)
@@ -409,7 +439,7 @@ get_dbref_range(self, *args, **kwargs)
   the given dbref ranges.
 
 ### TypeclassManager.get_family
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L572)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L612)]
 
 ```python
 get_family(self, **kwargs)
@@ -514,8 +544,25 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, \
 #### Returns:
  - **tag** (list):  The matching Tags.
 
+### TypeclassManager.last
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L576)]
+
+```python
+last(self)
+```
+
+
+ > Overload method to return last match, filtering for typeclass.
+
+#### Returns:
+ - **object** (object):  The object found.
+
+#### Raises:
+ - **ObjectNotFound**:  The exact name of this exception depends
+  on the model base used.
+
 ### TypeclassManager.object_totals
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L433)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L435)]
 
 ```python
 object_totals(self)
@@ -605,7 +652,7 @@ information about the tag (like a help text), not to carry
 any information about the tagged objects themselves.
 
 ### TypedObjectManager.dbref
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L352)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L354)]
 
 ```python
 dbref(self, dbref, reqhash=True)
@@ -627,7 +674,7 @@ Valid forms of dbref (database reference number) are
 either a string '#N' or an integer N.
 
 ### TypedObjectManager.dbref_search
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L401)]
 
 ```python
 dbref_search(self, dbref)
@@ -901,7 +948,7 @@ get_tag(self, key=None, category=None, obj=None, tagtype=None, \
  - **tag** (list):  The matching Tags.
 
 ### TypedObjectManager.object_totals
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L433)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L435)]
 
 ```python
 object_totals(self)

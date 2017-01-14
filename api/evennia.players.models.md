@@ -161,7 +161,7 @@ account info and OOC account configuration variables etc.
 
 
 ### PlayerDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)

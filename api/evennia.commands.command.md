@@ -121,7 +121,7 @@ access(self, srcobj, access_type="cmd", default=False)
   of matching `access_type` is found on this Command.
 
 ### Command.at_post_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L338)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L360)]
 
 ```python
 at_post_cmd(self)
@@ -132,7 +132,7 @@ at_post_cmd(self)
  > (after self.func()).
 
 ### Command.at_pre_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L329)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L351)]
 
 ```python
 at_pre_cmd(self)
@@ -143,8 +143,31 @@ at_pre_cmd(self)
  > this hook returns anything but False/None, the command
  > sequence is aborted.
 
+### Command.execute_cmd
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L327)]
+
+```python
+execute_cmd(self, raw_string, session=None, obj=None, **kwargs)
+```
+
+
+ > A shortcut of execute_cmd on the caller. It appends the
+ > session automatically.
+
+#### Args:
+ - **raw_string** (str):  Execute this string as a command input.
+ - **session** (Session, optional):  If not given, the current command's Session will be used.
+ - **obj** (Object or Player, optional):  Object or Player on which to call the execute_cmd.
+  If not given, self.caller will be used.
+
+#### Kwargs:
+Other keyword arguments will be added to the found command
+object instace as variables before it executes.  This is
+unused by default Evennia but may be used to set flags and
+change operating paramaters for commands at run-time.
+
 ### Command.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L359)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L381)]
 
 ```python
 func(self)
@@ -157,7 +180,7 @@ func(self)
  > set in self.parse())
 
 ### Command.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L383)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L405)]
 
 ```python
 get_extra_info(self, caller, **kwargs)
@@ -222,7 +245,7 @@ msg(self, text=None, to_obj=None, from_obj=None, session=None, **kwargs)
   name of send-instructions.
 
 ### Command.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L346)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L368)]
 
 ```python
 parse(self)

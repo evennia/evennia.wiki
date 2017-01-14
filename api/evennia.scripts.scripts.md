@@ -151,7 +151,7 @@ ability to run timers.
 
 
 ### DefaultScript.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -543,7 +543,7 @@ unpause(self, manual_unpause=True)
 
 
 ### DoNothing.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1025,7 +1025,7 @@ steps if we want.
 
 
 ### ScriptBase.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1169,7 +1169,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Store.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)

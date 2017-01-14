@@ -32,12 +32,13 @@ game world, policy info, rules and similar.
   - newobject
     - [LockHandler](evennia.locks.lockhandler#lockhandler)
     - [TagHandler](evennia.typeclasses.tags#taghandler)
+      - [AliasHandler](evennia.typeclasses.tags#aliashandler)
     - [lazy_property](evennia.utils.utils#lazy_property)
 - Model
   - [Tag](evennia.typeclasses.tags#tag)
   - [SharedMemoryModel](evennia.utils.idmapper.models#sharedmemorymodel)
     - _**[HelpEntry](evennia.help.models#helpentry)**_
-- Manager
+- [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
   - [HelpEntryManager](evennia.help.manager#helpentrymanager)
 
 -------------------
@@ -90,13 +91,15 @@ game world, policy info, rules and similar.
 
 
 
+#### HelpEntry.aliases
+ *Handler*
 #### HelpEntry.locks
  *Handler*
 #### HelpEntry.tags
  *Handler*
 
 ### HelpEntry.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L99)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/help/models.py#L102)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False)

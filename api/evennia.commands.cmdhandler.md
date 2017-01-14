@@ -42,8 +42,8 @@ command line. The processing of a command works as follows:
 
 - **CMD_NOINPUT**
 - **CMD_MULTIMATCH**
-- **CMD_LOGINSTART**
 - **CMD_NOMATCH**
+- **CMD_LOGINSTART**
 - **CMD_CHANNEL**
 
 -------------------
@@ -61,6 +61,8 @@ command line. The processing of a command works as follows:
   - WeakValueDictionary
 - dict (_builtin_)
   - defaultdict
+- object (_builtin_)
+  - chain
 - Exception
   - _**[ErrorReported](evennia.commands.cmdhandler#errorreported)**_
   - _**[ExecSystemCommand](evennia.commands.cmdhandler#execsystemcommand)**_
@@ -69,7 +71,7 @@ command line. The processing of a command works as follows:
 -------------------
 
 ### cmdhandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/cmdhandler#L1394)]
 
 ```python
 cmdhandler(*args, **kwargs)
@@ -110,7 +112,7 @@ default Evennia.
 
 
 ### get_and_merge_cmdsets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler/get_and_merge_cmdsets#L1394)]
 
 ```python
 get_and_merge_cmdsets(*args, **kwargs)
@@ -145,7 +147,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ErrorReported
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L166)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L167)]
 
 
  > Re-raised when a subsructure already reported the error
@@ -161,7 +163,7 @@ over same-named and same-prio commands on Player and Session).
 -------------------
 
 ## ExecSystemCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L159)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L160)]
 
 
  > Run a system command
@@ -169,7 +171,7 @@ over same-named and same-prio commands on Player and Session).
 
 
 ### ExecSystemCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L161)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L162)]
 
 ```python
 __init__(self, syscmd, sysarg)
@@ -187,7 +189,7 @@ __init__(self, syscmd, sysarg)
 -------------------
 
 ## NoCmdSets
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L155)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdhandler.py#L156)]
 
 
  > No cmdsets found. Critical error.

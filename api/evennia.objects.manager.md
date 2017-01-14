@@ -79,7 +79,7 @@ Custom manager for Objects.
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L422)]
 
 ```python
 clear_all_sessids(self)
@@ -90,7 +90,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectDBManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L339)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -319,7 +319,7 @@ object_search(self, *args, **kwargs)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L504)]
 
 
 
@@ -335,7 +335,7 @@ object_search(self, *args, **kwargs)
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L422)]
 
 ```python
 clear_all_sessids(self)
@@ -346,7 +346,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L339)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \

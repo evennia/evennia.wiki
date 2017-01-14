@@ -61,7 +61,7 @@ instead for most things).
 -------------------
 
 ## DefaultGuest
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L888)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L892)]
 
 
  > This class is used for guest logins. Unlike Players, Guests and
@@ -170,7 +170,7 @@ instead for most things).
 
 
 ### DefaultGuest.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -288,7 +288,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultGuest.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L905)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L909)]
 
 ```python
 at_disconnect(self)
@@ -299,7 +299,7 @@ at_disconnect(self)
  > When a Guest disconnects, we remove its character.
 
 ### DefaultGuest.at_failed_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L753)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L757)]
 
 ```python
 at_failed_login(self, session)
@@ -356,7 +356,7 @@ at_init(self)
  > reload.
 
 ### DefaultGuest.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L816)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L820)]
 
 ```python
 at_look(self, target=None, session=None)
@@ -376,7 +376,7 @@ at_look(self, target=None, session=None)
   off to any recipient (usually to ourselves)
 
 ### DefaultGuest.at_message_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L786)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L790)]
 
 ```python
 at_message_receive(self, message, from_obj=None)
@@ -386,7 +386,7 @@ at_message_receive(self, message, from_obj=None)
  > This is currently unused.
 
 ### DefaultGuest.at_message_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L793)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L797)]
 
 ```python
 at_message_send(self, message, to_object)
@@ -409,7 +409,7 @@ at_player_creation(self)
  > configuration values etc.
 
 ### DefaultGuest.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L926)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L930)]
 
 ```python
 at_post_disconnect(self)
@@ -421,7 +421,7 @@ at_post_disconnect(self)
  > though.
 
 ### DefaultGuest.at_post_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L893)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L897)]
 
 ```python
 at_post_login(self, session=None)
@@ -446,7 +446,7 @@ at_pre_login(self)
  > login-state is set.
 
 ### DefaultGuest.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L800)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L804)]
 
 ```python
 at_server_reload(self)
@@ -459,7 +459,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultGuest.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L916)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L920)]
 
 ```python
 at_server_shutdown(self)
@@ -855,7 +855,7 @@ at_player_creation()
 
 
 ### DefaultPlayer.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -973,7 +973,7 @@ at_cmdset_get(self, **kwargs)
  > cmdset is generated dynamically.
 
 ### DefaultPlayer.at_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L764)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L768)]
 
 ```python
 at_disconnect(self, reason=None)
@@ -987,7 +987,7 @@ at_disconnect(self, reason=None)
   (echoed to the connection channel by default).
 
 ### DefaultPlayer.at_failed_login
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L753)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L757)]
 
 ```python
 at_failed_login(self, session)
@@ -1044,7 +1044,7 @@ at_init(self)
  > reload.
 
 ### DefaultPlayer.at_look
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L816)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L820)]
 
 ```python
 at_look(self, target=None, session=None)
@@ -1064,7 +1064,7 @@ at_look(self, target=None, session=None)
   off to any recipient (usually to ourselves)
 
 ### DefaultPlayer.at_message_receive
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L786)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L790)]
 
 ```python
 at_message_receive(self, message, from_obj=None)
@@ -1074,7 +1074,7 @@ at_message_receive(self, message, from_obj=None)
  > This is currently unused.
 
 ### DefaultPlayer.at_message_send
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L793)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L797)]
 
 ```python
 at_message_send(self, message, to_object)
@@ -1097,7 +1097,7 @@ at_player_creation(self)
  > configuration values etc.
 
 ### DefaultPlayer.at_post_disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L776)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L780)]
 
 ```python
 at_post_disconnect(self)
@@ -1141,7 +1141,7 @@ at_pre_login(self)
  > login-state is set.
 
 ### DefaultPlayer.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L800)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L804)]
 
 ```python
 at_server_reload(self)
@@ -1154,7 +1154,7 @@ at_server_reload(self)
  > to do it.
 
 ### DefaultPlayer.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L809)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/players.py#L813)]
 
 ```python
 at_server_shutdown(self)

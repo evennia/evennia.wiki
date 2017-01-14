@@ -97,8 +97,27 @@ __init__(self, **kwargs)
 
 
 
-### CmdHelp.func
+### CmdHelp.check_show_help
 [[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L91)]
+
+```python
+check_show_help(self, cmd, caller)
+```
+
+
+ > Helper method. If this return True, the given cmd
+ > auto-help will be viewable in the help listing.
+ > Override this to easily select what is shown to
+ > the player. Note that only commands available
+ > in the caller's merged cmdset are available.
+
+#### Args:
+ - **cmd** (Command):  Command class from the merged cmdset
+ - **caller** (Character, Player or Session):  The current caller
+  executing the help command.
+
+### CmdHelp.func
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L108)]
 
 ```python
 func(self)
@@ -122,27 +141,24 @@ parse(self)
 -------------------
 
 ## CmdSetHelp
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L161)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L179)]
 
 
  > edit the help database
 
  > Usage:
-  @help[/switches] <topic>[,category[,locks]] = <text>
+  @help[/switches] <topic>[[;alias;alias][,category[,locks]] = <text>
 
  > Switches:
-  add    - add or replace a new topic with text.
-  append - add text to the end of topic with a newline between.
-  merge  - As append, but don't add a newline between the old
-  text and the appended text.
+  replace - overwrite existing help topic.
+  append - add text to the end of existing topic with a newline between.
+  extend - as append, but don't add a newline.
   delete - remove help topic.
-  force  - (used with add) create help topic also if the topic
-  already exists.
 
 #### Examples:
-  @sethelp/add throw = This throws something at ...
+  @sethelp throw = This throws something at ...
   @sethelp/append pickpocketing,Thievery = This steals ...
-  @sethelp/append pickpocketing, ,attr(is_thief) = This steals ...
+  @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
 
  > This command manipulates the help database. A help entry can be created,
  > appended/merged to and deleted. If you don't assign a category, the
@@ -168,7 +184,7 @@ __init__(self, **kwargs)
 
 
 ### CmdSetHelp.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L193)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/help.py#L208)]
 
 ```python
 func(self)

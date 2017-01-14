@@ -330,7 +330,7 @@ non-persistent mode no such restrictions exist.
 
 
 ### EvEditor.display_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L796)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L766)]
 
 ```python
 display_buffer(self, buf=None, offset=0, linenums=True, \
@@ -350,7 +350,7 @@ display_buffer(self, buf=None, offset=0, linenums=True, \
   formatting information.
 
 ### EvEditor.display_help
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L831)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L798)]
 
 ```python
 display_help(self)
@@ -360,7 +360,7 @@ display_help(self)
  > Shows the help entry for the editor.
 
 ### EvEditor.get_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L706)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L697)]
 
 ```python
 get_buffer(self)
@@ -371,7 +371,7 @@ get_buffer(self)
  - **buffer** (str):  The current buffer.
 
 ### EvEditor.load_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L695)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L660)]
 
 ```python
 load_buffer(self)
@@ -381,7 +381,7 @@ load_buffer(self)
  > Load the buffer using the load function hook.
 
 ### EvEditor.quit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L733)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L716)]
 
 ```python
 quit(self)
@@ -391,7 +391,7 @@ quit(self)
  > Cleanly exit the editor.
 
 ### EvEditor.save_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L747)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L735)]
 
 ```python
 save_buffer(self)
@@ -401,7 +401,7 @@ save_buffer(self)
  > Saves the content of the buffer.
 
 ### EvEditor.update_buffer
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L714)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L708)]
 
 ```python
 update_buffer(self, buf)
@@ -415,7 +415,7 @@ update_buffer(self, buf)
  - **buf** (str):  The text to update the buffer with.
 
 ### EvEditor.update_undo
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L764)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/eveditor.py#L749)]
 
 ```python
 update_undo(self, step=None)
