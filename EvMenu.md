@@ -176,6 +176,28 @@ Enter your character's name or <return> to abort.
 
 Entering anything at all (even just pressing the return key) will link us back to the `chargen_select` node (not shown). But before doing that, the `exec` option key will fire with the `_set_name` helper function. This analyses the input we just got and returns error messages directly to the caller. Also note that we start `_set_name` with a `_`. This means it will not be identified as a node in its own right if loading this module into EvMenu. 
 
+### Example: Branching with dynamic exec
+
+Here's an example of deciding the next node dynamically. Note that using this excessively may make your menu code hard to read and debug.
+
+```python
+_is_newbie(caller, raw_string):
+    if caller.db.newbie:
+        return "newbie_chargen"
+
+def start(caller): 
+    text = "Welcome! Choose what to do next."
+
+    options = ({"desc": "Create a character",
+              "goto": "chargen":
+              "exec": is_newbie},
+              {"desc": "Continue existing character",
+               "goto": "start_game"})
+    return text, options
+             
+```
+Chosing to create a new character in this menu node will normally send you to the `chargen` node next. *Unless* the `newbie` Attribute is set on the caller (presumably because they are new to the game), at which point they will instead be directed to the `newbie_chargen` node which maybe has more help info.
+
 ### Example: Repeating the same node
 
 Sometimes you want to make a chain of menu nodes one after another, but you don't want the user to be able to continue to the next node until you have verified that what they input in the previous node is ok. A common example is a login menu: 
