@@ -120,7 +120,7 @@ _FLAT_API = """
 - [evennia.search_script](evennia.scripts.manager#scriptdbmanagersearch_script)
 - [evennia.search_channel](evennia.comms.managers#channeldbmanagersearch_channel)
 - [evennia.search_message](evennia.comms.managers#msgmanagersearch_message)
-- [evennia.search_help](evennia.comms.manager#helpentrymanagersearch_help)
+- [evennia.search_help](evennia.help.manager#helpentrymanagersearch_help)
 
 ### create functions
 
