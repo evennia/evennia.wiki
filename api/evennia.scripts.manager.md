@@ -71,7 +71,7 @@ The custom manager for Scripts.
 
 
 ### ScriptDBManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L251)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -93,7 +93,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
   the original.
 
 ### ScriptDBManager.delete_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L95)]
 
 ```python
 delete_script(self, dbref)
@@ -146,7 +146,7 @@ get_all_scripts_on_obj(self, *args, **kwargs)
  - **matches** (list):  Matching scripts.
 
 ### ScriptDBManager.remove_non_persistent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L112)]
 
 ```python
 remove_non_persistent(self, obj=None)
@@ -160,11 +160,28 @@ remove_non_persistent(self, obj=None)
  - **obj** (Object, optional):  Only remove non-persistent scripts
   assigned to this object.
 
-### ScriptDBManager.script_search
+### ScriptDBManager.search_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-script_search(self, *args, **kwargs)
+search_script(self, *args, **kwargs)
+```
+
+
+ > Search for a particular script.
+
+#### Args:
+ - **ostring** (str):  Search criterion - a script dbef or key.
+ - **obj** (Object, optional):  Limit search to scripts defined on
+  this object
+ - **only_timed** (bool):  Limit search only to scripts that run
+  on a timer.
+
+### ScriptDBManager.search_script
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_script(self, *args, **kwargs)
 ```
 
 
@@ -178,7 +195,7 @@ script_search(self, *args, **kwargs)
   on a timer.
 
 ### ScriptDBManager.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L135)]
 
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, \
@@ -221,7 +238,7 @@ the property 'is_running' set and will be skipped.
 -------------------
 
 ## ScriptManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L276)]
 
 
 
@@ -237,7 +254,7 @@ the property 'is_running' set and will be skipped.
 
 
 ### ScriptManager.copy_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L248)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L251)]
 
 ```python
 copy_script(self, original_script, new_key=None, new_obj=None, \
@@ -259,7 +276,7 @@ copy_script(self, original_script, new_key=None, new_obj=None, \
   the original.
 
 ### ScriptManager.delete_script
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L94)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L95)]
 
 ```python
 delete_script(self, dbref)
@@ -312,7 +329,7 @@ get_all_scripts_on_obj(self, *args, **kwargs)
  - **matches** (list):  Matching scripts.
 
 ### ScriptManager.remove_non_persistent
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L111)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L112)]
 
 ```python
 remove_non_persistent(self, obj=None)
@@ -326,11 +343,28 @@ remove_non_persistent(self, obj=None)
  - **obj** (Object, optional):  Only remove non-persistent scripts
   assigned to this object.
 
-### ScriptManager.script_search
+### ScriptManager.search_script
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-script_search(self, *args, **kwargs)
+search_script(self, *args, **kwargs)
+```
+
+
+ > Search for a particular script.
+
+#### Args:
+ - **ostring** (str):  Search criterion - a script dbef or key.
+ - **obj** (Object, optional):  Limit search to scripts defined on
+  this object
+ - **only_timed** (bool):  Limit search only to scripts that run
+  on a timer.
+
+### ScriptManager.search_script
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_script(self, *args, **kwargs)
 ```
 
 
@@ -344,7 +378,7 @@ script_search(self, *args, **kwargs)
   on a timer.
 
 ### ScriptManager.validate
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L134)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/manager.py#L135)]
 
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, \

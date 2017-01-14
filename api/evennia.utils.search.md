@@ -38,7 +38,7 @@ Example: To reach the search method 'get_object_with_player'
 - [search_channel_attribute](evennia.utils.search#search_channel_attribute)
 - [search_channel_tag](evennia.utils.search#search_channel_tag)
 - [search_object_attribute](evennia.utils.search#search_object_attribute)
-- [search_object_tag](evennia.utils.search#search_object_tag)
+- [search_object_by_tag](evennia.utils.search#search_object_by_tag)
 - [search_player_attribute](evennia.utils.search#search_player_attribute)
 - [search_player_tag](evennia.utils.search#search_player_tag)
 - [search_script_attribute](evennia.utils.search#search_script_attribute)
@@ -78,14 +78,25 @@ search_channel_attribute(key=None, category=None, value=None, \
 
 
 ### search_channel_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L273)]
 
 ```python
 search_channel_tag(key=None, category=None)
 ```
 
 
+ > Find channel based on tag or category.
 
+#### Args:
+ - **key** (str, optional):  The tag key to search for.
+ - **category** (str, optional):  The category of tag
+  to search for. If not set, uncategorized
+  tags will be searched.
+
+#### Returns:
+ - **matches** (list):  List of Channels with tags matching
+  the search criteria, or an empty list if no
+  matches were found.
 
 
 ### search_object_attribute
@@ -100,15 +111,26 @@ search_object_attribute(key=None, category=None, value=None, \
 
 
 
-### search_object_tag
+### search_object_by_tag
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L221)]
 
 ```python
-search_object_tag(key=None, category=None)
+search_object_by_tag(key=None, category=None)
 ```
 
 
+ > Find object based on tag or category.
 
+#### Args:
+ - **key** (str, optional):  The tag key to search for.
+ - **category** (str, optional):  The category of tag
+  to search for. If not set, uncategorized
+  tags will be searched.
+
+#### Returns:
+ - **matches** (list):  List of Objects with tags matching
+  the search criteria, or an empty list if no
+  matches were found.
 
 
 ### search_player_attribute
@@ -124,14 +146,25 @@ search_player_attribute(key=None, category=None, value=None, \
 
 
 ### search_player_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L224)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L239)]
 
 ```python
 search_player_tag(key=None, category=None)
 ```
 
 
+ > Find player based on tag or category.
 
+#### Args:
+ - **key** (str, optional):  The tag key to search for.
+ - **category** (str, optional):  The category of tag
+  to search for. If not set, uncategorized
+  tags will be searched.
+
+#### Returns:
+ - **matches** (list):  List of Players with tags matching
+  the search criteria, or an empty list if no
+  matches were found.
 
 
 ### search_script_attribute
@@ -147,25 +180,47 @@ search_script_attribute(key=None, category=None, value=None, \
 
 
 ### search_script_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L226)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L256)]
 
 ```python
 search_script_tag(key=None, category=None)
 ```
 
 
+ > Find script based on tag or category.
+
+#### Args:
+ - **key** (str, optional):  The tag key to search for.
+ - **category** (str, optional):  The category of tag
+  to search for. If not set, uncategorized
+  tags will be searched.
+
+#### Returns:
+ - **matches** (list):  List of Scripts with tags matching
+  the search criteria, or an empty list if no
+  matches were found.
 
 
-
-### search_object_tag
+### search_object_by_tag
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L221)]
 
 ```python
-search_object_tag(key=None, category=None)
+search_object_by_tag(key=None, category=None)
 ```
 
 
+ > Find object based on tag or category.
 
+#### Args:
+ - **key** (str, optional):  The tag key to search for.
+ - **category** (str, optional):  The category of tag
+  to search for. If not set, uncategorized
+  tags will be searched.
+
+#### Returns:
+ - **matches** (list):  List of Objects with tags matching
+  the search criteria, or an empty list if no
+  matches were found.
 
 
 

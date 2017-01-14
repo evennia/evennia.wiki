@@ -51,7 +51,7 @@
 -------------------
 
 ## PlayerAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L178)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L179)]
 
 
  > Inline Player Attributes.
@@ -71,7 +71,7 @@
 -------------------
 
 ## PlayerDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L186)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L188)]
 
 
  > This is the main creation screen for Users/players
@@ -90,8 +90,18 @@
 
 
 
+### PlayerDBAdmin.response_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L248)]
+
+```python
+response_add(self, request, obj, post_url_continue=None)
+```
+
+
+
+
 ### PlayerDBAdmin.save_model
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L228)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/admin.py#L230)]
 
 ```python
 save_model(self, request, obj, form, change)

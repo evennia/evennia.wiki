@@ -7,9 +7,11 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [Setting up a MySQL Server](MySQL Setup)
 - [Getting Started - Installing Evennia](Getting Started)
 - [Starting, stopping, reloading and resetting Evennia](Start Stop Reload)
+ - [Startup scripts for remote servers](Start-Stop-Reload#optional-server-startup-script-linux-only)
 - [Keeping your game up to date](Updating Your Game)
  - [Resetting your database](https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database)
 - [Making your game available online](Online Setup)
+ - [Hosting options](https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options)
 - [Listing your game](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md) at the online [Evennia game index](http://games.evennia.com)
 
 ### Customizing the server
@@ -22,7 +24,6 @@ The following pages are aimed at game administrators -- the higher-ups that poss
 - [The Connection Screen](Connection Screen)
 - [Guest Logins](Guest Logins)
 - [How to connect Evennia to IRC channels](IRC)
-- [How to connect Evennia to an IMC2 network](IMC2)
 - [How to connect Evennia to RSS feeds](RSS)
 - [How to connect Evennia to Twitter](https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter)
 

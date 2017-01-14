@@ -6,18 +6,55 @@ Evennia development can be made also without any internet connection (except to 
 
 By default Evennia will only allow connections from your own computer (`localhost`, the IP address `127.168.0.1`). To make it available to the outside world you need to make some changes to your [settings file](https://github.com/evennia/evennia/wiki/Server-Conf#settings-file). To have Evennia recognize changed port settings you have to do a full stop of the server (not just a reload), via `evennia stop` before starting again.
 
-Given are the default settings and what they mean: 
+Below is an example of a new section added to the settings. For a common setup, Evennia will require access to five computer ports, of which three (only) should be open to the outside world. 
+
+```python
+# in mygame/server/conf/settings.py
+
+SERVERNAME = "MyGame"
+
+# open to the internet: 4000, 4001, 4002
+# closed to the internet (internal use): 5000, 5001
+TELNET_PORTS = [4000]
+WEBSOCKET_CLIENT_PORT = 4001
+WEBSERVER_PORTS = [(4002, 5000)]
+AMP_PORT = 5001
+
+# security measures (optional)
+TELNET_INTERFACES = ['203.0.113.0']
+WEBSOCKET_CLIENT_INTERFACE = '203.0.113.0'
+ALLOWED_HOSTS = [".mymudgame.com"]
+
+# uncomment to take server offline
+# LOCKDOWN_MODE = True
+
+# Register with game index (see games.evennia.com for first setup)
+GAME_DIRECTORY_LISTING = {
+    'game_status': 'pre-alpha',
+    'game_website': 'http://mymudgame.com:4002',
+    'listing_contact': 'me@mymudgame.com',
+    'telnet_hostname': 'mymudgame.com',
+    'telnet_port': 4000,
+    'short_description': "The official Mygame.",
+    'long_description':'Mygame is ...'
+}
+```
+
+When running, an external user should be able to connect with a telnet client to host `198.51.100.0` and port `4000` and use a web browser to connect to `http://203.0.113.0:4002` (in this example `http:mymudgame.com:4002` also appears to be set up to point to that IP). If connecting does not work, try turning off the `_INTERFACES` optional security settings first. If that still doesn't work, examine your firewall. 
+
+Read on for a description of the settings.
 
 ### Telnet
 
 ```python
-# Required. Change to whichever Telnet port(s) 
+# Required. Change to whichever outgoing Telnet port(s) 
 # you are allowed to use on your host.
 TELNET_PORTS = [4000]
-# Required. This needs to be set to your 
-# outward-facing IP address(es) (default
-# is local-machine only). 
-TELNET_INTERFACES = ['127.168.0.1']
+# Optional for security. Restrict which telnet 
+# interfaces we should accept. Should be set to your 
+# outward-facing IP address(es). Default is ´0.0.0.0´
+# which accepts all interfaces.
+TELNET_INTERFACES = ['0.0.0.0']
 ```
 
 The `TELNET_*` settings are the most important ones for getting a traditional base game going. Which IP addresses you have available depends on your server hosting solution (see the next sections). Some hosts will restrict which ports you are allowed you use so make sure to check. 
@@ -26,17 +63,18 @@ The `TELNET_*` settings are the most important ones for getting a traditional ba
 
 ```python
 # Required. This is a list of tuples 
-# (outgoing_port, server_to_portal_internal_port).
+# (outgoing_port, internal_port). Only the outgoing
+# port should be open to the world! 
 # set outgoing port to 80 if you want to run Evennia
 # as the only web server on your machine (if available).
 WEBSERVER_PORTS = [(8000, 5001)]
-# Required for security. Change this to the IP your 
+# Optional for security. Change this to the IP your 
 # server can be reached at (normally the same 
 # as TELNET_INTERFACES)
 WEBSERVER_INTERFACES = ['0.0.0.0']
-# Required for security, protecting against 
+# Optional for security. Protects against 
 # man-in-the-middle attacks. Change  it to your server's 
-# IP address as above when you run a production server. 
+# IP address or URL when you run a production server. 
 ALLOWED_HOSTS = ['*']
 ```
 
@@ -52,7 +90,7 @@ WEBSOCKET_CLIENT_INTERFACE = '0.0.0.0'
 # to the IP or address where the client can reach 
 # your server. The ws:// part is then required. If not given, the client
 # will use its host location.  
-WEBSOCKET_CLIENT_URL = "ws://localhost"
+WEBSOCKET_CLIENT_URL = ""
 # Required. Change to a free port for the websocket client to reach
 # the server on. This will be automatically appended 
 # to WEBSOCKET_CLIENT_URL by the web client.  
@@ -67,7 +105,8 @@ With these changes in place, the server should be ready to accept external conne
 
 ```python
 # Required. But you should only change this if there is a clash
-# with other services on your host.
+# with other services on your host. Should NOT be open to the 
+# outside world. 
 AMP_PORT = 5000
 # Optional, only if you allow SSH connections (off by default).
 SSH_PORTS = [8022]
@@ -83,28 +122,30 @@ The `AMP_PORT` is required to work, since this is the internal port linking Even
 
 When you test things out and check configurations you may not want players to drop in on you. Similarly, if you are doing maintenance on a live game you may want to take it offline for a while to fix eventual problems without risking people connecting. To do this, stop the server with `evennia stop` and add `LOCKDOWN_MODE = True` to your settings file. When you start the server again, your game will only be accessible from localhost.
 
-### The Evennia game directory
+### Registering whe Evennia game directory
 
-Once your game is online you should create an entry in the [Evennia Game Index](http://games.evennia.com/). Registering with the index will make your game concept more visible and on people's radar. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet) and may help trump up some interest in it. 
+Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
 
-You don't need to have a fully-fledged game to go on the game index. Hust set the development status to "pre-alpha" if it's still very rough and error-prone. Read the instructions on the index page for how to register the game with it. 
-
-## Example
-
-Below are the settings for a normal Evennia server. It has both telnet and webclient/websockets and webserver. The server's out-facing IP address is `198.51.100.0`. The ports we chose to use is somewhat arbitrary but must not be reserved or used by other programs (so numbers in the thousands is the most common). 
-
-In this example the firewall is open on ports `4500` (telnet), `8500` (webserver proxy) and `8501` (websockets for the web client). The internal ports `4001` (AMP) and `5001` (webserver) should *not* be open in the firewall.
+In the example settings snippet above is an example registry entry you can modify for your game. To activate the directory client you also need to add three lines to `mygame/server/conf/server_services_plugins.py`:
 
 ```python
-TELNET_PORTS = [4500]  # external
-TELNET_INTERFACES = ['198.51.100.0']
-WEBSERVER_PORTS = [(8500, 5001)] # (external, internal)
-WEBSOCKET_CLIENT_PORT = 8501 # external
-WEBSOCKET_CLIENT_INTERFACE = '198.51.100.0'
-AMP_PORT = 4001 # internal
+# in mygame/server/conf/server_services_plugins.py`
+
+from evennia.contrib.egi_client import EvenniaGameIndexService  # ADD
+
+def start_plugin_services(server):
+    """
+    This hook is called by Evennia, last in the Server startup process.
+
+    server - a reference to the main server application.
+    """
+    egi_service = EvenniaGameIndexService()  # ADD
+    server.services.addService(egi_service)  # ADD
 ```
 
-When running, the external user should be able to connect with a telnet client to host `198.51.100.0` and port `4500` and use a web browser to connect to `http://198.51.100.0:8500`.
+Once that's in place, just restart your game. See the [EGI client documentation](https://github.com/evennia/evennia/tree/master/evennia/contrib/egi_client) for more info. 
+
+
 
 ## Using your own computer as a server
 
@@ -150,21 +191,67 @@ A complication with using a specific IP address like this is that your home IP m
 
 Your normal "web hotel" will probably not be enough to run Evennia. A web hotel is normally aimed at a very specific usage - delivering web pages, at the most with some dynamic content. The "Python scripts" they refer to on their home pages are usually only intended to be CGI-like scripts launched by their webserver. Even if they allow you shell access (so you can install the Evennia dependencies in the first place), resource usage will likely be very restricted. Running a full-fledged game server like Evennia will probably be shunned upon or be outright impossible.  If you are unsure, contact your web hotel and ask about their policy on you running third-party servers that will want to open custom ports.
 
-The options you probably need to look for are *shell account services* or *VPS:es*. A "Shell account" service means that you get a shell account on a server and can log in like any normal user. By contrast, a *VPS* (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine.
+The options you probably need to look for are *shell account services*, *VPS:es* or *Cloud services*. A "Shell account" service means that you get a shell account on a server and can log in like any normal user. By contrast, a *VPS* (Virtual Private Server) service usually means that you get `root` access, but in a virtual machine. There are also *Cloud*-type services which allows for starting up multiple virtual machines and pay for what resources you use.
 
 **Advantages**
-- Shell accounts/VPS offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
+- Shell accounts/VPS/clouds offer more flexibility than your average web hotel - it's the ability to log onto a shared computer away from home.
 - Usually runs a Linux flavor, making it easy to install Evennia.
 - Support. You don't need to maintain the server hardware. If your house burns down, at least your game stays online. Many services guarantee a certain level of up-time and also do regular backups for you. Make sure to check, some offer lower rates in exchange for you yourself being fully responsible for your data/backups.
 - Usually offers a fixed domain name, so no need to mess with IP addresses.
 
 **Disadvantages**
-- Might be pretty expensive (more so than a web hotel)
+- Might be pretty expensive (more so than a web hotel). Note that Evennia will normally need at least 50MB RAM and likely much more for a large production game. 
 - Linux flavors might feel unfamiliar to users not used to ssh/PuTTy and the Linux command line.
 - You are probably sharing the server with many others, so you are not completely in charge. CPU usage might be limited. Also, if the server people decides to take the server down for maintenance, you have no choice but to sit it out (but you'll hopefully be warned ahead of time).
 
-### Setting up Evennia on a remote shell account/VPS
+### Installing Evennia on a remote server
 
-Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these are both pretty much standard for servers (you should at least easily be able to get them installed). If `virtualenv` is not available and you can't get it, you can get it (it's just a signle file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv).  Using `virtualenv` should allow you to install everything without actually needing to have `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
+Assuming you know how to connect to your account over ssh/PuTTy you should be able to follow the [Getting Started](Getting Started) instructions normally. You only need Python and GIT pre-installed; these should both be available on any servers (if not you should be able to easily ask for them to be installed). On a VPS or Cloud service you can install them yourself as needed. 
 
-To find commercial solutions, just scour the web for shell access/VPS in your region. There are all sorts of services available. Also cloud services may be an option to look into.
+If `virtualenv` is not available and you can't get it, you can download it (it's just a single file) from [the virtualenv pypi](https://pypi.python.org/pypi/virtualenv). Using `virtualenv` you can install everything without actually needing to have further `root` access. Ports might be an issue, so make sure you know which ports are available to use. 
+
+### Hosting options
+
+To find commercial solutions, browse the web for "shell access", "VPS" or "Cloud services" in your region. You may find useful offers for "low cost" VPS hosting on [Low End Box][7]. The associated [Low End Talk][8] forum can be useful for health checking the many small businesses that offer "value" hosting, and occasionally for technical suggestions.
+
+There are all sorts of services available. Below are some international suggestions offered by Evennia users: 
+
+Hosting name       |  Type          |  Lowest price  |  Comments
+-------------------|:--------------:|:-------:|----------------
+[silvren.com][1]   | Shell account | Free for MU*  | Private hobby provider so don't assume backups or expect immediate support. To ask for an account, connect with a MUD client to iweb.localecho.net, port 4201 and ask for "Jarin".
+[Digital Ocean][2] | VPS | $5/month | Please consider using the referral link https://m.do.co/c/4044f187216f. You will get a $10 credit - and once you have paid $25 we will get that as a referral bonus to help Evennia development.
+[Amazon Web services][3] | Cloud | ~$5/month / on-demand | Free Tier first 12 months. Regions available around the globe.
+[Amazon Lightsail][9] | Cloud | $5/month | Free first month. AWS's new "fixed cost" offering. 
+[Genesis MUD hosting][4] | Shell account | $8/month | Dedicated MUD host with very limited memory offerings. Note that Evennia needs *at least* the "Deluxe" package (50MB RAM) and probably *a lot* higher for a production game, so be very careful about choosing this host for Evennia.
+[Host1Plus][5] | VPS & Cloud | $4/month | $4-$8/month depending on length of sign-up period.
+[Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
+[Prgmr][10] | VPS | $5/month | 1 month free with a year prepay. You likely want some experience with servers with this option as they don't have a lot of support.
+*Please help us expand this list.*
+
+[1]: http:silvren.com
+[2]: https://www.digitalocean.com/pricing
+[3]: https://aws.amazon.com/pricing/
+[4]: http://www.genesismuds.com/
+[5]: https://www.host1plus.com/
+[6]: https://www.scaleway.com/
+[7]: https://lowendbox.com/
+[8]: https://www.lowendtalk.com
+[9]: https://amazonlightsail.com
+[10]: https://prgmr.com/
+
+## SSL
+
+SSL can be very useful for web clients. It will protect the credentials and gameplay of your users over a web client if they are in a public place, and your websocket can also be switched to WSS for the same benefit. SSL certificates used to cost money on a yearly basis, but there is now a program that issues them for free with assisted setup to make the entire process less painful.
+
+### Let's Encrypt
+
+[Let's Encrypt](letsencrypt.org) is a certificate authority offering free certificates to secure a website with HTTPS. To get started issuing a certificate for your web server using Let's Encrypt, see these links:
+
+ - [Let's Encrypt - Getting Started](https://letsencrypt.org/getting-started/)
+ - The [CertBot Client](https://certbot.eff.org/) is a program for automatically obtaining a certificate, use it and maintain it with your website.
+
+Also, on Freenode visit the #letsencrypt channel for assistance from the community. For an additional resource, Let's Encrypt has a very active [community forum](https://community.letsencrypt.org/).
+
+[A blog where someone sets up Let's Encrypt](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04)
+
+The only process missing from all of the above documentation is how to pass verification. This is how Let's Encrypt verifies that you have control over your domain (not necessarily ownership, it's Domain Validation (DV)). This can be done either with configuring a certain path on your web server or through a TXT record in your DNS. Which one you will want to do is a personal preference, but can also be based on your hosting choice. In a controlled/cPanel environment, you will most likely have to use DNS verification.

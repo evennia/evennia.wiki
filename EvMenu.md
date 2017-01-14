@@ -27,14 +27,14 @@ Initializing the menu is done using a call to the `evennia.utils.evmenu.EvMenu` 
 EvMenu(caller, menu_data,
        startnode="start",
        cmdset_mergetype="Replace", cmdset_priority=1,
-       cmdset_mergetype="Replace", cmdset_priority=1,
        auto_quit=True, auto_look=True, auto_help=True,
        cmd_on_exit="look",
        nodetext_formatter=dedent_strip_nodetext_formatter,
        options_formatter=evtable_options_formatter,
        node_formatter=underline_node_formatter,
        input_parser=evtable_parse_input,
-       persistent=False)
+       persistent=False,
+       **kwargs)
 
 ```
 
@@ -50,6 +50,7 @@ EvMenu(caller, menu_data,
  - `node_formatter` (callable) - this formats the entire node, possibly after first being processed by the other formatters. Commonly used to put a frame around the node and similar. 
  - `input_parser` (callable) - this is parsing the input from the user in respect to the node currently active and to respond correctly. Changing this can change the entire functionality of EvMenu. It's not usually needed to modify. 
  - `persistent` (bool) - if `True`, the menu will survive a reload (so the user will not be kicked out by the reload - make sure they can exit on their own!) 
+ - All other keyword arguments will be available as initial data for the nodes. They will be available in all nodes as properties on `caller.ndb._menutree` (see below).
 
 You don't need to store the EvMenu instance anywhere - the very act of initializing it will store it as `caller.ndb._menutree` on the `caller`. This object will be deleted automatically when the menu is exited and you can also use it to store your own temporary variables for access throughout the menu. 
 
@@ -62,22 +63,22 @@ def menunodename(caller):
     # code
     return text, options
 
-def menunodename2(caller, raw_input):
+def menunodename2(caller, raw_string):
     # code
     return text, options  
 ```
 
  - `caller` (Object or Player): The object using the menu - usually a Character but could also be a Session or Player depending on where the menu is used. 
- - `raw_input` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
+ - `raw_string` (str): If this is given, it will be set to the exact text the user entered on the *previous* node (that is, the command entered to get to this node). On the starting-node of the menu, this will be an empty string. 
 
 Each function must return two variables, 
 
  - `text` (str or tuple): This text will be displayed when the user reaches this node. If this is a tuple, then the first element of the tuple will be considered the displayed text and the second the help-text to display when the user enters the `help` command on this node. 
  - `options` (tuple, dict or `None`): This is a tuple of dictionaries, one dictionary for each option made available at this node. If only one option is available, the tuple can be skipped. If the returned `options` is `None` (or the empty dict), the whole Menu is exited immediately after the node has been executed. The `option` dictionary has the following possible keys: 
-  - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically be numbered `1..N` (in fact, the user will always be able to use the number, also if not given). If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. There should only be one `_default` per set of options.
+  - `key` (str or tuple, optional): This text will be shown as the the option's "name" and the user can enter this key  to select that option. If this is given as a tuple, the first entry in the tuple will act as the displayed key and the others as aliases to that entry. Make sure all aliases are unique to that option! If no `key` is given, the option will automatically get keyed by its number in the option list `1..N`. If the key (or one of its aliases) is set to `"_default"`, this option will be used if no other option matches. The `_default` key is excellent for catching free input that you then can get to via the `raw_string` argument to the next node! There can only be one `_default` per set of options.
   - `desc` (str): This is a longer description shown to the right of the `key` in the option list. It should be given, also if no key is given. 
   - `goto` (str): This is a node identifier (function name) to go to if this node is selected. 
-  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. This will be executed (but its return values are not used). If a *callable*, this should accept either one or two arguments (`caller` and optionally `raw_input`), same as a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`.
+  - `exec` (str or callable, optional): When selecting this option, this will be executed *first*, before the `goto` brings the user to the next node. If a string, the string should point to the name of a valid menu node. If a *callable*, this should accept either one or two arguments (`caller` and optionally `raw_string`), same as a menu node. Note again that this should be a *callable*, not an actual function call - a function call would always run as part of loading the option dict, which is not what you want. To call an external function, it's convenient to use a [Python lambda function](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) to wrap the function call, like `lamdba caller: myfunction(caller)`. If the return from this node/callable is a single string (only), this will replace the current `goto` location and thus allows for redirecting the user dynamically. Note however that while using `exec` to decide `goto` location is powerful, it can potentially be confusing to the user (not ending up where they expected) and lead to a hard-to-debug and understand menu structure.
 
 ### Example: Simple branching menu
 
@@ -107,7 +108,7 @@ _________________________
 2: Change the description
 ```
 
-Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead (actually those numbers will always be quietly available also if `key` is set). 
+Note that since we didn't specify the "name" key, EvMenu will let the user enter numbers instead.
 
 ### Example: Set caller properties
 
@@ -161,7 +162,7 @@ def _set_name(caller, raw_string):
 
 def enter_name(caller):
     text = "Enter your character's name or <return> to abort."
-    options ={"key": "_default",             
+    options =({"key": "_default",             
               "exec": _set_name,
               "goto": "chargen_select"})
     return text, options
@@ -175,6 +176,29 @@ Enter your character's name or <return> to abort.
 
 Entering anything at all (even just pressing the return key) will link us back to the `chargen_select` node (not shown). But before doing that, the `exec` option key will fire with the `_set_name` helper function. This analyses the input we just got and returns error messages directly to the caller. Also note that we start `_set_name` with a `_`. This means it will not be identified as a node in its own right if loading this module into EvMenu. 
 
+### Example: Branching with dynamic exec
+
+Here's an example of deciding the next node dynamically. Note that using this excessively may make your menu code hard to read and debug.
+
+```python
+# functions starting with '_' are not identified by the menu as nodes.
+_if_newbie(caller, raw_string):
+    if caller.db.newbie:
+        return "newbie_chargen"
+
+def start(caller): 
+    text = "Welcome! Choose what to do next."
+
+    options = ({"desc": "Create a character",
+              "goto": "chargen":
+              "exec": _if_newbie},
+              {"desc": "Continue existing character",
+               "goto": "start_game"})
+    return text, options
+             
+```
+Choosing to create a new character in this menu node will normally send you to the `chargen` node ... *Unless* the `newbie` Attribute is set on the caller, at which point they will instead be directed to the `newbie_chargen` node that maybe shows more help info or a simplified interface.
+
 ### Example: Repeating the same node
 
 Sometimes you want to make a chain of menu nodes one after another, but you don't want the user to be able to continue to the next node until you have verified that what they input in the previous node is ok. A common example is a login menu: 
@@ -187,7 +211,8 @@ def start(caller):
     return text, options
 
 def check_username(caller, raw_text):
-    if not check_username(raw_text):
+    # we assume lookup_username() exists
+    if not lookup_username(raw_text): 
         text = "Username not found. Try again"
         options = ({"key": "_default",
                     "goto": "check_username"},
@@ -205,8 +230,9 @@ def check_password(caller, raw_text):
     nattempts = caller.ndb.password_attempts or 1
     if nattempts > 3:
         caller.msg("Too many failed attempts. Logging out"). 
-        # [disconnect caller here]       
-    elif not check_password(raw_text):
+        # [disconnect caller here]  
+    # we assume validate_password() exists     
+    elif not validate_password(raw_text):
         text = "Password error. Try again:"
         caller.ndb.password_attempts += 1
         options = {"key": "_default",
@@ -334,7 +360,7 @@ def  test_displayinput_node(caller, raw_string):
     to the start node.
     """ % raw_string
     options = {"key": "_default",
-              "goto": "test_start_node"}
+               "goto": "test_start_node"}
     return text, options
 
 def test_end_node(caller):
@@ -375,6 +401,38 @@ To test this example menu, add `evennia.utils.evmenu.CmdTestMenu` to the default
 ```
 @py from evennia.utils.evmenu import EvMenu; EvMenu(self, 'evennia.utils.evmenu', startnode="test_start_node")
 ```
+### Defining nodes in a dictionary
+
+You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
+
+```python
+def mynode(caller):
+   # a normal menu node function
+   return text, options
+
+menu_data = {"node1": mynode, 
+             "node2": lambda caller: (
+                      "This is the node text",
+                     ({"key": "lambda node 1",
+                       "desc": "go to node 1 (mynode)",
+                       "goto": "node1"},
+                      {"key": "lambda node 2",
+                       "desc": "go to thirdnode",
+                       "goto": "node3"})),
+             "node3": lambda caller, raw_string: (
+                       # ... etc ) }
+
+# start menu, assuming 'caller' is available from earlier
+EvMenu(caller, menu_data, startnode="node1")
+
+```
+
+The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
+
+Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
+
+Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
+
 
 ## Ask for simple input 
 
@@ -408,7 +466,7 @@ def callback(caller, prompt, user_input):
           True, stay in the prompt, which means this callback
           will be called again with the next user input.
     """
-    caller.msg("Asked '%s', you answered '%s'." % (prompt, user_input))
+    caller.msg("When asked '%s', you answered '%s'." % (prompt, user_input))
 
 get_input(caller, "Write something! ", callback)
 ```
@@ -418,7 +476,7 @@ This will show as
 ```
 Write something! 
 > Hello
-Asked 'Write something!', you answerered 'Hello'.
+When asked 'Write something!', you answered 'Hello'.
 ```
 
 Normally, the `get_input` function quits after any input, but as seen in the example docs, you could return True from the callback to repeat the prompt until you pass whatever check you want. 
@@ -445,34 +503,6 @@ def yesno(caller, prompt, result):
 # ask the question
 get_input(caller, "Is Evennia great (Yes/No)?", yesno)
 ```
-
-## Defining nodes in a dictionary
-
-You can also define your nodes directly in a dictionary to feed into the `EvMenu` creator.  
-
-```python
-def mynode(caller):
-   # a normal menu node function
-   return text, options
-
-menutree = {"node1": mynode, 
-            "node2: lambda caller: (
-                      "This is the node text",
-                     ({"key": "lambda node 1",
-                       "desc": "go to node 1 (mynode)",
-                       "goto": "node1"},
-                      {"key": "lambda node 2",
-                       "desc": "go to thirdnode",
-                       "goto": "node3"})),
-             "node3": lambda caller, raw_input: (
-                       # ... etc ) }
-```
-
-The keys of the dictionary become the node identifiers. You can use any callable on the right form to describe each node. If you use Python `lambda` expressions you can make nodes really on the fly. If you do, the lambda expression must accept one or two arguments and always return a tuple with two elements (the text of the node and its options), same as any menu node function. 
-
-Creating menus like this is one way to present a menu that changes with the circumstances - you could for example remove or add nodes before launching the menu depending on some criteria. The drawback is that a `lambda` expression [is much more limited](https://docs.python.org/2/tutorial/controlflow.html#lambda-expressions) than a full function - for example you can't use other Python keywords like `if` inside the body of the `lambda`. 
-
-Unless you are dealing with a relatively simple dynamic menu, defining menus with lambda's is probably more work than it's worth: You can create dynamic menus by instead making each node function more clever. See the [NPC shop tutorial](NPC shop Tutorial) for an example of this. 
 
 ## Assorted notes
 

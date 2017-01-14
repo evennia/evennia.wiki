@@ -24,12 +24,13 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 #### Core components and protocols
 
-- [Server and Portal](Portal and Server)
-  - [Adding new protocols and services](Custom-Protocols)
+- [Server and Portal](Portal and Server)  
   - [Sessions](Sessions)
   - [Configuration and module plugins](Server Conf)
-  - [The message path](Messagepath)
+- [The message path](Messagepath)
+  - [Client APIs](Client APIs)
   - [Inputfuncs](Inputfuncs)
+  - [Adding new protocols (client APIs) and services](Custom-Protocols)
 - [Adding new database models](New Models)
 - [Running and writing unit tests](Unit Testing)
 - [Running profiling](Profiling) 

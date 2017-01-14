@@ -30,7 +30,6 @@ Player that are  controlled by the server.
 - [PlayerDB](evennia.players.models#playerdb)
   - [DefaultPlayer](evennia.players.players#defaultplayer)
     - _**[Bot](evennia.players.bots#bot)**_
-      - _**[IMC2Bot](evennia.players.bots#imc2bot)**_
       - _**[IRCBot](evennia.players.bots#ircbot)**_
       - _**[RSSBot](evennia.players.bots#rssbot)**_
 - [ScriptBase](evennia.scripts.scripts#scriptbase)
@@ -154,7 +153,7 @@ Player that are  controlled by the server.
 
 
 ### Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -395,7 +394,7 @@ at_cmdset_creation(self)
 
 
 ### BotStarter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -533,234 +532,6 @@ func(self)
 
 -------------------
 
-## IMC2Bot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L318)]
-
-
- > IMC2 Bot
-
-
-#### IMC2Bot.character
- 
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
-
-##### Returns:
- - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
-  always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
-  get a list of all puppeted objects.
-
-#### IMC2Bot.characters
- 
-
-
-#### IMC2Bot.cmdset_storage
- 
- > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
-
-#### IMC2Bot.connection_time
- 
- > Returns the maximum connection time of all connected sessions
- > in seconds. Returns nothing if there are no sessions.
-
-#### IMC2Bot.date_created
- 
- > A wrapper for getting database field `db_date_created`.
-
-#### IMC2Bot.db
- 
- > Attribute handler wrapper. Allows for the syntax
-  obj.db.attrname = value
-  and
-  value = obj.db.attrname
-  and
-  del obj.db.attrname
-  and
-  all_attr = obj.db.all() (unless there is an attribute
-  named 'all', in which case that will be returned instead).
-
-#### IMC2Bot.dbid
- 
- > Caches and returns the unique id of the object.
- > Use this instead of self.id, which is not cached.
-
-#### IMC2Bot.dbref
- 
- > Returns the object's dbref on the form #NN.
-
-#### IMC2Bot.idle_time
- 
- > Returns the idle time of the least idle session in seconds. If
- > no sessions are connected it returns nothing.
-
-#### IMC2Bot.is_bot
- 
- > A wrapper for getting database field `db_is_bot`.
-
-#### IMC2Bot.is_connected
- 
- > A wrapper for getting database field `db_is_connected`.
-
-#### IMC2Bot.key
- 
-
-
-#### IMC2Bot.lock_storage
- 
- > A wrapper for getting database field `db_lock_storage`.
-
-#### IMC2Bot.name
- 
-
-
-#### IMC2Bot.ndb
- 
- > A non-attr_obj store (ndb: NonDataBase). Everything stored
- > to this is guaranteed to be cleared when a server is shutdown.
- > Syntax is same as for the _get_db_holder() method and
- > property, e.g. obj.ndb.attr = value etc.
-
-#### IMC2Bot.pk
- 
-
-
-#### IMC2Bot.puppet
- 
- > This is a legacy convenience link for use with `MULTISESSION_MODE`.
-
-##### Returns:
- - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
-  always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
-  get a list of all puppeted objects.
-
-#### IMC2Bot.typeclass_path
- 
- > A wrapper for getting database field `db_typeclass_path`.
-
-#### IMC2Bot.uid
- 
- > Getter. Retrieves the user id
-
-
-### IMC2Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
-
-```python
-__init__(self, *args, **kwargs)
-```
-
-
- > The `__init__` method of typeclasses is the core operational
- > code of the typeclass system, where it dynamically re-applies
- > a class based on the db_typeclass_path database field rather
- > than use the one in the model.
-
-#### Args:
-  Passed through to parent.
-
-#### Kwargs:
-  Passed through to parent.
-
-#### Notes:
-  The loading mechanism will attempt the following steps:
-
-  1. Attempt to load typeclass given on command line
-  2. Attempt to load typeclass stored in db_typeclass_path
-  3. Attempt to load `__settingsclasspath__`, which is by the
-  default classes defined to be the respective user-set
-  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
-  4. Attempt to load `__defaultclasspath__`, which is the
-  base classes in the library, like DefaultObject etc.
-  5. If everything else fails, use the database model.
-
-  Normal operation is to load successfully at either step 1
-  or 2 depending on how the class was called. Tracebacks
-  will be logged for every step the loader must take beyond
-  2.
-
-
-
-
-
-### IMC2Bot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L152)]
-
-```python
-at_server_shutdown(self)
-```
-
-
- > We need to handle this case manually since the shutdown may be
- > a reset.
-
-### IMC2Bot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L115)]
-
-```python
-basetype_setup(self)
-```
-
-
- > This sets up the basic properties for the bot.
-
-### IMC2Bot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L396)]
-
-```python
-execute_cmd(self, text=None, session=None)
-```
-
-
- > Relay incoming data to connected channel.
-
-#### Args:
- - **text** (str, optional):   Command string.
- - **session** (Session, optional):  Session responsible for this
-  command.
-
-### IMC2Bot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L375)]
-
-```python
-msg(self, text=None, **kwargs)
-```
-
-
- > Takes text from connected channel (only).
-
-#### Args:
- - **text** (str):  Message from channel.
-
-#### Kwargs:
- - **options** (dict):  Option dict with these allowed keys:
-  - from_channel (str): dbid of a channel this text originated from.
-  - from_obj (str): dbid of an object sending this text.
-
-### IMC2Bot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L323)]
-
-```python
-start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
-    imc2_port=None, imc2_client_pwd=None, imc2_server_pwd=None)
-```
-
-
- > Start by telling the portal to start a new session
-
-#### Args:
- - **ev_channel** (str, optional):  Key of the Evennia channel to connect to.
- - **imc2_network** (str, optional):  IMC2 network name.
- - **imc2_mudname** (str, optional):  Registered mudname (if not given, use settings.SERVERNAME).
- - **imc2_port** (int, optional):  Port number of the IMC2 network.
- - **imc2_client_pwd** (str, optional):  Client password registered with IMC2 network.
- - **imc2_server_pwd** (str, optional):  Server password registered with IMC2 network.
-
-#### Raises:
- - **RuntimeError**:  If `ev_channel` was not found.
-
-
-
--------------------
-
 ## IRCBot
 [[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L166)]
 
@@ -870,7 +641,7 @@ start(self, ev_channel=None, imc2_network=None, imc2_mudname=None, \
 
 
 ### IRCBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1098,7 +869,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 
 ### RSSBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)

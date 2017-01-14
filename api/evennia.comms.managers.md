@@ -24,14 +24,13 @@ Comm system components.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- Manager
-  - _**[MsgManager](evennia.comms.managers#msgmanager)**_
 - Node
   - Q
 - [SharedMemoryManager](evennia.utils.idmapper.manager#sharedmemorymanager)
   - [TypedObjectManager](evennia.typeclasses.managers#typedobjectmanager)
     - _**[ChannelDBManager](evennia.comms.managers#channeldbmanager)**_
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
+    - _**[MsgManager](evennia.comms.managers#msgmanager)**_
     - [TypeclassManager](evennia.typeclasses.managers#typeclassmanager)
       - _**[ChannelManager](evennia.comms.managers#channelmanager)**_
 - Exception
@@ -102,7 +101,7 @@ to_object(inp, objtype="player")
 -------------------
 
 ## ChannelDBManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L318)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L319)]
 
 
  > This ChannelManager implements methods for searching and
@@ -126,11 +125,11 @@ to_object(inp, objtype="player")
 
 
 
-### ChannelDBManager.channel_search
+### ChannelDBManager.search_channel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-channel_search(self, *args, **kwargs)
+search_channel(self, *args, **kwargs)
 ```
 
 
@@ -187,12 +186,27 @@ get_subscriptions(self, *args, **kwargs)
 #### Returns:
  - **subscriptions** (list):  Channel subscribed to.
 
+### ChannelDBManager.search_channel
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_channel(self, *args, **kwargs)
+```
+
+
+ > Search the channel database for a particular channel.
+
+#### Args:
+ - **ostring** (str):  The key or database id of the channel.
+ - **exact** (bool, optional):  Require an exact (but not
+  case sensitive) match.
+
 
 
 -------------------
 
 ## ChannelManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L417)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L420)]
 
 
  > Wrapper to group the typeclass manager to a consistent name.
@@ -207,11 +221,11 @@ get_subscriptions(self, *args, **kwargs)
 
 
 
-### ChannelManager.channel_search
+### ChannelManager.search_channel
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-channel_search(self, *args, **kwargs)
+search_channel(self, *args, **kwargs)
 ```
 
 
@@ -267,6 +281,21 @@ get_subscriptions(self, *args, **kwargs)
 
 #### Returns:
  - **subscriptions** (list):  Channel subscribed to.
+
+### ChannelManager.search_channel
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_channel(self, *args, **kwargs)
+```
+
+
+ > Search the channel database for a particular channel.
+
+#### Args:
+ - **ostring** (str):  The key or database id of the channel.
+ - **exact** (bool, optional):  Require an exact (but not
+  case sensitive) match.
 
 
 
@@ -404,11 +433,37 @@ identify_object(self, inp)
   where `identifier` is one of "player", "object", "channel",
   "string", "dbref" or None.
 
-### MsgManager.message_search
+### MsgManager.search_message
 [[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L256)]
 
 ```python
-message_search(self, sender=None, receiver=None, freetext=None, \
+search_message(self, sender=None, receiver=None, freetext=None, \
+    dbref=None)
+```
+
+
+ > Search the message database for particular messages. At least
+ > one of the arguments must be given to do a search.
+
+#### Args:
+ - **sender** (Object or Player, optional):  Get messages sent by a particular player or object
+ - **receiver** (Object, Player or Channel, optional):  Get messages
+  received by a certain player,object or channel
+ - **freetext** (str):  Search for a text string in a message.  NOTE:
+  This can potentially be slow, so make sure to supply one of
+  the other arguments to limit the search.
+ - **dbref** (int):  The exact database id of the message. This will override
+  all other search criteria since it's unique and
+  always gives only one match.
+
+#### Returns:
+ - **messages** (list or Msg):  A list of message matches or a single match if `dbref` was given.
+
+### MsgManager.search_message
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/managers.py#L256)]
+
+```python
+search_message(self, sender=None, receiver=None, freetext=None, \
     dbref=None)
 ```
 

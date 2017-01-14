@@ -80,7 +80,7 @@ handle_egd_response(self, response)
 
 
 ### EvenniaGameIndexClient.send_game_details
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client/send_game_details#L1262)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client/send_game_details#L1394)]
 
 ```python
 send_game_details(*args, **kwargs)

@@ -20,7 +20,7 @@ from evennia import DefaultObject
 class TrainObject(DefaultObject):
 
     def at_object_creation(self):
-        #We'll add in code here later.
+        # We'll add in code here later.
         pass
 
 ```
@@ -217,9 +217,9 @@ class TrainObject(DefaultObject):
     def at_object_creation(self):
         self.cmdset.add_default(CmdSetTrain)
         self.db.driving = False
-        #The direction our train is driving (1 for forward, -1 for backwards)
+        # The direction our train is driving (1 for forward, -1 for backwards)
         self.db.direction = 1
-        #The rooms our train will pass through (change to fit your game)
+        # The rooms our train will pass through (change to fit your game)
         self.db.rooms = ["#2", "#47", "#50", "#53", "#56", "#59"]
 
     def start_driving(self):
@@ -233,9 +233,9 @@ class TrainObject(DefaultObject):
         idx = self.db.rooms.index(currentroom) + self.db.direction
 
         if idx < 0 or idx >= len(self.db.rooms):
-            #We reached the end of our path
+            # We reached the end of our path
             self.stop_driving()
-            #Reverse the direction of the train
+            # Reverse the direction of the train
             self.db.direction *= -1
         else:
             roomref = self.db.rooms[idx]

@@ -35,12 +35,15 @@ Your current location is defined by the '@' while the '[.]'s are simply other ro
 
 ## Setting up the map display 
 
-First we must defined the components we will use to display the map. First we define the two symbols we will use for the map. Assuming your game folder is named `mygame`, we store create this code in `mygame/world/map.py.` 
+First we must define the components we will use to display the map. First we define the two symbols we will use for the map. These will correlate to an Attribute stored on the room. We also set up a symbol for when there is no such Attribute on the Room (like when you try out the map on an existing set of rooms). Assuming your game folder is named `mygame`, we create this code in `mygame/world/map.py.` 
 
 ```python
-#mygame/world/map.py
+# mygame/world/map.py
 
+# the symbol is identified with a key "sector_type" on the 
+# Room. Keys None and "you" must always exist. 
 SYMBOLS = {
+        None : ' . ', # for rooms without sector_type Attribute 
     	'you' : '[@]',
 	'SECT_INSIDE': '[.]'
 }
@@ -49,7 +52,7 @@ SYMBOLS = {
 The next step we start building the custom class `Map`. It will hold all methods we'll need.
 
 ```python
-#mygame/world/map.py
+# mygame/world/map.py
 
 class Map(object):
 
@@ -71,7 +74,7 @@ class Map(object):
 Before any sort of mapping can actually be done we need to create an empty display area and do some sanity checks on it by using the following methods.
 
 ```python
-#mygame/world/map.py
+# mygame/world/map.py
 
 class Map(object):
     ...
@@ -96,6 +99,8 @@ class Map(object):
 Before we can set our worm on its way, there is actually a science behind all this called 'Graph Traversing'. In Pseudo code what we are trying to accomplish is this:
 
 ```python
+# pseudo code
+
 def draw_room_on_map(room, max_distance):
     self.draw(room)
 
@@ -196,13 +201,11 @@ def draw(self, room):
     if room == self.ch.location:
         self.start_loc_on_grid()
         self.worm_has_mapped[room] = [self.curX, self.curY]
-   
-    # map all other rooms
-    self.worm_has_mapped[room] = [self.curX, self.curY]
-    
-    self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
-    # here if you defined an attribute on a room that exists in
-    # your SYMBOLS dictionary is will update accordingly.   
+    else:
+        # map all other rooms
+        self.worm_has_mapped[room] = [self.curX, self.curY]
+        # this will use the sector_type Attribute or None if not set.
+        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
 ```
 
 In `self.start_loc_on_grid()`:
@@ -302,20 +305,27 @@ class Room(DefaultRoom):
     
     def return_appearance(self, looker):
         # [...]
-        looker.msg("%s" % Map(looker).show_map)
+        string = "%s\n" % Map(looker).show_map()
+        # Add the room description under the map     
+        string += "\n{c%s{n\n" % self.get_display_name(looker)
+        # [other existing code that adds the room contents etc to the string] 
+        return string 
 ```
 
 Obviously this method of generating maps doesn't take into account of any doors or exits that are hidden.. etc.. but hopefully it serves as a good base to start with. Like previously mentioned, it is very important to have a solid foundation on rooms before implementing this. You can try this on vanilla evennia by using @tunnel and essentially you can just create a long straight/edgy non-looping rooms that will show on your in-game map. 
 
-Some other things you can do is implement this into a [Command](Commands) that displays with a larger radius, maybe with a legend and other features. 
+The above example will display the map above the room description. You could also use an [EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) to place description and map next to each other. Some other things you can do is to have a [Command](Commands) that displays with a larger radius, maybe with a legend and other features. 
 
 Below is the whole map.py for your reference:
 
 ```python
 #mygame/world/map.py
 
+# These are keys set with the Attribute sector_type on the room.
+# The keys None and "you" must always exist.
 SYMBOLS = {
-        'you' : '[@]',
+    None : ' . ',  # for rooms without a sector_type attr
+    'you' : '[@]',
     'SECT_INSIDE': '[.]'
 }
 
@@ -374,14 +384,11 @@ class Map(object):
         if room == self.ch.location:
             self.start_loc_on_grid()
             self.worm_has_mapped[room] = [self.curX, self.curY]
-   
-        # map all other rooms
-        self.worm_has_mapped[room] = [self.curX, self.curY]
-    
-        self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]
-        # here if you defined an attribute on a room that exists in
-        # your SYMBOLS dictionary is will update accordingly.
-
+        else:
+            # map all other rooms
+            self.worm_has_mapped[room] = [self.curX, self.curY]
+            # this will use the sector_type Attribute or None if not set.
+            self.grid[self.curX][self.curY] = SYMBOLS[room.db.sector_type]      
 
     def median(self, num):
         lst = sorted(range(0, num))

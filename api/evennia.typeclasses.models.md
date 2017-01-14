@@ -215,7 +215,7 @@ get_all(self)
 
 
 ### TypedObject.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -267,7 +267,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### TypedObject.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L497)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L539)]
 
 ```python
 access(self, accessing_obj, access_type="read", default=False, \
@@ -290,8 +290,32 @@ access(self, accessing_obj, access_type="read", default=False, \
   consistent with the object-typeclass method access, which
   use it to feed to its hook methods.
 
+### TypedObject.at_idmapper_flush
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L386)]
+
+```python
+at_idmapper_flush(self)
+```
+
+
+ > This is called when the idmapper cache is flushed and
+ > allows customized actions when this happens.
+
+#### Returns:
+ - **do_flush** (bool):  If True, flush this object as normal. If
+  False, don't flush and expect this object to handle
+  the flushing on its own.
+
+#### Notes:
+The default implementation relies on being able to clear
+Django's Foreignkey cache on objects not affected by the
+flush (notably objects with an NAttribute stored). We rely
+on this cache being stored on the format "_<fieldname>_cache".
+If Django were to change this name internally, we need to
+update here (unlikely, but marking just in case).
+
 ### TypedObject.at_rename
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L705)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L747)]
 
 ```python
 at_rename(self, oldname, newname)
@@ -305,7 +329,7 @@ at_rename(self, oldname, newname)
  - **newname** (str):  The new name for the instance.
 
 ### TypedObject.check_permstring
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L518)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L560)]
 
 ```python
 check_permstring(self, permstring)
@@ -322,7 +346,7 @@ check_permstring(self, permstring)
  - **result** (bool):  If the permstring is passed or not.
 
 ### TypedObject.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L561)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L603)]
 
 ```python
 delete(self)
@@ -332,7 +356,7 @@ delete(self)
  > Cleaning up handlers on the typeclass level
 
 ### TypedObject.get_display_name
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L656)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L698)]
 
 ```python
 get_display_name(self, looker, **kwargs)
@@ -358,7 +382,7 @@ searching, and is expected to produce something useful for
 builders.
 
 ### TypedObject.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L681)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L723)]
 
 ```python
 get_extra_info(self, looker, **kwargs)
@@ -382,7 +406,7 @@ get_extra_info(self, looker, **kwargs)
   conventionally with a leading space.
 
 ### TypedObject.is_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L383)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L425)]
 
 ```python
 is_typeclass(self, typeclass, exact=True)
@@ -406,8 +430,18 @@ is_typeclass(self, typeclass, exact=True)
  - **is_typeclass** (bool):  If this typeclass matches the given
   typeclass.
 
+### TypedObject.set_class_from_typeclass
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+
+```python
+set_class_from_typeclass(self, typeclass_path=None)
+```
+
+
+
+
 ### TypedObject.swap_typeclass
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L458)]
 
 ```python
 swap_typeclass(self, new_typeclass, clean_attributes=False, \

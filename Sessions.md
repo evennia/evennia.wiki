@@ -64,5 +64,5 @@ During certain situations, the portal- and server-side sessions are
 
 ## Sessionhandlers
 
-Both the Portal and Server each have a *sessionhandler* to manage the connections. These handlers contain all methods for relaying data across the AMP bridge. All types of Sessions hold a reference to their respective Sessionhandler (the property is called `sessionhandler`) so they can relay data. See [protocols](Session Protocols) for more info
+Both the Portal and Server each have a *sessionhandler* to manage the connections. These handlers contain all methods for relaying data across the AMP bridge. All types of Sessions hold a reference to their respective Sessionhandler (the property is called `sessionhandler`) so they can relay data. See [protocols](https://github.com/evennia/evennia/wiki/Custom-Protocols) for more info
 on building new protocols.

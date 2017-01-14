@@ -38,7 +38,7 @@
 -------------------
 
 ## ScriptAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L22)]
 
 
  > Inline attribute tags.
@@ -58,7 +58,7 @@
 -------------------
 
 ## ScriptDBAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L31)]
 
 
  > Displaying the main Script page.
@@ -77,12 +77,28 @@
 
 
 
+### ScriptDBAdmin.save_model
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L55)]
+
+```python
+save_model(self, request, obj, form, change)
+```
+
+
+ > Model-save hook.
+
+#### Args:
+ - **request** (Request):  Incoming request.
+ - **obj** (Object):  Database object.
+ - **form** (Form):  Form instance.
+ - **change** (bool):  If this is a change or a new object.
+
 
 
 -------------------
 
 ## ScriptTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L11)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/admin.py#L13)]
 
 
  > Inline script tags.

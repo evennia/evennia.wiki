@@ -80,6 +80,10 @@ Base typeclass for in-game Channels.
  
  > A wrapper for getting database field `db_lock_storage`.
 
+#### DefaultChannel.mutelist
+ 
+
+
 #### DefaultChannel.name
  
 
@@ -99,9 +103,13 @@ Base typeclass for in-game Channels.
  
  > A wrapper for getting database field `db_typeclass_path`.
 
+#### DefaultChannel.wholist
+ 
+
+
 
 ### DefaultChannel.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L198)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -141,7 +149,7 @@ __init__(self, *args, **kwargs)
 
 
 ### DefaultChannel.access
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L132)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L175)]
 
 ```python
 access(self, accessing_obj, access_type="listen", default=False, \
@@ -184,7 +192,7 @@ at_first_save(self)
  > the hooks called by this method.
 
 ### DefaultChannel.at_init
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L467)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L513)]
 
 ```python
 at_init(self)
@@ -198,7 +206,7 @@ at_init(self)
  > each server restart or reload.
 
 ### DefaultChannel.channel_prefix
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L283)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L329)]
 
 ```python
 channel_prefix(self, msg=None, emit=False)
@@ -210,13 +218,13 @@ channel_prefix(self, msg=None, emit=False)
 #### Args:
  - **msg** (str, optional):  Prefix text
  - **emit** (bool, optional):  Switches to emit mode, which usually
-  means to ignore any sender information. Not used by default.
+  means to not prefix the channel's info.
 
 #### Returns:
  - **prefix** (str):  The created channel prefix.
 
 ### DefaultChannel.connect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L83)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L122)]
 
 ```python
 connect(self, subscriber)
@@ -234,7 +242,7 @@ connect(self, subscriber)
   successful.
 
 ### DefaultChannel.delete
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L150)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L193)]
 
 ```python
 delete(self)
@@ -244,7 +252,7 @@ delete(self)
  > Deletes channel while also cleaning up channelhandler.
 
 ### DefaultChannel.disconnect
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L109)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L150)]
 
 ```python
 disconnect(self, subscriber)
@@ -262,7 +270,7 @@ disconnect(self, subscriber)
   successful.
 
 ### DefaultChannel.distribute_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L184)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L227)]
 
 ```python
 distribute_message(self, msgobj, online=False)
@@ -281,7 +289,7 @@ distribute_message(self, msgobj, online=False)
 This is also where logging happens, if enabled.
 
 ### DefaultChannel.format_external
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L349)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L395)]
 
 ```python
 format_external(self, msgobj, senders, emit=False)
@@ -302,7 +310,7 @@ format_external(self, msgobj, senders, emit=False)
  - **transformed** (str):  A formatted string.
 
 ### DefaultChannel.format_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L370)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L416)]
 
 ```python
 format_message(self, msgobj, emit=False)
@@ -319,7 +327,7 @@ format_message(self, msgobj, emit=False)
  - **transformed** (str):  The formatted message.
 
 ### DefaultChannel.format_senders
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L299)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L345)]
 
 ```python
 format_senders(self, senders=None)
@@ -362,18 +370,18 @@ This will first try Player subscribers and only try Object
   if the Player fails.
 
 ### DefaultChannel.message_transform
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L161)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L204)]
 
 ```python
-message_transform(self, msg, emit=False, prefix=True, sender_strings=None, \
-    external=False)
+message_transform(self, msgobj, emit=False, prefix=True, \
+    sender_strings=None, external=False)
 ```
 
 
  > Generates the formatted string sent to listeners on a channel.
 
 #### Args:
- - **msg** (str):  Message to send.
+ - **msgobj** (Msg):  Message object to send.
  - **emit** (bool, optional):  In emit mode the message is not associated
   with a specific sender name.
  - **prefix** (bool, optional):  Prefix `msg` with a text given by `self.channel_prefix`.
@@ -381,7 +389,7 @@ message_transform(self, msg, emit=False, prefix=True, sender_strings=None, \
  - **external** (bool, optional):  If this is an external sender or not.
 
 ### DefaultChannel.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L211)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L257)]
 
 ```python
 msg(self, msgobj, header=None, senders=None, sender_strings=None, \
@@ -424,8 +432,20 @@ emit (bool, optional) - Signals to the message formatter that this message is
  - **success** (bool):  Returns `True` if message sending was
   successful, `False` otherwise.
 
+### DefaultChannel.mute
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L97)]
+
+```python
+mute(self, subscriber)
+```
+
+
+ > Adds an entity to the list of muted subscribers.
+ > A muted subscriber will no longer see channel messages,
+ > but may use channel commands.
+
 ### DefaultChannel.pose_transform
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L319)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L365)]
 
 ```python
 pose_transform(self, msgobj, sender_string)
@@ -446,7 +466,7 @@ pose_transform(self, msgobj, sender_string)
   hook).
 
 ### DefaultChannel.post_join_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L408)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L454)]
 
 ```python
 post_join_channel(self, joiner)
@@ -459,7 +479,7 @@ post_join_channel(self, joiner)
  - **joiner** (object):  The joining object.
 
 ### DefaultChannel.post_leave_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L432)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L478)]
 
 ```python
 post_leave_channel(self, leaver)
@@ -472,7 +492,7 @@ post_leave_channel(self, leaver)
  - **joiner** (object):  The joining object.
 
 ### DefaultChannel.post_send_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L457)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L503)]
 
 ```python
 post_send_message(self, msg)
@@ -485,7 +505,7 @@ post_send_message(self, msg)
  - **msg** (Msg or TempMsg):  Message sent.
 
 ### DefaultChannel.pre_join_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L394)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L440)]
 
 ```python
 pre_join_channel(self, joiner)
@@ -502,7 +522,7 @@ pre_join_channel(self, joiner)
  - **should_join** (bool):  If `False`, channel joining is aborted.
 
 ### DefaultChannel.pre_leave_channel
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L418)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L464)]
 
 ```python
 pre_leave_channel(self, leaver)
@@ -519,7 +539,7 @@ pre_leave_channel(self, leaver)
  - **should_leave** (bool):  If `False`, channel parting is aborted.
 
 ### DefaultChannel.pre_send_message
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L442)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L488)]
 
 ```python
 pre_send_message(self, msg)
@@ -537,7 +557,7 @@ pre_send_message(self, msg)
  - **result** (Msg, TempMsg or bool):  If False, abort send.
 
 ### DefaultChannel.tempmsg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L314)]
 
 ```python
 tempmsg(self, message, header=None, senders=None)
@@ -550,6 +570,18 @@ tempmsg(self, message, header=None, senders=None)
  - **message** (str):  Message to send.
  - **header** (str, optional):  Header of message to send.
  - **senders** (Object or list, optional):  Senders of message to send.
+
+### DefaultChannel.unmute
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/comms.py#L109)]
+
+```python
+unmute(self, subscriber)
+```
+
+
+ > Removes an entity to the list of muted subscribers.
+ > A muted subscriber will no longer see channel messages,
+ > but may use channel commands.
 
 
 

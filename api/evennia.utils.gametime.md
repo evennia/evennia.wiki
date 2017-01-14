@@ -15,6 +15,7 @@ total runtime of the server and the current uptime.
 
 - **SERVER_START_TIME**
 - **MIN**
+- **GAME_TIME_OFFSET**
 - **HOUR**
 - **TIMEFACTOR**
 - **REAL_MIN**
@@ -32,6 +33,7 @@ total runtime of the server and the current uptime.
 - [gametime](evennia.utils.gametime#gametime)
 - [gametime_to_realtime](evennia.utils.gametime#gametime_to_realtime)
 - [realtime_to_gametime](evennia.utils.gametime#realtime_to_gametime)
+- [reset_gametime](evennia.utils.gametime#reset_gametime)
 - [runtime](evennia.utils.gametime#runtime)
 - [uptime](evennia.utils.gametime#uptime)
 
@@ -39,12 +41,13 @@ total runtime of the server and the current uptime.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-*No classes in this module.*
+- [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
+  - [ServerConfig](evennia.server.models#serverconfig)
 
 -------------------
 
 ### gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L103)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L110)]
 
 ```python
 gametime(format=False)
@@ -62,7 +65,7 @@ gametime(format=False)
 
 
 ### gametime_to_realtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L121)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L141)]
 
 ```python
 gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
@@ -89,7 +92,7 @@ gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
 
 
 ### realtime_to_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L149)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L169)]
 
 ```python
 realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
@@ -114,8 +117,19 @@ realtime_to_gametime(days=2) -> number of game-world seconds
    corresponding to 2 real days.
 
 
+### reset_gametime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L128)]
+
+```python
+reset_gametime()
+```
+
+
+ > Resets the game time to make it start from the current time.
+
+
 ### runtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L68)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L73)]
 
 ```python
 runtime(format=False)
@@ -134,7 +148,7 @@ runtime(format=False)
 
 
 ### uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L92)]
 
 ```python
 uptime(format=False)

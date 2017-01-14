@@ -5,12 +5,13 @@ Let's assume you have just downloaded Evennia, installed it and created your gam
 
 ## Step 1: Creating a custom command
 
-1. Edit to `mygame/commands/command.py`. It already contains some example code.
-1. Create a new class in `command.py` that inherits from `default_cmds.MuxCommand`. Let's call it `CmdEcho` in this example.
+1. Open `mygame/commands/command.py` in a text editor. It already contains some example code.
+1. Create a new class in `command.py` inheriting from `default_cmds.MuxCommand`. Let's call it `CmdEcho` in this example.
 1. Set the class variable `key` to a good command name, like  `echo`.
-1. Set the `locks` property on the command to a suitable [lockstring](Locks#Defining_locks). If you are unsure, use `"cmd:all()"`.
-1. Give your class a useful __doc__ string, this acts as the help entry for the command (see [Command Auto-help](Help-System#command-auto-help-system)).
-1. Define a class method `func()` that does stuff. Below is an example how it all could look.
+1. Give your class a useful `__doc__` string, this will become the help entry for the Command (see [Command Auto-help](Help-System#command-auto-help-system)).
+1. Define a class method `func()` that does stuff. 
+
+Below is an example how this all could look:
 ```python
         # file mygame/commands/command.py
         #[...]
@@ -20,13 +21,12 @@ Let's assume you have just downloaded Evennia, installed it and created your gam
             Simple command example
     
             Usage: 
-              echo <text>
+              echo [text]
     
             This command simply echoes text back to the caller.
             """
     
             key = "echo"
-            locks = "cmd:all()"
     
             def func(self):
                 "This actually does things" 
@@ -38,11 +38,13 @@ Let's assume you have just downloaded Evennia, installed it and created your gam
 
 ## Step 2: Adding the Command to a default Cmdset
 
-The command is not available to use until it is part of a [Command Set](Command Sets). In this example we will go the easiest route and add it to the default Character command set we already prepared. 
+The command is not available to use until it is part of a [Command Set](Command Sets). In this example we will go the easiest route and add it to the default Character commandset that already exists. 
 
 1. Edit `mygame/commands/default_cmdsets.py`
 1. Import your new command with  `from commands.command import CmdEcho`.
-1. Add a line `self.add(CmdEcho())` to `CharacterCmdSet`, in the `at_cmdset_creation` method (the template tells you where). This is approximately how it should look at this point:
+1. Add a line `self.add(CmdEcho())` to `CharacterCmdSet`, in the `at_cmdset_creation` method (the template tells you where). 
+
+This is approximately how it should look at this point:
 ```python
         # file mygame/commands/default_cmdsets.py
         #[...]
@@ -61,18 +63,18 @@ The command is not available to use until it is part of a [Command Set](Command 
                 # overwrite the default commands.       
                 self.add(CmdEcho())
 ```
-1. Run the `@reload` command. You should now be able to use your new `echo` command from inside the game. Use `help echo` to see the documentation for the command.
+Next, run the `@reload` command. You should now be able to use your new `echo` command from inside the game. Use `help echo` to see the documentation for the command.
 
 If you have trouble, make sure to check the log for error messages (probably due to syntax errors in your command definition).
 
-If you want to overload existing default commands (such as `look` or `get`), just add your new command with the same key as the old one - it will overload the default one. Just remember that you must use `@reload` to see any changes. 
+If you want to overload existing default commands (such as `look` or `get`), just add your new command with the same key as the old one - it will then replace it. Just remember that you must use `@reload` to see any changes. 
 
 See [Commands](Commands) for many more details and possibilities when defining Commands and using Cmdsets in various ways.
 
 
 ## Adding the command to specific object types
 
-You do not *have* to expand the `CharacterCmdSet`, it's just the easiest example. The cmdset system is very generic. You can create your own cmdsets (let's say in a module `mycmdsets.py`) and add them to objects as you please (how to control how they merge is described in detail in the [Command Set documentation](Command Sets)).
+Adding your Command to the `CharacterCmdSet` is just one easy exapmple. The cmdset system is very generic. You can create your own cmdsets (let's say in a module `mycmdsets.py`) and add them to objects as you please (how to control their merging is described in detail in the [Command Set documentation](Command Sets)).
 
 ```python
     # file mygame/commands/mycmdsets.py
@@ -91,7 +93,9 @@ Now you just need to add this to an object. To test things (as superuser) you ca
 
      @py self.cmdset.add("mycmdsets.MyCmdSet")
 
-This will add the cmdset (and the echo command) to yourself so you can test it. This is not permanent though, if you do a `@reload` the merger will be gone. You *can* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that single object, not on other objects of that type, which is usually what you want. 
+This will add this cmdset (along with its echo command) to yourself so you can test it. Note that you cannot add a single Command to an object on its own, it must be part of a CommandSet in order to do so.
+
+The Command you added is not there permanently at this point. If you do a `@reload` the merger will be gone. You *could* add the `permanent=True` keyword to the `cmdset.add` call. This will however only make the new merged cmdset permanent on that *single* object. Often you want *all* objects of this particular class to have this cmdset.
 
 To make sure all new created objects get your new merged set, put the `cmdset.add` call in your custom [Typeclasses](Typeclasses)' `at_object_creation` method: 
 
@@ -103,17 +107,16 @@ To make sure all new created objects get your new merged set, put the `cmdset.ad
         
         def at_object_creation(self):
             "called when the object is first created"
-            self.cmdset.add("mycmdset.MyCmdSet")
+            self.cmdset.add("mycmdset.MyCmdSet", permanent=True)
 ```           
 
-All new objects of this typeclass will now start with this cmdset. 
+All new objects of this typeclass will now start with this cmdset and it will survive a `@reload`. 
 
 *Note:* An important caveat with this is that `at_object_creation` is only called *once*, when the object is first created. This means that if you already have existing objects in your databases using that typeclass, they will not have been initiated the same way. There are many ways to update them; since it's a one-time update you can usually just simply loop through them. As superuser, try the following: 
 
      @py from typeclasses.objects import MyObject; [o.cmdset.add("mycmdset.MyCmdSet") for o in MyObject.objects.all()]
 
-This goes through all objects in your database having the right typeclass, adding the new cmdset to each. The good news is that you only have to do this if you want to post-add *cmdsets*. If you just want to add a new *command*, you can simply add that command to the cmdset's `at_cmdset_creation` and `@reload`.
-
+This goes through all objects in your database having the right typeclass, adding the new cmdset to each. The good news is that you only have to do this if you want to post-add *cmdsets*. If you just want to add a new *command*, you can simply add that command to the cmdset's `at_cmdset_creation` and `@reload` to make the Command immediately available.
 
 ## Change where Evennia looks for command sets 
 

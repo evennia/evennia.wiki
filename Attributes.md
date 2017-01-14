@@ -26,7 +26,7 @@ To be sure to save **non-persistently**, i.e. to make sure NOT to create a datab
     is_ouch = rose.ndb.has_thorns
 ```
 
-Technically, `ndb` has nothing to do with `Attributes`, despite how similar they look. No `Attribute` object is created behind the scenes when using `ndb`. In fact the database is not invoked at all since we are not interested in persistence.  There is however an important reason to use `ndb` to store data rather than to just store variables direct on entities - `ndb`-stored data is tracked by the server and will not be purged in various cache-cleanup operations Evennia may do while it runs. 
+Technically, `ndb` has nothing to do with `Attributes`, despite how similar they look. No `Attribute` object is created behind the scenes when using `ndb`. In fact the database is not invoked at all since we are not interested in persistence.  There is however an important reason to use `ndb` to store data rather than to just store variables direct on entities - `ndb`-stored data is tracked by the server and will not be purged in various cache-cleanup operations Evennia may do while it runs. Data stored on `ndb` (as well as `db`) will also be easily listed by example the `@examine` command.
 
 You can also `del` properties on `db` and `ndb` as normal. This will for example delete an `Attribute`:
 
@@ -55,9 +55,21 @@ The handlers have normal access methods that allow you to manage and retrieve `A
 - `remove(...)` - Remove the given Attribute. This can optionally be made to check for permission before performing the deletion.  - `clear(...)`  - removes all Attributes from object.
 - `all(...)` - returns all Attributes (of the given category) attached to this object.
 
-See [this section](Attributes#Locking_and_checking_Attributes) for more about locking down Attribute access and editing.
+See [this section](Attributes#Locking_and_checking_Attributes) for more about locking down Attribute access and editing. The `Nattribute` offers no concept of access control. 
 
-The `Nattribute`  also offers no concept of access control. 
+Some examples: 
+
+```python
+    import evennia
+    obj = evennia.search_object("MyObject")
+
+    obj.attributes.add("test", "testvalue")
+    print obj.db.test                 # prints "testvalue"
+    print obj.attributes.get("test")  #       " 
+    print obj.attributes.all()        # prints [<AttributeObject>]
+    obj.attributes.remove("test")
+```
+
 
 ## Properties of Attributes
 

@@ -11,7 +11,8 @@ We'll start by tracing data from the client to the server. Here it is in short:
       PortalSessionhandler -> 
        (AMP) -> 
         ServerSessionHandler -> 
-         Inputfunc 
+          ServerSession -> 
+            Inputfunc 
 
 ### Client
 
@@ -20,7 +21,7 @@ The client sends data to Evennia in two ways.
  - When first connecting, the client can send data to the server about its capabilities. This is things like "I support xterm256 but not unicode" and is mainly used when a Telnet client connects. This is called a "handshake" and will generally set some flags on the [Portal Session](Portal and Server) that are later synced to the Server Session. Since this is not something the player controls, we'll not explore this further here. 
  - The client can send an *inputcommand* to the server. Traditionally this only happens then the player enters text on the command line. But with a custom client GUI, a command could also come from the pressing of a button. Finally the client may send commands based on a timer or some trigger. 
 
-Exactly how the inputcommand looks when it travels from the client to Evennia depends on the [Protocol](Protocol) used:
+Exactly how the inputcommand looks when it travels from the client to Evennia depends on the [Protocol](Client APIs) used:
  - Telnet: A string. If GMCP or MSDP OOB protocols are used, this string will be formatted in a special way, but it's still a raw string. If Telnet SSL is active, the string will be encrypted. 
  - SSH: An encrypted string
  - Webclient: A JSON-serialized string.
@@ -47,9 +48,13 @@ This inputcommand-structure is pickled together with the unique session-id of th
 
 ### ServerSessionHandler
 
-On the Server side, the AMP unpickles the data and associates the session id with the server-side [Session](Session). Data and Session are passed to the server-side `SessionHandler.input_in`. Here, the inputcommand's name is compared against the names of all the *inputfuncs* registered with the server. 
+On the Server side, the AMP unpickles the data and associates the session id with the server-side [Session](Session). Data and Session are passed to the server-side `SessionHandler.data_in`. This in turn calls `ServerSession.data_in()`
 
-The inputfuncs are named the same as the inputcommand they are supposed to handle, so the (default) inputfunc for handling our "look" command is called "text". These are just normal functions and one can plugin new ones by simply putting them in a module where Evennia looks for such functions. 
+### ServerSession
+
+The method `ServerSession.data_in` is meant to offer a single place to override if they want to examine *all* data passing into the server from the client. It is meant to call the `ssessionhandler.call_inputfuncs` with the (potentially processed) data (so this is technically a sort of detour back to the sessionhandler). 
+
+In `call_inputtuncs`, the inputcommand's name is compared against the names of all the *inputfuncs* registered with the server. The inputfuncs are named the same as the inputcommand they are supposed to handle, so the (default) inputfunc for handling our "look" command is called "text". These are just normal functions and one can plugin new ones by simply putting them in a module where Evennia looks for such functions. 
 
 If a matching inputfunc is found, it will be called with the Session and the inputcommand's arguments: 
 
@@ -71,7 +76,7 @@ This is where the message's path diverges, since just what happens next depends 
 Next let's trace the passage from server to client. 
 
     msg -> 
-     Session -> 
+     ServerSession -> 
       ServerSessionHandler -> 
        (AMP) -> 
         PortalSessionHandler -> 
@@ -92,13 +97,15 @@ The call sign of the `msg` method looks like this:
     msg(text=None, from_obj=None, session=None, options=None, **kwargs)
 ```
 
-For our purposes, what is important to know is that with the exception of `from_obj`, `session` and `options`, all keywords given to the `msg` method is the name of an *outputcommand* and its arguments. So `text` is such a command, taking a string as its argument. Here would be an example of a more complex command: 
+For our purposes, what is important to know is that with the exception of `from_obj`, `session` and `options`, all keywords given to the `msg` method is the name of an *outputcommand* and its arguments. So `text` is actually such a command, taking a string as its argument. The reason `text` sits as the first keyword argument is that it's so commonly used (`caller.msg("Text")` for example). Here are some examples
 
 ```python
+    msg("Hello!")   # using the 'text' outputfunc
+    msg(prompt="HP:%i, SP: %i, MP: %i" % (HP, SP, MP))
     msg(mycommand=((1,2,3,4), {"foo": "bar"}) 
+   
 ```
-
-This will launch the `mycommand` outputcommand, with the arguments and keyword arguments as specified. 
+Note the form of the `mycommand` outputfunction. This explicitly defines the arguments and keyword arguments for the function. In the case of the `text` and `prompt` calls we just specify a string - this works too: The system will convert this into a single argument for us later in the message path.
 
 ### Session 
 
@@ -112,6 +119,8 @@ In the *ServerSessionhandler*, the keywords from the `msg` method are collated i
     (commandname, (args), {kwargs})
 ```
 
+This will intelligently convert different input to the same form. So `msg("Hello")` will end up as an outputcommand `("text", ("Hello",), {})`. 
+
 This is also the point where [Inlinefuncs](https://github.com/evennia/evennia/wiki/TextTags#inline-functions) are parsed, depending on the session to receive the data. Said data is pickled together with the Session id then sent over the AMP bridge. 
 
 ### PortalSessionHandler
@@ -120,11 +129,11 @@ After the AMP connection has unpickled the data and paired the session id to the
 
 The situation is analogous to how inputfuncs work, except that protocols are fixed things that don't need a plugin infrastructure like the inputfuncs are handled. So instead of an "outputfunc", the handler looks for methods on the PortalSession with names of the form `send_<commandname>`. 
 
-For example, the common sending of text expects a PortalSession method `send_text`. This will be called as `send_text(*("You see ...",), **{})`. A special case is if no match was found, at which `send_default(cmdname, *args, **kwargs)` will be called.
+For example, the common sending of text expects a PortalSession method `send_text`. This will be called as `send_text(*("Hello",), **{})`. If the "prompt" outputfunction was used, send_prompt is called. In all other cases the `send_default(cmdname, *args, **kwargs)` will be called - this is the case for all client-custom outputcommands, like when wanting to tell the client to update a graphic or play a sound.
 
 ### PortalSession
 
-At this point it is up to the session to convert the command into a form understood by this particular protocol. For telnet, `send_text` will just send the argument as a string (since that is what telnet clients expect when "text" is coming) whearas the `send_text` of the webclient session will pack the command into a JSON structure before sending. 
+At this point it is up to the session to convert the command into a form understood by this particular protocol. For telnet, `send_text` will just send the argument as a string (since that is what telnet clients expect when "text" is coming). If `send_default` was called (basically everything that is not traditional text or a prompt), it will pack the data as an GMCP or MSDP command packet if the telnet client supports either (otherwise it won't send at all). If sending to the webclient, the data will get packed into a JSON structure at all times.
 
 ### Client
 

@@ -39,7 +39,7 @@ This defines how Comm models are displayed in the web admin interface.
 -------------------
 
 ## ChannelAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L44)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L47)]
 
 
  > Defines display for Channel objects
@@ -58,8 +58,34 @@ This defines how Comm models are displayed in the web admin interface.
 
 
 
+### ChannelAdmin.response_add
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L92)]
+
+```python
+response_add(self, request, obj, post_url_continue=None)
+```
+
+
+
+
+### ChannelAdmin.save_model
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L74)]
+
+```python
+save_model(self, request, obj, form, change)
+```
+
+
+ > Model-save hook.
+
+#### Args:
+ - **request** (Request):  Incoming request.
+ - **obj** (Object):  Database object.
+ - **form** (Form):  Form instance.
+ - **change** (bool):  If this is a change or a new object.
+
 ### ChannelAdmin.subscriptions
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L61)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L64)]
 
 ```python
 subscriptions(self, obj)
@@ -76,7 +102,7 @@ subscriptions(self, obj)
 -------------------
 
 ## ChannelAttributeInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L11)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L12)]
 
 
  > Inline display of Channel Attribute - experimental
@@ -96,7 +122,7 @@ subscriptions(self, obj)
 -------------------
 
 ## ChannelTagInline
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L19)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L21)]
 
 
  > Inline display of Channel Tags - experimental
@@ -116,7 +142,7 @@ subscriptions(self, obj)
 -------------------
 
 ## MsgAdmin
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L27)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/admin.py#L30)]
 
 
  > Defines display for Msg objects

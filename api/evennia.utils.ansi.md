@@ -97,7 +97,7 @@ group(lst, n)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L467)]
 
 ```python
-parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7ffa69397f10>, \
+parse_ansi(string, strip_ansi=False, parser=<evennia.utils.ansi.ANSIParser object at 0x7f6dbc083690>, \
     xterm256=False, mxp=False)
 ```
 
@@ -134,7 +134,7 @@ raw(string)
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L485)]
 
 ```python
-strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7ffa69397f10>)
+strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f6dbc083690>)
 ```
 
 
@@ -152,7 +152,7 @@ strip_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7ffa69397f1
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L499)]
 
 ```python
-strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7ffa69397f10>)
+strip_raw_ansi(string, parser=<evennia.utils.ansi.ANSIParser object at 0x7f6dbc083690>)
 ```
 
 
@@ -563,7 +563,7 @@ wrapped(self, *args, **kwargs)
 
 
 ### ANSIString.join
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1058)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1152)]
 
 ```python
 join(self, iterable)
@@ -591,6 +591,16 @@ wrapped(self, *args, **kwargs)
 
 
 
+
+### ANSIString.lstrip
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1107)]
+
+```python
+lstrip(self, chars=None)
+```
+
+
+ > Strip from the left, taking ANSI markers into account.
 
 ### ANSIString.partition
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L905)]
@@ -660,10 +670,10 @@ wrapped(self, width, fillchar=None)
 
 
 ### ANSIString.rsplit
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1030)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1036)]
 
 ```python
-rsplit(self, by, maxsplit=-1)
+rsplit(self, by=None, maxsplit=-1)
 ```
 
 
@@ -673,11 +683,21 @@ rsplit(self, by, maxsplit=-1)
  > PyPy is distributed under the MIT licence.
  > http://opensource.org/licenses/MIT
 
-### ANSIString.split
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L980)]
+### ANSIString.rstrip
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1131)]
 
 ```python
-split(self, by, maxsplit=-1)
+rstrip(self, chars=None)
+```
+
+
+ > Strip from the right, taking ANSI markers into account.
+
+### ANSIString.split
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1003)]
+
+```python
+split(self, by=None, maxsplit=-1)
 ```
 
 
@@ -696,6 +716,16 @@ wrapped(self, *args, **kwargs)
 
 
 
+
+### ANSIString.strip
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L1069)]
+
+```python
+strip(self, chars=None)
+```
+
+
+ > Strip from both ends, taking ANSI markers into account.
 
 ### ANSIString.wrapped
 [[src](https://github.com/evennia/evennia/blob/master/evennia/utils/ansi.py#L594)]

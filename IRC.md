@@ -1,6 +1,6 @@
 [](Connecting your game to an external IRC channel.)
 
-[IRC (Internet Relay Chat)](http://en.wikipedia.org/wiki/Internet_Relay_Chat) is a long standing chat protocol used by many open-source projects for communicating in real time. By connecting one of Evennia's [Channels](Communications) to an IRC channel you can communicate also with people not on an mud themselves. Note that you can use IRC also if you are only running your Evennia MUD locally on your computer (your game don't need to be open to the public)! All you need is an internet connection. For IRC operation you also need [twisted.words](http://twistedmatrix.com/trac/wiki/TwistedWords). This is available simply as a package *python-twisted-words* in many Linux distros, or directly downloadable from the link.
+[IRC (Internet Relay Chat)](http://en.wikipedia.org/wiki/Internet_Relay_Chat) is a long standing chat protocol used by many open-source projects for communicating in real time. By connecting one of Evennia's [Channels](Communications) to an IRC channel you can communicate also with people not on an mud themselves. You can also use IRC if you are only running your Evennia MUD locally on your computer (your game doesn't need to be open to the public)! All you need is an internet connection. For IRC operation you also need [twisted.words](http://twistedmatrix.com/trac/wiki/TwistedWords). This is available simply as a package *python-twisted-words* in many Linux distros, or directly downloadable from the link.
 
 <wiki:toc max_depth="3" />
 
@@ -29,9 +29,9 @@ You will automatically join the new channel.
 
 Next we will create a connection to an external IRC network and channel. There are many, many IRC nets. [Here is a list](http://www.irchelp.org/irchelp/networks/popular.html) of some of the biggest ones, the one you choose is not really very important unless you want to connect to a particular channel (also make sure that the network allows for "bots" to connect).
 
-For testing, we choose the *Freenode* network, `irc.freenode.net`. We will connect to a test channel, let's call it *#myevennia-test* (an IRC channel always begins with `#`). It's best if you pick an obscure channel name that didn't exist previously - if it didn't exist it will be created for you. *Don't* connect to `#evennia` for testing and debugging, that is Evennia's official chat channel!
+For testing, we choose the *Freenode* network, `irc.freenode.net`. We will connect to a test channel, let's call it *#myevennia-test* (an IRC channel always begins with `#`). It's best if you pick an obscure channel name that didn't exist previously - if it didn't exist it will be created for you. 
 
-(By the way, you *are* welcome to connect your game to `#evennia` once you have everything working - it can be a good way to get help and ideas. But if you do, please do so with an in-game channel open only to your game admins and developers).
+> *Don't* connect to `#evennia` for testing and debugging, that is Evennia's official chat channel! You *are* welcome to connect your game to `#evennia` once you have everything working though - it can be a good way to get help and ideas. But if you do, please do so with an in-game channel open only to your game admins and developers).
 
 The *port* needed depends on the network. For Freenode this is `6667`.
 
@@ -59,7 +59,3 @@ Write `Hello!` in your IRC client window and it will appear in your normal chann
     [irc] Anna@#myevennia-test: Hello!
 
 Your Evennia gamers can now chat with users on external IRC channels!
-
-## Talking between IRC and IMC
-
-You can easily connect IRC and IMC by simply connecting them to the same Evennia channel. IMC connections are described on the [IMC2](IMC2) page.

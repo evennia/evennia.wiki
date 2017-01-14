@@ -31,7 +31,7 @@ Here are the rules of syntax of the batch-command `*.py` file.
 - A `#` that is not starting a `#HEADER`, `#CODE` or `#INSERT` instruction is considered a comment.
 - Inside a block, normal Python syntax rules apply. For the sake of indentation, each block acts as a separate python module.
 
-Below is a version of the example file found in `evennia/contrib/tutorial_examples.py`. 
+Below is a version of the example file found in `evennia/contrib/tutorial_examples/`. 
 
 ```python
     #
@@ -80,7 +80,7 @@ This uses Evennia's Python API to create three objects in sequence.
 
 Try to run the example script with 
 
-     > @batchcode/debug tutorial_examples.batch_code
+     > @batchcode/debug tutorial_examples.example_batch_code
 
 The batch script will run to the end and tell you it completed. You will also get messages that the button and the two pieces of furniture were created.  Look around and you should see the button there. But you won't see any chair nor a table! This is because we ran this with the `/debug` switch, which is directly visible as `DEBUG==True` inside the script. In the above example we handled this state by deleting the chair and table again. 
 

@@ -79,7 +79,7 @@ Custom manager for Objects.
 
 
 ### ObjectDBManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L496)]
 
 ```python
 clear_all_sessids(self)
@@ -90,7 +90,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectDBManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L422)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -269,11 +269,56 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 #### Returns:
  - **matches** (list):  A list of matches of length 0, 1 or more.
 
-### ObjectDBManager.object_search
+### ObjectDBManager.search_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-object_search(self, *args, **kwargs)
+search_object(self, *args, **kwargs)
+```
+
+
+ > Search as an object globally or in a list of candidates and
+ > return results. The result is always an Object. Always returns
+ > a list.
+
+#### Args:
+ - **searchdata** (str or Object):  The entity to match for. This is
+  usually a key string but may also be an object itself.
+  By default (if no `attribute_name` is set), this will
+  search `object.key` and `object.aliases` in order.
+  Can also be on the form #dbref, which will (if
+  `exact=True`) be matched against primary key.
+ - **attribute_name** (str):  Use this named Attribute to
+  match searchdata against, instead of the defaults. If
+  this is the name of a database field (with or without
+  the `db_` prefix), that will be matched too.
+ - **typeclass** (str or TypeClass):  restrict matches to objects
+  having this typeclass. This will help speed up global
+  searches.
+ - **candidates** (list):  If supplied, search will
+  only be performed among the candidates in this list. A
+  common list of candidates is the contents of the
+  current location searched.
+ - **exact** (bool):  Match names/aliases exactly or partially.
+  Partial matching matches the beginning of words in the
+  names/aliases, using a matching routine to separate
+  multiple matches in names with multiple components (so
+  "bi sw" will match "Big sword"). Since this is more
+  expensive than exact matching, it is recommended to be
+  used together with the `candidates` keyword to limit the
+  number of possibilities. This value has no meaning if
+  searching for attributes/properties.
+ - **use_dbref** (bool):  If False, bypass direct lookup of a string
+  on the form #dbref and treat it like any string.
+
+#### Returns:
+ - **matches** (list):  Matching objects
+
+### ObjectDBManager.search_object
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_object(self, *args, **kwargs)
 ```
 
 
@@ -319,7 +364,7 @@ object_search(self, *args, **kwargs)
 -------------------
 
 ## ObjectManager
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L494)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L504)]
 
 
 
@@ -335,7 +380,7 @@ object_search(self, *args, **kwargs)
 
 
 ### ObjectManager.clear_all_sessids
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L486)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L496)]
 
 ```python
 clear_all_sessids(self)
@@ -346,7 +391,7 @@ clear_all_sessids(self)
  > db_player field set.
 
 ### ObjectManager.copy_object
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L412)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/manager.py#L422)]
 
 ```python
 copy_object(self, original_object, new_key=None, new_location=None, \
@@ -525,11 +570,56 @@ get_objs_with_key_or_alias(self, *args, **kwargs)
 #### Returns:
  - **matches** (list):  A list of matches of length 0, 1 or more.
 
-### ObjectManager.object_search
+### ObjectManager.search_object
 [[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
 
 ```python
-object_search(self, *args, **kwargs)
+search_object(self, *args, **kwargs)
+```
+
+
+ > Search as an object globally or in a list of candidates and
+ > return results. The result is always an Object. Always returns
+ > a list.
+
+#### Args:
+ - **searchdata** (str or Object):  The entity to match for. This is
+  usually a key string but may also be an object itself.
+  By default (if no `attribute_name` is set), this will
+  search `object.key` and `object.aliases` in order.
+  Can also be on the form #dbref, which will (if
+  `exact=True`) be matched against primary key.
+ - **attribute_name** (str):  Use this named Attribute to
+  match searchdata against, instead of the defaults. If
+  this is the name of a database field (with or without
+  the `db_` prefix), that will be matched too.
+ - **typeclass** (str or TypeClass):  restrict matches to objects
+  having this typeclass. This will help speed up global
+  searches.
+ - **candidates** (list):  If supplied, search will
+  only be performed among the candidates in this list. A
+  common list of candidates is the contents of the
+  current location searched.
+ - **exact** (bool):  Match names/aliases exactly or partially.
+  Partial matching matches the beginning of words in the
+  names/aliases, using a matching routine to separate
+  multiple matches in names with multiple components (so
+  "bi sw" will match "Big sword"). Since this is more
+  expensive than exact matching, it is recommended to be
+  used together with the `candidates` keyword to limit the
+  number of possibilities. This value has no meaning if
+  searching for attributes/properties.
+ - **use_dbref** (bool):  If False, bypass direct lookup of a string
+  on the form #dbref and treat it like any string.
+
+#### Returns:
+ - **matches** (list):  Matching objects
+
+### ObjectManager.search_object
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/managers.py#L25)]
+
+```python
+search_object(self, *args, **kwargs)
 ```
 
 

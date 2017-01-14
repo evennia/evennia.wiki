@@ -4,9 +4,9 @@ The *spawner* is a system for defining and creating individual objects from a ba
 
 The normal way to create a custom object in Evennia is to make a [Typeclass](Typeclasses). If you haven't read up on Typeclasses yet, think of them as normal Python classes that save to the database behind the scenes. Say you wanted to create a "Goblin" enemy. A common way to do this would be to first create a `Mobile` typeclass that holds everything common to mobiles in the game, like generic AI, combat code and various movement methods. A  `Goblin` subclass is then made to inherit from `Mobile`. The `Goblin` class adds stuff unique to goblins, like group-based AI (because goblins are smarter in a group), the ability to panic, dig for gold etc.
 
-But now it's time to actually start to create some goblins and put them in the world. What if wanted those goblins to not all look the same? Maybe we want grey-skinned and green-skinned goblins or some goblins that can cast spells or which wield different weapons? We *could* make subclasses of `Goblin`, like `GreySkinnedGoblin` and `GoblinWieldingClub`. But that seems a bit excessive (and a lot of Python code for every little thing). Using classes can also become impractical when wanting to combine them - what if we want a grey-skinned troll shaman wielding a spear - setting up a web of classes inheriting each other with multiple inheritance can be tricky.
+But now it's time to actually start to create some goblins and put them in the world. What if we wanted those goblins to not all look the same? Maybe we want grey-skinned and green-skinned goblins or some goblins that can cast spells or which wield different weapons? We *could* make subclasses of `Goblin`, like `GreySkinnedGoblin` and `GoblinWieldingClub`. But that seems a bit excessive (and a lot of Python code for every little thing). Using classes can also become impractical when wanting to combine them - what if we want a grey-skinned goblin shaman wielding a spear - setting up a web of classes inheriting each other with multiple inheritance can be tricky.
 
-This is what the spawner is meant for - it offers a simple way to customize instances of a typeclass to make them unique and different without needing to modify the typeclass. 
+This is what the *spawner* is meant for - it offers a simple way to customize *instances* of a typeclass to make them unique and different without needing to modify its typeclass. 
 
 ## Using @spawn
 
@@ -19,7 +19,7 @@ The spawner can be used from inside the game through the Builder-only `@spawn` c
 
 (The command is all on one line, it's split here for readability). The dictionary should be a valid Python dictionary, including quotes for strings etc. We refer to this dictionary as the *prototype*. Each key of the prototype is parsed and used to customize the creation of the object, much like a blueprint. 
 
-One can also put the prototype dictionary in a module. This must be a module included in the `settings.PROTOTYPE_MODULES` list. The default place to put prototypes is in `mygame/server/conf/prototypes.py`.  Here is an example of the Orc shaman prototype stored in the module: 
+One can also put the prototype dictionary in a module. This must be a module included in the `settings.PROTOTYPE_MODULES` list. The default place to put prototypes is in `mygame/world/prototypes.py`.  Here is an example of the Orc shaman prototype stored in the module: 
 
 ```python
 # in a module Evennia looks at for prototypes,
@@ -31,7 +31,7 @@ ORC_SHAMAN = {"key":"Orc shaman",
               "health": 20}
 ```
 
-With this prototype in place you can henceforth build an orc shaman in-game with 
+With this prototype in place (and assuming you actually have the `Orc` typeclass in `mygame/typeclasses/monsters.py`), you can henceforth build an orc shaman in-game with 
 
     @spawn ORC_SHAMAN
 
@@ -69,14 +69,14 @@ been created in the database and are intended to be used e.g. to call custom met
 
 ## Prototypes from modules
 
-You can add new prototypes by adding a new prototype to the `world/prototypes.py` files in your game directory. You can also add more prototype modules by appending it to the list `PROTOTYPE_MODULES` in your settings file.
+You can add new prototypes by adding a new prototype to the `world/prototypes.py` file in your game directory. You can also add more prototype modules by appending it to the list `PROTOTYPE_MODULES` in your settings file.
 
 All *globally defined dictionaries* in these modules (that is, all dictionaries assigned to variables in the outermost scope of the module) will be read in and interpreted as prototypes. The spawner will import them into a global dictionary where the variable names are keys, and so they can be accessed by their variable name using the `prototype` slot. 
 
 In a module the prototype dictionary can be more advanced since you are not limited to input on the command line. Instead of just giving `#dbrefs` you could import and assign objects directly if you wanted to. Each value can also be a callable to allow for dynamic allocation and look-up. The callable takes no argument and should return the value to use for the slot. It will be called every time the prototype
 is used. 
 
-Below is an example of a prototype module (we assume a `Troll` typeclass already exists):
+Below is an example of a prototype module (we assume a `Troll` typeclass already exists in `typeclasses.monsters`):
 
 ```python
 # a file my_prototypes.py

@@ -59,11 +59,13 @@ Locks represent a rather [big topic](Locks), but for now that will do what we wa
     > get box
     You can't get that
 
-Think thís default error message looks dull? The `get` command looks for an [Attribute](Attributes) named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the code for the `get` command to find out). You set attributes using the `@set` command:
+Think thís default error message looks dull? The `get` command looks for an [Attribute](Attributes) named `get_err_msg` for returning a nicer error message (we just happen to know this, you would need to peek into the [code](https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L235) for the `get` command to find out.). You set attributes using the `@set` command:
 
     @set box/get_err_msg = It's way too heavy for you to lift. 
 
 Try to get it now and you should see a nicer error message echoed back to you.
+
+You create new Commands (or modify existing ones) in Python outside the game. See the [Adding Commands tutorial](https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial) for help with creating your first own Command.
 
 ## Get a personality
 
@@ -80,6 +82,8 @@ This will show details about scripts on yourself (also `examine` works). You wil
 When you are tired of your character's "insights", kill the script with
 
     @script/stop self = tutorial_examples.bodyfunctions.BodyFunctions
+
+You create your own scripts in Python, outside the game; the path you give to `@script` is literally the Python path to your script file. The [Scripts](Scripts) page explains more details.
 
 ## Pushing your buttons
 

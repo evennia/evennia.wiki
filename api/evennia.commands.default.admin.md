@@ -139,7 +139,7 @@ func(self)
 
  > Switches:
   quiet - Silently boot without informing player
-  port - boot by port number instead of name or dbref
+  sid - boot by session id instead of name or dbref
 
  > Boot a player object from the server. If a reason is
  > supplied it will be echoed to the user unless /quiet is set.
