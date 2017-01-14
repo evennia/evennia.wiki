@@ -14,19 +14,19 @@ time.
 Quick start
 ~~~~~~~~~~~
 
-For you who are extremely impatient, here’s the gist of getting a
-vanilla Evennia install running.
+For you who already know what you are doing, here’s the brief rundown of
+getting a vanilla Evennia install running. If you are a complete
+newcomer you should probably jump on to the more detailed instructions.
 
 #. Download and install Python, GIT and python-virtualenv. Start a
    Console/Terminal.
 #. ``cd`` to some place you want to do your development (like a folder
-   ``/home/devel/mud-devel/`` on Linux or a folder in your personal user
+   ``/home/anna/mud-devel/`` on Linux or a folder in your personal user
    directory on Windows).
 #. ``virtualenv pyenv``
 #. ``source pyenv/bin/activate`` (Linux, Mac),
    ``pyenv\Scripts\activate`` (Windows)
-#. ``git clone https://github.com/evennia/evennia.git`` or
-   ``git clone git@github.com:evennia/evennia.git``
+#. ``git clone https://github.com/evennia/evennia.git``
 #. ``pip install -e evennia``
 #. ``evennia --init mygame``
 #. ``cd mygame``
@@ -34,7 +34,8 @@ vanilla Evennia install running.
 #. ``evennia start`` (make sure to make a superuser when asked)
    Evennia should now be running and you can connect to it by pointing a
    web browser to ``http://localhost:8000`` or a MUD telnet client to
-   ``localhost:4000``.
+   ``localhost:4000`` (or ``127.0.0.1:4000`` if your OS does not
+   recognize ``localhost``).
 
 There is also a `video tutorial on installing Evennia`_ made by one of
 our devs, check it out!
@@ -152,13 +153,6 @@ here we’ll put it in the same folder as the virtualenv folder:
 
     git clone https://github.com/evennia/evennia.git     
 
-If you have ssh keys set up in github you might want to use this
-instead:
-
-::
-
-    git clone git@github.com:evennia/evennia.git
-
 A new folder ``evennia`` will appear next to the ``pyenv`` one. We will
 point to this folder to install Evennia itself inside our active virtual
 environment:
@@ -196,6 +190,14 @@ bug in the zope installer; it fails to install an empty ``__init__.py``
 file. To fix this, issue the following command:
 ``touch pyenv/local/lib/python2.7/site-packages/zope/__init__.py``. That
 creates the file and things should then work correctly.
+
+Another issue on Ubuntu 16 (reported by one user) is an install error on
+installing Twisted;
+``Command "python setup.py egg_info" failed with error code 1 in /tmp/pip-build-vnIFTg/twisted/``
+with errors like
+``distutils.errors.DistutilsError: Could not find suitable distribution for Requirement.parse('incremental>=16.10.1')``.
+This appears possible to solve by simply updating Ubuntu with
+``sudo apt-get update && sudo apt-get dist-upgrade``.
 
 Users of Fedora (notably Fedora 24) has reported ``gcc`` error saying
 the directory ``/usr/lib/rpm/redhat/redhat-hardened-cc1`` is missing,
@@ -289,13 +291,6 @@ we’ll install everything in the same place though, right next to the
 
     git clone https://github.com/evennia/evennia.git     
 
-If you have ssh keys set up in github you might want to use this
-instead:
-
-::
-
-    git clone git@github.com:evennia/evennia.git
-
 A new folder ``evennia`` appeared (next to the ``pyenv`` one). We will
 point to this folder to install Evennia into our active virtual
 environment:
@@ -377,8 +372,19 @@ You will see the game database being created.
 Step 3: Starting and Stopping the Server
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-To start the server, make sure you’re in your ``mygame`` directory and
-run
+Every time you start a new terminal/console session you must reactivate
+your virtualenv again with
+
+::
+
+        source pyenv/bin/activate (Unix/Mac) 
+        pyenv\Scripts\activate (Windows)
+
+You should see ``(pyenv)`` on the command line. You know you are not in
+the virtualenv if the ``evennia`` command is not found.
+
+Next, to start the server, make sure you’re in your ``mygame`` directory
+and run
 
 ::
 
@@ -400,9 +406,9 @@ To stop Evennia later, do:
 
      evennia stop
 
-Use ``evennia -h`` to get help on more launch options or see the
-`Running Evennia`_ wiki page. You can for example start the server in
-interactive mode using ``evennia -i start`` - it will then run as a
+See the `Start Stop Reload`_ wiki page for more info. Use ``evennia -h``
+to get help on more launch options. You can for example start the server
+in interactive mode using ``evennia -i start`` - it will then run as a
 foreground process you can stop with Ctrl-C.
 
 Step 4: Connecting to the server
@@ -412,7 +418,9 @@ The Evennia server is now up and running. You should be able to login
 with any traditional mud client or telnet client using the name and
 password you specified when syncing the database. If you are just
 testing the server out on your local machine, the server name will most
-likely be ``localhost`` whereas the port used by default is ``4000``.
+likely be ``localhost`` whereas the port used by default is ``4000``. If
+``localhost`` is not recognized (can happen on Windows), use
+``127.0.0.1`` instead.
 
 If the defaults are not changed, Evennia will also start its own
 Twisted-based web server on port 8000. Point your web browser to
@@ -425,38 +433,40 @@ Welcome to Evennia! Why not try `building something`_ next?
 Optional: Running under PyPy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-*Note: This is currently not tested with current Evennia*
+*Note: This is currently not working with latest Evennia under Linux.
+More testing is needed.*
 
-Evennia can also be run under `PyPy`_, a fast alternative implementation
-of standard Python. Evennia under PyPy generally takes longer to start
-but may run faster once its up (just how much is currently untested so
-feel free to report your findings).
+`PyPy`_ is a fast alternative implementation of standard Python. Evennia
+under PyPy generally takes longer to start but may run faster once its
+up (just how much is currently untested so feel free to report your
+findings).
 
-You first need to download and install PyPy. See the `PyPy`_ homepage
-for instructions. This may be the most tricky step depending on your
-operating system. Read the instructions on the PyPy homepage carefully.
+You first need to download and install PyPy. If you are on a
+Debian-derived system you can install it like this:
+
+::
+
+    sudo apt-get install pypy pypy-dev
+
+If PyPy is not available as a package for your system, see the `PyPy`_
+homepage for instructions.
 
 Next you should create a new, separate virtual environment for your
-pypy-powered server:
+pypy-powered server and make sure it uses the pypy interpreter instead
+of the normal cPython one:
 
 ::
 
     virtualenv pypyenv --python=/usr/bin/pypy
 
-Replace ``/usr/bin/pypy`` with the full path to your PyPy binary on your
-system.
+Replace ``/usr/bin/pypy`` with the full path to the installed PyPy
+binary on your system.
 
-Next you activate the virtual environment as normal. Make sure to
-install all dependencies within the virtual environment. If ``pip``
-aborts with a message about “dependence is already satisfied”, use the
-``--upgrade`` option. This way PyPy-enhanced versions of the
-dependencies will be installed wherever applicable.
-
-Download and configure Evennia as usual. Then just start it like this:
-
-::
-
-     pypy evennia.py start
+Next, activate the new virtual environment and install with
+``pip install -e evennia`` as normal. PyPy-enhanced versions of the
+dependencies will be installed wherever applicable. Use an existing game
+folder or create a new one as needed. Start Evennia as normal with
+``evennia start``.
 
 Inside the game you can do the following (as superuser) to test that
 PyPy is working:
@@ -490,5 +500,5 @@ there was some problem and normal cPython is still being used.
 .. _virtual environment: https://virtualenv.pypa.io/en/latest/
 .. _version control: http://en.wikipedia.org/wiki/Revision_control
 .. _our guide: https://github.com/evennia/evennia/wiki/Version%20Control#putting-your-game-folder-under-version-control
-.. _Running Evennia: Start-Stop-Reload.html
+.. _Start Stop Reload: Start-Stop-Reload.html
 .. _building something: Building-Quickstart.html

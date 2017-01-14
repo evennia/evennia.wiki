@@ -43,7 +43,7 @@ attributes.
 
    .. code:: python
 
-       class Character(DefaultCharacter)
+       class Character(DefaultCharacter):
            # [...]
            def at_object_creation(self):
                """
@@ -104,6 +104,57 @@ You should henceforth be able to get the abilities successfully:
 See the `Object Typeclass tutorial`_ for more help and the
 `Typeclasses`_ and `Attributes`_ page for detailed documentation about
 Typeclasses and Attributes.
+
+Trouble Shooting: Updating yourself
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+One may experience errors for a number of reasons. Common beginner
+errors are spelling mistakes, wrong indentations or code omissions
+leading to a ``SyntaxError``. Let’s say you leave out a colon from the
+end of a class function like so: ``def at_object_creation(self)``. The
+client will reload without issue. *However*, if you look at the
+terminal/console (i.e. not in-game), you will see Evennia complaining
+(this is called a *traceback*):
+
+::
+
+    Traceback (most recent call last):
+    File "C:\mygame\typeclasses\characters.py", line 33
+         def at_object_creation(self)
+                                     ^
+    SyntaxError: invalid syntax
+
+Evennia will still be restarting and following the tutorial, doing
+``@py self.get_abilities()`` will return the right response
+``(None, None, None)``. But when attempting to ``@typeclass/force self``
+you will get this response:
+
+.. code:: python
+
+        AttributeError: 'DefaultObject' object has no attribute 'get_abilities'
+
+The full error will show in the terminal/console but this is confusing
+since you did add ``get_abilities`` before. Note however what the error
+says - you (``self``) should be a ``Character`` but the error talks
+about ``DefaultObject``. What has happened is that due to your unhandled
+``SyntaxError`` earlier, Evennia could not load the ``character.py``
+module at all (it’s not valid Python). Rather than crashing, Evennia
+handles this by temporarily falling back to a safe default -
+``DefaultObject`` - in order to keep your MUD running. Fix the original
+``SyntaxError`` and reload the server. Evennia will then be able to use
+your modified ``Character`` class again and things should work.
+
+    Note: Learning how to interpret an error traceback is a critical
+    skill for anyone learning Python. Full tracebacks will appear in the
+    terminal/Console you started Evennia from. The traceback text can
+    sometimes be quite long, but you are usually just looking for the
+    last few lines: The description of the error and the filename + line
+    number for where the error occurred. In the example above, we see
+    it’s a ``SyntaxError`` happening at ``line 33`` of
+    ``mygame\typeclasses\characters.py``. In this case it even points
+    out *where* on the line it encountered the error (the missing
+    colon). Learn to read tracebacks and you’ll be able to resolve the
+    vast majority of common errors easily.
 
 Add a new default command
 ~~~~~~~~~~~~~~~~~~~~~~~~~

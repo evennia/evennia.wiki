@@ -219,7 +219,7 @@ with the URLs from Evennia’s existing pages. Find the file
 
     # web/urls.py
 
-    patterns = [
+    custom_patterns = [
         url(r'^character/', include('web.character.urls',
                                     namespace='character', app_name='character')),
         ]

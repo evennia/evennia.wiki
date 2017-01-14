@@ -87,6 +87,21 @@ overload one of them depending on priority. Whereas this is logical once
 you know how command objects are handled, it may be confusing if you are
 just looking at the command strings thinking they are parsed as-is.
 
+Objects turning to ``DefaultObject``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A common confusing error for new developers is finding that one or more
+objects in-game are suddenly of the type ``DefaultObject`` rather than
+the typeclass you wanted it to be. This happens when you introduce a
+critical Syntax error to the module holding your custom class. Since
+such a module is not valid Python, Evennia can’t load it at all to get
+to the typeclasses within. To keep on running, Evennia will solve this
+by printing the full traceback to the terminal/console and temporarily
+fall back to the safe ``DefaultObject`` until you fix the problem and
+reload. Most errors of this kind will be caught by any good text
+editors. Keep an eye on the terminal/console during a reload to catch
+such errors - you may have to scroll up if your window is small.
+
 Known upstream bugs
 ~~~~~~~~~~~~~~~~~~~
 

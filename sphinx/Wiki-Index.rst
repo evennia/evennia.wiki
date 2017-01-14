@@ -7,7 +7,7 @@ will be lost.*
 A-Z
 ---
 
-There are 112 entries in the wiki.
+There are 113 entries in the wiki.
 
 -  `Adding command tutorial`_ - First steps for changing commands.
 -  `Adding object typeclass tutorial`_ - Describes adding a simple
@@ -34,6 +34,7 @@ There are 112 entries in the wiki.
    some example objects.
 -  `Choosing an sql server`_ - Information about the various database
    systems which are supported.
+-  `Client apis`_ - A page about Client apis.
 -  `Client support grid`_ - A page about Client support grid.
 -  `Coding faq`_ - A page about Coding faq.
 -  `Coding introduction`_ - Some brief points to think about when
@@ -95,13 +96,14 @@ There are 112 entries in the wiki.
    twitter account.
 -  `How to get and give help`_ - Summing up how to best get help or give
    it.
--  `Imc2`_ - Connecting your game to an external InterMud channel.
 -  `Implementing a game rule system`_ - Tutorial giving ideas about
    creating a game rule system
 -  `Inputfuncs`_ - These handle incoming requests from the client
 -  `Internationalization`_ - How to modify Evennia’s core strings to use
    another language than English.
 -  `Irc`_ - Connecting your game to an external IRC channel.
+-  `Learn python for evennia the hard way`_ - A page about Learn python
+   for evennia the hard way.
 -  `Licensing`_ - Tells you how free you are to use Evennia to your
    personal whims - yes really.
 -  `Links`_ - A long list of Evennia, MU\* and other game-related
@@ -204,6 +206,7 @@ There are 112 entries in the wiki.
 .. _Building permissions: Building-Permissions.html
 .. _Building quickstart: Building-Quickstart.html
 .. _Choosing an sql server: Choosing-An-SQL-Server.html
+.. _Client apis: Client-APIs.html
 .. _Client support grid: Client-Support-Grid.html
 .. _Coding faq: Coding-FAQ.html
 .. _Coding introduction: Coding-Introduction.html
@@ -242,11 +245,11 @@ There are 112 entries in the wiki.
 .. _Home: Home.html
 .. _How to connect evennia to twitter: How-to-connect-Evennia-to-Twitter.html
 .. _How to get and give help: How-To-Get-And-Give-Help.html
-.. _Imc2: IMC2.html
 .. _Implementing a game rule system: Implementing-a-game-rule-system.html
 .. _Inputfuncs: Inputfuncs.html
 .. _Internationalization: Internationalization.html
 .. _Irc: IRC.html
+.. _Learn python for evennia the hard way: Learn-Python-for-Evennia-The-Hard-Way.html
 .. _Licensing: Licensing.html
 .. _Links: Links.html
 .. _Locks: Locks.html

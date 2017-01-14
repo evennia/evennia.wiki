@@ -80,7 +80,7 @@ Here are the rules of syntax of the batch-command ``*.py`` file.
    indentation, each block acts as a separate python module.
 
 Below is a version of the example file found in
-``evennia/contrib/tutorial_examples.py``.
+``evennia/contrib/tutorial_examples/``.
 
 .. code:: python
 
@@ -132,7 +132,7 @@ Try to run the example script with
 
 ::
 
-     > @batchcode/debug tutorial_examples.batch_code
+     > @batchcode/debug tutorial_examples.example_batch_code
 
 The batch script will run to the end and tell you it completed. You will
 also get messages that the button and the two pieces of furniture were

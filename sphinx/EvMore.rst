@@ -38,11 +38,9 @@ where the user will be able to hit the return key to move to the next
 page, or use the suggested commands to jump to previous pages, to the
 top or bottom of the document as well as abort the paging.
 
-Internally, ``EvMore`` uses ``recipient.msg()`` to send the text to the
-recipient. You can send the keyword ``always_more=True`` to
-``evmore.msg`` if you want to always activate paging regardless of text
-length. Any other keyword arguments given will be passed on to the main
-``msg`` method.
+The pager takes several more keyword arguments for controlling the
+message output. See the `evmore API`_ for more info.
 
 .. _Object: Objects.html
 .. _Player: Players.html
+.. _evmore API: https://github.com/evennia/evennia/wiki/evennia.utils.evmore

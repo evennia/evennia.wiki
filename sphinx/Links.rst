@@ -19,7 +19,8 @@ Evennia links
 Evennia game projects
 ~~~~~~~~~~~~~~~~~~~~~
 
-*Let us know if you don’t find your project here!*
+*If your game is online, please consider adding it to the `Evennia game
+index`_ instead!*
 
 -  `The world of Cool battles`_ - Open to try out! A fun combat-arena
    oriented Evennia game, code also available on github.
@@ -27,8 +28,6 @@ Evennia game projects
 -  `Nalvia`_ - Open to try out! Telnet to ``game.nalvia.net``, port
    ``8000`` (no webclient at this time)
 -  `Ainneve`_ - The Evennia example game (under development) (`forum`_).
--  `Eidy`_ - Educational game project aiming to use Evennia in
-   combination with a minecraft-like client.
 -  `nextRPI`_ - A github project for making a toolbox for people to make
    `RPI`_-style Evennia games.
 -  `Muddery`_ - A mud framework under development, based on Evennia. It
@@ -36,7 +35,6 @@ Evennia game projects
    based on input files.
    ``_
    ` <-%20[Latitude](https://github.com/dbenoy/latitude)%20(MUCK%20under%20development,%20using%20Evennia)>`__
--  `Ellorias`_ - MUD under development, using Evennia.
 -  *`Language Understanding for Text games using Deep reinforcement
    learning`_* (`PDF`_) - MIT research paper using Evennia to train AIs.
 -  `Evennia-related repos on github`_
@@ -73,9 +71,11 @@ General mud/game development ideas and discussions
 -  `Imaginary Realities`_ - An e-magazine on game and MUD design that
    has several articles about Evennia. There is also an `archive of
    older issues`_ from 1998-2001 that are still very relevant.
+-  `MuSoapbox`_ - Very active Mu\* game community mainly focused on
+   MUSH-type gaming.
 -  `Optional Realities`_ - Mud development discussion forums that has
    regular articles on MUD development focused on roleplay-intensive
-   games.
+   games. After a HD crash it’s not as content-rich as it once was.
 -  `MudLab`_ - Mud design discussion forum
 -  `MudConnector`_ - Mud listing and forums
 -  `MudBytes`_ - Mud listing and forums
@@ -110,11 +110,21 @@ Literature
    written by the co-creator of the original game *MUD*. Published in
    2003 but it’s still as relevant now as when it came out. Covers
    everything you need to know and then some.
+-  Zed A. Shaw *Learn Python the Hard way* (`homepage`_) - Despite the
+   imposing name this book is for the absolute Python/programming
+   beginner. One learns the language by gradually creating a small text
+   game! It has been used by multiple users before moving on to Evennia.
+   All chapters can be read for free from the homepage. (Ignore the
+   author’s `stance`_ on Python3 though, `that is just bizarre`_).
 -  David M. Beazley *Python Essential Reference (4th ed)* (`amazon
    page <http://www.amazon.com/Python-Essential-Reference-David-Beazley/dp/0672329786/>`__)
    - Our recommended book on Python; it not only efficiently summarizes
    the language but is also an excellent reference to the standard
    library for more experienced Python coders.
+-  Luciano Ramalho, *Fluent Python* (`o’reilly page`_) - This is an
+   excellent book for experienced Python coders willing to take their
+   code to the next level. A great read with a lot of useful info also
+   for veteran Pythonistas.
 -  Richard Cantillon *An Essay on Economic Theory* (`free pdf`_) - A
    very good English translation of *Essai sur la Nature du Commerce en
    Général*, one of the foundations of modern economic theory. Written
@@ -162,17 +172,16 @@ Credits
 .. _Evennia development blog: http://evennia.blogspot.se/
 .. _Evennia’s manual on ReadTheDocs: http://readthedocs.org/projects/evennia/
 .. _Evennia Game Index: http://evennia-game-index.appspot.com/
+.. _Evennia game index: http://games.evennia.com
 .. _The world of Cool battles: http://wcb.battlestudio.com/
 .. _ArxMUSH: http://play.arxmush.org/
 .. _Nalvia: http://nalvia.net
 .. _Ainneve: https://github.com/evennia/ainneve
 .. _forum: https://groups.google.com/forum/#!categories/evennia/ainneve
-.. _Eidy: http://www.eidy.org/
 .. _nextRPI: https://github.com/cluebyte/nextrpi
 .. _RPI: http://www.topmudsites.com/forums/showthread.php?t=4804
 .. _Muddery: https://github.com/muddery/muddery
 .. _: -%20[Avaloria](http://code.google.com/p/avaloria/)(MUD%20under%20development,%20using%20Evennia)
-.. _Ellorias: https://sites.google.com/site/elloriasgame/
 .. _Language Understanding for Text games using Deep reinforcement learning: http://news.mit.edu/2015/learning-language-playing-computer-games-0924#_msocom_1
 .. _PDF: http://people.csail.mit.edu/karthikn/pdfs/mud-play15.pdf
 .. _Evennia-related repos on github: https://github.com/search?p=1&q=evennia
@@ -192,6 +201,7 @@ Credits
 .. _Evennia subreddit: http://www.reddit.com/r/Evennia/
 .. _Imaginary Realities: http://journal.imaginary-realities.com/
 .. _archive of older issues: http://disinterest.org/resource/imaginary-realities/
+.. _MuSoapbox: http://www.musoapbox.net/
 .. _Optional Realities: http://optionalrealities.com/
 .. _MudLab: http://mudlab.org/
 .. _MudConnector: http://www.mudconnect.com/
@@ -208,6 +218,10 @@ Credits
 .. _What Games Are: http://whatgamesare.com/
 .. _The Alexandrian: http://thealexandrian.net/
 .. _amazon page: http://www.amazon.com/Designing-Virtual-Worlds-Richard-Bartle/dp/0131018167
+.. _homepage: https://learnpythonthehardway.org/
+.. _stance: https://learnpythonthehardway.org/book/nopython3.html
+.. _that is just bizarre: https://eev.ee/blog/2016/11/23/a-rebuttal-for-python-3/
+.. _o’reilly page: http://shop.oreilly.com/product/0636920032519.do
 .. _free pdf: http://mises.org/books/essay_on_economic_theory_cantillon.pdf
 .. _Django’s homepage: http://www.djangoproject.com/
 .. _Documentation: http://docs.djangoproject.com/en

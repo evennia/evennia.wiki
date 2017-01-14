@@ -35,11 +35,18 @@ How to create and test your own Script types
 --------------------------------------------
 
 In-game you can try out scripts using the ``@script`` command. Try the
-following.
+following to apply the script to your character.
 
 ::
 
     > @script self = bodyfunctions.BodyFunctions
+
+Or, if you want to inflict your flatulence script on another person,
+place or thing, try something like the following:
+
+::
+
+    > @py self.location.search('matt').scripts.add('bodyfunctions.BodyFunctions')
 
 This should cause some random messages to appear at random intervals.
 You can find this example in
@@ -177,10 +184,9 @@ possible to also invoke manually)
 -  ``restart(interval=None, repeats=None, start_delay=None)`` - this
    method allows you to restart the Script in-place with different run
    settings. If you do, the ``at_stop`` hook will be called and the
-   Script brought to a halt, then the ``at_script`` hook will be called
-   as the Script starts up, possibly with different settings. Any
-   keyword left at ``None`` means to use the previous value of that
-   property.
+   Script brought to a halt, then the ``at_start`` hook will be called
+   as the Script starts up with your (possibly changed) settings. Any
+   keyword left at ``None`` means to not change the original setting.
 
 Defining new Scripts
 --------------------
@@ -204,10 +210,11 @@ There are two ways to create a new Script type:
 
         class Weather(DefaultScript): 
             """Displays weather info. Meant to be attached to a room."""
-            key = "weather_script"
-            desc = "Gives random weather messages."
-            interval = 60 * 5 # every 5 minutes
-            persistent = True
+            def at_script_creation(self):
+                self.key = "weather_script"
+                self.desc = "Gives random weather messages."
+                self.interval = 60 * 5 # every 5 minutes
+                self.persistent = True
 
             def at_repeat(self):
                 "called every self.interval seconds."        

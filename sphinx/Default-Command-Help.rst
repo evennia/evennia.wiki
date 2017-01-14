@@ -182,7 +182,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
         Switches:
           quiet - Silently boot without informing player
-          port - boot by port number instead of name or dbref
+          sid - boot by session id instead of name or dbref
 
         Boot a player object from the server. If a reason is
         supplied it will be echoed to the user unless /quiet is set.
@@ -788,7 +788,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
 
 -  key = `"@lock`_"
 -  aliases = [‘lock’, '@locks', ‘locks’]
--  `locks`_ = “cmd: perm(@locks) or perm(Builders)”
+-  `locks`_ = “cmd: perm(locks) or perm(Builders)”
 -  `help\_category`_ = “Building”
 -  ``__doc__`` string (`auto-help`_):
 
@@ -1613,10 +1613,12 @@ Belongs to the `cmdset`_ DefaultPlayer (`PlayerCmdSet`_).
 
         Usage:
            delcom <alias or channel>
+           delcom/all <channel>
 
         If the full channel name is given, unsubscribe from the
         channel. If an alias is given, remove the alias but don't
-        unsubscribe.
+        unsubscribe. If the 'all' switch is used, remove all aliases
+        for that channel.
 
 `open source (comms.py)`_
 
@@ -1841,7 +1843,7 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
           inputline - replace on the inputline (default)
           object    - replace on object-lookup
           player    - replace on player-lookup
-          delete    - remove nick by number of by index given by /list
+          delete    - remove nick by name or by index given by /list
           clearall  - clear all nicks
           list      - show all defined aliases (also "nicks" works)
           test      - test input to see what it matches with
@@ -1940,21 +1942,18 @@ Belongs to the `cmdset`_ DefaultCharacter (`CharacterCmdSet`_).
         edit the help database
 
         Usage:
-          @help[/switches] <topic>[,category[,locks]] = <text>
+          @help[/switches] <topic>[[;alias;alias][,category[,locks]] = <text>
 
         Switches:
-          add    - add or replace a new topic with text.
-          append - add text to the end of topic with a newline between.
-          merge  - As append, but don't add a newline between the old
-                   text and the appended text.
+          replace - overwrite existing help topic.
+          append - add text to the end of existing topic with a newline between.
+          extend - as append, but don't add a newline.
           delete - remove help topic.
-          force  - (used with add) create help topic also if the topic
-                   already exists.
 
         Examples:
-          @sethelp/add throw = This throws something at ...
+          @sethelp throw = This throws something at ...
           @sethelp/append pickpocketing,Thievery = This steals ...
-          @sethelp/append pickpocketing, ,attr(is_thief) = This steals ...
+          @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
 
         This command manipulates the help database. A help entry can be created,
         appended/merged to and deleted. If you don't assign a category, the

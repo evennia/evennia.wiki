@@ -17,19 +17,19 @@ group-based AI (because goblins are smarter in a group), the ability to
 panic, dig for gold etc.
 
 But now it’s time to actually start to create some goblins and put them
-in the world. What if wanted those goblins to not all look the same?
+in the world. What if we wanted those goblins to not all look the same?
 Maybe we want grey-skinned and green-skinned goblins or some goblins
 that can cast spells or which wield different weapons? We *could* make
 subclasses of ``Goblin``, like ``GreySkinnedGoblin`` and
 ``GoblinWieldingClub``. But that seems a bit excessive (and a lot of
 Python code for every little thing). Using classes can also become
 impractical when wanting to combine them - what if we want a
-grey-skinned troll shaman wielding a spear - setting up a web of classes
-inheriting each other with multiple inheritance can be tricky.
+grey-skinned goblin shaman wielding a spear - setting up a web of
+classes inheriting each other with multiple inheritance can be tricky.
 
-This is what the spawner is meant for - it offers a simple way to
-customize instances of a typeclass to make them unique and different
-without needing to modify the typeclass.
+This is what the *spawner* is meant for - it offers a simple way to
+customize *instances* of a typeclass to make them unique and different
+without needing to modify its typeclass.
 
 Using @spawn
 ------------
@@ -52,8 +52,8 @@ object, much like a blueprint.
 
 One can also put the prototype dictionary in a module. This must be a
 module included in the ``settings.PROTOTYPE_MODULES`` list. The default
-place to put prototypes is in ``mygame/server/conf/prototypes.py``. Here
-is an example of the Orc shaman prototype stored in the module:
+place to put prototypes is in ``mygame/world/prototypes.py``. Here is an
+example of the Orc shaman prototype stored in the module:
 
 .. code:: python
 
@@ -65,8 +65,9 @@ is an example of the Orc shaman prototype stored in the module:
                   "weapon": "wooden staff",
                   "health": 20}
 
-With this prototype in place you can henceforth build an orc shaman
-in-game with
+With this prototype in place (and assuming you actually have the ``Orc``
+typeclass in ``mygame/typeclasses/monsters.py``), you can henceforth
+build an orc shaman in-game with
 
 ::
 
@@ -147,7 +148,7 @@ Prototypes from modules
 -----------------------
 
 You can add new prototypes by adding a new prototype to the
-``world/prototypes.py`` files in your game directory. You can also add
+``world/prototypes.py`` file in your game directory. You can also add
 more prototype modules by appending it to the list ``PROTOTYPE_MODULES``
 in your settings file.
 
@@ -167,7 +168,7 @@ to use for the slot. It will be called every time the prototype
 | is used.
 
 Below is an example of a prototype module (we assume a ``Troll``
-typeclass already exists):
+typeclass already exists in ``typeclasses.monsters``):
 
 .. code:: python
 

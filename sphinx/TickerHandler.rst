@@ -76,8 +76,9 @@ Here ``*args`` and ``**kwargs`` will be passed to ``callback`` every
 will not survive a server reload.
 
 Tickers are identified and stored by making a key of the callable
-itself, the ticker-interval and the ``idstring`` (the latter being an
-empty string when not given explicitly).
+itself, the ticker-interval, the ``persistent`` flag and the
+``idstring`` (the latter being an empty string when not given
+explicitly).
 
 Since the arguments are not included in the ticker’s identification, the
 ``idstring`` must be used to have a specific callback triggered multiple

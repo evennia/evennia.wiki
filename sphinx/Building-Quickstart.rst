@@ -127,8 +127,8 @@ sure you are quelling your superuser powers and try to get the box now:
 Think thís default error message looks dull? The ``get`` command looks
 for an `Attribute`_ named ``get_err_msg`` for returning a nicer error
 message (we just happen to know this, you would need to peek into the
-code for the ``get`` command to find out). You set attributes using the
-``@set`` command:
+`code`_ for the ``get`` command to find out.). You set attributes using
+the ``@set`` command:
 
 ::
 
@@ -136,6 +136,10 @@ code for the ``get`` command to find out). You set attributes using the
 
 Try to get it now and you should see a nicer error message echoed back
 to you.
+
+You create new Commands (or modify existing ones) in Python outside the
+game. See the `Adding Commands tutorial`_ for help with creating your
+first own Command.
 
 Get a personality
 -----------------
@@ -171,6 +175,10 @@ When you are tired of your character’s “insights”, kill the script with
 ::
 
     @script/stop self = tutorial_examples.bodyfunctions.BodyFunctions
+
+You create your own scripts in Python, outside the game; the path you
+give to ``@script`` is literally the Python path to your script file.
+The `Scripts`_ page explains more details.
 
 Pushing your buttons
 --------------------
@@ -357,6 +365,8 @@ also more info about the tutorial world `here`_.
 .. _similar: Using-MUX-as-a-Standard.html
 .. _big topic: Locks.html
 .. _Attribute: Attributes.html
+.. _code: https://github.com/evennia/evennia/blob/master/evennia/commands/default/general.py#L235
+.. _Adding Commands tutorial: https://github.com/evennia/evennia/wiki/Adding%20Command%20Tutorial
 .. _Scripts: Scripts.html
 .. _Typeclasses: Typeclasses.html
 .. _Commands: Commands.html

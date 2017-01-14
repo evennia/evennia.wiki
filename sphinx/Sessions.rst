@@ -170,7 +170,9 @@ Sessionhandlers
 connections. These handlers contain all methods for relaying data across
 the AMP bridge. All types of Sessions hold a reference to their
 respective Sessionhandler (the property is called ``sessionhandler``) so
-they can relay data. See `protocols`_ for more info
+they can relay data. See
+`protocols <https://github.com/evennia/evennia/wiki/Custom-Protocols>`__
+for more info
 | on building new protocols.
 
 .. _cmdset: command%20sets

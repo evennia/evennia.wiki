@@ -56,7 +56,8 @@ are not interested in persistence. There is however an important reason
 to use ``ndb`` to store data rather than to just store variables direct
 on entities - ``ndb``-stored data is tracked by the server and will not
 be purged in various cache-cleanup operations Evennia may do while it
-runs.
+runs. Data stored on ``ndb`` (as well as ``db``) will also be easily
+listed by example the ``@examine`` command.
 
 You can also ``del`` properties on ``db`` and ``ndb`` as normal. This
 will for example delete an ``Attribute``:
@@ -107,9 +108,20 @@ retrieve ``Attributes`` and ``NAttributes``:
    attached to this object.
 
 See `this section`_ for more about locking down Attribute access and
-editing.
+editing. The ``Nattribute`` offers no concept of access control.
 
-The ``Nattribute`` also offers no concept of access control.
+Some examples:
+
+.. code:: python
+
+        import evennia
+        obj = evennia.search_object("MyObject")
+
+        obj.attributes.add("test", "testvalue")
+        print obj.db.test                 # prints "testvalue"
+        print obj.attributes.get("test")  #       " 
+        print obj.attributes.all()        # prints [<AttributeObject>]
+        obj.attributes.remove("test")
 
 Properties of Attributes
 ------------------------

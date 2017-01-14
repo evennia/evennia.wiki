@@ -31,11 +31,12 @@ Core components and protocols
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 -  `Server and Portal`_
--  `Adding new protocols and services`_
 -  `Sessions`_
 -  `Configuration and module plugins`_
 -  `The message path`_
+-  `Client APIs`_
 -  `Inputfuncs`_
+-  `Adding new protocols (client APIs) and services`_
 -  `Adding new database models`_
 -  `Running and writing unit tests`_
 -  `Running profiling`_
@@ -108,11 +109,12 @@ Developer brainstorms and whitepages
 .. _evennia - the flat API: Evennia-API.html
 .. _Running and Testing Python code: Execute-Python-Code.html
 .. _Server and Portal: Portal%20and%20Server
-.. _Adding new protocols and services: Custom-Protocols.html
 .. _Sessions: Sessions.html
 .. _Configuration and module plugins: Server-Conf.html
 .. _The message path: Messagepath.html
+.. _Client APIs: Client-APIs.html
 .. _Inputfuncs: Inputfuncs.html
+.. _Adding new protocols (client APIs) and services: Custom-Protocols.html
 .. _Adding new database models: New-Models.html
 .. _Running and writing unit tests: Unit-Testing.html
 .. _Running profiling: Profiling.html

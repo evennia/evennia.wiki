@@ -7,19 +7,40 @@ find a good place to start to learn.
 
 Here are some pointers to get you going.
 
-Code in your game folder, not in the evennia/ repository
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Explore Evennia interactively
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-As part of the Evennia setup you will create a game folder to host your
-game code. This is your home. You should *never* need to modify anything
-in the ``evennia`` library (anything you download from us, really). You
-import useful functionality from here and if you see code you like,
-copy&paste it out into your game folder and edit it there.
+When new to Evennia it can be hard to find things or figure out what is
+available. Evennia offers a special interactive python shell that allows
+you to experiment and try out things. It’s recommended to use `ipython`_
+for this since the vanilla python prompt is very limited. Here are some
+simple commands to get started:
 
-If you find that Evennia doesn’t support some functionality you need,
-make a `Feature Request`_ about it. Same goes for `bugs`_. If you add
-features or fix bugs yourself, please consider `Contributing`_ your
-changes upstream!
+::
+
+    # [open a new console/terminal]
+    # [activate your evennia virtualenv in this console/terminal]
+    pip install ipython    # [only needed the first time]
+    cd mygame
+    evennia shell
+
+This will open an Evennia-aware python shell (using ipython). From
+within this shell, try
+
+::
+
+    import evennia
+    evennia.<TAB>
+
+That is, enter ``evennia.`` and press the ``<TAB>`` key. This will show
+you all the resources made available at the top level of Evennia’s “flat
+API”. See the `flat API`_ page for more info on how to explore it
+efficiently.
+
+You can complement your exploration by peeking at the sections of the
+much more detailed `Developer Central`_. The `Tutorials`_ section also
+contains a growing collection of system- or implementation-specific
+help.
 
 Use a python syntax checker
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -35,24 +56,52 @@ you will not be able to catch every possible problem - some bugs or
 problems will only appear when you actually run the code. But using such
 a checker can be a good start to weed out the simple problems.
 
-Explore the ``evennia`` root package with ipython
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Evennia makes much of its programming tools available already from the
-top-level evennia library. This is referred to as the `Evennia “flat”
-API`_. It’s recommended you explore this as described at that page.
-
-You can complement your exploration by peeking at the sections of the
-much more detailed `Developer Central`_. The `Tutorials`_ section also
-contains a growing collection of system- or implementation-specific
-help.
-
 Plan before you code
 ~~~~~~~~~~~~~~~~~~~~
 
 Before you start coding away at your dream game, take a look at our
 `Game Planning`_ page. It might hopefully help you avoid some common
 pitfalls and time sinks.
+
+Code in your game folder, not in the evennia/ repository
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+As part of the Evennia setup you will create a game folder to host your
+game code. This is your home. You should *never* need to modify anything
+in the ``evennia`` library (anything you download from us, really). You
+import useful functionality from here and if you see code you like,
+copy&paste it out into your game folder and edit it there.
+
+If you find that Evennia doesn’t support some functionality you need,
+make a `Feature Request`_ about it. Same goes for `bugs`_. If you add
+features or fix bugs yourself, please consider `Contributing`_ your
+changes upstream!
+
+Learn to read tracebacks
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Python is very good at reporting when and where things go wrong. A
+*traceback* shows everything you need to know about crashing code. The
+text can be pretty long, but you usually are only interested in the last
+bit, where it says what the error is and at which module and line number
+it happened - armed with this info you can resolve most problems.
+
+Evennia will usually not show the full traceback in-game though. Instead
+the server outputs errors to the terminal/console from which you started
+Evennia in the first place. If you want more to show in-game you can add
+``IN_GAME_ERRORS = True`` to your settings file. This will echo most
+(but not all) tracebacks both in-game as well as to the
+terminal/console. This is a potential security problem though, so don’t
+keep this active when your game goes into production.
+
+    A common confusing error is finding that objects in-game are
+    suddenly of the type ``DefaultObject`` rather than your custom
+    typeclass. This happens when you introduce a critical Syntax error
+    to the module holding your custom class. Since such a module is not
+    valid Python, Evennia can’t load it at all. Instead of crashing,
+    Evennia will then print the full traceback to the terminal/console
+    and temporarily fall back to the safe ``DefaultObject`` until you
+    fix the problem and reload.
 
 Docs are here to help you
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -69,15 +118,16 @@ The most important point
 
 And finally, of course, have fun!
 
-.. _Feature Request: (https://github.com/evennia/evennia/issues/new?title=Feature+Request%3a+%3Cdescriptive+title+here%3E&body=%23%23%23%23+Description+of+the+suggested+feature+and+how+it+is+supposed+to+work+for+the+admin%2fend+user%3a%0D%0A%0D%0A%0D%0A%23%23%23%23+A+list+of+arguments+for+why+you+think+this+new+feature+should+be+included+in+Evennia%3a%0D%0A%0D%0A1.%0D%0A2.%0D%0A%0D%0A%23%23%23%23+Extra+information%2c+such+as+requirements+or+ideas+on+implementation%3a%0D%0A%0D%0A
-.. _bugs: https://github.com/evennia/evennia/issues/new?title=Bug%3a+%3Cdescriptive+title+here%3E&body=%23%23%23%23+Steps+to+reproduce+the+issue%3a%0D%0A%0D%0A1.+%0D%0A2.+%0D%0A3.+%0D%0A%0D%0A%23%23%23%23+What+I+expect+to+see+and+what+I+actually+see+%28tracebacks%2c+error+messages+etc%29%3a%0D%0A%0D%0A%0D%0A%0D%0A%23%23%23%23+Extra+information%2c+such+as+Evennia+revision%2frepo%2fbranch%2c+operating+system+and+ideas+for+how+to+solve%3a%0D%0A%0D%0A
-.. _Contributing: contributing
+.. _ipython: http://ipython.org/
+.. _flat API: evennia-API
+.. _Developer Central: Developer-Central.html
+.. _Tutorials: Tutorials.html
 .. _pyflakes: https://pypi.python.org/pypi/pyflakes
 .. _pylint: http://www.pylint.org/
 .. _pep8: https://pypi.python.org/pypi/pep8
-.. _Evennia “flat” API: evennia-API
-.. _Developer Central: Developer-Central.html
-.. _Tutorials: Tutorials.html
 .. _Game Planning: Game-Planning.html
+.. _Feature Request: (https://github.com/evennia/evennia/issues/new?title=Feature+Request%3a+%3Cdescriptive+title+here%3E&body=%23%23%23%23+Description+of+the+suggested+feature+and+how+it+is+supposed+to+work+for+the+admin%2fend+user%3a%0D%0A%0D%0A%0D%0A%23%23%23%23+A+list+of+arguments+for+why+you+think+this+new+feature+should+be+included+in+Evennia%3a%0D%0A%0D%0A1.%0D%0A2.%0D%0A%0D%0A%23%23%23%23+Extra+information%2c+such+as+requirements+or+ideas+on+implementation%3a%0D%0A%0D%0A
+.. _bugs: https://github.com/evennia/evennia/issues/new?title=Bug%3a+%3Cdescriptive+title+here%3E&body=%23%23%23%23+Steps+to+reproduce+the+issue%3a%0D%0A%0D%0A1.+%0D%0A2.+%0D%0A3.+%0D%0A%0D%0A%23%23%23%23+What+I+expect+to+see+and+what+I+actually+see+%28tracebacks%2c+error+messages+etc%29%3a%0D%0A%0D%0A%0D%0A%0D%0A%23%23%23%23+Extra+information%2c+such+as+Evennia+revision%2frepo%2fbranch%2c+operating+system+and+ideas+for+how+to+solve%3a%0D%0A%0D%0A
+.. _Contributing: contributing
 .. _discussion group: https://sites.google.com/site/evenniaserver/discussions
 .. _irc chat: http://webchat.freenode.net/?channels=evennia

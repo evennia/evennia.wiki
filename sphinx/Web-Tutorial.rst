@@ -25,11 +25,12 @@ Each of these applications has a ``urls.py`` file, which specifies what
 `URL`_\ s are used by the app, a ``views.py`` file for the code that the
 URLs activate, a ``templates`` directory for displaying the results of
 that code in `HTML`_ for the user, and a ``static`` folder that holds
-assets like `CSS`_, `Javascript`_, and Image files. Django applications
-may also have a ``models.py`` file for storing information in the
-database. We will not change any models here, take a look at the `New
-Models`_ page (as well as the `Django docs`_ on models) if you are
-interested.
+assets like `CSS`_, `Javascript`_, and Image files (You may note your
+mygame/web folder does not have a ``static`` or ``template`` folder.
+This is intended and explained further below). Django applications may
+also have a ``models.py`` file for storing information in the database.
+We will not change any models here, take a look at the `New Models`_
+page (as well as the `Django docs`_ on models) if you are interested.
 
 There is also a root ``urls.py`` that determines the URL structure for
 the entire project. A starter ``urls.py`` is included in the default
@@ -131,16 +132,16 @@ To replace the index page’s text, we’ll need to find the template for
 it. We’ll go into more detail about how to determine which template is
 used for rendering a page in the `Web-based Character view Tutorial`_.
 For now, you should know that the template we want to change is stored
-in ``evennia/web/templates/evennia_general/index.html``.
+in ``evennia/web/website/templates/website/index.html``.
 
 To replace this template file, you will put your changed template inside
-the ``web/template_overrides/`` directory in your game folder. In the
-same way as with static resources you must replicate the path inside the
-default ``template`` directory exactly. So we must create a new
-directory ``evennia_general`` and add/copy our replacement template
-there, named ``index.html``. The final path to the file should thus be:
-``web/template_overrides/evennia_general/index.html`` within your game
-directory.
+the ``web/template_overrides/website`` directory in your game folder. In
+the same way as with static resources you must replicate the path inside
+the default ``template`` directory exactly. So we must copy our
+replacement template named ``index.html`` there (or create the
+``website`` directory in
+web/template\_overrides\ ``if it does not exist, first). The final path to the file should thus be:``\ web/template\_overrides/website/index.html\`
+within your game directory.
 
 Note that it is usually easier to just copy the original template over
 and edit it in place. The original file already has all the markup and

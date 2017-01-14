@@ -96,12 +96,13 @@ Miscellaneous system tutorials
 -  `Tutorial: Adding a Command prompt`_
 -  `Tutorial: Creating a Zoning system`_
 -  `Tutorial: Letting players manually configure colour settings`_
--  `Hints: Asking the user a question and deal with the result`_
+-  `Hints: Asking the user a question and dealing with the result`_
 -  `Hints: Designing commands that take time to finish`_
 -  `Hints: Adding cooldowns to commands`_
 -  `Tutorial: Mass and weight for objects`_
 -  `Hints: Show a different message when trying a non-existent exit`_
 -  `Tutorial: Make automatic tweets of game statistics`_
+-  `Tutorial: Adding unit tests to your game project`_
 
 Web tutorials
 ~~~~~~~~~~~~~
@@ -162,12 +163,13 @@ Evennia for [Engine]-Users
 .. _`Tutorial: Adding a Command prompt`: Command-Prompt.html
 .. _`Tutorial: Creating a Zoning system`: Zones.html
 .. _`Tutorial: Letting players manually configure colour settings`: Manually-Configuring-Colour.html
-.. _`Hints: Asking the user a question and deal with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
+.. _`Hints: Asking the user a question and dealing with the result`: https://github.com/evennia/evennia/wiki/EvMenu#ask-for-simple-input
 .. _`Hints: Designing commands that take time to finish`: Command-Duration.html
 .. _`Hints: Adding cooldowns to commands`: Command-Cooldown.html
 .. _`Tutorial: Mass and weight for objects`: Mass-and-weight-for-objects.html
 .. _`Hints: Show a different message when trying a non-existent exit`: Default-Exit-Errors.html
 .. _`Tutorial: Make automatic tweets of game statistics`: https://github.com/evennia/evennia/wiki/Tutorial:-Tweeting-Game-Stats
+.. _`Tutorial: Adding unit tests to your game project`: https://github.com/evennia/evennia/wiki/Unit-Testing#testing-for-game-development-mini-tutorial
 .. _`Tutorial: Website customization`: Web-Tutorial.html
 .. _`Tutorial: Build a web page displaying a game character`: Web-Character-View-Tutorial.html
 .. _`Tutorial: Web Character Generation`: https://github.com/evennia/evennia/wiki/Web-Character-Generation/

@@ -2,26 +2,40 @@ Evennia for Diku Users
 ======================
 
 Evennia represents a learning curve for those who used to code on
-`Diku`_ type MUDs. The main reason for this learning curve is because
-you will have to get rid of C programming habits. Once you have hurdled
-the transition you will be welcomed by a game engine that allows you to
-spend more time programming the features of your game than trying to fix
-the bugs that got created by fixing other bugs. All the experienced Diku
-Coders will occasionally have flashbacks of memory leaks and random
-crashes that can be easily avoided in Evennia because of Pythons
-wonderful error catching system.
+`Diku`_ type MUDs. While coding in Python is easy if you already know C,
+the main effort is to get rid of old C programming habits. Trying to
+code Python the way you code C will not only look ugly, it will lead to
+less optimal and harder to maintain code. Reading Evennia example code
+is a good way to get a feel for how different problems are approached in
+Python.
+
+Overall, Python offers an extensive library of resources, safe memory
+management and excellent handling of errors. While Python code does not
+run as fast as raw C code does, the difference is not all that important
+for a text-based game. The main advantage of Python is an extremely fast
+development cycle with and easy ways to create game systems that would
+take many times more code and be much harder to make stable and
+maintainable in C.
 
 Core Differences
 ~~~~~~~~~~~~~~~~
 
-The biggest and main difference between Evennia and any other major mud
-codebase is that Evennia is written purely in Python, and because Python
-is an interpreted language if anything doesn’t go right in-game it
-normally doesn’t bring the whole mud down. Unlike C favoured muds, even
-the most minor of bugs can bring an entire game to a standstill. Evennia
-has all game data is stored in a SQL database, as opposed to, Vanilla
-Diku type engines save everything in flat files which limits the
-potential of many extended features.
+-  As mentioned, the main difference between Evennia and a Diku-derived
+   codebase is that Evennia is written purely in Python. Since Python is
+   an interpreted language there is no compile stage. It is modified and
+   extended by the server loading Python modules at run-time. It also
+   runs on all computer platforms Python runs on (which is basically
+   everywhere).
+-  Vanilla Diku type engines save their data in custom *flat file* type
+   storage solutions. By contrast, Evennia stores all game data in one
+   of several supported SQL databases. Whereas flat files have the
+   advantage of being easier to implement, they (normally) lack many
+   expected safety features and ways to effectively extract subsets of
+   the stored data. For example, if the server loses power while writing
+   to a flatfile it may become corrupt and the data lost. A proper
+   database solution is not susceptible to this - at no point is the
+   data in a state where it cannot be recovered. Databases are also
+   highly optimized for querying large data sets efficiently.
 
 Some Familiar Things
 ~~~~~~~~~~~~~~~~~~~~

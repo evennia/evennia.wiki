@@ -11,9 +11,11 @@ Installation and Early Life
 -  `Setting up a MySQL Server`_
 -  `Getting Started - Installing Evennia`_
 -  `Starting, stopping, reloading and resetting Evennia`_
+-  `Startup scripts for remote servers`_
 -  `Keeping your game up to date`_
 -  `Resetting your database`_
 -  `Making your game available online`_
+-  `Hosting options`_
 -  `Listing your game`_ at the online `Evennia game index`_
 
 Customizing the server
@@ -29,7 +31,6 @@ Customizing the server
 -  `The Connection Screen`_
 -  `Guest Logins`_
 -  `How to connect Evennia to IRC channels`_
--  `How to connect Evennia to an IMC2 network`_
 -  `How to connect Evennia to RSS feeds`_
 -  `How to connect Evennia to Twitter`_
 
@@ -51,9 +52,11 @@ Working with Evennia
 .. _Setting up a MySQL Server: MySQL-Setup.html
 .. _Getting Started - Installing Evennia: Getting-Started.html
 .. _Starting, stopping, reloading and resetting Evennia: Start-Stop-Reload.html
+.. _Startup scripts for remote servers: Start-Stop-Reload#optional-server-startup-script-linux-only
 .. _Keeping your game up to date: Updating-Your-Game.html
 .. _Resetting your database: https://github.com/evennia/evennia/wiki/Updating%20Your%20Game#resetting-your-database
 .. _Making your game available online: Online-Setup.html
+.. _Hosting options: https://github.com/evennia/evennia/wiki/Online-Setup#hosting-options
 .. _Listing your game: https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/README.md
 .. _Evennia game index: http://games.evennia.com
 .. _Changing the Settings: Server-Conf#Settings-file
@@ -64,7 +67,6 @@ Working with Evennia
 .. _The Connection Screen: Connection-Screen.html
 .. _Guest Logins: Guest-Logins.html
 .. _How to connect Evennia to IRC channels: IRC.html
-.. _How to connect Evennia to an IMC2 network: IMC2.html
 .. _How to connect Evennia to RSS feeds: RSS.html
 .. _How to connect Evennia to Twitter: https://github.com/evennia/evennia/wiki/How-to-connect-Evennia-to-Twitter
 .. _Supported clients: Client-Support-Grid.html

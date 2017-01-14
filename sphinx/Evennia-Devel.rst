@@ -4,6 +4,211 @@ Evennia Devel
 This page serves as a changelog of the various bigger updates of Evennia
 over time.
 
+Batchprocessor and misc updates Aug 2016
+----------------------------------------
+
+*Copied from the `original mailing list post`_*
+
+Changes to the batchcode processor usage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+There are some changes to the Batchcode processor:
+
+-  The file path loading is a lot less finicky. A common error with
+   using either of the batch processors was that people could not find
+   their files by entering the python-style path to it. The reason this
+   behaves differently is that Evennia converts this to an actual OS
+   file path so it can be opened as a file rather than a Python module.
+   In the past Evennia was trying to be a little too smart behind the
+   scenes, by prepending the paths from settings.BATCHCODE\_PATHS in
+   front of whatever you used. This it will still do, but it will also
+   be more accepting of people using full paths from the mygame or
+   evennia folder’s roots and some other tricks. In short, it just
+   behaves more intuitively. This also modifies
+   evennia.utils.utils.pypath\_to\_realpath, so if you are using this
+   utility function you should check it out; it now also accepts a list
+   of file prefix paths to try.
+-  The batchcode parser was completely overhauled. This closes several
+   old bugs.
+-  The use of the batchcode processor to load a bog standard Python file
+   is now considered standard, in the processor and in the
+   documentation. The use of #HEADER, #CODE and #INCLUDE are considered
+   optional extras for testing the code or stepping through it
+   interactively.
+-  The #CODE block syntax has changed. The old #CODE name (varname1,
+   varname2,,) syntax is gone and is just #CODE. If you want to run a
+   script over and over and don’t want it to create a pile of same-named
+   objects when doing so, you should check for the global DEBUG variable
+   made available to all batchcode scripts at execution (this made
+   available regardless of #CODE or not):
+
+   .. code:: python
+
+       # in batchcode script file
+
+       obj1 = create_object("key", ...)
+
+       if DEBUG: # only true if batchcode processor runs in /debug mode
+           obj.delete()
+
+Apart from the debug running, all old batchcode files will work the same
+(the #CODE string is just a comment to Python after all.
+
+-  The docs have been fully updated to reflect these changes.
+
+New utils.justify
+~~~~~~~~~~~~~~~~~
+
+Added a new text utility, evennia.utils.utils.justify. This allows
+justifying and indenting full blocks of text. It also honors new
+paragraphs.
+
+There was also a change to utils.wrap to make sure it indents on all
+lines, not skipping the very first line.
+
+New @chardelete command
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Players can now use the @chardelete command to themselves delete
+characters they have previously created with @charcreate. Deleting a
+character via some other means will also now no longer show a login
+traceback for users of MULTISESSION\_MODEs > 1.
+
+Evennia game index: List your Evennia game!
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Evennia game index (games.evennia.com) is considered stable rather
+than experimental now. It is however still pretty empty, mostly because
+people don’t know about it yet. So don’t be shy to register even your
+unfinished game with it - it’s just a setting in your setting file. Your
+game does not need to be ready for prime time to register - you can
+choose to set it to pre-alpha status.
+
+Spawner updates
+~~~~~~~~~~~~~~~
+
+-  The Spawner was updated to now also accept the exec key - this allows
+   devs to provide an executable snippet of code and is necessary for
+   calling custom handlers on the spawned object etc. Use of exec is
+   restricted to people able to write prototype files: Builders cannot
+   supply exec arguments when creating protoype dicts from the command
+   line with @spawn (this would be a security risk).
+-  All the prototype keys sent to the spawner can now also point to a
+   callable taking no arguments. This allows for dynamic allocation of
+   any property or attribute on the object, like random names,
+   descriptions, stats etc etc.
+
+Many bug fixes
+
+A lot of bugs and issues have been closed lately. Including, but not
+exclusive to:
+
+-  Webclient handles ANSI backgrounds correctly now.
+-  RPsystem contrib has had a lot of fixing up as part of being used in
+   Ainneve. It now adds a new say command and uses sdescs in more
+   places.
+-  Scripts saw some fixes related to restarting
+-  Client-related compatibility fixes
+-  EvForm fixes (allows multi-character markup now)
+
+Evennia 0.6 release May 2016 - OOB/webclient overhaul
+-----------------------------------------------------
+
+*Copied from `original mailing list announcement`_.*
+
+-  ``msg()`` now has a different callsign: ``msg(text=None, **kwargs)``.
+   All data being sent out is now considered an OOB (Out of band)
+   instruction, including the default text (even though some protocols
+   like telnet send it in a special way, it’s still handled as an OOB
+   instruction). These “sendcommands” are given as keyword arguments to
+   the msg method and can be called either with a string or with a list
+   of arguments or a tuple (args, kwargs) to be passed on to the
+   protocol.
+-  ``msg() accepts one special keyword and that is``\ options\`. This is
+   a dictionary of options that will only affect the protocol sending.
+   This is where you pass that you don’t want to parse ansi colors etc.
+   So where you before would write msg(string, raw=True), you now need
+   to do msg(string, options={“raw”:True}).
+    The prompt is a separate OOB command, so you use
+   msg(prompt=prompttext) as before.
+-  Inputfuncs - these are customizable functions you can now easily
+   supply to manage any incoming command from the client. They are added
+   in the same ways other plugins like lockfuncs or inlinefuncs are
+   handled in Evennia - by simply defining them in a module Evennia then
+   imports and uses. The default input is the text inputcommand, for
+   which Evennia has a default handler (which launches the cmdhandler),
+   but you could add support for any client-side instruction this way.
+-  OOB instructions for GMCP and MSDP have been included, as well as for
+   Evennia’s JSON-based webclient instructions. These are just functions
+   in a file that Evennia reads at runtime.
+-  Handles mudlet’s GMCP handshake (which is not standard except for IRE
+   games)
+-  Added default commands for MSDP and bridges to GMCP.
+-  Protocol input/output signatures have changed a little. This is
+   mainly of interest if you want to implement your own protocol though.
+-  The MonitorHandler in evennia/scripts/monitorhandler is a convenient
+   mechanism for monitoring property- or Attribute-changes on any
+   object. You assign a callback to the change which will trigger when
+   anything changes. This is very useful to use with OOB instructions
+   (like reacting and updating a health bar whenever the health
+   attribute changes, for example).
+-  The TickerHandler has seen a lot of updates to make it more generally
+   useful. You can now assign any function to it, to be ticked, not only
+   methods on objects. This means that the callsign has changed quite a
+   bit and users of the old TickerHandler will need to look into
+   reworking their calls.
+-  The OOBHandler is no more since the OOB system is now integrated
+   completely with the message sending system rather than being tacked
+   on like before. All the functionality of the old OOBHandler is now
+   handled between the MonitorHandler and the revamped TickerHandler.
+-  Added settings.IN\_GAME\_ERRORS. This is False by default. When
+   active, it will echo Python errors not only to the log but also show
+   the traceback in-game. This is useful for debugging but not good for
+   a production game (where the user instead can report the log time
+   stamp).
+-  The webclient has been completely reworked. It now consists of the
+   evennia.js javascript library that handles all communication with the
+   server. It also falls back to AJAX/comet and has a much improved
+   handling of timeouts and various errors. This is meant to be used by
+   whatever gui library is used.It handles the new OOB mechanism
+   natively, allowing you to send and receive custom OOB instructions
+   easily (e.g. from a custom GUI). The second component is
+   evennia\_gui.js which is the front-end of the client. This, together
+   with the webclient.html and webclient.css files, implements the
+   “telnet-like” default client. The idea is that his could be easily
+   swapped out if someone wants to use another gui library for the front
+   end.
+   -The Webclient is a lot more stable and standards-compliant than
+   before, and now also supports xterm256 colors like the other
+   protocols.
+-  The evennia/web/ layout has been completely reworked so that there
+   are now two easily understandable website/ and webclient/ folders
+   rather than having all files spread around in the root of that
+   folder. The “prosimii” template is still used but is now renamed to
+   “website” (credit remains) to make it more obvious to remember and
+   overload.
+-  Added the ability to overload the default Command parent from your
+   game, for making sweeping changes to commands
+-  Updated the ChannelHandler:
+-  Added the ability to customize the Channel command.
+-  Also added an automatic log (to a log file) of all channels, along
+   with a /history switch to the channel that allows for viewing past
+   channel posts.
+-  Only the nested inlinefuncs on the form ``$func()`` are now
+   available. The already deprecated {func … {/func style inline funcs
+   have been removed.
+-  The @options command now allows a player to manually set a wide range
+   of options related to their connection. This helps for cases when
+   Evennia cannot accurately identify your client, or you want to use
+   some other setting than is default for that client.
+-  The EvMenu can now also be set to be persistent across server
+   reboots.
+-  The menu\_login contrib now uses EvMenu.
+-  Added evennia –initsettings for adding a new, empty settings file to
+   a game directory. This is useful when sharing game dirs between
+   multiple developers.
+-  A lot of other bug fixes and small improvements all over.
+
 New Library layout and typelcasses March 2015
 ---------------------------------------------
 
@@ -1397,6 +1602,8 @@ after
 
 Please play with it and report bugs to our bug tracker!
 
+.. _original mailing list post: https://groups.google.com/forum/#!category-topic/evennia/evennia-news/S6edTIZ4iYo
+.. _original mailing list announcement: https://groups.google.com/forum/#!category-topic/evennia/evennia-news/Ik8hi7ajZlI
 .. _here: https://groups.google.com/forum/#!topic/evennia/6ug7m872GIk
 .. _Devblog post: http://evennia.blogspot.com/2014/06/bringing-back-python-memory.html
 .. _The Devblog post: http://evennia.blogspot.se/2014/02/moving-from-google-code-to-github.html

@@ -188,16 +188,21 @@ Here is a basic combat handler. Assuming our game folder is named
                 # note: the list() call above disconnects list from database
                 self._cleanup_character(character)
 
-        def at_repeat(self, *args):
+        def at_repeat(self):
             """
-            This is called every self.interval seconds or when force_repeat
-            is called (because everyone has entered their commands).       
-
-            We let this method take optional arguments (using *args) so we can separate
-            between the timeout (no argument) and the controlled turn-end
-            where we send an argument.
+            This is called every self.interval seconds (turn timeout) or 
+            when force_repeat is called (because everyone has entered their 
+            commands). We know this by checking the existence of the
+            `normal_turn_end` NAttribute, set just before calling 
+            force_repeat.
+            
             """
-            if not args:
+            if self.ndb.normal_turn_end:
+                # we get here because the turn ended normally
+                # (force_repeat was called) - no msg output
+                del self.ndb.normal_turn_end
+            else:        
+                # turn timeout
                 self.msg_all("Turn timer timed out. Continuing.")
             self.end_turn()
 
@@ -218,7 +223,7 @@ Here is a basic combat handler. Assuming our game folder is named
             if character.id in self.db.characters:
                 self._cleanup_character(character)
             if not self.db.characters:
-                # if we have no more characters in battle, kill this handler
+                # if no more characters in battle, kill this handler
                 self.stop()
 
         def msg_all(self, message):
@@ -235,7 +240,7 @@ Here is a basic combat handler. Assuming our game folder is named
              target - the target character or None
 
             actions are stored in a dictionary keyed to each character, each
-            of which holds a list of max 2 actions. An action is stored as 
+            of which holds a list of max 2 actions. An action is stored as
             a tuple (character, action, target). 
             """
             dbref = character.id
@@ -252,11 +257,13 @@ Here is a basic combat handler. Assuming our game folder is named
             """
             Called by the command to eventually trigger 
             the resolution of the turn. We check if everyone
-            has added all their actions; if so we call self.end_turn()
+            has added all their actions; if so we call force the
+            script to repeat immediately (which will call
+            `self.at_repeat()` while resetting all timers). 
             """
             if all(count > 1 for count in self.db.action_count.values()):
-                # this will both reset timer and trigger self.end_turn()
-                self.at_repeat("endturn") 
+                self.ndb.normal_turn_end = True
+                self.force_repeat() 
 
         def end_turn(self):
             """
@@ -267,7 +274,7 @@ Here is a basic combat handler. Assuming our game folder is named
             resolve_combat(self, self.db.turn_actions)
 
             if len(self.db.characters) < 2:
-                # if we have less than 2 characters in battle, kill this handler
+                # less than 2 characters in battle, kill this handler
                 self.msg_all("Combat has ended")
                 self.stop()
             else:
@@ -276,7 +283,7 @@ Here is a basic combat handler. Assuming our game folder is named
                     self.db.characters[character.id] = character
                     self.db.action_count[character.id] = 0
                     self.db.turn_actions[character.id] = [("defend", character, None),
-                                                      ("defend", character, None)]            
+                                                      ("defend", character, None)]
                 self.msg_all("Next turn begins ...")
 
 This implements all the useful properties of our combat handler. This

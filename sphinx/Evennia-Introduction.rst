@@ -56,9 +56,9 @@ design.
 Can I test it somewhere?
 ------------------------
 
-Evennia’s demo server can be found at `http://horizondark.com:8000`_. If
-you prefer to connect via your own telnet client you can do so at
-``horizondark.com``, port ``4444``. Here is a `screenshot`_.
+Evennia’s demo server can be found at `demo.evennia.com`_. If you prefer
+to connect to the demo via your own telnet client you can do so at
+``silvren.com``, port ``4280``. Here is a `screenshot`_.
 
 Once you installed Evennia yourself it comes with its own tutorial -
 this shows off some of the possibilities *and* gives you a small
@@ -121,8 +121,7 @@ Standards/Protocols supported
    browsers
 -  HTTP - Website served by in-built webserver and connected to same
    database as game.
--  IRC/IMC2 - external IRC and/or IMC2 channels can be connected to
-   in-game chat channels
+-  IRC - external IRC channels can be connected to in-game chat channels
 -  RSS feeds can be echoed to in-game channels (things like Twitter can
    easily be added)
 -  Several different databases supported (SQLite3, MySQL, PostgreSQL, …)
@@ -223,7 +222,7 @@ Some more hints:
 .. _Wikipedia: http://en.wikipedia.org/wiki/MUD
 .. _MUD/MUX/MUSH: http://tinyurl.com/c5sc4bm
 .. _this: Soft-Code.html
-.. _`http://horizondark.com:8000`: http://horizondark.com:8000
+.. _demo.evennia.com: http://demo.evennia.com
 .. _screenshot: Screenshot.html
 .. _here: Tutorial-World-Introduction.html
 .. _MCCP: http://tintin.sourceforge.net/mccp/

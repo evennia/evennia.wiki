@@ -4,8 +4,22 @@ Start Stop Reload
 You control Evennia from your game folder (we refer to it as ``mygame/``
 here), using the ``evennia`` program. If the ``evennia`` program is not
 available on the command line you must first install Evennia as
-described in the `Getting Started`_ page. Below are described the
-various management options. Run
+described in the `Getting Started`_ page.
+
+A common reason for not seeing the ``evennia`` command is to forget to
+(re)start the virtual environment (in a folder called ``pyenv`` if you
+followed the Getting Started page). You need to do this every time you
+start a new terminal/console and should see ``(pyenv)`` at the beginning
+of the line. The virtualenv allows to install all Python dependencies
+without needing root or disturbing the global packages in the repo
+(which are often older).
+
+::
+
+    source pyenv/bin/activate (Linux/Unix)
+    pyenv/Scripts/activate` (Windows)
+
+Below are described the various management options. Run
 
 ::
 
@@ -85,6 +99,14 @@ anymore. A terminal-line ``evennia reload`` (or ``evennia start`` if the
 server itself couldn’t recover from the error) will get everything going
 again once the bug in your code is fixed.
 
+    External reloading from the command line is not supported on the
+    Windows platform. This is due to limitations in Windows signal
+    handling. To reload the server on Windows, use ``@reload`` from
+    in-game. You can also use ``evennia stop && evennia start`` for a
+    cold restart. A cold restart will kick everyone but may be necessary
+    if you introduced a syntax error causing the in-game ``@reload``
+    command to not be possible to load.
+
 Resetting
 ---------
 
@@ -121,6 +143,13 @@ players will see the shutdown message and then be disconnected. The same
 effect happens if you press ``Ctrl+C`` while the server runs in
 interactive mode.
 
+    If you run Windows you will be asked “Terminate batch job (Y/N)?”
+    multiple times in a row. This is an annoying practice of Windows
+    console that can’t be turned off. Instead of entering ``Y`` over and
+    over you can press ``Ctrl+C`` once to bypass the questions. There
+    are supposedly third-party replacements for the Windows Console that
+    allows to turn this off, report your findings!
+
 Django options
 --------------
 
@@ -145,12 +174,12 @@ in a task manager program such as Linux’ ``top`` or the more advanced
 ``htop``), you will find the following processes to be related to
 Evennia:
 
--  2 x ``runner.py`` - These are two processes started by the
-   ``evennia.py`` launcher. These ``runner.py`` instances watches the
-   Server and Portal processes respectively and makes sure to
-   auto-restart one or both of them whenever they shut down. The
-   arguments visible to this process will be different depending on what
-   arguments you start Evennia with (interactive/daemon mode etc).
+-  1 x ``evennia_runner.py`` - This is a process started by the
+   ``evennia`` launcher. The ``evennia_runner.py`` instance watches the
+   Server and Portal processes respectively (but commonly only the
+   Server). When the other process shuts down the runner will check if a
+   “restart” is desired and if so restart it again. This is how
+   reloading the server works.
 -  2 x ``twistd ... server.py`` - One of these processes manages
    Evennia’s Server component, the main game. The second process (with
    the same name but different process id) handle’s Evennia’s internal
@@ -161,16 +190,16 @@ Evennia:
    process (with the same name but a different process id) handles the
    AMP client that communicates data between the Portal and the Server.
    You can look at ``mygame/server/portal.pid`` to determine which is
-   the main process of two.
+   the main process of the two.
 
 Syntax errors during live development
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-During development, you will usually modify code and then reloading the
+During development, you will usually modify code and then reload the
 server to see your changes. This is done by Evennia re-importing your
 custom modules from disk. Usually bugs in a module will just have you
-see a traceback in the game or in the log or on the command line. For
-some really serious syntax errors though, your module might not even be
+see a traceback in the game, in the log or on the command line. For some
+really serious syntax errors though, your module might not even be
 recognized as valid Python. Evennia may then fail to restart correctly.
 
 From inside the game you see a text about the Server restarting followed
@@ -214,109 +243,130 @@ If there is a problem Evennia will tell you it cannot signal the system
 to close and that the pid files are “stale”. Fixing this is simple -
 just delete ``portal.pid`` and/or ``server.pid`` and start anew.
 
-Optional: init.d script
------------------------
+Optional: Server startup script (Linux only)
+--------------------------------------------
+
+*This is considered an advanced section. First make sure Evennia starts
+normally.*
+
+If you start Evennia on a remote server and then disconnect you will
+likely find that ``@reload`` (or ``evennia reload``) no longer works.
+The server will shut down and just not come back up again. The reason
+for this is that when you started Evennia, a silent little program
+called the *runner* also started in the background. The runner’s job is
+to catch the Server shutdown and kick it back into gear if you wanted a
+reload. If you kill the terminal you will also kill this little runner
+program and thus the Server can’t restart.
+
+Enter `Gnu Screen`_. Screen is a standard Linux/Unix program for
+managing terminal sessions. If you control the server you can install it
+(on Debian derivatives) with ``apt-get install screen``. Most remote
+server solutions will offer screen by default or you should easily be
+able to request it to be installed. When you are running under Screen,
+logging off will not kill the terminal but just *disconnect* from it -
+it (and the runner) will keep running happily without you. You can later
+“attach” to it again and continue where you were.
+
+Evennia supplies a bash script for managing the server under Screen. It
+assumes you installed Evennia according to the `Getting Started`_
+instructions and have it running already. The script is found in the
+evennia repository’s top level, as ``bin/unix/evennia-screen.sh``. This
+is how you use it:
+
+#. Copy ``evennia-screen.sh`` to some place in ``mygame``, for example
+   ``mygame/server`` (but it could really go anywhere).
+#. Open the copied file in a text editor and change the variables
+   ``GAMENAME``, ``VIRTUALENV`` and ``GAMEDIR`` to fit your game setup.
+   You should use absolute paths.
+#. Make it executable by you with ``chmod u+x evennia-screen.sh``
+
+Make sure your game is not running and then start Evennia using
+``./evennia-screen.sh start``. Apart from a short message nothing will
+appear to happen. But behind the scenes a new Screen session was started
+and Evennia launched inside it. To see the availabe Screen sessions,
+enter this in the terminal:
+
+::
+
+    screen -ls 
+
+You should get back some lines including this one:
+
+::
+
+    19989.mygame    (12/08/2016 10:31:31 PM)        (Detached)
+
+The exact numbers will vary, but the ``GAMENAME`` you entered in the
+script should be seen as the name of the session (“mygame” here). Now we
+connect to the session:
+
+::
+
+    screen -r mygame
+
+Boom - you are now inside the Screen session and should see the Evennia
+startup messages. You are already inside the virtualenv and can operate
+the server normally. If you close the window, the Screen session will
+just “detach”. To detach without logging out, press ``Ctrl-a d`` (that
+is, hold ``Ctrl-a`` and then press ``d``). Actually killing Screen is
+done by ``Ctrl-d`` (the normal Unix disrupt signal).
+
+Screen is a powerful program with a lot of very useful features. you are
+`wise to read up more on it`_ if you work remotely on any server.
+
+Optional: init.d startup script (Linux only)
+--------------------------------------------
 
 *This is considered an advanced section.*
 
-    Note: This script has only been tested on Ubuntu 14.04. It may
-    require modification to work on your system, and may not work at all
-    if you don’t have start-stop-daemon available for your distribution.
+    For the final steps of this section you will need root access to
+    your server, or be able to ask someone with root access to help you.
+    You will also need a working ``evennia-screen.sh`` script from the
+    previous section, so make sure to do that first.
 
-An init.d script is a useful thing for a few reasons. The script can be
-set to automatically run when your server is started. This means that if
-your server is restarted when you aren’t available, or if you don’t
-realize it was down, your MUD can be started without any input. Also, it
-gives a way to start, stop, and reload your MUD from anywhere in the
-file system; you don’t need to be in the mygame directory to do so.
+When running on a remote server you may want Evennia to start
+automatically when the server starts. This could be important for
+unexpected power outages for example. You may also want to run the
+server as an isolated user for security reasons.
 
-This script makes use of a virtual Python environment (virtualenv) and a
-separate evennia `user and usergroup`_ that you need to set up yourself
-beforehand.
+Evennia supplies a bash script for use with the common System V init
+system (if you have ``/etc/init.d`` this is what you use. This was
+tested with Debian-derived distros). The script is found at the root of
+the evennia repository, as ``bin/unix/evennia-screen-initd.sh``.
 
-.. code:: bash
+To use the script, do the following:
 
-    #!/bin/sh
+#. Copy ``bin/unix/evennia-screen.sh`` to a temporary place so you can
+   edit it without modifying the original.
+#. Edit the script and change the lines for ``SCRIPTPATH`` and ``USER``
+   to match your setup. ``SCRIPTPATH`` is the absolute path to your
+   working ``evennia-screen.sh`` script from the previous section. The
+   ``USER`` must have access to launching Evennia. It’s commonly your
+   own user name but you might also consider creating a separate
+   low-privilege account only for Evennia. *Obs: Never put ``USER`` to
+   “root”, Evennia should never be run as root!*.
 
-    DIR="/path/to/evennia/mygame"
-    APP="evennia"
-    VIRTUALENV="/path/to/virtualenv"
+If you have root access on the server, you then do the following,
+otherwise you need to ask a server admin to them for you:
 
-    . $VIRTUALENV/bin/activate
+#. Copy (as root/sudo) your edited copy to ``/etc/init.d/`` and rename
+   it to just ``evennia``:
+   ``sudo cp evennia-screen-initd.sh /etc/init.d/evennia``
+#. ``cd /etc/init.d``
+#. Make the script owned by root: ``sudo chown root:root evennia``
+#. Make the script executable: ``sudo chmod 755 evennia``
+#. `Make script run when the server starts`_ (late in the startup):
+   ``sudo update-rc.d evennia defaults 91``
 
-    case $1 in
-            start)
-                    echo "Starting Evennia"
-                    start-stop-daemon --start --chuid "evennia:evennia" --chdir $DIR --exec $APP start &
-            ;;
-            stop)
-                    cd $DIR
-                    $APP stop
-            ;;
-            reload | restart)
-                    cd $DIR
-                    $APP reload
-            ;;
-            *)
-            # Refuse to do other commands
-            echo "Usage: /etc/init.d/evennia {start|stop|restart|reload}"
-            exit 1
-            ;;
-    esac
-
-    exit 0
-
-You need to modify the above script with the paths used on your system.
-The script first enables the virtual environment. It the then uses
-``start-stop-daemon`` to start the server as a particular user (evennia)
-rather than root. The other options are just using the standard
-evennia.py commands.
-
-Move the script into your system as a file ``/etc/init.d/evennia``, and
-then make sure it’s owned by the root user and is executable.
-
-::
-
-    sudo chown root:root evennia
-    sudo chmod 755 evennia
-
-Once that’s done, you can start Evennia with
-``sudo service evennia start``, and make sure it’s running with
-``ps aux | grep evennia``. Test the other commands to make sure they’re
-working (``sudo service evennia stop``,
-``sudo service evennia reload``). Once you’re sure everything is fine,
-you can add this to your startup scripts with update-rc.d.
-
-::
-
-    sudo update-rc.d evennia defaults 91
-
-A priority of ``91`` means Evennia will be among the last items to start
-up and among the first to shut down when the computer reboots (see
-`update-rc.d`_ for more explanations). For a final test, reboot your
-computer. When it comes back up, Evennia should start on its own.
-
-Optional: Start script with rebuilt virtualenv
-----------------------------------------------
-
-If you have trouble with errors about not finding Evennia in your start
-script, some users have found that it helps to rebuld the virtualenv
-inside the script. Here is a stand-alone start script that also
-recreates the virtualenv:
-
-.. code:: bash
-
-    #!/bin/sh
-
-    cd /home/user/mud
-    virtualenv pyenv
-    cd /home/user/mud
-    source pyenv/bin/activate
-    cd /home/user/mud/mygame
-    evennia start
+To test things work, reboot the server if you have the right to do so.
+When it comes back up, Evennia should be running in its (detached)
+Screen Session and you can connect to it as described in the previous
+section. If you have root access you can now also operate Evennia as a
+global service with ``sudo service evennia start|stop|reload``.
 
 .. _Getting Started: Getting-Started.html
 .. _Server and Portal: Portal-And-Server.html
 .. _the django-admin docs: https://docs.djangoproject.com/en/1.7/ref/django-admin/#usage
-.. _user and usergroup: https://www.linode.com/docs/tools-reference/linux-users-and-groups
-.. _update-rc.d: http://manpages.ubuntu.com/manpages/hardy/man8/update-rc.d.8.html
+.. _Gnu Screen: https://en.wikipedia.org/wiki/GNU_Screen
+.. _wise to read up more on it: https://www.linode.com/docs/networking/ssh/using-gnu-screen-to-manage-persistent-terminal-sessions
+.. _Make script run when the server starts: https://www.debuntu.org/how-to-managing-services-with-update-rc-d/
