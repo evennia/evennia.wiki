@@ -181,7 +181,8 @@ Entering anything at all (even just pressing the return key) will link us back t
 Here's an example of deciding the next node dynamically. Note that using this excessively may make your menu code hard to read and debug.
 
 ```python
-_is_newbie(caller, raw_string):
+# functions starting with '_' are not identified by the menu as nodes.
+_if_newbie(caller, raw_string):
     if caller.db.newbie:
         return "newbie_chargen"
 
@@ -190,13 +191,13 @@ def start(caller):
 
     options = ({"desc": "Create a character",
               "goto": "chargen":
-              "exec": is_newbie},
+              "exec": _if_newbie},
               {"desc": "Continue existing character",
                "goto": "start_game"})
     return text, options
              
 ```
-Chosing to create a new character in this menu node will normally send you to the `chargen` node next. *Unless* the `newbie` Attribute is set on the caller (presumably because they are new to the game), at which point they will instead be directed to the `newbie_chargen` node which maybe has more help info.
+Choosing to create a new character in this menu node will normally send you to the `chargen` node ... *Unless* the `newbie` Attribute is set on the caller, at which point they will instead be directed to the `newbie_chargen` node that maybe shows more help info or a simplified interface.
 
 ### Example: Repeating the same node
 
