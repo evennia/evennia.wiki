@@ -4,7 +4,7 @@
 
 ## A-Z
 
-There are 112 entries in the wiki.
+There are 113 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First steps for changing commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes adding a simple typeclass.
@@ -20,6 +20,7 @@ There are 112 entries in the wiki.
 - [Building permissions](Building-Permissions) - Changing player's access and describes the permission hierarchy.
 - [Building quickstart](Building-Quickstart) - Introduces some basic commands and builds some example objects.
 - [Choosing an sql server](Choosing-An-SQL-Server) - Information about the various database systems which are supported.
+- [Client apis](Client-APIs) - A page about Client apis.
 - [Client support grid](Client-Support-Grid) - A page about Client support grid.
 - [Coding faq](Coding-FAQ) - A page about Coding faq.
 - [Coding introduction](Coding-Introduction) - Some brief points to think about when starting to use the system.
@@ -58,11 +59,11 @@ There are 112 entries in the wiki.
 - [Home](Home) - Wiki front page.
 - [How to connect evennia to twitter](How-to-connect-Evennia-to-Twitter) - Connecting your game to a twitter account.
 - [How to get and give help](How-To-Get-And-Give-Help) - Summing up how to best get help or give it.
-- [Imc2](IMC2) - Connecting your game to an external InterMud channel.
 - [Implementing a game rule system](Implementing-a-game-rule-system) - Tutorial giving ideas about creating a game rule system
 - [Inputfuncs](Inputfuncs) - These handle incoming requests from the client
 - [Internationalization](Internationalization) - How to modify Evennia's core strings to use another language than English.
 - [Irc](IRC) - Connecting your game to an external IRC channel.
+- [Learn python for evennia the hard way](Learn-Python-for-Evennia-The-Hard-Way) - A page about Learn python for evennia the hard way.
 - [Licensing](Licensing) - Tells you how free you are to use Evennia to your personal whims - yes really.
 - [Links](Links) - A long list of Evennia, MU* and other game-related resources.
 - [Locks](Locks) - How to check for access and define what gives access or not.
