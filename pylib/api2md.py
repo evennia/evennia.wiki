@@ -177,11 +177,11 @@ _FLAT_API = """
 - [evennia.ScriptDB](evennia.scripts.models#scriptdb)
 - [evennia.ChannelDB](evennia.channels.models#channeldb)
 - [evennia.Msg](evennia.comms.models#msg)
-- managers - *contains shortcuts to all database managers*
+- evennia.managers - *contains shortcuts to all database managers*
 
 ### Contributions
 
-- [evennia.contrib](https://github.com/evennia/evennia/blob/master/evennia/contrib/) - *game-specific contributions and plugins* ([docs](https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md)
+- [evennia.contrib](https://github.com/evennia/evennia/blob/master/evennia/contrib/) - *game-specific contributions and plugins* ([docs](https://github.com/evennia/evennia/blob/master/evennia/contrib/README.md))
 """
 
 _API_FRONTPAGE = \
