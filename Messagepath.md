@@ -11,8 +11,8 @@ We'll start by tracing data from the client to the server. Here it is in short:
       PortalSessionhandler -> 
        (AMP) -> 
         ServerSessionHandler -> 
-            ServerSession -> 
-                Inputfunc 
+          ServerSession -> 
+            Inputfunc 
 
 ### Client
 
