@@ -24,7 +24,7 @@ The `bin/` directory holds OS-specific binaries that will be used when installin
  - evennia
    - [`__init__.py`](Evennia-API) - The "flat API" of Evennia resides here. 
    - [`commands/`](Commands) - The command parser and handler.
-     - `default/` - The default commands and cmdsets. 
+     - `default/` - The [default commands](Default Command Help) and cmdsets. 
    - [`comms/`](Communications) - Systems for communicating in-game. 
    - `contrib/` - Optional plugins too game-specific for core Evennia.
    - `game_template/` - Copied to become the "game directory" when using `evennia --init`. 
