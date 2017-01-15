@@ -158,7 +158,7 @@ _FLAT_API = """
 - [evennia.ansi](evennia.utils.ansi) - *ansi coloring tools*
 - [evennia.spawn](evennia.utils.spawner#spawn) - *spawn/prototype system ([docs](Spawner))*
 - [evennia.lockfuncs](evennia.locks.lockfuncs) - *default lock functions for access control ([docs](Locks))*
-- [evennia.EvMenu](evennia.utils.evmenu#evmenu)) - *menu system ([docs](EvMenu))*
+- [evennia.EvMenu](evennia.utils.evmenu#evmenu) - *menu system ([docs](EvMenu))*
 - [evennia.EvTable](evennia.utils.evtable#evtable) - *text table creater*
 - [evennia.EvForm](evennia.utils.evform#evform) - *text form creator*
 - [evennia.EvEditor](evennia.utils.eveditor#eveditor) - *in game text line editor ([docs](EvEditor))*
