@@ -115,8 +115,8 @@ Another issue on Ubuntu 16 (reported by one user) is an install error on install
 
 Users of Fedora (notably Fedora 24) has reported `gcc` error saying the directory `/usr/lib/rpm/redhat/redhat-hardened-cc1` is missing, despite `gcc` itself being installed. [The confirmed work-around](https://gist.github.com/yograterol/99c8e123afecc828cb8c) seems to be to install the `redhat-rpm-config` package with e.g. `sudo dnf install redhat-rpm-config`.
 
-#### Note on Cloud 9 
-If you are interested in running Evennia on Cloud9, you can spin it up through their normal online setup using the Linux instructions. The one thing you will have to do is update /server/conf/settings.py and add WEBSERVER_PORTS = [(8080, 5001)]. This will then let you access the web server and do everything else as normal. 
+#### Linux on Cloud9 
+If you are interested in running Evennia in the online dev environment [Cloud9](https://c9.io/), you can spin it up through their normal online setup using the Evennia Linux install instructions. The one extra thing you will have to do is update `mygame/server/conf/settings.py` and add `WEBSERVER_PORTS = [(8080, 5001)]`. This will then let you access the web server and do everything else as normal. 
 
 #### MacOSX
 
