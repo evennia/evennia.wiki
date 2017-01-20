@@ -210,8 +210,8 @@ Below is an example of an object without any connected player
 And one example of a puppet with a connected player:
 
 ```python
-    player.permissions = ["Players"]
-    puppet.permissions = ["Builders", "cool_guy"]
+    player.permissions.add("Players")
+    puppet.permissions.add("Builders", "cool_guy")
     obj2.locks.add("enter:perm_above(Players) and perm(cool_guy)")
     
     obj2.access(puppet, "enter") # this returns False!
