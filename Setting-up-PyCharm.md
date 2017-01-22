@@ -10,7 +10,7 @@
 
 ## Setting up the project interpreter
 1. Go to settings > Project > Project Interpreter
-1. Click the Plus, then click the plus in the box that opens.
+1. Click the Gear symbol > Add local, then click the plus in the box that opens.
 1. Navigate to your pyenv/scripts directory, and select Python.exe.
 
 Enjoy seeing all your imports checked properly, setting breakpoints, and live variable watching!
