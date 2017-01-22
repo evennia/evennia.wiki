@@ -148,6 +148,9 @@ virtualenv pyenv
 
 > Note: If your computer has Python3 configured as default Python interpreter, you need to install Python2.7+ as well, and make sure `virtualenv` uses it with the `-p` flag; for example `virtualenv -p C:\Python27\python.exe pyenv`.
 
+> Note: If you run `virtualenv pyenv` and get a `'virtualenv' is not recognized as an internal or external command,
+operable program or batch file.` error, you can `mkdir pyenv` then `python -m virtualenv .` as a workaround.
+
 A new folder `pyenv` will be created in your current directory. This is where we will install all our Python packages. We need to activate this "[virtual environment](https://virtualenv.pypa.io/en/latest/)" so that Python and `pip` knows to install things here: 
 
 ```
