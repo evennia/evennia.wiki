@@ -15,7 +15,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 - [First steps coding Evennia](First Steps Coding)
 - [Translating Evennia](Internationalization#translating-evennia)
 - [Evennia Quirks](Quirks) to keep in mind.
-- [Setting up PyCharm](Directions for configuring PyCharm with Evennia on Windows)
+- [Directions for configuring PyCharm with Evennia on Windows](Setting up PyCharm)
 
 ### Evennia API
 
