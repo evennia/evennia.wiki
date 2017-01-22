@@ -4,7 +4,7 @@
 
 ## Attaching Evennia to PyCharm debugger
 1. Open your project in PyCharm. (This assumes your project is already configured in PyCharm.)
-1. Tools > Attach to Process > evennia_runner process.
+1. Run > Attach to Process > evennia_runner process.
 
 > NOTE: Whenever you reload Evennia, or restart it, you will have to detach then reattach the process.
 
