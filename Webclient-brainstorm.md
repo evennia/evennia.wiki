@@ -12,11 +12,11 @@ These are my ideas for the functionality of Evennia's webclient in the (possibly
 
 The idea of the GUI is based around *panes* (a "window" feels like something that pops open). These are areas of the window of the type you would see from a javascript library like [Split.js](https://nathancahill.github.io/Split.js/). Each pane has a separator with a handle for resizing it.
 
-Each pane has a marker for opening a dropdown menu (see next mockup image). 
+Each pane has an icon for opening a dropdown menu (see next mockup image). 
 
-Above could be the default setup; mimicking the traditional telnet mud client setup. There should be at least one input pane (but you could add multiple). The Input pane has the icon for launching the global webclient option window. 
+Above image could show the default setup; mimicking the traditional telnet mud client setup. There should be at least one input pane (but you could add multiple). The Input pane has the icon for launching the main webclient options window. 
 
-The global webclient option window should have an option for hiding all GUI customization icons (the draggable handles of panes and the dropdown menu). Devs not wanting to offer players to customize their client guis could maybe just set it up the way they want and then turn the gui controls off on the javascript level.  
+The main webclient options window should have an option for hiding all GUI customization icons (the draggable handles of panes and the dropdown menu) for users who does not want to have to worry about changing thins accidentally. Devs not wanting to offer players to customize their client guis could maybe just set it up the way they want and then turn the gui controls off on the javascript level.  
 
 ![Mockup 2][webclient_mockup_2]
 
