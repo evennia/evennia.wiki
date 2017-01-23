@@ -1,6 +1,6 @@
 # Ideas for a future webclient gui
 
-*This is a brainstorming whitepage*. Add your own comments in a named section below.*
+*This is a brainstorming whitepage. Add your own comments in a named section below.*
 
 Relates to the activity happening relating to the [Webclient extensions task #614](https://github.com/evennia/evennia/issues/614).
 
