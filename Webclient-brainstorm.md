@@ -70,6 +70,8 @@ It makes sense that different types of panes would have different functionality.
 
 As for the updating of inventory when dropping items, not sure if that can be generalized, but I guess drop/get commands could be wired to do that.
 
+As for logging - yes I picture a "save to log" thing in the menu. The problem is just where to save the log. I think at least for an initial setup, one could maybe set the logging file path in the webclient options and just append logs from all the panes marked for logging to that same file.
+
 [webclient_mockup_1]: https://cloud.githubusercontent.com/assets/294267/22219738/448795f0-e1ac-11e6-9a31-222d8ac7f297.png
 [webclient_mockup_2]: https://cloud.githubusercontent.com/assets/294267/22219743/4cf18a84-e1ac-11e6-9d1a-307c0db94419.png
 [webclient_mockup_3]: https://cloud.githubusercontent.com/assets/294267/22219746/511151f8-e1ac-11e6-8445-9cdfd4b9ab5d.png
