@@ -82,6 +82,7 @@ This page serves as a central nexus for information on using Evennia as well as 
 
 ### Developer brainstorms and whitepages
 
+- [Webclient brainstorm](Webclient brainstorm), some ideas for a future webclient gui
 - [Roadmap](Roadmap), a tentative list of future major features
 - [Change log](Evennia Devel) of big Evennia updates over time
 
