@@ -95,11 +95,17 @@ git checkout <file to revert>
 
 This will revert the file to the state it was in at your last `commit`, throwing away the changes you did to it since. It's a good way to make wild experiments without having to remember just what you changed. If you do ` git checkout .` you will throw away _all_ changes since the last commit. 
 
-### Saving your code online
+### Pushing your code online
 
-So far your code is only located on your private machine. A good idea is to back it up online. The easiest way to do this is to push it to your own remote repository on GitHub. Github explains how to easily create your own online repository [here](https://help.github.com/articles/create-a-repo/). 
+So far your code is only located on your private machine. A good idea is to back it up online. The easiest way to do this is to push it to your own remote repository on GitHub. 
 
-Note that GitHub's repos are, by default publicly visible by all.  Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
+1. Make sure you have your game directory setup under git version control as described above. Make sure to commit any changes. 
+2. Create a new, empty repository on Github. Github explains how [here](https://help.github.com/articles/create-a-repo/). Remember/Copy the URL to your new github repo. 
+3. From your local game dir, do `git remote add origin <github URL>` where `<github URL>` is the URL to your online repo. This tells your game dir that it should be pushing to the remote online dir.
+4. `git remote -v` to verify the online dir.
+5. `git push origin master` now pushes your game dir online so you can see it on github.com.
+
+Note that GitHub's repos are, by default publicly visible by all. Creating a publicly visible online clone might not be what you want for all parts of your development process - you may prefer a more private venue when sharing your revolutionary work with your team.
 
 GitHub offers private repositories [at a cost](https://github.com/pricing). Alternatively you could host your code on [BitBucket](https://bitbucket.org/), which offers free private repositories as long as your development team is [not too big](https://bitbucket.org/plans).
 
