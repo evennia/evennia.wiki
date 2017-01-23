@@ -10,7 +10,7 @@ These are my ideas for the functionality of Evennia's webclient in the (possibly
 
 ![Mockup 1][webclient_mockup_1]
 
-The idea of the GUI is based around *panes*. These are areas of the window of the type you would see from a javascript library like [Split.js](https://nathancahill.github.io/Split.js/). Each pane has a separator with a handle for resizing it.
+The idea of the GUI is based around *panes* (a "window" feels like something that pops open). These are areas of the window of the type you would see from a javascript library like [Split.js](https://nathancahill.github.io/Split.js/). Each pane has a separator with a handle for resizing it.
 
 Each pane has a marker for opening a dropdown menu (see next mockup image). 
 
@@ -32,7 +32,7 @@ For example, the server could send the return of the "look" command as
     msg("you see ...", {"pane": "look"})
 ```
 
-If one (or more) of the panes is set to receive "look" data, all such will go there. If *no* window is assigned to "look", this text will end up in the pane(s) with the "Unassigned" designation. It might be necessary to enforce that at least one window has the "unassigned" designation in order to not lose output without a clear pane target.
+If one (or more) of the panes is set to receive "look" data, all such will go there. If *no* pane is assigned to "look", this text will end up in the pane(s) with the "Unassigned" designation. It might be necessary to enforce that at least one window has the "unassigned" designation in order to not lose output without a clear pane target.
 
 Comments?
 
