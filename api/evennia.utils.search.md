@@ -8,8 +8,10 @@ search methods for the various database tables.
 
 It is intended to be used e.g. as
 
-> from evennia.utils import search
-> match = search.objects(...)
+```python
+from evennia.utils import search
+match = search.objects(...)
+```
 
 Note that this is not intended to be a complete listing of all search
 methods! You need to refer to the respective manager to get all
@@ -22,8 +24,10 @@ there is only one match) unless noted otherwise.
 Example: To reach the search method 'get_object_with_player'
          in evennia/objects/managers.py:
 
-> from evennia.objects.models import ObjectDB
-> match = Object.objects.get_object_with_player(...)
+```python
+from evennia.objects.models import ObjectDB
+match = Object.objects.get_object_with_player(...)
+```
 
 -------------------
 
