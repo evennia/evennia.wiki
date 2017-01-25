@@ -2,7 +2,7 @@
 
 Evennia makes much of its programming tools available directly from the top-level `evennia` package. This is often referred to as Evennia's "flat" [API](https://en.wikipedia.org/wiki/Application_programming_interface). The flat API tries to collect and bring the most commonly used resources to the front, making it a good place to start to learn Evennia. 
 
-> Evennia's full API can be perused through the auto-generated [API Library refence](https://github.com/evennia/evennia/wiki/evennia).
+> Evennia's flat- and full API can be perused through the auto-generated [API Library refence](https://github.com/evennia/evennia/wiki/evennia).
 
 A good, interactive way to explore the flat API is to use [IPython](http://ipython.org/), a more flexible version of the default Python shell. Inside your virtual environment you can install IPython simply by
 
@@ -25,7 +25,7 @@ Followed by
 
     evennia.<TAB>
 
-That is, write `evennia.` and press the TAB key. What pops up is the contents of the `evennia` top-level package - in other words the "flat" API.
+That is, write `evennia.` and press the TAB key. What pops up is the contents of the `evennia` top-level package - in other words [the "flat" API](https://github.com/evennia/evennia/wiki/evennia#the-flat-api).
 
     evennia.DefaultObject?
 
