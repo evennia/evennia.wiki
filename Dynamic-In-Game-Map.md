@@ -35,7 +35,7 @@ Your current location is defined by the '@' while the '[.]'s are simply other ro
 
 ## Setting up the map display 
 
-First we must define the components we will use to display the map. First we define the two symbols we will use for the map. These will correlate to an Attribute stored on the room. We also set up a symbol for when there is no such Attribute on the Room (like when you try out the map on an existing set of rooms). Assuming your game folder is named `mygame`, we create this code in `mygame/world/map.py.` 
+First we must define the components we will use to display the map. First we define the two symbols we will use for the map. These will correlate to an Attribute `sector_type` on the room. We also set up a symbol for when there is no such Attribute on the Room (like when you try out the map on an existing set of rooms). Assuming your game folder is named `mygame`, we create this code in `mygame/world/map.py.` 
 
 ```python
 # mygame/world/map.py
@@ -316,7 +316,7 @@ Obviously this method of generating maps doesn't take into account of any doors 
 
 The above example will display the map above the room description. You could also use an [EvTable](https://github.com/evennia/evennia/wiki/evennia.utils.evtable) to place description and map next to each other. Some other things you can do is to have a [Command](Commands) that displays with a larger radius, maybe with a legend and other features. 
 
-Below is the whole map.py for your reference:
+Below is the whole map.py for your reference. Remember that to see different symbols for a location you need to set the `sector_type` Attribute on it to one of the keys in the `SYMBOLS` dictionary. So in this example, to make a room be mapped as `[.]` you would set the room's `sector_type` to `"SECT_INSIDE"`. Try it out with `@set here/sector_type = "SECT_INSIDE"`.
 
 ```python
 #mygame/world/map.py
