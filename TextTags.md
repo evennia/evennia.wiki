@@ -132,16 +132,17 @@ This will display as "If you go __to the north__ you will find a cottage." where
 
 > Note: Inlinefuncs are **not** activated by default. To use them you need to add `INLINEFUNC_ENABLED=True` to your settings file.
 
-Evennia has its own inline text formatting language, known as *inlinefunc*. It allows the builder to include special function calls in code that gets executed dynamically by each session that receives them. 
+Evennia has its own inline text formatting language, known as *inlinefuncs*. It allows the builder to include special function calls in code. They are executed dynamically by each session that receives them. 
 
-To add an inlinefunc, you embed it in text strings on this form: 
+To add an inlinefunc, you embed it in a text string like this: 
 
 ```
-$funcname(arg, arg, ...)
+"A normal string with $funcname(arg, arg, ...) embedded inside it."
 ```
 
-Each embedded inlinefunc will always return a string which replaces its call location in the finalized string. 
-Any number of comma-separated arguments can be given of which some may be omitted depending on the function (no keywords are supported). An argument can itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings. 
+When this string is sent to a session (with the `msg()` method), these embedded inlinefuncs will be parsed. Their return value (which always is a string) replace their call location in the finalized string. The interesting thing with this is that the function called will have access to which session is seeing the string, meaning the string can end up looking different depending on who is looking. It could of course also vary depending on other factors like game time. 
+
+Any number of comma-separated arguments can be given (or none). No keywords are supported. You can also nest inlinefuncs by letting an argument itself also be another `$funcname(arg, arg, ...)` call (down to any depth of nesting). Function call resolution happens as in all programming languages inside-out, with the nested calls replacing the argument with their return strings before calling he parent. 
 
 ```
    > say  "This is $pad(a center-padded text, 30,c,-) of width 30."
