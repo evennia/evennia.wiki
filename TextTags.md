@@ -102,9 +102,15 @@ The _Xterm256_ standard is a colour scheme that supports 256 colours for text an
     |230 This is olive green text.
     |[300 This text has a dark red background.
     |005|[054 This is dark blue text on a bright cyan background.
+    |=a This is a greyscale value, equal to black.
+    |=m This is a greyscale value, midway between white and black.
+    |=z This is a greyscale value, equal to white.
+    |[=m This is a background greyscale value.
 
 - `|###` - markup consists of three digits, each an integer from 0 to 5. The three digits describe the amount of **r**ed, **g**reen and **b**lue (RGB) components used in the colour. So `|500` means maximum red and none of the other colours - the result is a bright red. `|520` is red with a touch of green - the result is orange. As opposed to ANSI colors, Xterm256 syntax does not worry about bright/normal intensity, a brighter (lighter) color is just achieved by upping all RGB values with the same amount.
 - `|[###` - this works the same way but produces a coloured background.
+- `|=#` - markup produces the xterm256 gray scale tones, where `#` is a letter from `a` (black) to `z` (white). This offers many more nuances of gray than the normal `|###` markup (which only has four gray tones between solid black and white (`|000`, `|111`, `|222`, `|333` and `|444`)).
+- `|[=#` - this works in the same way but produces background gray scale tones.
 
 If you have a client that supports Xterm256, you can use
     
