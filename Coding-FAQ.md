@@ -12,12 +12,12 @@ A: Go to `mygame/typclasses/characters.py`. Add the following code to the `Chara
 
 ```python
 def at_before_move(self, destination):
-
-        if self.db.cantmove: # replace with condition you want to test
-            # tell the player why they can't move
-            self.msg("Something is preventing you from moving!")
-            return False
-        return True
+    "Called just before trying to move"
+    if self.db.cantmove: # replace with condition you want to test
+        # tell the player why they can't move
+        self.msg("Something is preventing you from moving!")
+        return False
+    return True
 ```
 
-The `at_before_move()` hook is defined on the default character - if it returns `False`, it keeps the player from moving.
+The `at_before_move()` hook is defined on the default character and is called by Evennia just before the Character tries to move - if it returns `False`, it keeps the player from moving. In this case, if the `cantmove` [Attribute](Attributes) was set on the Character. 
