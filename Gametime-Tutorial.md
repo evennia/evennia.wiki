@@ -66,6 +66,68 @@ Reload the game with `@reload`, and then use the `@time` command.  You should se
 
 The line that is most relevant here is the game time epoch.  You see it shown at 2020-01-01.  From this point forward, the game time keeps increasing.  If you keep typing `@time`, you'll see the game time updated correctly... and going twice as fast as the real time (this can be set, as described above).
 
+#### Time-related events
+
+The `gametime` utility also has a way to schedule game-related events, taking into account your game time, and assuming a standard calendar (see below for the same feature with a custom calendar).  It can be used to have a specific message every day at 6:00 AM, to show the sun rises, for instance.
+
+The function `schedule()` should be used here.  It will create a [script](Scripts) with some additional features to make sure the script is always executed when the game time matches the given parameters.
+
+The `schedule` function takes as arguments:
+
+- The callback, the function to be called when time is up.
+- The keyword `repeat` (`False` by default) to indicate whether this function should be called repeatedly.
+- Additional keyword arguments `sec`, `min`, `hour`, `day`, `month` and `year` to describe the time to schedule.  If the parameter isn't given, assume the current value of this specific unit.
+
+Here is a short example.  I write the `gametime.py` file in the `world` folder:
+
+```python
+"""
+Time-related events.
+"""
+
+from evennia.utils.gametime import *
+from typeclasses.rooms import Room
+
+def at_sunrise():
+    """When the sun rises, display a message in every room."""
+    # Browse all rooms
+    for room in Room.objects.all():
+        room.msg_contents("The sun rises from the eastern horizon.")
+
+def subscribe():
+    """Subscribe the events."""
+    script = schedule(at_sunrise, hour=6, min=0, sec=0)
+    script.key = "at sunrise"
+```
+
+If you want to test this function, you can easily do something like:
+
+```
+@py/edit
+from world.gametime import subscribe
+subscribe()
+:wq
+```
+
+The script will be created most silently.  You can use the `@scripts` command to see it.  You can stop it from here, if you want.
+
+You can also configure your game to run the `at_sunrise` function every day at 6:00 AM.  You only need to update the call to `schedule` to set `repeat` to `True`:
+
+```python
+def subscribe():
+    """Subscribe the events."""
+    script = schedule(at_sunrise, repeat=True, hour=6, min=0, sec=0)
+    script.key = "at sunrise"
+```
+
+In this example, when you call the `subscribe` function, the script will be scheduled to run every day.  It will survive a reload or even a server restart.  It will not be stopped, unless you stop it manually with `@scripts/stop`.
+
+We have used the `@py` command here: nothing prevents you from adding the system into your game code.  Remember to be careful not to add each event at startup, however, otherwise there will be a lot of events scheduled when the sun rises.
+
+The `schedule` function when using `repeat` set to `True` works with the higher, non-specified unit.  In our example, we have specified hour, minute and second.  The higher unit we haven't specified is day: `schedule` assumes we mean "run the callback every day at the specified time".  Therefore, you can have an event that runs every hour at HH:30, or every month on the 3rd day.
+
+A word of caution for repeated scripts on a daily, monthly or yearly basis: the standard calendar, as used by the `gametime` module, doesn't have the same number of days per month and the same number of days per year.  `schedule` will try to match your initial configuration as best as it can, but there might be some delays with scripts to run on the end of the month.  One good example would be if you set a script to run every month on the 31st.  Such a script would run on January the 31st.  In February, it won't find the 31st, so it may execute on March 2nd or 3rd.  It will then run on March 31st.  No 31st in April, it will run on May 1st.  Then on May 31st.  And so on.
+
 ### A game time with a custom calendar
 
 Using a custom calendar to handle game time is sometimes most useful if you want to create, or use, a fictional universe.  For instance, if you want to create the Shire calendar, as imagined by Tolkien, with its 12 months of 30 days.  That would give only 360 days per year, and we must assume hobbits weren't really fond of following the astronomical calendar.  Alternatively, you could create a planet in a different solar system with days of 29 hours and months of only 18 days, why not?
