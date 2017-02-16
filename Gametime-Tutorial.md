@@ -136,21 +136,21 @@ Evennia handles custom calendars in a specific contrib, called `convert_gametime
 
 #### Setting up the custom calendar
 
-The custom calendar can mostly be set in the settings.  The options below aren't "default settings", but the `convert_gametime` contrib will use them.  So you can add these settings to your file `server/conf/settings.py`:
+The custom calendar can mostly be set in the settings.  The options below aren't "default settings", but the `custom_gametime` contrib will use them.  So you can add these settings to your file `server/conf/settings.py`:
 
 ```python
 # Number of seconds per minute
-SECS_PER_MIN = 60
+TIME_SECS_PER_MIN = 60
 # Number of minutes per hour
-MINS_PER_HOUR = 60
+TIME_MINS_PER_HOUR = 60
 # Number of hours per day
-HOURS_PER_DAY = 24
+TIME_HOURS_PER_DAY = 24
 # Number of days per week
-DAYS_PER_WEEK = 7
+TIME_DAYS_PER_WEEK = 7
 # Number of weeks per month
-WEEKS_PER_MONTH = 4
+TIME_WEEKS_PER_MONTH = 4
 # Number of months per year
-MONTHS_PER_YEAR = 12
+TIME_MONTHS_PER_YEAR = 12
 ```
 
 These settings define the length of each units.  A unit below will always use the unit just above in its definition.  It means that a month contains 4 weeks... of 7 days... which gives months of 28 days.  This setting gives you basic configuration to change the length of each unit.  Remember, however, that if you change a higher unit, all units defined below will use it.
@@ -200,14 +200,14 @@ Notice we have set a time epoch of 0.  Using a custom calendar, we will come up 
 
 #### A command to display the current game time
 
-As pointed out earlier, the `@time` command is meant to be used with standard calendar, not custom ones.  We can easily set a new command.  We'll call it `time`, as is often the case on other MU*.  Here's an example of how we could write it (for the example, you can create a file `gametime.py` in your `commands` directory and paste this code in it):
+As pointed out earlier, the `@time` command is meant to be used with a standard calendar, not a custom one.  We can easily set a new command.  We'll call it `time`, as is often the case on other MU*.  Here's an example of how we could write it (for the example, you can create a file `gametime.py` in your `commands` directory and paste this code in it):
 
 ```python
 """
 Time-related commands.
 """
 
-from evennia.contrib.convert_gametime import *
+from evennia.contrib.custom_gametime import *
 
 from commands.command import Command
 
@@ -264,7 +264,7 @@ You could display it a bit more prettily with names for months and perhaps even 
 
 #### Time-related events
 
-The `convert_gametime` module also has a way to schedule game-related events, taking into account your game time (and your custom calendar).  It can be used to have a specific message every day at 6:00 AM, to show the sun rises, for instance.
+The `custom_gametime` module also has a way to schedule game-related events, taking into account your game time (and your custom calendar).  It can be used to have a specific message every day at 6:00 AM, to show the sun rises, for instance.
 
 The function `schedule()` should be used here.  It will create a [script](Scripts) with some additional features to make sure the script is always executed when the game time matches the given parameters.
 
@@ -281,7 +281,7 @@ Here is a short example.  I write the `gametime.py` file in the `world` folder:
 Time-related events.
 """
 
-from evennia.contrib.convert_gametime import *
+from evennia.contrib.custom_gametime import *
 from typeclasses.rooms import Room
 
 def at_sunrise():
@@ -322,4 +322,4 @@ We have used the `@py` command here: nothing prevents you from adding the system
 
 The `schedule` function when using `repeat` set to `True` works with the higher, non-specified unit.  In our example, we have specified hour, minute and second.  The higher unit we haven't specified is day: `schedule` assumes we mean "run the callback every day at the specified time".  Therefore, you can have an event that runs every hour at HH:30, or every month on the 3rd day.
 
-For more information, refer to the documentation of the `gametime` module (in `utils/gametime.py`), and the `convert_gametime` contrib (in `contrib/convert_gametime.py`) if you use a custom calendar.
+For more information, refer to the documentation of the `gametime` module (in `utils/gametime.py`), and the `custom_gametime` contrib (in `contrib/custom_gametime.py`) if you use a custom calendar.
