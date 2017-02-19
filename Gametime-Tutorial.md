@@ -121,38 +121,17 @@ Evennia handles custom calendars through an optional *contrib* module, called `c
 
 #### Setting up the custom calendar
 
-The custom calendar is mostly defined by a set of settings only used by the `custom_gametime` contrib. Here is the first set of options one could add to `server/conf/settings.py`:
+In our first example of the Shire calendar, used by hobbits in books by Tolkien, we don't really need the notion of weeks... but we need the notion of months having 30 days, not 28.
+
+The custom calendar is defined by adding the `TIME_UNITS` setting to your settings file. It's a dictionary containing as keys the name of the units, and as value the number of seconds (the smallest unit for us) in this unit. Its keys must be picked among the following: "sec", "min", "hour", "day", "week", "month" and "year" but you don't have to include them all.  Here is the configuration for the Shire calendar:
 
 ```python
-# Number of seconds per minute
-TIME_SECS_PER_MIN = 60
-# Number of minutes per hour
-TIME_MINS_PER_HOUR = 60
-# Number of hours per day
-TIME_HOURS_PER_DAY = 24
-# Number of days per week
-TIME_DAYS_PER_WEEK = 7
-# Number of weeks per month
-TIME_WEEKS_PER_MONTH = 4
-# Number of months per year
-TIME_MONTHS_PER_YEAR = 12
-```
-
-These settings define the length of each unis.  A unit will always use the unit just above it to define itself, with seconds as the base unit. So if you change one unit, *all units below it* in the list will be affected. For instance, if you set a minute to contain 100 seconds instead of 60, your hour now be 6000 seconds long (100 seconds per minute times 60 minutes per hour).
-
-There is a last setting that can be used to bypass unit numbers and meaning.  In our first example of the Shire calendar, used by hobbits in Tolkien, we don't really need the notion of weeks... but we need the notion of months having 30 days, not 28.
-
-There is another setting you can use if you want more minute control over the calendar. Its name is `TIME_UNITS`, and it's a dictionary containing as keys the name of the unit, and as value the number of seconds (the smallest unit for us) in this unit. Its keys must be picked among the following: "sec", "min", "hour", "day", "week", "month" and "year" but you don't have to include them all.  Here is the configuration for the Shire calendar:
-
-```python
-TIME_UNITS = {
-        "sec": 1,
-        "min": 60,
-        "hour": 60 * 60,
-        "day": 60 * 60 * 24,
-        "month": 60 * 60 * 24 * 30,
-        "year": 60 * 60 * 24 * 30 * 12,
-}
+TIME_UNITS = {"sec": 1,
+              "min": 60,
+              "hour": 60 * 60,
+              "day": 60 * 60 * 24,
+              "month": 60 * 60 * 24 * 30,
+              "year": 60 * 60 * 24 * 30 * 12 }
 ```
 
 We give each unit we want as keys.  Values represent the number of seconds in that unit.  Hour is set to 60 * 60 (that is, 3600 seconds per hour).  Notice that we don't specify the week unit in this configuration:  instead, we skip from days to months directly.
