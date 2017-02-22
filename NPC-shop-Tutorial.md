@@ -95,6 +95,8 @@ def menunode_inspect_and_buy(caller, raw_input):
     "Sets up the buy menu screen."
 
     wares = caller.location.db.storeroom.contents
+    # Don't forget, we will need to remove that pesky door again!
+    wares = [ware for ware in wares if ware.key.lower() != "door"]
     iware = int(raw_input) - 1
     ware = wares[iware]
     value = ware.db.gold_value or 1
