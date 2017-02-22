@@ -190,7 +190,7 @@ class NPCShop(DefaultRoom):
     def at_object_creation(self):
         # we could also use add(ShopCmdSet, permanent=True)
         self.cmdset.add_default(ShopCmdSet)
-        self.db.storerroom = None
+        self.db.storeroom = None
 
 # command to build a complete shop (the Command base class 
 # should already have been imported earlier in this file)
