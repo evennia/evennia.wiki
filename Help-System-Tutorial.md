@@ -40,7 +40,7 @@ INSTALLED_APPS += (
 )
 ```
 
-You can start Evennia if you want, and go to your website, probably at http://localhost:5001 . You won't see anything different though: we added the app but it's fairly empty.
+You can start Evennia if you want, and go to your website, probably at [http://localhost:5001](http://localhost:5001) . You won't see anything different though: we added the app but it's fairly empty.
 
 ## Our new page
 
@@ -132,7 +132,7 @@ In other words, if the URL is '/help/', then Django will execute our defined vie
 
 ### Let's see it work
 
-You can now reload or start Evennia.  Open a tab in your browser and go to http://localhost:5001/help/ .  If everything goes well, you should see your new page... which isn't empty since Evennia uses our "base.html" *template*.  In the content of our page, there's only a heading that reads "help index".  Notice that the title of our page is "mygame - Help index" ("mygame" is replaced by the name of your game).
+You can now reload or start Evennia.  Open a tab in your browser and go to [http://localhost:5001/help/](http://localhost:5001/help/) .  If everything goes well, you should see your new page... which isn't empty since Evennia uses our "base.html" *template*.  In the content of our page, there's only a heading that reads "help index".  Notice that the title of our page is "mygame - Help index" ("mygame" is replaced by the name of your game).
 
 From now on, it will be easier to move forward and add features.
 
@@ -370,7 +370,7 @@ This template is much easier to read.  Some *filters* might be unknown to you, b
 
 ### Put it all together
 
-Remember to reload or start Evennia, and then go to http://localhost:5001/help .  You should see the list of commands and topics accessible by all characters.  Try to login (click the "login" link in the menu of your website) and go to the same page again.  You should now see a more detailed list of commands and help entries.  Click on one to see its detail.
+Remember to reload or start Evennia, and then go to [http://localhost:5001/help](http://localhost:5001/help/).  You should see the list of commands and topics accessible by all characters.  Try to login (click the "login" link in the menu of your website) and go to the same page again.  You should now see a more detailed list of commands and help entries.  Click on one to see its detail.
 
 ## To improve this feature
 
