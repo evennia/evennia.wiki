@@ -19,7 +19,7 @@ From your game directory, use the following command:
 
     evennia startapp help_system
 
-> Note: calling the app "help" would have been more explicit, but this name is alraedy used by Django.
+> Note: calling the app "help" would have been more explicit, but this name is already used by Django.
 
 This will create a directory named `help_system` at the root of your game directory.  It's a good idea to keep things organized and move this directory in the "web" directory of your game.  Your game directory should look like:
 
@@ -29,7 +29,7 @@ This will create a directory named `help_system` at the root of your game direct
             help_system/
             ...
 
-The "web/chat_system" directory contains files created by Django.  We'll use some of them, but if you want to learn more about them all, you should read [the Django tutorial](https://docs.djangoproject.com/en/1.9/intro/tutorial01/).
+The "web/help_system" directory contains files created by Django.  We'll use some of them, but if you want to learn more about them all, you should read [the Django tutorial](https://docs.djangoproject.com/en/1.9/intro/tutorial01/).
 
 There is a last thing to be done: your folder has been added, but Django doesn't know about it, it doesn't know it's a new app.  We need to tell it, and we do so by editing a simple setting.  Open your "server/conf/settings.py" file and add, or edit, these lines:
 
@@ -128,7 +128,7 @@ When a user will ask for a specific *URL* on your site, Django will:
 1. Read the list of custom patterns defined in "web/urls.py".  There's one pattern here, which describes to Django that all URLs beginning by 'help/' should be sent to the 'help_system' app.  The 'help/' part is removed.
 2. Then Django will check the "web.help_system/urls.py" file.  It contains only one URL, which is empty (`^$`).
 
-In other words, if the URL is '/help/', then Dango will execute our defined view.
+In other words, if the URL is '/help/', then Django will execute our defined view.
 
 ### Let's see it work
 
@@ -184,7 +184,7 @@ def index(request):
         character = user.db._playable_characters[0]
 ```
 
-In this second case, it will select the first character of the player, which might not be what you want to do.
+In this second case, it will select the first character of the player.
 
 But what if the user's not logged in?  Again, we have different solutions.  One of the most simple is to create a character that will behave as our default character for the help system.  You can create it through your game:  connect to it and enter:
 
@@ -311,7 +311,7 @@ That's a bit more complicated here, but all in all, it can be divided in small c
   - It begins by getting the character as we saw in the previous section.
   - It gets the help topics (commands and help entries) accessible to this character.  It's another function that handles that part.
   - If there's a *GET variable* "name" in our URL (like "/help?name=drop"), it will retrieve it.  If it's not a valid topic's name, it returns a *404*.  Otherwise, it renders the template called "detail.html", to display the detail of our topic.
-  - If there's no GET variable "name", render "index.html", to display the list of topics.
+  - If there's no *GET variable* "name", render "index.html", to display the list of topics.
 - The `_get_topics` is a private function.  Its sole mission is to retrieve the commands a character can execute, and the help entries this same character can see.  This code is more Evennia-specific than Django-specific, it will not be detailed in this tutorial.  Just notice that all help topics are stored in a dictionary.  This is to simplify our job when displaying them in our templates.
 
 Notice that, in both cases when we asked to render a *template*, we passed to `render` a third argument which is the dictionary of variables used in our templates.  We can pass variables this way, and we will use them in our templates.
