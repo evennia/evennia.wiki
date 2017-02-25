@@ -226,6 +226,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [Host1Plus][5] | VPS & Cloud | $4/month | $4-$8/month depending on length of sign-up period.
 [Scaleway][6] | Cloud | &euro;3/month / on-demand | EU based (Paris, Amsterdam). Smallest option provides 2GB RAM.
 [Prgmr][10] | VPS | $5/month | 1 month free with a year prepay. You likely want some experience with servers with this option as they don't have a lot of support.
+[Linode][11] | Cloud | $5/month / on-demand | Multiple regions. Smallest option provides 1GB RAM
 *Please help us expand this list.*
 
 [1]: http:silvren.com
@@ -238,6 +239,7 @@ Hosting name       |  Type          |  Lowest price  |  Comments
 [8]: https://www.lowendtalk.com
 [9]: https://amazonlightsail.com
 [10]: https://prgmr.com/
+[11]: https://www.linode.com/
 
 ## SSL
 
