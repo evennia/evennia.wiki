@@ -122,7 +122,7 @@ The `AMP_PORT` is required to work, since this is the internal port linking Even
 
 When you test things out and check configurations you may not want players to drop in on you. Similarly, if you are doing maintenance on a live game you may want to take it offline for a while to fix eventual problems without risking people connecting. To do this, stop the server with `evennia stop` and add `LOCKDOWN_MODE = True` to your settings file. When you start the server again, your game will only be accessible from localhost.
 
-### Registering whe Evennia game directory
+### Registering with the Evennia game directory
 
 Once your game is online you should make sure to register it with the [Evennia Game Index](http://games.evennia.com/). Registering with the index will help drum up interest for your game and also shows people that Evennia is being used. It's a convenient place to reference your game from (if you don't have a fancy URL set up yet). You *don't* need to have a fully-fledged production game to go on the game index. If it's very rough just set the development status to "pre-alpha".
 
