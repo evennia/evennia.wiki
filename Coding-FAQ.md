@@ -1,14 +1,14 @@
 This FAQ page is for users to share their solutions to coding problems. Keep it brief and link to the docs if you can rather than too lengthy explanations. Don't forget to check if an answer already exists before answering - maybe you can clarify that answer rather than to make a new Q&A section. 
 
 ## Removing default commands
-Q: How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
+**Q:** How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
 
-A: Go to `mygame/commands/default_cmdsets.py`. Find the `CharacterCmdSet` class. It has one method named `at_cmdset_creation`. At the end of that method, add the following line: `self.remove(default_cmds.CmdGet())`. See the [Adding Commands Tutorial](Adding Commands Tutorial) for more info. 
+**A:** Go to `mygame/commands/default_cmdsets.py`. Find the `CharacterCmdSet` class. It has one method named `at_cmdset_creation`. At the end of that method, add the following line: `self.remove(default_cmds.CmdGet())`. See the [Adding Commands Tutorial](Adding Commands Tutorial) for more info. 
 
 ## Preventing use of exits based on a condition
-Q: How does one keep a character from using any exit, if they meet a certain condition? (I.E. in combat, immobilized, etc.)
+**Q:** How does one keep a character from using any exit, if they meet a certain condition? (I.E. in combat, immobilized, etc.)
 
-A: Go to `mygame/typclasses/characters.py`. Add the following code to the `Character` class:
+**A:** Go to `mygame/typclasses/characters.py`. Add the following code to the `Character` class:
 
 ```python
 def at_before_move(self, destination):
@@ -23,9 +23,9 @@ def at_before_move(self, destination):
 The `at_before_move()` hook is defined on the default character and is called by Evennia just before the Character tries to move - if it returns `False`, it keeps the player from moving. In this case, if the `cantmove` [Attribute](Attributes) was set on the Character. 
 
 ## Reference initiating object in an EvMenu command.
-Q: I have an object with a CommandSet on it that starts up an EvMenu instance.  How do I capture a reference to the object?
+**Q:** I have an object with a CommandSet on it that starts up an EvMenu instance.  How do I capture a reference to the object?
 
-A: The best use case for this is an object that can exist in multiple instances.  (Vehicle control objects, workbenches, vendors, NPCs, etc...)  The initiating object may have attributes on it that are needed for reference within the menu.  (object inventory, virtual inventory attributes, statistics)
+**A:** The best use case for this is an object that can exist in multiple instances.  (Vehicle control objects, workbenches, vendors, NPCs, etc...)  The initiating object may have attributes on it that are needed for reference within the menu.  (object inventory, virtual inventory attributes, statistics)
 
 The best way is, to utilize the .ndb attribute handler on the calling character object.  Just before the call to the EvMenu in your command, simply perform an assignment similar to this:
 
@@ -41,9 +41,9 @@ def func(self):
 then, when needed you can simply call the reference and you have access to the object.
 
 ## Adding color to default Evennia Channels
-Q: How do I add colors to the names of Evennia channels?
+**Q:** How do I add colors to the names of Evennia channels?
 
-A: There is a helpful hook for modifying the prefix of a channel, meaning the text that is displayed before the user's channel interactions. You could hardcode this in your Channel typeclass, another solution is to create a dictionary, e.g. in the `mygame/conf/settings.py` file, with the Channel's name mapping to its colored version: 
+**A:** There is a helpful hook for modifying the prefix of a channel, meaning the text that is displayed before the user's channel interactions. You could hardcode this in your Channel typeclass, another solution is to create a dictionary, e.g. in the `mygame/conf/settings.py` file, with the Channel's name mapping to its colored version: 
 
 ```python
 # in mygame/conf/settings.py
