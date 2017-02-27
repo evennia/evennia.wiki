@@ -43,20 +43,20 @@ then, when needed you can simply call the reference and you have access to the o
 ## Adding color to default Evennia Channels
 Q: How do I add colors to the names of Evennia channels?
 
-A: There is a helpful hook for modifying the prefix of a channel, meaning the text that is displayed before the user's channel interactions.  One solution is to create dictionary, (the settings.py file is a great location for this) with the Channel's name and the color scheme as key: value.  
-
-Example:
+A: There is a helpful hook for modifying the prefix of a channel, meaning the text that is displayed before the user's channel interactions. You could hardcode this in your Channel typeclass, another solution is to create a dictionary, e.g. in the `mygame/conf/settings.py` file, with the Channel's name mapping to its colored version: 
 
 ```python
+# in mygame/conf/settings.py
 COLORS = {'Public': '|015Public|n',
           'Newbie': '|550N|n|551e|n|552w|n|553b|n|554i|n|555e|n',
           'Staff': '|010S|n|020t|n|030a|n|040f|n|050f|n'}
 ```
 
-This example shows three channels.  Other channels can exist and will use the default color scheme.  To define the defaults, and to perform the search for advanced color schemes, simply edit the typeclasses/channels.py file and add the following code:
+This example shows three channels. To use these, simply edit `mygame/typeclasses/channels.py` and then `@reload`:
 
 ```python
-from server.conf.settings import COLORS
+from django.conf.settings import COLORS
+# Add to the Channel class
 def channel_prefix(self, msg, emit=False):
         prefix_string = ""
         if self.key in COLORS:
