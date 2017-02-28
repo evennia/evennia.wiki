@@ -65,3 +65,66 @@ def channel_prefix(self, msg, emit=False):
             prefix_string = "[%s] " % self.key
         return prefix_string
 ```
+## Selectively turn off commands in a room
+**Q:** I want certain commands to turn off in a given room. They should still work normally for staff..
+
+**A:** This is done using a custom cmdset on a room [locked with the 'call' lock type](Locks). Only if this lock is passed will the commands on the room be made available to an object inside it. We will make sure only those of Here is an example of a room where certain commands are disabled.
+
+```python
+# in mygame/typeclasses/rooms.py
+
+from evennia import default_commands, CmdSet
+
+class CmdBlocking(default_commands.MuxCommand):
+    # block commands give, get, inventory and drop
+    key = "give"
+    aliases = ["get", "inventory", "drop"]
+    def func(self):
+        self.caller("You cannot do that in this room.")
+
+class BlockingCmdSet(CmdSet):
+    key = "blocking_cmdset"
+    # default commands have prio 0
+    priority = 1
+    def at_cmdset_creation(self):
+        self.add(CmdBlocking())  
+
+class BlockingRoom(Room):
+    def at_object_creation(self):
+        self.cmdset.add(BlockingCmdSet, permanent=True)
+        # only share commands with players in the room that
+        # are NOT Builders or higher
+        self.locks.add("call:not perm(Builders)")
+```
+After `@reload`, make some `BlockingRooms` (or switch a room to it with `@typeclass`). Entering one will now replace the given commands for anyone that does not have the `Builders` or higher permission. Note that the 'call' lock is special in that even the superuser will be affected by it (otherwise superusers would always see other player's cmdsets and a game would be unplayable for superusers).
+
+## Select Command based on a condition
+**Q:** I want a command to be available only based on a condition. For example I want the "werewolf" command to only be available on a full moon, from midnight to three in-game time.
+
+**A:** This is easiest accomplished by putting the "werewolf" command on the Character as normal, but to [lock](Locks) it with the "cmd" type lock. Only if the "cmd" lock type is passed will the command be available. 
+
+```python
+# in mygame/commands/command.py
+
+from evennia import Command
+
+class CmdWerewolf(Command):
+    key = "werewolf"
+    # lock full moon, between 00:00 (midnight) and 03:00.
+    locks = "cmd:is_full_moon(0, 3)"
+    def func(self):
+        # ...
+```
+Add this to the [default cmdset as usual](Adding Command Tutorial). The `is_full_moon` [lock function](https://github.com/evennia/evennia/wiki/Locks#lock-functions) does not yet exist. We must create that:
+
+```python
+# in mygame/server/conf/lockfuncs.py
+
+def is_full_moon(accessing_obj, accessed_obj, 
+                 starthour, endhour, *args, **kwargs):
+    # calculate if the moon is full here and
+    # if current game time is between starthour and endhour
+    # return True or False
+
+```
+After a `@reload`, the `werewolf` command will be available only at the right time, that is when the `is_full_moon` lock function returns True.
