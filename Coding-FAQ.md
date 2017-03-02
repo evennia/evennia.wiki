@@ -66,9 +66,9 @@ def channel_prefix(self, msg, emit=False):
         return prefix_string
 ```
 ## Selectively turn off commands in a room
-**Q:** I want certain commands to turn off in a given room. They should still work normally for staff..
+**Q:** I want certain commands to turn off in a given room. They should still work normally for staff.
 
-**A:** This is done using a custom cmdset on a room [locked with the 'call' lock type](Locks). Only if this lock is passed will the commands on the room be made available to an object inside it. We will make sure only those of Here is an example of a room where certain commands are disabled.
+**A:** This is done using a custom cmdset on a room [locked with the 'call' lock type](Locks). Only if this lock is passed will the commands on the room be made available to an object inside it. Here is an example of a room where certain commands are disabled for non-staff:
 
 ```python
 # in mygame/typeclasses/rooms.py
