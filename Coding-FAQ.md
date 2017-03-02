@@ -23,24 +23,22 @@ def at_before_move(self, destination):
 The `at_before_move()` hook is defined on the default character and is called by Evennia just before the Character tries to move - if it returns `False`, it keeps the player from moving. In this case, if the `cantmove` [Attribute](Attributes) was set on the Character. 
 
 ## Reference initiating object in an EvMenu command.
-**Q:** I have an object with a CommandSet on it that starts up an EvMenu instance.  
-How do I capture a reference to the object?
+**Q:** I have an object with a Command on it that starts up an EvMenu instance. How do I capture a reference to that object for use in the menu?
 
-**A:** The best use case for this is an object that can exist in multiple instances.  (Vehicle control objects, workbenches, vendors, NPCs, etc...)  The initiating object may have attributes on it that are needed for reference within the menu.  (object inventory, virtual inventory attributes, statistics)
-
-The best way is, to utilize the .ndb attribute handler on the calling character object.  Just before the call to the EvMenu in your command, simply perform an assignment similar to this:
+**A:** When an [EvMenu](EvMenu) is started, the menu object is stored as `caller.ndb._menutree`. This is a good place to store menu-specific things since it will clean itself up when the menu closes. When initiating the menu, any additional keywords you give will be available for you as propertied on this menu object: 
 
 ```python
-
-def func(self):
-    # this assigns the reference to the object 
-    # the command was initiated from.
-    self.caller.ndb.needed_attribute = self.obj  
-    EvMenu(...)
+class MyObjectCommand(Command):
+    # A Command stored on an object (the object is always accessible from
+    # the Command as self.obj)
+    def func(self):        
+        # add the object as the stored_obj menu property 
+        EvMenu(caller, ..., stored_obj=self.obj)
 
 ```
 
-then, when needed you can simply call the reference and you have access to the object.
+Inside the menu you can now access the object through `caller.ndb._menutree.stored_obj`.
+
 
 ## Adding color to default Evennia Channels
 **Q:** How do I add colors to the names of Evennia channels?
