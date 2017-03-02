@@ -23,7 +23,8 @@ def at_before_move(self, destination):
 The `at_before_move()` hook is defined on the default character and is called by Evennia just before the Character tries to move - if it returns `False`, it keeps the player from moving. In this case, if the `cantmove` [Attribute](Attributes) was set on the Character. 
 
 ## Reference initiating object in an EvMenu command.
-**Q:** I have an object with a CommandSet on it that starts up an EvMenu instance.  How do I capture a reference to the object?
+**Q:** I have an object with a CommandSet on it that starts up an EvMenu instance.  
+How do I capture a reference to the object?
 
 **A:** The best use case for this is an object that can exist in multiple instances.  (Vehicle control objects, workbenches, vendors, NPCs, etc...)  The initiating object may have attributes on it that are needed for reference within the menu.  (object inventory, virtual inventory attributes, statistics)
 
@@ -32,7 +33,8 @@ The best way is, to utilize the .ndb attribute handler on the calling character 
 ```python
 
 def func(self):
-    # this assigns the reference to the object where the the command was initiated from.
+    # this assigns the reference to the object 
+    # the command was initiated from.
     self.caller.ndb.needed_attribute = self.obj  
     EvMenu(...)
 
