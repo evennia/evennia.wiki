@@ -25,7 +25,7 @@ The `at_before_move()` hook is defined on the default character and is called by
 ## Reference initiating object in an EvMenu command.
 **Q:** I have an object with a Command on it that starts up an EvMenu instance. How do I capture a reference to that object for use in the menu?
 
-**A:** When an [EvMenu](EvMenu) is started, the menu object is stored as `caller.ndb._menutree`. This is a good place to store menu-specific things since it will clean itself up when the menu closes. When initiating the menu, any additional keywords you give will be available for you as propertied on this menu object: 
+**A:** When an [EvMenu](EvMenu) is started, the menu object is stored as `caller.ndb._menutree`. This is a good place to store menu-specific things since it will clean itself up when the menu closes. When initiating the menu, any additional keywords you give will be available for you as properties on this menu object: 
 
 ```python
 class MyObjectCommand(Command):
