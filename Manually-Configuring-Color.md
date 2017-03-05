@@ -110,7 +110,7 @@ Lastly, we make this command available to the user by adding it to the default `
 ```python
 from mygame.commands import configcmds
 class CharacterCmdSet(default_cmds.CharacterCmdSet):
-    [...]
+    # [...]
     def at_cmdset_creation(self):
         """
         Populates the cmdset
