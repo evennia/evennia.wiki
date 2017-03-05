@@ -16,11 +16,11 @@ So here's how to allow those users to remove color. It basically means you imple
 
 Create a new module in `mygame/typeclasses` named, for example, `mycharacter.py`. Alternatively you can simply add a new class to 'mygamegame/typeclasses/characters.py'.
 
-In your new module(or characters.py), create a new [Typeclass](../typeclasses) inheriting from `evennia.DefaultCharacter`. We will also import `parse_ansi`, which we will use later.
+In your new module(or characters.py), create a new [Typeclass](../typeclasses) inheriting from `evennia.DefaultCharacter`. We will also import `evennia.utils.ansi`, which we will use later.
 
 ```python
     from evennia import Character
-    from evennia.utils.ansi import parse_ansi
+    from evennia.utils import ansi
 
     class ColorableCharacter(Character):
         at_object_creation(self):              
@@ -55,7 +55,7 @@ As long as we define a method on our custom object with the same name and keep t
             if self.db.config_color is not None: # this would mean it was not set
                 if not self.db.config_color:
                     # remove the ANSI from the text
-                    text = parse_ansi(text, strip_ansi=True, xterm256=False, mxp=False)
+                    text = ansi.strip_ansi(text)
             super(ColorableCharacter, self.msg(text=text, from_obj=from_obj,
                                                session=session, **kwargs)
 ``` 
