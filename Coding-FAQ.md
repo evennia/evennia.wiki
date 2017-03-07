@@ -8,7 +8,7 @@
 [Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
 [Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
 [Select Command based on a condition](#select-command-based-on-a-condition)  
-[Automatically updating code when reloading](#Automatically-updating-code-when-reloading)  
+[Automatically updating code when reloading](#automatically-updating-code-when-reloading)  
 
 
 ## Removing default commands
