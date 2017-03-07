@@ -124,3 +124,34 @@ def is_full_moon(accessing_obj, accessed_obj,
 
 ```
 After a `@reload`, the `werewolf` command will be available only at the right time, that is when the `is_full_moon` lock function returns True.
+
+**Q:** I have a development server running Evennia.  Can I have the server update its code-base when I reload?
+
+**A:** Having a development server that pulls updated code whenever you reload it can be really useful if you have limited shell access to your server, or want to have it done automatically.  If you have your project in a configured Git environment, it's a matter of automatically calling `git pull` when you reload.  And that's pretty straightforward:
+
+In `/server/conf/at_server_startstop.py`:
+
+```python
+import subprocess
+
+# ... other hooks ...
+
+def at_server_reload_stop():
+    """
+    This is called only time the server stops before a reload.
+    """
+    print "Pulling from the game repository..."
+    process = subprocess.Popen("git pull", shell=True)
+    process.wait()
+```
+
+That's all.  We call `subprocess` to execute a shell command (that code works on Windows and Linux, assuming the current directory is your game directory, which is probably the case when you run Evennia).  We wait for the process to complete, because otherwise, Evennia would reload on partially-modified code, which would be problematic.
+
+Now, when you enter `@reload` on your development server, the game repository is updated from the configured remote repository (Github, for instance).  Your development cycle could resemble something like:
+
+1. Coding on the local machine.
+2. Testing modifications.
+3. Committing once, twice or more (being sure the code is still working, unittests are pretty useful here).
+4. When the time comes, login to the development server and run `@reload`.
+
+The reloading might take one or two additional seconds, since Evennia will pull from your remote Git repository.  But it will reload on it and you will have your modifications ready, without needing connecting to your server using SSH or something similar.
