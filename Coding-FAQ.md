@@ -1,5 +1,15 @@
 *This FAQ page is for users to share their solutions to coding problems. Keep it brief and link to the docs if you can rather than too lengthy explanations. Don't forget to check if an answer already exists before answering - maybe you can clarify that answer rather than to make a new Q&A section.*
 
+
+## Table of Contents  
+[Removing default commands](#remove-default-commands)  
+[Preventing use of exits based on a condition](#preventing-use-of-exits-based-on-a-condition)  
+[Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
+[Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
+[Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
+[Select Command based on a condition](#select-command-based-on-a-condition)  
+
+
 ## Removing default commands
 **Q:** How does one *remove* (not replace) e.g. the default `get` [Command](Commands) from the Character [Command Set](CmdSets)?
 
