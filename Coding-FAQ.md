@@ -3,7 +3,7 @@
 
 ## Table of Contents  
 [Removing default commands](#remove-default-commands)  
-[Preventing use of exits based on a condition](#preventing-use-of-exits-based-on-a-condition)  
+[Preventing character from moving based on a condition](#preventing-character-from-moving-based-on-a-condition)  
 [Reference initiating object in an EvMenu command](#reference-initiating-object-in-an-evmenu-command)  
 [Adding color to default Evennia Channels](#adding-color-to-default-evennia-channels)  
 [Selectively turn off commands in a room](#selectively-turn-off-commands-in-a-room)  
@@ -16,7 +16,7 @@
 
 **A:** Go to `mygame/commands/default_cmdsets.py`. Find the `CharacterCmdSet` class. It has one method named `at_cmdset_creation`. At the end of that method, add the following line: `self.remove(default_cmds.CmdGet())`. See the [Adding Commands Tutorial](Adding Commands Tutorial) for more info. 
 
-## Preventing use of exits based on a condition
+## Preventing character from moving based on a condition
 **Q:** How does one keep a character from using any exit, if they meet a certain condition? (I.E. in combat, immobilized, etc.)
 
 **A:** The `at_before_move` hook is called by Evennia just before performing any move. If it returns `False`, the move is aborted. Let's say we want to check for an [Attribute](Attributes) `cantmove`. Add the following code to the `Character` class:
