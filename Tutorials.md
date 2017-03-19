@@ -27,7 +27,7 @@ To use Evennia, you need basic understanding of Python [modules](http://docs.pyt
 
 _Starting tutorials for you who are new to developing with Evennia._
 
-- [Tutorial: First Steps Coding](First Steps Coding) - learn each basic feature on their own through step-by-step instruction. 
+- [Tutorial: First Steps Coding](https://github.com/evennia/evennia/wiki/First%20Steps%20Coding) - learn each basic feature on their own through step-by-step instruction. 
 - [Tutorial: A small first game](Tutorial for basic MUSH like game) - learn basic features as part of building a small but working game from scratch.
 - [Tutorial: Adding new commands](Adding Command Tutorial) - focuses specifically on how to add new commands.
 - [Tutorial: Adding new objects](Adding Object Typeclass Tutorial) - focuses specifically on how to add new objects.
