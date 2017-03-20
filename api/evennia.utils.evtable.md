@@ -150,7 +150,7 @@ table string.
 -------------------
 
 ### fill
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L291)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L295)]
 
 ```python
 fill(text, width=78, **kwargs)
@@ -174,7 +174,7 @@ filling behaviour.
 
 
 ### wrap
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L273)]
 
 ```python
 wrap(text, width=78, **kwargs)
@@ -201,7 +201,7 @@ wrapping behaviour.
 -------------------
 
 ## ANSITextWrapper
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L148)]
 
 
  > This is a wrapper work class for handling strings with ANSI tags
@@ -219,7 +219,7 @@ wrapping behaviour.
 -------------------
 
 ## EvCell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L313)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L318)]
 
 
  > Holds a single data cell for the table. A cell has a certain width
@@ -229,7 +229,7 @@ wrapping behaviour.
 
 
 ### EvCell.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L320)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L325)]
 
 ```python
 __init__(self, data, **kwargs)
@@ -298,7 +298,7 @@ pad_char (str)- pad character to use for padding. This is overruled
 
 
 ### EvCell.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L807)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L829)]
 
 ```python
 get(self)
@@ -308,7 +308,7 @@ get(self)
  > Get data, padded and aligned in the form of a list of lines.
 
 ### EvCell.get_height
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L693)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L700)]
 
 ```python
 get_height(self)
@@ -321,7 +321,7 @@ get_height(self)
  - **natural_height** (int):  Height of cell.
 
 ### EvCell.get_min_height
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L671)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L678)]
 
 ```python
 get_min_height(self)
@@ -335,7 +335,7 @@ get_min_height(self)
  - **min_height** (int):  The mininum height of cell.
 
 ### EvCell.get_min_width
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L682)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L689)]
 
 ```python
 get_min_width(self)
@@ -349,7 +349,7 @@ get_min_width(self)
  - **min_width** (int):  The minimum width of cell.
 
 ### EvCell.get_width
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L703)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L710)]
 
 ```python
 get_width(self)
@@ -362,7 +362,7 @@ get_width(self)
  - **natural_width** (int):  Width of cell.
 
 ### EvCell.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L731)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L738)]
 
 ```python
 reformat(self, **kwargs)
@@ -379,7 +379,7 @@ reformat(self, **kwargs)
   the options or the data given.
 
 ### EvCell.replace_data
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L713)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L720)]
 
 ```python
 replace_data(self, data, **kwargs)
@@ -400,7 +400,7 @@ The available keyword arguments are the same as for
 -------------------
 
 ## EvColumn
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L832)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L854)]
 
 
  > This class holds a list of Cells to represent a column of a table.
@@ -413,7 +413,7 @@ The available keyword arguments are the same as for
 
 
 ### EvColumn.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L842)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L864)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -433,7 +433,7 @@ __init__(self, *args, **kwargs)
 
 
 ### EvColumn.add_rows
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L875)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L897)]
 
 ```python
 add_rows(self, *args, **kwargs)
@@ -456,20 +456,20 @@ add_rows(self, *args, **kwargs)
 Available keywods as per `EvCell.__init__`.
 
 ### EvColumn.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L904)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L926)]
 
 ```python
 reformat(self, **kwargs)
 ```
 
 
- > Change the options for the collumn.
+ > Change the options for the column.
 
 #### Kwargs:
   Keywords as per `EvCell.__init__`.
 
 ### EvColumn.reformat_cell
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L914)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L936)]
 
 ```python
 reformat_cell(self, index, **kwargs)
@@ -491,7 +491,7 @@ Keywords as per `EvCell.__init__`.
 -------------------
 
 ## EvTable
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L946)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L973)]
 
 
  > The table class holds a list of EvColumns, each consisting of EvCells so
@@ -500,7 +500,7 @@ Keywords as per `EvCell.__init__`.
 
 
 ### EvTable.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L952)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L979)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -553,7 +553,7 @@ __init__(self, *args, **kwargs)
  - **height** (int, optional):  Fixed height of table. Defaults to being unset. Width is
   still given precedence. If given, table cells will crop text rather
   than expand vertically.
- - **evenwidth** (bool, optional):  Used with the `width` keyword. Adjusts collumns to have as even width as
+ - **evenwidth** (bool, optional):  Used with the `width` keyword. Adjusts columns to have as even width as
   possible. This often looks best also for mixed-length tables. Default is `False`.
  - **maxwidth** (int, optional):   This will set a maximum width
   of the table while allowing it to be smaller. Only if it grows wider than this
@@ -572,7 +572,7 @@ also available. These will be passed down to every cell in the table.
 
 
 ### EvTable.add_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1358)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1391)]
 
 ```python
 add_column(self, *args, **kwargs)
@@ -597,7 +597,7 @@ add_column(self, *args, **kwargs)
 Other keywords as per `Cell.__init__`.
 
 ### EvTable.add_header
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1342)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1375)]
 
 ```python
 add_header(self, *args, **kwargs)
@@ -615,7 +615,7 @@ Same keywords as per `EvTable.__init__`. Will be applied
 to the new header's cells.
 
 ### EvTable.add_row
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1416)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1449)]
 
 ```python
 add_row(self, *args, **kwargs)
@@ -640,7 +640,7 @@ add_row(self, *args, **kwargs)
 Other keywords are as per `EvCell.__init__`.
 
 ### EvTable.get
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1515)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1548)]
 
 ```python
 get(self)
@@ -653,7 +653,7 @@ get(self)
  - **table_lines** (list):  The lines of the table, in order.
 
 ### EvTable.reformat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1467)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1500)]
 
 ```python
 reformat(self, **kwargs)
@@ -666,7 +666,7 @@ reformat(self, **kwargs)
   Table options as per `EvTable.__init__`.
 
 ### EvTable.reformat_column
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1495)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/evtable.py#L1528)]
 
 ```python
 reformat_column(self, index, **kwargs)

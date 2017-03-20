@@ -143,6 +143,17 @@ save(self, commit=True)
  > Raises an AttributeError if ordering is not allowed.
 
 
+### AttributeFormSet.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L859)]
+
+```python
+__init__(self, data=None, files=None, instance=None, save_as_new=False, \
+    prefix=None, queryset=None, **kwargs)
+```
+
+
+
+
 
 
 
@@ -174,6 +185,16 @@ save(self, commit=True)
 
 #### AttributeInline.media
  
+
+
+
+### AttributeInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
 
 
 
@@ -211,6 +232,16 @@ get_formset(self, request, obj=None, **kwargs)
 
 #### TagAdmin.urls
  
+
+
+
+### TagAdmin.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+
+```python
+__init__(self, model, admin_site)
+```
+
 
 
 
@@ -328,6 +359,17 @@ save(self, commit=True)
  > Raises an AttributeError if ordering is not allowed.
 
 
+### TagFormSet.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L859)]
+
+```python
+__init__(self, data=None, files=None, instance=None, save_as_new=False, \
+    prefix=None, queryset=None, **kwargs)
+```
+
+
+
+
 
 
 
@@ -359,6 +401,16 @@ save(self, commit=True)
 
 #### TagInline.media
  
+
+
+
+### TagInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
 
 
 

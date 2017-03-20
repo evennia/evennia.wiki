@@ -146,7 +146,7 @@ _FLAT_API = """
 
 - [evennia.Command](evennia.commands.command#command) - *base [Command](Commands) class. See also `evennia.default_cmds.MuxCommand`*
 - [evennia.CmdSet](evennia.commands.cmdset#cmdset) - *base [Cmdset](CmdSet) class*
-- [evennia.default_cmds](Default Command Help) - *access all default command classes as properties*
+- [evennia.default_cmds](Default-Command-Help) - *access all default command classes as properties*
 - [evennia.syscmdkeys](Commands#system-commands) - *access system command keys as properties*
 - [evennia.settings](https://github.com/evennia/evennia/blob/master/evennia/settings_default.py) - *all settings (read only, modify by adding to `mygame/server/settings.py`)*
 
@@ -317,7 +317,7 @@ def clstree(module):
                     else:
                         # include but don't emphasize
                         link = "- [%s](%s#%s)"
-                    link = link % (cls.__name__, mdfilename(cfilename), cname.lower())
+                    link = link % (cls.__name__, mdfilename(cfilename.replace(" ", "-")), cname.lower())
                 else:
                     link = "- %s" % cname
                 out.append(" " * indent + link)
@@ -334,21 +334,22 @@ def getsourcepath(obj):
     using in a markdown link
     """
     path = getsourcefile(obj)
-    if not "evennia" in path:
-        # this can happen with e.g.
-        # inlinefunc-wrapped functions
-        if hasattr(obj, "__module__"):
-            path = "%s.%s" % (obj.__module__, obj.__name__)
-        else:
-            path = obj.__name__
-        path = path.replace(".", "/")
-    pre, post = path.rsplit("evennia/", 1)
-    try:
-        lineno = "#L%s" % getsourcelines(obj)[1]
-    except IOError:
-        # no code found
-        lineno = ""
-    return "evennia/" + post + lineno
+    if path:
+        if not "evennia" in path:
+            # this can happen with e.g.
+            # inlinefunc-wrapped functions
+            if hasattr(obj, "__module__"):
+                path = "%s.%s" % (obj.__module__, obj.__name__)
+            else:
+                path = obj.__name__
+            path = path.replace(".", "/")
+        pre, post = path.rsplit("evennia/", 1)
+        try:
+            lineno = "#L%s" % getsourcelines(obj)[1]
+        except IOError:
+            # no code found
+            lineno = ""
+        return "evennia/" + post + lineno
 
 
 def makeiter(obj):

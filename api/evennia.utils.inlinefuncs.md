@@ -139,7 +139,7 @@ crop(*args, **kwargs)
 
 
 ### initialize_nick_templates
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L399)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L400)]
 
 ```python
 initialize_nick_templates(in_template, out_template)
@@ -208,7 +208,7 @@ parse_inlinefunc(string, strip=False, **kwargs)
 
 
 ### parse_nick_template
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L436)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L437)]
 
 ```python
 parse_nick_template(string, template_regex, outtemplate)
@@ -246,7 +246,7 @@ parse_nick_template(string, template_regex, outtemplate)
 -------------------
 
 ## NickTemplateInvalid
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L395)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/inlinefuncs.py#L396)]
 
 
 

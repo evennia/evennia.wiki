@@ -5,9 +5,7 @@
 
 EvMenu
 
-This implements a full menu system for Evennia. It is considerably
-more flexible than the older contrib/menusystem.py and also uses
-menu plugin modules.
+This implements a full menu system for Evennia.
 
 To start the menu, just import the EvMenu class from this module.
 Example usage:
@@ -24,12 +22,12 @@ Example usage:
 
 Where `caller` is the Object to use the menu on - it will get a new
 cmdset while using the Menu. The menu_module_path is the python path
-to a python module containing function defintions.  By adjusting the
+to a python module containing function definitions.  By adjusting the
 keyword options of the Menu() initialization call you can start the
 menu at different places in the menu definition file, adjust if the
 menu command should overload the normal commands or not, etc.
 
-The `perstent` keyword will make the menu survive a server reboot.
+The `persistent` keyword will make the menu survive a server reboot.
 It is `False` by default. Note that if using persistent mode, every
 node and callback in the menu must be possible to be *pickled*, this
 excludes e.g. callables that are class methods or functions defined
@@ -37,7 +35,7 @@ dynamically or as part of another function. In non-persistent mode
 no such restrictions exist.
 
 The menu is defined in a module (this can be the same module as the
-command definition too) with function defintions:
+command definition too) with function definitions:
 
 ```python
 
@@ -74,15 +72,17 @@ menu is immediately exited and the default "look" command is called.
                         # "_default", which marks this option as the default
                         # fallback when no other option matches the user input.
          'desc': description, # optional description
-         'goto': nodekey,  # node to go to when chosen
+         'goto': nodekey,  # node to go to when chosen. This can also be a callable with
+                           # caller and/or raw_string args. It must return a string
+                           # with the key pointing to the node to go to.
          'exec': nodekey}, # node or callback to trigger as callback when chosen. This
                            # will execute *before* going to the next node. Both node
                            # and the explicit callback will be called as normal nodes
                            # (with caller and/or raw_string args). If the callable/node
                            # returns a single string (only), this will replace the current
-                           # goto location string in-place. Note that relying to
-                           # much on letting exec assign the goto location can make it
-                           # hard to debug your menu logic.
+                           # goto location string in-place (if a goto callback, it will never fire).
+                           # Note that relying to much on letting exec assign the goto
+                           # location can make it hard to debug your menu logic.
         {...}, ...)
 
 If key is not given, the option will automatically be identified by

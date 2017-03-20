@@ -66,6 +66,16 @@ The custom manager for Scripts.
 
 
 
+### ScriptDBManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
+
+
+
 
 
 
@@ -199,7 +209,7 @@ search_script(self, *args, **kwargs)
 
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, \
-    init_mode=False)
+    init_mode=None)
 ```
 
 
@@ -221,7 +231,7 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
   particular id.
  - **init_mode** (str, optional):  This is used during server
   upstart and can have three values:
-  - `False` (no init mode). Called during run.
+  - `None` (no init mode). Called during run.
   - `"reset"` - server reboot. Kill non-persistent scripts
   - `"reload"` - server reload. Keep non-persistent scripts.
 #### Returns:
@@ -246,6 +256,16 @@ the property 'is_running' set and will be skipped.
 
 #### ScriptManager.db
  
+
+
+
+### ScriptManager.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/manager.py#L65)]
+
+```python
+__init__(self)
+```
+
 
 
 
@@ -382,7 +402,7 @@ search_script(self, *args, **kwargs)
 
 ```python
 validate(self, scripts=None, obj=None, key=None, dbref=None, \
-    init_mode=False)
+    init_mode=None)
 ```
 
 
@@ -404,7 +424,7 @@ validate(self, scripts=None, obj=None, key=None, dbref=None, \
   particular id.
  - **init_mode** (str, optional):  This is used during server
   upstart and can have three values:
-  - `False` (no init mode). Called during run.
+  - `None` (no init mode). Called during run.
   - `"reset"` - server reboot. Kill non-persistent scripts
   - `"reload"` - server reload. Keep non-persistent scripts.
 #### Returns:

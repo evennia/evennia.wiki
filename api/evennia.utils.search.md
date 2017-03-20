@@ -8,10 +8,8 @@ search methods for the various database tables.
 
 It is intended to be used e.g. as
 
-```python
-from evennia.utils import search
-match = search.objects(...)
-```
+> from evennia.utils import search
+> match = search.objects(...)
 
 Note that this is not intended to be a complete listing of all search
 methods! You need to refer to the respective manager to get all
@@ -24,10 +22,8 @@ there is only one match) unless noted otherwise.
 Example: To reach the search method 'get_object_with_player'
          in evennia/objects/managers.py:
 
-```python
-from evennia.objects.models import ObjectDB
-match = Object.objects.get_object_with_player(...)
-```
+> from evennia.objects.models import ObjectDB
+> match = Object.objects.get_object_with_player(...)
 
 -------------------
 
@@ -70,7 +66,7 @@ match = Object.objects.get_object_with_player(...)
 -------------------
 
 ### search_channel_attribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L206)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L212)]
 
 ```python
 search_channel_attribute(key=None, category=None, value=None, \
@@ -82,7 +78,7 @@ search_channel_attribute(key=None, category=None, value=None, \
 
 
 ### search_channel_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L273)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L287)]
 
 ```python
 search_channel_tag(key=None, category=None)
@@ -116,7 +112,7 @@ search_object_attribute(key=None, category=None, value=None, \
 
 
 ### search_object_by_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L221)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L229)]
 
 ```python
 search_object_by_tag(key=None, category=None)
@@ -138,7 +134,7 @@ search_object_by_tag(key=None, category=None)
 
 
 ### search_player_attribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L202)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L204)]
 
 ```python
 search_player_attribute(key=None, category=None, value=None, \
@@ -150,7 +146,7 @@ search_player_attribute(key=None, category=None, value=None, \
 
 
 ### search_player_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L239)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L249)]
 
 ```python
 search_player_tag(key=None, category=None)
@@ -172,7 +168,7 @@ search_player_tag(key=None, category=None)
 
 
 ### search_script_attribute
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L204)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L208)]
 
 ```python
 search_script_attribute(key=None, category=None, value=None, \
@@ -184,7 +180,7 @@ search_script_attribute(key=None, category=None, value=None, \
 
 
 ### search_script_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L256)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L268)]
 
 ```python
 search_script_tag(key=None, category=None)
@@ -206,7 +202,7 @@ search_script_tag(key=None, category=None)
 
 
 ### search_object_by_tag
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L221)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/search.py#L229)]
 
 ```python
 search_object_by_tag(key=None, category=None)

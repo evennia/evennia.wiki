@@ -54,6 +54,16 @@
 
 
 
+### ObjectAttributeInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
+
+
+
 
 
 
@@ -78,6 +88,19 @@
 
 
 
+### ObjectCreateForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+
+```python
+__init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
+    initial=None, \
+    error_class=<class 'django.forms.utils.ErrorList'>, \
+    label_suffix=None, empty_permitted=False, instance=None)
+```
+
+
+
+
 
 
 
@@ -99,6 +122,16 @@
 
 #### ObjectDBAdmin.urls
  
+
+
+
+### ObjectDBAdmin.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L512)]
+
+```python
+__init__(self, model, admin_site)
+```
+
 
 
 
@@ -180,6 +213,19 @@ save_model(self, request, obj, form, change)
 
 
 
+### ObjectEditForm.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/forms/models.py#L270)]
+
+```python
+__init__(self, data=None, files=None, auto_id="id_%s", prefix=None, \
+    initial=None, \
+    error_class=<class 'django.forms.utils.ErrorList'>, \
+    label_suffix=None, empty_permitted=False, instance=None)
+```
+
+
+
+
 
 
 
@@ -197,6 +243,16 @@ save_model(self, request, obj, form, change)
 
 #### ObjectTagInline.media
  
+
+
+
+### ObjectTagInline.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/contrib/admin/options.py#L1760)]
+
+```python
+__init__(self, parent_model, admin_site)
+```
+
 
 
 

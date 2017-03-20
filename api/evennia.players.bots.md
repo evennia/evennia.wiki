@@ -22,11 +22,6 @@ Player that are  controlled by the server.
 
  **Module classes** (classes defined in this module are _**bold**_)
 
-- object (_builtin_)
-  - [CmdSet](evennia.commands.cmdset#cmdset)
-    - _**[BotCmdSet](evennia.players.bots#botcmdset)**_
-  - [Command](evennia.commands.command#command)
-    - _**[CmdBotListen](evennia.players.bots#cmdbotlisten)**_
 - [PlayerDB](evennia.players.models#playerdb)
   - [DefaultPlayer](evennia.players.players#defaultplayer)
     - _**[Bot](evennia.players.bots#bot)**_
@@ -43,7 +38,7 @@ Player that are  controlled by the server.
 -------------------
 
 ## Bot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L107)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L86)]
 
 
  > A Bot will start itself when the server starts (it will generally
@@ -59,10 +54,6 @@ Player that are  controlled by the server.
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
-
-#### Bot.characters
- 
-
 
 #### Bot.cmdset_storage
  
@@ -153,7 +144,7 @@ Player that are  controlled by the server.
 
 
 ### Bot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -193,7 +184,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Bot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L130)]
 
 ```python
 at_server_shutdown(self)
@@ -204,7 +195,7 @@ at_server_shutdown(self)
  > a reset.
 
 ### Bot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L94)]
 
 ```python
 basetype_setup(self)
@@ -214,7 +205,7 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### Bot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L123)]
 
 ```python
 execute_cmd(self, raw_string, session=None)
@@ -224,7 +215,7 @@ execute_cmd(self, raw_string, session=None)
  > Incoming protocol -> Evennia
 
 ### Bot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L138)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L116)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -234,7 +225,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
  > Evennia -> outgoing protocol
 
 ### Bot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L131)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L109)]
 
 ```python
 start(self, **kwargs)
@@ -247,52 +238,8 @@ start(self, **kwargs)
 
 -------------------
 
-## BotCmdSet
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L95)]
-
-
- > Holds the BotListen command
-
-
-
-### BotCmdSet.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/cmdset.py#L165)]
-
-```python
-__init__(self, cmdsetobj=None, key=None)
-```
-
-
- > Creates a new CmdSet instance.
-
-#### Args:
- - **cmdsetobj** (Session, Player, Object, optional):  This is the database object
-  to which this particular instance of cmdset is related. It
-  is often a character but may also be a regular object, Player
-  or Session.
- - **key** (str, optional):  The idenfier for this cmdset. This
-  helps if wanting to selectively remov cmdsets.
-
-
-
-
-
-### BotCmdSet.at_cmdset_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L101)]
-
-```python
-at_cmdset_creation(self)
-```
-
-
-
-
-
-
--------------------
-
 ## BotStarter
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L22)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L24)]
 
 
  > This non-repeating script has the
@@ -394,7 +341,7 @@ at_cmdset_creation(self)
 
 
 ### BotStarter.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -434,7 +381,7 @@ __init__(self, *args, **kwargs)
 
 
 ### BotStarter.at_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L52)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L54)]
 
 ```python
 at_repeat(self)
@@ -448,7 +395,7 @@ at_repeat(self)
  > instead. This keeps the bot getting hit by IDLE_TIMEOUT.
 
 ### BotStarter.at_script_creation
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L29)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L31)]
 
 ```python
 at_script_creation(self)
@@ -458,7 +405,7 @@ at_script_creation(self)
  > Called once, when script is created.
 
 ### BotStarter.at_server_reload
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L67)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L69)]
 
 ```python
 at_server_reload(self)
@@ -469,7 +416,7 @@ at_server_reload(self)
  > again, this is handled by the portal reconnect mechanism.
 
 ### BotStarter.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L75)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L77)]
 
 ```python
 at_server_shutdown(self)
@@ -479,7 +426,7 @@ at_server_shutdown(self)
  > Make sure we are shutdown.
 
 ### BotStarter.at_start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L43)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L45)]
 
 ```python
 at_start(self)
@@ -492,48 +439,8 @@ at_start(self)
 
 -------------------
 
-## CmdBotListen
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L83)]
-
-
- > This is a command that absorbs input aimed specifically at the
- > bot. The session must prepend its data with bot_data_in for this
- > to trigger.
-
-
-
-### CmdBotListen.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
-
-```python
-__init__(self, **kwargs)
-```
-
-
- > The lockhandler works the same as for objects.
- > optional kwargs will be set as properties on the Command at runtime,
- > overloading evential same-named class properties.
-
-
-
-
-
-### CmdBotListen.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L91)]
-
-```python
-func(self)
-```
-
-
- > Relay to typeclass
-
-
-
--------------------
-
 ## IRCBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L166)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L144)]
 
 
  > Bot for handling IRC connections.
@@ -547,10 +454,6 @@ func(self)
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
-
-#### IRCBot.characters
- 
-
 
 #### IRCBot.cmdset_storage
  
@@ -641,7 +544,7 @@ func(self)
 
 
 ### IRCBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -681,7 +584,7 @@ __init__(self, *args, **kwargs)
 
 
 ### IRCBot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L130)]
 
 ```python
 at_server_shutdown(self)
@@ -692,7 +595,7 @@ at_server_shutdown(self)
  > a reset.
 
 ### IRCBot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L94)]
 
 ```python
 basetype_setup(self)
@@ -702,23 +605,53 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### IRCBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L245)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L270)]
 
 ```python
-execute_cmd(self, text=None, session=None)
+execute_cmd(self, session=None, txt=None, **kwargs)
 ```
 
 
  > Take incoming data and send it to connected channel. This is
- > triggered by the CmdListen command in the BotCmdSet.
+ > triggered by the bot_data_in Inputfunc.
 
 #### Args:
- - **text** (str, optional):   Command string.
  - **session** (Session, optional):  Session responsible for this
-  command.
+  command. Note that this is the bot.
+ - **txt** (str, optional):   Command string.
+#### Kwargs:
+ - **user** (str):  The name of the user who sent the message.
+ - **channel** (str):  The name of channel the message was sent to.
+ - **type** (str):  Nature of message. Either 'msg', 'action', 'nicklist' or 'ping'.
+ - **nicklist** (list, optional):  Set if `type='nicklist'`. This is a list of nicks returned by calling
+  the `self.get_nicklist`. It must look for a list `self._nicklist_callers`
+  which will contain all callers waiting for the nicklist.
+ - **timings** (float, optional):  Set if `type='ping'`. This is the return (in seconds) of a
+  ping request triggered with `self.ping`. The return must look for a list
+  `self._ping_callers` which will contain all callers waiting for the ping return.
+
+### IRCBot.get_nicklist
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L207)]
+
+```python
+get_nicklist(self, caller)
+```
+
+
+ > Retrive the nick list from the connected channel.
+
+#### Args:
+ - **caller** (Object or Player):  The requester of the list. This will
+  be stored and echoed to when the irc network replies with the
+  requested info.
+
+#### Notes: Since the return is asynchronous, the caller is stored internally
+in a list; all callers in this list will get the nick info once it
+returns (it is a custom OOB inputfunc option). The callback will not
+survive a reload (which should be fine, it's very quick).
 
 ### IRCBot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L223)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L248)]
 
 ```python
 msg(self, text=None, **kwargs)
@@ -733,10 +666,34 @@ msg(self, text=None, **kwargs)
 #### Kwargs:
  - **options** (dict):  Options dict with the following allowed keys:
   - from_channel (str): dbid of a channel this text originated from.
-  - from_obj (str): dbid of an object sending this text.
+  - from_obj (list): list of objects this text.
+
+### IRCBot.ping
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L227)]
+
+```python
+ping(self, caller)
+```
+
+
+ > Fire a ping to the IRC server.
+
+#### Args:
+ - **caller** (Object or Player):  The requester of the ping.
+
+### IRCBot.reconnect
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L240)]
+
+```python
+reconnect(self)
+```
+
+
+ > Force a protocol-side reconnect of the client without
+ > having to destroy/recreate the bot "player".
 
 ### IRCBot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L171)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L149)]
 
 ```python
 start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
@@ -760,7 +717,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 -------------------
 
 ## RSSBot
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L264)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L353)]
 
 
  > An RSS relayer. The RSS protocol itself runs a ticker to update
@@ -775,10 +732,6 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
  - **puppets** (Object or list):  Users of `MULTISESSION_MODE` 0 or 1 will
   always get the first puppet back. Users of higher `MULTISESSION_MODE`s will
   get a list of all puppeted objects.
-
-#### RSSBot.characters
- 
-
 
 #### RSSBot.cmdset_storage
  
@@ -869,7 +822,7 @@ start(self, ev_channel=None, irc_botname=None, irc_channel=None, \
 
 
 ### RSSBot.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -909,7 +862,7 @@ __init__(self, *args, **kwargs)
 
 
 ### RSSBot.at_server_shutdown
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L152)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L130)]
 
 ```python
 at_server_shutdown(self)
@@ -920,7 +873,7 @@ at_server_shutdown(self)
  > a reset.
 
 ### RSSBot.basetype_setup
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L115)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L94)]
 
 ```python
 basetype_setup(self)
@@ -930,17 +883,25 @@ basetype_setup(self)
  > This sets up the basic properties for the bot.
 
 ### RSSBot.execute_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L305)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L399)]
 
 ```python
-execute_cmd(self, text=None, session=None)
+execute_cmd(self, txt=None, session=None, **kwargs)
 ```
 
 
- > Echo RSS input to connected channel
+ > Take incoming data and send it to connected channel. This is
+ > triggered by the bot_data_in Inputfunc.
+
+#### Args:
+ - **session** (Session, optional):  Session responsible for this
+  command.
+ - **text** (str, optional):   Command string.
+ - **kwargs** (dict, optional):  Additional Information passed from bot.
+  Not used by the RSSbot by default.
 
 ### RSSBot.msg
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L138)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L116)]
 
 ```python
 msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
@@ -950,7 +911,7 @@ msg(self, text=None, from_obj=None, session=None, options=None, **kwargs)
  > Evennia -> outgoing protocol
 
 ### RSSBot.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L270)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/players/bots.py#L359)]
 
 ```python
 start(self, ev_channel=None, rss_url=None, rss_rate=None)

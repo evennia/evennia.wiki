@@ -202,7 +202,7 @@ script = create.create_script()
 -------------------
 
 ### read_batchfile
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L193)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L194)]
 
 ```python
 read_batchfile(pythonpath, file_ending=".py")
@@ -265,7 +265,7 @@ tb_iter(tb)
 
 
 ### BatchCodeProcessor.code_exec
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L369)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/batchprocessors.py#L368)]
 
 ```python
 code_exec(self, code, extra_environ=None, debug=False)

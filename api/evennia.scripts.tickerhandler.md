@@ -272,7 +272,7 @@ all(self, interval=None)
   this is a dict {interval1: [ticker1, ticker2, ...],  ...}
 
 ### TickerHandler.all_display
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L572)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/tickerhandler.py#L573)]
 
 ```python
 all_display(self)

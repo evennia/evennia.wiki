@@ -87,10 +87,6 @@ account info and OOC account configuration variables etc.
   - is_bot - bool if this player is a bot and not a real player
 
 
-#### PlayerDB.characters
- 
-
-
 #### PlayerDB.cmdset_storage
  
  > Getter. Allows for value = self.name. Returns a list of cmdset_storage.
@@ -161,7 +157,7 @@ account info and OOC account configuration variables etc.
 
 
 ### PlayerDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)

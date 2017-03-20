@@ -34,7 +34,7 @@ is also an Player/OOC version that makes sure caller is a Player object.
 -------------------
 
 ## MuxCommand
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L12)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L13)]
 
 
  > This sets up the basis for a MUX command. The idea
@@ -50,7 +50,7 @@ is also an Player/OOC version that makes sure caller is a Player object.
 
 
 ### MuxCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
 __init__(self, **kwargs)
@@ -66,7 +66,7 @@ __init__(self, **kwargs)
 
 
 ### MuxCommand.at_post_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L40)]
 
 ```python
 at_post_cmd(self)
@@ -77,7 +77,7 @@ at_post_cmd(self)
  > (after self.func()).
 
 ### MuxCommand.at_pre_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L34)]
 
 ```python
 at_pre_cmd(self)
@@ -87,7 +87,7 @@ at_pre_cmd(self)
  > This hook is called before self.parse() on all commands
 
 ### MuxCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L146)]
 
 ```python
 func(self)
@@ -99,7 +99,7 @@ by the cmdhandler right after self.parser() finishes, and so has access
 to all the variables defined therein.
 
 ### MuxCommand.has_perm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L25)]
 
 ```python
 has_perm(self, srcobj)
@@ -112,7 +112,7 @@ has_perm(self, srcobj)
  > are satisfied using the default check in Command.
 
 ### MuxCommand.parse
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L46)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L47)]
 
 ```python
 parse(self)
@@ -190,7 +190,7 @@ parse(self)
 
 
 ### MuxPlayerCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
 __init__(self, **kwargs)
@@ -206,7 +206,7 @@ __init__(self, **kwargs)
 
 
 ### MuxPlayerCommand.at_post_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L39)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L40)]
 
 ```python
 at_post_cmd(self)
@@ -217,7 +217,7 @@ at_post_cmd(self)
  > (after self.func()).
 
 ### MuxPlayerCommand.at_pre_cmd
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L34)]
 
 ```python
 at_pre_cmd(self)
@@ -227,7 +227,7 @@ at_pre_cmd(self)
  > This hook is called before self.parse() on all commands
 
 ### MuxPlayerCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L145)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L146)]
 
 ```python
 func(self)
@@ -239,7 +239,7 @@ by the cmdhandler right after self.parser() finishes, and so has access
 to all the variables defined therein.
 
 ### MuxPlayerCommand.has_perm
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/default/muxcommand.py#L25)]
 
 ```python
 has_perm(self, srcobj)

@@ -81,7 +81,7 @@ does this for you.
 
 
 ### ChannelCommand.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/commands/command.py#L164)]
 
 ```python
 __init__(self, **kwargs)
@@ -97,7 +97,7 @@ __init__(self, **kwargs)
 
 
 ### ChannelCommand.func
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L85)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L86)]
 
 ```python
 func(self)
@@ -108,7 +108,7 @@ func(self)
  > the already formatted input.
 
 ### ChannelCommand.get_extra_info
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L141)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L142)]
 
 ```python
 get_extra_info(self, caller, **kwargs)
@@ -138,7 +138,7 @@ parse(self)
 -------------------
 
 ## ChannelHandler
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L154)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L155)]
 
 
  > The ChannelHandler manages all active in-game channels and
@@ -152,7 +152,7 @@ parse(self)
 
 
 ### ChannelHandler.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L165)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L166)]
 
 ```python
 __init__(self)
@@ -166,15 +166,15 @@ __init__(self)
 
 
 ### ChannelHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L189)]
 
 ```python
 add(self, channel)
 ```
 
 
- > Add an individual channel to the handler. This should be
- > called whenever a new channel is created.
+ > Add an individual channel to the handler. This is called
+ > whenever a new channel is created.
 
 #### Args:
  - **channel** (Channel):  The channel to add.
@@ -186,15 +186,15 @@ handled automatically by one of the deletion methos of
 the Channel itself.
 
 ### ChannelHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L188)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L189)]
 
 ```python
 add(self, channel)
 ```
 
 
- > Add an individual channel to the handler. This should be
- > called whenever a new channel is created.
+ > Add an individual channel to the handler. This is called
+ > whenever a new channel is created.
 
 #### Args:
  - **channel** (Channel):  The channel to add.
@@ -206,7 +206,7 @@ handled automatically by one of the deletion methos of
 the Channel itself.
 
 ### ChannelHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L180)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L181)]
 
 ```python
 clear(self)
@@ -216,7 +216,7 @@ clear(self)
  > Reset the cache storage.
 
 ### ChannelHandler.get_cmdset
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L239)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L252)]
 
 ```python
 get_cmdset(self, source_object)
@@ -234,8 +234,21 @@ get_cmdset(self, source_object)
  - **cmdsets** (list):  The Channel-Cmdsets `source_object` has
   access to.
 
+### ChannelHandler.remove
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L226)]
+
+```python
+remove(self, channel)
+```
+
+
+ > Remove channel from channelhandler. This will also delete it.
+
+#### Args:
+ - **channel** (Channel):  Channel to remove/delete.
+
 ### ChannelHandler.update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L225)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/comms/channelhandler.py#L238)]
 
 ```python
 update(self)

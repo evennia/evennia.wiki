@@ -49,7 +49,7 @@ ability to run timers.
 -------------------
 
 ## DefaultScript
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L149)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L146)]
 
 
  > This is the base TypeClass for all Scripts. Scripts describe
@@ -151,7 +151,7 @@ ability to run timers.
 
 
 ### DefaultScript.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -306,7 +306,7 @@ pause(self, manual_pause=True)
  > It WILL NOT call the `at_stop()` hook.
 
 ### DefaultScript.remaining_repeats
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L267)]
 
 ```python
 remaining_repeats(self)
@@ -399,7 +399,7 @@ stop(self, kill=False)
   Used in counting.
 
 ### DefaultScript.time_until_next_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L245)]
 
 ```python
 time_until_next_repeat(self)
@@ -543,7 +543,7 @@ unpause(self, manual_unpause=True)
 
 
 ### DoNothing.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -698,7 +698,7 @@ pause(self, manual_pause=True)
  > It WILL NOT call the `at_stop()` hook.
 
 ### DoNothing.remaining_repeats
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L267)]
 
 ```python
 remaining_repeats(self)
@@ -791,7 +791,7 @@ stop(self, kill=False)
   Used in counting.
 
 ### DoNothing.time_until_next_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L245)]
 
 ```python
 time_until_next_repeat(self)
@@ -835,7 +835,7 @@ unpause(self, manual_unpause=True)
 -------------------
 
 ## ExtendedLoopingCall
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L24)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L21)]
 
 
  > LoopingCall that can start at a delay different
@@ -849,12 +849,22 @@ unpause(self, manual_unpause=True)
  > Use the L{Deferred} returned by L{LoopingCall.start}.
 
 
+### ExtendedLoopingCall.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/task.py#L68)]
+
+```python
+__init__(self, f, *a, **kw)
+```
+
+
+
+
 
 
 
 
 ### ExtendedLoopingCall.force_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L105)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L102)]
 
 ```python
 force_repeat(self)
@@ -868,7 +878,7 @@ force_repeat(self)
   running.
 
 ### ExtendedLoopingCall.next_call_time
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L122)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L119)]
 
 ```python
 next_call_time(self)
@@ -884,7 +894,7 @@ next_call_time(self)
   the task is not running.
 
 ### ExtendedLoopingCall.start
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L33)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L30)]
 
 ```python
 start(self, interval, now=True, start_delay=None, count_start=0)
@@ -924,7 +934,7 @@ steps if we want.
 -------------------
 
 ## ScriptBase
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L140)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L137)]
 
 
  > Base class for scripts. Don't inherit from this, inherit from the
@@ -1025,7 +1035,7 @@ steps if we want.
 
 
 ### ScriptBase.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1169,7 +1179,7 @@ __init__(self, *args, **kwargs)
 
 
 ### Store.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -1324,7 +1334,7 @@ pause(self, manual_pause=True)
  > It WILL NOT call the `at_stop()` hook.
 
 ### Store.remaining_repeats
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L268)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L267)]
 
 ```python
 remaining_repeats(self)
@@ -1417,7 +1427,7 @@ stop(self, kill=False)
   Used in counting.
 
 ### Store.time_until_next_repeat
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L246)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/scripts.py#L245)]
 
 ```python
 time_until_next_repeat(self)

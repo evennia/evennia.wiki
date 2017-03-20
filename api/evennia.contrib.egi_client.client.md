@@ -80,7 +80,7 @@ handle_egd_response(self, response)
 
 
 ### EvenniaGameIndexClient.send_game_details
-[[src](https://github.com/evennia/evennia/blob/master/evennia/contrib/egi_client/client/send_game_details#L1394)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/internet/defer.py#L1435)]
 
 ```python
 send_game_details(*args, **kwargs)
@@ -99,6 +99,16 @@ send_game_details(*args, **kwargs)
 
 
  > Silences the obnoxious factory start/stop messages in the default client.
+
+
+
+### QuietHTTP11ClientFactory.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/twisted/web/client.py#L1134)]
+
+```python
+__init__(self, quiescentCallback)
+```
+
 
 
 

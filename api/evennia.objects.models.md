@@ -264,7 +264,7 @@ remove(self, obj)
 
 
 ### ObjectDB.`__init__`
-[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L237)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
 
 ```python
 __init__(self, *args, **kwargs)
@@ -306,7 +306,7 @@ __init__(self, *args, **kwargs)
  *Handler*
 
 ### ObjectDB.at_db_location_postsave
-[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L286)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/objects/models.py#L289)]
 
 ```python
 at_db_location_postsave(self, new)

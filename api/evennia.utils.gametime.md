@@ -14,125 +14,122 @@ total runtime of the server and the current uptime.
 **Module global variables**
 
 - **SERVER_START_TIME**
-- **MIN**
 - **GAME_TIME_OFFSET**
-- **HOUR**
 - **TIMEFACTOR**
-- **REAL_MIN**
-- **DAY**
-- **WEEK**
 - **SERVER_RUNTIME**
-- **YEAR**
-- **MONTH**
 - **SERVER_RUNTIME_LAST_UPDATED**
 
 -------------------
 
 **Module functions**
 
+- [game_epoch](evennia.utils.gametime#game_epoch)
 - [gametime](evennia.utils.gametime#gametime)
-- [gametime_to_realtime](evennia.utils.gametime#gametime_to_realtime)
-- [realtime_to_gametime](evennia.utils.gametime#realtime_to_gametime)
+- [real_seconds_until](evennia.utils.gametime#real_seconds_until)
 - [reset_gametime](evennia.utils.gametime#reset_gametime)
 - [runtime](evennia.utils.gametime#runtime)
+- [schedule](evennia.utils.gametime#schedule)
+- [server_epoch](evennia.utils.gametime#server_epoch)
 - [uptime](evennia.utils.gametime#uptime)
 
 -------------------
 
  **Module classes** (classes defined in this module are _**bold**_)
 
+- object (_builtin_)
+  - timedelta
+- date
+  - datetime
+- [ScriptBase](evennia.scripts.scripts#scriptbase)
+  - [DefaultScript](evennia.scripts.scripts#defaultscript)
+    - _**[TimeScript](evennia.utils.gametime#timescript)**_
 - [WeakSharedMemoryModel](evennia.utils.idmapper.models#weaksharedmemorymodel)
   - [ServerConfig](evennia.server.models#serverconfig)
 
 -------------------
 
-### gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L110)]
+### game_epoch
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L108)]
 
 ```python
-gametime(format=False)
+game_epoch()
+```
+
+
+ > Get the game epoch.
+
+
+### gametime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L117)]
+
+```python
+gametime(absolute=False)
 ```
 
 
  > Get the total gametime of the server since first start (minus downtimes)
 
 #### Args:
- - **format** (bool, optional):  Format into time representation.
+ - **absolute** (bool, optional):  Get the absolute game time, including
+  the epoch. This could be converted to an absolute in-game
+  date.
 
 #### Returns:
- - **time** (float or tuple):  The gametime or the same time split up
-  into time units.
+ - **time** (float):  The gametime as a virtual timestamp.
+
+#### Notes:
+If one is using a standard calendar, one could convert the unformatted
+return to a date using Python's standard `datetime` module like this:
+`datetime.datetime.fromtimestamp(gametime(absolute=True))`
 
 
-### gametime_to_realtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L141)]
+### real_seconds_until
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L140)]
 
 ```python
-gametime_to_realtime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
-    format=False)
+real_seconds_until(sec=None, min=None, hour=None, day=None, month=None, \
+    year=None)
 ```
 
 
- > This method helps to figure out the real-world time it will take until an
- > in-game time has passed. E.g. if an event should take place a month later
- > in-game, you will be able to find the number of real-world seconds this
- > corresponds to (hint: Interval events deal with real life seconds).
+ > Return the real seconds until game time.
 
-#### Kwargs:
- - **times** (int):  The various components of the time.
- - **format** (bool):  Formatting the output.
-
-#### Returns:
- - **time** (float or tuple):  The realtime difference or the same
-  time split up into time units.
-
-#### Example:
-  gametime_to_realtime(days=2) -> number of seconds in real life from
-  now after which 2 in-game days will have passed.
-
-
-### realtime_to_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L169)]
-
-```python
-realtime_to_gametime(secs=0, mins=0, hrs=0, days=0, weeks=0, months=0, yrs=0, \
-    format=False)
-```
-
-
- > This method calculates how much in-game time a real-world time
- > interval would correspond to. This is usually a lot less
- > interesting than the other way around.
-
-#### Kwargs:
- - **times** (int):  The various components of the time.
- - **format** (bool):  Formatting the output.
+#### Args:
+ - **sec** (int or None):  number of absolute seconds.
+ - **min** (int or None):  number of absolute minutes.
+ - **hour** (int or None):  number of absolute hours.
+ - **day** (int or None):  number of absolute days.
+ - **month** (int or None):  number of absolute months.
+ - **year** (int or None):  number of absolute years.
 
 #### Returns:
- - **time** (float or tuple):  The gametime difference or the same
-  time split up into time units.
+The number of real seconds before the given game time is up.
 
 #### Example:
-realtime_to_gametime(days=2) -> number of game-world seconds
-   corresponding to 2 real days.
+real_seconds_until(hour=5, min=10, sec=0)
+
+If the game time is 5:00, TIME_FACTOR is set to 2 and you ask
+the number of seconds until it's 5:10, then this function should
+return 300 (5 minutes).
 
 
 ### reset_gametime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L128)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L237)]
 
 ```python
 reset_gametime()
 ```
 
 
- > Resets the game time to make it start from the current time.
+ > Resets the game time to make it start from the current time. Note that
+ > the epoch set by `settings.TIME_GAME_EPOCH` will still apply.
 
 
 ### runtime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L73)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L65)]
 
 ```python
-runtime(format=False)
+runtime()
 ```
 
 
@@ -147,11 +144,54 @@ runtime(format=False)
   into time units.
 
 
-### uptime
-[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L92)]
+### schedule
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L194)]
 
 ```python
-uptime(format=False)
+schedule(callback, repeat=False, sec=None, min=None, hour=None, day=None, \
+    month=None, year=None)
+```
+
+
+ > Call a callback at a given in-game time.
+
+#### Args:
+ - **callback** (function):  The callback function that will be called. Note
+  that the callback must be a module-level function, since the script will
+  be persistent.
+ - **repeat** (bool, optional):  Defines if the callback should be called regularly
+  at the specified time.
+ - **sec** (int or None):  Number of absolute game seconds at which to run repeat.
+ - **min** (int or None):  Number of absolute minutes.
+ - **hour** (int or None):  Number of absolute hours.
+ - **day** (int or None):  Number of absolute days.
+ - **month** (int or None):  Number of absolute months.
+ - **year** (int or None):  Number of absolute years.
+
+#### Returns:
+ - **script** (Script):  The created Script handling the sceduling.
+
+#### Examples:
+schedule(func, min=5, sec=0) # Will call 5 minutes past the next (in-game) hour.
+schedule(func, hour=2, min=30, sec=0) # Will call the next (in-game) day at 02:30.
+
+
+### server_epoch
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L81)]
+
+```python
+server_epoch()
+```
+
+
+ > Get the server epoch. We may need to calculate this on the fly.
+
+
+### uptime
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L93)]
+
+```python
+uptime()
 ```
 
 
@@ -166,5 +206,169 @@ uptime(format=False)
 
 
 
-*No classes found*
+-------------------
+
+## TimeScript
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L43)]
+
+
+ > Gametime-sensitive script.
+
+
+#### TimeScript.date_created
+ 
+ > A wrapper for getting database field `db_date_created`.
+
+#### TimeScript.db
+ 
+ > Attribute handler wrapper. Allows for the syntax
+  obj.db.attrname = value
+  and
+  value = obj.db.attrname
+  and
+  del obj.db.attrname
+  and
+  all_attr = obj.db.all() (unless there is an attribute
+  named 'all', in which case that will be returned instead).
+
+#### TimeScript.dbid
+ 
+ > Caches and returns the unique id of the object.
+ > Use this instead of self.id, which is not cached.
+
+#### TimeScript.dbref
+ 
+ > Returns the object's dbref on the form #NN.
+
+#### TimeScript.desc
+ 
+ > A wrapper for getting database field `db_desc`.
+
+#### TimeScript.interval
+ 
+ > A wrapper for getting database field `db_interval`.
+
+#### TimeScript.is_active
+ 
+ > A wrapper for getting database field `db_is_active`.
+
+#### TimeScript.key
+ 
+
+
+#### TimeScript.lock_storage
+ 
+ > A wrapper for getting database field `db_lock_storage`.
+
+#### TimeScript.name
+ 
+
+
+#### TimeScript.ndb
+ 
+ > A non-attr_obj store (ndb: NonDataBase). Everything stored
+ > to this is guaranteed to be cleared when a server is shutdown.
+ > Syntax is same as for the _get_db_holder() method and
+ > property, e.g. obj.ndb.attr = value etc.
+
+#### TimeScript.obj
+ 
+ > Property wrapper that homogenizes access to either the
+ > db_player or db_obj field, using the same object property
+ > name.
+
+#### TimeScript.object
+ 
+ > Property wrapper that homogenizes access to either the
+ > db_player or db_obj field, using the same object property
+ > name.
+
+#### TimeScript.persistent
+ 
+ > A wrapper for getting database field `db_persistent`.
+
+#### TimeScript.pk
+ 
+
+
+#### TimeScript.player
+ 
+ > A wrapper for getting database field `db_player`.
+
+#### TimeScript.repeats
+ 
+ > A wrapper for getting database field `db_repeats`.
+
+#### TimeScript.start_delay
+ 
+ > A wrapper for getting database field `db_start_delay`.
+
+#### TimeScript.typeclass_path
+ 
+ > A wrapper for getting database field `db_typeclass_path`.
+
+
+### TimeScript.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/typeclasses/models.py#L230)]
+
+```python
+__init__(self, *args, **kwargs)
+```
+
+
+ > The `__init__` method of typeclasses is the core operational
+ > code of the typeclass system, where it dynamically re-applies
+ > a class based on the db_typeclass_path database field rather
+ > than use the one in the model.
+
+#### Args:
+  Passed through to parent.
+
+#### Kwargs:
+  Passed through to parent.
+
+#### Notes:
+  The loading mechanism will attempt the following steps:
+
+  1. Attempt to load typeclass given on command line
+  2. Attempt to load typeclass stored in db_typeclass_path
+  3. Attempt to load `__settingsclasspath__`, which is by the
+  default classes defined to be the respective user-set
+  base typeclass settings, like `BASE_OBJECT_TYPECLASS`.
+  4. Attempt to load `__defaultclasspath__`, which is the
+  base classes in the library, like DefaultObject etc.
+  5. If everything else fails, use the database model.
+
+  Normal operation is to load successfully at either step 1
+  or 2 depending on how the class was called. Tracebacks
+  will be logged for every step the loader must take beyond
+  2.
+
+
+
+
+
+### TimeScript.at_repeat
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L53)]
+
+```python
+at_repeat(self)
+```
+
+
+ > Call the callback and reset interval.
+
+### TimeScript.at_script_creation
+[[src](https://github.com/evennia/evennia/blob/master/evennia/utils/gametime.py#L46)]
+
+```python
+at_script_creation(self)
+```
+
+
+ > The script is created.
+
+
+
+
 

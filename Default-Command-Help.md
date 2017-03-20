@@ -1,8 +1,8 @@
-[](Auto-generated-list-of-default-Evennia-commands)
+[](Auto-generated-listr-of-default-Evennia-commands)
 
 *This wiki page is auto-generated. Do not modify, your changes will be lost.*
 
-The full set of default Evennia commands currently contains 88 commands in 9 source files.
+The full set of default Evennia commands currently contains 89 commands in 9 source files.
 Our policy for adding default commands is outlined [here](Using-Mux-as-a-Standard). More information about how
 commands work can be found in the documentation for [Commands](Commands).
 
@@ -37,7 +37,7 @@ commands work can be found in the documentation for [Commands](Commands).
 - [@emit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-emit-cmdemit) - admin command for emitting message to multiple objects
 - [@examine](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-examine-cmdexamine) - get detailed information about an object
 - [@find](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-find-cmdfind) - search the database for objects
-- [@help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp) - edit the help database
+- [@help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdsethelp) - Edit the help database.
 - [@home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdsethome) - set an object's home location
 - [@ic](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-ic-cmdic) - control an object you have permission to puppet
 - [@irc2chan](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-irc2chan-cmdirc2chan) - link an evennia channel to an external IRC channel
@@ -86,17 +86,18 @@ commands work can be found in the documentation for [Commands](Commands).
 - [drop](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-drop-cmddrop) - drop something
 - [get](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-get-cmdget) - pick up something
 - [give](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-give-cmdgive) - give away something to someone
+- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - View help or a list of topics
 - [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdunconnectedhelp) - get help when in unconnected-in state
-- [help](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-help-cmdhelp) - view help or a list of topics
 - [home](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-home-cmdhome) - move to your character's home location
 - [inventory](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-inventory-cmdinventory) - view inventory
-- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look at location or object
 - [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdooclook) - look while out-of-character
+- [look](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-look-cmdlook) - look at location or object
 - [nick](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-nick-cmdnick) - define a personal alias/nick
 - [page](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-page-cmdpage) - send a private message to another player
 - [pose](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-pose-cmdpose) - strike a pose
 - [quit](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-quit-cmdunconnectedquit) - quit when in unlogged-in state
 - [say](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-say-cmdsay) - speak as your character
+- [whisper](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-whisper-cmdwhisper) - Speak privately as your character to another
 - [who](https://github.com/evennia/evennia/wiki/Default-Command-Help#wiki-who-cmdwho) - list who is currently online
 
 
@@ -1425,7 +1426,7 @@ Belongs to the [cmdset](Command-Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     link an evennia channel to an external IRC channel
 
     Usage:
-      @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>
+      @irc2chan[/switches] <evennia_channel> = <ircnetwork> <port> <#irchannel> <botname>[:typeclass]
       @irc2chan/delete botname|#dbid
 
     Switches:
@@ -1437,14 +1438,18 @@ Belongs to the [cmdset](Command-Sets) DefaultPlayer ([PlayerCmdSet](https://gith
       /ssl        - use an SSL-encrypted connection
 
     Example:
-      @irc2chan myircchan = irc.dalnet.net 6667 myevennia-channel evennia-bot
+      @irc2chan myircchan = irc.dalnet.net 6667 #mychannel evennia-bot
+      @irc2chan public = irc.freenode.net 6667 #evgaming #evbot:players.mybot.MyBot
 
-    This creates an IRC bot that connects to a given IRC network and channel.
-    It will relay everything said in the evennia channel to the IRC channel and
-    vice versa. The bot will automatically connect at server start, so this
-    comman need only be given once. The /disconnect switch will permanently
-    delete the bot. To only temporarily deactivate it, use the  {w@services{n
-    command instead.
+    This creates an IRC bot that connects to a given IRC network and
+    channel. If a custom typeclass path is given, this will be used
+    instead of the default bot class.
+    The bot will relay everything said in the evennia channel to the
+    IRC channel and vice versa. The bot will automatically connect at
+    server start, so this command need only be given once. The
+    /disconnect switch will permanently delete the bot. To only
+    temporarily deactivate it, use the  |w@services|n command instead.
+    Provide an optional bot class path to use a custom bot.
 ```
 [open source (comms.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/comms.py)
 
@@ -1843,6 +1848,28 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
 ```
 [open source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)
 
+#### whisper (CmdWhisper)
+
+Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https://github.com/evennia/evennia/tree/master/evennia/commands/default/cmdset_character.py)).
+
+
+- key = "whisper"
+- aliases = []
+- [locks](Locks) = "cmd:all()"
+- [help_category](Help-System) = "General"
+- `__doc__` string ([auto-help](Help-System)):
+
+```
+    Speak privately as your character to another
+
+    Usage:
+      whisper <player> = <message>
+
+    Talk privately to those in your current location, without
+    others being informed.
+```
+[open source (general.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/general.py)
+
 ### `help.py`
 
 [View Source](https://github.com/evennia/evennia/tree/master/evennia/commands/default/help.py)
@@ -1859,12 +1886,13 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
 - `__doc__` string ([auto-help](Help-System)):
 
 ```
-    edit the help database
+    Edit the help database.
 
     Usage:
-      @help[/switches] <topic>[[;alias;alias][,category[,locks]] = <text>
+      @help[/switches] <topic>[[;alias;alias][,category[,locks]] [= <text>]
 
     Switches:
+      edit - open a line editor to edit the topic's help text.
       replace - overwrite existing help topic.
       append - add text to the end of existing topic with a newline between.
       extend - as append, but don't add a newline.
@@ -1874,6 +1902,7 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
       @sethelp throw = This throws something at ...
       @sethelp/append pickpocketing,Thievery = This steals ...
       @sethelp/replace pickpocketing, ,attr(is_thief) = This steals ...
+      @sethelp/edit thievery
 
     This command manipulates the help database. A help entry can be created,
     appended/merged to and deleted. If you don't assign a category, the
@@ -1888,13 +1917,13 @@ Belongs to the [cmdset](Command-Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
 
 - key = "help"
-- aliases = []
+- aliases = ['?']
 - [locks](Locks) = "cmd:all()"
 - [help_category](Help-System) = "General"
 - `__doc__` string ([auto-help](Help-System)):
 
 ```
-    view help or a list of topics
+    View help or a list of topics
 
     Usage:
       help <topic or command>
@@ -2241,13 +2270,16 @@ Belongs to the [cmdset](Command-Sets) DefaultPlayer ([PlayerCmdSet](https://gith
 
     Usage:
       @py <cmd>
+      @py/edit
 
-    Switch:
+    Switches:
       time - output an approximate execution time for <cmd>
+      edit - open a code editor for multi-line code experimentation
 
-    Separate multiple commands by ';'.  A few variables are made
-    available for convenience in order to offer access to the system
-    (you can import more at execution time).
+    Separate multiple commands by ';' or open the editor using the
+    /edit switch.  A few variables are made available for convenience
+    in order to offer access to the system (you can import more at
+    execution time).
 
     Available variables in @py environment:
       self, me                   : caller
@@ -2258,8 +2290,8 @@ Belongs to the [cmdset](Command-Sets) DefaultPlayer ([PlayerCmdSet](https://gith
     You can explore The evennia API from inside the game by calling
     evennia.help(), evennia.managers.help() etc.
 
-    {rNote: In the wrong hands this command is a severe security risk.
-    It should only be accessible by trusted server admins/superusers.{n
+    |rNote: In the wrong hands this command is a severe security risk.
+    It should only be accessible by trusted server admins/superusers.|n
 ```
 [open source (system.py)](https://github.com/evennia/evennia/tree/master/evennia/commands/default/system.py)
 
@@ -2377,20 +2409,20 @@ Belongs to the [cmdset](Command-Sets) DefaultCharacter ([CharacterCmdSet](https:
 
     Some Important statistics in the table:
 
-    {wServer load{n is an average of processor usage. It's usually
+    |wServer load|n is an average of processor usage. It's usually
     between 0 (no usage) and 1 (100% usage), but may also be
     temporarily higher if your computer has multiple CPU cores.
 
-    The {wResident/Virtual memory{n displays the total memory used by
+    The |wResident/Virtual memory|n displays the total memory used by
     the server process.
 
-    Evennia {wcaches{n all retrieved database entities when they are
+    Evennia |wcaches|n all retrieved database entities when they are
     loaded by use of the idmapper functionality. This allows Evennia
     to maintain the same instances of an entity and allowing
     non-persistent storage schemes. The total amount of cached objects
     are displayed plus a breakdown of database object types.
 
-    The {wflushmem{n switch allows to flush the object cache. Please
+    The |wflushmem|n switch allows to flush the object cache. Please
     note that due to how Python's memory management works, releasing
     caches may not show you a lower Residual/Virtual memory footprint,
     the released memory will instead be re-used by the program.

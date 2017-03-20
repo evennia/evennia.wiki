@@ -65,6 +65,16 @@ manager's conf() method.
  > Getter. Allows for value = self.value
 
 
+### ServerConfig.`__init__`
+[[src](https://github.com/evennia/evennia/blob/master/evennia/vienv/local/lib/python2.7/site-packages/django/db/models/base.py#L359)]
+
+```python
+__init__(self, *args, **kwargs)
+```
+
+
+
+
 
 
 

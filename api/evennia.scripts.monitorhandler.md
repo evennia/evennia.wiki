@@ -67,7 +67,7 @@ __init__(self)
 
 
 ### MonitorHandler.add
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L102)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L107)]
 
 ```python
 add(self, obj, fieldname, callback, idstring="", persistent=False, **kwargs)
@@ -89,8 +89,15 @@ add(self, obj, fieldname, callback, idstring="", persistent=False, **kwargs)
  - **persistent** (bool, optional):  If False, the monitor will survive
   a server reload but not a cold restart. This is default.
 
+#### Kwargs:
+ - **session** (Session):  If this keyword is given, the monitorhandler will
+  correctly analyze it and remove the monitor if after a reload/reboot
+  the session is no longer valid.
+ - **any** (any):  Any other kwargs are passed on to the callback. Remember that
+  all kwargs must be possible to pickle!
+
 ### MonitorHandler.all
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L161)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L173)]
 
 ```python
 all(self)
@@ -100,7 +107,7 @@ all(self)
  > List all monitors.
 
 ### MonitorHandler.at_update
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L86)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L91)]
 
 ```python
 at_update(self, obj, fieldname)
@@ -110,7 +117,7 @@ at_update(self, obj, fieldname)
  > Called by the field as it saves.
 
 ### MonitorHandler.clear
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L155)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L167)]
 
 ```python
 clear(self)
@@ -120,7 +127,7 @@ clear(self)
  > Delete all monitors.
 
 ### MonitorHandler.remove
-[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L141)]
+[[src](https://github.com/evennia/evennia/blob/master/evennia/scripts/monitorhandler.py#L153)]
 
 ```python
 remove(self, obj, fieldname, idstring="")

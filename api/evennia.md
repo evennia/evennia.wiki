@@ -5,10 +5,10 @@ from sources. Manual changes will be lost.*
 
 ## The 'flat' API
 
-The [flat API](Evennia-API) is a set of shortcuts accessible directly from the `evennia`
+The [flat API](Evennia API) is a set of shortcuts accessible directly from the `evennia`
 top-level import. They allow easy access to the most commonly used parts of Evennia in one
 flat structure. For a lot more help on usage, see the
-[Developer central](Developer-Central) and the [Tutorials](Tutorials).
+[Developer central](Developer Central) and the [Tutorials](Tutorials).
 
 
 ### Search functions
@@ -45,7 +45,7 @@ flat structure. For a lot more help on usage, see the
 
 - [evennia.Command](evennia.commands.command#command) - *base [Command](Commands) class. See also `evennia.default_cmds.MuxCommand`*
 - [evennia.CmdSet](evennia.commands.cmdset#cmdset) - *base [Cmdset](CmdSet) class*
-- [evennia.default_cmds](Default Command Help) - *access all default command classes as properties*
+- [evennia.default_cmds](Default-Command-Help) - *access all default command classes as properties*
 - [evennia.syscmdkeys](Commands#system-commands) - *access system command keys as properties*
 - [evennia.settings](https://github.com/evennia/evennia/blob/master/evennia/settings_default.py) - *all settings (read only, modify by adding to `mygame/server/settings.py`)*
 
@@ -183,7 +183,6 @@ want to look up a specific thing.
   - [evennia.utils.text2html](evennia.utils.text2html)
   - [evennia.utils.spawner](evennia.utils.spawner)
   - [evennia.utils.search](evennia.utils.search)
-  - [evennia.utils.prettytable](evennia.utils.prettytable)
   - [evennia.utils.picklefield](evennia.utils.picklefield)
   - [evennia.utils.logger](evennia.utils.logger)
   - [evennia.utils.inlinefuncs](evennia.utils.inlinefuncs)
@@ -228,6 +227,7 @@ want to look up a specific thing.
 - [evennia.web](evennia.web)
   - [evennia.web.website](evennia.web.website)
   - [evennia.web.webclient](evennia.web.webclient)
+    - [evennia.web.webclient.models](evennia.web.webclient.models)
   - [evennia.web.utils](evennia.web.utils)
  - [evennia.web.website](evennia.web.website)
 - [evennia.web.website](evennia.web.website)
@@ -236,6 +236,7 @@ want to look up a specific thing.
  - [evennia.typeclasses](evennia.typeclasses)
 - [evennia.typeclasses](evennia.typeclasses)
   - [evennia.typeclasses.tags](evennia.typeclasses.tags)
+  - [evennia.typeclasses.signals](evennia.typeclasses.signals)
   - [evennia.typeclasses.models](evennia.typeclasses.models)
   - [evennia.typeclasses.managers](evennia.typeclasses.managers)
   - [evennia.typeclasses.django_new_patch](evennia.typeclasses.django_new_patch)
