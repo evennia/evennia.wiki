@@ -1,8 +1,8 @@
-[](A tutorial for making commands that cannot be repeated until after a cooldown time has passed.)
+[](A-tutorial-for-making-commands-that-cannot-be-repeated-until-after-a-cooldown-time-has-passed.)
 
 Some types of games want to limit how often a command can be run. If a character casts the spell *Firestorm*, you might not want them to spam that command over and over. Or in an advanced combat system, a massive swing may offer a chance of lots of damage at the cost of not being able to re-do it for a while. Such effects are called *cooldowns*. 
 
-Evennia allows for many ways to implement cooldowns (another idea, using asynchronous timers, is found [here](Command Duration#Blocking-Commands)). 
+Evennia allows for many ways to implement cooldowns (another idea, using asynchronous timers, is found [here](Command-Duration#Blocking-Commands)). 
 
 ## Non-persistent cooldown
 
