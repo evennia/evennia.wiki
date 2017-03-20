@@ -25,7 +25,7 @@ COUNT = 0
 RE_REF = re.compile(r"\[\[(.+?)\|(.+?)\]\]", re.MULTILINE)
 RE_SIMPLE_REF = re.compile(r"\[\[(.+?)\]\]", re.MULTILINE)
 
-RE_LINK = re.compile(r"\[(.+?)]\((.+?)\)")
+RE_LINK = re.compile(r"\[(.*?)]\((.+?)\)")
 
 def convert_links():
     "Wade through all files and convert the links"
@@ -77,4 +77,4 @@ def convert_links2():
 if __name__ == "__main__":
     print "This has already been done once, it probably doesn't need to be done again."
     #convert_links()
-    #convert_links2()
+    convert_links2()

@@ -4,11 +4,11 @@
 
 ## A-Z
 
-There are 118 entries in the wiki.
+There are 117 entries in the wiki.
 
 - [Adding command tutorial](Adding-Command-Tutorial) - First-steps-for-changing-commands.
 - [Adding object typeclass tutorial](Adding-Object-Typeclass-Tutorial) - Describes-adding-a-simple-typeclass.
-- [Administrative docs](Administrative-Docs) - Administration section index.
+- [Administrative docs](Administrative-Docs) - Administration-section-index.
 - [Apache config](Apache-Config) - Optional-info-for-using-Apache-as-a-webserver-instead-of-Evennia's-own.
 - [Async process](Async-Process) - Using-asynchronous-techniques-to-avoid-blocking-the-server-(advanced).
 - [Attributes](Attributes) - Used-for-storing-arbitrary-data,-using-for-example-obj.db.name=value.
@@ -36,7 +36,7 @@ There are 118 entries in the wiki.
 - [Continuous integration](Continuous-Integration) - A page about Continuous integration.
 - [Contributing](Contributing) - How-to-help-out-in-the-development-of-Evennia.
 - [Custom protocols](Custom-Protocols) - Implementing-new-server-protocols-(advanced).
-- [Default command help](Default-Command-Help) - Auto-generated-list-of-default-Evennia-commands
+- [Default command help](Default-Command-Help) - Auto-generated-listr-of-default-Evennia-commands
 - [Default exit errors](Default-Exit-Errors) - A-tutorial-for-changing-what-error-you-get-when-walking-in-a-non-existing-direction.
 - [Developer central](Developer-Central) - Main-hub-for-all-technical-developer-and-coding-information.
 - [Directory overview](Directory-Overview) - Shows-where-everything-is-in-the-codebase.
@@ -79,7 +79,6 @@ There are 118 entries in the wiki.
 - [Npc shop tutorial](NPC-shop-Tutorial) - A page about Npc shop tutorial.
 - [Objects](Objects) - Describes-the-basic-Object-typeclass,-the-base-for-all-in-game-things.
 - [Online setup](Online-Setup) - Goes-through-the-options-for-getting-your-game-visible-online-and-how-to-do-it.
-- [Oob](OOB) - Out-of-band-communication.
 - [Players](Players) - This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.
 - [Portal and server](Portal-And-Server) - The-two-processes-that-make-up-the-running-Evennia-server-are-described.
 - [Profiling](Profiling) - A page about Profiling.
@@ -117,7 +116,7 @@ There are 118 entries in the wiki.
 - [Using travis](Using-Travis) - A page about Using travis.
 - [Version control](Version-Control) - A-tutorial-on-using-version-control-for-your-own-sanity-and-safety.
 - [Weather tutorial](Weather-Tutorial) - A-tutorial-on-using-tickers-to-make-days-go-by.
-- [Web character generation](Web-Character-Generation) - A tutorial-for-making-a-web-based-chargen-app-for-your-game.
+- [Web character generation](Web-Character-Generation) - A-tutorial-for-making-a-web-based-chargen-app-for-your-game.
 - [Web character view tutorial](Web-Character-View-Tutorial) - Create-a-new-web-page-displaying-character-info
 - [Web features](Web-Features) - Gets-you-started-on-using-Evennia's-web-integration-abilities.
 - [Web tutorial](Web-Tutorial) - Gives-examples-on-how-to-customize-the-the-web-interface.

@@ -1,4 +1,4 @@
-[](A tutorial-for-making-a-web-based-chargen-app-for-your-game.)
+[](A-tutorial-for-making-a-web-based-chargen-app-for-your-game.)
 
 ## Introduction
 
