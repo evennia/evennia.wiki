@@ -1,4 +1,4 @@
-[](A non-complete list of some of the useful code utilities in src/utils.)
+[](A-non-complete-list-of-some-of-the-useful-code-utilities-in-src/utils.)
 
 Evennia comes with many utilities to help with common coding tasks. Most are accessible directly from the flat API, otherwise you can find them in the `evennia/utils/` folder.
 
@@ -171,7 +171,7 @@ Normally you do the dedent in the display code (this is for example how the help
 
 ### text conversion()
 
-Evennia supplies two utility functions for converting text to the correct encodings. `to_str()` and `to_unicode()`. The difference from Python's in-built `str()` and `unicode()` operators are that the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to never raise a traceback but instead echo errors through logging. See [here](Text Encodings) for more info. 
+Evennia supplies two utility functions for converting text to the correct encodings. `to_str()` and `to_unicode()`. The difference from Python's in-built `str()` and `unicode()` operators are that the Evennia ones makes use of the `ENCODINGS` setting and will try very hard to never raise a traceback but instead echo errors through logging. See [here](Text-Encodings) for more info. 
 
 ### Making ascii tables
 
