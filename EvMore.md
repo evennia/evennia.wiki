@@ -1,4 +1,4 @@
-[](Describes the pager utility)
+[](Describes-the-pager-utility)
 
 When sending a very long text to a user client, it might scroll beyond of the height of the client window. The `evennia.utils.evmore.EvMore` class gives the user the in-game ability to only view one page of text at a time. It is usually used via its access function, `evmore.msg`. 
 
@@ -26,5 +26,5 @@ officia deserunt mollit anim id est laborum.
 
 where the user will be able to hit the return key to move to the next page, or use the suggested commands to jump to previous pages, to the top or bottom of the document as well as abort the paging. 
 
-The pager takes several more keyword arguments for controlling the message output. See the [evmore API](https://github.com/evennia/evennia/wiki/evennia.utils.evmore) for more info.
+The pager takes several more keyword arguments for controlling the message output. See the [evmore-API](https://github.com/evennia/evennia/wiki/evennia.utils.evmore) for more info.
 
