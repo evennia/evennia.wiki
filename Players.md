@@ -1,4 +1,4 @@
-[](This stores passwords and acts as the 'account' that controls in-game characters.)
+[](This-stores-passwords-and-acts-as-the-'account'-that-controls-in-game-characters.)
 
 All *gamers* (real people) that opens a game [Session](Sessions) on Evennia are doing so through an object called *Player*. The Player object has no in-game representation, it represents a unique game account.  In order to actually get on the game the Player must *puppet* an [Object](Objects) (normally a [Character](Objects#Character)). 
 
