@@ -1,4 +1,4 @@
-[](Soft introduction of Evennia for MUSH users)
+[](Soft-introduction-of-Evennia-for-MUSH-users)
 *This page is adopted from an article originally posted for the MUSH community [here on musoapbox.net](http://musoapbox.net/topic/1150/evennia-for-mushers).*
 
 [MUSH](https://en.wikipedia.org/wiki/MUSH)es are text multiplayer games traditionally used for heavily roleplay-focused game styles. They are often (but not always) utilizing game masters and human oversight over code automation. MUSHes are traditionally built on the TinyMUSH-family of game servers, like PennMUSH, TinyMUSH, TinyMUX and RhostMUSH. Also their siblings [MUCK](https://en.wikipedia.org/wiki/TinyMUCK) and [MOO](https://en.wikipedia.org/wiki/MOO) are often mentioned together with MUSH since they all inherit from the same [TinyMUD](https://en.wikipedia.org/wiki/MUD_trees#TinyMUD_family_tree) base. A major feature is the ability to modify and program the game world from inside the game by using a custom scripting language. We will refer to this online scripting as *softcode* here. 
@@ -33,7 +33,7 @@ if you are new to object oriented design it's important to note that all object 
 
  The `@spawn` command allows one to conveniently choose between different "sets" of Attributes to put on each new Orc (like the "warrior" set or "shaman" set) . Such sets can even inherit one another which is again somewhat remniscent at least of the *effect* of  `@parent` and the object-based inheritance of MUSH.
 
-There are other differences for sure, but that should give some feel for things. Enough with the theory. Let's get down to more practical  matters next. To install, see the [Getting Started instructions](Getting Started).
+There are other differences for sure, but that should give some feel for things. Enough with the theory. Let's get down to more practical  matters next. To install, see the [Getting Started instructions](Getting-Started).
 
 ## A first step making things more familiar
 
