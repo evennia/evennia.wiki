@@ -1,4 +1,4 @@
-[](Connecting your game to a twitter account.)
+[](Connecting-your-game-to-a-twitter-account.)
 
 [Twitter](http://en.wikipedia.org/wiki/twitter) is an online social networking service that enables users to send and read short 140-character messages called "tweets". Following is a short tutorial explaining how to enable users to send tweets from inside Evennia.
 
