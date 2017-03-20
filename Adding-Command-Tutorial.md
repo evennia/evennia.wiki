@@ -1,4 +1,4 @@
-[](First steps for changing commands.)
+[](First-steps-for-changing-commands.)
 This is a quick first-time tutorial expanding on the [Commands](Commands) documentation. 
 
 Let's assume you have just downloaded Evennia, installed it and created your game folder (let's call it just `mygame` here). Now you want to try to add a new command. This is the fastest way to do it. 
@@ -38,7 +38,7 @@ Below is an example how this all could look:
 
 ## Step 2: Adding the Command to a default Cmdset
 
-The command is not available to use until it is part of a [Command Set](Command Sets). In this example we will go the easiest route and add it to the default Character commandset that already exists. 
+The command is not available to use until it is part of a [Command Set](Command-Sets). In this example we will go the easiest route and add it to the default Character commandset that already exists. 
 
 1. Edit `mygame/commands/default_cmdsets.py`
 1. Import your new command with  `from commands.command import CmdEcho`.
